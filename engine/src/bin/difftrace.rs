@@ -57,6 +57,7 @@ fn main() {
     let f: f64 = a.get(4).and_then(|s| s.parse().ok()).unwrap_or(0.5);
     let max_steps: usize = a.get(5).and_then(|s| s.parse().ok()).unwrap_or(200);
     let teams = parse_team_file(&std::fs::read_to_string(&file).unwrap()).unwrap();
+    let whole = std::env::var("WHOLE_TEAMS").is_ok();
     let mut pr = Xoshiro::new(seed);
     for g in 0..games {
         let ta = pr.random(teams.len() as u32) as usize;
@@ -77,7 +78,12 @@ fn main() {
         let mut steps = vec![];
         {
             let mut cx = Ctx::with_log(&mut rng, &mut log);
-            b.team_preview(&mut cx, picks);
+            // the random formats: no team preview, all six play
+            if whole {
+                b.start_whole(&mut cx);
+            } else {
+                b.team_preview(&mut cx, picks);
+            }
         }
         steps.push(json!({"choices": [null, null], "state": snapshot(&b), "log": std::mem::take(&mut log)}));
         let mut n = 0;

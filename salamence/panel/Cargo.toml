@@ -1,0 +1,16 @@
+[package]
+name = "salamence-panel"
+version = "0.1.0"
+edition = "2021"
+description = "Salamence's arena with the other engines in it: for measuring only, nothing here is part of the player"
+license = "AGPL-3.0-only"
+
+[dependencies]
+salamence = { path = ".." }
+vgc = { path = "../../engine" }
+tyranitar = { path = "../../tyranitar" }
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

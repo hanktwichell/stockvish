@@ -1,0 +1,227 @@
+|t:|1798117895
+|gametype|doubles
+|player|p1|Opponent|1|1681
+|player|p2|Stockvish Bot|266|1940
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798117903
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798117906
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798117909
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Milotic|[spread] p1a
+|-activate|p1b: Gholdengo|move: Protect
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|90/100
+|move|p2a: Basculegion|Liquidation|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798117912
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Dragonite|Heat Wave|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Milotic|81/100
+|-damage|p1b: Kingambit|39/100
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Milotic|Hypnosis|p2a: Basculegion
+|-status|p2a: Basculegion|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1798117912
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|4
+|
+|t:|1798117915
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|cant|p2a: Basculegion|slp
+|move|p1a: Milotic|Hypnosis|p2b: Dragonite
+|-status|p2b: Dragonite|slp|[from] move: Hypnosis
+|
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798117918
+|move|p1b: Arcanine|Head Smash|p2a: Basculegion
+|-damage|p2a: Basculegion|39/210 slp
+|cant|p2b: Dragonite|slp
+|-curestatus|p2a: Basculegion|slp|[msg]
+|move|p2a: Basculegion|Liquidation|p1a: Milotic
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|53/100
+|move|p1a: Milotic|Muddy Water|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|14/210
+|-damage|p2b: Dragonite|159/168 slp
+|
+|upkeep
+|turn|6
+|
+|t:|1798117920
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|cant|p2b: Dragonite|slp
+|move|p1a: Milotic|Hypnosis|p2a: Basculegion
+|-status|p2a: Basculegion|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|7
+|
+|t:|1798117922
+|-curestatus|p2b: Dragonite|slp|[msg]
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Arcanine|Head Smash|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|cant|p2a: Basculegion|slp
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798117925
+|move|p1b: Arcanine|Head Smash|p2b: Dragonite|[miss]
+|-miss|p1b: Arcanine|p2b: Dragonite
+|move|p2b: Dragonite|Dragon Pulse|p1b: Arcanine
+|-damage|p1b: Arcanine|37/100
+|-curestatus|p2a: Basculegion|slp|[msg]
+|move|p2a: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|34/100
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|58/100|[from] item: Sitrus Berry
+|move|p1a: Milotic|Ice Beam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|23/168
+|
+|upkeep
+|turn|9
+|
+|t:|1798117927
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Arcanine|Extreme Speed|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1a: Milotic|Hypnosis|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|
+|t:|1798117929
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|10
+|
+|t:|1798117931
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|move|p2b: Sneasler|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|19/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|upkeep
+|
+|t:|1798117931
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|37/100
+|turn|11
+|
+|t:|1798117934
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Basculegion
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798117935
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|12
+|
+|t:|1798117937
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Arcanine
+|move|p1b: Gholdengo|Make It Rain|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|172/207
+|-damage|p2b: Sneasler|52/155
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|80/100|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|win|Stockvish Bot

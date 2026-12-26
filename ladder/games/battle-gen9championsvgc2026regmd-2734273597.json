@@ -1,0 +1,296 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734273597",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T15:18:35.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734273597",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+  "ratingBefore": 1702,
+  "ratingAfter": 1723,
+  "preview": [
+   "Salamence",
+   "Annihilape",
+   "Raichu",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Brick Break",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1744,
+  "preview": [
+   "Regidrago",
+   "Kingambit",
+   "Sneasler",
+   "Basculegion",
+   "Froslass",
+   "Heatran"
+  ],
+  "brought": [
+   "Froslass",
+   "Heatran",
+   "Regidrago",
+   "Basculegion"
+  ],
+  "leads": [
+   "Froslass",
+   "Heatran"
+  ],
+  "revealed": [
+   {
+    "species": "Froslass",
+    "moves": [
+     "Aurora Veil",
+     "Blizzard",
+     "Protect"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3526",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.468",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.477,\"bring\":0.712},{\"name\":\"Kingambit\",\"lead\":0.163,\"bring\":0.602},{\"name\":\"Sneasler\",\"lead\":0.512,\"bring\":0.761},{\"name\":\"Basculegion\",\"lead\":0.145,\"bring\":0.610},{\"name\":\"Froslass\",\"lead\":0.483,\"bring\":0.815},{\"name\":\"Heatran\",\"lead\":0.220,\"bring\":0.500}],\"leads\":[{\"lead\":[\"Sneasler\",\"Froslass\"],\"p\":0.195},{\"lead\":[\"Regidrago\",\"Sneasler\"],\"p\":0.166},{\"lead\":[\"Regidrago\",\"Froslass\"],\"p\":0.164},{\"lead\":[\"Regidrago\",\"Heatran\"],\"p\":0.072},{\"lead\":[\"Sneasler\",\"Heatran\"],\"p\":0.057}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3526",
+     "p": 1
+    }
+   ],
+   "memory": 58
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2 mega, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 63999 rows 54 cols 46 dets 4 value 0.698 time 2010 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2 mega, move 1 1",
+     "p": 0.903
+    },
+    {
+     "choice": "move 1 1 mega, move 2 1",
+     "p": 0.085
+    },
+    {
+     "choice": "move 3 2 mega, move 2 1",
+     "p": 0.011
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.959",
+    "sims 52966 rows 46 cols 40 dets 4 value 0.841 time 2051 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.849",
+    "sims 51111 rows 46 cols 47 dets 4 value 0.900 time 2013 human 0.764"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 2",
+     "p": 0.735
+    },
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.264
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [
+    "sims 116860 rows 2 cols 1 dets 4 value 0.852 time 2001 human 0.764"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.849",
+    "sims 112046 rows 55 cols 9 dets 4 value 0.976 time 2006 human 0.764"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.849",
+    "sims 98931 rows 48 cols 49 dets 4 value 0.942 time 2011 human 0.764"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 2 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.979",
+    "sims 146230 rows 15 cols 6 dets 4 value 0.999 time 2001 human 0.881"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

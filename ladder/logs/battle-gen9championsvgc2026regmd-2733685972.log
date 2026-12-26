@@ -1,0 +1,129 @@
+|t:|1798090273
+|gametype|doubles
+|player|p1|Opponent|1|1656
+|player|p2|Stockvishy|266|1652
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798090281
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798090283
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Delphox|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|47/100
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Kingambit|30/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|upkeep
+|
+|t:|1798090285
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Delphox|atk|1
+|turn|2
+|
+|t:|1798090287
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Delphox|Psychic|p2b: Regidrago
+|-damage|p2b: Regidrago|140/275
+|move|p2a: Incineroar|Throat Chop|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798090287
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798090290
+|switch|p2a: Gengar|Gengar, L50, F|135/135
+|move|p1b: Sneasler|Close Combat|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Regidrago
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|
+|upkeep
+|
+|t:|1798090291
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798090294
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Incineroar|Fake Out|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Psychic Terrain
+|move|p1b: Sneasler|Dire Claw|p2a: Incineroar
+|-damage|p2a: Incineroar|111/172
+|
+|upkeep
+|turn|5
+|
+|t:|1798090296
+|move|p1b: Sneasler|Dire Claw|p2a: Incineroar
+|-damage|p2a: Incineroar|54/172
+|-status|p2a: Incineroar|par
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|97/172 par|[from] item: Sitrus Berry
+|move|p1a: Basculegion|Liquidation|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

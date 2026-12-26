@@ -14,7 +14,8 @@
  */
 import { toID, type PokemonSet } from '../ps.ts';
 import { exportTeam, importTeam, type SetFactory } from '../data/sets.ts';
-import { storyOf, type Before, type Story, type Told } from './watch-story.ts';
+import { storyOf, type Before, type Did, type Story, type Told } from './watch-story.ts';
+import { amend, asCorrected, correct, missing, stillWrong, tickMisread, timersAsCorrected, withGiven, type Fix, type Kept } from './watch-fix.ts';
 import { likeness, plain, speciesNames, speciesOfName } from '../data/team-image.ts';
 import { completeSet } from './worlds.ts';
 import { abilitiesOf, readLines, type Happened, type Named as Nameable, type Said, type Stat } from './battle-text.ts';
@@ -38,7 +39,7 @@ export interface Reading {
 interface Effects { boosts: Partial<Record<Stat, number>>; last?: string; /** It used two different moves, so it isn't held to one. */ varied?: boolean; protect?: boolean; taunt?: number; encore?: { move: string; turns: number }; disable?: { move: string; turns: number }; perish?: number; substitute?: boolean; seeded?: boolean; confused?: boolean; drowsy?: boolean; salted?: boolean; /** Its Attack was seen to change before the first turn. */ told?: boolean }
 /** What has been seen of its set, which stays true all match. */
 interface Shown { moves: string[]; item?: string; ability?: string; /** Not a Choice item. */ free?: boolean; /** Seen to Mega Evolve. */ mega?: boolean }
-interface Mon { hp: number; status: StatusID; fainted: boolean; seen: boolean; slot: 0 | 1 | null; /** Turns it has been out in a row before this one. */ out: number; mega: boolean; /** A turn it was in went by without being read, so it may have Mega Evolved unseen. */ blind: boolean; /** Its item is used up or knocked off. */ gone: boolean; fx: Effects; known: Shown; /** At the start of the turn that led here. */ was?: Before }
+export interface Mon { hp: number; status: StatusID; fainted: boolean; seen: boolean; slot: 0 | 1 | null; /** Turns it has been out in a row before this one. */ out: number; mega: boolean; /** A turn it was in went by without being read, so it may have Mega Evolved unseen. */ blind: boolean; /** Its item is used up or knocked off. */ gone: boolean; fx: Effects; known: Shown; /** The viewer's correction, and what was read instead. */ fix?: Kept; /** The viewer said it hasn't Mega Evolved. */ plain?: boolean; /** At the start of the turn that led here. */ was?: Before }
 interface Side {
   mons: Mon[];
   /** Pairs seen together: these icons are these Pokémon. */
@@ -64,8 +65,23 @@ export interface WatchState {
   next?: Told[];
   /** Weather, Tailwind and the like at the start of that turn. */
   timersWas?: WatchState['timers'];
+  /** Conditions the viewer has corrected, for as long as they are read the same way; `as` null: there is no such thing. */
+  misread?: { read: WatchState['timers'][number]; as: WatchState['timers'][number] | null }[];
+  /** What the viewer said was done in the turn that starts here, and in the one that led here. */
+  given?: Did[];
+  did?: Did[];
+  /** The two players' names as read, to know them again in "X won the battle!". */
+  trainers?: [string?, string?];
+  /** The game has ended since: by what was read, or because the viewer said so. */
+  over?: 'read' | 'viewer';
+  /** This is how it ended, with the last turn's messages in it. */
+  done?: boolean;
 }
-export type WatchChange = 'none' | 'same' | 'conditions' | 'replacing' | 'turn' | 'game';
+/** How a game ended. `won` null: over, but nothing says for whom. */
+export interface End { won: 0 | 1 | null; how: 'faints' | 'forfeit' | 'message' | 'viewer' | null; /** Pokémon each side has left. */ left: [number, number]; /** How the loser's last one went. */ last?: string }
+/** The page asks whether the game has ended. `won`: the viewer says who won. `force`: it has, since the next one is on. */
+export interface Ending { won?: 0 | 1; force?: boolean }
+export type WatchChange = 'none' | 'same' | 'conditions' | 'replacing' | 'turn' | 'game' | 'end';
 export interface WatchStep {
   state: WatchState | null;
   change: WatchChange;
@@ -229,13 +245,15 @@ function tell(state: WatchState, lines: Happened[], out: Set<Mon>, factory: SetF
     if (h.unsure && h.who && (h.kind === 'in' || h.kind === 'out')) {
       // "X sent out Incineroar!" with one on both teams: whichever isn't out already, if that settles it.
       const species = teamAt(h.who.side)[h.who.i].species, both = ([0, 1] as const).map(k => state.sides[k].mons[teamAt(k).findIndex(t => t.species === species)]).filter(Boolean);
-      const fit = both.filter(x => out.has(x) === (h.kind === 'out'));
+      // At the start of a game that's the leads, who are all out when this is read.
+      const leads = h.kind === 'in' && state.turn === 1 && state.fromStart && !state.replacing, fit = both.filter(x => (leads ? x.slot !== null : out.has(x) === (h.kind === 'out')));
       m = fit.length === 1 ? fit[0] : undefined;
       side = m && (state.sides[0].mons.includes(m) ? 0 : 1);
     }
     const other = at(h.other), stock = m && side !== undefined ? teamAt(side)[state.sides[side].mons.indexOf(m)] : undefined;
     switch (h.kind) {
-      case 'in': if (m) { m.fx = { boosts: {} }; m.out = 0; out.add(m); acted.delete(m); } break;
+      case 'in': if (m && side !== undefined && h.trainer) (state.trainers ||= [])[side] = h.trainer;
+        if (m) { m.fx = { boosts: {} }; m.out = 0; out.add(m); acted.delete(m); } break;
       case 'out': if (m) { m.fx = { boosts: {} }; out.delete(m); } break;
       case 'move': {
         if (!m || !h.move) break;
@@ -338,8 +356,8 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
   const names = teams.map(t => t.map(s => s.species)) as [string[], string[]];
   const explained = (side: number, name: string) => named.find(n => n.side === side && likeness(plain(n.name), plain(name)) > 0.8)?.species;
   const who = (side: 0 | 1, name: string, s: Side, team: string[]) => {
-    const i = team.indexOf(explained(side, name) || '');
-    return i >= 0 ? { i, score: 1 } : whose(factory, script, name, s, team);
+    const told = explained(side, name), i = told ? team.indexOf(told) : -1;
+    return told ? { i, score: i < 0 ? 0 : 1 } : whose(factory, script, name, s, team);
   };
 
   // Which given team is on which side: by the names, once a game.
@@ -354,7 +372,7 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
   for (const side of [0, 1] as const) { const s = state.sides[side]; while (s.mons.length < teamAt(side).length) s.mons.push(newMon()); }
 
   // Who is out, and their HP.
-  const unknown: WatchStep['unknown'] = [], now: { side: 0 | 1; slot: 0 | 1; i: number; hp: number; status: StatusID }[] = [];
+  const unknown: WatchStep['unknown'] = [], now: { side: 0 | 1; slot: 0 | 1; i: number; hp: number; status: StatusID; /** As read, where that was corrected. */ raw: { hp: number; status: StatusID } }[] = [];
   slots.forEach((x, k) => {
     if (!x) return;
     const side = (k >> 1) as 0 | 1, s = state.sides[side], own = r.view === 'own' && side === 0, team = teamAt(side);
@@ -367,30 +385,35 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
     const hp = readHp(x.number, x.bar, own ? (i >= 0 && score >= KNOWN ? maxHp(factory, team[i]) : 0) : undefined);
     if (score < KNOWN || i < 0) { unknown.push({ slot: k, side, name: x.name.trim() }); return; }
     if (hp == null || now.some(n => n.side === side && n.i === i)) return;
-    now.push({ side, slot: (k & 1) as 0 | 1, i, hp, status: (x.status || '') as StatusID });
+    const raw = { hp, status: (x.status || '') as StatusID }, { hp: hpNow, status } = asCorrected(s.mons[i], { ...raw, fainted: false });
+    now.push({ side, slot: (k & 1) as 0 | 1, i, hp: hpNow, status, raw });
   });
   if (unknown.length || now.length < slots.filter(Boolean).length) return { state: before, change: 'none', swapped, unknown };
 
-  const timers = (r.conditions || []).map(readCondition).filter(t => !!t);
+  const timers = timersAsCorrected(state, (r.conditions || []).map(readCondition).filter(t => !!t));
   const icons = [0, 1].map(side => r.icons?.[side] || null), faintedIcons = icons.flat().filter(i => i?.fainted).length;
   const lineup = (s: WatchState) => JSON.stringify(s.sides.map(x => x.mons.map(m => m.slot)));
   const last = clone(state);
 
   // A new game: everybody out is unhurt, nobody has fainted, and that wasn't so before.
-  const fresh = now.every(n => n.hp === 100) && !faintedIcons && !timers.some(t => t.left < 3);
+  const fresh = now.every(n => n.raw.hp === 100) && !faintedIcons && !timers.some(t => t.left < 3);
   const was = now.map(n => state.sides[n.side].mons[n.i]);
-  const isNew = !state.turn || was.some(m => m.fainted)
+  // After the end of a game a fresh screen is the next one; where the viewer said it was over, any other screen is.
+  const still = now.length === state.sides.flatMap(s => s.mons).filter(m => m.slot !== null).length && now.every((n, k) => was[k].slot === n.slot && Math.abs(was[k].hp - n.hp) <= 1);
+  const isNew = !state.turn || was.some(m => m.fainted) || (!!state.over && fresh && !still) || (state.over === 'viewer' && !still)
     || (fresh && (state.sides.some(s => s.mons.some(m => m.fainted)) || was.filter(m => m.seen && m.hp < 60).length > 1));
   const isSheet = (side: 0 | 1) => sheets?.[state.swapped ? 1 - side : side] ?? true;
+  delete state.over; delete state.done;
   // What was written since the last reading. A new game starts after the last move of the old one.
-  const mons = ([0, 1] as const).flatMap(side => teamAt(side).map((set, i): Nameable => ({
-    side, i, species: set.species, moves: isSheet(side) ? set.moves.map(toID) : undefined,
-    names: [...new Set([...speciesNames(factory, set.species, script), ...Object.keys(state.sides[side].names).filter(n => state.sides[side].names[n] === i), ...named.filter(n => n.side === side && n.species === set.species).map(n => plain(n.name))])],
-  })));
-  const lines = readLines(factory, script, said, mons), moved = lines.some(h => h.kind === 'move');
+  const mons = nameables(factory, script, state, teamAt, isSheet, named);
+  // Plays the viewer has filled in go before what was read of them.
+  const hand = (isNew ? [] : before?.replacing ? state.did : state.given) || [], at = (d: Did) => names[state.swapped ? 1 - d.side : d.side].indexOf(d.species);
+  const lines = amend(readLines(factory, script, said, mons), hand, at), moved = lines.some(h => h.kind === 'move');
   const cut = isNew ? lines.reduce((at, h, i) => (h.kind === 'move' || h.kind === 'faint' ? i + 1 : at), 0) : 0;
   if (cut) tell(state, lines.slice(0, cut), new Set(), factory, teamAt);
   if (isNew) {
+    for (const n of now) Object.assign(n, n.raw);
+    delete state.misread; delete state.given; delete state.did;
     const sides = state.sides.map(s => ({ ...newSide(s.mons.length), mons: s.mons.map(m => ({ ...newMon(), known: m.known })), names: s.names })) as [Side, Side];
     state = { ...state, turn: 1, sides, timers: [], replacing: false, fromStart: fresh && now.length === 4 };
   }
@@ -409,10 +432,11 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
     if (edge && edge.filter(i => i.active).length === here.length) {
       const pair = { icons: edge.flatMap((x, i) => (x.active ? [i] : [])), mons: here.map(n => n.i) };
       if (!s.pairs.some(p => String([p.icons, [...p.mons].sort()]) === String([pair.icons, [...pair.mons].sort()]))) s.pairs.push(pair);
-      const who = matchIcons(s, edge);
+      // Whose icon is whose goes by what was read, right or wrong.
+      const who = matchIcons({ ...s, mons: s.mons.map(m => (m.fix ? { ...m, ...m.fix.read } : m)) }, edge);
       edge.forEach((x, i) => {
         const m = s.mons[who[i]];
-        if (!m || x.active || (!x.fainted && x.hp == null && !m.seen)) return;
+        if (!m || x.active || (!x.fainted && x.hp == null && !m.seen) || stillWrong(m, x)) return;
         if (x.fainted) Object.assign(m, { fainted: true, hp: 0, seen: true, status: '' });
         else if (x.hp != null) {
           // The small bar only tells roughly, so what the big one said stands unless they differ.
@@ -434,6 +458,8 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
   const apply = () => {
     for (const t of timers) state.timers = [...state.timers.filter(o => !(o.key === t.key && o.side === t.side)), t];
   };
+  const passes = !isNew && !same && !last.replacing;
+  if (passes) lines.push(...missing(lines, state.next || [], hand, at));
   // Who was on the field while it was written; for a new game, the leads.
   const start = isNew ? state : last, tale = lines.slice(cut).flatMap(h => retold(h, side => teamAt(side))), here = new Set(([0, 1] as const).flatMap(side => state.sides[side].mons.filter((_, i) => start.sides[side].mons[i].slot !== null)));
   const rest = lines.slice(cut), heard = rest.filter(h => h.kind !== 'none').length, away = () => { for (const s of state.sides) for (const m of s.mons) if (m.slot === null) m.fx = { boosts: {} }; };
@@ -444,16 +470,20 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
     return { state, change: all() === old ? 'same' : 'conditions', swapped, unknown, heard };
   }
 
-  const moves = rest.filter(h => h.kind === 'move').length, passes = !isNew && !last.replacing;
+  const moves = rest.filter(h => h.kind === 'move').length;
   if (isNew) { state.told = []; state.next = []; }
   else state.told = passes ? [...(state.next || []), ...tale] : [...(state.told || []), ...tale];
   if (passes) {
     state.turn++;
     state.next = [];
+    if (state.given) state.did = state.given; else delete state.did;
+    delete state.given;
+    tickMisread(state);
     state.timersWas = last.timers;
     state.sides.forEach((s, k) => s.mons.forEach((m, i) => { const { hp, status, fainted, slot, mega } = last.sides[k].mons[i]; m.was = { hp, status, fainted, slot, mega }; }));
     for (const s of state.sides) s.mons.forEach(m => { if (m.slot !== null) m.out++; tick(m); });
     for (const m of here) if (moves < COVERED) m.blind = true;
+    for (const d of hand) { const m = state.sides[d.side].mons[at(d)]; if (m && d.kind !== 'unknown') Object.assign(m, { blind: false, ...(d.mega ? {} : { plain: true }) }); }
     for (const e of entered) state.sides[e.side].mons[e.i].out = 0;
     state.timers = state.timers.map(t => ({ ...t, left: t.left - 1 })).filter(t => t.left > 0);
   }
@@ -481,7 +511,7 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
     // A Pokémon holding its Mega Stone has nearly always used it by its second turn out; where the turn was read without a
     // word of it, a turn later. One team, one Mega.
     if (!s.mons.some(m => m.mega)) {
-      const i = s.mons.findIndex((m, k) => m.slot !== null && !m.gone && isStoneOf(factory, team[k]) && ((m.out > 0 && (m.blind || m.out > 1)) || (isNew && !state.fromStart)));
+      const i = s.mons.findIndex((m, k) => m.slot !== null && !m.gone && !m.plain && isStoneOf(factory, team[k]) && ((m.out > 0 && (m.blind || m.out > 1)) || (isNew && !state.fromStart)));
       if (i >= 0) s.mons[i].mega = true;
     }
   }
@@ -493,6 +523,62 @@ export function step(before: WatchState | null, r: Reading, { factory, script, t
     return out < 2 && Math.min(4, s.mons.length) - down > out;
   });
   return { state, change: isNew ? 'game' : state.replacing ? 'replacing' : 'turn', swapped, unknown, heard };
+}
+
+const nameables = (factory: SetFactory, script: string, state: WatchState, teamAt: (side: 0 | 1) => PokemonSet[], isSheet: (side: 0 | 1) => boolean, named: Named[]) => ([0, 1] as const).flatMap(side => teamAt(side).map((set, i): Nameable => ({
+  side, i, species: set.species, moves: isSheet(side) ? set.moves.map(toID) : undefined,
+  names: [...new Set([...speciesNames(factory, set.species, script), ...Object.keys(state.sides[side].names).filter(n => state.sides[side].names[n] === i), ...named.filter(n => n.side === side && n.species === set.species).map(n => plain(n.name))])],
+})));
+
+/** Players bring four. */
+const BRING = 4;
+/**
+ * How the game stands after its last turn, which no screen of choice follows: what was written is all there is. Null
+ * if nothing says that it's over.
+ */
+export function finish(before: WatchState, { factory, script, teams, named = [], said = [], sheets }: WatchTeams, ending: Ending): { state: WatchState; end: End; heard: number } | null {
+  if (!before.turn || before.done) return null;
+  const state = clone(before), teamAt = (side: 0 | 1) => teamOf(state, teams, side), isSheet = (side: 0 | 1) => sheets?.[state.swapped ? 1 - side : side] ?? true;
+  const at = (d: Did) => teamAt(d.side).findIndex(s => s.species === d.species), hand = (before.replacing ? state.did : state.given) || [];
+  let lines = amend(readLines(factory, script, said, nameables(factory, script, state, teamAt, isSheet, named)), hand, at);
+  // Who comes in once it's decided, or after the last faint or move, is the next game's.
+  const down = state.sides.map(s => new Set(s.mons.flatMap((m, i) => (m.fainted ? [i] : []))));
+  let decided = false, cut = lines.findIndex(h => {
+    if (h.kind === 'faint' && h.who) decided ||= down[h.who.side].add(h.who.i).size >= BRING;
+    return (decided ||= h.kind === 'end') && h.kind === 'in';
+  });
+  if (cut < 0) cut = ending.force ? lines.reduce((a, h, i) => (h.kind === 'move' || h.kind === 'faint' || h.kind === 'end' ? i + 1 : a), 0) : lines.length;
+  lines = lines.slice(0, cut);
+  const here = new Set(state.sides.flatMap(s => s.mons.filter(m => m.slot !== null))), heard = lines.filter(h => h.kind !== 'none').length;
+  if (!before.replacing) lines.push(...missing(lines, state.next || [], hand, at));
+  const tale = lines.flatMap(h => retold(h, teamAt));
+  if (before.replacing) state.told = [...(state.told || []), ...tale];
+  else {
+    state.told = [...(state.next || []), ...tale];
+    if (state.given) state.did = state.given; else delete state.did;
+    delete state.given;
+    state.timersWas = state.timers;
+    state.turn++;
+    for (const s of state.sides) for (const m of s.mons) { const { hp, status, fainted, slot, mega } = m; m.was = { hp, status, fainted, slot, mega }; }
+  }
+  state.next = [];
+  tell(state, lines, here, factory, teamAt);
+  for (const h of lines) {
+    const m = h.who && state.sides[h.who.side].mons[h.who.i];
+    // A name both have, without “The opposing”, is the left side's.
+    if (!m) continue;
+    if (h.kind === 'in' && !h.unsure) m.seen = true;
+    if (h.kind === 'faint') Object.assign(m, { fainted: true, seen: true, hp: 0, status: '', slot: null });
+  }
+  const left = state.sides.map((s, side) => Math.max(0, (isSheet(side as 0 | 1) ? Math.min(BRING, s.mons.length) : BRING) - s.mons.filter(m => m.fainted).length)) as [number, number];
+  const word = lines.find(h => h.kind === 'end'), called = word?.trainer ? [0, 1].map(side => likeness(word.trainer!, state.trainers?.[side] || '')) : [0, 0];
+  const winner = Math.abs(called[0] - called[1]) > 0.3 && Math.max(...called) > 0.7 ? (called[0] > called[1] ? 0 : 1) : null;
+  // Both at once: the game has a rule for that, but it takes knowing which of them went first.
+  const faints = !left[0] !== !left[1] ? (left[0] ? 0 : 1) : null, won = ending.won ?? faints ?? winner;
+  if (ending.won === undefined && !ending.force && left[0] && left[1] && !word) return null;
+  const how = won !== null && won === faints ? 'faints' : word?.why === 'forfeit' ? 'forfeit' : ending.won !== undefined ? 'viewer' : won !== null ? 'message' : !left[0] && !left[1] ? 'faints' : null;
+  Object.assign(state, { replacing: false, done: true, over: ending.won !== undefined ? 'viewer' : 'read' });
+  return { state, end: { won, how, left }, heard };
 }
 
 /** The stones a Pokémon can hold to Mega Evolve. */
@@ -527,7 +613,7 @@ export function sideBoard(factory: SetFactory, state: WatchState, side: 0 | 1, t
   const mons: MonBoard[] = s.mons.map((m, i) => ({
     species: team[i].species, set: team[i], hp: m.hp, status: m.status, fainted: m.fainted, slot: m.slot, mega: m.mega && isStoneOf(factory, team[i]),
     brought: m.seen ? true : seen >= 4 ? false : undefined, notFirstTurn: m.slot !== null && m.out > 0,
-    ...(m.gone ? { itemConsumed: true } : {}), ...(m.slot === null ? {} : lasting(m, team[i])),
+    ...(m.gone ? { itemConsumed: true } : {}), ...(m.known.moves.includes('revivalblessing') ? { revivalUsed: true } : {}), ...(m.slot === null ? {} : lasting(m, team[i])),
   }));
   return { mons, tailwind: timer('tailwind'), reflect: timer('reflect'), lightScreen: timer('lightScreen'), auroraVeil: timer('auroraVeil') };
 }
@@ -592,8 +678,14 @@ export interface WatchAsk {
   /** What the game wrote on the screen since `state` was taken, in order. */
   said?: Said[];
   named?: Named[];
+  /** The viewer's corrections, put in after the reading. */
+  fix?: Fix;
+  /** Has the game ended, going by `said` alone? */
+  ending?: Ending;
 }
 export interface WatchAnswer extends WatchStep {
+  /** How the game ended, if it has. */
+  end?: End | null;
   met: [string[], string[]];
   /** The position for the engine from each side's view: left's, then right's. Null while there is nothing to judge. */
   boards: [Board, Board] | null;
@@ -668,8 +760,14 @@ export function watch(factory: SetFactory, ask: WatchAsk): WatchAnswer {
   }
   for (const u of out.unknown) u.species = speciesOfName(factory, u.name, ask.script);
   state = out.state;
+  let end: End | null = null;
+  if (ask.ending && state) {
+    const f = finish(state, { factory, script: ask.script, teams: teams(), named: ask.named, said: ask.said, sheets: given.map(g => !g.guessed) as [boolean, boolean] }, ask.ending);
+    if (f) { state = f.state; end = f.end; out = { ...out, state, change: 'end', heard: f.heard }; }
+  }
   if (state) {
-    const order = ([0, 1] as const).map(side => teamOf(state!, teams(), side).map(t => t.species));
+    const order = ([0, 1] as const).map(side => teamOf(state!, teams(), side).map(t => t.species)) as [string[], string[]];
+    if (ask.fix) correct(state, ask.fix, order);
     known = shownBy(state, side => order[side]);
     if (given.some(g => g.guessed)) given = read(known);
   }
@@ -698,9 +796,74 @@ export function watch(factory: SetFactory, ask: WatchAsk): WatchAnswer {
     return { ...b, mons };
   };
   const timerKey = (t: WatchState['timers'][number]) => [t.key, t.side, t.what].join();
-  const story = state.told && state.sides.some(s => s.mons.some(m => m.was)) ? storyOf(factory, ([0, 1] as const).flatMap(side => teamOf(state!, teams(), side).flatMap((x, i) => { const m = state!.sides[side].mons[i]; return m ? [{ side, species: x.species, was: m.was, now: m }] : []; })),
-    state.told, state.timers.filter(t => !(state!.timersWas || []).some(o => timerKey(o) === timerKey(t)))) : null;
-  const over = full.some(b => b.mons.filter(m => m.fainted).length >= Math.min(4, b.mons.length)) || full.some(b => !b.mons.some(m => m.slot != null));
+  const story = state.told && state.sides.some(s => s.mons.some(m => m.was)) ? withGiven(factory, storyOf(factory, ([0, 1] as const).flatMap(side => teamOf(state!, teams(), side).flatMap((x, i) => { const m = state!.sides[side].mons[i]; return m ? [{ side, species: x.species, was: m.was, now: m }] : []; })),
+    state.told, state.timers.filter(t => !(state!.timersWas || []).some(o => timerKey(o) === timerKey(t)))), state.did) : null;
+  const gone = full.map(b => b.mons.filter(m => m.fainted).length >= Math.min(BRING, b.mons.length) || !b.mons.some(m => m.slot != null)), over = !!end || gone.some(Boolean);
+  if (over && !end) end = { won: gone[0] !== gone[1] ? (gone[0] ? 1 : 0) : null, how: 'faints', left: full.map(b => Math.max(0, Math.min(BRING, b.mons.length) - b.mons.filter(m => m.fainted).length)) as [number, number] };
+  if (end && end.won !== null) {
+    // How the loser's last Pokémon went, in the words of the turn's story.
+    const side = 1 - end.won, t = state.told?.filter(t => t.kind === 'faint' && t.who?.side === side).at(-1), name = t && [`${t.who!.species} fainted`, `The ${side ? 'right' : 'left'}’s ${t.who!.species} fainted`];
+    end.last = end.how === 'faints' && name ? story?.clauses.find(c => c.side === side && name.some(n => c.text.startsWith(n)))?.text : undefined;
+  }
   const board = (mine: SideBoard, opp: SideBoard): Board => ({ formatId: ask.format, sheets: 'open', leadTurn: state!.turn === 1 && state!.fromStart, turn: state!.turn, field: fieldBoard(state!), mine: own(mine), opp });
-  return { ...out, teams: species, met, guessed, shown, story, pastes: full.map(b => exportTeam(b.mons.map(m => m.set!))) as [string, string], boards: over ? null : [board(full[0], full[1]), board(full[1], full[0])] };
+  return { ...out, end, teams: species, met, guessed, shown, story, pastes: full.map(b => exportTeam(b.mons.map(m => m.set!))) as [string, string], boards: over ? null : [board(full[0], full[1]), board(full[1], full[0])] };
+}
+
+/** A reading that changed something, as the page keeps it, with the corrections made to it. */
+export interface WatchPast { /** None for the end of a game. */ reading?: Reading; ending?: Ending; said?: Said[]; script: string; fix?: Fix }
+/** A turn that came out of them: by which (`made`), with which others that belong to it, and from what it started. */
+export interface WatchTurn { from: number; made: number; to: number; change: 'turn' | 'game' | 'end'; /** Before its corrections. */ raw: WatchState; base: WatchBase; answer: WatchAnswer; /** For the end of a game: what the next reading goes on from. */ next?: WatchBase }
+export interface WatchBase { state: WatchState | null; met?: [string[], string[]]; teams?: [string[], string[]] }
+
+/** The match over again from some point on, after a correction: which turns there are, and how each stands. */
+export function watchAgain(factory: SetFactory, ask: { format: string; teams: [string, string]; named?: Named[]; base: WatchBase; steps: WatchPast[] }): { turns: WatchTurn[]; end: WatchBase } {
+  const turns: WatchTurn[] = [];
+  let now = ask.base, base = now, from = 0;
+  ask.steps.forEach((s, i) => {
+    if (from === i) base = now;
+    const go = (more: Partial<WatchAsk>) => watch(factory, { format: ask.format, script: s.script, teams: ask.teams, named: ask.named, state: now.state, met: now.met, ...(now.teams ? { was: now.teams } : {}), ...more });
+    let a = go({ reading: s.reading, said: s.said, ending: s.ending });
+    if (a.unknown.length || !a.state) throw new Error(`Nobody on the teams fits “${a.unknown[0]?.name || '?'}” in a later turn.`);
+    const { change, heard, state: raw } = a;
+    if (s.ending) {
+      if (change !== 'end') return;
+      // The next game starts from here, not from the last turn's messages, which are read again with it.
+      now = { ...now, state: { ...now.state!, over: a.state.over } };
+      turns.push({ from, made: i, to: i, change, raw, base, answer: a, next: now });
+      from = i + 1;
+      return;
+    }
+    // It went on after all.
+    if (turns.at(-1)?.change === 'end' && change !== 'game') { const e = turns.pop()!; from = e.from; base = e.base; }
+    now = { state: a.state, met: a.met, teams: a.teams };
+    if (s.fix) { a = { ...go({ fix: s.fix }), change, heard }; now = { state: a.state, met: a.met, teams: a.teams }; }
+    const last = turns.at(-1);
+    if (s.fix?.join || change === 'replacing') return;
+    if (change === 'turn' || change === 'game') turns.push({ from, made: i, to: i, change, raw, base, answer: a });
+    else if (last && !a.state!.replacing && (change === 'conditions' || s.fix)) Object.assign(last, { to: i, answer: { ...a, change: last.change, heard: Math.max(heard || 0, last.answer.heard || 0) } });
+    else return;
+    from = i + 1;
+  });
+  return { turns, end: now };
+}
+
+/** What the viewer can choose from when correcting a turn: each side's Pokémon and the moves they have or may have. */
+export function watchMenu(factory: SetFactory, ask: WatchAsk): { /** No team was given, so it can be anybody. */ open: boolean; mons: { species: string; stone: boolean; moves: { id: string; name: string; aim: 'foe' | 'any' | 'ally' | null }[] }[] }[] {
+  const a = watch(factory, { ...ask, reading: undefined }), dex = factory.dex;
+  if (!a.pastes || !a.shown) return [];
+  return ([0, 1] as const).map(side => {
+    const sets = importTeam(a.pastes![side]);
+    return {
+      open: !ask.teams[a.state!.swapped ? 1 - side : side].trim(),
+      mons: a.shown![side].map((m, i) => {
+        const set = sets.find(x => x.species === m.species), known = a.state!.sides[side].mons[i].known.moves;
+        const usual = a.guessed[side] ? factory.entriesFor(m.species).flatMap(e => e.moves).sort((x, y) => y[1] - x[1]).map(([id]) => toID(id)) : [];
+        const moves = [...new Set([...(set?.moves || []).map(toID), ...known, ...usual])].map(id => dex.moves.get(id)).filter((x: any) => x.exists);
+        return {
+          species: m.species, stone: a.guessed[side] ? megasOf(factory, m.species).length > 0 : isStoneOf(factory, set),
+          moves: moves.map((x: any) => ({ id: x.id, name: x.name, aim: x.target === 'normal' || x.target === 'any' ? 'any' : x.target === 'adjacentFoe' ? 'foe' : x.target === 'adjacentAlly' ? 'ally' : null })),
+        };
+      }),
+    };
+  });
 }

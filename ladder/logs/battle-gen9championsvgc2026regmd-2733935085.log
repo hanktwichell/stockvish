@@ -1,0 +1,197 @@
+|t:|1798139989
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1754
+|player|p2|Opponent|1|1782
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798139996
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798139998
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Staraptor|Close Combat|p2a: Pelipper
+|-resisted|p2a: Pelipper|1
+|-damage|p2a: Pelipper|59/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Pelipper|Hurricane|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|28/162
+|-start|p1a: Staraptor|confusion
+|move|p1b: Rillaboom|Wood Hammer|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-damage|p1b: Rillaboom|180/207|[from] Recoil
+|move|p2b: Golisopod|Leech Life|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|10/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rillaboom|22/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798139998
+|switch|p2a: Basculegion|Basculegion-F, L50, F|100/100
+|turn|2
+|
+|t:|1798140001
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Golisopod|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798140001
+|switch|p1b: Staraptor|Staraptor-Mega, L50, F|28/162
+|turn|3
+|
+|t:|1798140005
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Basculegion|Muddy Water|p1a: Milotic|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|177/202
+|move|p1a: Milotic|Hypnosis|p2a: Basculegion
+|-status|p2a: Basculegion|slp|[from] move: Hypnosis
+|move|p2b: Golisopod|Leech Life|p1a: Milotic
+|-crit|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798140006
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|turn|4
+|
+|t:|1798140008
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|cant|p2a: Basculegion|slp
+|move|p1a: Gholdengo|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100 slp
+|-damage|p1a: Gholdengo|148/164|[from] item: Life Orb
+|move|p2b: Golisopod|Iron Head|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Basculegion|6/100 slp|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|158/164|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798140011
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|cant|p2a: Basculegion|slp
+|move|p1b: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Staraptor|24/162|[from] Recoil
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Gholdengo|164/164|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798140011
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|turn|6
+|
+|t:|1798140013
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Archaludon|Dragon Pulse|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798140015
+|move|p2b: Golisopod|Sucker Punch|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|70/164
+|move|p1b: Staraptor|Close Combat|p2b: Golisopod
+|-damage|p2b: Golisopod|60/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p1a: Gholdengo|Shadow Ball|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|-damage|p1a: Gholdengo|54/164|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798140017
+|move|p2b: Golisopod|Sucker Punch|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p1b: Staraptor|Close Combat|p2b: Golisopod
+|-damage|p2b: Golisopod|19/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798140020
+|move|p1b: Staraptor|Brave Bird|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|-damage|p1b: Staraptor|12/162|[from] Recoil
+|
+|win|StockvishSalamence

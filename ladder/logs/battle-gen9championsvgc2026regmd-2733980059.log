@@ -1,0 +1,238 @@
+|t:|1798147287
+|gametype|doubles
+|player|p1|Opponent|169|1883
+|player|p2|StockvishTyranitar|170|1998
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798147319
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|151/151
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Ninetales|atk|1
+|turn|1
+|
+|t:|1798147334
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Ninetales
+|-damage|p1b: Ninetales|92/100
+|move|p1a: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|70/182
+|-status|p2b: Ceruledge|par
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|115/182 par|[from] item: Sitrus Berry
+|cant|p1b: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798147350
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Ninetales
+|-damage|p1b: Ninetales|33/100
+|-status|p1b: Ninetales|par
+|move|p1b: Ninetales|Aurora Veil|p1b: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798147366
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Raichu
+|-damage|p1a: Raichu|74/100
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|75/151
+|move|p2a: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|37/100
+|move|p1b: Ninetales|Blizzard|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Raichu|32/151
+|-damage|p2b: Ceruledge|94/182 par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798147381
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798147396
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798147410
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Basculegion|Flip Turn|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|t:|1798147411
+|switch|p1b: Heatran|Heatran, L50, M|100/100|[from] Flip Turn
+|move|p1a: Raichu|Zap Cannon|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|none
+|upkeep
+|
+|t:|1798147414
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798147427
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Heatran|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|55/207
+|
+|upkeep
+|turn|7
+|
+|t:|1798147441
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Heatran|Heat Wave|p2b: Kingambit|[spread] 
+|-activate|p2b: Kingambit|move: Protect
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|move|p2a: Ceruledge|Bitter Blade|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|68/100
+|-heal|p2a: Ceruledge|125/182 par|[from] drain|[of] p1a: Basculegion
+|
+|upkeep
+|turn|8
+|
+|t:|1798147456
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Heatran|atk|1
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|142/182
+|move|p1b: Heatran|Heat Wave|p2b: Staraptor|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-damage|p2b: Staraptor|45/182
+|move|p2a: Ceruledge|Bitter Blade|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|36/100
+|-heal|p2a: Ceruledge|157/182 par|[from] drain|[of] p1a: Basculegion
+|
+|upkeep
+|turn|9
+|
+|t:|1798147470
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|37/100
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|61/100
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|move|p1b: Heatran|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-heal|p2a: Ceruledge|182/182 par|[from] drain|[of] p1a: Raichu
+|faint|p1a: Raichu
+|
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798147470
+|switch|p1a: Basculegion|Basculegion, L50, M|36/100
+|switch|p2b: Kingambit|Kingambit, L50, M|55/207
+|turn|10
+|
+|t:|1798147480
+|move|p1a: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|13/207
+|move|p2b: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|23/100
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Heatran|Heat Wave|p2b: Kingambit|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|turn|11
+|
+|t:|1798147485
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798147489
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|5/100
+|move|p1b: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|62/182 par
+|
+|upkeep
+|turn|13
+|
+|t:|1798147491
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|StockvishTyranitar

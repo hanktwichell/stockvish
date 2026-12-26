@@ -1,0 +1,231 @@
+|t:|1798237543
+|gametype|doubles
+|player|p1|Opponent|101|1725
+|player|p2|StockvishMetagross|265|1810
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798237550
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1a: Kangaskhan
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798237555
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2b: Staraptor|Close Combat|p1a: Kangaskhan
+|-supereffective|p1a: Kangaskhan|1
+|-damage|p1a: Kangaskhan|3/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Kangaskhan|Hammer Arm|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Kangaskhan|spe|1
+|faint|p2a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798237556
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|2
+|
+|t:|1798237560
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Kangaskhan|Sucker Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|173/189
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|170/189
+|-hitcount|p2a: Staraptor|2
+|move|p1b: Farigiraf|Psychic Noise|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|98/189
+|-start|p2a: Staraptor|move: Heal Block
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|57/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798237565
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|move|p2b: Ceruledge|Ally Switch||[still]
+|-fail|p2b: Ceruledge
+|move|p1b: Farigiraf|Psychic Noise|p2b: Ceruledge
+|-damage|p2b: Ceruledge|108/150
+|-start|p2b: Ceruledge|move: Heal Block
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|16/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|41/100|[from] item: Sitrus Berry
+|
+|-end|p2a: Staraptor|move: Heal Block
+|upkeep
+|turn|4
+|
+|t:|1798237573
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Sylveon|Hyper Voice|p2a: Staraptor|[spread] 
+|-activate|p2a: Staraptor|move: Protect
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1b: Farigiraf|Psychic Noise|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-end|p2b: Ceruledge|move: Heal Block
+|upkeep
+|turn|5
+|
+|t:|1798237579
+|move|p1a: Sylveon|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|36/189
+|-damage|p2b: Ceruledge|73/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|110/150|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Psychic Noise|p2b: Ceruledge
+|-damage|p2b: Ceruledge|68/150
+|-start|p2b: Ceruledge|move: Heal Block
+|cant|p2b: Ceruledge|move: Heal Block|Bitter Blade
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|4/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798237585
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Staraptor|Brave Bird|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Staraptor|33/189|[from] Recoil
+|move|p1a: Sylveon|Hyper Voice|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Ceruledge|36/150
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-end|p2a: Ceruledge|move: Heal Block
+|upkeep
+|
+|t:|1798237585
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Kangaskhan|Kangaskhan-Mega, L50, F|3/100
+|turn|7
+|
+|t:|1798237591
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Kangaskhan|Sucker Punch||[still]
+|-fail|p1b: Kangaskhan
+|move|p1a: Sylveon|Hyper Voice|p2a: Ceruledge|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Glimmora|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798237597
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p1b: Kangaskhan|Sucker Punch||[still]
+|-fail|p1b: Kangaskhan
+|move|p2b: Glimmora|Sludge Bomb|p1b: Kangaskhan
+|-damage|p1b: Kangaskhan|0 fnt
+|faint|p1b: Kangaskhan
+|move|p1a: Sylveon|Hyper Voice|p2b: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Ceruledge|3/150
+|-damage|p2b: Glimmora|112/160
+|
+|upkeep
+|
+|t:|1798237598
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|9
+|
+|t:|1798237604
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Glimmora|Power Gem|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|move|p1a: Sylveon|Hyper Voice|p2a: Ceruledge|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-resisted|p2b: Glimmora|1
+|-damage|p2b: Glimmora|65/160
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798237608
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2b: Glimmora|Sludge Bomb|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798237612
+|move|p2b: Glimmora|Sludge Bomb|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|26/100
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|-heal|p2a: Ceruledge|30/150|[from] drain|[of] p1a: Sylveon
+|faint|p1a: Sylveon
+|
+|win|StockvishMetagross

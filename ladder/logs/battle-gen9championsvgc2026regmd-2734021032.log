@@ -1,0 +1,176 @@
+|t:|1798154290
+|gametype|doubles
+|player|p1|Opponent|266|1430
+|player|p2|Stockvishy|266|1560
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798154299
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Delphox|Delphox, L50, M|160/160
+|switch|p2b: Farigiraf|Farigiraf, L50, M|226/226
+|turn|1
+|
+|t:|1798154301
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Delphox|Nasty Plot|p2a: Delphox
+|-boost|p2a: Delphox|spa|2
+|move|p1b: Sneasler|Dire Claw|p2a: Delphox
+|-crit|p2a: Delphox
+|-damage|p2a: Delphox|30/160
+|move|p1a: Dragonite|Dragon Pulse|p2a: Delphox
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798154304
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798154306
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Kingambit|Iron Head|p1a: Dragonite
+|-damage|p1a: Dragonite|72/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Farigiraf|Psychic|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|cant|p1a: Dragonite|flinch
+|
+|upkeep
+|turn|3
+|
+|t:|1798154308
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Kingambit|Iron Head|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|move|p2b: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798154310
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798154313
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|46/226
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|102/226|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psychic|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798154316
+|move|p2b: Farigiraf|Helping Hand|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|-damage|p2a: Kingambit|167/207|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798154316
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798154319
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|77/155
+|move|p2a: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|72/100
+|-damage|p2a: Kingambit|147/207|[from] item: Life Orb
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|upkeep
+|turn|7
+|
+|t:|1798154322
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Sneasler|Poison Jab|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798154324
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-damage|p2a: Kingambit|127/207|[from] item: Life Orb
+|
+|upkeep
+|turn|9
+|
+|t:|1798154326
+|move|p1a: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|24/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Kingambit|4/207|[from] item: Life Orb
+|
+|win|Stockvishy

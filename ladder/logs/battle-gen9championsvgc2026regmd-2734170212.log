@@ -1,0 +1,137 @@
+|t:|1798185288
+|gametype|doubles
+|player|p1|Stockvishy|266|1738
+|player|p2|Opponent|1|1575
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798185297
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|157/157
+|switch|p1b: Primarina|Primarina, L50, F|187/187
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798185300
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Basculegion|73/100|[from] Recoil
+|move|p1b: Primarina|Moonblast|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|
+|t:|1798185302
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|turn|2
+|
+|t:|1798185307
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Whimsicott
+|-damage|p2a: Whimsicott|87/100
+|cant|p2a: Whimsicott|flinch
+|move|p2b: Basculegion|Wave Crash|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Basculegion|50/100g|[from] Recoil
+|move|p1b: Primarina|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798185308
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798185313
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Charizard|Scorching Sands|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|94/198
+|move|p1a: Heatran|Heat Wave|p2a: Whimsicott|[spread] p2b
+|-activate|p2a: Whimsicott|move: Protect
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|71/100
+|move|p1b: Primarina|Hyper Voice|p2b: Charizard|[spread] p2b
+|-activate|p2a: Whimsicott|move: Protect
+|-supereffective|p2b: Charizard|1
+|-damage|p2b: Charizard|40/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798185316
+|move|p2a: Whimsicott|Moonblast|p1b: Primarina
+|-damage|p1b: Primarina|129/187
+|move|p2b: Charizard|Scorching Sands|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Primarina|Moonblast|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|17/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Primarina|140/187|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798185320
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Charizard|Weather Ball|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|72/187
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Primarina|83/187|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798185322
+|move|p2a: Whimsicott|Moonblast|p1b: Primarina
+|-damage|p1b: Primarina|41/187
+|move|p2b: Charizard|Weather Ball|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Opponent

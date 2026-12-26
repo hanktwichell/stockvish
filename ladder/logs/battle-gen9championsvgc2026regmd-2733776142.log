@@ -1,0 +1,156 @@
+|t:|1798112343
+|gametype|doubles
+|player|p1|Stockvishy|266|1754
+|player|p2|Opponent|265|1631
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798112388
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Garchomp|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798112406
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|94/100
+|move|p1a: Salamence|Hyper Voice|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|68/100
+|-damage|p2b: Garchomp|70/100
+|move|p2b: Garchomp|Dragon Claw|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|92/172
+|cant|p2a: Kingambit|flinch
+|
+|-heal|p2b: Garchomp|76/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|73/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798112426
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|53/100
+|-damage|p2b: Garchomp|48/100
+|move|p2b: Garchomp|Dragon Claw|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|14/172
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|2/100
+|move|p2a: Kingambit|Iron Head|p1b: Rillaboom
+|-damage|p1b: Rillaboom|77/207
+|
+|-heal|p2b: Garchomp|54/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|89/207|[from] Grassy Terrain
+|-heal|p2a: Kingambit|8/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798112456
+|move|p1b: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Garchomp|Dragon Claw|p1b: Rillaboom
+|-damage|p1b: Rillaboom|31/207
+|
+|-heal|p1b: Rillaboom|43/207|[from] Grassy Terrain
+|-heal|p2b: Garchomp|60/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798112458
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|turn|4
+|
+|t:|1798112487
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Garchomp
+|-damage|p2b: Garchomp|22/100
+|-damage|p1b: Rillaboom|18/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p1a: Salamence|Hyper Voice|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-heal|p1b: Rillaboom|30/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798112488
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798112512
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798112513
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|turn|6
+|
+|t:|1798112519
+|switch|p1b: Excadrill|Excadrill, L50, F|187/187
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798112526
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Stockvishy

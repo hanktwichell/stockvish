@@ -1,0 +1,225 @@
+|t:|1798129180
+|gametype|doubles
+|player|p1|Opponent|102|1597
+|player|p2|StockvishSalamence|1|1743
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798129188
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|1
+|
+|t:|1798129190
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798129194
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|1/137
+|move|p2a: Raichu|Zap Cannon|p1a: Froslass
+|-damage|p1a: Froslass|23/100
+|-status|p1a: Froslass|par
+|move|p2b: Arcanine|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|6/100
+|move|p1a: Froslass|Blizzard|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Arcanine|129/172
+|faint|p2a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798129195
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|turn|3
+|
+|t:|1798129197
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Arcanine|Head Smash|p1a: Froslass|[miss]
+|-miss|p2b: Arcanine|p1a: Froslass
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p1a: Froslass|Shadow Ball|p2b: Arcanine
+|-damage|p2b: Arcanine|44/172
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798129200
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Arcanine|Extreme Speed|p1b: Sneasler
+|-damage|p1b: Sneasler|49/100
+|move|p2a: Gholdengo|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798129200
+|switch|p1a: Kingambit|Kingambit, L50, M|6/100
+|turn|5
+|
+|t:|1798129202
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798129205
+|move|p2b: Arcanine|Extreme Speed|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Arcanine
+|move|p2a: Gholdengo|Make It Rain|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1b: Sneasler
+|-damage|p2a: Gholdengo|132/164|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|
+|t:|1798129205
+|switch|p2b: Staraptor|Staraptor, L50, F|162/162
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798129207
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|140/162
+|cant|p2b: Staraptor|flinch
+|move|p2a: Gholdengo|Shadow Ball|p2b: Staraptor
+|-immune|p2b: Staraptor
+|
+|-heal|p2a: Gholdengo|142/164|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798129210
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p1a: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|80/162
+|-damage|p1a: Rillaboom|90/100|[from] Recoil
+|
+|-heal|p2a: Gholdengo|152/164|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|96/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798129212
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1a: Rillaboom
+|-damage|p1a: Rillaboom|9/100
+|-damage|p2a: Gholdengo|136/164|[from] item: Life Orb
+|move|p1a: Rillaboom|High Horsepower|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|54/164
+|
+|-heal|p2a: Gholdengo|64/164|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|15/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798129215
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|move|p1a: Rillaboom|High Horsepower|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-heal|p2a: Gholdengo|74/164|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|21/100|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798129217
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Gholdengo|Shadow Ball|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-heal|p1a: Rillaboom|27/100|[from] Grassy Terrain
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798129219
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1a: Rillaboom
+|
+|win|StockvishSalamence

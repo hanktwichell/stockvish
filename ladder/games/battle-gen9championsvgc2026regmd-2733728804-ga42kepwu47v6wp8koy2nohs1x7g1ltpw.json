@@ -1,0 +1,412 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733728804-ga42kepwu47v6wp8koy2nohs1x7g1ltpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T08:23:12.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "loss",
+ "turns": 7,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Rain: Mega Golisopod + Mega Raichu-X + Archaludon",
+  "ratingBefore": 1632,
+  "ratingAfter": 1609,
+  "preview": [
+   "Archaludon",
+   "Basculegion",
+   "Farigiraf",
+   "Golisopod",
+   "Pelipper",
+   "Raichu"
+  ],
+  "brought": [
+   "Golisopod",
+   "Pelipper",
+   "Archaludon",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Golisopod",
+   "Pelipper"
+  ],
+  "revealed": [
+   {
+    "species": "Golisopod",
+    "moves": [
+     "Leech Life"
+    ],
+    "item": "Golisopite",
+    "ability": null,
+    "mega": "Golisopod-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Pelipper",
+    "moves": [
+     "Hurricane"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Archaludon",
+    "moves": [
+     "Electro Shot"
+    ],
+    "item": null,
+    "ability": "Stamina",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Protect",
+     "Psychic"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1580,
+  "preview": [
+   "Raichu",
+   "Primarina",
+   "Kingambit",
+   "Talonflame",
+   "Garchomp",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Primarina",
+   "Kingambit",
+   "Raichu"
+  ],
+  "leads": [
+   "Primarina",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Primarina",
+    "moves": [
+     "Hyper Voice",
+     "Moonblast",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Focus Blast",
+     "Protect"
+    ],
+    "item": "Raichunite Y",
+    "ability": "Lightning Rod",
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 10,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4513",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.779",
+    "oppbring {\"mons\":[{\"name\":\"Raichu\",\"lead\":0.556,\"bring\":0.944},{\"name\":\"Primarina\",\"lead\":0.170,\"bring\":0.516},{\"name\":\"Kingambit\",\"lead\":0.312,\"bring\":0.761},{\"name\":\"Talonflame\",\"lead\":0.489,\"bring\":0.618},{\"name\":\"Garchomp\",\"lead\":0.218,\"bring\":0.627},{\"name\":\"Rillaboom\",\"lead\":0.256,\"bring\":0.533}],\"leads\":[{\"lead\":[\"Raichu\",\"Talonflame\"],\"p\":0.183},{\"lead\":[\"Raichu\",\"Kingambit\"],\"p\":0.144},{\"lead\":[\"Raichu\",\"Rillaboom\"],\"p\":0.118},{\"lead\":[\"Talonflame\",\"Garchomp\"],\"p\":0.108},{\"lead\":[\"Kingambit\",\"Talonflame\"],\"p\":0.096}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 4513",
+     "p": 0.429
+    },
+    {
+     "choice": "team 4512",
+     "p": 0.388
+    },
+    {
+     "choice": "team 3412",
+     "p": 0.123
+    },
+    {
+     "choice": "team 3415",
+     "p": 0.059
+    }
+   ],
+   "memory": 9
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 2 mega, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 38746 rows 70 cols 61 dets 4 value 0.719 time 2053 human 0.149"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1 mega, move 4",
+     "p": 0.296
+    },
+    {
+     "choice": "move 3 1 mega, switch 3",
+     "p": 0.218
+    },
+    {
+     "choice": "move 3 2 mega, switch 3",
+     "p": 0.199
+    },
+    {
+     "choice": "move 4 1 mega, switch 3",
+     "p": 0.133
+    },
+    {
+     "choice": "move 3 1 mega, move 4",
+     "p": 0.094
+    },
+    {
+     "choice": "move 3 2 mega, move 2 1",
+     "p": 0.058
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.047",
+    "sims 52445 rows 70 cols 61 dets 4 value 0.700 time 2095 human 0.042"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.366
+    },
+    {
+     "choice": "switch 3, move 2 1",
+     "p": 0.163
+    },
+    {
+     "choice": "move 3 1, move 4",
+     "p": 0.148
+    },
+    {
+     "choice": "move 4 1, move 1 2",
+     "p": 0.125
+    },
+    {
+     "choice": "move 4 1, move 1 1",
+     "p": 0.096
+    },
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.058
+    },
+    {
+     "choice": "move 3 2, move 2 1",
+     "p": 0.029
+    },
+    {
+     "choice": "move 4 1, move 4",
+     "p": 0.014
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 33200 rows 2 cols 1 dets 4 value 0.614 time 2121 human 0.042"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.047",
+    "sims 26840 rows 55 cols 61 dets 4 value 0.715 time 2795 human 0.042"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 0.372
+    },
+    {
+     "choice": "move 1 2, move 1",
+     "p": 0.209
+    },
+    {
+     "choice": "move 3 2, move 3 1",
+     "p": 0.185
+    },
+    {
+     "choice": "move 3 2, move 3 2",
+     "p": 0.125
+    },
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.107
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 1, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.331",
+    "sims 64177 rows 55 cols 39 dets 4 value 0.654 time 2017 human 0.298"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, switch 4",
+     "p": 0.654
+    },
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 0.301
+    },
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.045
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 3 1, move 2",
+   "engine": true,
+   "info": [
+    "belief 0.608",
+    "sims 39494 rows 41 cols 35 dets 4 value 0.325 time 2023 human 0.547"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2",
+     "p": 0.551
+    },
+    {
+     "choice": "move 2 2, move 2",
+     "p": 0.448
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 3 2, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.608",
+    "sims 40565 rows 35 cols 35 dets 4 value 0.274 time 2007 human 0.547"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 3",
+     "p": 0.561
+    },
+    {
+     "choice": "move 4 1, move 1 1",
+     "p": 0.224
+    },
+    {
+     "choice": "move 4 1, move 4 -1",
+     "p": 0.148
+    },
+    {
+     "choice": "move 3 2, move 1 2",
+     "p": 0.067
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "pass, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.963",
+    "sims 175533 rows 3 cols 14 dets 4 value 0.000 time 2004 human 0.867"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

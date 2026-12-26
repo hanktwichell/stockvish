@@ -1,0 +1,209 @@
+|t:|1798185046
+|gametype|doubles
+|player|p1|Opponent|266|1835
+|player|p2|StockvishSalamence|1|1816
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798185054
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798185057
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|95/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|57/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|cant|p1a: Golisopod|flinch
+|
+|-heal|p2a: Kingambit|199/207|[from] Grassy Terrain
+|-heal|p1a: Golisopod|63/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798185060
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Primarina|atk|1
+|move|p2b: Rillaboom|Wood Hammer|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2b: Rillaboom|144/204|[from] Recoil
+|move|p1a: Golisopod|Leech Life|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|63/172
+|-heal|p1a: Golisopod|93/100|[from] drain|[of] p2a: Salamence
+|
+|-heal|p2b: Rillaboom|156/204|[from] Grassy Terrain
+|-heal|p1a: Golisopod|99/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798185060
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798185063
+|switch|p2a: Kingambit|Kingambit, L50, M|199/207
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2b: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|85/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|118/207
+|-damage|p2b: Rillaboom|35/204
+|-damage|p1b: Regidrago|76/100|[from] item: Life Orb
+|
+|-heal|p1b: Regidrago|82/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|47/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|130/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798185066
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|66/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Regidrago|56/100|[from] item: Life Orb
+|
+|-heal|p1b: Regidrago|62/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|142/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798185067
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|5
+|
+|t:|1798185070
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|99/100
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Arcanine|Head Smash|p1a: Golisopod
+|-crit|p1a: Golisopod
+|-damage|p1a: Golisopod|26/100
+|
+|-heal|p1b: Regidrago|68/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|154/207|[from] Grassy Terrain
+|-heal|p1a: Golisopod|32/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798185072
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Arcanine|atk|1
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2a: Kingambit|134/207|[from] item: Life Orb
+|move|p2b: Arcanine|Flare Blitz|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|82/100
+|
+|upkeep
+|
+|t:|1798185073
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|32/100
+|turn|7
+|
+|t:|1798185075
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Arcanine|Flare Blitz|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Incineroar|60/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798185076
+|switch|p2a: Salamence|Salamence, L50, M|63/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|8
+|
+|t:|1798185078
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Incineroar|Protect|p1a: Incineroar
+|-singleturn|p1a: Incineroar|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Incineroar|[spread] p1b
+|-activate|p1a: Incineroar|move: Protect
+|-damage|p1b: Golisopod|1/100
+|move|p2b: Arcanine|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|upkeep
+|turn|9
+|
+|t:|1798185080
+|move|p2a: Salamence|Draco Meteor|p1a: Incineroar
+|-damage|p1a: Incineroar|12/100
+|-unboost|p2a: Salamence|spa|2
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|37/100|[from] item: Sitrus Berry
+|move|p2b: Arcanine|Head Smash|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|StockvishSalamence

@@ -1,0 +1,178 @@
+|t:|1798103085
+|gametype|doubles
+|player|p1|Opponent|265|1606
+|player|p2|Stockvishy|266|1745
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798103128
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Golisopod|Golisopod, L50, M|182/182
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798103152
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|104/224
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|160/224|[from] item: Sitrus Berry
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2b: Golisopod|Iron Head|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|79/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798103171
+|move|p2b: Golisopod|Iron Head|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|58/100
+|move|p2a: Farigiraf|Psychic|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Gholdengo|Shadow Ball|p2b: Golisopod
+|-damage|p2b: Golisopod|17/182
+|-damage|p1b: Gholdengo|49/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798103172
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|3
+|
+|t:|1798103188
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Golisopod|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|4/100
+|move|p2a: Farigiraf|Psychic|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|146/224|[from] Sandstorm
+|upkeep
+|
+|t:|1798103189
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|4
+|
+|t:|1798103203
+|move|p2a: Farigiraf|Helping Hand|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Golisopod|Leech Life|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|-heal|p2b: Golisopod|114/182|[from] drain|[of] p1a: Tyranitar
+|faint|p1a: Tyranitar
+|move|p1b: Excadrill|High Horsepower|p2a: Farigiraf
+|-damage|p2a: Farigiraf|37/224
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|23/224|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798103209
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Golisopod|Leech Life|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|9/224|[from] Sandstorm
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798103216
+|move|p2a: Farigiraf|Helping Hand|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Excadrill|Protect||[still]
+|-fail|p1b: Excadrill
+|move|p2b: Golisopod|Leech Life|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|49/100
+|-heal|p2b: Golisopod|161/182|[from] drain|[of] p1b: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|0 fnt|[from] Sandstorm
+|faint|p2a: Farigiraf
+|upkeep
+|
+|t:|1798103218
+|switch|p2a: Archaludon|Archaludon, L50, M|196/196
+|turn|7
+|
+|t:|1798103224
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Archaludon|Aura Sphere|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2b: Golisopod|Leech Life|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798103229
+|move|p1b: Excadrill|Protect||[still]
+|-fail|p1b: Excadrill
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Archaludon|Dragon Pulse|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|26/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798103234
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Golisopod|Sucker Punch|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|
+|win|Stockvishy

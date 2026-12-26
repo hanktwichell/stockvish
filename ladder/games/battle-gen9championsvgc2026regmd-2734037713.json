@@ -1,0 +1,263 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734037713",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T00:08:30.000Z",
+ "version": "1.5",
+ "arm": "erratic",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734037713",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Floette Goodstuff (Kingambit)",
+  "ratingBefore": 1746,
+  "ratingAfter": 1758,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Sneasler",
+   "Basculegion"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Moonblast",
+     "Dazzling Gleam"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1594,
+  "preview": [
+   "Heatran",
+   "Regidrago",
+   "Rillaboom",
+   "Raichu",
+   "Staraptor",
+   "Primarina"
+  ],
+  "brought": [
+   "Heatran",
+   "Raichu",
+   "Regidrago",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Heatran",
+   "Raichu"
+  ],
+  "revealed": [
+   {
+    "species": "Heatran",
+    "moves": [
+     "Flash Cannon"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Raichu",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=erratic:te=5:op:hb:tp",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1425",
+   "engine": true,
+   "info": [
+    "playouts 9112 value 0.796",
+    "oppbring {\"mons\":[{\"name\":\"Heatran\",\"lead\":0.317,\"bring\":0.663},{\"name\":\"Regidrago\",\"lead\":0.447,\"bring\":0.800},{\"name\":\"Rillaboom\",\"lead\":0.336,\"bring\":0.722},{\"name\":\"Raichu\",\"lead\":0.366,\"bring\":0.583},{\"name\":\"Staraptor\",\"lead\":0.219,\"bring\":0.471},{\"name\":\"Primarina\",\"lead\":0.313,\"bring\":0.761}],\"leads\":[{\"lead\":[\"Regidrago\",\"Raichu\"],\"p\":0.104},{\"lead\":[\"Regidrago\",\"Staraptor\"],\"p\":0.097},{\"lead\":[\"Regidrago\",\"Primarina\"],\"p\":0.093},{\"lead\":[\"Rillaboom\",\"Raichu\"],\"p\":0.089},{\"lead\":[\"Regidrago\",\"Rillaboom\"],\"p\":0.088}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1235",
+     "p": 0.452
+    },
+    {
+     "choice": "team 1245",
+     "p": 0.396
+    },
+    {
+     "choice": "team 1425",
+     "p": 0.151
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2 mega, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 66133 rows 47 cols 70 dets 4 value 0.747 time 2074 human 0.796"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2 mega, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.978",
+    "sims 86674 rows 47 cols 41 dets 4 value 0.929 time 2007 human 0.880"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.996",
+    "sims 88262 rows 34 cols 8 dets 4 value 1.000 time 2002 human 0.897"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 176246 rows 2 cols 1 dets 4 value 1.000 time 2000 human 0.897"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.996",
+    "sims 231504 rows 24 cols 6 dets 4 value 1.000 time 2001 human 0.897"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.487
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.471
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.039
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

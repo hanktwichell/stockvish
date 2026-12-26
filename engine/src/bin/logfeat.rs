@@ -46,6 +46,16 @@ fn main() {
             skipped += 1;
             continue;
         }
+        if vnet && b.sides[0].n > 4 {
+            // the random formats: whole teams, the rows of `vgen` with WHOLE_TEAMS=1
+            let mut x = vec![0f32; vgc::search::vnet::XROW6];
+            vgc::search::vnet::encode_full6(b, enc, &mut x);
+            let y: f32 = if v["winner"].as_i64() == Some(0) { 1.0 } else { 0.0 };
+            out.write_all(&vgc::search::vnet::row_bytes(&[y, v["turn"].as_i64().unwrap_or(0) as f32], a[2].ends_with(".f16"))).unwrap();
+            out.write_all(&vgc::search::vnet::row_bytes(&x, a[2].ends_with(".f16"))).unwrap();
+            rows += 1;
+            continue;
+        }
         if vnet {
             let mut x = [0f32; vgc::search::vnet::XROW];
             vgc::search::vnet::encode_full(b, enc, &mut x);

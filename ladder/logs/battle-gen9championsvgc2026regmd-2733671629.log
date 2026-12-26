@@ -1,0 +1,109 @@
+|t:|1798087225
+|gametype|doubles
+|player|p1|Opponent|lucas|1585
+|player|p2|Stockvishy|266|1526
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Mawile, L50, F|
+|poke|p1|Grapploct, L50, M|
+|poke|p1|Sableye, L50, M|
+|poke|p1|Sinistcha-Masterpiece, L50|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798087234
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha-Masterpiece, L50|100/100
+|switch|p1b: Sableye|Sableye, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Primarina|Primarina, L50, F|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1b: Sableye|atk|1
+|turn|1
+|
+|t:|1798087239
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|move|p1b: Sableye|Fake Out|p2b: Primarina
+|-damage|p2b: Primarina|175/187
+|cant|p2b: Primarina|flinch
+|move|p1a: Sinistcha|Trick Room|p1a: Sinistcha
+|-fieldstart|move: Trick Room|[of] p1a: Sinistcha
+|
+|-heal|p2b: Primarina|186/187|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798087247
+|move|p1b: Sableye|Light Screen|p1b: Sableye
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Heatran|[spread] p2a
+|-miss|p1a: Sinistcha|p2b: Primarina
+|-resisted|p2a: Heatran|2
+|-crit|p2a: Heatran
+|-damage|p2a: Heatran|184/198
+|move|p2a: Heatran|Flash Cannon|p1a: Sinistcha
+|-crit|p1a: Sinistcha
+|-damage|p1a: Sinistcha|37/100
+|
+|-heal|p2b: Primarina|187/187|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798087255
+|move|p1b: Sableye|Encore|p2b: Primarina
+|-start|p2b: Primarina|Encore
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-supereffective|p2b: Primarina|1
+|-damage|p2a: Heatran|175/198
+|-heal|p1a: Sinistcha|40/100|[from] drain|[of] p2a: Heatran
+|-damage|p2b: Primarina|149/187
+|-heal|p1a: Sinistcha|51/100|[from] drain|[of] p2b: Primarina
+|-status|p2b: Primarina|brn
+|move|p2a: Heatran|Flash Cannon|p1a: Sinistcha
+|-damage|p1a: Sinistcha|22/100
+|-unboost|p1a: Sinistcha|spd|1
+|
+|-heal|p2b: Primarina|160/187 brn|[from] item: Leftovers
+|-damage|p2b: Primarina|149/187 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798087267
+|switch|p1b: Grapploct|Grapploct, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Heatran|[spread] p2a
+|-miss|p1a: Sinistcha|p2b: Rillaboom
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|163/198
+|-heal|p1a: Sinistcha|25/100|[from] drain|[of] p2a: Heatran
+|move|p2a: Heatran|Flash Cannon|p1a: Sinistcha
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|
+|-heal|p2a: Heatran|175/198|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

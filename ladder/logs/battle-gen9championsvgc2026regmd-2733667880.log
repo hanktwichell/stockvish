@@ -1,0 +1,188 @@
+|t:|1798086476
+|gametype|doubles
+|player|p1|Stockvishy|266|1583
+|player|p2|Opponent|2|1525
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798086485
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798086487
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Sneasler|Fake Out|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|74/137
+|cant|p1a: Raichu|flinch
+|move|p2a: Froslass|Blizzard|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Heatran|180/198
+|faint|p1a: Raichu
+|move|p1b: Heatran|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|15/100
+|-damage|p2b: Sneasler|49/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798086489
+|switch|p1a: Sneasler|Sneasler, L50, F|157/157
+|turn|2
+|
+|t:|1798086492
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Froslass|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|113/198
+|move|p1b: Heatran|Flash Cannon|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798086493
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|turn|3
+|
+|t:|1798086495
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Dragapult|Psychic Fangs|p1a: Rillaboom
+|-damage|p1a: Rillaboom|130/207
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|55/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|142/207|[from] Grassy Terrain
+|-heal|p1b: Heatran|125/198|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798086498
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Dragapult|Psychic Fangs|p1a: Rillaboom
+|-damage|p1a: Rillaboom|62/207
+|move|p1b: Heatran|Heat Wave|p2a: Dragapult|[spread] 
+|-activate|p2b: Sneasler|move: Protect
+|-miss|p1b: Heatran|p2a: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|61/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|74/207|[from] Grassy Terrain
+|-heal|p1b: Heatran|137/198|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798086500
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|21/100
+|move|p2a: Dragapult|Psychic Fangs|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-weather|none
+|-heal|p2b: Sneasler|27/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|149/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798086501
+|switch|p1a: Sneasler|Sneasler, L50, F|157/157
+|turn|6
+|
+|t:|1798086503
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|8/100
+|move|p2a: Dragapult|Psychic Fangs|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|cant|p2b: Sneasler|flinch
+|move|p1b: Heatran|Heat Wave|p2a: Dragapult|[spread] p2a
+|-miss|p1b: Heatran|p2b: Sneasler
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|72/100
+|-status|p2a: Dragapult|brn
+|
+|-heal|p2a: Dragapult|78/100 brn|[from] Grassy Terrain
+|-heal|p2b: Sneasler|14/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|161/198|[from] Grassy Terrain
+|-damage|p2a: Dragapult|72/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798086505
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Dragapult|Psychic Fangs|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p2a: Dragapult|78/100 brn|[from] Grassy Terrain
+|-heal|p2b: Sneasler|20/100y|[from] Grassy Terrain
+|-heal|p1b: Heatran|173/198|[from] Grassy Terrain
+|-damage|p2a: Dragapult|72/100 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798086507
+|move|p2a: Dragapult|Psychic Fangs|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|156/198
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|win|Opponent

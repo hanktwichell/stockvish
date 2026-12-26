@@ -1,0 +1,126 @@
+|t:|1798156037
+|gametype|doubles
+|player|p1|Opponent|1|1654
+|player|p2|Stockvishy|266|1740
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798156045
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798156047
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Garchomp|Rock Slide|p2b: Regidrago|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-damage|p2b: Regidrago|216/277
+|move|p2b: Regidrago|Dragon Energy|p1b: Garchomp|[spread] p1a,p1b
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Golisopod|20/100y
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|-activate|p1a: Golisopod|ability: Emergency Exit
+|-damage|p2b: Regidrago|189/277|[from] item: Life Orb
+|
+|t:|1798156048
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798156048
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|2
+|
+|t:|1798156050
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p1a: Basculegion|Muddy Water|p2b: Regidrago|[spread] p2a
+|-miss|p1a: Basculegion|p2b: Regidrago
+|-damage|p2a: Indeedee|98/177
+|move|p2b: Regidrago|Draco Meteor|p1b: Pelipper
+|-crit|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Pelipper
+|-damage|p2b: Regidrago|162/277|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798156050
+|switch|p1b: Golisopod|Golisopod, L50, F|20/100y
+|turn|3
+|
+|t:|1798156052
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, F|155/155
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Regidrago|Draco Meteor|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Basculegion|Muddy Water|p2b: Regidrago|[spread] p2b
+|-miss|p1a: Basculegion|p2a: Charizard
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|138/277
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798156055
+|move|p1b: Golisopod|Sucker Punch|p2a: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2a: Charizard|71/155
+|move|p2a: Charizard|Weather Ball|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p2b: Regidrago|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|31/100
+|-unboost|p2b: Regidrago|spa|2
+|-damage|p2b: Regidrago|111/277|[from] item: Life Orb
+|move|p1a: Basculegion|Shadow Ball|p2a: Charizard
+|-damage|p2a: Charizard|14/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798156057
+|move|p2a: Charizard|Heat Wave|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Stockvishy

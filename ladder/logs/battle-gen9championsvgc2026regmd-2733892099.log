@@ -1,0 +1,197 @@
+|t:|1798133141
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1900
+|player|p2|Opponent|266|1801
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Latias, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Lycanroc-Dusk, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Meganium, L50, F|
+|teampreview|4
+|
+|t:|1798133161
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798133183
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|5/100
+|-status|p2a: Kingambit|brn
+|move|p2a: Kingambit|Low Kick|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|91/172
+|
+|-heal|p1a: Arcanine|101/172|[from] Grassy Terrain
+|-heal|p2a: Kingambit|11/100 brn|[from] Grassy Terrain
+|-damage|p2a: Kingambit|5/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798133201
+|switch|p2b: Latias|Latias, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Arcanine|Flare Blitz|p2b: Latias
+|-resisted|p2b: Latias|1
+|-damage|p2b: Latias|65/100
+|
+|-heal|p1a: Arcanine|111/172|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798133214
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|detailschange|p2b: Latias|Latias-Mega, L50, F
+|-mega|p2b: Latias|Latias|Latiasite
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Latias|Tailwind|p2b: Latias
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798133221
+|switch|p2a: Kingambit|Kingambit, L50, F|5/100 brn
+|move|p2b: Latias|Protect|p2b: Latias
+|-singleturn|p2b: Latias|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1b: Gholdengo|Shadow Ball|p2b: Latias
+|-activate|p2b: Latias|move: Protect
+|
+|upkeep
+|
+|t:|1798133221
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798133228
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|111/172
+|move|p2a: Sneasler|Close Combat|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Arcanine
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Latias|Mist Ball|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|119/164
+|-unboost|p1b: Gholdengo|spa|1
+|move|p1b: Gholdengo|Shadow Ball|p2b: Latias
+|-supereffective|p2b: Latias|1
+|-damage|p2b: Latias|10/100
+|-damage|p1b: Gholdengo|103/164|[from] item: Life Orb
+|
+|-heal|p1b: Gholdengo|113/164|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798133228
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Latias|atk|1
+|turn|6
+|
+|t:|1798133234
+|move|p2b: Latias|Protect|p2b: Latias
+|-singleturn|p2b: Latias|Protect
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Sneasler|Rock Tomb|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|101/164
+|-unboost|p1b: Gholdengo|spe|1
+|move|p1b: Gholdengo|Shadow Ball|p2b: Latias
+|-activate|p2b: Latias|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798133240
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|119/162
+|move|p2b: Latias|Draco Meteor|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|-unboost|p2b: Latias|spa|2
+|faint|p1a: Staraptor
+|move|p1b: Gholdengo|Shadow Ball|p2b: Latias
+|-supereffective|p2b: Latias|1
+|-damage|p2b: Latias|0 fnt
+|faint|p2b: Latias
+|-damage|p1b: Gholdengo|85/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798133241
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1798133243
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|109/207
+|-status|p1a: Rillaboom|par
+|
+|-heal|p1b: Gholdengo|95/164|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|121/207 par|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798133245
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|19/207 par
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p1a: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|StockvishSalamence

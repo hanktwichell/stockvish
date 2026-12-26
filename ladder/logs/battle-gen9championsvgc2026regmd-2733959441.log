@@ -1,0 +1,127 @@
+|t:|1798143888
+|gametype|doubles
+|player|p1|Opponent|1|1739
+|player|p2|Stockvishy|266|1696
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798143896
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Delphox|Delphox, L50, F|160/160
+|switch|p2b: Farigiraf|Farigiraf, L50, M|226/226
+|turn|1
+|
+|t:|1798143898
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p1b: Garchomp|Rock Slide|p2b: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|70/160
+|-damage|p2b: Farigiraf|188/226
+|move|p2a: Delphox|Heat Wave|p1b: Garchomp|[spread] p1a
+|-miss|p2a: Delphox|p1b: Garchomp
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|74/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798143901
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Charizard|Weather Ball|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|move|p2a: Delphox|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Charizard|41/100
+|-damage|p1b: Garchomp|64/100
+|move|p1b: Garchomp|Rock Slide|p2b: Farigiraf|[spread] p2a
+|-activate|p2b: Farigiraf|move: Protect
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798143904
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798143906
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Farigiraf|Psychic|p1b: Garchomp
+|-damage|p1b: Garchomp|24/100
+|move|p1b: Garchomp|Rock Slide|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|170/207
+|-damage|p2b: Farigiraf|148/226
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798143906
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|turn|4
+|
+|t:|1798143908
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Glimmora
+|-damage|p1a: Glimmora|31/100
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|-damage|p2a: Kingambit|150/207|[from] item: Life Orb
+|move|p2b: Farigiraf|Psychic|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798143908
+|switch|p1a: Garchomp|Garchomp, L50, F|24/100
+|turn|5
+|
+|t:|1798143910
+|move|p2a: Kingambit|Iron Head|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|-damage|p2a: Kingambit|130/207|[from] item: Life Orb
+|move|p2b: Farigiraf|Psychic|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|Stockvishy

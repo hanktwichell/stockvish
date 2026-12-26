@@ -1,0 +1,182 @@
+|t:|1798161381
+|gametype|doubles
+|player|p1|Opponent|102|1653
+|player|p2|StockvishSalamence|1|1724
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798161388
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798161391
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798161396
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1a: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Sneasler|28/187
+|-damage|p2b: Incineroar|30/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|73/172|[from] item: Sitrus Berry
+|move|p2a: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|36/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1a: Regidrago|42/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|83/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798161397
+|switch|p2a: Gengar|Gengar-Mega, L50, F|135/135
+|turn|3
+|
+|t:|1798161399
+|move|p2b: Incineroar|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|85/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Gengar|[spread] p2a,p2b
+|-crit|p2a: Gengar
+|-damage|p2a: Gengar|45/135
+|-damage|p2b: Incineroar|25/172
+|move|p2a: Gengar|Icy Wind|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Regidrago|3/100
+|-damage|p1b: Rillaboom|58/100
+|-unboost|p1a: Regidrago|spe|1
+|-unboost|p1b: Rillaboom|spe|1
+|cant|p1b: Rillaboom|flinch
+|
+|-heal|p2a: Gengar|53/135|[from] Grassy Terrain
+|-heal|p1a: Regidrago|9/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|35/172|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|64/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798161401
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|move|p2a: Gengar|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Regidrago|Dragon Energy|p2a: Gengar|[spread] p2a,p2b
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Gengar|40/135
+|-damage|p2b: Regidrago|243/275
+|
+|-heal|p2a: Gengar|48/135|[from] Grassy Terrain
+|-heal|p1a: Regidrago|15/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|260/275|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798161402
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|5
+|
+|t:|1798161404
+|move|p2a: Gengar|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|1/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Gengar|[spread] p2a,p2b
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Gengar|29/135
+|-damage|p2b: Regidrago|210/275
+|move|p1b: Primarina|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|30/275
+|move|p2b: Regidrago|Earth Power|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2b: Regidrago|3/275|[from] item: Life Orb
+|
+|-heal|p2a: Gengar|37/135|[from] Grassy Terrain
+|-heal|p1a: Regidrago|21/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|20/275|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798161404
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|6
+|
+|t:|1798161406
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Gengar|Icy Wind|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Heatran|95/100
+|-unboost|p1b: Heatran|spe|1
+|faint|p1a: Regidrago
+|move|p1b: Heatran|Heat Wave|p2b: Regidrago|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|-damage|p1b: Heatran|86/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798161407
+|switch|p2a: Incineroar|Incineroar, L50, F|35/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1b: Heatran|atk|1
+|turn|7
+|
+|t:|1798161410
+|move|p2a: Incineroar|Flare Blitz|p1b: Heatran
+|-start|p1b: Heatran|ability: Flash Fire
+|move|p2b: Regidrago|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|
+|win|StockvishSalamence

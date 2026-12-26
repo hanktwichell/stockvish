@@ -1,0 +1,258 @@
+|t:|1798146521
+|gametype|doubles
+|player|p1|Opponent|169|1796
+|player|p2|StockvishSalamence|1|1794
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798146529
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798146532
+|move|p2a: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|91/100
+|cant|p1a: Rillaboom|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Raichu
+|-damage|p2a: Raichu|1/137
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2a: Raichu|9/137|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|97/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798146535
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Rillaboom|Wood Hammer|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p1a: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798146538
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Staraptor|104/162|[from] Recoil
+|move|p2b: Milotic|Hypnosis|p1b: Salamence
+|-status|p1b: Salamence|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1798146538
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798146541
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|cant|p1b: Salamence|slp
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|cant|p1a: Basculegion|slp
+|
+|upkeep
+|turn|5
+|
+|t:|1798146544
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|45/100 slp
+|-enditem|p1a: Basculegion|Sitrus Berry|[eat]
+|-heal|p1a: Basculegion|70/100 slp|[from] item: Sitrus Berry
+|-damage|p2a: Staraptor|68/162|[from] Recoil
+|move|p2b: Milotic|Muddy Water|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Basculegion|45/100 slp
+|-damage|p1b: Salamence|73/100 slp
+|cant|p1b: Salamence|slp
+|-curestatus|p1a: Basculegion|slp|[msg]
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-heal|p1a: Basculegion|51/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798146544
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|6
+|
+|t:|1798146547
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Milotic|Muddy Water|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|47/100 slp
+|-unboost|p1b: Salamence|accuracy|1
+|-curestatus|p1b: Salamence|slp|[msg]
+|move|p1b: Salamence|Hyper Voice|p2a: Arcanine|[spread] p2b
+|-activate|p2a: Arcanine|move: Protect
+|-damage|p2b: Milotic|159/202
+|
+|-heal|p2b: Milotic|171/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798146550
+|move|p1a: Basculegion|Aqua Jet|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|move|p2a: Arcanine|Flare Blitz|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|13/100
+|move|p2b: Milotic|Muddy Water|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Salamence|23/100
+|-unboost|p1b: Salamence|accuracy|1
+|faint|p1a: Basculegion
+|move|p1b: Salamence|Hyper Voice|p2b: Milotic|[spread] p2a
+|-miss|p1b: Salamence|p2b: Milotic
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|-heal|p2b: Milotic|183/202|[from] item: Leftovers
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798146551
+|switch|p2a: Raichu|Raichu, L50, M|9/137
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|8
+|
+|t:|1798146553
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Raichu|Fake Out|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Milotic|Muddy Water|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Salamence|move: Protect
+|
+|-heal|p2b: Milotic|195/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798146555
+|move|p1b: Salamence|Hyper Voice|p2a: Raichu|[spread] p2a
+|-miss|p1b: Salamence|p2b: Milotic
+|-resisted|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Milotic
+|-damage|p2b: Milotic|125/202
+|move|p2b: Milotic|Muddy Water|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Kingambit|43/100
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|-heal|p2b: Milotic|137/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798146557
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Milotic|Muddy Water|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2b: Milotic|149/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798146559
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|161/202|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798146561
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Milotic
+|-damage|p2b: Milotic|89/202
+|move|p2b: Milotic|Hypnosis|p1a: Kingambit
+|-status|p1a: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|101/202|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798146563
+|cant|p1a: Kingambit|slp
+|move|p2b: Milotic|Hypnosis|p1a: Kingambit
+|-fail|p1a: Kingambit|slp
+|
+|-heal|p2b: Milotic|113/202|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798146566
+|cant|p1a: Kingambit|slp
+|move|p2b: Milotic|Muddy Water|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|StockvishSalamence

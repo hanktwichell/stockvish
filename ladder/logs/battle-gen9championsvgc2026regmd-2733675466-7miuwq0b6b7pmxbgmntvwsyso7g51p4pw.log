@@ -1,0 +1,196 @@
+|t:|1798088022
+|gametype|doubles
+|player|p1|Opponent|265|1599
+|player|p2|Stockvishy|266|1537
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798088037
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798088049
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Tyranitar|Rock Slide|p1b: Garchomp|[spread] p1a,p1b
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Primarina|77/100
+|-damage|p1b: Garchomp|83/100
+|move|p1a: Primarina|Hyper Voice|p2a: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|115/177
+|-damage|p2b: Sneasler|117/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|106/187|[from] Sandstorm
+|-damage|p1a: Primarina|71/100|[from] Sandstorm
+|-heal|p2b: Sneasler|117/187|[from] Grassy Terrain
+|-heal|p1b: Garchomp|89/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|126/177|[from] Grassy Terrain
+|-heal|p1a: Primarina|77/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798088061
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1b: Garchomp
+|-damage|p1b: Garchomp|35/100
+|-damage|p2a: Tyranitar|104/177|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-enditem|p1b: Garchomp|Assault Vest|[from] move: Knock Off|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|106/187|[from] Sandstorm
+|-damage|p1a: Primarina|71/100|[from] Sandstorm
+|-heal|p2b: Sneasler|117/187|[from] Grassy Terrain
+|-heal|p1b: Garchomp|41/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|115/177|[from] Grassy Terrain
+|-heal|p1a: Primarina|77/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798088067
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|16/100
+|-status|p1a: Primarina|par
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Tyranitar|Rock Slide|p1b: Garchomp|[spread] p1a,p1b
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Primarina|0 fnt
+|-damage|p1b: Garchomp|27/100
+|faint|p1a: Primarina
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p1b: Garchomp|33/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|126/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798088079
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|4
+|
+|t:|1798088088
+|move|p2b: Excadrill|Iron Head|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Excadrill|164/187|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p2a: Tyranitar|Knock Off|p1a: Rillaboom
+|-damage|p1a: Rillaboom|40/100
+|-enditem|p1a: Rillaboom|Sitrus Berry|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p1a: Rillaboom|Wood Hammer|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1a: Rillaboom|19/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|14/100|[from] Sandstorm
+|-heal|p2b: Excadrill|175/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|19/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798088092
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|turn|5
+|
+|t:|1798088119
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Excadrill|Rock Slide|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-damage|p1a: Rillaboom|1/100
+|move|p1a: Rillaboom|High Horsepower|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|17/187
+|move|p2a: Rillaboom|Wood Hammer|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|none
+|-heal|p2b: Excadrill|28/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|6/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798088128
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Focus Blast|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1a: Rillaboom|High Horsepower|p2a: Rillaboom|[miss]
+|-miss|p1a: Rillaboom|p2a: Rillaboom
+|move|p2a: Rillaboom|High Horsepower|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|1/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798088135
+|move|p1b: Raichu|Zap Cannon|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|155/207
+|-status|p2a: Rillaboom|par
+|move|p1a: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|128/207 par
+|move|p2a: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|upkeep
+|turn|8
+|
+|t:|1798088139
+|move|p1b: Raichu|Focus Blast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|61/207 par
+|move|p2a: Rillaboom|Grassy Glide|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|win|Stockvishy

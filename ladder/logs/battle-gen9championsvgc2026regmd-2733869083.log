@@ -1,0 +1,126 @@
+|t:|1798129519
+|gametype|doubles
+|player|p1|Opponent|169|1831
+|player|p2|StockvishSalamence|1|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798129527
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Arcanine|atk|1
+|-fail|p1b: Metagross|unboost|[from] ability: Clear Body|[of] p1b: Metagross
+|turn|1
+|
+|t:|1798129529
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Gholdengo|Shadow Ball|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|move|p1a: Arcanine|Flare Blitz|p2a: Staraptor
+|-damage|p2a: Staraptor|93/162
+|
+|upkeep
+|
+|t:|1798129530
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798129532
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Gholdengo|Make It Rain|p1a: Arcanine|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Arcanine|18/100
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|132/164|[from] item: Life Orb
+|move|p1a: Arcanine|Head Smash|p2a: Staraptor
+|-damage|p2a: Staraptor|14/162
+|
+|upkeep
+|turn|3
+|
+|t:|1798129535
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2a: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Gholdengo|Shadow Ball|p1a: Indeedee
+|-immune|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798129536
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|18/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1798129538
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Gholdengo|Shadow Ball|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Indeedee|Expanding Force|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|-damage|p2a: Rillaboom|162/207|[from] Recoil
+|
+|-heal|p2b: Gholdengo|142/164|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|174/207|[from] Grassy Terrain
+|-heal|p1b: Arcanine|24/100|[from] Grassy Terrain
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798129540
+|move|p1b: Arcanine|Flare Blitz|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Rillaboom|Wood Hammer|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-damage|p2a: Rillaboom|160/207|[from] Recoil
+|
+|win|StockvishSalamence

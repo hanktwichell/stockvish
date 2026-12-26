@@ -1,0 +1,204 @@
+|t:|1798093170
+|gametype|doubles
+|player|p1|Opponent|102|1602
+|player|p2|Stockvishy|266|1644
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798093178
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798093181
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|3/173
+|move|p2a: Floette|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|26/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798093183
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Floette|0 fnt
+|-damage|p2b: Kingambit|148/207
+|faint|p2a: Floette
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798093186
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798093188
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Incineroar|135/172
+|-damage|p2b: Kingambit|113/207
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|23/100
+|-damage|p2b: Kingambit|93/207|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798093190
+|move|p1b: Kingambit|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|39/207
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Incineroar|97/172
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|32/100
+|-damage|p2a: Incineroar|51/172|[from] Recoil
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|94/172|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798093191
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1798093193
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|24/172
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Incineroar|2/172|[from] Recoil
+|
+|-weather|none
+|-heal|p1a: Froslass|29/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|12/172|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798093193
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|turn|6
+|
+|t:|1798093195
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|180/204
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Froslass|Shadow Ball|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-heal|p1a: Froslass|36/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|192/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798093197
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|116/204
+|-damage|p1b: Rillaboom|87/100|[from] Recoil
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|47/100
+|-damage|p2b: Rillaboom|89/204|[from] Recoil
+|
+|-heal|p1a: Froslass|42/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|53/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|101/204|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798093199
+|move|p1a: Froslass|Protect||[still]
+|-fail|p1a: Froslass
+|move|p2b: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Rillaboom|Wood Hammer|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|26/204
+|-damage|p1b: Rillaboom|41/100|[from] Recoil
+|
+|-heal|p1b: Rillaboom|47/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|38/204|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798093201
+|move|p1b: Rillaboom|Wood Hammer|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Rillaboom|41/100|[from] Recoil
+|
+|win|Opponent

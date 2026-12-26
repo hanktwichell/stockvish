@@ -1,0 +1,191 @@
+|t:|1798139325
+|gametype|doubles
+|player|p1|Opponent|102|1834
+|player|p2|StockvishTyranitar|170|1845
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798139333
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798139336
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Milotic|Muddy Water|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|19/100
+|move|p1b: Heatran|Heat Wave|p2a: Milotic|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|170/200
+|
+|-heal|p2a: Milotic|182/200|[from] item: Leftovers
+|-heal|p1b: Heatran|25/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798139338
+|move|p1a: Salamence|Hyper Voice|p2a: Milotic|[spread] p2a,p2b
+|-damage|p2a: Milotic|127/200
+|-damage|p2b: Ceruledge|119/182
+|move|p2a: Milotic|Hypnosis|p1a: Salamence|[miss]
+|-miss|p2a: Milotic|p1a: Salamence
+|move|p2b: Ceruledge|Bitter Blade|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|71/100
+|-heal|p2b: Ceruledge|145/182|[from] drain|[of] p1a: Salamence
+|move|p1b: Heatran|Earth Power|p2a: Milotic
+|-damage|p2a: Milotic|71/200
+|
+|-heal|p2a: Milotic|83/200|[from] item: Leftovers
+|-heal|p1b: Heatran|31/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798139341
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Milotic|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-damage|p2b: Ceruledge|82/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|127/182|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|42/100
+|-heal|p2b: Ceruledge|153/182|[from] drain|[of] p1a: Salamence
+|move|p1b: Heatran|Earth Power|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p2a: Milotic|95/200|[from] item: Leftovers
+|-heal|p1b: Heatran|37/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798139343
+|move|p1a: Salamence|Draco Meteor|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Milotic
+|move|p2b: Ceruledge|Bitter Blade|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|14/100
+|-heal|p2b: Ceruledge|178/182|[from] drain|[of] p1a: Salamence
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|50/182
+|
+|-heal|p1b: Heatran|44/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139345
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|5
+|
+|t:|1798139347
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Salamence
+|-crit|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798139349
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798139351
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798139351
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|7
+|
+|t:|1798139353
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|51/100
+|-damage|p2a: Staraptor|157/189|[from] Recoil
+|move|p2b: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Ninetales
+|-resisted|p2b: Ninetales|1
+|-damage|p2b: Ninetales|115/152
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798139356
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|13/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Ninetales|Blizzard|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|StockvishTyranitar

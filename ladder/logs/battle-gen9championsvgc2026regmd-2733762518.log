@@ -1,0 +1,217 @@
+|t:|1798109127
+|gametype|doubles
+|player|p1|Stockvishy|266|1743
+|player|p2|Opponent|169|1708
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798109135
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Swampert|Swampert, L50, F|100/100
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798109148
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Ice Punch|p1b: Dragonite
+|-supereffective|p1b: Dragonite|2
+|-damage|p1b: Dragonite|68/168
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Farigiraf|Psychic|p2a: Swampert
+|-damage|p2a: Swampert|69/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798109161
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Swampert|Ice Punch|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798109174
+|move|p1b: Dragonite|Dragon Pulse|p2a: Swampert
+|-damage|p2a: Swampert|18/100
+|move|p2a: Swampert|Wave Crash|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|-damage|p2a: Swampert|6/100|[from] Recoil
+|move|p1a: Kingambit|Low Kick|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|63/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Kingambit
+|-damage|p1a: Kingambit|62/207
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798109177
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798109189
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798109198
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|turn|5
+|
+|t:|1798109207
+|switch|p1b: Farigiraf|Farigiraf, L50, M|226/226
+|move|p2a: Pelipper|Hurricane|p1b: Farigiraf
+|-damage|p1b: Farigiraf|123/226
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p1a: Kingambit|Low Kick|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|39/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|none
+|upkeep
+|
+|t:|1798109208
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798109216
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Basculegion|atk|1
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Pelipper|Hurricane|p1b: Basculegion|[miss]
+|-miss|p2a: Pelipper|p1b: Basculegion
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-immune|p2b: Staraptor
+|
+|upkeep
+|turn|7
+|
+|t:|1798109225
+|move|p1b: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|77/100
+|move|p1a: Kingambit|Sucker Punch|p2b: Staraptor
+|-damage|p2b: Staraptor|3/100
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-crit|p1a: Kingambit
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p2a: Pelipper|Hurricane|p1b: Basculegion
+|-damage|p1b: Basculegion|95/210
+|
+|upkeep
+|turn|8
+|
+|t:|1798109230
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p2a: Pelipper|Hurricane|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798109233
+|move|p1b: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Pelipper|Hurricane|p1b: Basculegion|[miss]
+|-miss|p2a: Pelipper|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798109234
+|switch|p2b: Archaludon|Archaludon, L50, F|39/100
+|turn|10
+|
+|t:|1798109237
+|move|p2a: Pelipper|Hurricane|p1b: Basculegion|[miss]
+|-miss|p2a: Pelipper|p1b: Basculegion
+|move|p2b: Archaludon|Dragon Pulse|p1b: Basculegion
+|-damage|p1b: Basculegion|20/210
+|move|p1b: Basculegion|Last Respects|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|upkeep
+|turn|11
+|
+|t:|1798109240
+|move|p2a: Pelipper|Hurricane|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Opponent

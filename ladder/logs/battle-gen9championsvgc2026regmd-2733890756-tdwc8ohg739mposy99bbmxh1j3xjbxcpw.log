@@ -1,0 +1,154 @@
+|t:|1798132933
+|gametype|doubles
+|player|p1|Opponent|miku-ground|1724
+|player|p2|Stockvishy|266|1639
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Volcarona, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798132992
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798133022
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Incineroar|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|200/207
+|cant|p2b: Kingambit|flinch
+|move|p2a: Basculegion|Flip Turn|p1b: Raichu
+|-damage|p1b: Raichu|65/100
+|
+|t:|1798133024
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189|[from] Flip Turn
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Raichu|atk|1
+|move|p1b: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798133026
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|2
+|
+|t:|1798133059
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Basculegion|Wave Crash|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2a: Basculegion|131/197|[from] Recoil
+|
+|upkeep
+|
+|t:|1798133064
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798133093
+|switch|p2a: Rillaboom|Rillaboom, L50, F|199/199
+|move|p1a: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|190/207
+|cant|p2b: Kingambit|flinch
+|move|p1b: Raichu|Zap Cannon|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|133/199
+|-status|p2a: Rillaboom|par
+|
+|-heal|p1b: Raichu|71/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|202/207|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|145/199 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798133124
+|switch|p1a: Volcarona|Volcarona, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2a: Rillaboom|Wood Hammer|p1a: Volcarona
+|-resisted|p1a: Volcarona|2
+|-damage|p1a: Volcarona|76/100
+|-damage|p2a: Rillaboom|130/199 par|[from] Recoil
+|
+|-heal|p1a: Volcarona|82/100|[from] Grassy Terrain
+|-heal|p1a: Volcarona|88/100|[from] item: Leftovers
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|142/199 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798133125
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|turn|5
+|
+|t:|1798133152
+|move|p1b: Rillaboom|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|197/207
+|move|p1a: Volcarona|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Kingambit|95/207
+|faint|p2a: Rillaboom
+|cant|p2b: Kingambit|flinch
+|
+|-heal|p1a: Volcarona|94/100|[from] Grassy Terrain
+|-heal|p1a: Volcarona|100/100|[from] item: Leftovers
+|-heal|p2b: Kingambit|107/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798133152
+|switch|p2a: Basculegion|Basculegion, L50, M|131/197
+|turn|6
+|
+|t:|1798133166
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Volcarona|Heat Wave|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

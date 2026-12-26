@@ -16,6 +16,8 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Replay / battle-log import:**
   - Load any turn of a Showdown game onto the board, with inferred sets.
   - Compare the engine's pick with what the player clicked.
+- **Thinking time slider:** from speed to depth like on chess sites, with an answer at once that gets steadier while the engine thinks, and Stop.
+- **Revival Blessing:** the board, both kinds of search and the Showdown player choose whom to bring back, and remember that the move is spent.
 - Browser test of the main flows (`npm run test:ui`).
 - **Benchmark** against top-rated replays (`npm run benchmark`, [BENCHMARKS.md](BENCHMARKS.md)). The first tuning rounds took top-1 agreement from 7.9% to 18.0%.
 - **Second-turn lookahead** for the leading plays, with common random numbers. Top-1 agreement rose to 23.6% and per-Pokémon agreement to 44.9%.
@@ -28,7 +30,8 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Crits toggle** in the damage panel.
 - **Saved teams** in the browser, per regulation.
 - **Share position:** a link that opens a board and both teams in anyone's Stockvish (nothing uploaded).
-- **Compare engines:** the Rust engine and Stockvish's search side by side on one board.
+- **Compare engines:** Salamence, Dragonite and Stockvish's own search side by side on one board.
+- **Stockvish Salamence** as a second engine for Best move, in the browser: one that expects the best reply, where Dragonite plays to people's habits ([DESIGN.md](DESIGN.md#layout-and-ui-conventions), [BENCHMARKS.md](BENCHMARKS.md#salamence-in-the-browser)).
 - **Opponent notes** per opponent team, in the browser, with a **game log** (leads and picks from the board or an imported replay) that team preview learns from: their likely picks lean toward what they did before, most of all after a game they won ([BENCHMARKS.md](BENCHMARKS.md#what-earlier-games-say)).
 - **Next game** of a best-of-three: from a logged game straight to the next preview, with the score and your last pick beside the new ones.
 - **Watch out for:** the TS search names the opponent reply behind each play's worst case.
@@ -55,15 +58,42 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Teams from pictures:** a screenshot of the game's team screen, or a post on X with one, becomes either team, in any of the game's languages, with exact stat points from the Stats tab ([DESIGN.md](DESIGN.md#teams-from-pictures)).
 - **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. The game's messages give stat changes, used-up items and what closed sheets hide. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
 - **Turning points of a watched match:** the turns that moved the bar most, why, and every play of both sides marked Brilliant to Blunder ([DESIGN.md](DESIGN.md#the-story-of-a-match)).
+- **Correcting a misread turn** in place, with the later turns worked out again ([DESIGN.md](DESIGN.md#correcting-a-turn)).
+- **How a watched game ended:** who won, when and with how many left, the last turn's marks, and the score over several games. Where the video doesn't tell, the page asks ([DESIGN.md](DESIGN.md#how-a-game-ended)).
+
+- **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
+- **Fair play:** a tab that compares a player's choices with what strong people and engines do in the same positions, and says how unusual they are. With it, how accurate the best tournament players are, and what a match gives away about stat points ([DESIGN.md](DESIGN.md#fair-play), [BENCHMARKS.md](BENCHMARKS.md#fair-play)).
+- **The opponent's stat points over a best-of-three:** worked out from saved replays and from hits and turn orders added on the board, shown as ranges, and used by the engines for the rest of the set ([DESIGN.md](DESIGN.md#their-stat-points)).
+- **A whole best-of-three from one link:** any of its games, or the match room, brings all of them, to switch between and to save to the notes together ([DESIGN.md](DESIGN.md), "Replay import").
 
 ## Next up
+
+0. **Their stat points, next steps.**
+   - Give the engine two or three likely spreads instead of one, as the fair play check does, and measure whether its moves get better.
+   - Read the hits off a watched match, so the bar learns the points too.
+
+0. **Fair play, next steps.**
+   - People known to have had help. The followers it learned from are simulated.
+   - More strong bots written by others: nine were tested, and only one plays clearly better than people do.
+   - Closed sheets: the guessed sets make honest people look engine-like too often.
+   - Refit it when Dragonite or its model of human play changes: `scripts/fairplay/`.
+   - Somebody who only lets an engine stop their worst blunders (1 turn in 12) rarely shows, even after 20 matches. More matches a player, or a judge closer to the truth, might help.
+   - A curve for the score with the longer upper tail it really has, so that "1 in N" fits high scores too.
+   - Scarlet/Violet would need a stronger judge: the built-in search hardly tells people from engines.
+   - Learn from more games: a season of tournament logs would tell the best players from the rest more surely.
+
+0. **The meta forecast, next steps.**
+   - Score the January 2027 forecast once Atlanta, Sydney, Mérida and Birmingham are played, then refresh weekly with new online events.
+   - Bring in what kind of event it is: Worlds, with its invited field, was the worst forecast.
+   - Rate teams nobody has played yet: join the matchup ratings with the finder's simulated games, and check on later majors whether both together say more than either.
+   - Battle logs of large online tournaments, if enough players' replays are public.
 
 0. **Watching a match, next steps.**
    - Check it on real streams that play, not only stills: how many messages are caught, where the left side's ability banner is, other overlays, cameras over the game, phone recordings.
    - Team sheets in other broadcasts' styles (NAIC and Worlds 2026 look different), and in other languages.
-   - Correct a misread turn in place, without going to the board.
-   - Say how a game ended. The last turn has no screen after it, and the win message names a player, not a side.
-   - Mark plays the engine's search didn't look at (see the `review` op under Web build follow-ups).
+   - Put in a turn the page missed. A misread turn can be corrected or taken out, but not added.
+   - See what broadcasts really show when a game ends. No real picture of it was found, so the page goes by the faints. A result screen that names the winner would settle forfeits too.
+   - Tell who lost when both sides' last Pokémon faint in one turn. The page asks for now.
    - Tune the Brilliant limit on more games: 9 plays in 421 are too few to check it.
 
 1. **Raise benchmark agreement further.** The weight sweeps on the 30-game set have hit a plateau (see [BENCHMARKS.md](BENCHMARKS.md)), so the next gains need new information, not new weights:
@@ -77,7 +107,6 @@ This is a living plan. Move items between sections as they land or get repriorit
 3. **Benchmark on real ladder games.** The repo's `ladder/` now records the engine's live Reg M-D games with full logs. Use those logs (and the Engine's shared 30-game set) as benchmark sets alongside the top-replay set.
 4. **Web build follow-ups.**
    - Rebuild `site/` whenever the engine or usage stats change (usage is baked in at build time).
-   - Rust review grades only plays its search explored (about 4 in 5 turns). The Engine project's planned `review` op (value of a given play) would grade the rest.
 5. **Closed-sheet follow-ups.**
    - Refresh the teams as the regulation moves: the Engine project's `tools/logs/refresh_meta.sh`, then `npx tsx scripts/fetch-teams.ts` and rebuild the site.
    - Collect teams for Reg M-C (its lists are here; its open-sheet ladder battles aren't).

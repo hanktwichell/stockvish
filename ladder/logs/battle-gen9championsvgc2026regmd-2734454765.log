@@ -1,0 +1,142 @@
+|t:|1798243579
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1840
+|player|p2|Opponent|266|1877
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798243586
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798243588
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-supereffective|p1b: Dragonite|1
+|-crit|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2b: Froslass|Blizzard|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798243589
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798243591
+|move|p1b: Sneasler|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|81/100
+|cant|p2a: Regidrago|flinch
+|move|p2b: Froslass|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|30/210
+|move|p1a: Basculegion|Last Respects|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798243592
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798243595
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion|[spread] 
+|-activate|p1a: Basculegion|move: Protect
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798243598
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|56/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Sneasler|11/155
+|faint|p1a: Basculegion
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Sneasler
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798243601
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798243602
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|9/207
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1a: Kingambit|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|83/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798243604
+|switch|p2a: Regidrago|Regidrago, L50|81/100
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|win|Opponent

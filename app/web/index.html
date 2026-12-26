@@ -18,23 +18,25 @@
     <nav class="tabs">
       <button data-tab="finder" class="tab active">Team Finder</button>
       <button data-tab="battle" class="tab">Battle Assistant</button>
+      <button data-tab="meta" class="tab">Meta</button>
       <button data-tab="watch" class="tab">Watch</button>
+      <button data-tab="fair" class="tab">Fair Play</button>
     </nav>
     <div class="settings">
     <label class="field-inline">Regulation
       <select id="format"></select>
     </label>
-    <label class="field-inline" title="Search depth: more simulations take longer and are more accurate">Depth
-      <select id="quality">
-        <option value="fast">Fast</option>
-        <option value="normal" selected>Normal</option>
-        <option value="deep">Deep</option>
-      </select>
-    </label>
-    <label class="field-inline hidden" id="engine-field" title="Which engine answers Best move, team preview and reviews (Champions regulations)">Engine
+    <div class="field-inline think hidden" id="think-field" title="How long the engine thinks about each question">
+      <span aria-hidden="true">Speed</span>
+      <input type="range" id="think" min="0" max="10" step="1" value="4" aria-label="Thinking time, from speed to depth">
+      <span aria-hidden="true">Depth</span>
+      <output id="think-out" for="think">4 s</output>
+    </div>
+    <label class="field-inline hidden" id="engine-field" title="Which engine finds the best move (Champions regulations). Dragonite plays to how people play, and does better against them. Salamence expects the best reply; it beats Dragonite when the two meet on open sheets. Team preview, reviews and grades are Dragonite's with either.">Engine
       <select id="engine">
-        <option value="rust">Dragonite (recommended)</option>
-        <option value="ts">Built-in search (full analysis)</option>
+        <option value="rust">Dragonite</option>
+        <option value="salamence">Salamence</option>
+        <option value="ts">Built-in search</option>
       </select>
     </label>
     <span id="source" class="muted small source"></span>
@@ -62,18 +64,31 @@
           <select id="compare-with" title="Also test a saved team against the same metagame, side by side"></select>
           <button id="beat-team" title="Find teams built to beat the opponent's team in the Battle Assistant (e.g. an event winner you expect to face)">Beat their team</button>
         </div>
+        <div class="row wrap">
+          <label class="field-inline" title="How many teams and games the finder tries: a deeper search takes longer">Search
+            <select id="quality">
+              <option value="fast">Fast</option>
+              <option value="normal" selected>Normal</option>
+              <option value="deep">Deep</option>
+            </select>
+          </label>
+          <span class="hidden" id="against-row"><label class="field-inline">Test against <select id="against"></select></label></span>
+        </div>
         <div id="finder-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
       </div>
       <div id="finder-results"></div>
       <div id="curated"></div>
     </section>
 
+    <!-- META -->
+    <section id="tab-meta" class="tab-panel hidden"><div id="meta"><div class="card"><p class="muted">Loading the forecast…</p></div></div></section>
+
     <!-- BATTLE ASSISTANT -->
     <section id="tab-battle" class="tab-panel hidden">
       <details id="import-card" class="card import">
         <summary><b>Import a replay or battle log</b> <span class="muted small">to fill in the teams and board from any turn of a Showdown game</span></summary>
         <div class="row">
-          <textarea id="replay-source" rows="2" placeholder="Paste a replay link (https://replay.pokemonshowdown.com/…) or a whole battle log (Download → open the .html, or copy the log from the battle's chat)"></textarea>
+          <textarea id="replay-source" rows="2" placeholder="Paste a replay link (any game of a best-of-three brings the others) or a whole battle log (Download → open the .html, or copy the log from the battle's chat)"></textarea>
           <button id="replay-load">Load</button>
         </div>
         <div class="row"><button id="replay-browse" class="small">Browse top-rated games for this regulation</button>
@@ -86,6 +101,7 @@
         <div id="player-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
         <div id="player-box"></div>
         <div id="replay-list"></div>
+        <div id="match-box" aria-live="polite"></div>
         <div id="replay-view"></div>
         <div id="review-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
         <div id="review-box"></div>
@@ -125,6 +141,7 @@
             </div>
             <div id="opp-read" class="read-note small" role="status"></div>
             <div id="opp-team" class="team-strip"></div>
+            <div id="opp-points" class="opp-points"></div>
             <details id="opp-notes-wrap" class="opp-notes hidden"><summary>Notes on this opponent <span id="opp-notes-status" class="muted small"></span></summary>
               <textarea id="opp-notes" rows="4" placeholder="Leads, revealed sets, habits… Kept in this browser and shown again whenever this team comes up (game 2 of a Bo3, the same player later)"></textarea>
               <div id="opp-history"></div>
@@ -157,9 +174,10 @@
         </div>
         <div id="board"></div>
         <details id="report-wrap" class="report" open><summary>Damage &amp; speed <span id="report-status" class="muted small"></span></summary><div id="board-report"></div></details>
+        <details id="points-wrap" class="report hidden"><summary>Their stat points <span id="points-status" class="muted small"></span></summary><div id="points-body"></div></details>
         <div class="row board-actions">
           <button id="best-move" class="primary" title="The engine's best play for this board (shortcut: B)">Find best move</button>
-          <button id="compare-engines" class="hidden" title="Run Stockvish Dragonite and the built-in search on this board, side by side">Compare engines</button>
+          <button id="compare-engines" class="hidden" title="Ask every engine about this board, side by side">Compare engines</button>
           <button id="play-turn" title="Pick your play and their reply, and the simulator plays the turn: the board moves on, and Back undoes it (shortcut: P)">Play a turn ▸</button>
           <button id="board-back" class="hidden" title="Undo the last played turn (shortcut: Z)">◂ Back</button>
           <button id="next-turn" title="Move to the next turn by hand: counts down durations; you update HP and the rest (shortcut: N)">Next turn ▸</button>
@@ -203,10 +221,16 @@
           <p id="watch-heard" class="watch-heard muted small"></p>
           <div id="watch-sides" class="watch-sides"></div>
           <div id="watch-who" class="watch-who hidden"></div>
+          <div id="watch-result" class="watch-result" role="status" tabindex="-1"></div>
+          <div class="row wrap small">
+            <button type="button" class="small" id="watch-correct" disabled>Correct this turn</button>
+            <button type="button" class="small hidden" id="watch-over">Who won?</button>
+            <button type="button" class="small" id="watch-board" disabled>Open this turn on the board</button>
+          </div>
+          <div id="watch-fix"></div>
           <div id="watch-graph"></div>
           <div id="watch-recap" class="watch-recap"></div>
           <div class="row wrap small">
-            <button type="button" class="small" id="watch-board" disabled>Open this turn on the board</button>
             <button type="button" class="small" id="watch-reset">Start over</button>
             <span id="watch-note" class="muted"></span>
           </div>
@@ -223,13 +247,36 @@
         </div>
       </div>
     </section>
+    <!-- FAIR PLAY -->
+    <section id="tab-fair" class="tab-panel hidden">
+      <div class="card">
+        <h2>Was it played by an engine?</h2>
+        <p>Compares each choice with what strong people and engines do in the same position. It can say that somebody’s play is unusual for a person. It can’t say that they cheated, and one match is almost never enough.</p>
+        <label for="fair-source">Replay links, one a line: all games of a match, or of several matches. A match room’s own link stands for all its games</label>
+        <textarea id="fair-source" rows="4" placeholder="https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-…"></textarea>
+        <div class="row wrap">
+          <label class="field-inline">Player <input id="fair-player" class="player-name" placeholder="both, if left empty" autocomplete="off"></label>
+          <label class="field-inline" title="Without links: how many of the player’s latest public best-of-three games to look up">Without links, their latest <select id="fair-count"><option value="10">10 games</option><option value="30" selected>30 games</option><option value="60">60 games</option></select></label>
+          <button id="fair-go" class="primary">Check</button>
+        </div>
+        <div id="fair-progress" class="progress hidden"><div class="bar"></div><span class="label"></span></div>
+        <p class="muted small">Champions Reg M-C and M-D with open team sheets. About a second a turn; the engine thinks on this device, and nothing is saved.</p>
+      </div>
+      <div id="fair-result"></div>
+      <div id="fair-study"><div class="card"><p class="muted">Loading…</p></div></div>
+    </section>
   </main>
 
   <datalist id="species-list"></datalist>
   <script src="team-image.js"></script>
   <script src="picture.js"></script>
   <script src="battle-image.js"></script>
+  <script src="watch-fix.js"></script>
   <script src="watch.js"></script>
+  <script src="meta.js"></script>
+  <script src="points.js"></script>
+  <script src="match.js"></script>
+  <script src="fair.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

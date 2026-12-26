@@ -1,0 +1,138 @@
+|t:|1798213696
+|gametype|doubles
+|player|p1|Opponent|1|1648
+|player|p2|Stockvishy|266|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798213704
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798213709
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|119/224
+|-status|p2a: Farigiraf|par
+|move|p2b: Dragonite|Heat Wave|p1b: Raichu|[spread] p1a,p1b
+|-damage|p1a: Indeedee|70/100
+|-damage|p1b: Raichu|63/100
+|move|p1a: Indeedee|Psyshock|p2a: Farigiraf
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|80/224 par
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|136/224 par|[from] item: Sitrus Berry
+|cant|p2a: Farigiraf|par
+|
+|upkeep
+|turn|2
+|
+|t:|1798213713
+|move|p1b: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|28/224 par
+|move|p2b: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Indeedee|Psyshock|p2a: Farigiraf
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798213716
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798213719
+|move|p1b: Sneasler|Rock Slide|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Basculegion|153/210
+|-damage|p2b: Dragonite|135/168
+|cant|p2b: Dragonite|flinch
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|3/100
+|-unboost|p1b: Sneasler|def|1
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|upkeep
+|turn|4
+|
+|t:|1798213722
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Indeedee|Psyshock|p2b: Dragonite
+|-damage|p2b: Dragonite|83/168
+|move|p2a: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|14/100
+|-damage|p2a: Basculegion|118/210|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p2b: Dragonite|Heat Wave|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798213724
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798213728
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798213728
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798213730
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Stockvishy

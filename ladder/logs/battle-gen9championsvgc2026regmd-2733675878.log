@@ -1,0 +1,167 @@
+|t:|1798088099
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1919
+|player|p2|Opponent|1|1855
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798088114
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798088120
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|85/100
+|cant|p2b: Staraptor|flinch
+|move|p2a: Ninetales|Aurora Veil|p2a: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|43/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798088131
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Ninetales|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798088143
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|cant|p1b: Sneasler|slp
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|81/155 slp
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|176/210
+|-damage|p1b: Sneasler|15/155 slp
+|-status|p1a: Basculegion|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798088159
+|cant|p1b: Sneasler|slp
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Sneasler
+|move|p2a: Ninetales|Freeze-Dry|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|56/210 frz
+|-curestatus|p1a: Basculegion|frz|[msg]
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|22/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798088161
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|5
+|
+|t:|1798088171
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|110/224
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|166/224|[from] item: Sitrus Berry
+|move|p2a: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|178/207
+|-damage|p1b: Farigiraf|111/224
+|-status|p1a: Kingambit|frz
+|-status|p1b: Farigiraf|frz
+|cant|p1b: Farigiraf|frz
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798088185
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Farigiraf
+|move|p2a: Ninetales|Freeze-Dry|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|133/207 frz
+|cant|p1a: Kingambit|frz
+|
+|upkeep
+|
+|t:|1798088185
+|switch|p1b: Basculegion|Basculegion, L50, M|56/210
+|turn|7
+|
+|t:|1798088191
+|move|p1b: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|15/100
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p2a: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Opponent

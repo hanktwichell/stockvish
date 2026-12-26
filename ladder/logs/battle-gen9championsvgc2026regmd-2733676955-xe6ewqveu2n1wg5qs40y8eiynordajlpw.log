@@ -1,0 +1,194 @@
+|t:|1798088325
+|gametype|doubles
+|player|p1|Opponent|aromalady|1670
+|player|p2|Stockvishy|266|1601
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Altaria, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798088397
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|switch|p2a: Gengar|Gengar, L50, F|137/137
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Volcarona|atk|1
+|turn|1
+|
+|t:|1798088437
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2b: Incineroar|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|96/100
+|move|p2a: Gengar|Sludge Bomb|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|65/100
+|-status|p1b: Basculegion|psn
+|cant|p1a: Kingambit|flinch
+|
+|-damage|p1b: Basculegion|52/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798088457
+|switch|p2a: Politoed|Politoed, L50, F|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|move|p1b: Basculegion|Wave Crash|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|118/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Basculegion|39/100 psn|[from] Recoil
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Archaludon
+|-damage|p2b: Archaludon|21/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1a: Kingambit|86/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|33/197|[from] item: Leftovers
+|-damage|p1b: Basculegion|27/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798088497
+|move|p1b: Basculegion|Wave Crash|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|-damage|p1b: Basculegion|21/100 psn|[from] Recoil
+|move|p2a: Politoed|Weather Ball|p1a: Kingambit
+|-damage|p1a: Kingambit|42/100
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Basculegion|9/100 psn|[from] psn
+|upkeep
+|
+|t:|1798088499
+|switch|p2b: Gengar|Gengar-Mega, L50, F|137/137
+|turn|4
+|
+|t:|1798088508
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|-damage|p1a: Kingambit|32/100|[from] item: Life Orb
+|move|p1b: Basculegion|Wave Crash|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Basculegion|0 fnt|[from] psn
+|faint|p1b: Basculegion
+|upkeep
+|
+|t:|1798088527
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Volcarona|atk|1
+|turn|5
+|
+|t:|1798088530
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Gengar|Sludge Bomb|p1b: Volcarona
+|-activate|p1b: Volcarona|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798088551
+|move|p1b: Volcarona|Rage Powder|p1b: Volcarona
+|-singleturn|p1b: Volcarona|move: Rage Powder
+|move|p2b: Gengar|Sludge Bomb|p1b: Volcarona
+|-damage|p1b: Volcarona|43/100
+|-status|p1b: Volcarona|psn
+|move|p2a: Incineroar|Flare Blitz|p1b: Volcarona
+|-damage|p1b: Volcarona|14/100 psn
+|-damage|p2a: Incineroar|184/202|[from] Recoil
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|48/202
+|-damage|p1a: Kingambit|22/100|[from] item: Life Orb
+|
+|-weather|none
+|-damage|p1b: Volcarona|2/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798088573
+|move|p1b: Volcarona|Rage Powder|p1b: Volcarona
+|-singleturn|p1b: Volcarona|move: Rage Powder
+|move|p1a: Kingambit|Sucker Punch|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|-damage|p1a: Kingambit|13/100|[from] item: Life Orb
+|move|p2a: Incineroar|Flare Blitz|p1b: Volcarona
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|-damage|p2a: Incineroar|46/202|[from] Recoil
+|
+|upkeep
+|
+|t:|1798088577
+|switch|p1b: Altaria|Altaria, L50, M|100/100
+|-ability|p1b: Altaria|Cloud Nine
+|turn|8
+|
+|t:|1798088580
+|detailschange|p1b: Altaria|Altaria-Mega, L50, M
+|-mega|p1b: Altaria|Altaria|Altarianite
+|move|p2a: Incineroar|Protect|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Protect
+|move|p1b: Altaria|Hyper Voice|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798088585
+|move|p1b: Altaria|Hyper Voice|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

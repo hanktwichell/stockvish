@@ -1,0 +1,112 @@
+|t:|1798093393
+|gametype|doubles
+|player|p1|Opponent|1|1673
+|player|p2|Stockvishy|266|1583
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798093402
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798093405
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-enditem|p1a: Pelipper|Focus Sash
+|-damage|p1a: Pelipper|1/100
+|-status|p1a: Pelipper|par
+|move|p2b: Arcanine|Flare Blitz|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798093405
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798093407
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|83/172
+|move|p1a: Basculegion|Flip Turn|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|t:|1798093407
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100|[from] Flip Turn
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2a: Raichu|Zap Cannon|p1b: Golisopod
+|-damage|p1b: Golisopod|34/100
+|-status|p1b: Golisopod|par
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798093409
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798093412
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|-damage|p2b: Rillaboom|149/207|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|161/207|[from] Grassy Terrain
+|-heal|p1b: Golisopod|40/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798093412
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798093414
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Raichu|Zap Cannon|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|Stockvishy

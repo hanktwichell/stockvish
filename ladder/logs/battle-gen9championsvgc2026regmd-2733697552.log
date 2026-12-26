@@ -1,0 +1,164 @@
+|t:|1798092836
+|gametype|doubles
+|player|p1|Stockvishy|266|1686
+|player|p2|Opponent|1|1589
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798092845
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798092847
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|1/137
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|6/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798092850
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Arcanine|Extreme Speed|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Arcanine|[spread] p1a,p1b
+|-supereffective|p1b: Arcanine|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Arcanine|110/202
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798092853
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|turn|3
+|
+|t:|1798092855
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|move|p2a: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Arcanine
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|
+|t:|1798092856
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798092859
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2b: Archaludon|Dragon Pulse|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798092861
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Annihilape|Drain Punch|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|upkeep
+|
+|t:|1798092862
+|switch|p2b: Kingambit|Kingambit, L50, M|6/100
+|turn|6
+|
+|t:|1798092864
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|164/187
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|turn|7
+|
+|t:|1798092866
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|143/187
+|move|p1a: Annihilape|Rage Fist|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798092866
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798092868
+|move|p2a: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-crit|p1a: Annihilape
+|-damage|p1a: Annihilape|69/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|115/187|[from] item: Sitrus Berry
+|move|p2b: Basculegion|Last Respects|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|win|Opponent

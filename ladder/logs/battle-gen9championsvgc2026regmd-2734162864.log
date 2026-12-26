@@ -1,0 +1,160 @@
+|t:|1798183250
+|gametype|doubles
+|player|p1|Stockvishy|266|1729
+|player|p2|Opponent|102|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798183258
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798183261
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Flip Turn|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Basculegion|116/195
+|-damage|p1b: Pelipper|88/166
+|move|p1b: Pelipper|Hurricane|p2a: Salamence
+|-damage|p2a: Salamence|57/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798183263
+|move|p1a: Basculegion|Flip Turn|p2b: Sneasler
+|-damage|p2b: Sneasler|25/100
+|
+|t:|1798183265
+|switch|p1a: Golisopod|Golisopod, L50, M|182/182|[from] Flip Turn
+|move|p2a: Salamence|Hyper Voice|p1b: Pelipper|[spread] p1a,p1b
+|-supereffective|p1a: Golisopod|1
+|-damage|p1a: Golisopod|48/182
+|-damage|p1b: Pelipper|15/166
+|-activate|p1a: Golisopod|ability: Emergency Exit
+|
+|t:|1798183267
+|switch|p1a: Basculegion|Basculegion, L50, M|116/195
+|move|p2b: Sneasler|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Pelipper|Hurricane|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798183268
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798183271
+|move|p1b: Pelipper|Helping Hand|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Helping Hand|[of] p1b: Pelipper
+|move|p1a: Basculegion|Wave Crash|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|-damage|p1a: Basculegion|82/195|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798183273
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p1a: Archaludon|Archaludon, L50, M|196/196
+|turn|4
+|
+|t:|1798183276
+|switch|p1b: Golisopod|Golisopod, L50, M|48/182
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Heatran|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|108/196
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798183278
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|move|p1b: Golisopod|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|68/100
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Heatran|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|26/196
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Heatran|75/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798183281
+|move|p1b: Golisopod|Sucker Punch|p2a: Heatran
+|-crit|p2a: Heatran
+|-damage|p2a: Heatran|22/100
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|Stockvishy

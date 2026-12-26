@@ -1,0 +1,256 @@
+|t:|1798172172
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1807
+|player|p2|Opponent|102|1715
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798172180
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|184/184
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798172184
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|35/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|33/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798172187
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798172187
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798172190
+|move|p2b: Rillaboom|Fake Out|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|169/184
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|cant|p1a: Glimmora|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|64/100
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|70/100|[from] Grassy Terrain
+|-heal|p1a: Glimmora|180/184|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798172192
+|move|p1b: Kingambit|Sucker Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|41/100
+|move|p2b: Rillaboom|High Horsepower|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|46/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798172194
+|switch|p1a: Staraptor|Staraptor, L50, M|182/182
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|turn|5
+|
+|t:|1798172197
+|switch|p2b: Froslass|Froslass-Mega, L50, F|33/100
+|-status|p2b: Froslass|tox
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798172197
+|switch|p2b: Rillaboom|Rillaboom, L50, M|46/100
+|-status|p2b: Rillaboom|tox
+|turn|6
+|
+|t:|1798172199
+|move|p1a: Staraptor|Protect||[still]
+|-fail|p1a: Staraptor
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|157/182
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-heal|p2b: Rillaboom|52/100 tox|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|46/100 tox|[from] psn
+|upkeep
+|
+|t:|1798172200
+|switch|p1a: Ceruledge|Ceruledge, L50, F|182/182
+|turn|7
+|
+|t:|1798172203
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Rillaboom|High Horsepower|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|36/182
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|81/182|[from] item: Sitrus Berry
+|
+|-heal|p2b: Rillaboom|52/100 tox|[from] Grassy Terrain
+|-heal|p1b: Ceruledge|92/182|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|41/100 tox|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798172205
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798172208
+|move|p1b: Ceruledge|Protect||[still]
+|-fail|p1b: Ceruledge
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|79/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798172210
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|71/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|49/100
+|
+|upkeep
+|turn|11
+|
+|t:|1798172213
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798172215
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|40/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|20/100y
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|upkeep
+|turn|13
+|
+|t:|1798172217
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1798172219
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishTyranitar

@@ -1,0 +1,191 @@
+|t:|1798137505
+|gametype|doubles
+|player|p1|Stockvishy|266|1761
+|player|p2|Opponent|102|1868
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798137513
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798137516
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|63/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798137518
+|switch|p1b: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p1b: Gardevoir|Intimidate|Trace|[from] ability: Trace|[of] p2a: Salamence
+|-ability|p1b: Gardevoir|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Salamence|Hyper Voice|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|100/154
+|-damage|p1b: Gardevoir|113/171
+|move|p2b: Sneasler|Dire Claw|p1a: Indeedee
+|-damage|p1a: Indeedee|12/154
+|-damage|p2b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|
+|upkeep
+|turn|3
+|
+|t:|1798137520
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Gardevoir|Expanding Force|p2a: Salamence|[spread] 
+|-activate|p2a: Salamence|move: Protect
+|-immune|p2b: Kingambit
+|
+|upkeep
+|turn|4
+|
+|t:|1798137523
+|switch|p2a: Sneasler|Sneasler, L50, M|83/100
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|move|p1a: Incineroar|Throat Chop|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|50/100g
+|-start|p2a: Sneasler|Throat Chop|[silent]
+|
+|upkeep
+|turn|5
+|
+|t:|1798137526
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gardevoir
+|-damage|p1b: Gardevoir|2/171
+|move|p1b: Gardevoir|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Kingambit|50/100g
+|faint|p2a: Sneasler
+|move|p1a: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1a: Incineroar|137/172|[from] Recoil
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798137527
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Salamence|Salamence-Mega, L50, M|63/100
+|turn|6
+|
+|t:|1798137529
+|move|p2a: Basculegion|Wave Crash|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2a: Basculegion|77/100|[from] Recoil
+|move|p2b: Salamence|Hyper Voice|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|upkeep
+|
+|t:|1798137532
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Indeedee|Indeedee-F, L50, F|12/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|7
+|
+|t:|1798137534
+|move|p1a: Sneasler|Fake Out|p2b: Salamence
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2b: Salamence|54/100
+|move|p2a: Basculegion|Wave Crash|p1a: Sneasler
+|-damage|p1a: Sneasler|45/187
+|-damage|p2a: Basculegion|53/100|[from] Recoil
+|cant|p2b: Salamence|flinch
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|8
+|
+|t:|1798137536
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Sneasler|[spread] 
+|-activate|p1a: Sneasler|move: Protect
+|-activate|p1b: Indeedee|move: Protect
+|move|p2a: Basculegion|Wave Crash|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798137538
+|move|p1b: Indeedee|Helping Hand|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|15/100
+|-status|p2a: Basculegion|slp
+|move|p2b: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1a: Sneasler
+|faint|p1b: Indeedee
+|
+|win|Opponent

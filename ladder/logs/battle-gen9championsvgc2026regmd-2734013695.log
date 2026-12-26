@@ -1,0 +1,169 @@
+|t:|1798152985
+|gametype|doubles
+|player|p1|Opponent|1|1676
+|player|p2|Stockvishy|266|1655
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798152993
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798152996
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1b: Indeedee
+|-damage|p1b: Indeedee|58/100
+|move|p1a: Armarouge|Expanding Force|p2a: Kingambit|[spread] p2b
+|-immune|p2a: Kingambit
+|-damage|p2b: Raichu|40/167
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798152999
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Raichu|atk|1
+|move|p2b: Raichu|Zap Cannon|p1b: Raichu
+|-ability|p1b: Raichu|Lightning Rod|boost
+|-boost|p1b: Raichu|spa|1
+|move|p1a: Armarouge|Armor Cannon|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798153001
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798153003
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Focus Blast|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|44/202
+|move|p2b: Basculegion|Last Respects|p1b: Raichu
+|-damage|p1b: Raichu|7/100
+|move|p1a: Armarouge|Armor Cannon|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|2/202
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|move|p2a: Incineroar|Snarl|p1a: Armarouge|[spread] p1a,p1b
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|43/100
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p1a: Armarouge|spa|1
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798153004
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798153006
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Basculegion|Last Respects|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/195
+|
+|upkeep
+|
+|t:|1798153006
+|switch|p1a: Indeedee|Indeedee-F, L50, F|58/100
+|turn|5
+|
+|t:|1798153009
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|-damage|p2a: Kingambit|153/207|[from] item: Life Orb
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798153011
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|79/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|turn|7
+|
+|t:|1798153013
+|move|p2b: Basculegion|Last Respects|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|56/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|107/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|12/100
+|-damage|p2a: Kingambit|87/207|[from] item: Life Orb
+|
+|upkeep
+|turn|8
+|
+|t:|1798153015
+|switch|p2a: Incineroar|Incineroar, L50, M|2/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Stockvishy

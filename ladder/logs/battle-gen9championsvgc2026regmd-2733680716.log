@@ -1,0 +1,299 @@
+|t:|1798089145
+|gametype|doubles
+|player|p1|Stockvishy|266|1658
+|player|p2|Opponent|#smogonxnpa2025draftee|1658
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Infernape, L50, F|
+|poke|p2|Sableye, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Absol, L50, F|
+|teampreview|4
+|
+|t:|1798089163
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2a: Glimmora|Glimmora, L50, M|100/100
+|switch|p2b: Sableye|Sableye, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Sableye|atk|1
+|turn|1
+|
+|t:|1798089171
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sableye|Reflect|p2b: Sableye
+|-sidestart|p2: Opponent|Reflect
+|move|p1a: Staraptor|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|58/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Stockvishy|move: Toxic Spikes
+|move|p1b: Arcanine|Flare Blitz|p2b: Sableye
+|-damage|p2b: Sableye|43/100
+|move|p2a: Glimmora|Mortal Spin|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Staraptor|158/162
+|-damage|p1b: Arcanine|169/172
+|-status|p1a: Staraptor|psn
+|-status|p1b: Arcanine|psn
+|
+|-damage|p1a: Staraptor|138/162 psn|[from] psn
+|-damage|p1b: Arcanine|148/172 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798089187
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|move|p2b: Sableye|Light Screen|p2b: Sableye
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|71/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p1b: Arcanine|Flare Blitz|p2a: Dondozo
+|-resisted|p2a: Dondozo|1
+|-damage|p2a: Dondozo|58/100
+|
+|-heal|p2a: Dondozo|65/100|[from] item: Leftovers
+|-damage|p1a: Staraptor|118/162 psn|[from] psn
+|-damage|p1b: Arcanine|127/172 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798089198
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|50/100y
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Dondozo|Order Up|p1a: Staraptor
+|-damage|p1a: Staraptor|51/162 psn
+|-boost|p2a: Dondozo|atk|1
+|move|p1b: Arcanine|Head Smash|p2a: Dondozo
+|-damage|p2a: Dondozo|31/100
+|
+|-heal|p2a: Dondozo|37/100|[from] item: Leftovers
+|-damage|p1a: Staraptor|31/162 psn|[from] psn
+|-damage|p1b: Arcanine|106/172 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798089213
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-heal|p2a: Dondozo|43/100|[from] item: Leftovers
+|-damage|p1a: Staraptor|11/162 psn|[from] psn
+|-damage|p1b: Arcanine|85/172 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798089220
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-status|p1b: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Staraptor|Close Combat|p2a: Dondozo
+|-damage|p2a: Dondozo|28/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Dondozo|Bulldoze|p1b: Rillaboom|[spread] p1b
+|-immune|p1a: Staraptor
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|193/207 psn
+|-unboost|p1b: Rillaboom|spe|1
+|
+|-heal|p2a: Dondozo|34/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|40/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|205/207 psn|[from] Grassy Terrain
+|-damage|p1a: Staraptor|0 fnt|[from] psn
+|faint|p1a: Staraptor
+|-damage|p1b: Rillaboom|180/207 psn|[from] psn
+|upkeep
+|
+|t:|1798089223
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|85/172 psn
+|turn|6
+|
+|t:|1798089229
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p1a: Arcanine|95/172 psn|[from] Grassy Terrain
+|-heal|p2a: Dondozo|47/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|53/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|192/207 psn|[from] Grassy Terrain
+|-damage|p1a: Arcanine|74/172 psn|[from] psn
+|-damage|p1b: Rillaboom|167/207 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798089237
+|move|p1a: Arcanine|Head Smash|p2a: Dondozo
+|-damage|p2a: Dondozo|36/100
+|move|p2a: Dondozo|Bulldoze|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Arcanine|2
+|-resisted|p1b: Rillaboom|1
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Rillaboom|152/207 psn
+|-unboost|p1b: Rillaboom|spe|1
+|faint|p1a: Arcanine
+|move|p1b: Rillaboom|Wood Hammer|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|-damage|p1b: Rillaboom|123/207 psn|[from] Recoil
+|
+|-heal|p1b: Rillaboom|135/207 psn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|110/207 psn|[from] psn
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798089243
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Sableye|Sableye, L50, M|43/100
+|-status|p1a: Milotic|psn
+|turn|8
+|
+|t:|1798089254
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p2a: Sableye|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|97/207 psn
+|move|p2b: Tatsugiri|Substitute|p2b: Tatsugiri
+|-start|p2b: Tatsugiri|Substitute
+|-damage|p2b: Tatsugiri|75/100
+|move|p1a: Milotic|Hypnosis|p2a: Sableye|[miss]
+|-miss|p1a: Milotic|p2a: Sableye
+|cant|p1b: Rillaboom|flinch
+|
+|-heal|p2b: Tatsugiri|80/100|[from] Grassy Terrain
+|-heal|p2a: Sableye|49/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|109/207 psn|[from] Grassy Terrain
+|-damage|p1a: Milotic|177/202 psn|[from] psn
+|-damage|p1b: Rillaboom|84/207 psn|[from] psn
+|-sideend|p2: Opponent|Reflect
+|upkeep
+|turn|9
+|
+|t:|1798089260
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p2a: Sableye|Reflect|p2a: Sableye
+|-sidestart|p2: Opponent|Reflect
+|move|p1a: Milotic|Hypnosis|p2a: Sableye
+|-status|p2a: Sableye|slp|[from] move: Hypnosis
+|move|p1b: Rillaboom|High Horsepower|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|
+|-heal|p2b: Tatsugiri|86/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|189/202 psn|[from] Grassy Terrain
+|-heal|p1a: Milotic|201/202 psn|[from] item: Leftovers
+|-heal|p2a: Sableye|55/100 slp|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|96/207 psn|[from] Grassy Terrain
+|-damage|p1a: Milotic|176/202 psn|[from] psn
+|-damage|p1b: Rillaboom|71/207 psn|[from] psn
+|-sideend|p2: Opponent|move: Light Screen
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798089266
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|cant|p2a: Sableye|slp
+|move|p2b: Tatsugiri|Draco Meteor|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-unboost|p2b: Tatsugiri|spa|2
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Milotic|188/202 psn|[from] item: Leftovers
+|-damage|p1a: Milotic|163/202 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798089270
+|cant|p2a: Sableye|slp
+|move|p2b: Tatsugiri|Draco Meteor|p1a: Milotic
+|-damage|p1a: Milotic|118/202 psn
+|-unboost|p2b: Tatsugiri|spa|2
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-heal|p1a: Milotic|130/202 psn|[from] item: Leftovers
+|-damage|p1a: Milotic|105/202 psn|[from] psn
+|upkeep
+|turn|12
+|
+|t:|1798089277
+|-curestatus|p2a: Sableye|slp|[msg]
+|move|p2a: Sableye|Light Screen|p2a: Sableye
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p2b: Tatsugiri|Draco Meteor|p1a: Milotic|[miss]
+|-miss|p2b: Tatsugiri|p1a: Milotic
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-heal|p1a: Milotic|117/202 psn|[from] item: Leftovers
+|-damage|p1a: Milotic|92/202 psn|[from] psn
+|upkeep
+|turn|13
+|
+|t:|1798089282
+|switch|p2a: Glimmora|Glimmora, L50, M|58/100
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Tatsugiri|Draco Meteor|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-heal|p1a: Milotic|104/202 psn|[from] item: Leftovers
+|-damage|p1a: Milotic|79/202 psn|[from] psn
+|upkeep
+|turn|14
+|
+|t:|1798089287
+|move|p2b: Tatsugiri|Draco Meteor|p1a: Milotic
+|-damage|p1a: Milotic|52/202 psn
+|-unboost|p2b: Tatsugiri|spa|2
+|move|p2a: Glimmora|Venoshock|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|win|Opponent

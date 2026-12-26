@@ -12,7 +12,7 @@ import TEXT from '../data/battle-text.json' with { type: 'json' };
 
 export type Stat = 'atk' | 'def' | 'spa' | 'spd' | 'spe' | 'accuracy' | 'evasion';
 export type Effect = 'taunt' | 'encore' | 'substitute' | 'leechseed' | 'yawn' | 'disable' | 'saltcure' | 'confusion';
-type Kind = 'none' | 'move' | 'in' | 'out' | 'faint' | 'mega' | 'fail' | 'boost' | 'clear' | 'clearall' | 'copy' | 'invert' | 'maxatk' | 'item' | 'itemof' | 'gets' | 'steal' | 'on' | 'off' | 'perish' | 'perishall' | 'protect' | 'ability' | 'crit' | 'miss' | 'hit' | 'cant' | 'hurt';
+type Kind = 'none' | 'move' | 'in' | 'out' | 'faint' | 'mega' | 'fail' | 'boost' | 'clear' | 'clearall' | 'copy' | 'invert' | 'maxatk' | 'item' | 'itemof' | 'gets' | 'steal' | 'on' | 'off' | 'perish' | 'perishall' | 'protect' | 'ability' | 'crit' | 'miss' | 'hit' | 'cant' | 'hurt' | 'end';
 /** One message. `text` by language: {P} is the Pokémon it's about, {Q} another, {S} stats, {M} a move, {I} an item, {N} a number, {T} a player, {X} anything. */
 export interface Rule { kind: Kind; /** boost: by how much. */ n?: number; item?: string; /** The item is used up. */ uses?: boolean; effect?: Effect; /** cant: what keeps it from moving. */ why?: string; text: Record<string, string[]> }
 export interface TextFile { langs: Record<string, { ours: string[]; theirs: string[]; stats: Record<string, string[]> }>; rules: Rule[] }
@@ -20,7 +20,7 @@ export interface TextFile { langs: Record<string, { ours: string[]; theirs: stri
 /** A line as the page read it. `at`: an ability's banner on that side; otherwise the message at the bottom. `gap`: nothing was written just before. */
 export interface Said { text: string; at?: 'left' | 'right'; gap?: boolean }
 export interface Who { side: 0 | 1; i: number }
-export interface Happened { kind: Kind; who?: Who; other?: Who; n?: number; stats?: Stat[]; move?: string; item?: string; ability?: string; uses?: boolean; effect?: Effect; why?: string; /** Its side isn't written, and both have one. */ unsure?: boolean }
+export interface Happened { kind: Kind; who?: Who; other?: Who; n?: number; stats?: Stat[]; move?: string; item?: string; ability?: string; uses?: boolean; effect?: Effect; why?: string; /** The player's name, as read. */ trainer?: string; /** Its side isn't written, and both have one. */ unsure?: boolean }
 /** A Pokémon that may be named: every way its name can be written, ready to compare. */
 export interface Named { side: 0 | 1; i: number; species: string; names: string[]; /** The moves on its sheet, if that's known. */ moves?: string[] }
 
@@ -218,6 +218,7 @@ function fitted(factory: SetFactory, lang: Lang, line: string, who: ReturnType<t
         const got = sheet.score > any.score - 0.15 ? sheet : any;
         h.move = got.id; score = got.score; ok &&= score > (rule.kind === 'move' ? 0.6 : 0.5);
       } else if (slot === 'I') { const got = bare(read).map(r => closest(r, named('items', lang))).reduce((a, b) => (b.score > a.score ? b : a)); h.item = got.id; score = got.score; ok &&= score > 0.65; }
+      else if (slot === 'T') { if (rule.kind === 'in' || rule.kind === 'out' || rule.kind === 'end') h.trainer = read; }
       else if (slot === 'N') h.n = Number(/\d/.exec(read)?.[0]) || undefined;
       total += read.length; good += score * read.length;
     }
@@ -301,6 +302,7 @@ export function readLine(factory: SetFactory, script: string, said: Said, mons: 
  * What the lines say, in order, with several readings of one message counted once: it's caught half written, or read
  * twice. Two that differ by a word ("Sp. Atk fell!", "Sp. Def fell!") are two messages.
  */
+const told = (h: Happened) => JSON.stringify({ ...h, trainer: undefined });
 export function readLines(factory: SetFactory, script: string, said: Said[], mons: Named[]): Happened[] {
   const out: { at?: string; line: string; h: Happened | null }[] = [];
   for (const s of said) {
@@ -309,7 +311,7 @@ export function readLines(factory: SetFactory, script: string, said: Said[], mon
     if (last && !s.gap) {
       const n = Math.min(last.line.length, line.length), start = n > 2 ? likeness(last.line.slice(0, n), line.slice(0, n)) : 0;
       // The same, or the one before with more of it written.
-      if (last.h && h && JSON.stringify(last.h) === JSON.stringify(h)) continue;
+      if (last.h && h && told(last.h) === told(h)) continue;
       if (start > 0.8 && last.line.length < line.length * 0.9) { last.line = line; if (h) last.h = h; continue; }
       if (start > 0.8 && !h) continue;
       if (start > 0.8 && !last.h) { last.line = line; last.h = h; continue; }

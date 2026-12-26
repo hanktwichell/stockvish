@@ -1,0 +1,151 @@
+|t:|1798165390
+|gametype|doubles
+|player|p1|Opponent|101|1709
+|player|p2|StockvishSalamence|1|1624
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798165406
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|1
+|
+|t:|1798165438
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Psychic Terrain
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|5/100
+|move|p1a: Primarina|Moonblast|p2a: Indeedee
+|-damage|p2a: Indeedee|82/154
+|
+|-heal|p1a: Primarina|11/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798165471
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Close Combat|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|31/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Primarina|Hyper Voice|p2b: Sneasler
+|-damage|p2b: Sneasler|88/187
+|
+|-heal|p1a: Primarina|17/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798165472
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1798165505
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|77/275
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2a: Regidrago|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Regidrago|50/275|[from] item: Life Orb
+|
+|-heal|p1a: Primarina|23/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798165537
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798165570
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Primarina
+|move|p1b: Basculegion|Flip Turn|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|t:|1798165571
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100|[from] Flip Turn
+|
+|upkeep
+|
+|t:|1798165573
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|5
+|
+|t:|1798165607
+|move|p1a: Basculegion|Wave Crash|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1a: Basculegion|91/100|[from] Recoil
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Incineroar|104/172|[from] Recoil
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798165609
+|move|p1a: Basculegion|Wave Crash|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1a: Basculegion|74/100|[from] Recoil
+|
+|win|Opponent

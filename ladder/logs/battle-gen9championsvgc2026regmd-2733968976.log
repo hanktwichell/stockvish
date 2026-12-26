@@ -1,0 +1,144 @@
+|t:|1798145460
+|gametype|doubles
+|player|p1|Opponent|2|1692
+|player|p2|Stockvishy|266|1669
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798145469
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-ability|p2a: Gardevoir|Good as Gold|Trace|[from] ability: Trace|[of] p1b: Gholdengo
+|turn|1
+|
+|t:|1798145475
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|move|p1a: Whimsicott|Moonblast|p2b: Indeedee
+|-crit|p2b: Indeedee
+|-damage|p2b: Indeedee|85/154
+|move|p1b: Gholdengo|Make It Rain|p2b: Indeedee|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|101/172
+|-damage|p2b: Indeedee|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798145478
+|switch|p2b: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2b: Gardevoir|Prankster|Trace|[from] ability: Trace|[of] p1a: Whimsicott
+|turn|2
+|
+|t:|1798145484
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Whimsicott|Moonblast|p2b: Gardevoir
+|-damage|p2b: Gardevoir|117/171
+|move|p1b: Gholdengo|Make It Rain|p2b: Gardevoir|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-supereffective|p2b: Gardevoir|1
+|-damage|p2a: Incineroar|63/172
+|-damage|p2b: Gardevoir|3/171
+|-unboost|p1b: Gholdengo|spa|2
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|106/172|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Throat Chop|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|10/100
+|-start|p1b: Gholdengo|Throat Chop|[silent]
+|move|p2b: Gardevoir|Trick Room|p2b: Gardevoir
+|-fieldstart|move: Trick Room|[of] p2b: Gardevoir
+|
+|upkeep
+|turn|3
+|
+|t:|1798145490
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Gardevoir|Expanding Force|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p2a: Incineroar|Flare Blitz|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|
+|t:|1798145491
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1798145497
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Gardevoir|Expanding Force|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|move|p2a: Incineroar|Throat Chop|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798145498
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798145504
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Gardevoir|Expanding Force|p1a: Regidrago|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-damage|p1b: Charizard|28/100
+|move|p2a: Incineroar|Flare Blitz|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|-damage|p2a: Incineroar|91/172|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798145510
+|move|p2b: Gardevoir|Hyper Voice|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvishy

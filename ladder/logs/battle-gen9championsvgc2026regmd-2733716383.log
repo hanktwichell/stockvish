@@ -1,0 +1,126 @@
+|t:|1798097386
+|gametype|doubles
+|player|p1|Opponent|266|1575
+|player|p2|Stockvishy|266|1604
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798097394
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|1
+|
+|t:|1798097400
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Floette
+|-damage|p1b: Floette|7/100
+|-damage|p2b: Basculegion|143/197|[from] Recoil
+|move|p2a: Froslass|Blizzard|p1a: Heatran|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798097406
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798097419
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Basculegion|88/197|[from] Recoil
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798097426
+|switch|p2b: Rillaboom|Rillaboom, L50, M|199/199
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798097439
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|171/199
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Froslass|Blizzard|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Rillaboom|50/100g
+|-damage|p1b: Basculegion|79/100
+|move|p1b: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Basculegion|85/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|56/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798097439
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798097445
+|move|p2b: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|143/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|62/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|155/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798097451
+|move|p2a: Froslass|Blizzard|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

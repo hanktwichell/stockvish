@@ -367,6 +367,66 @@ impl Player for QuickPlayer {
     }
 }
 
+/// Dragonite's greedy style in miniature (spec `lite[:W[:SAMPLES]]`), for the many games of a spread search: one turn ahead, our
+/// choices (`reduced_candidates`) against what the human model expects of them (weight W, default 0.9, their choices of 3%
+/// or more, six at most) and against the worst of those (the rest); only the best eight against their likeliest
+/// choice meet the others. Each pair is simulated SAMPLES times (default 1) and valued by the evaluation.
+pub struct LitePlayer {
+    pub rng: Xoshiro,
+    pub human: f32,
+    pub samples: u32,
+}
+
+impl Player for LitePlayer {
+    fn name(&self) -> String {
+        format!("lite{}", self.samples)
+    }
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        human_preview_pick(b, side, &mut self.rng, false).unwrap_or_else(|| super::preview::heuristic_preview(b, side, &mut self.rng))
+    }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        if b.request != RequestKind::Move {
+            return super::replacement_for(b, side, &mut self.rng);
+        }
+        let mine = super::reduced_candidates(b, side);
+        if mine.len() == 1 {
+            return mine[0];
+        }
+        let theirs = b.legal_choices(1 - side, false);
+        let q = super::human::model().expect("data/human_policy.json").joint_probs(b, 1 - side, &theirs);
+        let mut likely: Vec<(usize, f32)> = q.iter().copied().enumerate().filter(|x| x.1 >= 0.03).collect();
+        likely.sort_by(|a, b| b.1.total_cmp(&a.1));
+        likely.truncate(6);
+        if likely.is_empty() {
+            likely.push(((0..q.len()).max_by(|&a, &b| q[a].total_cmp(&q[b])).unwrap_or(0), 1.0));
+        }
+        let seed = self.rng.next_u64();
+        // the same dice for each of our choices against one of theirs
+        let pay = |i: usize, j: usize| super::value_pair(b, side, mine[i], theirs[j], self.samples, seed ^ (j as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
+        // everything against their likeliest choice, then the best against the others too
+        let mut first: Vec<(f32, usize)> = (0..mine.len()).map(|i| (pay(i, likely[0].0), i)).collect();
+        first.sort_by(|a, b| b.0.total_cmp(&a.0));
+        let z: f32 = likely.iter().map(|x| x.1).sum();
+        let mut best = (f32::MIN, first[0].1);
+        for &(v0, i) in first.iter().take(8) {
+            let (mut mean, mut worst) = (likely[0].1 / z * v0, v0);
+            for &(j, p) in &likely[1..] {
+                let v = pay(i, j);
+                mean += p / z * v;
+                worst = worst.min(v);
+            }
+            let v = self.human * mean + (1.0 - self.human) * worst;
+            if v > best.0 {
+                best = (v, i);
+            }
+        }
+        mine[best.1]
+    }
+    fn rng(&mut self) -> &mut Xoshiro {
+        &mut self.rng
+    }
+}
+
 pub struct SearchPlayer {
     /// Use the hand-made evaluation even when learned weights are loaded.
     pub heuristic: bool,
@@ -635,6 +695,11 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
         "mbp" => Box::new(super::baselines::MaxBasePowerPlayer { rng }),
         "sh" => Box::new(super::baselines::SimpleHeuristicsPlayer { rng }),
         "quick" => Box::new(QuickPlayer { rng, samples: parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(1) }),
+        "lite" => Box::new(LitePlayer {
+            rng,
+            human: parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(0.9),
+            samples: parts.get(2).and_then(|s| s.parse().ok()).unwrap_or(1),
+        }),
         "human" => Box::new(HumanPlayer { rng, greedy_pick: parts.contains(&"max"), old: parts.contains(&"old") }),
         "greedyrp" => Box::new(GreedyRandomPreview(GreedyPlayer { rng })),
         "mcts" => {

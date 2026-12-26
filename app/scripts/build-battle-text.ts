@@ -75,6 +75,9 @@ for (const k of ['superEffective', 'resisted', 'extremelyEffective', 'mostlyInef
 for (const why of ['par', 'slp', 'frz', 'flinch', 'recharge']) add(`default/${why}/cant`, 'cant', { why });
 for (const k of ['brn', 'psn', 'sandstorm', 'recoil', 'confusion']) add(`default/${k}/damage`, 'hurt');
 add(D + 'damageFromPartialTrapping', 'hurt');
+// The end of a game.
+add(D + 'winBattle', 'end');
+add(D + 'forfeit', 'end', { why: 'forfeit' });
 // Messages that change nothing here, so that they aren't taken for the ones they resemble.
 const known = new Set(rules.map(r => r.from));
 const quiet = (from: string) => { if (!known.has(from)) add(from, 'none'); };
@@ -93,7 +96,8 @@ const KANA: [RegExp, string][] = [[/上が/g, 'あが'], [/下が/g, 'さが'], 
 const kana = (s: string) => KANA.reduce((a, [re, to]) => a.replace(re, to), s);
 
 /** Seen on the screen, and not in those files. */
-const MORE: Record<string, Partial<Record<Lang, string[]>>> = { 'default/default/healFromEffect': { en: ['{P} restored its health using its {I}!'] }, 'default/default/mega': { en: ["{P}'s {I} is reacting to {T}'s Omni Ring!", "{P}'s {I} is reacting to {T}'s Key Stone!"] } };
+const MORE: Record<string, Partial<Record<Lang, string[]>>> = { 'default/default/healFromEffect': { en: ['{P} restored its health using its {I}!'] }, // Only its English wording is known.
+  'default/default/forfeit': { en: ['The battle has ended due to a forfeit.'] }, 'default/default/mega': { en: ["{P}'s {I} is reacting to {T}'s Omni Ring!", "{P}'s {I} is reacting to {T}'s Key Stone!"] } };
 
 const get = (lang: Lang, from: string): string | null => {
   const [f, id, key] = from.split('/'), x = texts[lang][f]?.[id]?.[key];
@@ -112,7 +116,7 @@ for (const { from, rule } of rules) {
   const text: Record<string, string[]> = {};
   for (const lang of langs) {
     const x = get(lang, from);
-    if (!x) continue;
+    if (!x) { if (MORE[from]?.[lang]) text[lang] = MORE[from][lang]!; continue; }
     const t = simple(x), all = lang === 'ja' ? [...new Set([t, kana(t)])] : [t];
     // Nothing but names: that fits anything.
     if (!all[0].replace(/\{\w\}|[^\p{L}]/gu, '')) continue;

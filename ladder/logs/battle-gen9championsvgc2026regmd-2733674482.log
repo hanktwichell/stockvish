@@ -1,0 +1,187 @@
+|t:|1798087816
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1889
+|player|p2|Opponent|1|1842
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798087828
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798087835
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|85/100
+|cant|p2b: Staraptor|flinch
+|move|p2a: Ninetales|Aurora Veil|p2a: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Kingambit|Iron Head|p2b: Staraptor
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798087841
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1798087849
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|42/100
+|move|p2a: Ninetales|Hypnosis|p1a: Kingambit
+|-status|p1a: Kingambit|slp|[from] move: Hypnosis
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|cant|p1a: Kingambit|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|48/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798087851
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|turn|3
+|
+|t:|1798087865
+|move|p2a: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|174/207 slp
+|-damage|p1b: Farigiraf|164/224
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Rillaboom|21/100|[from] Recoil
+|-curestatus|p1a: Kingambit|slp|[msg]
+|move|p1a: Kingambit|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Kingambit|186/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798087866
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798087874
+|move|p2a: Ninetales|Hypnosis|p1a: Kingambit
+|-status|p1a: Kingambit|slp|[from] move: Hypnosis
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/210
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|cant|p1a: Kingambit|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|14/210|[from] Grassy Terrain
+|-heal|p1a: Kingambit|198/207 slp|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798087885
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|cant|p1a: Kingambit|slp
+|move|p2a: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|168/207 slp
+|
+|-weather|none
+|-heal|p2b: Basculegion|12/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|27/210|[from] Grassy Terrain
+|-heal|p1a: Kingambit|180/207 slp|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798087891
+|move|p1b: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|2/100
+|move|p2a: Ninetales|Blizzard|p1a: Kingambit|[spread] 
+|-miss|p2a: Ninetales|p1a: Kingambit
+|-miss|p2a: Ninetales|p1b: Basculegion
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|88/207 slp
+|-curestatus|p1a: Kingambit|slp|[msg]
+|move|p1a: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-heal|p2b: Basculegion|8/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|40/210|[from] Grassy Terrain
+|-heal|p1a: Kingambit|100/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798087900
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Kingambit|Iron Head|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798087910
+|move|p2b: Basculegion|Aqua Jet|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|6/210
+|move|p1b: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Stockvish Bot

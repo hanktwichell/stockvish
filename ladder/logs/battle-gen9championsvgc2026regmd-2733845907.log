@@ -1,0 +1,198 @@
+|t:|1798125748
+|gametype|doubles
+|player|p1|Opponent|169|1660
+|player|p2|StockvishSalamence|1|1728
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798125756
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798125758
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|24/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|137/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|94/100|[from] Sandstorm
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798125761
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Tyranitar|move: Protect
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|88/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798125762
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798125764
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Low Kick|p2a: Gholdengo
+|-immune|p2a: Gholdengo
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|82/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798125765
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1798125767
+|switch|p2b: Tyranitar|Tyranitar, L50, M|137/177
+|move|p1a: Salamence|Hyper Voice|p2b: Tyranitar|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Gholdengo|145/183
+|-damage|p2b: Tyranitar|113/177
+|move|p1b: Heatran|Heat Wave|p2b: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Gholdengo|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Gholdengo|1/183
+|-damage|p2b: Tyranitar|89/177
+|move|p2a: Gholdengo|Shadow Ball|p1a: Salamence
+|-damage|p1a: Salamence|9/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|3/100|[from] Sandstorm
+|-heal|p2b: Tyranitar|100/177|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|12/183|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798125769
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1b: Heatran|Heat Wave|p2a: Gholdengo|[spread] p2a
+|-activate|p2b: Tyranitar|move: Protect
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-weather|none
+|-heal|p2b: Tyranitar|111/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798125770
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|turn|6
+|
+|t:|1798125772
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Heatran|Flash Cannon|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2b: Tyranitar|122/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|207/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798125772
+|switch|p1a: Salamence|Salamence-Mega, L50, F|3/100
+|turn|7
+|
+|t:|1798125775
+|move|p2a: Rillaboom|Grassy Glide|p1a: Salamence
+|-resisted|p1a: Salamence|2
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2b: Tyranitar|Knock Off|p1b: Heatran
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|11/100
+|-enditem|p1b: Heatran|Shuca Berry|[from] move: Knock Off|[of] p2b: Tyranitar
+|move|p1b: Heatran|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Rillaboom|91/207
+|-damage|p2b: Tyranitar|101/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Rillaboom|79/207|[from] Sandstorm
+|-heal|p2b: Tyranitar|112/177|[from] Grassy Terrain
+|-heal|p1b: Heatran|17/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|91/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798125777
+|move|p2b: Tyranitar|Knock Off|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|StockvishSalamence

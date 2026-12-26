@@ -1,0 +1,148 @@
+|t:|1798088440
+|gametype|doubles
+|player|p1|Opponent|1|1454
+|player|p2|Stockvishy|266|1543
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798088449
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Regieleki|atk|1
+|turn|1
+|
+|t:|1798088453
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Regieleki
+|-activate|p2b: Regieleki|move: Protect
+|move|p2a: Froslass|Blizzard|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-crit|p1a: Incineroar
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Incineroar|76/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Incineroar|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798088454
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798088458
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Regieleki|Volt Switch|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|move|p1a: Incineroar|Flare Blitz|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|51/147
+|-damage|p1a: Incineroar|66/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|60/147|[from] Grassy Terrain
+|-heal|p1a: Incineroar|72/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798088463
+|move|p2b: Regieleki|Volt Switch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|4/100
+|
+|t:|1798088466
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185|[from] Volt Switch
+|move|p2a: Froslass|Blizzard|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Incineroar|54/100
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Incineroar|Flare Blitz|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1a: Incineroar|44/100|[from] Recoil
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|69/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Incineroar|75/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798088468
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Regieleki|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|4
+|
+|t:|1798088472
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Regieleki|Thunderbolt|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|12/100
+|-damage|p2b: Garchomp|167/185|[from] item: Life Orb
+|move|p1a: Incineroar|Flare Blitz|p2a: Regieleki
+|-damage|p2a: Regieleki|61/157
+|-damage|p1a: Incineroar|0 fnt|[from] Recoil
+|faint|p1a: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Regieleki|70/157|[from] Grassy Terrain
+|-heal|p2b: Garchomp|178/185|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798088475
+|move|p2a: Regieleki|Thunderbolt|p1b: Salamence
+|-damage|p1b: Salamence|52/100
+|-status|p1b: Salamence|par
+|move|p2b: Garchomp|Dragon Claw|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|-damage|p2b: Garchomp|160/185|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,163 @@
+|t:|1798240822
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1654
+|player|p2|Opponent|102|1590
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798240829
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798240835
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|move|p2a: Sneasler|Gunk Shot|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|78/150
+|-status|p1b: Ceruledge|psn
+|move|p2b: Whimsicott|Moonblast|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|51/150 psn
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|88/150 psn|[from] item: Sitrus Berry
+|move|p1a: Glimmora|Sludge Bomb|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|2
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|
+|-damage|p1b: Ceruledge|70/150 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798240842
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-damage|p1b: Ceruledge|52/150 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798240849
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p2a: Sneasler|Gunk Shot|p1a: Staraptor
+|-damage|p1a: Staraptor|99/189
+|move|p1a: Staraptor|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|50/100g
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|
+|-damage|p1b: Ceruledge|34/150 psn|[from] psn
+|upkeep
+|
+|t:|1798240852
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|turn|4
+|
+|t:|1798240856
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Sneasler|Gunk Shot|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2b: Garchomp|Rock Slide|p1a: Staraptor|[spread] 
+|-activate|p1a: Staraptor|move: Protect
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-damage|p1b: Ceruledge|16/150 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798240859
+|move|p2a: Sneasler|Gunk Shot|p1a: Staraptor|[miss]
+|-miss|p2a: Sneasler|p1a: Staraptor
+|move|p2b: Garchomp|Dragon Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|50/189
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|-heal|p1b: Ceruledge|56/150 psn|[from] drain|[of] p2a: Sneasler
+|faint|p2a: Sneasler
+|
+|-damage|p1b: Ceruledge|38/150 psn|[from] psn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798240862
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|6
+|
+|t:|1798240866
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|15/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Garchomp|Dragon Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|13/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798240868
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Ninetales|Blizzard|p2b: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Garchomp|2
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Garchomp
+|
+|win|StockvishMetagross

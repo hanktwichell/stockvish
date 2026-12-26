@@ -6,12 +6,18 @@ Dragonite v1.5 has the rating it performs at on the ladder. Needs numpy."""
 import collections, json, os, sys, time
 import numpy as np
 K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd15'
-NAMES = {'t15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
-def score(f):   # wins of the first name in a match of ours
-    w = [json.loads(l)['winner'] == 'dragonite' for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
-MATCHES = [('d16', 't13', *score('results/tyranitar3/games.jsonl')), ('d17', 'd16', 348, 252), ('d16', 'd15', 342, 258),                                          # engine/docs/ENGINE.md; the second before v1.6's last fix
+NAMES = {'d19': 'Dragonite v1.9', 't110': 'Tyranitar v1.10', 'm01': 'Metagross v0.1', 's12': 'Salamence v1.2', 's11': 'Salamence v1.1', 's10': 'Salamence v1.0', 't19': 'Tyranitar v1.9', 't18': 'Tyranitar v1.8', 't17': 'Tyranitar v1.7', 't16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd18': 'Dragonite v1.8', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+def score(f, first='dragonite'):   # wins of the first name in a match of ours
+    w = [json.loads(l)['winner'] == first for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
+MATCHES = [('d18', 's11', *score('results/salamence9/games.jsonl')), ('d18', 't19', *score('results/tyranitar10/games.jsonl')), ('s11', 't19', *score('results/salamence10/games.jsonl', 'salamence')),
+           ('d18', 't18', *score('results/tyranitar8/games.jsonl')), ('s10', 't18', *score('results/salamence6/games.jsonl', 'salamence')), ('d18', 's10', *score('results/salamence5/games.jsonl')),
+           ('s10', 't17', *score('results/salamence2/games.jsonl', 'salamence')), ('d17', 's10', *score('results/salamence1/games.jsonl')),
+           ('s10', 'd15', 393, 207), ('s10', 'd16', 370, 230), ('s10', 't12', 361, 239), ('s10', 't13', 366, 234),   # salamence/match/results/score.txt, hidden teams, 79 tournament teams
+           ('d17', 't15', *score('results/tyranitar6/games.jsonl')), ('d17', 't14', *score('results/tyranitar4/games.jsonl')), ('d16', 't14', *score('results/tyranitar5/games.jsonl')),
+           ('d16', 't13', *score('results/tyranitar3/games.jsonl')), ('d17', 'd16', 348, 252), ('d16', 'd15', 342, 258),                                          # engine/docs/ENGINE.md; the second before v1.6's last fix
            ('d15', 't11', *score('results/tyranitar2/games.jsonl')), ('d15', 'd14', 1184, 1066), ('d14', 't10', 1507, 743),    # versus/results
            ('t15', 'd17', 113, 87), ('t14', 'd17', 109, 91),                                         # tyranitar/docs/PLAYER.md, hidden teams, both without their memory
+           ('m01', 't18', 223, 177),                                                                 # ladder/versions.json, hidden teams, the build on the ladder
            ('t14', 'd15', 125, 75), ('t13', 'd15', 119, 81), ('t12', 'd15', 121, 79),                                                                 # tyranitar/docs/PLAYER.md, hidden teams; v1.4 without its memory
            ('d15', 'd14', 219, 181), ('d14', 'd13', 313, 287),                                        # engine/docs/ENGINE.md
            ('models13', 'd12', 99, 101), ('d13', 'models13', 97, 103),                                 # ladder/versions.json: v1.3 in two steps
@@ -19,12 +25,12 @@ MATCHES = [('d16', 't13', *score('results/tyranitar3/games.jsonl')), ('d17', 'd1
 def who(g):
     v, a = g['version'], g['arm']
     if v == '1.0' or (v == '1.1' and a == 'A'): return 'd10'   # arm A of the 1.1 test was the 1.0 player
-    return 'pilots' if v == 'pilots' else ('t' + v[10:] if v.startswith('tyranitar-') else 'd' + v).replace('.', '')
+    return 'pilots' if v == 'pilots' else ((v[0] + v.split('-')[1]) if '-' in v else 'd' + v).replace('.', '')   # tyranitar-1.5: t15
 G = [g for g in json.load(open(sys.argv[1]))['games'] if g['result'] in ('win', 'loss')]
 unknown = {who(g) for g in G} - set(NAMES) - {'pilots'}; assert not unknown, unknown
 shown = collections.defaultdict(list)
 for g in G: shown[g['opp']].append(g['oppRating'])
-style = lambda g: g['arm'] if who(g) in ('d12', 'd13', 'd14', 'd15', 'd16', 'd17') and g['arm'] else None
+style = lambda g: g['arm'] if who(g) in ('d12', 'd13', 'd14', 'd15', 'd16', 'd17', 'd18', 'd19') and g['arm'] else None
 ix, prior, mean = {}, [], []
 def col(n):
     if n not in ix:
@@ -39,13 +45,21 @@ for _ in range(50):
     p = 1 / (1 + np.exp(-X @ b)); H = (X * (n * p * (1 - p))[:, None]).T @ X + np.diag(prior); d = np.linalg.solve(H, X.T @ (n * (y - p)) - prior * (b - mean)); b += d
     if abs(d).max() < 1e-9: break
 C = np.linalg.inv(H)
-r = np.array([g['oppRating'] for g in G if who(g) == REF]); won = np.mean([g['result'] == 'win' for g in G if who(g) == REF]); lo, hi = 0., 4000.
-while hi - lo > .01: mid = (lo + hi) / 2; lo, hi = (mid, hi) if np.mean(1 / (1 + 10 ** ((r - mid) / 400))) < won else (lo, mid)
-anchor = lo; perf = np.sqrt(1 / np.sum(1 / (1 + 10 ** ((r - anchor) / 400)) * (1 - 1 / (1 + 10 ** ((r - anchor) / 400))))) * K
+def ladder_only(k):   # the rating at which a version's ladder wins are what its opponents' shown ratings predict, and its error; no allowance for its teams
+    x = [g for g in G if who(g) == k and g['oppRating']]; r = np.array([g['oppRating'] for g in x], float); won = sum(g['result'] == 'win' for g in x); lo, hi = 0., 4000.
+    p = lambda m: 1 / (1 + 10 ** ((r - m) / 400))
+    while hi - lo > .01: mid = (lo + hi) / 2; lo, hi = (mid, hi) if p(mid).sum() < won else (lo, mid)
+    return lo, K / np.sqrt(np.sum(p(lo) * (1 - p(lo)))), len(x)
+anchor, perf, _ = ladder_only(REF)
 out = []
 for k, name in NAMES.items():
+    n1, n2 = sum(who(g) == k for g in G), sum(w + l for a, c, w, l in MATCHES if k in (a, c))
+    if n1 + n2 == 0: continue
+    only = {}
+    if n1 >= 100: m, s, _ = ladder_only(k); only = {'only': round(float(m)), 'onlypm': round(float(1.96 * s))}   # shown from 100 ladder games
+    if n1 + n2 < 100: out.append({'key': k, 'name': name, 'elo': None, 'ladder': n1, 'matches': n2}); continue   # too few games for a rating
     v = np.zeros(P); v[ix['m', k]] += 1; v[ix['m', REF]] -= 1
-    out.append({'key': k, 'name': name, 'elo': round(float(anchor + K * v @ b)), 'pm': round(float(1.96 * (K * np.sqrt(v @ C @ v) if k != REF else perf))), 'ladder': sum(who(g) == k for g in G), 'matches': sum(w + l for a, c, w, l in MATCHES if k in (a, c))})
-out.sort(key=lambda e: -e['elo'])
+    out.append({'key': k, 'name': name, 'elo': round(float(anchor + K * v @ b)), 'pm': round(float(1.96 * (K * np.sqrt(v @ C @ v) if k != REF else perf))), 'ladder': n1, 'matches': n2, **only})
+out.sort(key=lambda e: -(e['elo'] or 0))   # those without a rating last
 json.dump({'updated': int(time.time()), 'ref': REF, 'engines': out}, open(sys.argv[2], 'w'), indent=1)
-for e in out: print(f"{e['name']:24} {e['elo']} ± {e['pm']}  ladder {e['ladder']}, matches {e['matches']}")
+for e in out: print(f"{e['name']:24} {e['elo']} ± {e.get('pm')}  ladder {e['ladder']}, matches {e['matches']}, ladder only {e.get('only')} ± {e.get('onlypm')}")

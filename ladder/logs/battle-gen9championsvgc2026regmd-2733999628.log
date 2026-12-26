@@ -1,0 +1,102 @@
+|t:|1798150576
+|gametype|doubles
+|player|p1|Opponent|marshal|1042
+|player|p2|StockvishDragonite|170|1078
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M, shiny|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Meowscarada, L50, M|
+|poke|p1|Empoleon, L50, M|
+|poke|p1|Delphox, L50, F, shiny|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798150606
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Meowscarada|Meowscarada, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798150629
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Meowscarada|Knock Off|p2a: Farigiraf
+|-start|p1a: Meowscarada|typechange|Dark|[from] ability: Protean
+|-activate|p2a: Farigiraf|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Meowscarada
+|-damage|p1a: Meowscarada|2/100
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798150645
+|move|p2a: Farigiraf|Helping Hand|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Meowscarada|Knock Off|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|42/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[from] move: Knock Off|[of] p1a: Meowscarada
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Sneasler
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798150659
+|switch|p1b: Raichu|Raichu, L50, M, shiny|100/100
+|turn|3
+|
+|t:|1798150667
+|detailschange|p1b: Raichu|Raichu-Mega-X, L50, M, shiny
+|-mega|p1b: Raichu|Raichu|Raichunite X
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p1b: Raichu
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Raichu|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Raichu
+|move|p1a: Meowscarada|Knock Off|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798150669
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798150682
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Meowscarada
+|-damage|p1a: Meowscarada|0 fnt
+|faint|p1a: Meowscarada
+|move|p2b: Sneasler|Rock Slide|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|StockvishDragonite

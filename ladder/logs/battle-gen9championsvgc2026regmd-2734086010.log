@@ -1,0 +1,212 @@
+|t:|1798166378
+|gametype|doubles
+|player|p1|Opponent|169|1555
+|player|p2|StockvishSalamence|1|1669
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798166386
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798166388
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Raichu|Zap Cannon|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798166388
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|turn|2
+|
+|t:|1798166391
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Basculegion|Shadow Ball|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p1b: Golisopod|Leech Life|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798166393
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Basculegion|Shadow Ball|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|47/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|93/187|[from] item: Sitrus Berry
+|-damage|p1a: Basculegion|90/100|[from] item: Life Orb
+|move|p2a: Annihilape|Rage Fist|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798166393
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|turn|4
+|
+|t:|1798166395
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p2b: Kingambit|Brick Break|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|45/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Golisopod|Drill Run|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798166396
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|5
+|
+|t:|1798166398
+|move|p2b: Raichu|Fake Out|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|97/100
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|cant|p1b: Golisopod|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798166398
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|6
+|
+|t:|1798166400
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798166403
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|move|p2a: Arcanine|Protect||[still]
+|-fail|p2a: Arcanine
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Arcanine
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/202
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798166405
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1b: Golisopod|Leech Life|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798166407
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Golisopod|Sucker Punch|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p1a: Archaludon|Dragon Pulse|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798166410
+|move|p2b: Raichu|Zap Cannon|p1b: Golisopod
+|-damage|p1b: Golisopod|49/100
+|-status|p1b: Golisopod|par
+|move|p1a: Archaludon|Dragon Pulse|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|win|Opponent

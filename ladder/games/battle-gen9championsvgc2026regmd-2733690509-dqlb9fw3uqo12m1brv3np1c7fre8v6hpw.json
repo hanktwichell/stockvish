@@ -1,0 +1,289 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733690509-dqlb9fw3uqo12m1brv3np1c7fre8v6hpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T05:47:40.000Z",
+ "version": "1.5",
+ "arm": "minimax",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Tyranitar Sand",
+  "ratingBefore": 1665,
+  "ratingAfter": 1680,
+  "preview": [
+   "Tyranitar",
+   "Salamence",
+   "Excadrill",
+   "Gholdengo",
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Sneasler",
+   "Rillaboom",
+   "Salamence"
+  ],
+  "leads": [
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Wood Hammer"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Salamence",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1579,
+  "preview": [
+   "Raichu",
+   "Primarina",
+   "Kingambit",
+   "Talonflame",
+   "Garchomp",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Primarina",
+   "Rillaboom",
+   "Garchomp",
+   "Talonflame"
+  ],
+  "leads": [
+   "Primarina",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Primarina",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Garchomp",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Talonflame",
+    "moves": [
+     "Dual Wingbeat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=minimax:te=5:op:hb:tp",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5624",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.601",
+    "oppbring {\"mons\":[{\"name\":\"Raichu\",\"lead\":0.505,\"bring\":0.886},{\"name\":\"Primarina\",\"lead\":0.207,\"bring\":0.553},{\"name\":\"Kingambit\",\"lead\":0.233,\"bring\":0.626},{\"name\":\"Talonflame\",\"lead\":0.445,\"bring\":0.584},{\"name\":\"Garchomp\",\"lead\":0.300,\"bring\":0.752},{\"name\":\"Rillaboom\",\"lead\":0.310,\"bring\":0.599}],\"leads\":[{\"lead\":[\"Raichu\",\"Talonflame\"],\"p\":0.138},{\"lead\":[\"Talonflame\",\"Garchomp\"],\"p\":0.134},{\"lead\":[\"Raichu\",\"Rillaboom\"],\"p\":0.128},{\"lead\":[\"Raichu\",\"Kingambit\"],\"p\":0.103},{\"lead\":[\"Raichu\",\"Primarina\"],\"p\":0.069}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3625",
+     "p": 0.292
+    },
+    {
+     "choice": "team 1356",
+     "p": 0.219
+    },
+    {
+     "choice": "team 5623",
+     "p": 0.15
+    },
+    {
+     "choice": "team 2635",
+     "p": 0.135
+    },
+    {
+     "choice": "team 5624",
+     "p": 0.128
+    },
+    {
+     "choice": "team 2615",
+     "p": 0.053
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.016
+    }
+   ],
+   "memory": 4
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2, move 4 2",
+   "engine": true,
+   "info": [
+    "sims 51119 rows 78 cols 68 dets 4 value 0.725 time 2041 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 4 2",
+     "p": 0.34
+    },
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.185
+    },
+    {
+     "choice": "move 2 1, move 4 1",
+     "p": 0.181
+    },
+    {
+     "choice": "move 2 1, move 4 2",
+     "p": 0.14
+    },
+    {
+     "choice": "move 2 2, move 4 1",
+     "p": 0.094
+    },
+    {
+     "choice": "move 3, move 1 1",
+     "p": 0.035
+    },
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.017
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.904",
+    "sims 45753 rows 62 cols 46 dets 4 value 0.917 time 2035 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.868
+    },
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.115
+    },
+    {
+     "choice": "move 3, move 1 1",
+     "p": 0.015
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.904",
+    "sims 46699 rows 54 cols 48 dets 4 value 0.960 time 2011 human 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, switch 3",
+     "p": 0.336
+    },
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 0.314
+    },
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.143
+    },
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.084
+    },
+    {
+     "choice": "move 3, move 2 1",
+     "p": 0.051
+    },
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.039
+    },
+    {
+     "choice": "move 3, switch 3",
+     "p": 0.027
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+|t:|1798085092
+|gametype|doubles
+|player|p1|Stockvishy|266|1576
+|player|p2|Opponent|1|1835
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798085101
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798085103
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Arcanine|Flare Blitz|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|
+|t:|1798085103
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1798085106
+|move|p1a: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-status|p2b: Basculegion|par
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|12/100
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|move|p2b: Basculegion|Wave Crash|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798085108
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|3
+|
+|t:|1798085110
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Archaludon
+|-damage|p2b: Archaludon|52/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798085112
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Archaludon
+|-damage|p2b: Archaludon|21/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-enditem|p2b: Archaludon|Sitrus Berry|[eat]
+|-heal|p2b: Archaludon|46/100|[from] item: Sitrus Berry
+|move|p2b: Archaludon|Electro Shot|p1b: Arcanine|[from] lockedmove
+|-damage|p1b: Arcanine|90/202
+|move|p1a: Kingambit|Brick Break|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|20/100y
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|turn|5
+|
+|t:|1798085115
+|move|p1b: Arcanine|Flare Blitz|p2b: Archaludon
+|-damage|p2b: Archaludon|3/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Aura Sphere|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|upkeep
+|
+|t:|1798085117
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798085119
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p2b: Archaludon|9/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|17/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798085121
+|move|p2b: Archaludon|Dragon Pulse|p1a: Rillaboom
+|-damage|p1a: Rillaboom|113/204
+|move|p1a: Rillaboom|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

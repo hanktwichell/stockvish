@@ -1,0 +1,221 @@
+|t:|1798183585
+|gametype|doubles
+|player|p1|Opponent|169|1785
+|player|p2|StockvishSalamence|1|1859
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798183593
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|1
+|
+|t:|1798183596
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Heat Wave|p2a: Salamence|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|102/172
+|move|p2a: Salamence|Hyper Voice|p1b: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Charizard|56/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798183598
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Charizard|Scorching Sands|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|move|p1a: Whimsicott|Moonblast|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798183598
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798183600
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|150/204
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|162/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798183603
+|switch|p2a: Salamence|Salamence-Mega, L50, F|102/172
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Charizard|Heat Wave|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|32/172
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Whimsicott|12/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798183605
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Salamence|Hyper Voice|p1b: Charizard|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-supereffective|p1a: Whimsicott|1
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-weather|none
+|upkeep
+|
+|t:|1798183606
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798183608
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|88/207
+|
+|-heal|p2b: Kingambit|100/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798183609
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|7
+|
+|t:|1798183611
+|switch|p2a: Rillaboom|Rillaboom, L50, M|162/204
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Rillaboom|18/204
+|move|p1b: Farigiraf|Thunderbolt|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p2a: Rillaboom|30/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|112/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798183613
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Regidrago|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Rillaboom|Wood Hammer|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|71/100
+|-damage|p2a: Rillaboom|2/204|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798183614
+|switch|p2b: Salamence|Salamence-Mega, L50, F|32/172
+|turn|9
+|
+|t:|1798183616
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Farigiraf|Psychic Noise|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1a: Regidrago|Dragon Energy|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798183618
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Farigiraf|Psychic Noise|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798183620
+|move|p1b: Farigiraf|Thunderbolt|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|Opponent

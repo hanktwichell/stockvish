@@ -1,0 +1,168 @@
+|t:|1798151687
+|gametype|doubles
+|player|p1|Stockvishy|266|1687
+|player|p2|Opponent|169|1638
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Terrakion, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798151718
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|160/160
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Terrakion|Terrakion, L50|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798151743
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1b: Sneasler|Fake Out|p2a: Terrakion
+|-resisted|p2a: Terrakion|1
+|-damage|p2a: Terrakion|91/100
+|move|p1a: Delphox|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Terrakion|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Terrakion|67/100
+|-damage|p2b: Rillaboom|42/100
+|cant|p2a: Terrakion|flinch
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-enditem|p1b: Sneasler|Focus Sash
+|-damage|p1b: Sneasler|1/155
+|
+|-heal|p1b: Sneasler|10/155|[from] Grassy Terrain
+|-heal|p2a: Terrakion|73/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|47/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798151750
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Terrakion|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|156/189
+|move|p1a: Delphox|Psyshock|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|78/100
+|
+|-heal|p2a: Heatran|84/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|53/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798151757
+|move|p2b: Rillaboom|Grassy Glide|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|130/160
+|move|p1a: Delphox|Psyshock|p2b: Rillaboom
+|-damage|p2b: Rillaboom|13/100
+|move|p1b: Staraptor|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|14/100
+|-unboost|p1b: Staraptor|def|1
+|-unboost|p1b: Staraptor|spd|1
+|move|p2a: Heatran|Heat Wave|p1a: Delphox|[spread] p1a,p1b
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|103/160
+|-damage|p1b: Staraptor|11/189
+|-status|p1b: Staraptor|brn
+|
+|-heal|p2a: Heatran|20/100y|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|18/100|[from] Grassy Terrain
+|-damage|p1b: Staraptor|0 fnt|[from] brn
+|faint|p1b: Staraptor
+|upkeep
+|
+|t:|1798151760
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798151771
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|77/160
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Delphox|Psyshock|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Heatran|26/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798151798
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|5
+|
+|t:|1798151825
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Delphox|Psyshock|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Garchomp|Dragon Claw|p1a: Delphox
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|
+|-heal|p2a: Heatran|32/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798151825
+|switch|p1a: Sneasler|Sneasler, L50, F|10/155
+|turn|6
+|
+|t:|1798151829
+|move|p1b: Kingambit|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Garchomp|Dragon Claw|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798151830
+|switch|p2a: Terrakion|Terrakion, L50|73/100
+|turn|7
+|
+|t:|1798151835
+|move|p2b: Garchomp|Dragon Claw|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|157/207
+|move|p2a: Terrakion|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Terrakion|def|1
+|-unboost|p2a: Terrakion|spd|1
+|faint|p1b: Kingambit
+|
+|win|Opponent

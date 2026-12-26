@@ -1,0 +1,170 @@
+|t:|1798095153
+|gametype|doubles
+|player|p1|Opponent|1|1577
+|player|p2|Stockvishy|266|1605
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798095162
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Politoed|Politoed, L50, F|197/197
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798095165
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Blizzard|p2a: Politoed|[spread] p2a,p2b
+|-resisted|p2a: Politoed|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Politoed|154/197
+|-damage|p2b: Incineroar|152/202
+|move|p2a: Politoed|Hypnosis|p1b: Kingambit|[miss]
+|-miss|p2a: Politoed|p1b: Kingambit
+|move|p2b: Incineroar|Parting Shot|p1a: Froslass
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1a: Froslass|spa|1
+|
+|t:|1798095168
+|switch|p2b: Gengar|Gengar, L50, F|137/137|[from] Parting Shot
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Gengar
+|-supereffective|p2b: Gengar|1
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798095170
+|switch|p2b: Incineroar|Incineroar, L50, M|152/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1798095173
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|move|p2a: Politoed|Hypnosis|p1b: Kingambit|[miss]
+|-miss|p2a: Politoed|p1b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Archaludon
+|-damage|p2b: Archaludon|22/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Archaludon|34/197|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798095175
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1a: Archaludon|Dragon Pulse|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p2a: Politoed|Hypnosis|p1b: Kingambit|[miss]
+|-miss|p2a: Politoed|p1b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798095177
+|switch|p2a: Incineroar|Incineroar, L50, M|152/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798095180
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100
+|move|p2a: Incineroar|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|96/100
+|cant|p1b: Kingambit|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798095182
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p2a: Incineroar|Protect|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798095185
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|25/100
+|-damage|p2a: Incineroar|104/202|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|10/202
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798095187
+|move|p2a: Incineroar|Protect|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Protect
+|move|p1a: Froslass|Shadow Ball|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798095189
+|move|p1a: Froslass|Shadow Ball|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

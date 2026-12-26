@@ -1,0 +1,154 @@
+|t:|1798148477
+|gametype|doubles
+|player|p1|Opponent|265|1584
+|player|p2|Stockvishy|266|1695
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798148520
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Golisopod|Golisopod, L50, M|182/182
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|1
+|
+|t:|1798148540
+|detailschange|p2b: Raichu|Raichu-Mega-X, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite X
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p2b: Raichu
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Raichu|Volt Tackle|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2b: Raichu|86/137|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|69/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798148542
+|switch|p2b: Pelipper|Pelipper, L50, M|166/166
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|2
+|
+|t:|1798148559
+|move|p1a: Floette|Moonblast|p2a: Golisopod
+|-damage|p2a: Golisopod|86/182
+|-activate|p2a: Golisopod|ability: Emergency Exit
+|
+|t:|1798148559
+|switch|p2a: Archaludon|Archaludon, L50, F|196/196
+|move|p2b: Pelipper|Weather Ball|p1a: Floette
+|-damage|p1a: Floette|49/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-damage|p2a: Archaludon|136/196
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798148576
+|move|p1b: Kingambit|Sucker Punch|p2b: Pelipper
+|-damage|p2b: Pelipper|96/166
+|move|p1a: Floette|Moonblast|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798148576
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|86/182
+|turn|4
+|
+|t:|1798148589
+|move|p1b: Kingambit|Sucker Punch|p2a: Archaludon
+|-damage|p2a: Archaludon|97/196
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Golisopod|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|76/100
+|-damage|p2b: Golisopod|64/182|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|43/196
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Dragon Pulse|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798148595
+|move|p1b: Kingambit|Sucker Punch|p2a: Archaludon
+|-crit|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|36/100
+|-heal|p2b: Golisopod|98/182|[from] drain|[of] p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Electric Terrain
+|upkeep
+|turn|6
+|
+|t:|1798148600
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-crit|p2b: Golisopod
+|-damage|p2b: Golisopod|2/182
+|move|p2b: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|1/100
+|-heal|p2b: Golisopod|38/182|[from] drain|[of] p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798148605
+|move|p1b: Kingambit|Sucker Punch|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|win|Opponent

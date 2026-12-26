@@ -1,0 +1,245 @@
+|t:|1798093587
+|gametype|doubles
+|player|p1|Opponent|169|1749
+|player|p2|Stockvish Bot|266|1896
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798093596
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798093609
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|116/168
+|move|p2b: Sneasler|Dire Claw|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798093623
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Whimsicott|Encore|p2a: Dragonite
+|-start|p2a: Dragonite|Encore
+|move|p2b: Sneasler|Dire Claw|p1a: Incineroar
+|-damage|p1a: Incineroar|61/100
+|move|p2a: Dragonite|Tailwind||[still]
+|-fail|p2a: Dragonite
+|
+|upkeep
+|turn|3
+|
+|t:|1798093636
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Sneasler|Dire Claw|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|move|p1a: Incineroar|Parting Shot|p2b: Sneasler
+|-unboost|p2b: Sneasler|atk|1
+|-unboost|p2b: Sneasler|spa|1
+|
+|t:|1798093653
+|switch|p1a: Regidrago|Regidrago, L50|100/100|[from] Parting Shot
+|
+|upkeep
+|turn|4
+|
+|t:|1798093671
+|switch|p1b: Incineroar|Incineroar, L50, F|61/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798093688
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|95/207
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|move|p1b: Incineroar|Throat Chop|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|71/207
+|-start|p2a: Kingambit|Throat Chop|[silent]
+|
+|upkeep
+|turn|6
+|
+|t:|1798093704
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Dire Claw|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|34/155
+|-damage|p1b: Incineroar|41/100|[from] Recoil
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|66/100|[from] item: Sitrus Berry
+|
+|-end|p2a: Kingambit|Throat Chop|[silent]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798093720
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Close Combat|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|75/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Incineroar|54/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798093722
+|switch|p2a: Dragonite|Dragonite-Mega, L50, F|116/168
+|turn|8
+|
+|t:|1798093735
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|1/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1a: Charizard|Heat Wave|p2a: Dragonite|[spread] p2b
+|-miss|p1a: Charizard|p2a: Dragonite
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|move|p1b: Incineroar|Flare Blitz|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|56/168
+|-damage|p1b: Incineroar|0 fnt|[from] Recoil
+|faint|p1b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798093748
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Whimsicott|Whimsicott, L50, F|1/100
+|turn|9
+|
+|t:|1798093760
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798093771
+|move|p2b: Basculegion|Aqua Jet|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p2a: Dragonite|Dragon Pulse|p1a: Charizard
+|-damage|p1a: Charizard|23/100
+|move|p1a: Charizard|Weather Ball|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798093772
+|switch|p1b: Regidrago|Regidrago, L50|90/100
+|turn|11
+|
+|t:|1798093779
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|turn|12
+|
+|t:|1798093784
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|move|p1b: Regidrago|Dragon Energy|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Regidrago|80/100|[from] item: Life Orb
+|
+|win|Opponent

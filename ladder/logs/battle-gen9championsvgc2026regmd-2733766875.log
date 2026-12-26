@@ -1,0 +1,232 @@
+|t:|1798110186
+|gametype|doubles
+|player|p1|Opponent|1|1717
+|player|p2|StockvishTyranitar|170|2006
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798110194
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|1
+|
+|t:|1798110197
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Sneasler|Dire Claw|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|136/182
+|-status|p2b: Ceruledge|slp
+|move|p1a: Froslass|Shadow Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Milotic|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798110200
+|switch|p2b: Kingambit|Kingambit, L50, F|203/203
+|turn|2
+|
+|t:|1798110203
+|cant|p1b: Sneasler|slp
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Milotic|Hypnosis|p1a: Froslass
+|-status|p1a: Froslass|slp|[from] move: Hypnosis
+|move|p2b: Kingambit|Iron Head|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798110204
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798110206
+|cant|p1a: Froslass|slp
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|12/100 slp
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798110208
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|cant|p1a: Froslass|slp
+|move|p2a: Milotic|Hypnosis|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798110209
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798110211
+|move|p1a: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|103/203
+|move|p2a: Milotic|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|6/100
+|cant|p1b: Kingambit|slp
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798110213
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kingambit|Iron Head|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|-curestatus|p1b: Kingambit|slp|[msg]
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798110214
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|turn|7
+|
+|t:|1798110217
+|move|p2b: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Milotic|Hypnosis|p1b: Kingambit|[miss]
+|-miss|p2a: Milotic|p1b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|upkeep
+|turn|8
+|
+|t:|1798110219
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Kingambit|Iron Head|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798110221
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|10
+|
+|t:|1798110223
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|11
+|
+|t:|1798110225
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|12
+|
+|t:|1798110227
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|13
+|
+|t:|1798110229
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|14
+|
+|t:|1798110232
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|15
+|
+|t:|1798110234
+|move|p2b: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|81/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

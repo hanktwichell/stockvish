@@ -1,0 +1,238 @@
+|t:|1798188153
+|gametype|doubles
+|player|p1|Opponent|102|1708
+|player|p2|StockvishSalamence|1|1848
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798188161
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798188163
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Fake Out|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|88/100
+|cant|p1b: Excadrill|flinch
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p1a: Tyranitar|Rock Slide|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-resisted|p2b: Sneasler|1
+|-damage|p2a: Dragonite|123/168
+|-damage|p2b: Sneasler|119/155
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|110/155|[from] Sandstorm
+|-damage|p2a: Dragonite|113/168|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798188165
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Tyranitar
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Dragonite|Heat Wave|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|101/155|[from] Sandstorm
+|-damage|p2a: Dragonite|103/168|[from] Sandstorm
+|upkeep
+|
+|t:|1798188167
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Excadrill|100/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|turn|3
+|
+|t:|1798188170
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Sneasler|Close Combat|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|move|p2a: Dragonite|Heat Wave|p1b: Excadrill|[spread] p1a
+|-miss|p2a: Dragonite|p1b: Excadrill
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|42/100
+|move|p1b: Excadrill|Iron Head|p2a: Dragonite
+|-damage|p2a: Dragonite|28/168
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|92/155|[from] Sandstorm
+|-damage|p2a: Dragonite|18/168|[from] Sandstorm
+|-damage|p1a: Sinistcha|37/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798188172
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2a: Dragonite|Heat Wave|p1a: Sinistcha|[spread] 
+|-activate|p1a: Sinistcha|move: Protect
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|83/155|[from] Sandstorm
+|-damage|p2a: Dragonite|8/168|[from] Sandstorm
+|-damage|p1a: Sinistcha|31/100|[from] Sandstorm
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798188174
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Excadrill|Rock Slide|p2b: Sneasler|[spread] 
+|-activate|p2a: Dragonite|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798188176
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-crit|p2a: Kingambit
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Excadrill|Rock Slide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|24/155
+|
+|upkeep
+|
+|t:|1798188178
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|7
+|
+|t:|1798188180
+|move|p2b: Sneasler|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Excadrill
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1a: Staraptor
+|-damage|p1a: Staraptor|53/100
+|
+|upkeep
+|
+|t:|1798188180
+|switch|p1b: Sinistcha|Sinistcha, L50|31/100
+|-heal|p1a: Staraptor|78/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|turn|8
+|
+|t:|1798188183
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Basculegion|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798188185
+|move|p1a: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|83/210
+|-damage|p1a: Staraptor|56/100|[from] Recoil
+|move|p2b: Sneasler|Dire Claw|p1b: Sinistcha
+|-damage|p1b: Sinistcha|6/100
+|-damage|p2b: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p2b: Sneasler
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-heal|p1b: Sinistcha|30/100|[from] drain|[of] p2a: Basculegion
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798188187
+|switch|p2a: Dragonite|Dragonite-Mega, L50, M|8/168
+|turn|10
+|
+|t:|1798188189
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798188191
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p1a: Staraptor|Brave Bird|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-damage|p1a: Staraptor|54/100|[from] Recoil
+|
+|win|Opponent

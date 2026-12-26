@@ -1,0 +1,123 @@
+|t:|1798178805
+|gametype|doubles
+|player|p1|Opponent|170|1714
+|player|p2|StockvishDragonite|170|1830
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798178813
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798178820
+|move|p1b: Pelipper|Rain Dance|p1b: Pelipper
+|-weather|RainDance
+|move|p2a: Ninetales|Blizzard|p1b: Pelipper|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|2
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p1b: Pelipper|34/100
+|faint|p1a: Garchomp
+|move|p2b: Glimmora|Power Gem|p1b: Pelipper
+|-supereffective|p1b: Pelipper|1
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798178820
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798178826
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|126/207
+|move|p2b: Glimmora|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-crit|p1a: Archaludon
+|-damage|p1a: Archaludon|17/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|21/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|23/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798178833
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Archaludon|Flash Cannon|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|29/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798178835
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|4
+|
+|t:|1798178841
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2b: Glimmora|Power Gem|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|36/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798178847
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Archaludon|Protect||[still]
+|-fail|p1a: Archaludon
+|move|p2a: Ninetales|Blizzard|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|win|StockvishDragonite

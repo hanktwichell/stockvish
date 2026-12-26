@@ -1,0 +1,173 @@
+|t:|1798180927
+|gametype|doubles
+|player|p1|Opponent|102|1727
+|player|p2|Stockvishy|266|1789
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798180935
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798180938
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|42/100
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|147/207
+|-damage|p2b: Dragonite|107/168
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798180940
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Salamence|Double-Edge|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-damage|p1a: Salamence|79/100|[from] Recoil
+|move|p2a: Kingambit|Iron Head|p1a: Salamence
+|-damage|p1a: Salamence|25/100
+|
+|upkeep
+|
+|t:|1798180943
+|switch|p2b: Farigiraf|Farigiraf, L50, M|226/226
+|turn|3
+|
+|t:|1798180946
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798180946
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798180948
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2b: Farigiraf|Thunderbolt|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-sideend|p1: Opponent|move: Tailwind
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798180949
+|switch|p1b: Regidrago|Regidrago, L50|42/100
+|turn|5
+|
+|t:|1798180952
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Indeedee|Psyshock|p2a: Basculegion
+|-damage|p2a: Basculegion|122/210
+|move|p2a: Basculegion|Liquidation|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798180954
+|switch|p1b: Salamence|Salamence-Mega, L50, M|25/100
+|turn|6
+|
+|t:|1798180956
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Basculegion|Liquidation|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798180958
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Farigiraf|Psychic|p1a: Indeedee
+|-resisted|p1a: Indeedee|1
+|-damage|p1a: Indeedee|79/100
+|move|p2a: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|24/100
+|-damage|p2a: Basculegion|87/210|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p1b: Salamence|Earthquake|p2b: Farigiraf|[spread] p1a,p2a,p2b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Basculegion|21/210
+|-damage|p2b: Farigiraf|173/226
+|faint|p1a: Indeedee
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|8
+|
+|t:|1798180961
+|move|p1b: Salamence|Earthquake|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Farigiraf|122/226
+|faint|p2a: Basculegion
+|move|p2b: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|win|Stockvishy

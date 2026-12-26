@@ -1,0 +1,138 @@
+|t:|1798096227
+|gametype|doubles
+|player|p1|Stockvishy|266|1600
+|player|p2|Opponent|265|1513
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798096271
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Rough Skin|Trace|[from] ability: Trace|[of] p2b: Garchomp
+|turn|1
+|
+|t:|1798096290
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Floette|Dazzling Gleam|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|98/171
+|-damage|p1b: Indeedee|84/154
+|move|p2b: Garchomp|Rock Slide|p1a: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Gardevoir|59/171
+|-damage|p1b: Indeedee|46/154
+|move|p1a: Gardevoir|Hyper Voice|p2b: Garchomp|[spread] p2a,p2b
+|-supereffective|p2b: Garchomp|1
+|-damage|p2a: Floette|46/100
+|-damage|p2b: Garchomp|2/100
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798096305
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Gardevoir|Expanding Force|p2a: Floette|[spread] 
+|-activate|p2a: Floette|move: Protect
+|-immune|p2b: Kingambit
+|
+|upkeep
+|turn|3
+|
+|t:|1798096319
+|move|p2b: Kingambit|Iron Head|p1a: Gardevoir
+|-supereffective|p1a: Gardevoir|1
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|move|p1b: Incineroar|Flare Blitz|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1b: Incineroar|149/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1798096321
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798096337
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|133/275
+|move|p1a: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|76/100
+|-damage|p1a: Regidrago|106/275|[from] item: Life Orb
+|move|p1b: Incineroar|Flare Blitz|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798096352
+|move|p2b: Kingambit|Iron Head|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Incineroar|97/172|[from] Recoil
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798096352
+|switch|p2a: Garchomp|Garchomp, L50, F|2/100
+|switch|p1a: Indeedee|Indeedee-F, L50, F|46/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|6
+|
+|t:|1798096361
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Garchomp|Earthquake|p1a: Indeedee|[spread] p2b,p1a,p1b
+|-supereffective|p2b: Kingambit|1
+|-supereffective|p1b: Incineroar|1
+|-damage|p2b: Kingambit|21/100
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1a: Indeedee
+|faint|p1b: Incineroar
+|
+|win|Opponent

@@ -1,0 +1,83 @@
+# Ditto's log
+
+## Dec 24: from Dragonite's random mode to a program of its own
+- **Simulator** (engine/): 18,000 of 18,000 random-choice games end as on Showdown (Dec 15's sets), 6,000 of 6,001 on Dec 24's, the one fixed
+  (a flinch stays on a Pokémon that has already moved, so an Instruct then fails).
+- **First version** (commit 37fb2d568, Dragonite v1.8's networks), 1 s a move: 60 of 64 against the heuristic player. The search's first pass
+  took 2.5 s of a 1 s move; sized to the time it takes 1.05 s and won 70-50 (58.3% [49.4, 66.8]) against the build before.
+- **Names**: the log writes trims, flower colours and creams (Furfrou-Dandy, Florges-Blue, Alcremie-Salted-Cream) the engine doesn't
+  know: one game in ten fell back to the simple player. They are mapped to the generator's entry now, on both sides, and a test
+  sends all 329 names through the engine.
+- **People here aren't Reg M-D's.** On 372 held-out ladder games (13,467 choices), v1.6's human model scores 1.759 a choice and names the
+  exact joint choice first 18.1% of the time; the same model adapted on 1,592 other games 1.603 and 21.3%. With 7,330 games
+  and a looser hold to the old weights (`--l2 0.00005`): **1.530** (the best single guess right 43.4% of the time, from 37.5%). More games still help; looser than that
+  adds nothing.
+- **Who is winning**, on 21,548 turns of people's games: Dragonite's network 0.5716 (68.1% called), the linear one 0.6248, one trained from scratch
+  on six-a-side self-play 0.5696 (68.5%).
+
+## Dec 24-25: v1.0
+- **Settings**, on 1,600 of people's turns as one player knew them, 1 s, each setting's choice judged by 128 games played out by the people model
+  (`offeval`), points of win chance a turn: adapted people model +0.44 [0.06, 0.82] over Dragonite's; the further turns raced (`mr`) worth 1.3 more than none; Dragonite's
+  second look at replies, one shared first pass, eight guesses instead of four, the six-a-side value network: nothing that shows (+0.40 to +0.62
+  against the same baseline). What people did themselves: -3.7 [-4.3, -3.0].
+- **Against the heuristic player** in Showdown, 2 s a move, five games at once on four cores: **142-8** (94.7% [89.8, 97.3]), 1,978 decisions, no fallback,
+  1.97 s a decision, 22 MB a game.
+- **Against the first version** (37fb2d568's settings and networks), 1 s a move: **83-67** (55.3% [47.3, 63.1]), 2,437 decisions, no fallback.
+
+## Dec 24-25: a network of its own (for v1.1)
+- Salamence's recipe made for six a side (`src/{facts,enc,big,net,rec,search}.rs`, `train/`): fourteen tokens, 249,000 parameters, both policies and
+  the win chance in one pass; damage estimates by level. Rust against PyTorch on 975 positions: win-chance logits within 0.007, choices within 0.0013.
+- Trained on people alone (7,330 ladder games, 900 steps; the win chance a tenth of the loss, or it learns the games by heart): held-out choices log loss
+  **1.507**, first guess right **45.5%** (the adapted Dragonite model: 1.530, 43.4%).
+- That network with its search, before any self-play, 1 s a move in Showdown: 32-40 against v1.0. Self-play rounds follow.
+- **Value target**: round 1 was made with this search counting 0.75 and all that comes later 0.25, Salamence's setting read the wrong way round (its own: 0.2 to 0.25
+  and 0.75 to 0.8). The records now keep the searched value itself, so `train.py --td` sets the target; 0.25, 0.5 and 0.8 are compared on round 1's games, by matches.
+- **Round 1** (20,000 games from the people-only network, 24 steps a searched turn), 48 steps a turn, both sides' sets open: 61.5% ±4.4 against the network it started from; 95.9% ±1.4
+  against Dragonite's bare people model.
+- **How much what comes later counts** in the value target, trained on the same games, 2,000 games each against the 0.25 network: 0.5 54.4% ±2.0, **0.8 56.9% ±2.0**. Held-out win-chance log
+  loss 0.492, 0.483, 0.468; on turn 1 0.719, 0.709, 0.695 (a coin toss: 0.693). 0.8 from here on; the 0.8 network is round 1's.
+- **Round 2** (24,000 games): 57.5% ±4.5 against round 1's. **In Showdown against v1.0, 1 s a move, sets hidden, fresh teams, sides swapped: 96-64 (60.0% [52.3, 67.3])**, 2,648
+  decisions, no fallback, 0.87 s a decision against v1.0's 0.95. People-only network before self-play: 32-40.
+- v1.0 on the ladder: from 1000 to 1714 in its first 61 games (54 won), no missed decision.
+- **Sleep in the guesses**: equal guesses are merged, and the comparison left out how long a sleep still lasts, so the length drawn since 2f5ff905d was lost once every set was known.
+  Kept apart now: with a Pokémon one turn asleep and all sets known, two guesses instead of one (win chance 0.960, was 0.997).
+- **Round 3** (24,000 games): 54.0% ±4.5 against round 2's; 96.5% ±1.9 against the people model. **Round 4** (24,000): 51.5% ±4.8 against round 3's, 97.0% ±1.6 against the people
+  model. The rounds add less each time: 61.5, 57.5, 54.0, 51.5.
+- **v1.1**, round 4's network, chosen before the match: in Showdown against v1.0, **2 s a move, three games at once, 200 fresh games, sides swapped, sets hidden: 119-81 (59.5% [52.6, 66.1])**.
+  3,216 decisions, no fallback, 1.75 s a decision (v1.0: 1.91), slowest 2.02 s (2.08).
+- v1.0 on the ladder at 04:05 UTC Dec 25: 78 won of 91, 1733. Against those under 1300 16 of 16, 1300 to 1500 41 of 47, 1500 to 1700 21 of 28.
+- The program as built for v1.1 (the networks in `data/`, nothing set from outside), another 30 games the same way: 21-9 against v1.0, 444 decisions, no fallback, slowest 2.07 s, 103 MB of memory
+  a process at most. The harness's tests with it: 18 of 18.
+
+## Dec 25: towards v1.2
+- **Damage estimates** (`src/facts.rs`), checked against the simulator by `bin/dmgcheck` on this format's own teams (6,000 random games, 1.2 million hits), as this pool has far more moves and abilities than Reg M-D.
+  Salamence 1.1's four (Final Gambit, Supreme Overlord, Freeze-Dry on Water, Friend Guard), and new ones: Toxic Boost doubles (Champions), Farfetch'd's and Sirfetch'd's Leek
+  (always a critical hit with Leaf Blade, Slash and the like, half the time with the rest), Weather Ball with an item for the weather's type and under Mega Sol, Aura Wheel's type when Hangry, Aura Guard, Punk Rock's
+  user hit by sound, a target after its own Glaive Rush, Marvel Scale, Flare Boost, Defeatist, critical hits past stat changes, and the level term rounded down (up to 4% too much). Mean error 0.0205 to **0.0126** of the target's
+  HP. Most of what is left is the check's own doing (it never rolls a critical hit, Protean before its change, Analytic counted as last).
+- **People's network trained again** with these numbers: held-out log loss 1.511 against 1.509 for the old one on the same new numbers: the old one stays.
+- **v1.1's network on people's games it never saw** (372 ladder games): win chance log loss 0.576, as good as the network trained on people's games (0.576), though it learned from self-play alone; on turn 1 0.683
+  (a coin toss: 0.693). Dealt teams say little about who wins. Late in games it is too sure: 93% said, 83% won; 8% said, 14% won.
+- **Does thinking longer still help?** Round 4's network against itself, sets open: 0.4 s a turn against 0.1 s 61.3% ±3.6 (600 games), 1.6 s against 0.4 s 56.0% ±6.1 (200). Yes, unlike in Reg M-D, where Salamence
+  gained nothing past half a second: there is more to look at with six a side. With hidden sets the 2 s are shared by up to eight guesses.
+- **A larger network** (`big:128:3:4`, 659,000 parameters, 1.6 times the time a turn), from scratch on rounds 1 to 4, 5,000 steps in 53 minutes. Held-out win chance log loss 0.433, 0.430, 0.412, 0.428 on rounds 1 to 4 (the
+  smaller one's last: 0.441, 0.437, 0.417, 0.435), policy alike. Against round 4's at 0.25 s a turn each: 51.0% ±3.2 (800 games): no better yet at equal time. The next rounds are played with it, as self-play goes by
+  search steps, not by time, and it has room to learn more; it is checked against v1.1's network at equal time after each.
+- v1.0's ladder record when v1.1 took over (07:34 UTC): 119-21, last rating 1827, highest 1862.
+- Dec 25, **the owner's goal: 2700 on random battles' ladder.** What stands in the way besides strength (the integrator's count from Showdown's public lists, 09:12 UTC): first place on this ladder is 1828 and Ditto, at about
+  1860, already above it; its opponents average 1471, the best 1702. Holding 2700 against a pool of 1700 takes about 99.7% wins by the Elo formula. Ditto won 85% so far (131-23), so the aim in practice is as strong as possible:
+  win rate at equal time against the version before, and fewer of the losses to people. Four of the 12 losses saved from v1.0 were read turn by turn: close games, no mistake in common.
+- **Rounds 5 and 6 with the larger network** (24,000 games each), against round 4's, sets open, 0.25 s a turn each: 54.0% ±4.6 and 51.5% ±4.2 (400 games each). Together a small lead that does not show; more
+  self-play alone adds next to nothing now. Round 7 was stopped for the settings below.
+- **Where the time goes** (one thread, 0.25 s a turn): with round 4's network about half on the network and its facts, a quarter on the simulator, a tenth on the menus, the rest on solving; with the larger one the
+  network takes 70%. Both are already written for the processor, so the next gain is sought in what the search looks at: menu sizes, share of exploring steps, samples of a turn's chance. These came from Salamence
+  and were not tuned for six a side.
+- **Settings of the search**, one at a time against the defaults, round 4's network, sets open, 0.25 s a turn, 400 games each: choices looked at inside the tree (6) 4 50.2%, 8 52.0%; exploring steps (0.5)
+  0.25 49.8%, 0.75 48.5%; samples of a turn's chance (1) 0.5 50.5%, 2 53.0%; choices at the root (24 and 16) 12 and 8 48.2%, 40 and 28 49.2%. All within ±4.1 to 4.8: nothing shows. The best of them, twice the samples,
+  is being played again on new teams, since the best of eight is likely lucky. **The larger network at 1 s a turn** (round 6's against round 4's): 50.3% ±5.1 (300 games). Dropped.
+- **Eight of v1.1's losses read turn by turn**: again close games. In three a second Protect in a row failed (one in three works), each time in a position already going wrong.
+- **Several cores** (`threads`; `go ... threads N`): the guesses at the hidden sets are trees of their own, so they grow side by side; with fewer guesses than cores several trees grow from one guess and pool what
+  they find at its root. On four free cores 89,000 outcomes in 1.5 s against 26,000 on one (3.4 times), 30 MB of memory; on an overloaded machine as many as on one. On one core it plays exactly as before. Four times the
+  time was worth 56% to 61% with sets open. A match of four cores against one follows when the machine is free; and how many guesses are best (4, 8, 16).
+- The ladder's machine has 4 cores, shared by all our engines (load 1.5 to 3 as a rule), so four a game is out and two is the candidate. With two busy loops beside it on 4 cores, 2 s a move: 62,800 outcomes on two
+  cores against 36,000 on one (1.75 times), 63,500 on four; slowest move 2.02 s in all three. What twice the search is worth is being measured over 1,000 games.

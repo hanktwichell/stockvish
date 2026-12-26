@@ -1,0 +1,153 @@
+|t:|1798088511
+|gametype|doubles
+|player|p1|Opponent|1|1413
+|player|p2|Stockvishy|266|1593
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798088520
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798088524
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Rillaboom|Grassy Glide|p2a: Froslass
+|-damage|p2a: Froslass|126/177
+|-damage|p1b: Rillaboom|90/100|[from] item: Life Orb
+|move|p2a: Froslass|Blizzard|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Incineroar|85/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Staraptor|Brave Bird|p1a: Incineroar
+|-damage|p1a: Incineroar|54/100
+|-damage|p2b: Staraptor|168/189|[from] Recoil
+|move|p1a: Incineroar|Flare Blitz|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1a: Incineroar|33/100|[from] Recoil
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|58/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Incineroar|64/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798088527
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|turn|2
+|
+|t:|1798088531
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Salamence|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|8/189
+|-unboost|p1b: Salamence|spa|2
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Salamence
+|-damage|p1b: Salamence|47/100
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|123/207
+|-damage|p1a: Incineroar|50/100g|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Kingambit|135/207|[from] Grassy Terrain
+|-heal|p1a: Incineroar|56/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798088536
+|switch|p2b: Rillaboom|Rillaboom, L50, M|199/199
+|move|p1b: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Kingambit|121/207
+|-damage|p2b: Rillaboom|113/199
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|35/207
+|-damage|p1a: Incineroar|42/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|125/199|[from] Grassy Terrain
+|-heal|p2a: Kingambit|47/207|[from] Grassy Terrain
+|-heal|p1a: Incineroar|48/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798088536
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798088540
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Rillaboom|High Horsepower|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p2a: Kingambit|Iron Head|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|137/199|[from] Grassy Terrain
+|-heal|p2a: Kingambit|59/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798088543
+|move|p2a: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|53/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Rillaboom|105/199|[from] Recoil
+|
+|win|Stockvishy

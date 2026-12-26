@@ -1,0 +1,304 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733950724",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T20:01:07.000Z",
+ "version": "1.5",
+ "arm": "lookahead",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733950724",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+  "ratingBefore": 1674,
+  "ratingAfter": 1652,
+  "preview": [
+   "Raichu",
+   "Staraptor",
+   "Arcanine-Hisui",
+   "Gholdengo",
+   "Milotic",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Arcanine-Hisui",
+   "Gholdengo",
+   "Milotic",
+   "Staraptor"
+  ],
+  "leads": [
+   "Arcanine-Hisui",
+   "Gholdengo"
+  ],
+  "revealed": [
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Flare Blitz"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Milotic",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1650,
+  "preview": [
+   "Froslass",
+   "Heatran",
+   "Terrakion",
+   "Sneasler",
+   "Garchomp",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Froslass",
+   "Garchomp",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Froslass",
+   "Garchomp"
+  ],
+  "revealed": [
+   {
+    "species": "Froslass",
+    "moves": [
+     "Protect",
+     "Shadow Ball",
+     "Blizzard"
+    ],
+    "item": "Froslassite",
+    "ability": null,
+    "mega": "Froslass-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Earthquake"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=lookahead:te=5:op:hb:tp",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3425",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.507",
+    "oppbring {\"mons\":[{\"name\":\"Froslass\",\"lead\":0.567,\"bring\":0.865},{\"name\":\"Heatran\",\"lead\":0.195,\"bring\":0.484},{\"name\":\"Terrakion\",\"lead\":0.267,\"bring\":0.611},{\"name\":\"Sneasler\",\"lead\":0.367,\"bring\":0.686},{\"name\":\"Garchomp\",\"lead\":0.331,\"bring\":0.740},{\"name\":\"Rillaboom\",\"lead\":0.272,\"bring\":0.614}],\"leads\":[{\"lead\":[\"Froslass\",\"Sneasler\"],\"p\":0.183},{\"lead\":[\"Froslass\",\"Garchomp\"],\"p\":0.127},{\"lead\":[\"Froslass\",\"Terrakion\"],\"p\":0.099},{\"lead\":[\"Froslass\",\"Rillaboom\"],\"p\":0.093},{\"lead\":[\"Froslass\",\"Heatran\"],\"p\":0.067}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3425",
+     "p": 1
+    }
+   ],
+   "memory": 22
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1, move 4",
+   "engine": true,
+   "info": [
+    "sims 35954 rows 54 cols 46 dets 4 value 0.335 time 2015 human 0.273"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 4",
+     "p": 0.45
+    },
+    {
+     "choice": "move 1 1, move 4",
+     "p": 0.205
+    },
+    {
+     "choice": "move 4, switch 3",
+     "p": 0.184
+    },
+    {
+     "choice": "move 4, move 1",
+     "p": 0.126
+    },
+    {
+     "choice": "move 2 1, move 1",
+     "p": 0.016
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 1, switch 4",
+   "engine": true,
+   "info": [
+    "belief 0.783",
+    "sims 29287 rows 46 cols 16 dets 4 value 0.288 time 2086 human 0.705"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, switch 4",
+     "p": 0.751
+    },
+    {
+     "choice": "move 3 2, move 1",
+     "p": 0.123
+    },
+    {
+     "choice": "move 1 1, move 1",
+     "p": 0.083
+    },
+    {
+     "choice": "move 1 1, switch 3",
+     "p": 0.027
+    },
+    {
+     "choice": "switch 3, move 1",
+     "p": 0.015
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [
+    "sims 35508 rows 2 cols 1 dets 4 value 0.123 time 2037 human 0.705"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.783",
+    "sims 15244 rows 41 cols 19 dets 4 value 0.255 time 2053 human 0.705"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 mega, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.783",
+    "sims 40848 rows 25 cols 13 dets 4 value 0.284 time 2010 human 0.705"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 2 1",
+     "p": 0.649
+    },
+    {
+     "choice": "move 3 mega, move 4",
+     "p": 0.351
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.930",
+    "sims 85310 rows 4 cols 28 dets 4 value 0.002 time 2009 human 0.837"
+   ],
+   "policy": [
+    {
+     "choice": "move 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

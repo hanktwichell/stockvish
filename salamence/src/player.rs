@@ -1,0 +1,60 @@
+//! Salamence as a player for quick matches inside the simulator, where both sides' sets are open.
+//! `sal:NET:key=value:...` with ms, steps, mine, theirs, inner, explore, widen, base, floor (1 = always the likeliest),
+//! pv (preview ms), pfloor, policy=1 (no search: the policy alone).
+use crate::net::*;
+use crate::search::*;
+use std::collections::HashMap;
+use std::sync::{Mutex, OnceLock};
+use std::time::Duration;
+use vgc::rng::Xoshiro;
+use vgc::search::player::Player;
+use vgc::sim::choice::{Choice, TeamChoice};
+use vgc::state::*;
+
+pub fn net(path: &str) -> &'static Net {
+    static N: OnceLock<Mutex<HashMap<String, &'static Net>>> = OnceLock::new();
+    let mut m = N.get_or_init(Default::default).lock().unwrap();
+    m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
+}
+
+pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub belief: Belief, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
+impl Sal {
+    pub fn new(spec: &str, seed: u64) -> Sal {
+        let mut it = spec.split(':'); it.next();
+        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), seen: vec![], r: Xoshiro::new(seed), last: None };
+        s.p.time = Duration::from_millis(100);
+        for kv in it {
+            let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
+            let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
+            match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
+                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(v), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
+        }
+        s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
+        s
+    }
+}
+impl Player for Sal {
+    fn name(&self) -> String { "salamence".into() }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        let l = b.legal_choices(side, false);
+        if l.len() == 1 { return l[0]; }
+        if self.policy { let z = self.net.see(b, &mut self.st); let p = self.net.policy(b, &z, &self.st, side, &l); let m: Vec<(Choice, f32)> = l.into_iter().zip(p).collect(); return take(&m, self.floor, &mut self.r); }
+        let mut j = Playouts { net: self.net, k: self.judge, r: Xoshiro::new(self.r.next_u64()) };
+        let mut p = self.p.clone(); p.types = self.belief.types();
+        let mut z = Search::new(self.net, &mut self.st, p, self.r.next_u64());
+        if self.judge > 0 { z.judge = Some(&mut j) }
+        if let Some((n, st)) = self.people.as_mut() { z.people = Some((*n, st)) }
+        let f = z.run(&[(1.0, *b)], side, None);
+        self.last = Some(f.value); self.seen = f.types;
+        take(&f.mix, self.floor, &mut self.r)
+    }
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        let mut p = self.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = Duration::from_millis(200);
+        let f = crate::preview::preview(self.net, &mut self.st, &[(1.0, *b)], side, Duration::from_millis(self.pv), &p, self.psub, self.r.next_u64(), None);
+        crate::preview::take(&f.mix, self.pfloor, &mut self.r)
+    }
+    fn observe(&mut self, _: &Battle, _: usize, c: Choice) { for m in std::mem::take(&mut self.seen) { self.belief.saw(&[(1.0, &m)], |x| *x == c) } }
+    fn rng(&mut self) -> &mut Xoshiro { &mut self.r }
+    fn last_value(&self) -> Option<f32> { self.last }
+}
+pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> { if spec.starts_with("sal:") { Box::new(Sal::new(spec, seed)) } else { vgc::search::player::from_spec(spec, seed) } }

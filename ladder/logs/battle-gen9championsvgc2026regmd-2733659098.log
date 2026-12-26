@@ -1,0 +1,148 @@
+|t:|1798084750
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1815
+|player|p2|Opponent|170|1821
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Pikachu, L50, M|
+|poke|p2|Talonflame, L50, M|
+|teampreview|4
+|
+|t:|1798084760
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p2a: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p1b: Sneasler
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798084769
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Sneasler|Dire Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|41/100
+|-damage|p1b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1b: Sneasler|115/155|[from] item: Life Orb
+|move|p2a: Gardevoir|Expanding Force|p1a: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|2
+|-damage|p1a: Dragonite|113/168
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvish Bot|move: Tailwind
+|
+|upkeep
+|
+|t:|1798084771
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798084775
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|
+|upkeep
+|
+|t:|1798084780
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798084784
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Dragonite|Dragon Pulse|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p1b: Basculegion|Last Respects|p2a: Regidrago
+|-damage|p2a: Regidrago|22/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Dragonite|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|40/168
+|-damage|p1b: Basculegion|155/210
+|-damage|p2a: Regidrago|12/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798084787
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798084790
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Dragonite|Heat Wave|p2b: Basculegion|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-sideend|p1: Stockvish Bot|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798084792
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvish Bot|move: Tailwind
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p2b: Basculegion|Last Respects|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798084793
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798084795
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Kingambit|Iron Head|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798084797
+|move|p1b: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Stockvish Bot

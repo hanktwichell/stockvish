@@ -1,0 +1,189 @@
+|t:|1798121767
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1535
+|player|p2|Opponent|102|1635
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1798121774
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Primarina|atk|1
+|-unboost|p2b: Salamence|atk|1
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798121777
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Double-Edge|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|7/207
+|-damage|p2b: Salamence|61/100|[from] Recoil
+|move|p1b: Gholdengo|Make It Rain|p2b: Salamence|[spread] p2a,p2b
+|-damage|p2a: Primarina|57/100
+|-damage|p2b: Salamence|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Salamence
+|move|p2a: Primarina|Hydro Cannon|p1b: Gholdengo
+|-damage|p1b: Gholdengo|39/183
+|-mustrecharge|p2a: Primarina
+|
+|-heal|p1b: Gholdengo|50/183|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|19/207|[from] Grassy Terrain
+|-heal|p2a: Primarina|63/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798121778
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|2
+|
+|t:|1798121781
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2b: Indeedee|Psyshock|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|cant|p2a: Primarina|recharge
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Indeedee|93/100|[from] Sandstorm
+|-damage|p2a: Primarina|57/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798121783
+|switch|p1a: Gholdengo|Gholdengo, L50|50/183
+|turn|3
+|
+|t:|1798121786
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1b: Tyranitar|Rock Slide|p2b: Indeedee|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|81/100
+|move|p1a: Gholdengo|Make It Rain|p2b: Indeedee|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-damage|p2a: Sneasler|16/100
+|-unboost|p1a: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|10/100|[from] Sandstorm
+|-damage|p2b: Indeedee|87/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798121788
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Sneasler|Throat Chop|p1a: Salamence
+|-damage|p1a: Salamence|133/172
+|-start|p1a: Salamence|Throat Chop|[silent]
+|move|p2b: Indeedee|Psyshock|p1a: Salamence
+|-damage|p1a: Salamence|60/172
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|4/100|[from] Sandstorm
+|-damage|p1a: Salamence|50/172|[from] Sandstorm
+|-damage|p2b: Indeedee|81/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798121791
+|switch|p1b: Gholdengo|Gholdengo, L50|50/183
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Sneasler|Throat Chop|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p2b: Indeedee|Psyshock|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|0 fnt|[from] Sandstorm
+|-damage|p1a: Salamence|40/172|[from] Sandstorm
+|-damage|p2b: Indeedee|75/100|[from] Sandstorm
+|faint|p2a: Sneasler
+|-end|p1a: Salamence|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798121792
+|switch|p2a: Primarina|Primarina, L50, F|57/100
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|turn|6
+|
+|t:|1798121795
+|move|p2b: Indeedee|Helping Hand|p2a: Primarina
+|-singleturn|p2a: Primarina|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Salamence|Hyper Voice|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Primarina|36/100
+|-damage|p2b: Indeedee|35/100
+|move|p1b: Tyranitar|Rock Slide|p2a: Primarina|[spread] p2a,p2b
+|-damage|p2a: Primarina|8/100
+|-damage|p2b: Indeedee|6/100
+|move|p2a: Primarina|Hydro Cannon|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|-mustrecharge|p2a: Primarina
+|faint|p1b: Tyranitar
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1798121797
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Indeedee|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|upkeep
+|turn|8
+|
+|t:|1798121800
+|move|p1a: Salamence|Hyper Voice|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|win|StockvishSalamence

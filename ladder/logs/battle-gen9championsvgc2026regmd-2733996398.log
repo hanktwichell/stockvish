@@ -1,0 +1,204 @@
+|t:|1798150032
+|gametype|doubles
+|player|p1|Opponent|1|1573
+|player|p2|StockvishSalamence|1|1739
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798150039
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798150042
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|100/275
+|-damage|p1a: Basculegion|70/100|[from] Recoil
+|move|p1b: Pelipper|Hurricane|p2a: Regidrago
+|-damage|p2a: Regidrago|19/275
+|-start|p2a: Regidrago|confusion
+|-activate|p2a: Regidrago|confusion
+|move|p2a: Regidrago|Dragon Energy|p1b: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Basculegion|61/100
+|-damage|p1b: Pelipper|92/100
+|-damage|p2a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2a: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798150042
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|turn|2
+|
+|t:|1798150044
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p1a: Basculegion|Wave Crash|p2b: Indeedee
+|-damage|p2b: Indeedee|10/154
+|-damage|p1a: Basculegion|45/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1a: Basculegion|21/100|[from] Recoil
+|move|p2a: Incineroar|Parting Shot|p1b: Pelipper
+|-unboost|p1b: Pelipper|atk|1
+|-unboost|p1b: Pelipper|spa|1
+|
+|t:|1798150045
+|switch|p2a: Gengar|Gengar-Mega, L50, M|135/135|[from] Parting Shot
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798150048
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|move|p1b: Pelipper|Hurricane|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798150050
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Basculegion|Wave Crash|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Basculegion|5/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1a: Basculegion|3/100|[from] Recoil
+|move|p2a: Gengar|Sludge Bomb|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Pelipper|Muddy Water|p2a: Gengar
+|-damage|p2a: Gengar|84/135
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798150051
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|turn|5
+|
+|t:|1798150053
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|move|p2b: Incineroar|Parting Shot|p1a: Archaludon
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1a: Archaludon|spa|1
+|move|p1b: Pelipper|Muddy Water|p2a: Gengar|[spread] p2b
+|-activate|p2a: Gengar|move: Protect
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|86/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|129/172|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798150055
+|move|p2a: Gengar|Sludge Bomb|p1b: Pelipper
+|-damage|p1b: Pelipper|30/100
+|-status|p1b: Pelipper|psn
+|move|p1a: Archaludon|Dragon Pulse|p2a: Gengar
+|-damage|p2a: Gengar|18/135
+|move|p2b: Incineroar|Throat Chop|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798150055
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|turn|7
+|
+|t:|1798150057
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1a: Archaludon|Dragon Pulse|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|move|p2b: Incineroar|Flare Blitz|p1b: Golisopod
+|-damage|p1b: Golisopod|52/100
+|-damage|p2b: Incineroar|100/172|[from] Recoil
+|move|p1b: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|19/172
+|-heal|p1b: Golisopod|74/100|[from] drain|[of] p2b: Incineroar
+|
+|upkeep
+|turn|8
+|
+|t:|1798150059
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Gengar|Icy Wind|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Archaludon|80/100
+|-damage|p1b: Golisopod|67/100
+|-unboost|p1a: Archaludon|spe|1
+|-unboost|p1b: Golisopod|spe|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Incineroar|Throat Chop|p1a: Archaludon
+|-crit|p1a: Archaludon
+|-damage|p1a: Archaludon|34/100
+|-start|p1a: Archaludon|Throat Chop|[silent]
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2a: Gengar
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|move|p1b: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|-heal|p1b: Golisopod|73/100|[from] drain|[of] p2b: Incineroar
+|faint|p2b: Incineroar
+|
+|win|Opponent

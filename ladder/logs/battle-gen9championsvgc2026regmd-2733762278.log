@@ -1,0 +1,157 @@
+|t:|1798109068
+|gametype|doubles
+|player|p1|Opponent|1|1662
+|player|p2|Stockvishy|266|1769
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798109080
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798109087
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Iron Head|p1b: Dragapult
+|-damage|p1b: Dragapult|37/100
+|move|p1b: Dragapult|Phantom Force||[still]
+|-prepare|p1b: Dragapult|Phantom Force
+|move|p2a: Tyranitar|Rock Slide|p1b: Dragapult|[spread] p1a
+|-miss|p2a: Tyranitar|p1b: Dragapult
+|-damage|p1a: Rillaboom|66/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1a: Rillaboom|37/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragapult|31/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|31/100|[from] Sandstorm
+|-heal|p1a: Rillaboom|37/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798109089
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798109093
+|move|p2b: Excadrill|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2a: Sneasler|Rock Slide|p1b: Dragapult|[miss]
+|-miss|p2a: Sneasler|p1b: Dragapult
+|move|p1b: Dragapult|Phantom Force|p2b: Excadrill|[from] lockedmove
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p1b: Dragapult|25/100|[from] Sandstorm
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p2b: Excadrill|12/187|[from] Grassy Terrain
+|-heal|p1b: Dragapult|31/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798109094
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1798109097
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Sneasler|Rock Slide|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|55/100
+|-damage|p1b: Dragapult|1/100
+|move|p1b: Dragapult|Phantom Force||[still]
+|-prepare|p1b: Dragapult|Phantom Force
+|move|p1a: Froslass|Blizzard|p2b: Excadrill|[spread] p2a,p2b
+|-damage|p2a: Sneasler|87/187
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|98/187|[from] Grassy Terrain
+|-heal|p1a: Froslass|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798109099
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|turn|4
+|
+|t:|1798109103
+|move|p2b: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|20/100y
+|move|p2a: Sneasler|Rock Slide|p1b: Dragapult|[spread] p1a
+|-miss|p2a: Sneasler|p1b: Dragapult
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p1b: Dragapult|Phantom Force|p2a: Sneasler|[from] lockedmove
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dragapult|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798109104
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|5
+|
+|t:|1798109107
+|move|p2b: Rillaboom|Grassy Glide|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|move|p1a: Heatran|Heat Wave|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|43/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|55/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798109110
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-crit|p1a: Heatran
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|5/100
+|move|p1a: Heatran|Flash Cannon|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

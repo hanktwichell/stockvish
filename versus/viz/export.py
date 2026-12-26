@@ -72,7 +72,7 @@ def get(id, back):
 with ThreadPoolExecutor(8) as ex:
     species = sorted({m[0] for r in reps.values() for s in r['steps'] for x in s['state']['sides'] for m in x['mons']})
     front, back = [list(ex.map(lambda n: get(sid(n), b), species)) for b in (False, True)]
-json.dump({'gz': site, 'live': opt['--live'], 'planned': int(opt['--planned']) or len(games), 'note': opt['--note'] or who.get('note', ''), 'updated': int(time.time()), 'teams': {i: {'name': n, 'short': SHORT.get(n, n)} for i, n in sorted(names.items())},
+json.dump({'gz': site, 'sets': who.get('sets', 0), 'live': opt['--live'], 'planned': int(opt['--planned']) or len(games), 'note': opt['--note'] or who.get('note', ''), 'updated': int(time.time()), 'teams': {i: {'name': n, 'short': SHORT.get(n, n)} for i, n in sorted(names.items())},
            'sprites': {n: {'front': f, 'back': b} for n, f, b in zip(species, front, back)}}, open(out + '/match.json', 'w'), ensure_ascii=False)
 page = open(here + '/index.html').read()
 for e in (A, B):

@@ -1,0 +1,171 @@
+|t:|1798144842
+|gametype|doubles
+|player|p1|Opponent|1|1767
+|player|p2|StockvishTyranitar|170|1895
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798144850
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|switch|p2b: Glimmora|Glimmora, L50, M|184/184
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798144854
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Ninetales|Blizzard|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|72/100
+|-damage|p1b: Indeedee|58/100
+|move|p1a: Armarouge|Expanding Force|p2b: Glimmora|[spread] p2a,p2b
+|-supereffective|p2b: Glimmora|1
+|-damage|p2a: Ninetales|64/178
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/184
+|move|p2b: Glimmora|Power Gem|p1b: Indeedee
+|-damage|p1b: Indeedee|16/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798144856
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|move|p1a: Armarouge|Protect|p1a: Armarouge
+|-singleturn|p1a: Armarouge|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Armarouge|[spread] p1b
+|-activate|p1a: Armarouge|move: Protect
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798144857
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798144859
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Armarouge|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1b: Sneasler|Rock Slide|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Ninetales|20/178
+|-damage|p2b: Staraptor|114/182
+|move|p2a: Ninetales|Encore|p1a: Armarouge
+|-start|p1a: Armarouge|Encore
+|move|p1a: Armarouge|Protect||[still]
+|-fail|p1a: Armarouge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798144861
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Rock Slide|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|122/182
+|-damage|p2b: Staraptor|90/182
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798144866
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798144869
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Raichu
+|-damage|p1a: Raichu|67/100
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798144869
+|switch|p1a: Armarouge|Armarouge, L50, M|72/100
+|turn|7
+|
+|t:|1798144871
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|38/182|[from] Recoil
+|move|p2a: Ceruledge|Bitter Blade|p1a: Armarouge
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|42/100
+|-heal|p2a: Ceruledge|147/182|[from] drain|[of] p1a: Armarouge
+|-ability|p1a: Armarouge|Weak Armor|boost
+|-unboost|p1a: Armarouge|def|1
+|-boost|p1a: Armarouge|spe|2
+|move|p1a: Armarouge|Expanding Force|p2a: Ceruledge
+|-damage|p2a: Ceruledge|74/182
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|119/182|[from] item: Sitrus Berry
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798144874
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|
+|win|StockvishTyranitar

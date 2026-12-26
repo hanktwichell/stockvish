@@ -1,0 +1,182 @@
+|t:|1798121666
+|gametype|doubles
+|player|p1|Opponent|1|1690
+|player|p2|StockvishTyranitar|170|1827
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798121674
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798121676
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|move|p1b: Sneasler|Dire Claw|p2a: Milotic
+|-damage|p2a: Milotic|128/200
+|move|p2a: Milotic|Hypnosis|p1a: Indeedee
+|-status|p1a: Indeedee|slp|[from] move: Hypnosis
+|cant|p1a: Indeedee|slp
+|
+|-heal|p2a: Milotic|140/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798121679
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|move|p1b: Sneasler|Dire Claw|p2a: Milotic
+|-damage|p2a: Milotic|76/200
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|19/100
+|
+|-heal|p2a: Milotic|88/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798121681
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Armarouge|Expanding Force|p2a: Milotic|[spread] 
+|-activate|p2a: Milotic|move: Protect
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-heal|p2a: Milotic|100/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798121683
+|move|p2a: Milotic|Protect||[still]
+|-fail|p2a: Milotic
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|30/200
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Armarouge|Expanding Force|p2a: Milotic|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|upkeep
+|
+|t:|1798121684
+|switch|p2a: Raichu|Raichu, L50, F|167/167
+|turn|5
+|
+|t:|1798121686
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Armarouge|Expanding Force|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Ceruledge|71/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|116/182|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-heal|p2b: Ceruledge|131/182|[from] drain|[of] p1b: Sneasler
+|faint|p1b: Sneasler
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798121686
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|6
+|
+|t:|1798121689
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100 slp
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2a: Raichu|Zap Cannon|p1a: Armarouge
+|-damage|p1a: Armarouge|22/100
+|-status|p1a: Armarouge|par
+|move|p2b: Ceruledge|Bitter Blade|p1b: Indeedee
+|-damage|p1b: Indeedee|47/100 slp
+|-heal|p2b: Ceruledge|178/182|[from] drain|[of] p1b: Indeedee
+|-damage|p2b: Ceruledge|148/182|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Armarouge|Expanding Force|p2b: Ceruledge|[spread] p2a,p2b
+|-damage|p2a: Raichu|35/167
+|-damage|p2b: Ceruledge|39/182
+|
+|upkeep
+|turn|7
+|
+|t:|1798121691
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|move|p2a: Raichu|Focus Blast|p1a: Armarouge
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|move|p2b: Ceruledge|Bitter Blade|p1b: Raichu
+|-damage|p1b: Raichu|29/100
+|-heal|p2b: Ceruledge|98/182|[from] drain|[of] p1b: Raichu
+|
+|upkeep
+|
+|t:|1798121691
+|switch|p1a: Indeedee|Indeedee-F, L50, F|47/100 slp
+|turn|8
+|
+|t:|1798121693
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|cant|p1a: Indeedee|slp
+|
+|upkeep
+|
+|t:|1798121694
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|9
+|
+|t:|1798121696
+|move|p2a: Raichu|Focus Blast|p1a: Indeedee
+|-damage|p1a: Indeedee|10/100 slp
+|move|p2b: Ninetales|Freeze-Dry|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|win|StockvishTyranitar

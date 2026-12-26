@@ -1,0 +1,94 @@
+|t:|1798100933
+|gametype|doubles
+|player|p1|Stockvishy|266|1649
+|player|p2|Opponent|265|1566
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798100948
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798100965
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Raichu|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|91/100
+|-damage|p1a: Raichu|120/137|[from] ability: Rough Skin|[of] p2b: Garchomp
+|cant|p2b: Garchomp|flinch
+|move|p1b: Rillaboom|Wood Hammer|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Rillaboom|182/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|-damage|p1b: Rillaboom|123/207|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Raichu|128/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|135/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798100966
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798100987
+|move|p1a: Raichu|Zap Cannon|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p2b: Sneasler|Gunk Shot|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|147/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798100989
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798100994
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Stockvishy

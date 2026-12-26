@@ -7,8 +7,8 @@
  * 50 = even). With the Rust engine, its model of human play says which plays few would have found.
  *
  * With `rust`, the Engine project's simulator ranks each turn instead (its `best` op, through
- * positionLog()). It can't be asked about one play the way bestMove()'s `include` can, so a play
- * outside the choices its search explored isn't graded.
+ * positionLog()), and is asked to rank the played move too: its search leaves out plays it thinks can't be right,
+ * such as not Mega Evolving. An engine build that can't be asked leaves those ungraded.
  */
 import type { SetFactory } from '../data/sets.ts';
 import type { ReplayData, ReplayAction } from '../data/replay.ts';
@@ -16,7 +16,7 @@ import { inferReplaySets, boardFromReplay, labelMatches } from './replay-board.t
 import { bestMove, type Quality } from './search.ts';
 import { rustBoardRanking, type RustEngine } from './rust-search.ts';
 import { positionLog, priorFromPolicy } from './position-log.ts';
-import { costOf, creditOf, gradePlay, noGrades, RUST_LIMITS, TS_LIMITS, type Grade, type Play } from './grades.ts';
+import { costOf, creditOf, gradePlay, markPlay, noGrades, RUST_LIMITS, TS_LIMITS, type Grade, type Play } from './grades.ts';
 
 export interface ReviewTurn {
   turn: number;
@@ -62,18 +62,18 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
     onProgress?.(`Reviewing turn ${t} of ${r.turns.length}`, (t - 1) / r.turns.length);
     const snap = r.turns[t - 1];
     const played = snap.actions[side];
-    const actors = snap.sides[side].mons.filter(m => m.slot !== null && !m.fainted).length;
+    const actors = snap.sides[side].mons.filter(m => m.slot !== null && !m.fainted && !m.commanding).length;
     const entry: ReviewTurn = { turn: t, played };
     turns.push(entry);
     if (!played.length) { entry.skipped = 'No choice recorded (nothing to do, or the game ended).'; continue; }
     // A turn where a Pokémon never acted can't be graded, but it still gets a position score for the graph.
-    const gradable = played.length >= actors;
+    const forced = played.some(x => x.forced), gradable = played.length >= actors && !forced;
     const matchesPlayed = (labels: string[]) => played.every(x => labels.some(l => labelMatches(l, x)));
     try {
       const board = boardFromReplay(r, t, side, sets, sheets);
       let best: Play, mine: (Play & { rank: number }) | undefined, plays: Play[];
       if (rust) {
-        const ranked = (await rustBoardRanking(rust.engine, board, factory, rust.ms)).best;
+        const ranked = (await rustBoardRanking(rust.engine, board, factory, rust.ms, undefined, gradable ? matchesPlayed : undefined)).best;
         best = ranked[0];
         if (!best) throw new Error('no choices ranked');
         const human = await humanPlays(rust.engine, board, factory);
@@ -87,14 +87,22 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
       }
       entry.engine = best.labels;
       entry.engineScore = best.score;
+      if (forced) { entry.skipped = "Encore hit before a Pokémon moved and changed its move, so its choice isn't in the log."; continue; }
       if (!gradable) { entry.skipped = "A Pokémon didn't get to act (fainted first, flinched, asleep...), so its choice isn't in the log."; continue; }
-      if (!mine) { entry.skipped = rust ? "Stockvish Dragonite's search didn't explore this play, so it can't grade it." : "The engine couldn't reproduce this play (an effect or forme it doesn't model)."; continue; }
+      if (!mine) { entry.skipped = rust ? "Stockvish Dragonite couldn't be asked about this play (an effect it doesn't model, or an older build of it)." : "The engine couldn't reproduce this play (an effect or forme it doesn't model)."; continue; }
       entry.playedLabels = mine.labels;
       entry.playedScore = mine.score;
       entry.rank = mine.rank;
-      const { cost, decided } = costOf(best.score, mine.score);
-      entry.regret = cost;
-      entry.grade = gradePlay(plays, mine, limits, t === 1);
+      let { cost, decided } = costOf(best.score, mine.score);
+      if (played.some(x => x.unsure) && plays.filter(p => matchesPlayed(p.labels)).length > 1) {
+        // It can have been aimed at either of two: both have to come to the same verdict.
+        const mark = markPlay(plays, played.map(x => ({ side, species: x.species, kind: x.kind, move: x.move, to: x.switchTo, mega: x.mega, target: x.unsure || !x.targetSpecies ? undefined : { side: 1 - side as 0 | 1, species: x.targetSpecies } })), limits, t === 1);
+        if (!mark) { delete entry.rank; delete entry.playedScore; entry.skipped = "The log doesn't show which of the two it was aimed at (Follow Me, or the other one had just fainted), and that decides the verdict."; continue; }
+        entry.playedLabels = mark.labels; entry.regret = cost = decided = mark.cost; entry.grade = mark.grade; delete entry.rank;
+      } else {
+        entry.regret = cost;
+        entry.grade = gradePlay(plays, mine, limits, t === 1);
+      }
       credit += creditOf(entry.grade, decided, limits);
       counts[entry.grade]++;
     } catch (e: any) {

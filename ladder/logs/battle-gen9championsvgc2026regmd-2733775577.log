@@ -1,0 +1,188 @@
+|t:|1798112208
+|gametype|doubles
+|player|p1|Opponent|1|1763
+|player|p2|Stockvishy|266|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798112216
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798112220
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Kingambit|Sucker Punch|p2a: Salamence
+|-damage|p2a: Salamence|85/172
+|move|p2a: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|81/100
+|-damage|p1b: Farigiraf|59/100
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798112221
+|switch|p1a: Camerupt|Camerupt, L50, M|100/100
+|turn|2
+|
+|t:|1798112224
+|detailschange|p1a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1a: Camerupt|Camerupt|Cameruptite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Camerupt|Earth Power|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798112228
+|move|p1a: Camerupt|Earth Power|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|move|p1b: Farigiraf|Psychic|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Salamence|Hyper Voice|p1a: Camerupt|[spread] p1a,p1b
+|-damage|p1a: Camerupt|62/100
+|-damage|p1b: Farigiraf|16/100
+|
+|upkeep
+|
+|t:|1798112229
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1798112232
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Camerupt|Heat Wave|p2a: Tyranitar|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|141/177
+|move|p1b: Farigiraf|Psychic|p2a: Tyranitar
+|-immune|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Farigiraf|10/100|[from] Sandstorm
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798112235
+|switch|p2b: Salamence|Salamence-Mega, L50, F|85/172
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Camerupt|Earth Power|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Salamence
+|-damage|p2b: Salamence|9/172
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Farigiraf|4/100|[from] Sandstorm
+|-damage|p2b: Salamence|0 fnt|[from] Sandstorm
+|faint|p2b: Salamence
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798112235
+|switch|p2b: Sneasler|Sneasler, L50, F|176/187
+|turn|6
+|
+|t:|1798112238
+|move|p1a: Camerupt|Protect|p1a: Camerupt
+|-singleturn|p1a: Camerupt|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Camerupt
+|-activate|p1a: Camerupt|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|-enditem|p1b: Farigiraf|Grassy Seed|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1b: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|165/187|[from] Sandstorm
+|upkeep
+|
+|t:|1798112239
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|7
+|
+|t:|1798112241
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|move|p1a: Camerupt|Ancient Power|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|154/187|[from] Sandstorm
+|-damage|p1b: Rillaboom|94/100|[from] Sandstorm
+|-heal|p2b: Sneasler|165/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p1a: Camerupt|68/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798112243
+|move|p2b: Sneasler|Rock Slide|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Camerupt|45/100
+|-damage|p1b: Rillaboom|78/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|72/187
+|-damage|p1b: Rillaboom|63/100|[from] Recoil
+|move|p1a: Camerupt|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent

@@ -1,0 +1,103 @@
+|t:|1798132866
+|gametype|doubles
+|player|p1|Opponent|266|1736
+|player|p2|StockvishTyranitar|170|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Lycanroc-Dusk, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Meganium, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798132874
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Latias|Latias, L50, F|100/100
+|switch|p1b: Meganium|Meganium, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Latias|atk|1
+|-unboost|p1b: Meganium|atk|1
+|turn|1
+|
+|t:|1798132898
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|detailschange|p1b: Meganium|Meganium-Mega, L50, M
+|-mega|p1b: Meganium|Meganium|Meganiumite
+|move|p1a: Latias|Tailwind|p1a: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Meganium|Solar Beam||[still]
+|-prepare|p1b: Meganium|Solar Beam
+|-activate|p1b: Meganium|ability: Mega Sol
+|-anim|p1b: Meganium|Solar Beam|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|upkeep
+|
+|t:|1798132901
+|switch|p2a: Kingambit|Kingambit, L50, M|203/203
+|turn|2
+|
+|t:|1798132917
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Meganium|Protect|p1b: Meganium
+|-singleturn|p1b: Meganium|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Iron Head|p1b: Meganium
+|-activate|p1b: Meganium|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798132932
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Meganium|atk|1
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Meganium|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|29/189
+|move|p1a: Kingambit|Low Kick|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798132932
+|switch|p2b: Kingambit|Kingambit, L50, M|203/203
+|turn|4
+|
+|t:|1798132935
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Meganium|Weather Ball|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

@@ -1,0 +1,141 @@
+|t:|1798115918
+|gametype|doubles
+|player|p1|Opponent|169|1793
+|player|p2|Stockvishy|266|1841
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798115926
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798115928
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Gholdengo
+|-immune|p2a: Gholdengo
+|move|p1a: Indeedee|Expanding Force|p2b: Excadrill|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|129/183
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|94/100|[from] Sandstorm
+|-damage|p1a: Indeedee|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798115932
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p2a: Gholdengo|Shadow Ball|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|88/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798115932
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|turn|3
+|
+|t:|1798115934
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2b: Excadrill|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Salamence|Heat Wave|p2b: Excadrill|[spread] p2a,p2b
+|-supereffective|p2a: Gholdengo|1
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Gholdengo|39/183
+|-damage|p2b: Excadrill|75/187
+|move|p2a: Gholdengo|Shadow Ball|p1a: Salamence
+|-damage|p1a: Salamence|17/100
+|-unboost|p1a: Salamence|spd|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|11/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798115935
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|4
+|
+|t:|1798115937
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Excadrill|Rock Slide|p1a: Salamence|[spread] 
+|-activate|p1a: Salamence|move: Protect
+|-activate|p1b: Arcanine|move: Protect
+|move|p2a: Gholdengo|Shadow Ball|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|5/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798115940
+|move|p2b: Excadrill|Rock Slide|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-supereffective|p1b: Arcanine|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Arcanine|66/100
+|faint|p1a: Salamence
+|cant|p1b: Arcanine|flinch
+|move|p2a: Gholdengo|Shadow Ball|p1b: Arcanine
+|-damage|p1b: Arcanine|5/100
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798115942
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p2b: Excadrill|Iron Head|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|Stockvishy

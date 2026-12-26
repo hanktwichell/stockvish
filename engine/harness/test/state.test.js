@@ -46,7 +46,7 @@ test('state JSON: schema, OTS and CTS views', async () => {
       const foe = side === 'p1' ? 'p2' : 'p1';
       const team = Teams.unpack(players[side].team);
       const oppTeam = Teams.unpack(players[foe].team);
-      const oppSheet = oppTeam.map(s => ({species: s.species, item: s.item, ability: s.ability, moves: s.moves}));
+      const oppSheet = oppTeam.map(s => ({species: s.species, item: s.item, ability: s.ability, moves: s.moves, nature: s.nature}));
       for (const mode of ['ots', 'cts']) {
         const tracker = makeTracker(side, {team, oppSheet, mode});
         let fed = 0;
@@ -70,7 +70,11 @@ test('state JSON: schema, OTS and CTS views', async () => {
           }
           assert.strictEqual(opp.pokemon.length, 6);
           for (const p of opp.pokemon) {
-            assert.ok(!('sp' in p) && !('nature' in p), 'opponent spread must stay hidden');
+            assert.ok(!('sp' in p), 'opponent stat points must stay hidden');
+            // Champions' open sheets show the nature
+            const sheet = oppSheet.find(x => toID(x.species) === p.baseSpecies || toID(x.species) === p.species);
+            if (mode === 'cts') assert.ok(!('nature' in p), 'opponent nature must stay hidden');
+            else if (sheet) assert.strictEqual(p.nature, toID(sheet.nature));
             const real = battle.getSide(foe).pokemon.find(x => toID(x.baseSpecies.name) === p.baseSpecies ||
               x.species.id === p.species);
             if (mode === 'cts') {

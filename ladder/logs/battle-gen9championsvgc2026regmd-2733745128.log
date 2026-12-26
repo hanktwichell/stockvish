@@ -1,0 +1,292 @@
+|t:|1798104827
+|gametype|doubles
+|player|p1|Stockvishy|266|1765
+|player|p2|Opponent|169|1780
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798104855
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, F|197/197
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798104869
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|move|p1b: Rillaboom|Fake Out|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|97/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Pelipper|Hurricane|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|76/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798104872
+|switch|p1b: Gengar|Gengar, L50, M|137/137
+|turn|2
+|
+|t:|1798104884
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Pelipper|Weather Ball|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p1a: Archaludon|Snarl|p2a: Pelipper|[spread] p2a,p2b
+|-damage|p2a: Pelipper|68/100
+|-damage|p2b: Archaludon|69/100
+|-unboost|p2a: Pelipper|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|75/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798104898
+|move|p1b: Gengar|Shadow Ball|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Gengar
+|-damage|p1b: Gengar|31/137
+|move|p1a: Archaludon|Draco Meteor|p2b: Archaludon
+|-damage|p2b: Archaludon|5/100
+|-unboost|p1a: Archaludon|spa|2
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Gengar|39/137|[from] Grassy Terrain
+|-heal|p2b: Archaludon|11/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798104910
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Archaludon|36/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|turn|4
+|
+|t:|1798104923
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Sinistcha
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|81/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Gengar|47/137|[from] Grassy Terrain
+|-heal|p2b: Archaludon|42/100|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|87/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798104934
+|switch|p1b: Swampert|Swampert, L50, F|177/177
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Archaludon|Snarl|p1b: Swampert|[spread] p1a
+|-miss|p2b: Archaludon|p1b: Swampert
+|-damage|p1a: Archaludon|156/197
+|-unboost|p1a: Archaludon|spa|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Snarl|p2a: Sinistcha|[spread] p2a,p2b
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|73/100
+|-damage|p2b: Archaludon|36/100
+|-unboost|p2a: Sinistcha|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|none
+|-heal|p2b: Archaludon|42/100|[from] Grassy Terrain
+|-heal|p1a: Archaludon|168/197|[from] Grassy Terrain
+|-heal|p1a: Archaludon|180/197|[from] item: Leftovers
+|-heal|p2a: Sinistcha|79/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798104949
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2b: Archaludon|Dragon Pulse|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p1b: Swampert|Ice Punch|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|34/100
+|-enditem|p2a: Sinistcha|Sitrus Berry|[eat]
+|-heal|p2a: Sinistcha|58/100|[from] item: Sitrus Berry
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Swampert|[spread] p1b
+|-activate|p1a: Archaludon|move: Protect
+|-supereffective|p1b: Swampert|2
+|-damage|p1b: Swampert|45/177
+|-heal|p2a: Sinistcha|96/100|[from] drain|[of] p1b: Swampert
+|
+|-heal|p1a: Archaludon|192/197|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798104962
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Archaludon|Dragon Pulse|p1a: Archaludon
+|-damage|p1a: Archaludon|93/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Swampert|Ice Punch|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|57/100
+|move|p1a: Archaludon|Snarl|p2a: Sinistcha|[spread] p2a
+|-miss|p1a: Archaludon|p2b: Archaludon
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|41/100
+|-unboost|p2a: Sinistcha|spa|1
+|
+|-heal|p1a: Archaludon|105/197|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798104976
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Swampert|atk|1
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2b: Archaludon|Snarl|p1a: Archaludon|[spread] p1b
+|-activate|p1a: Archaludon|move: Protect
+|-damage|p1b: Swampert|8/177
+|-unboost|p1b: Swampert|spa|1
+|move|p1b: Swampert|Ice Punch|p2b: Archaludon
+|-damage|p2b: Archaludon|38/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-heal|p1a: Archaludon|117/197|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798104989
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|39/197
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1a: Archaludon|[spread] p1a
+|-miss|p2b: Archaludon|p1b: Swampert
+|-damage|p1a: Archaludon|9/197
+|-unboost|p1a: Archaludon|spa|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Swampert|Ice Punch|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|76/100
+|move|p1a: Archaludon|Snarl|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|75/100
+|-damage|p2b: Archaludon|33/100
+|-boost|p2a: Staraptor|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|
+|-heal|p1a: Archaludon|21/197|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798105001
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Archaludon|Snarl|p1a: Archaludon|[spread] p1a,p1b
+|-damage|p1a: Archaludon|0 fnt
+|-damage|p1b: Swampert|0 fnt
+|faint|p1a: Archaludon
+|faint|p1b: Swampert
+|
+|upkeep
+|
+|t:|1798105002
+|switch|p1a: Gengar|Gengar-Mega, L50, M|47/137
+|turn|11
+|
+|t:|1798105005
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p2b: Archaludon|Snarl|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798105007
+|move|p2a: Staraptor|Brave Bird|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|-damage|p2a: Staraptor|66/100|[from] Recoil
+|
+|win|Opponent

@@ -1,0 +1,149 @@
+|t:|1798135776
+|gametype|doubles
+|player|p1|Opponent|169|1623
+|player|p2|Stockvishy|266|1754
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798135785
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798135787
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Dire Claw|p1a: Indeedee
+|-damage|p1a: Indeedee|52/100
+|-status|p1a: Indeedee|par
+|-damage|p2b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p1b: Gardevoir|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|115/226
+|-damage|p2b: Sneasler|55/155
+|move|p2a: Farigiraf|Thunderbolt|p1a: Indeedee
+|-damage|p1a: Indeedee|29/100 par
+|
+|upkeep
+|turn|2
+|
+|t:|1798135790
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Dire Claw|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Sneasler|30/155|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p1b: Gardevoir|Expanding Force|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Farigiraf|1
+|-supereffective|p2b: Sneasler|2
+|-damage|p2a: Farigiraf|45/226
+|-damage|p2b: Sneasler|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|101/226|[from] item: Sitrus Berry
+|faint|p2b: Sneasler
+|move|p2a: Farigiraf|Thunderbolt|p1b: Gardevoir
+|-damage|p1b: Gardevoir|77/100
+|
+|upkeep
+|
+|t:|1798135793
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798135795
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Kingambit|129/207
+|faint|p2a: Farigiraf
+|move|p1b: Gardevoir|Expanding Force|p2b: Kingambit
+|-immune|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798135796
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798135798
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|51/207
+|move|p2b: Kingambit|Iron Head|p1a: Regidrago
+|-damage|p1a: Regidrago|45/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798135800
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|125/210
+|-damage|p2b: Kingambit|15/207
+|move|p1b: Gardevoir|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Basculegion|17/210
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Basculegion|Last Respects|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798135801
+|switch|p1b: Rhyperior|Rhyperior, L50, F|100/100
+|turn|6
+|
+|t:|1798135803
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Rhyperior|Rock Slide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798135806
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

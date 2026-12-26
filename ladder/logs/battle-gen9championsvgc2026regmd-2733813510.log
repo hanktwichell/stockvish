@@ -1,0 +1,148 @@
+|t:|1798120243
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1803
+|player|p2|Opponent|1|1941
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798120251
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p1b: Milotic|Milotic, L50, M|200/200
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798120265
+|move|p2b: Regidrago|Draco Meteor|p1b: Milotic
+|-damage|p1b: Milotic|73/200
+|-unboost|p2b: Regidrago|spa|2
+|move|p1a: Ninetales|Blizzard|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Heatran|90/100
+|-damage|p2b: Regidrago|22/100
+|move|p2a: Heatran|Flash Cannon|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Milotic|Hypnosis|p2a: Heatran
+|-status|p2a: Heatran|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|85/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798120267
+|switch|p1a: Kingambit|Kingambit, L50, F|203/203
+|turn|2
+|
+|t:|1798120273
+|move|p2b: Regidrago|Draco Meteor|p1b: Milotic
+|-damage|p1b: Milotic|10/200
+|-unboost|p2b: Regidrago|spa|2
+|cant|p2a: Heatran|slp
+|move|p1b: Milotic|Hypnosis|p2b: Regidrago
+|-status|p2b: Regidrago|slp|[from] move: Hypnosis
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Heatran
+|-damage|p2a: Heatran|29/100 slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|22/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798120282
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|cant|p2b: Regidrago|slp
+|cant|p2a: Heatran|slp
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798120283
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Staraptor|atk|1
+|turn|4
+|
+|t:|1798120297
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798120311
+|switch|p2a: Regidrago|Regidrago, L50|22/100 slp
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1b: Staraptor|169/189|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|none
+|upkeep
+|
+|t:|1798120311
+|switch|p1b: Milotic|Milotic, L50, M|22/200
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|100/100
+|turn|6
+|
+|t:|1798120317
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Opponent

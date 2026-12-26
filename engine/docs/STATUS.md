@@ -10,6 +10,7 @@ regularly (`docs/agent2/STATUS.md`).
 | Simulator | `src/sim/` | Matches Showdown's Champions mod game for game in differential tests (`docs/SIM_FIDELITY.md`), Commander included (`teams/test/commander.txt`). ~9,000 self-play games a second. |
 | Open team sheets: best action | `engine` (`go`), `src/search/` | Simultaneous-move matrix game per turn (Nash by regret matching, opponent leaning on the human-habits model), two-turn lookahead on the pairs that matter, value network evaluation (`src/search/vnet.rs`). |
 | Closed team sheets | `src/position.rs`, `nash::solve_blocks` | Unknown sets drawn from usage priors (Reg M-C ladder stats blended with the 103 real Reg M-D tournament teams and 9,349 Reg M-D ladder teams from open-sheet Bo3 replays (`tools/logs/refresh_meta.sh`), natures from all of them: +33 and +25 Elo on closed sheets, `docs/ENGINE.md` Dec 20), narrowed by what was revealed; one strategy against several determinizations. |
+| Random Doubles | `ditto/`; `harness/random_sets.js`, `data/random_doubles.json` | Showdown's `gen9championsrandomdoublesbattle`, played by Stockvish Ditto (for Stockvish Bot): six a side, sets read off the generator's own table. In testing (`ditto/README.md`). |
 | Team preview | `src/search/preview.rs` | 90 x 90 matrix game over (leads, back) scored by 3-turn playouts. |
 | Human players' habits | `src/search/human.rs`, `data/human_policy.json` | A model of how ladder players choose (moves, targets, switches, pairs, team preview), fitted on ~70,000 logged Champions games; the search assumes the opponent plays it 90% of the time and its best otherwise. |
 | Teams | `teambuild`, `teameval`, `teamplan` | Recommended teams in `docs/TEAMS.md`: team S (a Snow team the engine found among the ladder teams: 82-86% against held-out ladder teams, 84% against the tournament teams, 84% head to head with the engine's best build) for the ladder; game plans in `docs/plans/`. |
@@ -46,16 +47,41 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
-## Dragonite v1.7 (finished Dec 23; not on the ladder: the owner decides)
+## Dragonite v1.9 (finished Dec 26; on the ladder when the owner says so)
+
+- Level with v1.8 in games between the two (**50.9% ±2.3** of 1,200, closed sheets): nothing broke. Six illegal choices, all v1.8's.
+- What it repairs is what it knows of people, which such a match doesn't test: items an opponent only got from our Trick are no longer remembered as theirs; what a game says of an opponent's stat points
+  is kept for the next (who moves first on turns 1 and 2 called right 92% instead of 79%); a switch in the middle of a turn no longer ends the turn in the search; several counters now reach the engine.
+- One memory filled by all our bots' games: +1.0 (+0.3 to +1.6) points at team preview on 808 real previews. Spec: v1.8's with `mw=0.9/8@0.8:by=dragonite` and `mem=` the shared file. Build it, and add the other bots'
+  new games every half hour, with `node harness/opp_memory.js build MEMORY.json GAMES_DIR --teams=TEAMS_DIR` (14 minutes for 17,700 games the first time, 15 seconds when nothing is new; 19 MB).
+  Versions before v1.9 must not write to that file.
+
+## Dragonite's own spreads (Dec 24; on the ladder since Dec 25)
+
+- `data/teams_dragonite_spreads.txt`: ten teams whose stat points and natures the engine tuned itself. Against fast players, with the real search, the tuned version won 2.6 to 7.8
+  points more by team (combined estimate, each ±2.3 to ±3.6); against an opponent that searches as deeply as we do, +4.4 ± 1.6 over the ten, all ten up. The other eight
+  teams keep their original spreads. On the ladder, v1.8 with Team S, 250 games each: tuned 164-86 (performance 2044 ±47), original 154-96 (1926 ±45).
+  Tool: `src/bin/spreadtune.rs`; numbers by team: docs/ENGINE.md, Dec 24.
+
+## Dragonite v1.8 (finished Dec 24; for the best-of-three ladder, where team sheets are open)
+
+- Beat v1.7 **216-114 in sets (65.5% [60.3, 70.6]) and 59.5% [56.1, 62.9] of 812 games**, no errors or fallbacks. Part of that comes from v1.7 repeating its leads far
+  more than people do; in game 1, where memory can't help, it won 55.8% [50.4, 61.1].
+- New since v1.7: with open sheets it uses its memory of the set's earlier games and the natures on the sheet, and it counts a game the opponent lost less when it
+  guesses their next leads (`mw=0.9/4/0.35`). Closed-sheet play is meant to be v1.7's; v1.7 stays on that ladder. Measurements: docs/ENGINE.md, Dec 24.
+
+## Dragonite v1.7 (finished Dec 23; on the ladder from 19:00 UTC the same day, Team A greedy first)
 
 - Beat v1.6 **348-252 (58.0% [54.0, 62.0], about +56 Elo)** over 600 games at full ladder settings, no errors or fallbacks.
 - New since v1.6: a second look at what the opponent will do, once the search knows how well each of their options does (`rp`);
   a second Protect in a row is among their options (`ag=1`); a guessed item or ability the regulation lacks no longer stops the engine.
-- Not yet measured against Tyranitar or on the ladder. Spec and measurements: docs/ENGINE.md, Dec 23.
+- **Beat Tyranitar v1.4 1,209-1,041 (53.7% ±2.0)** over Versus's 2,250 games under ladder conditions; v1.6 lost to it 1,050-1,200 (46.7% ±2.2), so v1.7 is
+  7.1 ±2.8 points better by the same pairings. No fallbacks or errors. Versus's Elo: v1.7 1819 ±23, v1.6 1772 ±20, v1.5 1721 ±13.
+- Against Tyranitar v1.5 1,172-1,078 (52.1% ±2.3), level play just inside the range. Still running at Versus (Dec 24): against Salamence. Spec and measurements: docs/ENGINE.md, Dec 23.
 
-## Dragonite v1.6 (finished Dec 23; on the ladder from the same day)
+## Dragonite v1.6 (finished Dec 23; on the ladder that day until v1.7, 170-81 with Team A greedy by the integrator's count)
 
-- On the ladder since 11:28 UTC on its own account, one combo at a time for 250 games, Team A greedy first; v1.5 goes on with its team
+- On the ladder from 11:28 to 19:00 UTC on its own account, one combo at a time for 250 games, Team A greedy first; v1.5 goes on with its team
   and style search on another account.
   Different accounts, teams and opponents: the two ladder records can't be compared directly (the 600-game match can).
 - Beat v1.5 **342-258 (57.0% [53.0, 61.0], about +49 Elo)** over 600 games at full ladder settings.
@@ -82,7 +108,7 @@ regularly (`docs/agent2/STATUS.md`).
 ## Engine v1.3 (frozen at b91ef07; in testing from Dec 21)
 
 **Versions (the owner, Dec 21): v1.3 is being tested now. Any change to its engine or weights from here on gets
-a number of its own (v1.4, v1.5, ...; called 1.3.1, 1.3.2 until the owner renumbered them on Dec 23), each frozen by the integrator before it plays; changes to logging, docs or tools that
+a number of its own (v1.4, v1.5, ...), each frozen by the integrator before it plays; changes to logging, docs or tools that
 change no decision keep the version. v1.3 as tested is b91ef07's.**
 
 The owner, Dec 21: work from here on is **v1.3**. v1.2 stays as frozen at f732bc5 and is the version playing on

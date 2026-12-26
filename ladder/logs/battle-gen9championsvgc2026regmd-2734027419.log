@@ -1,0 +1,154 @@
+|t:|1798155419
+|gametype|doubles
+|player|p1|Opponent|265|1580
+|player|p2|Stockvishy|266|1606
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798155453
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798155467
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Gunk Shot|p2a: Salamence
+|-damage|p2a: Salamence|76/172
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Garchomp|70/100
+|faint|p1a: Sneasler
+|move|p1b: Garchomp|Dragon Claw|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798155469
+|switch|p2a: Sneasler|Sneasler, L50, F|157/157
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|2
+|
+|t:|1798155489
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p1b: Garchomp|Earthquake|p2b: Primarina|[spread] p2a,p2b
+|-activate|p1a: Floette|move: Protect
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|11/157
+|-damage|p2b: Primarina|130/187
+|move|p2b: Primarina|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-heal|p2b: Primarina|141/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798155490
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|3
+|
+|t:|1798155506
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Floette|Dazzling Gleam|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Primarina|65/187
+|faint|p2a: Sneasler
+|move|p2b: Primarina|Moonblast|p1a: Floette
+|-damage|p1a: Floette|38/100
+|
+|-heal|p2b: Primarina|76/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798155506
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|turn|4
+|
+|t:|1798155520
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Primarina
+|-damage|p2b: Primarina|6/187
+|move|p2a: Heatran|Flash Cannon|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Primarina|Moonblast|p1b: Whimsicott
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|
+|-heal|p2b: Primarina|17/187|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798155531
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|178/198
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Heatran|Flash Cannon|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|upkeep
+|turn|6
+|
+|t:|1798155536
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Heatran|Flash Cannon|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798155540
+|move|p1b: Whimsicott|Protect||[still]
+|-fail|p1b: Whimsicott
+|move|p2a: Heatran|Flash Cannon|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|win|Stockvishy

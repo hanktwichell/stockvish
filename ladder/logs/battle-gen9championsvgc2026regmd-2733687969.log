@@ -1,0 +1,186 @@
+|t:|1798090702
+|gametype|doubles
+|player|p1|Opponent|265|1565
+|player|p2|Stockvishy|266|1563
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798090749
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798090770
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|130/226
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Farigiraf|Thunderbolt|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|69/100
+|move|p1a: Milotic|Ice Beam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|2
+|-damage|p2b: Dragonite|98/168
+|
+|upkeep
+|turn|2
+|
+|t:|1798090788
+|move|p2b: Dragonite|Dragon Pulse|p1b: Staraptor
+|-damage|p1b: Staraptor|37/100
+|move|p1b: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|31/226
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|87/226|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Milotic|Ice Beam|p2b: Dragonite
+|-supereffective|p2b: Dragonite|2
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|upkeep
+|
+|t:|1798090790
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|3
+|
+|t:|1798090806
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|move|p2a: Farigiraf|Thunderbolt|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|69/100
+|move|p2b: Kingambit|Low Kick|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|move|p1a: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|149/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|73/226|[from] Sandstorm
+|-damage|p1a: Milotic|63/100|[from] Sandstorm
+|-damage|p1b: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798090822
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|move|p1a: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|91/207
+|-status|p2b: Kingambit|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|59/226|[from] Sandstorm
+|-damage|p1a: Milotic|57/100|[from] Sandstorm
+|-damage|p1b: Sinistcha|88/100|[from] Sandstorm
+|-damage|p2b: Kingambit|79/207 brn|[from] brn
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798090835
+|move|p1a: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|24/207 brn
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|11/226
+|-heal|p1b: Sinistcha|100/100|[from] drain|[of] p2a: Farigiraf
+|-damage|p2b: Kingambit|1/207 brn
+|move|p2a: Farigiraf|Psychic|p1b: Sinistcha
+|-damage|p1b: Sinistcha|68/100
+|-unboost|p1b: Sinistcha|spd|1
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|30/100
+|-damage|p2b: Kingambit|0 fnt|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p2b: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Milotic|51/100|[from] Sandstorm
+|-damage|p1b: Sinistcha|24/100|[from] Sandstorm
+|-damage|p2a: Farigiraf|0 fnt|[from] Sandstorm
+|faint|p2a: Farigiraf
+|upkeep
+|
+|t:|1798090838
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798090851
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|move|p1a: Milotic|Icy Wind|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|196/210
+|-unboost|p2a: Basculegion|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Milotic|45/100|[from] Sandstorm
+|-damage|p1b: Sinistcha|18/100|[from] Sandstorm
+|-damage|p2a: Basculegion|183/210|[from] Sandstorm
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|70/100|[from] item: Sitrus Berry
+|upkeep
+|turn|7
+|
+|t:|1798090862
+|move|p1a: Milotic|Icy Wind|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|169/210
+|-unboost|p2a: Basculegion|spe|1
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|29/210
+|-heal|p1b: Sinistcha|58/100|[from] drain|[of] p2a: Basculegion
+|move|p2a: Basculegion|Liquidation|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|34/100
+|-unboost|p1b: Sinistcha|def|1
+|-damage|p2a: Basculegion|0 fnt|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p2a: Basculegion
+|
+|win|Opponent

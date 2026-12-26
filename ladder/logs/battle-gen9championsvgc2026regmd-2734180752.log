@@ -1,0 +1,152 @@
+|t:|1798188442
+|gametype|doubles
+|player|p1|Opponent|102|1839
+|player|p2|Stockvishy|266|1875
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798188451
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798188453
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Delphox|Heat Wave|p2a: Metagross|[spread] 
+|-activate|p2a: Metagross|move: Protect
+|-activate|p2b: Indeedee|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Indeedee|[spread] 
+|-activate|p2a: Metagross|move: Protect
+|-activate|p2b: Indeedee|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798188455
+|move|p1a: Delphox|Encore|p2a: Metagross
+|-start|p2a: Metagross|Encore
+|move|p2a: Metagross|Protect||[still]
+|-fail|p2a: Metagross
+|move|p2b: Indeedee|Psychic|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|83/100
+|-unboost|p1a: Delphox|spd|1
+|move|p1b: Sylveon|Hyper Voice|p2a: Metagross|[spread] p2a,p2b
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|114/155
+|-damage|p2b: Indeedee|101/177
+|
+|upkeep
+|turn|3
+|
+|t:|1798188458
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|move|p1a: Delphox|Heat Wave|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|220/277
+|-damage|p2b: Indeedee|32/177
+|move|p2b: Indeedee|Psychic|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|54/100
+|move|p1b: Sylveon|Hyper Voice|p2b: Indeedee|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2a: Regidrago
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798188460
+|switch|p2a: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p2b: Metagross|Metagross-Mega, L50|114/155
+|turn|4
+|
+|t:|1798188462
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Metagross|Iron Head|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798188463
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798188466
+|move|p2a: Whimsicott|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|55/100
+|move|p2b: Metagross|Psychic Fangs|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798188467
+|switch|p1b: Delphox|Delphox-Mega, L50, M|54/100
+|turn|6
+|
+|t:|1798188470
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: Delphox|Heat Wave|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798188472
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|57/100
+|move|p1b: Delphox|Heat Wave|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/137
+|-status|p2a: Whimsicott|brn
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|Opponent

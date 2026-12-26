@@ -1,0 +1,156 @@
+|t:|1798110515
+|gametype|doubles
+|player|p1|Stockvishy|266|1618
+|player|p2|Opponent|1|1787
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798110522
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798110525
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|94/100
+|move|p1a: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|12/100
+|move|p2b: Metagross|Stomping Tantrum|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/187
+|
+|-heal|p1a: Excadrill|12/187|[from] Grassy Terrain
+|-heal|p2a: Kingambit|17/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798110527
+|move|p1b: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|3/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|-damage|p2a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2a: Kingambit
+|move|p2b: Metagross|Psychic Fangs|p1b: Rillaboom
+|-damage|p1b: Rillaboom|74/207
+|
+|-heal|p1b: Rillaboom|86/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798110527
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p2a: Glimmora|Glimmora, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Metagross|atk|1
+|turn|3
+|
+|t:|1798110530
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Rillaboom|High Horsepower|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|49/100
+|move|p2a: Glimmora|Power Gem|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|2/172
+|move|p2b: Metagross|Psychic Fangs|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-heal|p1b: Rillaboom|98/207|[from] Grassy Terrain
+|-heal|p2b: Metagross|55/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798110530
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798110533
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/100
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Stockvishy|move: Toxic Spikes
+|move|p2b: Metagross|Psychic Fangs|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Metagross|61/100|[from] Grassy Terrain
+|-heal|p2a: Glimmora|6/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798110535
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|move|p2b: Metagross|Bullet Punch|p1a: Sneasler
+|-damage|p1a: Sneasler|151/187
+|move|p1a: Sneasler|Rock Slide|p2b: Metagross|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-resisted|p2b: Metagross|1
+|-crit|p2b: Metagross
+|-damage|p2a: Garchomp|90/100
+|-damage|p2b: Metagross|50/100g
+|
+|-heal|p1a: Sneasler|162/187|[from] Grassy Terrain
+|-heal|p2a: Garchomp|96/100|[from] Grassy Terrain
+|-heal|p2b: Metagross|56/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798110537
+|move|p1a: Sneasler|Rock Slide|p2b: Metagross|[spread] p2b
+|-miss|p1a: Sneasler|p2a: Garchomp
+|-resisted|p2b: Metagross|1
+|-damage|p2b: Metagross|48/100
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|6/187
+|move|p2b: Metagross|Stomping Tantrum|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent

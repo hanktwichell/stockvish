@@ -1,0 +1,167 @@
+|t:|1798106848
+|gametype|doubles
+|player|p1|Opponent|1|1720
+|player|p2|Stockvishy|266|1672
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798106856
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798106858
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Garchomp|Rock Slide|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Charizard|2
+|-damage|p2a: Charizard|0 fnt
+|-damage|p2b: Whimsicott|96/137
+|faint|p2a: Charizard
+|move|p1a: Golisopod|Leech Life|p2b: Whimsicott
+|-damage|p2b: Whimsicott|8/137
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798106861
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|turn|2
+|
+|t:|1798106863
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1a: Golisopod|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|156/277
+|move|p2a: Regidrago|Dragon Energy|p1a: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Golisopod|79/100
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|-damage|p2a: Regidrago|129/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798106864
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|3
+|
+|t:|1798106866
+|move|p2b: Whimsicott|Encore|p1a: Golisopod
+|-start|p1a: Golisopod|Encore
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2a: Regidrago|Draco Meteor|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Pelipper
+|-damage|p2a: Regidrago|102/277|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798106866
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|turn|4
+|
+|t:|1798106868
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Basculegion|Muddy Water|p2b: Whimsicott|[spread] p2a
+|-activate|p2b: Whimsicott|move: Protect
+|-damage|p2a: Sneasler|55/155
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798106870
+|move|p2b: Whimsicott|Encore||[still]
+|-fail|p2b: Whimsicott
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2a: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|70/100
+|-status|p1b: Basculegion|psn
+|move|p1b: Basculegion|Ice Beam|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Basculegion|57/100 psn|[from] psn
+|-end|p1a: Golisopod|Encore
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798106871
+|switch|p2a: Regidrago|Regidrago, L50|102/277
+|turn|6
+|
+|t:|1798106874
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Regidrago|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Basculegion
+|-damage|p2a: Regidrago|75/277|[from] item: Life Orb
+|move|p1a: Golisopod|Iron Head|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798106876
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Golisopod|Leech Life|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798106878
+|move|p2b: Whimsicott|Encore|p1a: Golisopod
+|-start|p1a: Golisopod|Encore
+|move|p1a: Golisopod|Leech Life|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|-heal|p1a: Golisopod|81/100|[from] drain|[of] p2b: Whimsicott
+|faint|p2b: Whimsicott
+|
+|win|Opponent

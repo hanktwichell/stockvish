@@ -1,0 +1,160 @@
+|t:|1798130223
+|gametype|doubles
+|player|p1|Stockvishy|266|1691
+|player|p2|Opponent|169|1860
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Swampert, L50, F|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798130231
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|177/177
+|switch|p1b: Politoed|Politoed, L50, M|197/197
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Swampert|atk|1
+|-unboost|p1b: Politoed|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1798130234
+|switch|p1b: Archaludon|Archaludon, L50, F|197/197
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Archaludon|[spread] p1b
+|-activate|p1a: Swampert|move: Protect
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|166/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Milotic|Scald|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|178/197|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798130237
+|move|p1a: Swampert|Ice Punch|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|23/100
+|move|p2a: Salamence|Draco Meteor|p1b: Archaludon|[miss]
+|-miss|p2a: Salamence|p1b: Archaludon
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Milotic|Scald|p1a: Swampert
+|-damage|p1a: Swampert|107/177
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|190/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798130237
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798130239
+|switch|p2b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2a: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|46/197
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Swampert|Wave Crash|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Swampert|55/177|[from] Recoil
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|58/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798130240
+|switch|p2a: Milotic|Milotic, L50, F|100/100
+|turn|4
+|
+|t:|1798130243
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|70/197|[from] Grassy Terrain
+|-heal|p1b: Archaludon|82/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798130245
+|switch|p1a: Swampert|Swampert-Mega, L50, F|55/177
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-weather|none
+|-heal|p1a: Swampert|66/177|[from] Grassy Terrain
+|-heal|p1b: Archaludon|94/197|[from] Grassy Terrain
+|-heal|p1b: Archaludon|106/197|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798130247
+|switch|p1a: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|win|Stockvishy

@@ -17,7 +17,9 @@ export interface EventTeam {
   paste?: string;
 }
 export interface EventTop { name: string; date: string; kind: string; players: number | null; source: string; teams: EventTeam[] }
-export interface Curated { regulation: string; teams: CuratedTeam[]; events: EventTop[]; results?: Results | null }
+/** Real teams with their whole lists to test against (scripts/build-meta.ts): the field forecast for the next major, or the top cuts of a past regulation's majors. */
+export interface Field { regulation: string; /** The major it is a forecast for, with its first day and when the forecast was made. */ forecast?: string; date?: string; made?: string; teams: { event: string; date: string; place: number | null; species: string[]; paste: string }[] }
+export interface Curated { regulation: string; teams: CuratedTeam[]; events: EventTop[]; results?: Results | null; field?: Field | null }
 
 export const TEAMBUILDER_DIR = process.env.VGC_TEAMBUILDER_DIR ||
   path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../../teambuilder');
@@ -106,5 +108,6 @@ export async function loadCurated(formatId: string): Promise<Curated | null> {
   const regulation = regulationOf(formatId);
   if (!regulation) return null;
   const teams = readTeams(regulation), { events, results } = readEvents(regulation, loadLists(formatId));
-  return teams.length || events.length || results ? { regulation, teams, events, results } : null;
+  const f = path.join(path.dirname(fileURLToPath(import.meta.url)), 'field', `${formatId}.json`), field: Field | null = existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : null;
+  return teams.length || events.length || results || field ? { regulation, teams, events, results, field } : null;
 }

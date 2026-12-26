@@ -1,0 +1,120 @@
+|t:|1798086541
+|gametype|doubles
+|player|p1|Opponent|1|1444
+|player|p2|Stockvishy|266|1497
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798086551
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798086554
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|159/187
+|cant|p2b: Sneasler|flinch
+|move|p2a: Floette|Dazzling Gleam|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|51/100
+|-damage|p1b: Rillaboom|57/100
+|move|p1a: Farigiraf|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Rillaboom|63/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|57/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798086557
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|turn|2
+|
+|t:|1798086559
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2a: Floette|Moonblast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Rillaboom|Wood Hammer|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|84/100
+|-damage|p2b: Rillaboom|195/204|[from] Recoil
+|
+|-heal|p2b: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1a: Heatran|90/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|95/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798086559
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798086561
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|28/204
+|move|p2a: Floette|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-heal|p2b: Rillaboom|40/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798086563
+|switch|p1a: Farigiraf|Farigiraf, L50, M|57/100
+|turn|4
+|
+|t:|1798086565
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Rillaboom|Grassy Glide||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2b: Rillaboom
+|move|p2a: Floette|Moonblast|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-heal|p2b: Rillaboom|52/204|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|63/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798086568
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|move|p2a: Floette|Moonblast|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|Stockvishy

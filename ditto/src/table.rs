@@ -1,0 +1,130 @@
+//! The network player behind the engines' command protocol (engine/docs/ARCHITECTURE.md), after Salamence's: the harness
+//! follows the battle, `vgc::position` turns its state into full positions with the hidden sets drawn from what is known,
+//! and `search` plays one mix of ours across all of them.
+//!
+//! The network, and the one that says how people play ("" for none), are `main.rs`'s to name; $DITTO_SET:
+//! `key=value:...` as in `player.rs`, and `worlds=N`.
+use crate::player::Dit;
+use crate::search::*;
+use serde_json::Value;
+use std::collections::HashMap;
+use std::io::{BufRead, Write};
+use std::time::{Duration, Instant};
+use vgc::position::{determinizations, Position};
+use vgc::rng::Xoshiro;
+use vgc::search::player::slot_keys;
+use vgc::sim::choice::Choice;
+use vgc::state::*;
+
+/// What is kept of one battle: which type of player this looks like, and the last search's view of their choices.
+struct Game { belief: Belief, last: Option<(usize, Vec<(f32, Battle)>, Vec<Vec<(Choice, [f32; 4])>>)> }
+struct Table { s: Dit, state: Value, r: Xoshiro, worlds: usize, games: HashMap<String, Game> }
+
+fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
+
+impl Table {
+    fn fresh(&self) -> Game { Game { belief: self.s.belief.clone(), last: None } }
+    /// What they did last turn (`move:id`, `switch:species` or `-` a slot): moves the belief about what they play like.
+    fn saw(&mut self, game: &str, did: &[&str]) -> f32 {
+        let new = self.fresh();
+        let g = self.games.entry(game.into()).or_insert(new);
+        if let Some((foe, w, m)) = g.last.take() {
+            if did.iter().any(|x| *x != "-") && m.len() == w.len() {
+                let fits = |b: &Battle, c: &Choice| { let k = slot_keys(b, foe, c); (0..2).all(|s| did.get(s).map_or(true, |x| *x == "-" || k[s].as_deref() == Some(*x))) };
+                let own: Vec<Vec<(Choice, [f32; 4], bool)>> = w.iter().zip(&m).map(|((_, b), l)| l.iter().map(|(c, p)| (*c, *p, fits(b, c))).collect()).collect();
+                g.belief.saw_marked(&w.iter().map(|x| x.0).zip(own.iter()).collect::<Vec<_>>());
+            }
+        }
+        g.belief.odds[0]
+    }
+    /// Positions with what is hidden filled in, equal ones merged.
+    fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> {
+        let v = determinizations(&self.state, n, self.r.next_u64())?;
+        let k = v[0].battle.request;
+        // (the turns left asleep are hidden too, and no part of a set's key)
+        let keys = |b: &Battle| -> Vec<u64> { (0..2).flat_map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().flat_map(|m| [crate::facts::key(m), m.status_turns as u64])).collect() };
+        let mut out: Vec<(f32, Vec<u64>, Position)> = vec![];
+        for p in v {
+            if p.battle.request != k { continue; }
+            let q = keys(&p.battle);
+            match out.iter_mut().find(|o| o.1 == q) { Some(o) => o.0 += 1.0, None => out.push((1.0, q, p)) }
+        }
+        Ok(out.into_iter().map(|(w, _, p)| (w, p)).collect())
+    }
+    /// The slots' choices Showdown's request allows, when the state says.
+    fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
+    fn go(&mut self, ms: u64, threads: Option<usize>, game: &str) -> Result<String, String> {
+        let t0 = Instant::now();
+        let v = self.guesses(self.worlds)?;
+        let (me, b) = (v[0].1.side, v[0].1.battle);
+        let text = |c: &Choice| b.choice_string(me, c);
+        let opts = self.allowed();
+        let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim); opts.iter().all(|l| (l.len() == 1 && l[0] == "pass") || p.next().map_or(false, |x| l.iter().any(|y| y == x))) };
+        let legal = b.legal_choices(me, false);
+        let open: Vec<Choice> = legal.iter().filter(|c| fits(c)).copied().collect();
+        let odd = open.is_empty();
+        let open = if odd { legal } else { open };
+        if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
+        let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
+        let mut p = self.s.p.clone();
+        p.steps = 0;
+        if let Some(t) = threads { p.threads = t.clamp(1, 64) }
+        // a replacement is a smaller choice: half the time
+        let ms = if b.request == RequestKind::Move { ms } else { ms / 2 };
+        p.time = Duration::from_millis(ms.saturating_sub(25)).saturating_sub(t0.elapsed()).max(Duration::from_millis(5));
+        let ok = |c: &Choice| open.contains(c);
+        let new = self.fresh();
+        if self.games.len() > 60 { self.games.clear() }
+        let g = self.games.entry(game.into()).or_insert(new);
+        p.types = g.belief.types();
+        let mut z = Search::new(self.s.net, &mut self.s.st, p, self.r.next_u64());
+        if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
+        z.crew = Some(&mut self.s.crew);
+        let f = z.run(&w, me, Some(&ok));
+        // only a turn's own choice is reported back
+        g.last = (b.request == RequestKind::Move && !f.types.is_empty()).then(|| (1 - me, w.clone(), f.types.clone()));
+        let c = take(&f.mix, self.s.floor, &mut self.r);
+        let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect();
+        l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
+        let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
+        Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3} human {:.3}{}\nbestmove {}\npolicy [{}]", f.sims, f.steps, w.len(), f.depth, f.value, g.belief.odds[0], if odd { " odd" } else { "" }, text(&c), pol.join(",")))
+    }
+}
+
+/// Runs the command loop on standard input and output, as the program called `name`.
+pub fn serve(name: &str, net: &str, people: &str, set: &str) {
+    let seed = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64;
+    let worlds = set.split(':').find_map(|x| x.strip_prefix("worlds=")).map_or(8, |x| x.parse().expect("worlds="));
+    let mut spec = format!("dit:{net}");
+    if !people.is_empty() { spec += &format!(":people={people}") }
+    for x in set.split(':').filter(|x| !x.is_empty() && !x.starts_with("worlds=")) { spec += &format!(":{x}") }
+    let mut t = Table { s: Dit::new(&spec, seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, games: HashMap::new() };
+    let mut out = std::io::stdout();
+    for line in std::io::stdin().lock().lines() {
+        let Ok(line) = line else { break };
+        let line = line.trim();
+        let (cmd, rest) = line.split_once(' ').unwrap_or((line, ""));
+        let words: Vec<&str> = rest.rsplit('}').next().unwrap_or("").split_whitespace().collect();
+        let say = match cmd {
+            "vgc" => format!("id name {name}\nvgcok"),
+            "isready" => "readyok".into(),
+            "quit" => break,
+            "" => continue,
+            "position" => match serde_json::from_str::<Value>(rest) {
+                // (a position that can't be read is said at once, as the other engines do)
+                Ok(v) => { let bad = vgc::position::from_json(&v).err(); t.state = v; match bad { Some(e) => format!("info error {e}"), None => continue } }
+                Err(e) => { t.state = Value::Null; format!("info error {e}") }
+            },
+            "go" => t.go(arg(&words, "movetime", 1000), words.iter().position(|x| *x == "threads").and_then(|i| words.get(i + 1)).and_then(|x| x.parse().ok()).filter(|x| *x > 1), &arg::<String>(&words, "game", "-".into())).unwrap_or_else(|e| format!("info error {e}\nbestmove default")),
+            "oppdid" => {
+                let w: Vec<&str> = rest.split_whitespace().collect();
+                let (g, d) = if w.first() == Some(&"game") && w.len() > 1 { (w[1], &w[2..]) } else { ("-", &w[..]) };
+                format!("info belief {:.3}", t.saw(g, d))
+            }
+            "endgame" | "newgame" => { t.games.remove(rest.split_whitespace().last().unwrap_or("-")); continue; }
+            _ => format!("info error unknown command {cmd}"),
+        };
+        writeln!(out, "{say}").ok();
+        out.flush().ok();
+    }
+}

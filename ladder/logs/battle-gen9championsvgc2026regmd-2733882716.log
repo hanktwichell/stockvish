@@ -1,0 +1,183 @@
+|t:|1798131675
+|gametype|doubles
+|player|p1|Opponent|265|1468
+|player|p2|Stockvishy|266|1635
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798131683
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Regieleki|Regieleki, L50|157/157
+|switch|p2b: Garchomp|Garchomp, L50, M|185/185
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Regieleki|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1798131701
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Regieleki|Thunderbolt|p1b: Gholdengo
+|-damage|p1b: Gholdengo|53/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Garchomp|167/185|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798131702
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|turn|2
+|
+|t:|1798131715
+|switch|p2b: Froslass|Froslass, L50, F|147/147
+|move|p1a: Staraptor|Close Combat|p2a: Regieleki
+|-enditem|p2a: Regieleki|Focus Sash
+|-damage|p2a: Regieleki|1/157
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Regieleki|Thunderbolt|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|26/100
+|move|p1b: Milotic|Ice Beam|p2b: Froslass
+|-resisted|p2b: Froslass|1
+|-damage|p2b: Froslass|120/147
+|
+|upkeep
+|turn|3
+|
+|t:|1798131730
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p1a: Staraptor|Brave Bird|p2a: Regieleki
+|-resisted|p2a: Regieleki|1
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|-damage|p1a: Staraptor|26/100|[from] Recoil
+|move|p1b: Milotic|Scald|p2b: Froslass
+|-damage|p2b: Froslass|68/147
+|move|p2b: Froslass|Blizzard|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Milotic|86/100
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798131732
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1798131744
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Milotic|Icy Wind|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Froslass|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|173/207
+|-unboost|p2a: Rillaboom|spe|1
+|move|p2a: Rillaboom|High Horsepower|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|92/100|[from] Grassy Terrain
+|-heal|p2b: Froslass|77/147|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|185/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798131755
+|move|p2a: Rillaboom|Grassy Glide|p1a: Excadrill
+|-damage|p1a: Excadrill|43/100
+|move|p2b: Froslass|Shadow Ball|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p1b: Milotic|Ice Beam|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|79/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|86/147|[from] Grassy Terrain
+|-heal|p1b: Milotic|98/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|91/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798131762
+|move|p2a: Rillaboom|Grassy Glide|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|24/100
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|49/100|[from] item: Sitrus Berry
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|move|p1b: Milotic|Ice Beam|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|47/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Froslass|95/147|[from] Grassy Terrain
+|-heal|p1b: Milotic|54/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|59/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798131767
+|switch|p2b: Garchomp|Garchomp, L50, M|167/185
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-weather|none
+|-heal|p2b: Garchomp|178/185|[from] Grassy Terrain
+|-heal|p1b: Milotic|60/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|71/207|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798131772
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Stockvishy

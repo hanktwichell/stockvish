@@ -60,6 +60,7 @@
   .ladder .wrap { padding-block: clamp(48px, 7vw, 96px); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px clamp(32px, 6vw, 96px); align-items: end; }
   .ladder h2 { font-size: clamp(34px, 5vw, 68px); line-height: 1.05; font-variant-numeric: lining-nums; }
   .ladder p + p { margin-top: 14px; }
+  .ladder .ditto { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 24px; }
 
   /* What was measured */
   .measured { padding-block: clamp(56px, 8vw, 104px); display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 32px clamp(32px, 5vw, 80px); }
@@ -175,11 +176,12 @@
 
   <section class="ladder" aria-labelledby="ladder-h">
     <div class="wrap">
-      <h2 id="ladder-h"><span id="wins">2,091</span> wins and <span id="losses">1,983</span> losses on the Showdown ladder</h2>
+      <h2 id="ladder-h"><span id="wins">10,317</span> wins and <span id="losses">7,908</span> losses on the Showdown ladder</h2>
       <div>
-        <p>That is Stockvish Dragonite, our current model, against real opponents. It plays under the names Stockvish 1.0 and Stockvishy. The count includes the experiments that went badly.</p>
+        <p>Dragonite played most of those games, and Tyranitar and Salamence the rest, all in Reg M-D. The count includes the experiments that went badly.</p>
         <p>Every game is saved with its replay, so you can check any of them. <a href="ladder/">Look through the games</a></p>
       </div>
+      <p class="ditto"><b>Random doubles: <span id="ditto-wins">272</span> wins and <span id="ditto-losses">36</span> losses.</b> Showdown deals both teams there, and Stockvish Ditto, an engine of its own, plays them. <a href="ladder/#random-card">See Ditto’s games</a></p>
     </div>
   </section>
 
@@ -243,7 +245,7 @@ npm start   <span># then open http://localhost:3000</span></pre>
 <pre tabindex="0">cd stockvish/engine
 cargo build --release
 ./target/release/engine</pre>
-        <p>There are two models of Stockvish. Dragonite plays most of the games and runs in the app. <a href="https://github.com/hanktwichell/stockvish/tree/main/tyranitar">Tyranitar</a>, written from scratch, now plays on the ladder too, and tunes a team’s EV spreads by playing simulated games.</p>
+        <p>There are five models of Stockvish. Dragonite plays most of the games and runs in the app. <a href="https://github.com/hanktwichell/stockvish/tree/main/tyranitar">Tyranitar</a>, written from scratch, now plays on the ladder too, and tunes a team’s EV spreads by playing simulated games. <a href="https://github.com/hanktwichell/stockvish/tree/main/salamence">Salamence</a> learned by playing itself, and has its own ladder account. <a href="https://github.com/hanktwichell/stockvish/tree/main/ditto">Ditto</a> plays only random doubles. <a href="https://github.com/hanktwichell/stockvish/tree/claude/project-thread-2b542r/metagross">Metagross</a> is the newest, also written from scratch, and joined the ladder on December 25 as v0.1.</p>
         <p>All of it is <a href="https://github.com/hanktwichell/stockvish">on GitHub</a>: <a href="https://github.com/hanktwichell/stockvish/tree/main/engine">the engine</a>, <a href="https://github.com/hanktwichell/stockvish/tree/main/app">the app</a> and <a href="https://github.com/hanktwichell/stockvish/tree/main/teambuilder">the team lab</a>.</p>
       </div>
     </div>
@@ -274,6 +276,10 @@ fetch('ladder/RESULTS.md').then(async r => {
   document.getElementById('wins').textContent = (+m[1]).toLocaleString('en-US');
   document.getElementById('losses').textContent = (+m[2]).toLocaleString('en-US');
 }).catch(() => { /* the numbers in the page stay */ });
+fetch('ladder/random.json').then(r => r.json()).then(({ games }) => {
+  for (const [id, result] of [['ditto-wins', 'win'], ['ditto-losses', 'loss']])
+    document.getElementById(id).textContent = games.filter(g => g.result === result).length.toLocaleString('en-US');
+}).catch(() => { /* the same */ });
 
 // Point each desktop link at its file. File names carry the version, so ask GitHub; without an answer they open the release page.
 fetch('https://api.github.com/repos/hanktwichell/stockvish/releases/tags/desktop-latest').then(async r => {

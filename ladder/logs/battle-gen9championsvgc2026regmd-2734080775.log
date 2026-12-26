@@ -1,0 +1,161 @@
+|t:|1798165405
+|gametype|doubles
+|player|p1|Opponent|1|1679
+|player|p2|StockvishSalamence|1|1648
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Delphox, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798165412
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|1
+|
+|t:|1798165415
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798165418
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798165419
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|3
+|
+|t:|1798165421
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-activate|p2a: Indeedee|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Indeedee
+|-activate|p2a: Indeedee|move: Protect
+|move|p2b: Incineroar|Parting Shot|p1a: Farigiraf
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1a: Farigiraf|spa|1
+|
+|t:|1798165421
+|switch|p2b: Regidrago|Regidrago, L50|275/275|[from] Parting Shot
+|
+|upkeep
+|turn|4
+|
+|t:|1798165424
+|move|p2a: Indeedee|Helping Hand|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Helping Hand|[of] p2a: Indeedee
+|move|p1b: Kingambit|Iron Head|p2b: Regidrago
+|-crit|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2a: Indeedee
+|-resisted|p2a: Indeedee|1
+|-damage|p2a: Indeedee|136/154
+|-unboost|p2a: Indeedee|spd|1
+|
+|upkeep
+|
+|t:|1798165424
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|5
+|
+|t:|1798165427
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Kingambit|Iron Head|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Kingambit|73/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1b: Kingambit|64/100|[from] item: Life Orb
+|move|p2b: Incineroar|Throat Chop|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|47/100
+|-start|p1b: Kingambit|Throat Chop|[silent]
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798165429
+|move|p2b: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|30/100
+|-start|p1a: Farigiraf|Throat Chop|[silent]
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|55/100|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Thunderbolt|p2b: Incineroar
+|-damage|p2b: Incineroar|144/172
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|11/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|54/172|[from] item: Sitrus Berry
+|-damage|p1b: Kingambit|38/100|[from] item: Life Orb
+|
+|-end|p1b: Kingambit|Throat Chop|[silent]
+|upkeep
+|turn|7
+|
+|t:|1798165432
+|move|p2b: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Kingambit|28/100|[from] item: Life Orb
+|
+|win|Opponent

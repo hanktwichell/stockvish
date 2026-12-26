@@ -2,7 +2,7 @@
 //! `bench_search [N] [TEAM_FILE]`.
 use std::time::Instant;
 use vgc::rng::{Rng, Xoshiro};
-use vgc::search::player::random_preview;
+use vgc::search::player::{random_preview, HumanPlayer, Player};
 use vgc::search::{advance, candidates, eval, reduced_candidates};
 use vgc::sim::Ctx;
 use vgc::state::*;
@@ -80,5 +80,22 @@ fn main() {
         advance(&mut t, &mut cx, ch);
         t.turn as usize
     });
+    if vgc::search::human::model().is_some() {
+        // what the move race pays for: four turns as people play them, then the evaluation
+        let mut seed = 0u64;
+        time("four turns as people", &mut |b| {
+            seed += 1;
+            let mut t = *b;
+            let mut r = Xoshiro::new(seed);
+            let mut p = [1u64, 2].map(|k| HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false });
+            let mut n = 0;
+            while n < 4 && !t.ended && t.request == RequestKind::Move {
+                let c = [p[0].choose(&t, 0), p[1].choose(&t, 1)];
+                advance(&mut t, &mut Ctx::new(&mut r), c);
+                n += 1;
+            }
+            n + (eval::evaluate(&t) > 2.0) as usize
+        });
+    }
     println!("Battle is {} bytes", std::mem::size_of::<Battle>());
 }

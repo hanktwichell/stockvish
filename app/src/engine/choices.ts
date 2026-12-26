@@ -59,7 +59,8 @@ export function monOptions(battle: PSBattle, sideIdx: number, opts: { allowSwitc
   for (let pos = 0; pos < side.active.length; pos++) {
     const p: PSPokemon = side.active[pos];
     const r = req?.active?.[pos];
-    if (!p || p.fainted || !r || req.forceSwitch) {
+    // A Tatsugiri inside its Dondozo has nothing to choose.
+    if (!p || p.fainted || p.volatiles.commanding || !r || req.forceSwitch) {
       out.push([{ kind: 'pass', pos }]);
       continue;
     }
@@ -142,18 +143,25 @@ export function jointActions(battle: PSBattle, sideIdx: number, opts: { allowSwi
   return valid.length ? valid : out.slice(0, 1);
 }
 
-/** Choices for a forced switch (after a KO): every way to fill the empty slots. */
+/** Is Showdown asking this slot whom Revival Blessing brings back, rather than who comes in for it? */
+export const isReviving = (side: any, pos: number): boolean => !!side.slotConditions?.[pos]?.revivalblessing;
+
+/**
+ * Choices for a forced switch (after a KO): every way to fill the empty slots. After Revival
+ * Blessing the "switch" names a fainted teammate instead, on the bench or next to the user.
+ */
 export function forcedSwitchChoices(battle: PSBattle, sideIdx: number): string[] {
   const side = battle.sides[sideIdx];
   const req = side.activeRequest;
   if (!req?.forceSwitch) return [];
   const bench = side.pokemon.map((p: PSPokemon, i: number) => ({ p, i })).filter(({ p, i }: any) => i >= side.active.length && !p.fainted).map(({ i }: any) => i + 1);
+  const fallen = side.pokemon.map((p: PSPokemon, i: number) => (p.fainted ? i + 1 : 0)).filter(Boolean);
   const slots: number[] = req.forceSwitch.map((f: boolean, i: number) => (f ? i : -1)).filter((i: number) => i >= 0);
   const results: string[] = [];
   const rec = (k: number, used: number[], parts: string[]) => {
     if (k === req.forceSwitch.length) { results.push(parts.join(', ')); return; }
     if (!req.forceSwitch[k]) { rec(k + 1, used, [...parts, 'pass']); return; }
-    const avail = bench.filter((b: number) => !used.includes(b));
+    const avail = (isReviving(side, k) ? fallen : bench).filter((b: number) => !used.includes(b));
     if (!avail.length) { rec(k + 1, used, [...parts, 'pass']); return; }
     for (const b of avail) rec(k + 1, [...used, b], [...parts, `switch ${b}`]);
   };

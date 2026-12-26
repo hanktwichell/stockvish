@@ -1,0 +1,208 @@
+|t:|1798135621
+|gametype|doubles
+|player|p1|Opponent|102|1787
+|player|p2|Stockvishy|266|1722
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798135630
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798135633
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Swampert|[spread] p2b
+|-activate|p2a: Swampert|move: Protect
+|-damage|p2b: Rillaboom|20/207
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|move|p2b: Rillaboom|U-turn|p1b: Regidrago
+|-damage|p1b: Regidrago|77/100
+|
+|t:|1798135635
+|switch|p2b: Politoed|Politoed, L50, M|197/197|[from] U-turn
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Regidrago|84/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798135637
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Swampert|Ice Punch|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|81/100
+|move|p2b: Politoed|Weather Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|34/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sneasler|40/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|87/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798135640
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Swampert|Wave Crash|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Politoed|Hypnosis|p1b: Primarina
+|-status|p1b: Primarina|slp|[from] move: Hypnosis
+|cant|p1b: Primarina|slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sneasler|45/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|93/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798135642
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Swampert|Wave Crash|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|60/100 slp
+|-damage|p2a: Swampert|157/177|[from] Recoil
+|move|p2b: Politoed|Weather Ball|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|85/100
+|cant|p1b: Primarina|slp
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Swampert|168/177|[from] Grassy Terrain
+|-heal|p1b: Primarina|66/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798135645
+|switch|p2b: Rillaboom|Rillaboom, L50, M|20/207
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Swampert
+|-supereffective|p2a: Swampert|2
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|-curestatus|p1b: Primarina|slp|[msg]
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Rillaboom|32/207|[from] Grassy Terrain
+|-heal|p1b: Primarina|72/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798135648
+|switch|p2a: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|turn|6
+|
+|t:|1798135650
+|switch|p1b: Regidrago|Regidrago, L50|84/100
+|move|p2b: Rillaboom|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|72/100
+|cant|p1a: Charizard|flinch
+|move|p2a: Politoed|Weather Ball|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798135651
+|switch|p1a: Primarina|Primarina, L50, F|72/100
+|turn|7
+|
+|t:|1798135654
+|move|p2b: Rillaboom|Protect|p2b: Rillaboom
+|-singleturn|p2b: Rillaboom|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Politoed|[spread] p2a
+|-activate|p2b: Rillaboom|move: Protect
+|-damage|p2a: Politoed|82/197
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|131/197|[from] item: Sitrus Berry
+|move|p2a: Politoed|Hypnosis|p1b: Regidrago|[miss]
+|-miss|p2a: Politoed|p1b: Regidrago
+|move|p1a: Primarina|Moonblast|p2a: Politoed
+|-damage|p2a: Politoed|10/197
+|-unboost|p2a: Politoed|spa|1
+|-damage|p1a: Primarina|62/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798135656
+|move|p2a: Politoed|Protect|p2a: Politoed
+|-singleturn|p2a: Politoed|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Politoed|move: Protect
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798135657
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|turn|9
+|
+|t:|1798135659
+|move|p1b: Regidrago|Dragon Energy|p2b: Archaludon|[spread] p2a,p2b
+|-damage|p2a: Politoed|0 fnt
+|-damage|p2b: Archaludon|89/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Politoed
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|52/100
+|move|p1a: Primarina|Moonblast|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|-damage|p1a: Primarina|52/100|[from] item: Life Orb
+|
+|win|Opponent

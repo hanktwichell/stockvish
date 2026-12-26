@@ -1,0 +1,159 @@
+|t:|1798086518
+|gametype|doubles
+|player|p1|Opponent|265|1440
+|player|p2|Stockvishy|266|1543
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798086560
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|turn|1
+|
+|t:|1798086580
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Milotic|Muddy Water|p1b: Gholdengo|[spread] p1a
+|-miss|p2b: Milotic|p1b: Gholdengo
+|-damage|p1a: Staraptor|34/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798086601
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2b: Milotic
+|-damage|p2b: Milotic|97/202
+|-unboost|p2b: Milotic|spd|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2b: Milotic|Muddy Water|p1b: Gholdengo|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-damage|p1b: Gholdengo|28/100
+|-unboost|p1b: Gholdengo|accuracy|1
+|
+|-heal|p2b: Milotic|109/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798086626
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Close Combat|p2b: Milotic
+|-crit|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Milotic
+|move|p2a: Staraptor|Close Combat|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|19/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Gholdengo|Make It Rain|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Staraptor
+|-damage|p1b: Gholdengo|18/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798086628
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798086641
+|move|p2b: Rillaboom|Grassy Glide|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|51/207
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p2a: Gholdengo|Shadow Ball|p1: Staraptor|[notarget]
+|-fail|p2a: Gholdengo
+|
+|-heal|p2b: Rillaboom|63/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798086642
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|5
+|
+|t:|1798086651
+|move|p2b: Rillaboom|Grassy Glide|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|19/100
+|move|p1b: Excadrill|High Horsepower|p2a: Gholdengo|[miss]
+|-miss|p1b: Excadrill|p2a: Gholdengo
+|move|p2a: Gholdengo|Make It Rain|p1a: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1a: Tyranitar|1
+|-resisted|p1b: Excadrill|1
+|-damage|p1a: Tyranitar|0 fnt
+|-damage|p1b: Excadrill|50/100g
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1a: Tyranitar
+|-damage|p2a: Gholdengo|148/164|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|51/207|[from] Sandstorm
+|-heal|p1b: Excadrill|56/100|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|158/164|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|63/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798086656
+|move|p2b: Rillaboom|Grassy Glide|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|
+|win|Stockvishy

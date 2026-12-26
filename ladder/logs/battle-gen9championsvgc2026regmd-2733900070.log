@@ -1,0 +1,194 @@
+|t:|1798134407
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1739
+|player|p2|Opponent|169|1669
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|teampreview|4
+|
+|t:|1798134415
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p1b: Milotic|Milotic, L50, F|200/200
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798134418
+|switch|p1a: Ceruledge|Ceruledge, L50, F|182/182
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Iron Head|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|127/182
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit|[miss]
+|-miss|p1b: Milotic|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798134421
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Milotic
+|-damage|p1b: Milotic|143/200
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|65/200
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit
+|-status|p2b: Kingambit|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|77/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798134423
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|cant|p2b: Kingambit|slp
+|move|p1b: Milotic|Hypnosis|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|10/100 slp
+|-heal|p1a: Ceruledge|182/182|[from] drain|[of] p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|89/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798134426
+|move|p2a: Whimsicott|Moonblast|p1b: Milotic
+|-damage|p1b: Milotic|34/200
+|cant|p2b: Kingambit|slp
+|move|p1b: Milotic|Muddy Water|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|84/100
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Ceruledge|Bitter Blade|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|46/200|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798134427
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|5
+|
+|t:|1798134429
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Charizard
+|-damage|p2b: Charizard|69/100
+|move|p2b: Charizard|Scorching Sands|p1b: Milotic
+|-damage|p1b: Milotic|10/200
+|move|p2a: Tyranitar|Rock Slide|p1a: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|54/182
+|-damage|p1b: Milotic|0 fnt
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|99/182|[from] item: Sitrus Berry
+|faint|p1b: Milotic
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Charizard|63/100|[from] Sandstorm
+|-damage|p1a: Ceruledge|88/182|[from] Sandstorm
+|upkeep
+|
+|t:|1798134432
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|6
+|
+|t:|1798134434
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p2a: Tyranitar|Rock Slide|p1a: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|10/182
+|-damage|p1b: Staraptor|156/189
+|move|p1a: Ceruledge|Bitter Blade|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|74/100
+|-heal|p1a: Ceruledge|33/182|[from] drain|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Staraptor|145/189|[from] Sandstorm
+|-damage|p2b: Charizard|57/100|[from] Sandstorm
+|-damage|p1a: Ceruledge|22/182|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1798134436
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Charizard
+|-crit|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|-damage|p1b: Staraptor|116/189|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798134438
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Staraptor|Close Combat|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p1a: Ninetales|Encore|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798134440
+|move|p2a: Tyranitar|Protect||[still]
+|-fail|p2a: Tyranitar
+|move|p1b: Staraptor|Close Combat|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Tyranitar
+|
+|win|StockvishTyranitar

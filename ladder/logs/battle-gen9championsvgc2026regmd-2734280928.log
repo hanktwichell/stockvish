@@ -1,0 +1,202 @@
+|t:|1798213327
+|gametype|doubles
+|player|p1|Stockvishy|266|1717
+|player|p2|Opponent|169|1839
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798213336
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|1
+|
+|t:|1798213339
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1a: Charizard|Heat Wave|p2a: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-crit|p2b: Farigiraf
+|-damage|p2a: Primarina|72/100
+|-damage|p2b: Farigiraf|28/100
+|-status|p2b: Farigiraf|brn
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|53/100 brn|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Primarina|78/100|[from] item: Leftovers
+|-damage|p2b: Farigiraf|47/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798213342
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Primarina|Hyper Voice|p1b: Whimsicott|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|115/137
+|move|p2b: Farigiraf|Thunderbolt|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Primarina|83/100|[from] item: Leftovers
+|-damage|p2b: Farigiraf|40/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798213345
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p2b: Farigiraf|Thunderbolt|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|241/277
+|-status|p1a: Regidrago|par
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Primarina|89/100|[from] item: Leftovers
+|-damage|p2b: Farigiraf|34/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798213347
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2a: Primarina|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Primarina|95/100|[from] item: Leftovers
+|-damage|p2b: Farigiraf|28/100 brn|[from] brn
+|upkeep
+|
+|t:|1798213349
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|155/155
+|turn|5
+|
+|t:|1798213352
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Primarina|Moonblast|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p2b: Farigiraf|Thunderbolt|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|none
+|-heal|p2a: Primarina|100/100|[from] item: Leftovers
+|-damage|p2b: Farigiraf|22/100 brn|[from] brn
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798213353
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|turn|6
+|
+|t:|1798213355
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p1a: Charizard|Heat Wave|p2b: Farigiraf|[spread] p2b
+|-activate|p2a: Primarina|move: Protect
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798213355
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|7
+|
+|t:|1798213358
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Sneasler|Coaching|p2a: Primarina
+|-boost|p2a: Primarina|atk|1
+|-boost|p2a: Primarina|def|1
+|move|p2a: Primarina|Hyper Voice|p1b: Sneasler|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-activate|p1b: Sneasler|move: Protect
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798213360
+|move|p2b: Sneasler|Dire Claw|p1a: Charizard
+|-damage|p1a: Charizard|61/155
+|move|p1b: Sneasler|Dire Claw|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|22/100
+|move|p1a: Charizard|Heat Wave|p2a: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|2/100
+|-damage|p2b: Sneasler|33/100
+|move|p2a: Primarina|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Sneasler|70/155
+|faint|p1a: Charizard
+|
+|-heal|p2a: Primarina|8/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798213362
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Primarina|Hyper Voice|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-heal|p2a: Primarina|13/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798213364
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Sneasler
+|
+|win|Opponent

@@ -1,0 +1,104 @@
+|t:|1798098074
+|gametype|doubles
+|player|p1|Opponent|1|1770
+|player|p2|Stockvishy|266|1664
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798098083
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798098087
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Delphox|Psychic|p2a: Indeedee
+|-resisted|p2a: Indeedee|1
+|-damage|p2a: Indeedee|123/154
+|-unboost|p2a: Indeedee|spd|1
+|move|p2b: Regidrago|Dragon Energy|p1b: Delphox|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|14/100
+|-damage|p1b: Delphox|0 fnt
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|39/100|[from] item: Sitrus Berry
+|faint|p1b: Delphox
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798098087
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1798098091
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Kingambit|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1b: Kingambit|73/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2b: Regidrago
+|-damage|p2b: Regidrago|155/275
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Regidrago|128/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798098093
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|3
+|
+|t:|1798098096
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Farigiraf|Psychic|p2b: Regidrago
+|-damage|p2b: Regidrago|32/275
+|move|p2b: Regidrago|Draco Meteor|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Staraptor
+|-damage|p2b: Regidrago|5/275|[from] item: Life Orb
+|move|p2a: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|Stockvishy

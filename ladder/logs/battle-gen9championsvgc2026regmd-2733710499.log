@@ -1,0 +1,228 @@
+|t:|1798095899
+|gametype|doubles
+|player|p1|Stockvishy|266|1618
+|player|p2|Opponent|1|1641
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798095907
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|turn|1
+|
+|t:|1798095910
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2a: Golisopod|Iron Head|p1a: Annihilape
+|-damage|p1a: Annihilape|97/187
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798095912
+|move|p2b: Pelipper|Weather Ball|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|move|p1a: Annihilape|Drain Punch|p2a: Golisopod
+|-damage|p2a: Golisopod|64/100
+|-heal|p1a: Annihilape|129/187|[from] drain|[of] p2a: Golisopod
+|move|p1b: Arcanine|Head Smash|p2b: Pelipper
+|-supereffective|p2b: Pelipper|1
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|move|p2a: Golisopod|Iron Head|p1a: Annihilape
+|-damage|p1a: Annihilape|36/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|82/187|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798095913
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|turn|3
+|
+|t:|1798095916
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p2b: Basculegion|Muddy Water|p1a: Annihilape|[spread] p1b
+|-activate|p1a: Annihilape|move: Protect
+|-damage|p1b: Kingambit|119/207
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798095918
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|1/202
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Basculegion|Shadow Ball|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798095920
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798095922
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-damage|p1b: Kingambit|99/207|[from] item: Life Orb
+|move|p2b: Basculegion|Ice Beam|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|35/207
+|-heal|p2a: Golisopod|82/100|[from] drain|[of] p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798095924
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Salamence|Hyper Voice|p2b: Basculegion|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|83/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798095926
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Kingambit|15/207|[from] item: Life Orb
+|move|p1a: Salamence|Hyper Voice|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|59/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|44/172
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798095926
+|switch|p2b: Golisopod|Golisopod-Mega, L50, M|82/100
+|turn|8
+|
+|t:|1798095929
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Golisopod
+|-damage|p2b: Golisopod|49/100
+|-damage|p1b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1b: Kingambit
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|-weather|none
+|upkeep
+|
+|t:|1798095930
+|switch|p1b: Annihilape|Annihilape, L50, F|82/187
+|turn|9
+|
+|t:|1798095933
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|move|p2a: Archaludon|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|upkeep
+|turn|10
+|
+|t:|1798095935
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Archaludon|Dragon Pulse|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p2b: Golisopod|Iron Head|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798095937
+|move|p1b: Annihilape|Drain Punch|p2b: Golisopod
+|-damage|p2b: Golisopod|14/100
+|-heal|p1b: Annihilape|114/187|[from] drain|[of] p2b: Golisopod
+|move|p2a: Archaludon|Dragon Pulse|p1b: Annihilape
+|-damage|p1b: Annihilape|24/187
+|move|p2b: Golisopod|Iron Head|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|
+|win|Opponent

@@ -1,0 +1,155 @@
+|t:|1798161436
+|gametype|doubles
+|player|p1|Opponent|2|1700
+|player|p2|StockvishSalamence|1|1711
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798161444
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2b: Regidrago|Regidrago, L50|275/275
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798161451
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p1b: Charizard|Heat Wave|p2b: Regidrago|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-damage|p2a: Indeedee|67/154
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798161458
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Regidrago|Dragon Energy|p1a: Whimsicott|[spread] p1b
+|-immune|p1a: Whimsicott
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|45/100
+|-damage|p2b: Regidrago|248/275|[from] item: Life Orb
+|move|p1a: Whimsicott|Moonblast|p2a: Indeedee
+|-damage|p2a: Indeedee|19/154
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798161464
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Kingambit|28/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Regidrago|221/275|[from] item: Life Orb
+|move|p1a: Whimsicott|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|77/275
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798161465
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p2a: Gardevoir|Prankster|Trace|[from] ability: Trace|[of] p1a: Whimsicott
+|turn|4
+|
+|t:|1798161471
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|100/100
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Regidrago|Draco Meteor|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Charizard
+|-damage|p2b: Regidrago|50/275|[from] item: Life Orb
+|move|p2a: Gardevoir|Expanding Force|p1a: Whimsicott
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|move|p1a: Whimsicott|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798161473
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|turn|5
+|
+|t:|1798161479
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Gardevoir|Hyper Voice|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|22/100
+|move|p2b: Sneasler|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|164/187|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798161486
+|move|p2b: Sneasler|Close Combat|p2a: Gardevoir
+|-resisted|p2a: Gardevoir|2
+|-damage|p2a: Gardevoir|143/171
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1a: Whimsicott|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|62/187
+|move|p2a: Gardevoir|Hyper Voice|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|StockvishSalamence

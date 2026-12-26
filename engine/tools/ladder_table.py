@@ -84,7 +84,7 @@ def main():
          'So this table says how a version does against that field, not against people.', '',
          "Between versions, performance ratings mislead when the opponents' averages differ: on our games a rating gap is worth",
          'about a third of what Elo assumes. `tools/ladder_diff.py` compares two versions with opponents and teams accounted for.', '',
-         "The style column is the run's own label. v1.6's `ace1` is the greedy style on its own account.", '',
+         "The style column is the run's own label. `aceN` is one account's Nth round (`ladder/versions.json`): `ace1` and `ace2` are the greedy style.", '',
          '## By version', '', f'| Version | {head} |', '|---|---|---|---|---|---|---|']
     for v in versions:
         r = rows.get((None, v))

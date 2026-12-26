@@ -1,0 +1,178 @@
+|t:|1798119644
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1931
+|player|p2|Opponent|169|1805
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798119652
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Dondozo|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798119656
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Sneasler|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|134/152
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|137/189|[from] Recoil
+|cant|p1a: Ninetales|flinch
+|move|p2b: Dondozo|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|67/189
+|-damage|p2b: Dondozo|89/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|96/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798119657
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798119660
+|switch|p1a: Milotic|Milotic, L50, M|200/200
+|move|p1b: Staraptor|Close Combat|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|78/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Dondozo|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2b: Dondozo|86/100|[from] Recoil
+|move|p2a: Golisopod|Iron Head|p1a: Milotic
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|178/200
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Milotic|190/200|[from] item: Leftovers
+|-heal|p2b: Dondozo|92/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798119662
+|switch|p1b: Kingambit|Kingambit, L50, M|203/203
+|turn|3
+|
+|t:|1798119665
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Milotic|Hypnosis|p2a: Golisopod|[miss]
+|-miss|p1a: Milotic|p2a: Golisopod
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|37/100
+|move|p2a: Golisopod|Leech Life|p1a: Milotic
+|-damage|p1a: Milotic|81/200
+|-heal|p2a: Golisopod|70/100|[from] drain|[of] p1a: Milotic
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Milotic|93/200|[from] item: Leftovers
+|-heal|p2b: Dondozo|98/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798119668
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p2b: Dondozo|Earthquake|p1a: Milotic|[spread] p1a,p1b
+|-crit|p1a: Milotic
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Milotic|5/200
+|-damage|p1b: Kingambit|83/203
+|move|p1a: Milotic|Hypnosis|p2b: Dondozo
+|-status|p2b: Dondozo|slp|[from] move: Hypnosis
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dondozo
+|-damage|p2b: Dondozo|77/100 slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Dondozo|83/100 slp|[from] item: Leftovers
+|-heal|p1a: Milotic|17/200|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798119670
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|134/152
+|cant|p2b: Dondozo|slp
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dondozo
+|-damage|p2b: Dondozo|61/100 slp
+|
+|-weather|none
+|-heal|p2b: Dondozo|67/100 slp|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798119673
+|-curestatus|p2b: Dondozo|slp|[msg]
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Ninetales|Freeze-Dry|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|74/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798119676
+|switch|p1b: Milotic|Milotic, L50, M|17/200
+|move|p2b: Dondozo|Wave Crash|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|-damage|p2b: Dondozo|54/100|[from] Recoil
+|
+|-heal|p2b: Dondozo|60/100|[from] item: Leftovers
+|-heal|p1b: Milotic|29/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798119676
+|switch|p1a: Kingambit|Kingambit, L50, M|83/203
+|turn|8
+|
+|t:|1798119678
+|move|p2b: Dondozo|Earthquake|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Milotic|0 fnt
+|faint|p1a: Kingambit
+|faint|p1b: Milotic
+|
+|win|Opponent

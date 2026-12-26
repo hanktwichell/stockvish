@@ -1,0 +1,148 @@
+|t:|1798163704
+|gametype|doubles
+|player|p1|Opponent|2|1643
+|player|p2|Stockvishy|266|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798163712
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|1
+|
+|t:|1798163719
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Froslass|Blizzard|p1b: Charizard|[spread] p1a
+|-miss|p2a: Froslass|p1b: Charizard
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798163722
+|switch|p2b: Heatran|Heatran, L50, M|168/168
+|turn|2
+|
+|t:|1798163728
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p2b: Heatran|Heat Wave|p1b: Charizard|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|68/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798163735
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Charizard|Heat Wave|p2b: Heatran|[spread] p2a
+|-start|p2b: Heatran|ability: Flash Fire
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|19/207
+|move|p1a: Regidrago|Dragon Energy|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Heatran|110/168
+|faint|p2a: Kingambit
+|-damage|p1a: Regidrago|58/100|[from] item: Life Orb
+|move|p2b: Heatran|Heat Wave|p1b: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-resisted|p1b: Charizard|1
+|-damage|p1a: Regidrago|10/100
+|-damage|p1b: Charizard|51/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798163735
+|switch|p2a: Froslass|Froslass-Mega, L50, F|177/177
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|4
+|
+|t:|1798163742
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Charizard|Heat Wave|p2b: Heatran|[spread] 
+|-activate|p2a: Froslass|move: Protect
+|-immune|p2b: Heatran|[from] ability: Flash Fire
+|move|p1a: Regidrago|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1a: Regidrago|1/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798163748
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Froslass|Blizzard|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798163749
+|switch|p1a: Whimsicott|Whimsicott, L50, F|1/100
+|turn|6
+|
+|t:|1798163755
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Heat Wave|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Opponent

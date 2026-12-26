@@ -1,0 +1,174 @@
+|t:|1798104133
+|gametype|doubles
+|player|p1|Opponent|169|1294
+|player|p2|StockvishSalamence|266|1195
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rotom-Wash, L50|
+|poke|p1|Glimmora, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798104153
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1798104162
+|switch|p1a: Rotom|Rotom-Wash, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Rotom|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|move|p2b: Rillaboom|Fake Out|p1b: Incineroar
+|-damage|p1b: Incineroar|92/100
+|cant|p1b: Incineroar|flinch
+|
+|-heal|p1b: Incineroar|98/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798104179
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rotom
+|-supereffective|p1a: Rotom|1
+|-damage|p1a: Rotom|50/100g
+|move|p2a: Salamence|Hyper Voice|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Rotom|1
+|-damage|p1a: Rotom|29/100
+|-damage|p1b: Incineroar|73/100
+|move|p1a: Rotom|Will-O-Wisp|p2b: Rillaboom
+|-status|p2b: Rillaboom|brn
+|move|p1b: Incineroar|Snarl|p2a: Salamence|[spread] p2a,p2b
+|-damage|p2a: Salamence|153/172
+|-damage|p2b: Rillaboom|191/207 brn
+|-unboost|p2a: Salamence|spa|1
+|-unboost|p2b: Rillaboom|spa|1
+|
+|-heal|p1a: Rotom|35/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|203/207 brn|[from] Grassy Terrain
+|-heal|p1b: Incineroar|79/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|191/207 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798104204
+|switch|p1a: Glimmora|Glimmora, L50, M|100/100
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1a: Glimmora
+|-crit|p1a: Glimmora
+|-damage|p1a: Glimmora|23/100
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishSalamence|move: Toxic Spikes
+|-damage|p2b: Rillaboom|151/207 brn|[from] Recoil
+|move|p1b: Incineroar|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|19/207 brn
+|-damage|p1b: Incineroar|57/100|[from] Recoil
+|
+|-heal|p1a: Glimmora|30/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|31/207 brn|[from] Grassy Terrain
+|-heal|p1b: Incineroar|63/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|19/207 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798104226
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-sideend|p2: StockvishSalamence|move: Toxic Spikes|[of] p2a: Sneasler
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|move|p1a: Glimmora|Sludge Bomb|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|141/187
+|move|p1b: Incineroar|Snarl|p2a: Sneasler|[spread] p2a
+|-miss|p1b: Incineroar|p2b: Gholdengo
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|129/187
+|-unboost|p2a: Sneasler|spa|1
+|
+|-heal|p2a: Sneasler|140/187|[from] Grassy Terrain
+|-heal|p1a: Glimmora|36/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|69/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798104244
+|switch|p1a: Rotom|Rotom-Wash, L50|35/100
+|move|p2a: Sneasler|Dire Claw|p1b: Incineroar
+|-damage|p1b: Incineroar|35/100
+|-status|p1b: Incineroar|psn
+|move|p2b: Gholdengo|Power Gem|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-heal|p2a: Sneasler|151/187|[from] Grassy Terrain
+|-heal|p1a: Rotom|40/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798104255
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|6
+|
+|t:|1798104258
+|switch|p2b: Salamence|Salamence-Mega, L50, F|153/172
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Rotom|Protect|p1a: Rotom
+|-singleturn|p1a: Rotom|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Rotom
+|-activate|p1a: Rotom|move: Protect
+|
+|-heal|p1a: Rotom|46/100|[from] item: Leftovers
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798104275
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Sneasler|Close Combat|p1a: Rotom
+|-damage|p1a: Rotom|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Rotom
+|move|p2b: Salamence|Hyper Voice|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-crit|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|StockvishSalamence

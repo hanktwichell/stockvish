@@ -78,9 +78,11 @@ impl<'a, J: Judge> Search<'a, J> {
     }
     fn expect(&mut self, j: &[Vec<(Joint, f32)>; 2]) { if let Some(l) = &self.lean { let q: Vec<f32> = j[l.side].iter().map(|x| l.mix.iter().find(|y| y.0 == x.0).map_or(0.0, |y| y.1)).collect(); let t: f32 = q.iter().sum(); self.q = q.iter().map(|x| if t > 0.0 { x / t } else { 1.0 / q.len() as f32 }).collect(); } }
     fn ahead(&mut self, b: &Battle, x: &Joint, y: &Joint) -> f32 { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(self.c)); self.sims += 1; self.score(&g) }
+    /// The same at a glance, see `Judge::quick`
+    fn glance(&mut self, b: &Battle, x: &Joint, y: &Joint) -> f32 { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(self.c)); self.sims += 1; if g.over() { self.score(&g) } else { self.judge.quick(&g, self.c) } }
     fn score(&self, g: &Battle) -> f32 { if g.over() { if g.winner == 0 { 1.0 } else if g.winner == 1 { 0.0 } else { 0.5 } } else { self.judge.value(g, self.c) } }
     /// A side's `keep` best joint actions: by the value against the other side's likeliest action and its best answers
-    fn narrow(&mut self, b: &Battle, j: &mut [Vec<(Joint, f32)>; 2], keep: usize) {
+    fn narrow(&mut self, b: &Battle, j: &mut [Vec<(Joint, f32)>; 2], keep: usize, fast: bool) {
         if j[0].len() <= keep && j[1].len() <= keep { return; }
         let top = |v: &Vec<(Joint, f32)>| v.iter().max_by(|x, y| x.1.total_cmp(&y.1)).unwrap().0;
         let mut foe = [vec![top(&j[0])], vec![top(&j[1])]]; let mut sum = [vec![0.0f32; j[0].len()], vec![0.0f32; j[1].len()]];
@@ -88,7 +90,7 @@ impl<'a, J: Judge> Search<'a, J> {
             let mut add: [Option<Joint>; 2] = [None, None];
             for s in 0..2 {
                 let Some(f) = foe[1 - s].get(round).copied() else { continue };
-                for k in 0..j[s].len() { let e = j[s][k].0; sum[s][k] += if s == 0 { self.ahead(b, &e, &f) } else { 1.0 - self.ahead(b, &f, &e) }; }
+                for k in 0..j[s].len() { let e = j[s][k].0; let (x, y) = if s == 0 { (e, f) } else { (f, e) }; let v = if fast { self.glance(b, &x, &y) } else { self.ahead(b, &x, &y) }; sum[s][k] += if s == 0 { v } else { 1.0 - v }; }
                 let mut o: Vec<usize> = (0..j[s].len()).collect(); o.sort_by(|&x, &y| (sum[s][y] + 0.02 * j[s][y].1).total_cmp(&(sum[s][x] + 0.02 * j[s][x].1))); add[s] = o.iter().map(|&k| j[s][k].0).find(|x| !foe[s].contains(x));
             }
             for s in 0..2 { if let Some(x) = add[s] { foe[s].push(x); } }
@@ -101,7 +103,7 @@ impl<'a, J: Judge> Search<'a, J> {
         if b.over() || !root && b.turn >= self.until { let v = self.score(&b); self.nodes.push(Node { b, js: [vec![], vec![]], fixed: vec![], val: vec![], n: vec![], kids: vec![], p: [vec![], vec![]], v, visits: 0, since: 0 }); return id; }
         let mut j: [Vec<(Joint, f32)>; 2] = [vec![], vec![]]; for s in 0..2 { joints(&b, s, if root { 14 } else { self.lim.one }, &mut j[s]); }
         if root { if let Some(ok) = self.ok { let me = self.me; if j[me].iter().any(|x| ok(&x.0)) { j[me].retain(|x| ok(&x.0)); } } }
-        self.narrow(&b, &mut j, if root { 2 * self.lim.root } else { self.lim.joint });
+        self.narrow(&b, &mut j, if root { 2 * self.lim.root } else { self.lim.joint }, !root);
         if root && self.lim.hold > 0 { for s in 0..2 { if self.shared && s != self.me { continue; } let l: Vec<(Joint, f32)> = j[s].iter().filter_map(|x| plain(&x.0).map(|y| (y, x.1))).take(self.lim.hold).collect(); for x in l { if self.ok.map_or(true, |ok| s != self.me || ok(&x.0)) && !j[s].iter().any(|y| y.0 == x.0) { j[s].push(x); } } } }
         if root { if let Some(l) = &self.lean { let mut o: Vec<&(Joint, f32)> = l.mix.iter().collect(); o.sort_by(|x, y| y.1.total_cmp(&x.1)); for x in o.iter().take(12) { if !j[l.side].iter().any(|y| y.0 == x.0) { j[l.side].push((x.0, 0.0)); } } } self.expect(&j); }
         let (mut n, mut m) = (j[0].len(), j[1].len()); let mut a = vec![0.0f32; n * m];
@@ -231,9 +233,10 @@ pub fn replace_worlds<J: Judge>(judge: &J, worlds: &[(Battle, Chart, [bool; 4])]
     let (p, ..) = nash_worlds(&a, mine.len(), 500); let mut k = 0; for i in 0..p.len() { if p[i] > p[k] { k = i; } } mine[k]
 }
 /// Chances of `me`'s team by its plan (rows) and the other's, one look each with both pairs of leads out and no dice
-pub fn openings<J: Judge>(judge: &J, team: &[Mon], foe: &[Mon], me: usize) -> Vec<f32> {
+pub fn openings<J: Judge>(judge: &J, team: &[Mon], foe: &[Mon], me: usize) -> Vec<f32> { openings_by(judge, &|g, c| judge.quick(g, c), team, foe, me) }
+fn openings_by<J: Judge>(judge: &J, worth: &dyn Fn(&Battle, &Chart) -> f32, team: &[Mon], foe: &[Mon], me: usize) -> Vec<f32> {
     use crate::bring::{pick, plans}; let (pa, pb, big) = (plans(team.len()), plans(foe.len()), chart6(team, foe)); let mut v = Vec::with_capacity(pa.len() * pb.len());
-    for x in &pa { for y in &pb { let c = meet(&big, x, y, me); let (p, q) = (pick(team, x), pick(foe, y)); let mut g = if me == 0 { Battle::new(&p, &q, Dice::Fixed(0.5)) } else { Battle::new(&q, &p, Dice::Fixed(0.5)) }; g.start(&mut Sends { judge, c: &c }); let z = judge.quick(&g, &c); v.push(if me == 0 { z } else { 1.0 - z }); } } v
+    for x in &pa { for y in &pb { let c = meet(&big, x, y, me); let (p, q) = (pick(team, x), pick(foe, y)); let mut g = if me == 0 { Battle::new(&p, &q, Dice::Fixed(0.5)) } else { Battle::new(&q, &p, Dice::Fixed(0.5)) }; g.start(&mut Sends { judge, c: &c }); let z = worth(&g, &c); v.push(if me == 0 { z } else { 1.0 - z }); } } v
 }
 type Big = Vec<Vec<[(f32, [f32; 4]); 2]>>;
 fn meet(big: &Big, x: &crate::bring::Plan, y: &crate::bring::Plan, me: usize) -> Chart { let mut c = Chart::default(); for i in 0..4 { for j in 0..4 { let [u, v] = big[x[i] as usize][y[j] as usize]; (c.best[me][i][j], c.more[me][i][j]) = u; (c.best[1 - me][j][i], c.more[1 - me][j][i]) = v; } } c }
@@ -245,13 +248,17 @@ pub fn preview<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: usize, 
 }
 /// The same against a player met before
 pub fn preview_known<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: usize, lean: &[(&crate::picks::Reader, f32)], past: &crate::picks::Past, lim: Limits, seed: u64) -> ([Vec<(crate::bring::Plan, f32)>; 2], f32) {
+    let (mix, v, _) = preview_all(judge, team, foes, me, lean, past, lim, seed); (mix, v)
+}
+/// The same, and how likely the other side is to bring each of its plans, the unlikely ones included
+pub fn preview_all<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: usize, lean: &[(&crate::picks::Reader, f32)], past: &crate::picks::Past, lim: Limits, seed: u64) -> ([Vec<(crate::bring::Plan, f32)>; 2], f32, Vec<(crate::bring::Plan, f32)>) {
     use crate::bring::{pick, plans}; let t0 = Instant::now(); let mut r = Rng::new(seed); let pa = plans(team.len()); let n = pa.len(); let extra = past.worth(&pa);
     struct Foe { pb: Vec<crate::bring::Plan>, big: Vec<Vec<[(f32, [f32; 4]); 2]>>, fixed: Vec<f32>, val: Vec<f32>, sum: Vec<(f32, f32)>, held: Vec<f32> }
     // rows are `me`'s plans; the battle itself has the sides in their places
     let open = |foe: &[Mon], f: &Foe, x: usize, y: usize, dice: Dice| { let c = meet(&f.big, &pa[x], &f.pb[y], me);
         let (p, q) = (pick(team, &pa[x]), pick(foe, &f.pb[y])); let mut g = if me == 0 { Battle::new(&p, &q, dice) } else { Battle::new(&q, &p, dice) }; g.start(&mut Sends { judge, c: &c }); (g, c) };
     let my = |v: f32| if me == 0 { v } else { 1.0 - v };
-    let mut fs: Vec<Foe> = foes.iter().map(|foe| { let mut f = Foe { pb: plans(foe.len()), big: chart6(team, foe), fixed: openings(judge, team, foe, me), val: vec![], sum: vec![], held: vec![0.0; plans(foe.len()).len()] }; f.val = f.fixed.clone(); if !lean.is_empty() { let s = crate::picks::sheet(&f.fixed, &f.pb, foe, team); for (r, w) in lean { for (h, x) in f.held.iter_mut().zip(r.read(&s, &f.pb)) { *h += w * x; } } past.recall(&mut f.held, &f.pb); } f.sum = vec![(0.0, 0.0); f.val.len()]; f }).collect();
+    let mut fs: Vec<Foe> = foes.iter().map(|foe| { let mut f = Foe { pb: plans(foe.len()), big: chart6(team, foe), fixed: openings_by(judge, &|g, c| judge.value(g, c), team, foe, me), val: vec![], sum: vec![], held: vec![0.0; plans(foe.len()).len()] }; f.val = f.fixed.clone(); if !lean.is_empty() { let seen = openings(judge, team, foe, me); let s = crate::picks::sheet(&seen, &f.pb, foe, team); for (r, w) in lean { for (h, x) in f.held.iter_mut().zip(r.read(&s, &f.pb)) { *h += w * x; } } past.recall(&mut f.held, &f.pb); } f.sum = vec![(0.0, 0.0); f.val.len()]; f }).collect();
     // the other side brings what is expected of it with that share, and its best answer otherwise
     let t = lean.iter().map(|x| x.1).sum::<f32>(); let solve = |fs: &[Foe], iters: usize| { let l: Vec<Vec<f32>> = fs.iter().map(|f| { let m = f.pb.len(); f.val.chunks_exact(m).zip(&extra).flat_map(|(r, a)| { let e: f32 = r.iter().zip(&f.held).map(|(x, y)| x * y).sum(); r.iter().map(move |x| (1.0 - t) * x + e + a) }).collect() }).collect();
         let (p, mut q, v) = nash_worlds(&l, n, iters); if t > 0.0 { for (q, f) in q.iter_mut().zip(fs) { for (q, h) in q.iter_mut().zip(&f.held) { *q = (1.0 - t) * *q + h; } } } (p, q, v) }; let (mut p, mut q, mut v) = solve(&fs, 300); let mut k = 0usize;
@@ -265,6 +272,7 @@ pub fn preview_known<J: Judge>(judge: &J, team: &[Mon], foes: &[Vec<Mon>], me: u
     }
     if k > 0 { (p, q, v) = solve(&fs, 600); }
     let mix = |p: &[f32], ps: &[crate::bring::Plan]| -> Vec<_> { let top = p.iter().cloned().fold(0.0, f32::max); let l: Vec<_> = ps.iter().zip(p).filter(|x| *x.1 >= 0.1 * top).map(|(a, &w)| (*a, w)).collect(); let t: f32 = l.iter().map(|x| x.1).sum(); l.into_iter().map(|(a, w)| (a, w / t)).collect() };
-    let mut out = [vec![], vec![]]; out[me] = mix(&p, &pa); out[1 - me] = mix(&q[0], &fs[0].pb); (out, my((v.iter().sum::<f32>() / v.len() as f32).clamp(0.0, 1.0)))
+    let mut out = [vec![], vec![]]; out[me] = mix(&p, &pa); out[1 - me] = mix(&q[0], &fs[0].pb); let all = fs[0].pb.iter().enumerate().map(|(j, y)| (*y, q.iter().map(|q| q[j]).sum::<f32>() / q.len() as f32)).collect();
+    (out, my((v.iter().sum::<f32>() / v.len() as f32).clamp(0.0, 1.0)), all)
 }
 fn chart6(a: &[Mon], b: &[Mon]) -> Vec<Vec<[(f32, [f32; 4]); 2]>> { a.iter().map(|x| b.iter().map(|y| pair(x, y)).collect()).collect() }

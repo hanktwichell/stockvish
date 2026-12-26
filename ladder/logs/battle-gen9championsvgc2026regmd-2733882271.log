@@ -1,0 +1,193 @@
+|t:|1798131600
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1831
+|player|p2|Opponent|169|1780
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|teampreview|4
+|
+|t:|1798131607
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798131610
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Milotic|Hypnosis|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798131613
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|70/164
+|-damage|p1b: Milotic|96/202
+|move|p1a: Gholdengo|Make It Rain|p2b: Regidrago|[spread] p2b
+|-activate|p2a: Whimsicott|move: Protect
+|-damage|p2b: Regidrago|36/100
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|54/164|[from] item: Life Orb
+|move|p1b: Milotic|Hypnosis|p2b: Regidrago
+|-status|p2b: Regidrago|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|108/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798131616
+|move|p2a: Whimsicott|Encore|p1b: Milotic
+|-start|p1b: Milotic|Encore
+|cant|p2b: Regidrago|slp
+|move|p1a: Gholdengo|Make It Rain|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|16/100
+|-damage|p2b: Regidrago|4/100 slp
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|38/164|[from] item: Life Orb
+|move|p1b: Milotic|Hypnosis|p2a: Whimsicott|[miss]
+|-miss|p1b: Milotic|p2a: Whimsicott
+|
+|-heal|p1b: Milotic|120/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798131619
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|move|p2a: Whimsicott|Moonblast|p1b: Milotic
+|-damage|p1b: Milotic|78/202
+|cant|p2b: Regidrago|slp
+|move|p1b: Milotic|Hypnosis|p2a: Whimsicott
+|-status|p2a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|90/202|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798131622
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|move|p1a: Arcanine|Flare Blitz|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|
+|t:|1798131622
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|6
+|
+|t:|1798131624
+|switch|p1b: Milotic|Milotic, L50, F|90/202
+|move|p2b: Charizard|Scorching Sands|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/172
+|move|p1a: Arcanine|Head Smash|p2b: Charizard
+|-supereffective|p2b: Charizard|2
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p1b: Milotic|102/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798131625
+|switch|p2b: Whimsicott|Whimsicott, L50, F|16/100 slp
+|turn|7
+|
+|t:|1798131627
+|cant|p2b: Whimsicott|slp
+|move|p2a: Farigiraf|Thunderbolt|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Milotic|Muddy Water|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Whimsicott|1
+|-damage|p2a: Farigiraf|74/100
+|-damage|p2b: Whimsicott|2/100 slp
+|-unboost|p2b: Whimsicott|accuracy|1
+|
+|-heal|p1b: Milotic|114/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798131628
+|switch|p1a: Gholdengo|Gholdengo, L50|38/164
+|turn|8
+|
+|t:|1798131630
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Farigiraf|Thunderbolt|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|move|p1b: Milotic|Muddy Water|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Whimsicott|1
+|-damage|p2a: Farigiraf|49/100
+|-damage|p2b: Whimsicott|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|74/100|[from] item: Sitrus Berry
+|faint|p2b: Whimsicott
+|
+|-heal|p1b: Milotic|126/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798131633
+|move|p1a: Gholdengo|Protect||[still]
+|-fail|p1a: Gholdengo
+|move|p2a: Farigiraf|Thunderbolt|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-crit|p1b: Milotic
+|-damage|p1b: Milotic|18/202
+|move|p1b: Milotic|Muddy Water|p2a: Farigiraf
+|-damage|p2a: Farigiraf|39/100
+|
+|-heal|p1b: Milotic|30/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798131635
+|move|p2a: Farigiraf|Psychic Noise|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|2/164
+|-start|p1a: Gholdengo|move: Heal Block
+|move|p1b: Milotic|Muddy Water|p2a: Farigiraf
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|StockvishSalamence

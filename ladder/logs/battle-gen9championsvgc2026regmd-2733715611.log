@@ -1,0 +1,140 @@
+|t:|1798097192
+|gametype|doubles
+|player|p1|Stockvishy|266|1637
+|player|p2|Opponent|169|1605
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798097201
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Primarina|Primarina, L50, F|187/187
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798097203
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Dragapult|U-turn|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798097206
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|16/100
+|-status|p2b: Sneasler|par
+|move|p2a: Dragapult|U-turn|p1a: Raichu
+|-damage|p1a: Raichu|19/137
+|
+|t:|1798097206
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100|[from] U-turn
+|move|p2b: Sneasler|Gunk Shot|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|upkeep
+|
+|t:|1798097208
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|turn|3
+|
+|t:|1798097210
+|move|p2a: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|120/198
+|move|p1a: Raichu|Zap Cannon|p2a: Kingambit
+|-damage|p2a: Kingambit|20/100y
+|-status|p2a: Kingambit|par
+|move|p1b: Heatran|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798097210
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|turn|4
+|
+|t:|1798097213
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Dragapult|Dragon Darts|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1798097214
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798097216
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Dragapult|Dragon Darts|p1a: Rillaboom
+|-damage|p1a: Rillaboom|129/207
+|-anim|p2a: Dragapult|Dragon Darts|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|85/198
+|move|p1b: Heatran|Heat Wave|p2a: Dragapult|[miss]
+|-miss|p1b: Heatran|p2a: Dragapult
+|
+|-heal|p1a: Rillaboom|141/207|[from] Grassy Terrain
+|-heal|p1b: Heatran|97/198|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798097219
+|move|p2a: Dragapult|Dragon Darts|p1a: Rillaboom
+|-damage|p1a: Rillaboom|57/207
+|-anim|p2a: Dragapult|Dragon Darts|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|63/198
+|move|p1a: Rillaboom|Wood Hammer|p2a: Dragapult
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|38/100
+|-damage|p1a: Rillaboom|23/207|[from] Recoil
+|move|p1b: Heatran|Flash Cannon|p2a: Dragapult
+|-damage|p2a: Dragapult|0 fnt
+|faint|p2a: Dragapult
+|
+|win|Stockvishy

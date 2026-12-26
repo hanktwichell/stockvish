@@ -1,0 +1,140 @@
+|t:|1798144315
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1920
+|player|p2|Opponent|169|1891
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798144345
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, F|182/182
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798144360
+|switch|p1a: Ceruledge|Ceruledge, L50, F|182/182
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Fake Out|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798144376
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Staraptor|Close Combat|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p1a: Ceruledge|Bitter Blade|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|27/100
+|move|p2a: Froslass|Blizzard|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Ceruledge|1
+|-crit|p1a: Ceruledge
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Ceruledge|130/182
+|-damage|p1b: Staraptor|18/182
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798144392
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|52/100
+|-damage|p1b: Staraptor|0 fnt|[from] Recoil
+|faint|p1b: Staraptor
+|move|p2b: Basculegion|Liquidation|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798144393
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|178/178
+|turn|4
+|
+|t:|1798144408
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Ceruledge|Protect||[still]
+|-fail|p1a: Ceruledge
+|move|p2a: Sneasler|Fake Out|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p2b: Basculegion|Liquidation|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798144408
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798144418
+|move|p2b: Basculegion|Aqua Jet|p1b: Ninetales
+|-damage|p1b: Ninetales|134/178
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Ninetales|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Sneasler|44/100
+|-damage|p2b: Basculegion|37/100
+|-enditem|p2a: Sneasler|Sitrus Berry|[eat]
+|-heal|p2a: Sneasler|69/100|[from] item: Sitrus Berry
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798144421
+|move|p2a: Sneasler|Close Combat|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Ninetales
+|
+|win|Opponent

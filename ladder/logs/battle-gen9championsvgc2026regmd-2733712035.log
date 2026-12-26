@@ -1,0 +1,147 @@
+|t:|1798096299
+|gametype|doubles
+|player|p1|Opponent|170|1671
+|player|p2|Stockvishy|266|1597
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798096307
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Heatran|Heatran, L50, F|168/168
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798096313
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Heatran|108/168
+|-damage|p2b: Kingambit|159/207
+|move|p2a: Heatran|Flash Cannon|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|29/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798096316
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|move|p1b: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|89/168
+|-damage|p2b: Basculegion|148/197
+|move|p1a: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-crit|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Heatran
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798096318
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|3
+|
+|t:|1798096320
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|40/197
+|-start|p2b: Basculegion|Throat Chop|[silent]
+|move|p1b: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Staraptor|150/189
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|
+|t:|1798096320
+|switch|p2b: Kingambit|Kingambit, L50, F|159/207
+|turn|4
+|
+|t:|1798096324
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|98/189|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|10/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|35/100|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798096327
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|turn|5
+|
+|t:|1798096330
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798096332
+|move|p2a: Staraptor|Brave Bird|p1a: Charizard
+|-damage|p1a: Charizard|43/100
+|-damage|p2a: Staraptor|64/189|[from] Recoil
+|move|p1a: Charizard|Weather Ball|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Farigiraf|Psyshock|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Opponent

@@ -1,0 +1,212 @@
+|t:|1798172256
+|gametype|doubles
+|player|p1|Opponent|169|1896
+|player|p2|StockvishTyranitar|170|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798172264
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798172267
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|12/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798172270
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|85/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|92/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798172272
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p1a: Dondozo|Earthquake|p2b: Staraptor|[spread] p2a
+|-immune|p2b: Staraptor
+|-damage|p2a: Ninetales|107/178
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|98/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798172275
+|move|p2b: Staraptor|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|84/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Encore|p1a: Dondozo
+|-start|p1a: Dondozo|Encore
+|move|p1a: Dondozo|Earthquake|p2a: Ninetales|[spread] p2a
+|-immune|p2b: Staraptor
+|-damage|p2a: Ninetales|36/178
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|90/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798172277
+|move|p2b: Staraptor|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|77/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|50/100g
+|move|p1a: Dondozo|Earthquake|p2b: Staraptor|[spread] p2a
+|-immune|p2b: Staraptor
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|none
+|-heal|p1a: Dondozo|56/100|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798172280
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|turn|6
+|
+|t:|1798172282
+|move|p2b: Staraptor|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|37/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Sludge Bomb|p1a: Dondozo
+|-damage|p1a: Dondozo|10/100
+|-status|p1a: Dondozo|psn
+|move|p1a: Dondozo|Earthquake|p2b: Staraptor|[spread] p2a
+|-immune|p2b: Staraptor
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/184
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|-heal|p1a: Dondozo|16/100 psn|[from] item: Leftovers
+|-damage|p1a: Dondozo|3/100 psn|[from] psn
+|-end|p1a: Dondozo|Encore
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798172284
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Staraptor|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798172285
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|8
+|
+|t:|1798172287
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Tatsugiri|Muddy Water|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|140/207
+|-damage|p2b: Staraptor|163/182
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798172287
+|switch|p1b: Froslass|Froslass-Mega, L50, F|12/100
+|-status|p1b: Froslass|psn
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|turn|9
+|
+|t:|1798172289
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Froslass|1/100 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798172291
+|move|p2a: Kingambit|Sucker Punch|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|win|StockvishTyranitar

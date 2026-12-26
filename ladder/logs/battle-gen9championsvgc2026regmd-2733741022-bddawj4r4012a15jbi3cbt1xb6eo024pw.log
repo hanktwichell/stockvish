@@ -1,0 +1,198 @@
+|t:|1798103781
+|gametype|doubles
+|player|p1|Opponent|170|1164
+|player|p2|StockvishSalamence|266|1052
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Tyranitar, L50, M, shiny|
+|poke|p1|Staraptor, L50, M, shiny|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F, shiny|
+|poke|p1|Sinistcha, L50, shiny|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798103819
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Milotic|Milotic, L50, F, shiny|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798103840
+|switch|p1a: Staraptor|Staraptor, L50, M, shiny|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-enditem|p1b: Milotic|Rindo Berry|[eat]
+|-enditem|p1b: Milotic|Rindo Berry|[weaken]
+|-damage|p1b: Milotic|50/100g
+|-damage|p2b: Rillaboom|174/207|[from] Recoil
+|move|p1b: Milotic|Icy Wind|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|2
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Salamence|28/172
+|-damage|p2b: Rillaboom|116/207
+|-unboost|p2a: Salamence|spe|1
+|-unboost|p2b: Rillaboom|spe|1
+|
+|-heal|p2b: Rillaboom|128/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|56/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798103869
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M, shiny
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Staraptor|[spread] p1a
+|-activate|p1b: Milotic|move: Protect
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|8/100
+|move|p1a: Staraptor|Dual Wingbeat|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|50/207
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-hitcount|p2: Rillaboom|2
+|
+|-heal|p1b: Milotic|62/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103870
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|turn|3
+|
+|t:|1798103895
+|switch|p1a: Sinistcha|Sinistcha, L50, shiny|100/100
+|-heal|p1b: Milotic|87/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2a: Salamence|Hyper Voice|p1b: Milotic|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|19/100
+|-damage|p1b: Milotic|63/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Milotic
+|-damage|p1b: Milotic|16/100
+|move|p1b: Milotic|Ice Beam|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-heal|p1b: Milotic|22/100|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|25/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798103895
+|switch|p2a: Excadrill|Excadrill, L50, M|187/187
+|turn|4
+|
+|t:|1798103928
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Excadrill|Iron Head|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p1a: Sinistcha|Strength Sap|p2a: Excadrill
+|-unboost|p2a: Excadrill|atk|1
+|-heal|p1a: Sinistcha|100/100
+|
+|-heal|p1b: Milotic|28/100|[from] Grassy Terrain
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798103945
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2a: Excadrill|Rock Slide|p1a: Sinistcha|[spread] p1a,p1b
+|-damage|p1a: Sinistcha|88/100
+|-damage|p1b: Milotic|14/100
+|move|p2b: Gholdengo|Shadow Ball|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|move|p1b: Milotic|Scald|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/187
+|
+|-heal|p2a: Excadrill|12/187|[from] Grassy Terrain
+|-heal|p1b: Milotic|20/100y|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798103957
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M, shiny|8/100
+|turn|6
+|
+|t:|1798103977
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Gholdengo|Shadow Ball|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798103990
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1b: Milotic|Scald|p2b: Gholdengo
+|-damage|p2b: Gholdengo|84/183
+|move|p2b: Gholdengo|Shadow Ball|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|
+|t:|1798103998
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|8
+|
+|t:|1798104002
+|move|p1a: Gholdengo|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1a: Gholdengo|90/100|[from] item: Life Orb
+|move|p1b: Milotic|Scald|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|win|Opponent

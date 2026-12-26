@@ -1,0 +1,248 @@
+|t:|1798154264
+|gametype|doubles
+|player|p1|Opponent|1|1980
+|player|p2|StockvishTyranitar|170|1938
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Politoed, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798154272
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Annihilape|Annihilape, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Dragapult|unboost|[from] ability: Clear Body|[of] p1a: Dragapult
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798154279
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Ninetales|Freeze-Dry|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-damage|p1a: Politoed|23/100
+|move|p1b: Annihilape|Drain Punch|p2a: Ninetales
+|-damage|p2a: Ninetales|79/178
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798154286
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|move|p2b: Staraptor|Close Combat|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Politoed
+|move|p2a: Ninetales|Freeze-Dry|p1b: Archaludon
+|-damage|p1b: Archaludon|65/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|71/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798154287
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|turn|3
+|
+|t:|1798154296
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-enditem|p1a: Dragapult|Focus Sash
+|-damage|p1a: Dragapult|1/100
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Staraptor|[miss]
+|-miss|p1a: Dragapult|p2b: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|77/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798154302
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Dragapult
+|-activate|p1a: Dragapult|move: Protect
+|move|p2a: Ninetales|Encore|p1b: Archaludon
+|-start|p1b: Archaludon|Encore
+|move|p1b: Archaludon|Protect||[still]
+|-fail|p1b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|82/100|[from] item: Leftovers
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798154313
+|switch|p1b: Annihilape|Annihilape, L50, M|100/100
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Staraptor
+|-status|p2b: Staraptor|brn
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Ninetales|Freeze-Dry|p1b: Annihilape
+|-damage|p1b: Annihilape|75/100
+|
+|-weather|none
+|-damage|p2b: Staraptor|171/182 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798154321
+|switch|p1a: Archaludon|Archaludon, L50, M|82/100
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Annihilape|[spread] p1a
+|-activate|p1b: Annihilape|move: Protect
+|-damage|p1a: Archaludon|41/100
+|-status|p1a: Archaludon|frz
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-heal|p1a: Archaludon|47/100 frz|[from] item: Leftovers
+|-damage|p2b: Staraptor|160/182 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798154330
+|move|p2b: Staraptor|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-crit|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Archaludon
+|move|p2a: Ninetales|Encore|p1b: Annihilape
+|-start|p1b: Annihilape|Encore
+|move|p1b: Annihilape|Protect||[still]
+|-fail|p1b: Annihilape
+|
+|-damage|p2b: Staraptor|149/182 brn|[from] brn
+|upkeep
+|
+|t:|1798154331
+|switch|p1a: Dragapult|Dragapult, L50, M|1/100
+|turn|8
+|
+|t:|1798154341
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Dragapult
+|-activate|p1a: Dragapult|move: Protect
+|
+|-damage|p2b: Staraptor|138/182 brn|[from] brn
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798154345
+|move|p1a: Dragapult|Protect||[still]
+|-fail|p1a: Dragapult
+|move|p1b: Annihilape|Protect||[still]
+|-fail|p1b: Annihilape
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-damage|p2b: Staraptor|127/182 brn|[from] brn
+|-end|p1b: Annihilape|Encore
+|upkeep
+|turn|10
+|
+|t:|1798154351
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|
+|-damage|p2b: Staraptor|116/182 brn|[from] brn
+|upkeep
+|turn|11
+|
+|t:|1798154358
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|35/100
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|60/100|[from] item: Sitrus Berry
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|3/100
+|-damage|p2b: Staraptor|75/182 brn|[from] Recoil
+|move|p1b: Annihilape|Rage Fist|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-damage|p2b: Staraptor|64/182 brn|[from] brn
+|upkeep
+|
+|t:|1798154360
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|12
+|
+|t:|1798154362
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p2a: Kingambit|Iron Head|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|
+|-damage|p2b: Staraptor|53/182 brn|[from] brn
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|13
+|
+|t:|1798154365
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2b: Staraptor|50/182 brn|[from] Recoil
+|
+|win|StockvishTyranitar

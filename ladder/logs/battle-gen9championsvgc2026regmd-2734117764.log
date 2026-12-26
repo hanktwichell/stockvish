@@ -1,0 +1,131 @@
+|t:|1798172791
+|gametype|doubles
+|player|p1|Opponent|1|1750
+|player|p2|StockvishSalamence|1|1878
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798172798
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798172801
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Indeedee|62/100
+|-damage|p1b: Kingambit|80/100
+|move|p1a: Indeedee|Psyshock|p2a: Salamence
+|-damage|p2a: Salamence|120/172
+|move|p2b: Kingambit|Brick Break|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798172801
+|switch|p1b: Armarouge|Armarouge, L50, M|100/100
+|turn|2
+|
+|t:|1798172803
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-enditem|p1b: Armarouge|Focus Sash
+|-damage|p1b: Armarouge|1/100
+|-ability|p1b: Armarouge|Weak Armor|boost
+|-unboost|p1b: Armarouge|def|1
+|-boost|p1b: Armarouge|spe|2
+|-damage|p2b: Kingambit|167/207|[from] item: Life Orb
+|move|p1b: Armarouge|Expanding Force|p2a: Salamence|[spread] p2a
+|-immune|p2b: Kingambit
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1a: Indeedee|Psyshock|p2b: Kingambit
+|-immune|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798172804
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798172806
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Armarouge|Protect|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|
+|-heal|p1b: Armarouge|6/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|179/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798172808
+|move|p2b: Kingambit|Sucker Punch|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|-damage|p2b: Kingambit|159/207|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2b: Kingambit|171/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798172808
+|switch|p1a: Indeedee|Indeedee-F, L50, F|62/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|5
+|
+|t:|1798172811
+|move|p2a: Rillaboom|Grassy Glide|p1a: Indeedee
+|-damage|p1a: Indeedee|31/100
+|-damage|p2a: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Kingambit|137/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|-damage|p2b: Kingambit|117/207|[from] item: Life Orb
+|
+|win|StockvishSalamence

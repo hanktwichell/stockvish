@@ -1,0 +1,150 @@
+|t:|1798128046
+|gametype|doubles
+|player|p1|Opponent|169|1697
+|player|p2|Stockvishy|266|1679
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798128054
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798128058
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|160/172
+|cant|p2a: Salamence|flinch
+|move|p1b: Golisopod|Iron Head|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|170/202
+|
+|upkeep
+|turn|2
+|
+|t:|1798128062
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Incineroar|Fake Out|p1a: Dondozo
+|-damage|p1a: Dondozo|94/100
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|62/100
+|
+|-heal|p1a: Dondozo|69/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798128065
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-crit|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|move|p2b: Incineroar|Throat Chop|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|38/100
+|-start|p1b: Tatsugiri|Throat Chop|[silent]
+|
+|upkeep
+|
+|t:|1798128066
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798128068
+|move|p1a: Sneasler|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|142/172
+|cant|p2a: Salamence|flinch
+|move|p1b: Tatsugiri|Draco Meteor|p2a: Salamence|[miss]
+|-miss|p1b: Tatsugiri|p2a: Salamence
+|move|p2b: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|1/100
+|-damage|p2b: Incineroar|119/202|[from] Recoil
+|
+|-end|p1b: Tatsugiri|Throat Chop|[silent]
+|upkeep
+|turn|5
+|
+|t:|1798128070
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|91/172
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1a: Sneasler
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798128070
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|6
+|
+|t:|1798128073
+|move|p2a: Salamence|Hyper Voice|p1a: Golisopod
+|-damage|p1a: Golisopod|50/100g
+|move|p2b: Sneasler|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|6/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Golisopod|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798128075
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|7
+|
+|t:|1798128077
+|switch|p2a: Incineroar|Incineroar, L50, M|119/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|move|p2b: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|Stockvishy

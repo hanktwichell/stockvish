@@ -1,0 +1,114 @@
+|t:|1798094872
+|gametype|doubles
+|player|p1|Stockvishy|266|1689
+|player|p2|Opponent|266|1786
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798094881
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Gengar|Gengar, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|1
+|
+|t:|1798094883
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1a: Raichu|Zap Cannon|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Gengar|Shadow Ball|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|upkeep
+|
+|t:|1798094885
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|2
+|
+|t:|1798094888
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Gengar|Sludge Bomb|p1a: Raichu
+|-damage|p1a: Raichu|28/137
+|move|p1a: Raichu|Zap Cannon|p2a: Gengar
+|-damage|p2a: Gengar|9/100
+|-status|p2a: Gengar|par
+|move|p1b: Arcanine|Flare Blitz|p2a: Gengar
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|
+|upkeep
+|
+|t:|1798094889
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798094891
+|move|p2b: Whimsicott|Moonblast|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|136/172
+|move|p2a: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1a,p1b
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1a: Raichu
+|faint|p1b: Arcanine
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798094893
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798094895
+|move|p1a: Rillaboom|Fake Out|p2a: Regidrago
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|65/100
+|move|p2b: Whimsicott|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|120/207
+|cant|p2a: Regidrago|flinch
+|
+|-heal|p2a: Regidrago|71/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|132/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798094897
+|move|p2b: Whimsicott|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|54/207
+|move|p2a: Regidrago|Draco Meteor|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Rillaboom
+|-damage|p2a: Regidrago|61/100|[from] item: Life Orb
+|
+|win|Opponent

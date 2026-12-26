@@ -1,0 +1,152 @@
+|t:|1798182545
+|gametype|doubles
+|player|p1|Opponent|169|1878
+|player|p2|Stockvishy|266|1792
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798182554
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798182556
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|move|p1a: Sneasler|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|183/202
+|cant|p2b: Incineroar|flinch
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1798182559
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Coaching|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|1
+|-boost|p1b: Golisopod|def|1
+|move|p2b: Incineroar|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2b: Incineroar|133/202|[from] Recoil
+|
+|upkeep
+|
+|t:|1798182560
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798182562
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Incineroar|30/202
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Incineroar|Throat Chop|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|45/100
+|-start|p1a: Sneasler|Throat Chop|[silent]
+|
+|upkeep
+|turn|4
+|
+|t:|1798182564
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|2/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Basculegion|6/195
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1a: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-end|p1a: Sneasler|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798182566
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|5
+|
+|t:|1798182568
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|37/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|158/207
+|-damage|p2b: Raichu|104/167
+|move|p2b: Raichu|Focus Blast|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798182569
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|6
+|
+|t:|1798182571
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|127/207
+|-damage|p2b: Raichu|41/167
+|move|p2b: Raichu|Focus Blast|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798182573
+|move|p2b: Raichu|Zap Cannon|p1a: Farigiraf
+|-damage|p1a: Farigiraf|57/100
+|-status|p1a: Farigiraf|par
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Kingambit|107/207|[from] item: Life Orb
+|
+|win|Stockvishy

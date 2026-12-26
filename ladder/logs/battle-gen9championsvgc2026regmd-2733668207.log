@@ -1,0 +1,200 @@
+|t:|1798086540
+|gametype|doubles
+|player|p1|Opponent|1|1793
+|player|p2|StockvishTyranitar|170|1939
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798086551
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Ninetales|atk|1
+|turn|1
+|
+|t:|1798086562
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Ninetales|Blizzard|p2a: Ninetales|[spread] p2a,p2b
+|-resisted|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Ninetales|136/178
+|-damage|p2b: Staraptor|68/182
+|move|p2a: Ninetales|Encore|p1b: Ninetales
+|-start|p1b: Ninetales|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798086569
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Ninetales|Blizzard|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|110/178
+|move|p2a: Ninetales|Freeze-Dry|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|91/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798086580
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Ninetales|Blizzard|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Ninetales|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Ninetales|85/178
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Ninetales|Blizzard|p1a: Heatran|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|74/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798086581
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|4
+|
+|t:|1798086585
+|move|p1b: Ninetales|Blizzard|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2a: Ninetales|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|58/178
+|-damage|p2b: Ceruledge|154/182
+|move|p2a: Ninetales|Encore|p1a: Heatran
+|-start|p1a: Heatran|Encore
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|-heal|p2b: Ceruledge|182/182|[from] drain|[of] p1b: Ninetales
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798086586
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|turn|5
+|
+|t:|1798086593
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Staraptor|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p2b: Ninetales|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Basculegion|75/100
+|-damage|p1b: Staraptor|13/100
+|-status|p1a: Basculegion|frz
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798086601
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Heatran|Heatran, L50, M|91/100
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798086608
+|switch|p1b: Basculegion|Basculegion, L50, M|75/100 frz
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|41/100 frz
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|62/182
+|-unboost|p2a: Ceruledge|spd|1
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|107/182|[from] item: Sitrus Berry
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|44/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798086615
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|58/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|cant|p1b: Basculegion|frz
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2b
+|-miss|p1a: Heatran|p2a: Ninetales
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|37/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798086615
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|13/100
+|turn|9
+|
+|t:|1798086623
+|cant|p1b: Basculegion|frz
+|move|p2b: Kingambit|Sucker Punch|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishTyranitar

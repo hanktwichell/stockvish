@@ -1,0 +1,149 @@
+|t:|1798132716
+|gametype|doubles
+|player|p1|Opponent|miku-ground|1695
+|player|p2|StockvishTyranitar|170|1844
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798132785
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p2b: Milotic|Milotic, L50, F|200/200
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798132808
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|move|p1a: Sneasler|Fake Out|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p2b: Milotic|Hypnosis|p1a: Sneasler
+|-status|p1a: Sneasler|slp|[from] move: Hypnosis
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798132832
+|cant|p1a: Sneasler|slp
+|move|p1b: Farigiraf|Thunderbolt|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|102/200
+|move|p2a: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-damage|p1b: Farigiraf|37/100
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|114/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798132856
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|cant|p1a: Sneasler|slp
+|move|p1b: Farigiraf|Thunderbolt|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|126/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132860
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798132884
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Regidrago
+|-damage|p1b: Regidrago|78/100
+|-curestatus|p1a: Sneasler|slp|[msg]
+|move|p1a: Sneasler|Fling|p2b: Milotic
+|-damage|p2b: Milotic|76/200
+|-enditem|p1a: Sneasler|Iron Ball|[from] move: Fling
+|move|p1b: Regidrago|Dragon Energy|p2b: Milotic|[spread] p2a,p2b
+|-damage|p2a: Ceruledge|44/182
+|-damage|p2b: Milotic|0 fnt
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|89/182|[from] item: Sitrus Berry
+|faint|p2b: Milotic
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798132886
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|152/152
+|turn|5
+|
+|t:|1798132911
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Regidrago
+|-damage|p1b: Regidrago|60/100
+|move|p1b: Regidrago|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p1a: Sneasler|Poison Jab|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|6/152
+|-status|p2b: Ninetales|psn
+|move|p2b: Ninetales|Encore|p1a: Sneasler
+|-start|p1a: Sneasler|Encore
+|
+|-weather|none
+|-damage|p2b: Ninetales|0 fnt|[from] psn
+|faint|p2b: Ninetales
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798132913
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|6
+|
+|t:|1798132922
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|14/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Sneasler|Poison Jab|p2a: Staraptor
+|-damage|p2a: Staraptor|153/189
+|-status|p2a: Staraptor|psn
+|move|p1b: Regidrago|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|8/189 psn
+|-unboost|p1b: Regidrago|spa|2
+|
+|-damage|p2a: Staraptor|0 fnt|[from] psn
+|faint|p2a: Staraptor
+|
+|win|Opponent

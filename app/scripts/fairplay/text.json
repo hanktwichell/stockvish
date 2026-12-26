@@ -1,0 +1,13 @@
+{
+ "human": "The best people give up about 8 to 9 points of win chance a turn against the engine’s best play. That isn’t 8 points of mistakes: a turn is a guessing game, a good player mixes several plays, and even Stockvish Dragonite gives up 4.5 when it’s judged like this. People who finish higher play a little better, but only by about a point.",
+ "groups": "Best-of-three games with open sheets, December 2026, on turns where the game was still open. ± is the 95% margin. The judge is a build of Dragonite, which flatters engines, Dragonite most of all.",
+ "trust": [
+  "<b>It notices copying, not talent.</b> Somebody who plays Stockvish’s move every turn stands out within one to three matches.",
+  "<b>Help on the big decisions takes longer.</b> Somebody who asks only on the hardest quarter of their turns gets about 40% of the gain, and is noticed about 1 time in 4 after 3 matches and 6 in 10 after 8. If they only let it stop their worst blunders, 1 turn in 12, it rarely shows, even after 20.",
+ "<b>That’s the best case.</b> The followers are simulated, with advice from the same engine that judges: whole matches for every turn, and advice put in place of tournament players’ own moves for the rest. Nobody known to have had help was in the data.",
+  "<b>Most other bots go unnoticed.</b> We tested nine bots written by others. The strongest was noticed 85% of the time after 12 games; most of them play about as well as people do, and almost never were.",
+  "<b>Most flags would be wrong.</b> If 1 player in 100 copied every move, about 1 flag in 4 would be right after one match, and 3 in 10 after two or three. For our engines playing on their own it’s about 1 in 7, after 12 matches.",
+  "<b>Winning doesn’t set it off.</b> 1 of the 185 matches by players who finished in a top 16 scored over 2.33, no more than luck alone would give.",
+  "<b>Normal habits are allowed for.</b> Switching out to reset a Choice item is part of the model of human play. And each turn is judged with the stat points a player could have worked out by then."
+ ]
+}

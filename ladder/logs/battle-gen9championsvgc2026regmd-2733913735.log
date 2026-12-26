@@ -1,0 +1,169 @@
+|t:|1798136583
+|gametype|doubles
+|player|p1|Stockvishy|266|1728
+|player|p2|Opponent|169|1638
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Meganium, L50, M|
+|poke|p2|Latias, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798136611
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|182/182
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Meganium|Meganium, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798136625
+|switch|p1b: Archaludon|Archaludon, L50, M|196/196
+|detailschange|p2b: Meganium|Meganium-Mega, L50, M
+|-mega|p2b: Meganium|Meganium|Meganiumite
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|186/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Meganium|Weather Ball|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|196/196|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798136639
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Meganium|Weather Ball|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|129/195
+|move|p2a: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|138/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Meganium
+|-resisted|p2b: Meganium|1
+|-damage|p2b: Meganium|71/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Basculegion|141/195|[from] Grassy Terrain
+|-heal|p2b: Meganium|77/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|150/196|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798136653
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|182/182
+|move|p2a: Rillaboom|Grassy Glide|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|171/182
+|move|p2b: Meganium|Weather Ball|p1b: Archaludon
+|-damage|p1b: Archaludon|74/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Meganium
+|-resisted|p2b: Meganium|1
+|-damage|p2b: Meganium|39/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Meganium|45/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|86/196|[from] Grassy Terrain
+|-heal|p1a: Golisopod|182/182|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798136666
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Meganium|Weather Ball|p1b: Archaludon
+|-crit|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Meganium|50/100g|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798136668
+|switch|p1b: Basculegion|Basculegion, L50, M|141/195
+|turn|5
+|
+|t:|1798136681
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|5/100
+|-damage|p1b: Basculegion|76/195|[from] Recoil
+|move|p2b: Meganium|Weather Ball|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-crit|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Basculegion|88/195|[from] Grassy Terrain
+|-heal|p2b: Meganium|56/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|11/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798136681
+|switch|p1a: Pelipper|Pelipper, L50, F|166/166
+|turn|6
+|
+|t:|1798136689
+|move|p2b: Meganium|Protect|p2b: Meganium
+|-singleturn|p2b: Meganium|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Kingambit|1/100|[from] item: Life Orb
+|move|p1a: Pelipper|Weather Ball|p2b: Meganium
+|-activate|p2b: Meganium|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798136696
+|move|p2a: Kingambit|Sucker Punch|p1a: Pelipper
+|-damage|p1a: Pelipper|87/166
+|-damage|p2a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2a: Kingambit
+|move|p2b: Meganium|Dazzling Gleam|p1a: Pelipper
+|-crit|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|win|Opponent

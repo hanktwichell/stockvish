@@ -1,0 +1,135 @@
+|t:|1798095330
+|gametype|doubles
+|player|p1|Opponent|102|1622
+|player|p2|Stockvishy|266|1555
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798095338
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|player|p2|
+|
+|t:|1798095371
+|switch|p1a: Regice|Regice, L50|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Sneasler|Rock Slide|p1b: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Regice|1
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Regice|71/100
+|-damage|p1b: Froslass|60/100
+|cant|p1b: Froslass|flinch
+|move|p2a: Rillaboom|Wood Hammer|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2a: Rillaboom|169/204|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|77/100|[from] ability: Ice Body
+|-heal|p2a: Rillaboom|181/204|[from] Grassy Terrain
+|-heal|p1a: Regice|82/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798095373
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|player|p2|Stockvishy|266|
+|player|p2|Stockvishy|266|
+|
+|t:|1798095409
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|70/100
+|move|p2b: Sneasler|Close Combat|p1a: Regice
+|-supereffective|p1a: Regice|1
+|-crit|p1a: Regice
+|-damage|p1a: Regice|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Regice
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|77/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|193/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798095411
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798095436
+|move|p1b: Sneasler|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|171/204
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Sneasler|Rock Slide|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Sneasler|1
+|-damage|p1a: Basculegion|73/100
+|-damage|p1b: Sneasler|60/100
+|move|p1a: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|3/204
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|79/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|66/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|15/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798095457
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Sneasler|Rock Slide|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|72/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|27/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798095465
+|move|p2a: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|26/100
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

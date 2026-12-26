@@ -1,0 +1,224 @@
+|t:|1798113992
+|gametype|doubles
+|player|p1|Opponent|beni-ninja|1617
+|player|p2|StockvishTyranitar|170|1774
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F, shiny|
+|poke|p1|Charizard, L50, M, shiny|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798114005
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Twink|Sneasler, L50, M|100/100
+|switch|p1b: Also twink|Indeedee, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|switch|p2b: Raichu|Raichu, L50, M|167/167
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Also twink
+|-enditem|p1a: Twink|Psychic Seed
+|-boost|p1a: Twink|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798114009
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Twink|Close Combat|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Also twink|Expanding Force|p2a: Milotic|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Milotic|115/200
+|move|p2a: Milotic|Hypnosis|p1b: Also twink
+|-status|p1b: Also twink|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|127/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798114017
+|move|p1a: Twink|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|18/200
+|-unboost|p1a: Twink|def|1
+|-unboost|p1a: Twink|spd|1
+|cant|p1b: Also twink|slp
+|move|p2b: Raichu|Zap Cannon|p1a: Twink
+|-damage|p1a: Twink|19/100
+|-status|p1a: Twink|par
+|move|p2a: Milotic|Hypnosis|p1a: Twink|[miss]
+|-miss|p2a: Milotic|p1a: Twink
+|
+|-heal|p2a: Milotic|30/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798114022
+|switch|p2a: Kingambit|Kingambit, L50, F|203/203
+|cant|p1b: Also twink|slp
+|move|p2b: Raichu|Zap Cannon|p1a: Twink
+|-damage|p1a: Twink|0 fnt
+|faint|p1a: Twink
+|
+|upkeep
+|
+|t:|1798114024
+|switch|p1a: Waffle|Charizard, L50, M, shiny|100/100
+|turn|4
+|
+|t:|1798114028
+|move|p1a: Waffle|Protect|p1a: Waffle
+|-singleturn|p1a: Waffle|Protect
+|-curestatus|p1b: Also twink|slp|[msg]
+|move|p1b: Also twink|Expanding Force|p2a: Kingambit|[spread] p2b
+|-immune|p2a: Kingambit
+|-damage|p2b: Raichu|34/167
+|move|p2b: Raichu|Zap Cannon|p1a: Waffle
+|-activate|p1a: Waffle|move: Protect
+|move|p2a: Kingambit|Iron Head|p1b: Also twink
+|-damage|p1b: Also twink|2/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798114034
+|detailschange|p1a: Waffle|Charizard-Mega-Y, L50, M, shiny
+|-mega|p1a: Waffle|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Waffle
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Also twink|Expanding Force|p2b: Raichu|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1a: Waffle|Weather Ball|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798114036
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|6
+|
+|t:|1798114043
+|switch|p1a: Ion|Regieleki, L50|100/100
+|move|p1b: Also twink|Expanding Force|p2b: Ninetales
+|-damage|p2b: Ninetales|79/152
+|move|p2b: Ninetales|Encore||[still]
+|-fail|p2b: Ninetales
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Ion
+|-enditem|p1a: Ion|Focus Sash
+|-damage|p1a: Ion|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798114048
+|move|p1a: Ion|Protect|p1a: Ion
+|-singleturn|p1a: Ion|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Also twink|Expanding Force|p2b: Ninetales
+|-damage|p2b: Ninetales|9/152
+|move|p2b: Ninetales|Freeze-Dry|p1a: Ion
+|-activate|p1a: Ion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798114054
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Ion|Volt Switch|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p1b: Also twink|Expanding Force|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Also twink
+|-supereffective|p1b: Also twink|1
+|-damage|p1b: Also twink|0 fnt
+|faint|p1b: Also twink
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798114055
+|switch|p1b: Waffle|Charizard-Mega-Y, L50, M, shiny|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Waffle
+|turn|9
+|
+|t:|1798114059
+|switch|p2b: Milotic|Milotic, L50, M|30/200
+|move|p1a: Ion|Protect|p1a: Ion
+|-singleturn|p1a: Ion|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Waffle|Heat Wave|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798114059
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|9/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|10
+|
+|t:|1798114072
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Ion
+|-damage|p1a: Ion|0 fnt
+|faint|p1a: Ion
+|move|p1b: Waffle|Heat Wave|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Ninetales|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|51/203
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798114076
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Waffle
+|-damage|p1b: Waffle|31/100
+|move|p1b: Waffle|Heat Wave|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Ninetales|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798114078
+|move|p2b: Ninetales|Freeze-Dry|p1b: Waffle
+|-damage|p1b: Waffle|0 fnt
+|faint|p1b: Waffle
+|
+|win|StockvishTyranitar

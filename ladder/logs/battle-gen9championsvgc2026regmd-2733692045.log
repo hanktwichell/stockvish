@@ -1,0 +1,167 @@
+|t:|1798091600
+|gametype|doubles
+|player|p1|Opponent|1|1616
+|player|p2|Stockvishy|266|1618
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798091609
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798091612
+|move|p1b: Raichu|Fake Out|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|185/207
+|cant|p2a: Rillaboom|flinch
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Rillaboom
+|-status|p2a: Rillaboom|brn
+|move|p2b: Heatran|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|16/100
+|
+|-heal|p1b: Raichu|22/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|197/207 brn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|185/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798091614
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Rillaboom|Grassy Glide|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Dragapult|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|123/198
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|move|p2b: Heatran|Flash Cannon|p1a: Dragapult
+|-damage|p1a: Dragapult|29/100
+|
+|-heal|p1a: Dragapult|35/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|197/207 brn|[from] Grassy Terrain
+|-heal|p2b: Heatran|135/198|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|185/207 brn|[from] brn
+|upkeep
+|
+|t:|1798091615
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798091618
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit|[miss]
+|-miss|p2a: Rillaboom|p1b: Kingambit
+|move|p2b: Heatran|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|13/100
+|-damage|p1b: Kingambit|20/100y
+|move|p1b: Kingambit|Low Kick|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p1a: Rillaboom|18/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|197/207 brn|[from] Grassy Terrain
+|-heal|p1b: Kingambit|26/100|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|185/207 brn|[from] brn
+|upkeep
+|
+|t:|1798091620
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798091622
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|166/207 brn
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Kingambit|6/100
+|faint|p1a: Rillaboom
+|cant|p2a: Rillaboom|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-damage|p2b: Salamence|57/172
+|
+|-heal|p2a: Rillaboom|178/207 brn|[from] Grassy Terrain
+|-heal|p1b: Kingambit|12/100|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|166/207 brn|[from] brn
+|upkeep
+|
+|t:|1798091622
+|switch|p1a: Dragapult|Dragapult, L50, F|35/100
+|turn|5
+|
+|t:|1798091626
+|move|p1b: Kingambit|Sucker Punch|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1a: Dragapult|Draco Meteor|p2a: Rillaboom
+|-damage|p2a: Rillaboom|48/207 brn
+|-unboost|p1a: Dragapult|spa|2
+|-damage|p1a: Dragapult|26/100|[from] item: Life Orb
+|move|p2a: Rillaboom|Wood Hammer|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Rillaboom|39/207 brn|[from] Recoil
+|
+|-heal|p1a: Dragapult|32/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|51/207 brn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|39/207 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798091627
+|switch|p2b: Primarina|Primarina, L50, F|187/187
+|turn|6
+|
+|t:|1798091630
+|move|p1a: Dragapult|Shadow Ball|p2b: Primarina
+|-damage|p2b: Primarina|151/187
+|-unboost|p2b: Primarina|spd|1
+|-damage|p1a: Dragapult|22/100|[from] item: Life Orb
+|move|p2a: Rillaboom|Wood Hammer|p1a: Dragapult
+|-resisted|p1a: Dragapult|1
+|-damage|p1a: Dragapult|1/100
+|-damage|p2a: Rillaboom|27/207 brn|[from] Recoil
+|move|p2b: Primarina|Moonblast|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-crit|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|win|Stockvishy

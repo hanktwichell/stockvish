@@ -1,0 +1,210 @@
+|t:|1798191329
+|gametype|doubles
+|player|p1|Opponent|102|1908
+|player|p2|StockvishSalamence|1|1851
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798191337
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798191339
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Basculegion|36/210
+|-damage|p2b: Dragonite|62/168
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Basculegion|Liquidation|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|upkeep
+|
+|t:|1798191340
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|2
+|
+|t:|1798191343
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Charizard
+|-damage|p1a: Charizard|49/100
+|move|p1a: Charizard|Heat Wave|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|19/168
+|move|p1b: Farigiraf|Psyshock|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798191345
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|turn|3
+|
+|t:|1798191347
+|move|p1a: Charizard|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Farigiraf|122/224
+|faint|p2a: Basculegion
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798191347
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798191350
+|move|p1b: Farigiraf|Helping Hand|p1a: Charizard
+|-singleturn|p1a: Charizard|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Farigiraf|[spread] p2a
+|-activate|p2b: Farigiraf|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798191352
+|move|p2b: Farigiraf|Protect||[still]
+|-fail|p2b: Farigiraf
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Farigiraf
+|-damage|p2b: Farigiraf|43/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|99/224|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798191355
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2b: Farigiraf|atk|1
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Farigiraf|Psyshock|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798191357
+|move|p1a: Incineroar|Fake Out|p1b: Farigiraf
+|-damage|p1b: Farigiraf|86/100
+|move|p2b: Farigiraf|Psychic|p1b: Farigiraf
+|-resisted|p1b: Farigiraf|1
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|66/100
+|cant|p1b: Farigiraf|flinch
+|
+|upkeep
+|turn|8
+|
+|t:|1798191359
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|49/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Farigiraf|Psyshock|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798191361
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2b: Farigiraf|atk|1
+|move|p2b: Farigiraf|Psychic|p1a: Incineroar
+|-immune|p1a: Incineroar
+|move|p1b: Farigiraf|Psyshock|p2b: Farigiraf
+|-resisted|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|66/224
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|10
+|
+|t:|1798191363
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Incineroar|Fake Out|p1b: Farigiraf
+|-damage|p1b: Farigiraf|54/100
+|cant|p1b: Farigiraf|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798191366
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|49/100
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Farigiraf|Psyshock|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798191368
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|win|Opponent

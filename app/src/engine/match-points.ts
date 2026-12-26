@@ -1,0 +1,97 @@
+/**
+ * What a best-of-three has given away about the opponent's stat points, for the Battle Assistant.
+ *
+ * Open team sheets hide the points. spread-evidence.ts weighs the spreads people run by how well they explain the hits and
+ * turn orders of the games so far; this turns that into a range per stat to show, and one spread for the engines to play with.
+ */
+import { Battle, STATS, type PokemonSet, type PSBattle, type StatID, type StatsTable } from '../ps.ts';
+import type { SetFactory } from '../data/sets.ts';
+import { samePokemon } from './replay-board.ts';
+import { MatchEvidence, type Sight, type SpreadWeight } from './spread-evidence.ts';
+
+/** A game of the match: its log and which player you were, or what you told of it. */
+export type PlayedGame = { log: string; side?: 0 | 1 } | { sights: Sight[] };
+export interface StatRange { stat: StatID; /** Points, lowest and highest likely. */ points: [number, number]; /** The same before the match. */ usual: [number, number]; /** The stat at level 50 those points give. */ value: [number, number] }
+export interface MonPoints {
+  species: string; nature: string;
+  /** The points on the sheet you gave, so nothing to work out. */
+  known: boolean;
+  /** Hits and orders it took part in. */
+  hits: number; orders: number;
+  ranges: StatRange[];
+  /** The stats the match has said something about, the most telling first. */
+  learned: StatID[];
+  /** What to play with: the usual spread nearest to all that's likely. Without facts, null. */
+  evs: StatsTable | null;
+}
+export interface MatchPoints { mons: MonPoints[]; /** Per game: for told games, '' or why a sight doesn't count. */ told: string[][]; /** Hits and orders that counted. */ facts: number; /** Games of other teams, or that can't be read. */ unread: number; ms: number }
+
+/** The share of the weight left out at either end of a range. */
+const TAIL = 0.05;
+
+/** Points that are only the usual ones may have been filled in, by the app or a team builder: they count as unknown. */
+function asGiven(set: PokemonSet, f: SetFactory): PokemonSet {
+  const usual = f.likelySpread(set.species, { item: set.item, nature: set.nature });
+  return set.evs && STATS.every(s => (set.evs[s] || 0) === (usual[s] || 0)) ? { ...set, evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0 } } : set;
+}
+
+function range(list: { v: number; w: number }[]): [number, number] {
+  const s = [...list].sort((a, b) => a.v - b.v);
+  let sum = 0, lo = s[0].v, hi = s[s.length - 1].v;
+  for (const x of s) {
+    if (sum <= TAIL) lo = x.v;
+    sum += x.w;
+    if (sum >= 1 - TAIL - 1e-9) { hi = x.v; break; }
+  }
+  return [lo, hi];
+}
+
+/** The spread with the fewest points between it and the others, each by its weight: a little nearer the truth than the likeliest one. */
+export function middleSpread(spreads: SpreadWeight[]): StatsTable {
+  const far = (a: StatsTable) => spreads.reduce((t, s) => t + s.weight * STATS.reduce((d, k) => d + Math.abs(a[k] - s.evs[k]), 0), 0);
+  let best = spreads[0].evs, least = Infinity;
+  for (const s of spreads) { const d = far(s.evs); if (d < least - 1e-9) { least = d; best = s.evs; } }
+  return best;
+}
+
+/** `mine` and `opp`: the sheets, points or none. `games`: the match so far, in order. */
+export function matchPoints(f: SetFactory, mine: PokemonSet[], opp: PokemonSet[], games: PlayedGame[]): MatchPoints {
+  const t0 = Date.now(), sets = [mine, opp].map(t => t.map(s => asGiven(s, f))) as [PokemonSet[], PokemonSet[]];
+  // Two teams of the same six: only the side you gave tells whose is whose.
+  const mirror = mine.length === opp.length && mine.every(a => opp.some(b => samePokemon(a.species, b.species)));
+  const logs = games.map(g => 'sights' in g ? g.sights : mirror && g.side === 1 ? g.log.replace(/(?<=^\|.*)\bp([12])(?=[ab]?\b)/gm, (_, n) => `p${3 - Number(n)}`) : g.log);
+  const ev = new MatchEvidence(logs, sets, f), before = ev.seen({ upTo: { game: 0, turn: 0 } })[1], after = ev.seen()[1];
+  // Usual spreads are often a few points off the real one.
+  const slack = f.champions ? 2 : 16, most = f.champions ? 32 : 252, widen = ([lo, hi]: [number, number]): [number, number] => [Math.max(0, lo - slack), Math.min(most, hi + slack)];
+  const calc: PSBattle = new Battle({ formatid: f.formatId });
+  const mons = opp.map((set, i): MonPoints => {
+    const id = ev.mons.findIndex(m => m.side === 1 && m.index === i), facts = ev.facts.filter(x => x.a === id || x.b === id), known = after[i].spreads.length === 1 && STATS.some(s => (sets[1][i].evs?.[s] || 0) > 0);
+    const base = f.dex.species.get(set.species).baseStats, value = (stat: StatID, points: number) => calc.spreadModify(base, { ...set, level: 50, evs: { hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, [stat]: points } })[stat] as number;
+    const ranges = STATS.map((stat): StatRange => {
+      const [points, usual] = [after, before].map(w => widen(range(w[i].spreads.map(x => ({ v: x.evs[stat], w: x.weight })))));
+      return { stat, points, usual, value: [value(stat, points[0]), value(stat, points[1])] };
+    });
+    // What the match has taken off a range, and only if it's worth a word.
+    const gain = (r: StatRange) => (r.usual[1] - r.usual[0]) - (r.points[1] - r.points[0]), uses = new Set(set.moves.map(m => f.dex.moves.get(m).category));
+    const matters = (s: StatID) => s === 'atk' ? uses.has('Physical') : s === 'spa' ? uses.has('Special') : true;
+    const learned = known ? [] : ranges.filter(r => matters(r.stat) && gain(r) >= most / 5).sort((a, b) => gain(b) - gain(a)).map(r => r.stat);
+    return { species: set.species, nature: set.nature, known, hits: facts.filter(x => x.kind === 'hit').length, orders: facts.filter(x => x.kind === 'order').length, ranges, learned, evs: known || !facts.length ? null : middleSpread(after[i].spreads) };
+  });
+  const told: string[][] = [];
+  let at = 0;
+  for (const g of games) told.push('sights' in g ? ev.told.slice(at, at += g.sights.length).map(plain) : []);
+  return { mons, told, facts: ev.facts.length, unread: (ev.skipped['other teams'] || 0) + (ev.skipped.Illusion || 0), ms: Date.now() - t0 };
+}
+
+/** Why a sight doesn't count, for the page. */
+const PLAIN: Record<string, string> = {
+  unlikely: 'doesn’t fit any usual stat points: check Mega Evolution, boosts, weather, items and Tailwind on the board',
+  'hit: move': 'this move’s damage hangs on more than the board shows',
+  'no damage': 'this move does no damage',
+  'no HP lost': 'the target’s HP has to go down',
+  'not on the field': 'both have to be on the field',
+  Substitute: 'it hit a Substitute',
+  'Supreme Overlord': 'Supreme Overlord’s boost can’t be read from the board',
+  'power depends on the spread': 'this move’s power depends on the stat points themselves',
+};
+const plain = (why: string) => !why ? '' : PLAIN[why] || (/^an item|^the same/.test(why) ? why : 'it can’t be worked out');

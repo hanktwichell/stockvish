@@ -1,0 +1,158 @@
+|t:|1798104070
+|gametype|doubles
+|player|p1|Opponent|2|1084
+|player|p2|StockvishSalamence|266|1156
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798104078
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798104081
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Salamence|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-damage|p2b: Sneasler|99/187
+|move|p1b: Incineroar|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|15/187
+|-damage|p1b: Incineroar|86/100|[from] Recoil
+|
+|upkeep
+|turn|2
+|
+|t:|1798104084
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|1/100
+|-status|p1a: Floette|par
+|move|p1b: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|91/207
+|-damage|p1b: Incineroar|67/100|[from] Recoil
+|move|p1a: Floette|Dazzling Gleam|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|19/207
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p2a: Rillaboom|31/207|[from] Grassy Terrain
+|-heal|p1b: Incineroar|73/100|[from] Grassy Terrain
+|-heal|p1a: Floette|6/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798104085
+|switch|p2b: Salamence|Salamence-Mega, L50, F|172/172
+|turn|3
+|
+|t:|1798104088
+|move|p2a: Rillaboom|Fake Out|p1b: Incineroar
+|-damage|p1b: Incineroar|60/100
+|move|p2b: Salamence|Hyper Voice|p1b: Incineroar|[spread] p1a,p1b
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Incineroar|30/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|54/100|[from] item: Sitrus Berry
+|faint|p1a: Floette
+|cant|p1b: Incineroar|flinch
+|
+|-heal|p2a: Rillaboom|43/207|[from] Grassy Terrain
+|-heal|p1b: Incineroar|60/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798104088
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1798104090
+|move|p2b: Salamence|Draco Meteor|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1a: Garchomp
+|move|p2a: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|5/100
+|move|p1b: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Incineroar|0 fnt|[from] Recoil
+|faint|p1b: Incineroar
+|
+|upkeep
+|
+|t:|1798104091
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|turn|5
+|
+|t:|1798104093
+|move|p1a: Basculegion|Last Respects|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p2b: Salamence|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|63/100
+|-unboost|p2b: Salamence|spa|2
+|
+|-heal|p1a: Basculegion|69/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798104095
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p1a: Basculegion|75/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798104098
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|Opponent

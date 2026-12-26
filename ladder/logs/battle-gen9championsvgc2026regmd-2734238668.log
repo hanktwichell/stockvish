@@ -1,0 +1,212 @@
+|t:|1798204436
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1816
+|player|p2|Opponent|169|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798204446
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798204452
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|85/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|12/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798204459
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Froslass|Blizzard|p1b: Ceruledge|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|114/150
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798204465
+|move|p1a: Raichu|Protect||[still]
+|-fail|p1a: Raichu
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Raichu
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798204466
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798204471
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Sneasler|Dire Claw|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|83/150
+|move|p1b: Staraptor|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|54/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Heatran|Flash Cannon|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|47/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|84/150|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798204477
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|150/189
+|move|p1b: Staraptor|Close Combat|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|80/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-heal|p1a: Ceruledge|127/150|[from] drain|[of] p2b: Sneasler
+|faint|p2b: Sneasler
+|
+|-weather|none
+|-heal|p2a: Primarina|86/100|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798204477
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|6
+|
+|t:|1798204481
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Primarina
+|-damage|p2a: Primarina|63/100
+|move|p1b: Staraptor|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|5/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Heatran|Heat Wave|p1b: Staraptor|[spread] p1b
+|-start|p1a: Ceruledge|ability: Flash Fire
+|-damage|p1b: Staraptor|120/189
+|move|p2a: Primarina|Moonblast|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|54/189
+|
+|-heal|p2a: Primarina|70/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798204484
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Staraptor|Close Combat|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|30/100
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2a: Primarina
+|move|p2a: Primarina|Moonblast|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-heal|p2a: Primarina|36/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798204485
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|8
+|
+|t:|1798204487
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Primarina|Hyper Voice|p1a: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|48/150
+|-damage|p1b: Kingambit|147/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|3/100
+|
+|-heal|p2a: Primarina|9/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798204491
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|
+|-heal|p2a: Primarina|15/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798204495
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|win|StockvishSalamence

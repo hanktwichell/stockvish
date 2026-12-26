@@ -1,0 +1,151 @@
+|t:|1798142525
+|gametype|doubles
+|player|p1|Stockvishy|266|1663
+|player|p2|Opponent|169|1767
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Rhyperior, L50, M|
+|teampreview|4
+|
+|t:|1798142533
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Golisopod|Golisopod, L50, M|182/182
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1798142536
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|55/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Farigiraf|151/224
+|-damage|p1b: Golisopod|150/182
+|move|p2b: Charizard|Heat Wave|p1b: Golisopod|[spread] p1a,p1b
+|-supereffective|p1b: Golisopod|2
+|-damage|p1a: Farigiraf|97/224
+|-damage|p1b: Golisopod|0 fnt
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|153/224|[from] item: Sitrus Berry
+|faint|p1b: Golisopod
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798142538
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798142541
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Indeedee
+|-resisted|p2a: Indeedee|1
+|-damage|p2a: Indeedee|77/100
+|move|p1b: Basculegion|Flip Turn|p2a: Indeedee
+|-damage|p2a: Indeedee|40/100
+|-damage|p1b: Basculegion|163/195|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|
+|t:|1798142542
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166|[from] Flip Turn
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798142544
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1a: Farigiraf|Psychic|p2a: Indeedee
+|-resisted|p2a: Indeedee|1
+|-damage|p2a: Indeedee|20/100y
+|-unboost|p2a: Indeedee|spd|1
+|move|p1b: Pelipper|Hurricane|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|move|p2b: Charizard|Heat Wave|p1b: Pelipper|[spread] p1a,p1b
+|-resisted|p1b: Pelipper|1
+|-damage|p1a: Farigiraf|30/224
+|-damage|p1b: Pelipper|104/166
+|-status|p1a: Farigiraf|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Farigiraf|16/224 brn|[from] brn
+|upkeep
+|
+|t:|1798142545
+|switch|p2a: Rhyperior|Rhyperior, L50, M|100/100
+|turn|4
+|
+|t:|1798142547
+|switch|p1a: Basculegion|Basculegion, L50, M|163/195
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2a: Rhyperior|Rock Slide|p1a: Basculegion|[spread] 
+|-activate|p1a: Basculegion|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p2b: Charizard|Solar Beam||[still]
+|-prepare|p2b: Charizard|Solar Beam
+|-anim|p2b: Charizard|Solar Beam|p1b: Pelipper
+|-damage|p1b: Pelipper|21/166
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798142550
+|switch|p1b: Farigiraf|Farigiraf, L50, F|16/224 brn
+|move|p2a: Rhyperior|Ice Punch|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2a: Rhyperior|90/100|[from] item: Life Orb
+|move|p1a: Basculegion|Last Respects|p2b: Charizard
+|-crit|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798142550
+|switch|p2b: Regidrago|Regidrago, L50|55/100
+|switch|p1b: Pelipper|Pelipper, L50, F|21/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|6
+|
+|t:|1798142553
+|move|p1a: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1b: Pelipper|Weather Ball|p2a: Rhyperior
+|-supereffective|p2a: Rhyperior|2
+|-damage|p2a: Rhyperior|0 fnt
+|faint|p2a: Rhyperior
+|
+|win|Stockvishy

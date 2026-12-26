@@ -1,0 +1,114 @@
+|t:|1798129581
+|gametype|doubles
+|player|p1|Opponent|266|1664
+|player|p2|StockvishSalamence|1|1761
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Basculegion, L50, M, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Heatran, L50, F, shiny|
+|poke|p1|Sneasler, L50, F, shiny|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798129605
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F, shiny|100/100
+|switch|p1b: Heatran|Heatran, L50, F, shiny|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798129610
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|146/162
+|cant|p2a: Staraptor|flinch
+|move|p1b: Heatran|Magma Storm|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798129628
+|switch|p1b: Basculegion|Basculegion, L50, M, shiny|100/100
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Sneasler|Throat Chop|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|94/164
+|-start|p2b: Gholdengo|Throat Chop|[silent]
+|move|p2b: Gholdengo|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Gholdengo|78/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798129641
+|switch|p1b: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798129646
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|180/207
+|move|p1a: Sneasler|Throat Chop|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|4/164
+|move|p2b: Gholdengo|Shadow Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|19/100
+|-damage|p2b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2b: Gholdengo
+|
+|-heal|p1a: Sneasler|25/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|192/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798129647
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|146/162
+|turn|4
+|
+|t:|1798129654
+|switch|p1a: Heatran|Heatran, L50, F, shiny|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|93/100
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Heatran
+|move|p1b: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|101/162
+|-damage|p1b: Rillaboom|92/100|[from] Recoil
+|
+|-heal|p1b: Rillaboom|98/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/207|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|StockvishSalamence

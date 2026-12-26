@@ -1,0 +1,166 @@
+|t:|1798091960
+|gametype|doubles
+|player|p1|Opponent|aromalady|1722
+|player|p2|Stockvish Bot|266|1942
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Altaria, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Raichu, L50, M, shiny|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798091997
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Altaria|Altaria, L50, F|100/100
+|switch|p1b: Volcarona|Volcarona, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1a: Altaria|Cloud Nine
+|turn|1
+|
+|t:|1798092042
+|detailschange|p1a: Altaria|Altaria-Mega, L50, F
+|-mega|p1a: Altaria|Altaria|Altarianite
+|move|p2b: Sneasler|Dire Claw|p1a: Altaria
+|-supereffective|p1a: Altaria|1
+|-damage|p1a: Altaria|30/100
+|-status|p1a: Altaria|psn
+|move|p1b: Volcarona|Overheat|p2b: Sneasler
+|-damage|p2b: Sneasler|20/155
+|-unboost|p1b: Volcarona|spa|2
+|move|p1a: Altaria|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|173/224
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Farigiraf|Psychic|p1b: Volcarona
+|-damage|p1b: Volcarona|69/100
+|
+|-damage|p1a: Altaria|17/100 psn|[from] psn
+|upkeep
+|
+|t:|1798092045
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798092071
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798092085
+|move|p1b: Volcarona|Rage Powder|p1b: Volcarona
+|-singleturn|p1b: Volcarona|move: Rage Powder
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Volcarona
+|-damage|p1b: Volcarona|3/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798092085
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798092094
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Volcarona
+|-activate|p1b: Volcarona|move: Protect
+|move|p2b: Kingambit|Low Kick|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798092105
+|move|p1b: Volcarona|Rage Powder|p1b: Volcarona
+|-singleturn|p1b: Volcarona|move: Rage Powder
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|-damage|p1a: Kingambit|80/100|[from] item: Life Orb
+|move|p2a: Basculegion|Aqua Jet|p1b: Volcarona
+|-supereffective|p1b: Volcarona|1
+|-damage|p1b: Volcarona|0 fnt
+|-status|p2a: Basculegion|brn|[from] ability: Flame Body|[of] p1b: Volcarona
+|faint|p1b: Volcarona
+|move|p2b: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-damage|p2a: Basculegion|0 fnt|[from] brn
+|faint|p2a: Basculegion
+|upkeep
+|
+|t:|1798092115
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Altaria|Altaria-Mega, L50, F|17/100 psn
+|turn|6
+|
+|t:|1798092129
+|move|p1b: Altaria|Protect|p1b: Altaria
+|-singleturn|p1b: Altaria|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-damage|p1b: Altaria|5/100 psn|[from] psn
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798092132
+|move|p1b: Altaria|Roost|p1b: Altaria
+|-heal|p1b: Altaria|55/100 psn
+|-singleturn|p1b: Altaria|move: Roost
+|move|p2b: Kingambit|Low Kick|p1b: Altaria
+|-resisted|p1b: Altaria|1
+|-damage|p1b: Altaria|48/100 psn
+|
+|-damage|p1b: Altaria|36/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798092135
+|move|p1b: Altaria|Roost|p1b: Altaria
+|-heal|p1b: Altaria|86/100 psn
+|-singleturn|p1b: Altaria|move: Roost
+|move|p2b: Kingambit|Iron Head|p1b: Altaria
+|-supereffective|p1b: Altaria|1
+|-damage|p1b: Altaria|16/100 psn
+|
+|-damage|p1b: Altaria|4/100 psn|[from] psn
+|upkeep
+|turn|9
+|-message|Opponent forfeited.
+|
+|win|Stockvish Bot

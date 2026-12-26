@@ -1,0 +1,332 @@
+|t:|1798137185
+|gametype|doubles
+|player|p1|Opponent|169|1825
+|player|p2|StockvishSalamence|1|1853
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798137193
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Tatsugiri|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798137197
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798137202
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|move|p1a: Sneasler|Dire Claw|p2a: Gholdengo
+|-immune|p2a: Gholdengo
+|move|p2b: Milotic|Hypnosis|p1b: Dondozo|[miss]
+|-miss|p2b: Milotic|p1b: Dondozo
+|move|p1b: Dondozo|Wave Crash|p2a: Gholdengo
+|-damage|p2a: Gholdengo|58/164
+|-damage|p1b: Dondozo|84/100|[from] Recoil
+|
+|-heal|p1b: Dondozo|90/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798137206
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Sneasler|Dire Claw|p2b: Milotic
+|-damage|p2b: Milotic|145/202
+|-status|p2b: Milotic|par
+|move|p1b: Dondozo|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|153/207
+|-damage|p1b: Dondozo|82/100|[from] Recoil
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2a: Rillaboom|165/207|[from] Grassy Terrain
+|-heal|p1b: Dondozo|88/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|95/100|[from] item: Leftovers
+|-heal|p2b: Milotic|157/202 par|[from] Grassy Terrain
+|-heal|p2b: Milotic|169/202 par|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798137211
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Rillaboom|Fake Out|p1b: Dondozo
+|-damage|p1b: Dondozo|90/100
+|cant|p1b: Dondozo|flinch
+|move|p2b: Milotic|Hypnosis|p1b: Dondozo
+|-status|p1b: Dondozo|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Dondozo|96/100 slp|[from] Grassy Terrain
+|-heal|p1b: Dondozo|100/100 slp|[from] item: Leftovers
+|-heal|p2a: Rillaboom|177/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|181/202 par|[from] Grassy Terrain
+|-heal|p2b: Milotic|193/202 par|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798137216
+|cant|p1b: Dondozo|slp
+|move|p2a: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|30/100 slp
+|-damage|p2a: Rillaboom|125/207|[from] Recoil
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p1b: Dondozo|36/100 slp|[from] Grassy Terrain
+|-heal|p1b: Dondozo|42/100 slp|[from] item: Leftovers
+|-heal|p2a: Rillaboom|137/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|202/202 par|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798137220
+|-curestatus|p1b: Dondozo|slp|[msg]
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|cant|p2b: Milotic|par
+|
+|-heal|p1b: Dondozo|48/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|55/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|149/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798137224
+|move|p1b: Dondozo|Earthquake|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|126/207
+|-damage|p2b: Milotic|154/202 par
+|move|p2a: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|-damage|p2a: Rillaboom|85/207|[from] Recoil
+|cant|p2b: Milotic|par
+|
+|-heal|p2a: Rillaboom|97/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|166/202 par|[from] Grassy Terrain
+|-heal|p2b: Milotic|178/202 par|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798137224
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|8
+|
+|t:|1798137228
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p1b: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1a: Tatsugiri|Dragon Pulse|p2b: Milotic
+|-damage|p2b: Milotic|114/202 par
+|move|p2b: Milotic|Hypnosis|p1a: Tatsugiri
+|-status|p1a: Tatsugiri|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|126/202 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798137228
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Tatsugiri|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|9
+|
+|t:|1798137231
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|68/162
+|move|p2a: Staraptor|Close Combat|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|30/100 slp
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|cant|p1a: Tatsugiri|slp
+|move|p2b: Milotic|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|138/202 par|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798137235
+|-curestatus|p1a: Tatsugiri|slp|[msg]
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|cant|p1b: Sneasler|slp
+|move|p2a: Staraptor|Close Combat|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|
+|-heal|p2b: Milotic|150/202 par|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798137238
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|cant|p1b: Sneasler|slp
+|move|p2a: Staraptor|Close Combat|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|75/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p2b: Milotic|162/202 par|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798137241
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|-curestatus|p1b: Sneasler|slp|[msg]
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|46/162
+|move|p2a: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|44/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Milotic|Hypnosis|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-heal|p2b: Milotic|174/202 par|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798137244
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Golisopod|Sucker Punch|p2b: Milotic
+|-damage|p2b: Milotic|155/202 par
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Muddy Water|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|62/100
+|-damage|p1b: Sneasler|12/100
+|-unboost|p1a: Golisopod|accuracy|1
+|
+|-heal|p2b: Milotic|167/202 par|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798137246
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|28/162
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Milotic|Hypnosis|p1a: Golisopod
+|-status|p1a: Golisopod|slp|[from] move: Hypnosis
+|cant|p1a: Golisopod|slp
+|
+|-heal|p2b: Milotic|179/202 par|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798137249
+|cant|p1a: Golisopod|slp
+|move|p2a: Staraptor|Brave Bird|p1a: Golisopod
+|-supereffective|p1a: Golisopod|1
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p1b: Sneasler|Dire Claw|p2b: Milotic
+|-damage|p2b: Milotic|161/202 par
+|move|p2b: Milotic|Muddy Water|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2b: Milotic|173/202 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798137249
+|switch|p2a: Gholdengo|Gholdengo, L50|58/164
+|switch|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F|30/100
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|turn|16
+|
+|t:|1798137251
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|
+|-heal|p2b: Milotic|185/202 par|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1798137254
+|move|p1a: Tatsugiri|Protect||[still]
+|-fail|p1a: Tatsugiri
+|move|p2a: Gholdengo|Shadow Ball|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|-damage|p2a: Gholdengo|42/164|[from] item: Life Orb
+|
+|win|StockvishSalamence

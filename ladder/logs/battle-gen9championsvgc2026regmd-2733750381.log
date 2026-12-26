@@ -1,0 +1,175 @@
+|t:|1798106165
+|gametype|doubles
+|player|p1|Opponent|1|1655
+|player|p2|Stockvishy|266|1716
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|teampreview|4
+|
+|t:|1798106174
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Gengar|Gengar, L50, M|135/135
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798106177
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p1a: Basculegion|Wave Crash|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1a: Basculegion|71/100|[from] Recoil
+|move|p2b: Gengar|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798106181
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|turn|2
+|
+|t:|1798106185
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1a: Archaludon|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|123/275
+|move|p1b: Pelipper|Muddy Water|p2b: Gengar|[spread] p2a
+|-activate|p2b: Gengar|move: Protect
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|91/275
+|move|p2a: Regidrago|Dragon Energy|p1b: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Archaludon|66/100
+|-damage|p1b: Pelipper|68/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-damage|p2a: Regidrago|64/275|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|72/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798106187
+|switch|p2a: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p1a: Archaludon|Dragon Pulse|p2a: Indeedee
+|-damage|p2a: Indeedee|105/154
+|move|p2b: Gengar|Icy Wind|p1b: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Archaludon|53/100
+|-damage|p1b: Pelipper|52/100
+|-unboost|p1a: Archaludon|spe|1
+|-unboost|p1b: Pelipper|spe|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Pelipper|Hurricane|p2a: Indeedee
+|-damage|p2a: Indeedee|57/154
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|60/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798106190
+|move|p2a: Indeedee|Protect|p2a: Indeedee
+|-singleturn|p2a: Indeedee|Protect
+|move|p2b: Gengar|Sludge Bomb|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Indeedee
+|-activate|p2a: Indeedee|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|66/100|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798106191
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|turn|5
+|
+|t:|1798106195
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Indeedee|Helping Hand|p2b: Gengar
+|-singleturn|p2b: Gengar|Helping Hand|[of] p2a: Indeedee
+|move|p2b: Gengar|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|30/100
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|move|p1b: Golisopod|Iron Head|p2b: Gengar
+|-damage|p2b: Gengar|5/135
+|
+|-weather|none
+|-heal|p1a: Archaludon|72/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798106196
+|switch|p2a: Regidrago|Regidrago, L50|64/275
+|turn|6
+|
+|t:|1798106198
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Gengar|Shadow Ball|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-heal|p1a: Archaludon|78/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798106200
+|move|p1b: Golisopod|Protect||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Gengar|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p2a: Regidrago|Earth Power|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|-damage|p2a: Regidrago|37/275|[from] item: Life Orb
+|
+|win|Stockvishy

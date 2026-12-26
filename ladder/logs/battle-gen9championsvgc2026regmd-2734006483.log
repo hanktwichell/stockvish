@@ -1,0 +1,137 @@
+|t:|1798151730
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1796
+|player|p2|Opponent|169|1758
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Grimmsnarl, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798151738
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|-ability|p1a: Gardevoir|Swift Swim|Trace|[from] ability: Trace|[of] p2b: Basculegion
+|turn|1
+|
+|t:|1798151742
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Basculegion|Ice Beam|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|135/275
+|-damage|p2b: Basculegion|90/100|[from] item: Life Orb
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Pelipper|[spread] p2a,p2b
+|-damage|p2a: Pelipper|37/100
+|-damage|p2b: Basculegion|27/100
+|-damage|p1b: Regidrago|108/275|[from] item: Life Orb
+|move|p1a: Gardevoir|Trick Room|p1a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p1a: Gardevoir
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798151744
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Regidrago|Draco Meteor|p2a: Pelipper
+|-crit|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Pelipper
+|-damage|p1b: Regidrago|81/275|[from] item: Life Orb
+|move|p1a: Gardevoir|Expanding Force|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798151744
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|turn|3
+|
+|t:|1798151746
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Gardevoir|Hyper Voice|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|83/100
+|-damage|p2b: Archaludon|65/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Golisopod|Swords Dance|p2a: Golisopod
+|-boost|p2a: Golisopod|atk|2
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798151748
+|move|p1a: Gardevoir|Hyper Voice|p2b: Archaludon|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|67/100
+|-damage|p2b: Archaludon|33/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Incineroar|Flare Blitz|p2a: Golisopod
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|-damage|p1b: Incineroar|132/172|[from] Recoil
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Incineroar
+|-damage|p1b: Incineroar|19/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|62/172|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798151749
+|switch|p2a: Basculegion|Basculegion-F, L50, F|27/100
+|turn|5
+|
+|t:|1798151751
+|move|p1a: Gardevoir|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Archaludon|1/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|faint|p2a: Basculegion
+|move|p1b: Incineroar|Flare Blitz|p2b: Archaludon
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|-damage|p1b: Incineroar|61/172|[from] Recoil
+|
+|win|StockvishSalamence

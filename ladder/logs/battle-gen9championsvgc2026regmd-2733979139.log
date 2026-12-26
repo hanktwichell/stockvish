@@ -1,0 +1,167 @@
+|t:|1798147133
+|gametype|doubles
+|player|p1|Opponent|169|1896
+|player|p2|Stockvish Bot|266|2008
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Cobalion, L50|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798147167
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798147184
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798147201
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|69/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Dondozo|Order Up|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|82/168
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Dragonite|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|43/100
+|
+|-heal|p1a: Dondozo|49/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798147218
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|20/100r
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p1a: Dondozo|Order Up|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Dragonite|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798147233
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Cobalion|Cobalion, L50|100/100
+|turn|4
+|
+|t:|1798147248
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p1b: Tatsugiri|Dragon Pulse|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p1a: Cobalion|Iron Defense|p1a: Cobalion
+|-boost|p1a: Cobalion|def|2
+|move|p2b: Basculegion|Last Respects|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798147249
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|5
+|
+|t:|1798147262
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Cobalion|Body Press|p2a: Indeedee
+|-damage|p2a: Indeedee|15/177
+|-damage|p1a: Cobalion|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p2b: Basculegion|Last Respects|p1a: Cobalion
+|-damage|p1a: Cobalion|53/100
+|move|p2a: Indeedee|Psychic|p1a: Cobalion
+|-damage|p1a: Cobalion|10/100
+|-enditem|p1a: Cobalion|Sitrus Berry|[eat]
+|-heal|p1a: Cobalion|35/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|6
+|
+|t:|1798147273
+|move|p2a: Indeedee|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Indeedee
+|move|p1b: Golisopod|Protect||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Cobalion|Body Press|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1a: Cobalion|18/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|move|p2b: Basculegion|Last Respects|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|upkeep
+|turn|7
+|
+|t:|1798147279
+|move|p1a: Cobalion|Protect|p1a: Cobalion
+|-singleturn|p1a: Cobalion|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Cobalion
+|-activate|p1a: Cobalion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798147283
+|move|p1a: Cobalion|Iron Head|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|179/210
+|move|p2b: Basculegion|Last Respects|p1a: Cobalion
+|-damage|p1a: Cobalion|0 fnt
+|faint|p1a: Cobalion
+|
+|win|Stockvish Bot

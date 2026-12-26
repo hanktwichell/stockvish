@@ -1,0 +1,182 @@
+|t:|1798132225
+|gametype|doubles
+|player|p1|Opponent|266|1621
+|player|p2|Stockvishy|266|1624
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798132249
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Golisopod|Golisopod, L50, F|182/182
+|turn|1
+|
+|t:|1798132266
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Basculegion|Flip Turn|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798132293
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Basculegion|Flip Turn|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|67/100
+|
+|t:|1798132296
+|switch|p2a: Archaludon|Archaludon, L50, M|196/196|[from] Flip Turn
+|move|p1a: Whimsicott|Moonblast|p2a: Archaludon
+|-damage|p2a: Archaludon|153/196
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Pelipper|Hurricane|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|12/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Rillaboom|18/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|165/196|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798132319
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2b: Pelipper
+|-damage|p2b: Pelipper|37/166
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|53/100
+|move|p2b: Pelipper|Hurricane|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|177/196|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798132320
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798132324
+|detailschange|p1a: Heatran|Heatran-Mega, L50, M
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p1a: Heatran|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|75/196
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1b: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Pelipper|Hurricane|p1b: Basculegion
+|-damage|p1b: Basculegion|64/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Basculegion|70/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798132326
+|switch|p2a: Golisopod|Golisopod, L50, F|182/182
+|turn|5
+|
+|t:|1798132329
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2a: Golisopod|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Heatran|Heat Wave|p2b: Pelipper|[spread] p2a
+|-miss|p1a: Heatran|p2b: Pelipper
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|38/182
+|move|p2b: Pelipper|Weather Ball|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|28/100
+|-ability|p1a: Heatran|Water Compaction|boost
+|-boost|p1a: Heatran|def|2
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Heatran|34/100|[from] Grassy Terrain
+|-heal|p2a: Golisopod|49/182|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798132332
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Heatran|Flash Cannon|p2b: Pelipper
+|-resisted|p2b: Pelipper|1
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Heatran|40/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798132332
+|switch|p2b: Golisopod|Golisopod-Mega, L50, F|49/182
+|turn|7
+|
+|t:|1798132335
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2b: Golisopod|Leech Life|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798132337
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p2a: Basculegion|Wave Crash|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2a: Basculegion|171/195|[from] Recoil
+|
+|win|Stockvishy

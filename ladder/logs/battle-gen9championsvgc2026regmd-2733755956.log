@@ -1,0 +1,170 @@
+|t:|1798107549
+|gametype|doubles
+|player|p1|Opponent|169|1672
+|player|p2|Stockvishy|266|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798107557
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|147/147
+|switch|p2b: Regieleki|Regieleki, L50|157/157
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Regieleki|atk|1
+|turn|1
+|
+|t:|1798107560
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Kingambit|Sucker Punch|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|25/147
+|move|p2b: Regieleki|Thunderbolt|p1b: Kingambit
+|-damage|p1b: Kingambit|44/100
+|move|p2a: Froslass|Blizzard|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|2
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Kingambit|20/100y
+|faint|p1a: Salamence
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798107561
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798107563
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|move|p1a: Rillaboom|Fake Out|p2b: Regieleki
+|-damage|p2b: Regieleki|111/157
+|cant|p2b: Regieleki|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|107/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Regieleki|120/157|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|119/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|26/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798107566
+|switch|p2b: Garchomp|Garchomp, L50, M|185/185
+|move|p2a: Rillaboom|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|83/100
+|cant|p1a: Rillaboom|flinch
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|89/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|131/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|32/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798107568
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Garchomp|Dragon Claw|p1a: Rillaboom
+|-damage|p1a: Rillaboom|25/100
+|-damage|p2b: Garchomp|167/185|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2b: Garchomp
+|-damage|p2b: Garchomp|1/185
+|-damage|p1a: Rillaboom|12/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Garchomp|12/185|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|143/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|38/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798107568
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798107571
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|1/100
+|-enditem|p1a: Basculegion|Sitrus Berry|[eat]
+|-heal|p1a: Basculegion|26/100|[from] item: Sitrus Berry
+|move|p1b: Kingambit|Sucker Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Kingambit|26/100|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|move|p1a: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|none
+|-heal|p1a: Basculegion|32/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|32/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798107574
+|switch|p2b: Regieleki|Regieleki, L50|120/157
+|switch|p2a: Froslass|Froslass-Mega, L50, F|25/147
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|6
+|
+|t:|1798107576
+|move|p2b: Regieleki|Protect|p2b: Regieleki
+|-singleturn|p2b: Regieleki|Protect
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Regieleki|129/157|[from] Grassy Terrain
+|-heal|p2a: Froslass|34/147|[from] Grassy Terrain
+|-heal|p1a: Basculegion|38/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|38/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798107579
+|move|p1a: Basculegion|Aqua Jet|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p1b: Kingambit|Sucker Punch|p2b: Regieleki
+|-damage|p2b: Regieleki|0 fnt
+|faint|p2b: Regieleki
+|
+|win|Opponent

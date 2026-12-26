@@ -1,0 +1,154 @@
+|t:|1798090087
+|gametype|doubles
+|player|p1|Opponent|102|1703
+|player|p2|Stockvishy|266|1642
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798090096
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Latios|Latios, L50, M|100/100
+|switch|p2a: Primarina|Primarina, L50, F|187/187
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|turn|1
+|
+|t:|1798090098
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Heatran|Flash Cannon|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p2a: Primarina|Moonblast|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|42/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|47/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798090100
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Rillaboom|Wood Hammer|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|-damage|p1b: Rillaboom|17/100|[from] Recoil
+|move|p2b: Heatran|Heat Wave|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Froslass|43/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|49/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798090103
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798090105
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Swords Dance|p1b: Sneasler
+|-boost|p1b: Sneasler|atk|2
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Heatran|Heat Wave|p1a: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|-damage|p1b: Sneasler|59/100
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|64/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798090105
+|switch|p1a: Latios|Latios, L50, M|100/100
+|turn|4
+|
+|t:|1798090108
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Latios|70/100
+|move|p2b: Heatran|Flash Cannon|p1a: Latios
+|-damage|p1a: Latios|34/100
+|move|p1a: Latios|Draco Meteor|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1a: Latios|spa|2
+|faint|p2a: Salamence
+|-damage|p1a: Latios|24/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|70/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798090108
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|turn|5
+|
+|t:|1798090110
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p1a: Latios|Protect|p1a: Latios
+|-singleturn|p1a: Latios|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|58/100
+|move|p2b: Heatran|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798090113
+|move|p1a: Latios|Protect||[still]
+|-fail|p1a: Latios
+|move|p2a: Rillaboom|Grassy Glide|p1a: Latios
+|-resisted|p1a: Latios|1
+|-damage|p1a: Latios|9/100
+|move|p2b: Heatran|Flash Cannon|p1a: Latios
+|-damage|p1a: Latios|0 fnt
+|faint|p1a: Latios
+|
+|win|Stockvishy

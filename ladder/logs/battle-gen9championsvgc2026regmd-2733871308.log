@@ -1,0 +1,175 @@
+|t:|1798129872
+|gametype|doubles
+|player|p1|Stockvishy|266|1640
+|player|p2|Opponent|169|1810
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798129880
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Gengar|Gengar, L50, F|135/135
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Gengar|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798129883
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1b: Gengar|Icy Wind|p2b: Salamence|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|66/100
+|-unboost|p2a: Rillaboom|spe|1
+|
+|-heal|p2a: Rillaboom|72/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798129885
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1b: Gengar|Icy Wind|p2b: Salamence
+|-supereffective|p2b: Salamence|2
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798129886
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798129889
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Gengar|Shadow Ball|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Gengar
+|-resisted|p1b: Gengar|2
+|-damage|p1b: Gengar|114/135
+|-status|p1b: Gengar|slp
+|
+|-heal|p1b: Gengar|122/135 slp|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798129891
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Indeedee
+|-immune|p1b: Indeedee
+|
+|upkeep
+|turn|5
+|
+|t:|1798129894
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|75/100
+|-status|p2b: Basculegion|par
+|move|p2a: Sneasler|Close Combat|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|5/187
+|
+|upkeep
+|turn|6
+|
+|t:|1798129896
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Indeedee
+|-damage|p1b: Indeedee|14/154
+|-damage|p2b: Basculegion|59/100 par|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|-damage|p2b: Basculegion|36/100 par|[from] Recoil
+|-enditem|p2b: Basculegion|Sitrus Berry|[eat]
+|-heal|p2b: Basculegion|60/100 par|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|7
+|
+|t:|1798129898
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|52/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Sneasler|Dire Claw|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798129900
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|8
+|
+|t:|1798129902
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|36/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Basculegion
+|-damage|p1a: Regidrago|248/275|[from] item: Life Orb
+|
+|win|Stockvishy

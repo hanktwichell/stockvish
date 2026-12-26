@@ -1,0 +1,167 @@
+|t:|1798183186
+|gametype|doubles
+|player|p1|Opponent|102|1777
+|player|p2|StockvishDragonite|170|1927
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798183194
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798183197
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Armarouge|Armor Cannon|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Glimmora|Power Gem|p1b: Indeedee
+|-damage|p1b: Indeedee|59/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798183200
+|move|p1a: Armarouge|Armor Cannon|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1a: Armarouge
+|-damage|p1a: Armarouge|1/100
+|-status|p1a: Armarouge|psn
+|move|p1b: Indeedee|Psyshock|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|38/160
+|
+|-damage|p1a: Armarouge|0 fnt|[from] psn
+|faint|p1a: Armarouge
+|upkeep
+|
+|t:|1798183203
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798183205
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Sneasler|Throat Chop|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798183205
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|4
+|
+|t:|1798183207
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Dire Claw|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|58/150
+|-status|p2b: Ninetales|par
+|move|p2a: Staraptor|Brave Bird|p1b: Primarina
+|-damage|p1b: Primarina|43/100
+|-damage|p2a: Staraptor|154/189|[from] Recoil
+|move|p2b: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|7/100
+|move|p1b: Primarina|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798183210
+|switch|p1a: Indeedee|Indeedee-F, L50, F|59/100
+|-status|p1a: Indeedee|psn
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Primarina|Hydro Cannon|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Indeedee|46/100 psn|[from] psn
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798183212
+|move|p1b: Primarina|Aqua Jet|p1a: Indeedee
+|-damage|p1a: Indeedee|40/100 psn
+|-damage|p1b: Primarina|0 fnt|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1b: Primarina
+|move|p1a: Indeedee|Psyshock|p2b: Ninetales
+|-damage|p2b: Ninetales|15/150 par
+|move|p2b: Ninetales|Freeze-Dry|p1a: Indeedee
+|-damage|p1a: Indeedee|11/100 psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Indeedee|0 fnt|[from] psn
+|faint|p1a: Indeedee
+|upkeep
+|
+|t:|1798183213
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Sneasler
+|turn|7
+|
+|t:|1798183216
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798183218
+|move|p1a: Sneasler|Dire Claw|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent

@@ -1,0 +1,301 @@
+|t:|1798084739
+|gametype|doubles
+|player|p1|Stockvishy|266|1639
+|player|p2|Opponent|102|1613
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Swampert, L50, M|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Registeel, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798084748
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|177/177
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Registeel|Registeel, L50|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-fail|p2b: Registeel|unboost|[from] ability: Clear Body|[of] p2b: Registeel
+|turn|1
+|
+|t:|1798084779
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Registeel|Protect|p2b: Registeel
+|-singleturn|p2b: Registeel|Protect
+|move|p1b: Incineroar|Fake Out|p2b: Registeel
+|-activate|p2b: Registeel|move: Protect
+|move|p2a: Basculegion|Flip Turn|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|134/202
+|
+|t:|1798084782
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100|[from] Flip Turn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Swampert|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798084806
+|move|p1a: Swampert|High Horsepower|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|33/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|58/100|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Parting Shot|p1a: Swampert
+|-unboost|p1a: Swampert|atk|1
+|-unboost|p1a: Swampert|spa|1
+|
+|t:|1798084808
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100|[from] Parting Shot
+|move|p2b: Registeel|Iron Defense|p2b: Registeel
+|-boost|p2b: Registeel|def|2
+|move|p1b: Incineroar|Parting Shot|p2a: Basculegion
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2a: Basculegion|spa|1
+|
+|t:|1798084810
+|switch|p1b: Politoed|Politoed, L50, F|197/197|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798084840
+|switch|p1a: Incineroar|Incineroar, L50, F|134/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-fail|p2b: Registeel|unboost|[from] ability: Clear Body|[of] p2b: Registeel
+|move|p2a: Basculegion|Wave Crash|p1b: Politoed
+|-resisted|p1b: Politoed|1
+|-damage|p1b: Politoed|151/197
+|-damage|p2a: Basculegion|92/100|[from] Recoil
+|move|p1b: Politoed|Hypnosis|p2a: Basculegion|[miss]
+|-miss|p1b: Politoed|p2a: Basculegion
+|move|p2b: Registeel|Body Press|p1b: Politoed
+|-damage|p1b: Politoed|50/197
+|-enditem|p1b: Politoed|Sitrus Berry|[eat]
+|-heal|p1b: Politoed|99/197|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798084867
+|move|p2b: Registeel|Protect|p2b: Registeel
+|-singleturn|p2b: Registeel|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2a: Basculegion|69/100|[from] Recoil
+|move|p1b: Politoed|Hypnosis|p2b: Registeel
+|-activate|p2b: Registeel|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798084869
+|switch|p1a: Swampert|Swampert-Mega, L50, M|177/177
+|turn|5
+|
+|t:|1798084888
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Swampert|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|42/100
+|-damage|p1a: Swampert|138/177|[from] Recoil
+|move|p1b: Politoed|Hypnosis|p2a: Rillaboom
+|-status|p2a: Rillaboom|slp|[from] move: Hypnosis
+|move|p2b: Registeel|Body Press|p1b: Politoed
+|-damage|p1b: Politoed|4/197
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|149/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|48/100 slp|[from] Grassy Terrain
+|-heal|p1b: Politoed|16/197|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798084913
+|move|p1a: Swampert|High Horsepower|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|21/100 slp
+|cant|p2a: Rillaboom|slp
+|move|p1b: Politoed|Hypnosis|p2b: Registeel
+|-status|p2b: Registeel|slp|[from] move: Hypnosis
+|cant|p2b: Registeel|slp
+|
+|-weather|none
+|-heal|p1a: Swampert|160/177|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|27/100 slp|[from] Grassy Terrain
+|-heal|p1b: Politoed|28/197|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798084934
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|cant|p2a: Rillaboom|slp
+|move|p1a: Swampert|Ice Punch|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|cant|p2b: Registeel|slp
+|
+|-heal|p1a: Swampert|171/177|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798084936
+|switch|p2a: Incineroar|Incineroar, L50, F|58/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Swampert|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|turn|8
+|
+|t:|1798084964
+|switch|p1b: Politoed|Politoed, L50, F|28/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|move|p1a: Swampert|High Horsepower|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-curestatus|p2b: Registeel|slp|[msg]
+|move|p2b: Registeel|Iron Defense|p2b: Registeel
+|-boost|p2b: Registeel|def|2
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|177/177|[from] Grassy Terrain
+|-heal|p1b: Politoed|40/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798084966
+|switch|p2a: Basculegion|Basculegion, L50, M|69/100
+|turn|9
+|
+|t:|1798084982
+|move|p1b: Politoed|Protect|p1b: Politoed
+|-singleturn|p1b: Politoed|Protect
+|move|p1a: Swampert|High Horsepower|p2a: Basculegion
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Registeel|Body Press|p1a: Swampert
+|-damage|p1a: Swampert|5/177
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|16/177|[from] Grassy Terrain
+|-heal|p1b: Politoed|52/197|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798084988
+|move|p1a: Swampert|High Horsepower|p2b: Registeel
+|-supereffective|p2b: Registeel|1
+|-damage|p2b: Registeel|83/100
+|move|p1b: Politoed|Weather Ball|p2b: Registeel
+|-damage|p2b: Registeel|56/100
+|move|p2b: Registeel|Body Press|p1b: Politoed
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Registeel|62/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798084988
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|turn|11
+|
+|t:|1798084992
+|move|p1a: Swampert|High Horsepower|p2b: Registeel
+|-supereffective|p2b: Registeel|1
+|-damage|p2b: Registeel|45/100
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Registeel
+|-damage|p2b: Registeel|13/100
+|move|p2b: Registeel|Body Press|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Registeel|19/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798084994
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Registeel|Protect||[still]
+|-fail|p2b: Registeel
+|
+|-weather|none
+|-heal|p2b: Registeel|25/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798084996
+|move|p2b: Registeel|Protect|p2b: Registeel
+|-singleturn|p2b: Registeel|Protect
+|move|p1a: Swampert|Wave Crash|p2b: Registeel
+|-activate|p2b: Registeel|move: Protect
+|
+|-heal|p2b: Registeel|31/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798084999
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2b: Registeel|Body Press|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|
+|-heal|p2b: Registeel|36/100|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798085001
+|move|p2b: Registeel|Protect|p2b: Registeel
+|-singleturn|p2b: Registeel|Protect
+|move|p1a: Swampert|Wave Crash|p2b: Registeel
+|-activate|p2b: Registeel|move: Protect
+|
+|-heal|p2b: Registeel|42/100|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798085003
+|move|p1a: Swampert|Wave Crash|p2b: Registeel
+|-damage|p2b: Registeel|33/100
+|-damage|p1a: Swampert|10/177|[from] Recoil
+|move|p2b: Registeel|Body Press|p1a: Swampert
+|-damage|p1a: Swampert|0 fnt
+|faint|p1a: Swampert
+|
+|win|Opponent

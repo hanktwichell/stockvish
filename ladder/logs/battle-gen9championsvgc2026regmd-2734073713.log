@@ -1,0 +1,219 @@
+|t:|1798164098
+|gametype|doubles
+|player|p1|Opponent|265|1605
+|player|p2|Stockvishy|266|1651
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798164107
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798164109
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|77/100
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798164111
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Floette|Moonblast|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2b: Incineroar|Flare Blitz|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|upkeep
+|
+|t:|1798164112
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|turn|3
+|
+|t:|1798164114
+|move|p1a: Excadrill|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2a: Floette|Moonblast|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|40/100
+|
+|upkeep
+|
+|t:|1798164116
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798164119
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Kingambit|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Excadrill|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|11/207
+|
+|-heal|p2b: Kingambit|23/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798164119
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|turn|5
+|
+|t:|1798164121
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|177/204
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Rillaboom|Wood Hammer|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|
+|-heal|p2a: Rillaboom|189/204|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798164122
+|switch|p2b: Floette|Floette-Mega, L50, F|173/173
+|-ability|p2b: Floette|Fairy Aura
+|turn|6
+|
+|t:|1798164124
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Excadrill|Iron Head|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/100
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Rillaboom|[spread] 
+|-activate|p2b: Floette|move: Protect
+|-miss|p1b: Sinistcha|p2a: Rillaboom
+|
+|-heal|p1a: Excadrill|6/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|201/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798164127
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p2b: Floette|Moonblast|p1b: Sinistcha
+|-damage|p1b: Sinistcha|10/100
+|move|p1b: Sinistcha|Strength Sap|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-heal|p1b: Sinistcha|100/100
+|
+|-heal|p1a: Excadrill|12/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798164129
+|move|p1a: Excadrill|Protect||[still]
+|-fail|p1a: Excadrill
+|move|p2a: Rillaboom|Grassy Glide|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p2b: Floette|Moonblast|p1b: Sinistcha
+|-damage|p1b: Sinistcha|17/100
+|move|p1b: Sinistcha|Strength Sap|p2a: Rillaboom
+|-unboost|p2a: Rillaboom|atk|1
+|-heal|p1b: Sinistcha|90/100
+|
+|-heal|p1b: Sinistcha|96/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798164131
+|move|p2b: Floette|Moonblast|p1b: Sinistcha
+|-damage|p1b: Sinistcha|13/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|6/100
+|-damage|p2a: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Floette|[spread] 
+|-miss|p1b: Sinistcha|p2a: Rillaboom
+|-miss|p1b: Sinistcha|p2b: Floette
+|
+|upkeep
+|turn|10
+|
+|t:|1798164133
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Sinistcha|Protect|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Sinistcha
+|-activate|p1b: Sinistcha|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798164136
+|move|p1b: Sinistcha|Protect||[still]
+|-fail|p1b: Sinistcha
+|move|p2b: Floette|Moonblast|p1b: Sinistcha
+|-crit|p1b: Sinistcha
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|
+|win|Stockvishy

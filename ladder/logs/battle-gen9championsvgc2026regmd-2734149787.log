@@ -1,0 +1,147 @@
+|t:|1798179979
+|gametype|doubles
+|player|p1|Opponent|170|1676
+|player|p2|Stockvishy|266|1823
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798179987
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798179994
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Rock Slide|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Dragonite|77/100
+|-damage|p1b: Kingambit|92/100
+|cant|p1a: Dragonite|flinch
+|move|p2a: Tyranitar|Rock Slide|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Dragonite|13/100
+|-damage|p1b: Kingambit|79/100
+|cant|p1b: Kingambit|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragonite|7/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798180001
+|move|p2b: Excadrill|Iron Head|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|move|p1b: Kingambit|Low Kick|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798180003
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|3
+|
+|t:|1798180009
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p1a: Basculegion|93/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798180016
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Excadrill|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Sneasler|Rock Slide|p1a: Basculegion
+|-damage|p1a: Basculegion|54/100
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Basculegion|48/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798180016
+|switch|p1b: Kingambit|Kingambit, L50, M|79/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798180023
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|108/207
+|
+|-weather|none
+|-heal|p1a: Basculegion|54/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|120/207|[from] Grassy Terrain
+|-heal|p1b: Kingambit|85/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798180029
+|move|p1a: Basculegion|Aqua Jet|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|31/187
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Excadrill|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Stockvishy

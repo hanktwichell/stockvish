@@ -36,6 +36,6 @@ function labels() {
   };
 }
 /** Whether a name is one of our own accounts: a game between two of them says nothing about the ladder and isn't counted. */
-const OURS = new Set(['stockvish10', 'stockvishy', 'stockvishbot', 'stockvishtyranitar', 'stockvishdragonite']);
+const OURS = new Set(['stockvish10', 'stockvishy', 'stockvishbot', 'stockvishtyranitar', 'stockvishdragonite', 'stockvishsalamence', 'stockvishditto', 'stockvishmetagross']);
 const own = name => OURS.has(String(name || '').toLowerCase().replace(/[^a-z0-9]/g, ''));
 module.exports = {labels, clean, own};

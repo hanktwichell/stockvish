@@ -1,0 +1,108 @@
+|t:|1798179044
+|gametype|doubles
+|player|p1|Opponent|1|1830
+|player|p2|Stockvishy|266|1799
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798179052
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|167/167
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Dragapult|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1798179057
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|191/202
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Raichu
+|-status|p2a: Raichu|brn
+|move|p2a: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|47/100
+|cant|p2b: Incineroar|flinch
+|
+|-damage|p2a: Raichu|157/167 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798179059
+|move|p1a: Dragapult|Draco Meteor|p2a: Raichu
+|-damage|p2a: Raichu|13/167 brn
+|-unboost|p1a: Dragapult|spa|2
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|move|p2a: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2b: Incineroar|Throat Chop|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-damage|p2a: Raichu|3/167 brn|[from] brn
+|upkeep
+|
+|t:|1798179060
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|3
+|
+|t:|1798179064
+|move|p2a: Raichu|Zap Cannon|p1a: Kingambit
+|-damage|p1a: Kingambit|37/100
+|-status|p1a: Kingambit|par
+|move|p2b: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Incineroar|166/202|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-damage|p2a: Raichu|0 fnt|[from] brn
+|faint|p2a: Raichu
+|upkeep
+|
+|t:|1798179067
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798179069
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|3/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Farigiraf|Psychic|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p2b: Incineroar|Throat Chop|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|Stockvishy

@@ -1,0 +1,188 @@
+|t:|1798122075
+|gametype|doubles
+|player|p1|Opponent|1|1662
+|player|p2|StockvishSalamence|1|1689
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798122082
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798122085
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|move|p1b: Basculegion|Ice Beam|p2a: Tyranitar
+|-crit|p2a: Tyranitar
+|-damage|p2a: Tyranitar|124/177
+|move|p2b: Gholdengo|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Basculegion|0 fnt|[from] Sandstorm
+|-damage|p1a: Golisopod|93/100|[from] Sandstorm
+|faint|p1b: Basculegion
+|upkeep
+|
+|t:|1798122085
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|2
+|
+|t:|1798122087
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|91/183
+|move|p1b: Pelipper|Weather Ball|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798122087
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|turn|3
+|
+|t:|1798122090
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2a: Salamence|Hyper Voice|p1a: Golisopod|[spread] 
+|-activate|p1a: Golisopod|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p1a: Golisopod|Leech Life|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798122092
+|switch|p2a: Tyranitar|Tyranitar, L50, M|124/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p1a: Golisopod|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|111/187
+|move|p2b: Excadrill|High Horsepower|p1a: Golisopod
+|-damage|p1a: Golisopod|57/100
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798122094
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Golisopod
+|-damage|p1a: Golisopod|25/100
+|move|p1b: Archaludon|Aura Sphere|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1a: Golisopod|Leech Life|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798122095
+|switch|p2b: Salamence|Salamence-Mega, L50, F|172/172
+|turn|6
+|
+|t:|1798122097
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Salamence|Hyper Voice|p1a: Pelipper|[spread] p1a,p1b
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Pelipper|36/100
+|-damage|p1b: Archaludon|84/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Tyranitar|Rock Slide|p1b: Archaludon|[spread] p1a,p1b
+|-supereffective|p1a: Pelipper|1
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Pelipper|0 fnt
+|-damage|p1b: Archaludon|76/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|faint|p1a: Pelipper
+|move|p1b: Archaludon|Aura Sphere|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798122097
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|25/100
+|turn|7
+|
+|t:|1798122099
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p1b: Archaludon|Dragon Pulse|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798122101
+|move|p1a: Golisopod|Sucker Punch|p2b: Salamence
+|-damage|p2b: Salamence|115/172
+|move|p2b: Salamence|Hyper Voice|p1a: Golisopod|[spread] p1a,p1b
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Golisopod|0 fnt
+|-damage|p1b: Archaludon|59/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|faint|p1a: Golisopod
+|move|p1b: Archaludon|Dragon Pulse|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|Opponent

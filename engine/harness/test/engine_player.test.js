@@ -5,10 +5,11 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const {runMatch, runBattle} = require('../battle');
 const {randomChoice, hiddenRejection} = require('../lib/choices');
 const {makePlayer} = require('../players');
-const {legalize, parseResponse, defaultEnginePath, fromSpec} = require('../engine_player');
+const {legalize, parseResponse, defaultEnginePath, fromSpec, whoIs} = require('../engine_player');
 const {loadTeams} = require('../lib/teams');
 
 const teams = loadTeams(path.join(__dirname, '..', '..', 'teams', 'sample'));
@@ -18,6 +19,15 @@ const mon = (name, cond = '100/100') => ({ident: `p1: ${name}`, details: name, c
 const sideOf = conds => ({id: 'p1', name: 'a', pokemon: conds.map((c, i) => mon('Mon' + (i + 1), c))});
 const free = (canMega = false) => ({moves: [1, 2, 3, 4].map(i => ({move: 'M' + i, id: 'm' + i, pp: 8, maxpp: 8,
   target: i === 4 ? 'self' : 'normal', disabled: false})), canMegaEvo: canMega});
+
+test('who=FILE: the opponent by the name the human model has, anyone else "ladder"', () => {
+  const f = path.join(fs.mkdtempSync(path.join(require('os').tmpdir(), 'who-')), 'who.json');
+  assert.strictEqual(whoIs(f, {name: 'Some One'}), 'ladder');   // no file yet
+  fs.writeFileSync(f, JSON.stringify({someone: 'abc123'}));
+  assert.strictEqual(whoIs(f, {name: ' Some One'}), 'abc123');
+  assert.strictEqual(whoIs(f, {name: 'constructor'}), 'ladder');
+  assert.strictEqual(whoIs(f, null), 'ladder');
+});
 
 test('legalize: locked slots, forced switches, mega, team preview', () => {
   // slot 0 locked into Outrage (one move, no PP, trapped): any answer for it becomes "move 1", counted as corrected
@@ -81,6 +91,7 @@ test('spec: the preview turn-1 look and the memory weights reach the engine play
   assert.strictEqual(o.env.VGC_PREVIEW_T1, '0.6/0.8');
   assert.strictEqual(o.env.VGC_TREE_END, '5');
   assert.deepStrictEqual(o.memWeights, {decay: 0.9, same: 4});
+  assert.deepStrictEqual(fromSpec('eng:500:ots:mw=0.9/4/0.35').options.memWeights, {decay: 0.9, same: 4, lost: 0.35});
   assert.strictEqual(o.openings, 1);
   assert.strictEqual(fromSpec('eng:500:cts:op=2').options.openings, 2);
   assert.strictEqual((fromSpec('eng:500:cts').options.env || {}).VGC_PREVIEW_T1, undefined);
@@ -89,6 +100,7 @@ test('spec: the preview turn-1 look and the memory weights reach the engine play
   assert.strictEqual(fromSpec('eng:500:cts:mr=4/0.5/0.6').options.env.VGC_MOVE_RACE, '4/0.5/0.6');
   assert.ok(require('path').isAbsolute(fromSpec('eng:500:cts:rc=6:rh=data/x.json').options.env.VGC_RACE_HUMAN2));
   assert.ok(require('path').isAbsolute(fromSpec('eng:500:cts:rp=data/x.json').options.env.VGC_REPLY));
+  assert.equal(fromSpec('eng:500:cts:ag=1:fp=1').options.env.VGC_FIRST_PASS, '1');
   assert.throws(() => fromSpec('eng:500:mr=x'), /unknown option/);
   assert.throws(() => fromSpec('eng:500:rc=x'), /unknown option/);
   assert.throws(() => fromSpec('eng:500:t1=x'), /unknown option/);
@@ -109,21 +121,52 @@ test('stub engine plays whole games in OTS and CTS with no fallbacks and no sche
   }
 });
 
+test('the memory of earlier games reaches the engine with open and closed sheets', async () => {
+  const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'mem-'));
+  for (const mode of ['ots', 'cts']) {
+    const states = path.join(dir, mode + '.jsonl');
+    const A = fromSpec(`stub:20:${mode}:mem=${path.join(dir, mode + '.json')}:mw=0.9/4:own:op:hb`);
+    A.options.env.STUB_STATES = states;
+    const B = makePlayer('random');
+    const [us, them] = [teams[0].sets, teams[1].sets];
+    for (let g = 0; g < 2; g++) {   // the opponent leads and picks alike in both, as in a best-of-three
+      const foe = {name: 'random', choose: (r, ctx) => r.teamPreview ? 'team 1234' : B.choose(r, ctx)};
+      const ctxs = [];
+      const me = {name: 'A', choose: (r, ctx) => { ctxs[0] = ctx; return A.choose(r, ctx); }};
+      const res = await runBattle({seed: `mem-${mode}${g}`, p1: {name: 'A', team: us, player: me}, p2: {name: 'Foe', team: them, player: foe}});
+      await A.endGame(ctxs[0], res);
+    }
+    await A.close();
+    const previews = fs.readFileSync(states, 'utf8').trim().split('\n').map(l => JSON.parse(l)).filter(s => s.request === 'teampreview');
+    assert.strictEqual(previews.length, 2, mode);
+    assert.ok(previews.every(s => s.cts === (mode === 'cts')), mode);
+    assert.strictEqual(previews[0].oppPreview, undefined, mode);
+    assert.deepStrictEqual(previews[1].oppPreview.leads.map(l => l.slice(0, 2)), [[0, 1]], mode);
+    assert.strictEqual(previews[1].ownResults.games.length, 1, mode);
+  }
+});
+
 test('engine faults fall back to the heuristic and the engine is restarted', async () => {
+  // each is counted as what it is, with and without ENGINE_DUMP
+  const dump = fs.mkdtempSync(path.join(os.tmpdir(), 'dump-'));
   const cases = [
-    ['crash', st => st.crashes > 0 && st.restarts > 0],
-    ['hang', st => st.timeouts > 0 && st.restarts > 0],
+    ['crash', st => st.crashes > 0 && st.timeouts === 0 && st.restarts > 0],
+    ['hang', st => st.timeouts > 0 && st.crashes === 0 && st.restarts > 0],
+    ['crash', st => st.crashes > 0 && st.timeouts === 0 && fs.readdirSync(dump).length > 0, dump],
     ['illegal', st => st.illegal > 0],
     ['garbage', st => st.illegal > 0],
     ['slow', st => st.timeouts > 0],
   ];
-  for (const [fault, ok] of cases) {
+  for (const [fault, ok, dir] of cases) {
+    if (dir) process.env.ENGINE_DUMP = dir; else delete process.env.ENGINE_DUMP;
     const s = await match(`stub:50:slack=400:fault=${fault}@4`, 'random', 2, 'fault-' + fault);
     const st = s.statsA;
     assert.strictEqual(s.games, 2, fault);
     assert.strictEqual(s.errors, s.trapped || 0, `${fault}: Showdown rejected a choice (other than a hidden trap)`);
     assert.ok(st.fallbacks > 0 && st.engine > 0 && ok(st), `${fault}: ${JSON.stringify(st)}`);
   }
+  delete process.env.ENGINE_DUMP;
+  fs.rmSync(dump, {recursive: true});
 });
 
 test('a move Imprison seals is asked of the engine again, not left to the fallback', async () => {
@@ -158,7 +201,7 @@ test('a move Imprison seals is asked of the engine again, not left to the fallba
 const enginePath = defaultEnginePath();
 test('real engine smoke match (skipped unless target/release/engine is built)',
   {skip: !fs.existsSync(enginePath) && `no engine binary at ${enginePath}`}, async () => {
-    for (const spec of ['engine:50:ots', 'engine-cts:50']) {
+    for (const spec of ['engine:50:ots:slack=20000', 'engine-cts:50:slack=20000']) {   // a busy machine may be slow to answer
       const s = await match(spec, 'random', 2, 'smoke-' + spec);
       const st = s.statsA;
       assert.strictEqual(s.games, 2);

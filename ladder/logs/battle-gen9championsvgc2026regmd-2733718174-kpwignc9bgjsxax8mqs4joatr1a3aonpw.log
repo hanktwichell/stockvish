@@ -1,0 +1,136 @@
+|t:|1798097836
+|gametype|doubles
+|player|p1|Stockvishy|266|1602
+|player|p2|Opponent|2|1655
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798097861
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|switch|p2a: Gengar|Gengar, L50, M|100/100
+|switch|p2b: Dragonite|Dragonite, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798097874
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|switch|p1a: Dragapult|Dragapult, L50, M|165/165
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Gengar|[spread] p2b
+|-activate|p2a: Gengar|move: Protect
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|73/100
+|
+|-heal|p2b: Incineroar|79/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798097885
+|move|p2b: Incineroar|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|168/187
+|cant|p1b: Sneasler|flinch
+|move|p1a: Dragapult|Shadow Ball|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|5/100
+|-damage|p1a: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Gengar|Shadow Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|72/187
+|
+|-heal|p1b: Sneasler|83/187|[from] Grassy Terrain
+|-heal|p1a: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p2a: Gengar|11/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|85/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798097898
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1b: Sneasler|Rock Slide|p2b: Incineroar|[spread] 
+|-activate|p2a: Gengar|move: Protect
+|-miss|p1b: Sneasler|p2b: Incineroar
+|move|p1a: Dragapult|Shadow Ball|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|move|p2b: Incineroar|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|4/187
+|-damage|p2b: Incineroar|72/100|[from] Recoil
+|
+|-heal|p1b: Sneasler|15/187|[from] Grassy Terrain
+|-heal|p1a: Dragapult|165/165|[from] Grassy Terrain
+|-heal|p2a: Gengar|18/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|78/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798097919
+|move|p2a: Gengar|Protect||[still]
+|-fail|p2a: Gengar
+|move|p1b: Sneasler|Rock Slide|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2b: Incineroar|1
+|-damage|p2a: Gengar|0 fnt
+|-damage|p2b: Incineroar|53/100
+|faint|p2a: Gengar
+|move|p1a: Dragapult|Shadow Ball|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|34/100
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|59/100|[from] item: Sitrus Berry
+|-damage|p1a: Dragapult|149/165|[from] item: Life Orb
+|move|p2b: Incineroar|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Incineroar|56/100|[from] Recoil
+|
+|-heal|p1a: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p2b: Incineroar|62/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798097927
+|switch|p2a: Dragonite|Dragonite, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|5
+|
+|t:|1798097933
+|move|p1b: Rillaboom|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|91/100
+|move|p1a: Dragapult|Draco Meteor|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|-unboost|p1a: Dragapult|spa|2
+|faint|p2a: Dragonite
+|-damage|p1a: Dragapult|143/165|[from] item: Life Orb
+|move|p2b: Incineroar|Parting Shot|p1b: Rillaboom
+|-unboost|p1b: Rillaboom|atk|1
+|-unboost|p1b: Rillaboom|spa|1
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

@@ -1,0 +1,216 @@
+|t:|1798092646
+|gametype|doubles
+|player|p1|Stockvishy|266|1715
+|player|p2|Opponent|266|1620
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798092655
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798092666
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Rillaboom|atk|1
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Rillaboom|Grassy Glide|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|85/100
+|move|p2a: Raichu|Zap Cannon|p1a: Dragonite
+|-damage|p1a: Dragonite|124/168
+|-status|p1a: Dragonite|par
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-heal|p2b: Incineroar|91/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798092680
+|move|p2b: Incineroar|Fake Out|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|168/207
+|cant|p1b: Rillaboom|flinch
+|move|p2a: Raichu|Zap Cannon|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|96/207
+|-status|p1b: Rillaboom|par
+|cant|p1a: Dragonite|par
+|
+|-heal|p1b: Rillaboom|108/207 par|[from] Grassy Terrain
+|-heal|p2b: Incineroar|97/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798092692
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|66/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-heal|p2b: Rillaboom|72/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|120/207 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798092706
+|move|p2a: Raichu|Zap Cannon|p1a: Dragonite
+|-damage|p1a: Dragonite|33/168 par
+|cant|p1a: Dragonite|par
+|move|p2b: Rillaboom|U-turn|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|24/207 par
+|
+|t:|1798092710
+|switch|p2b: Incineroar|Incineroar, L50, M|97/100|[from] U-turn
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|28/100
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Raichu|34/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|100/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798092712
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798092719
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|cant|p1a: Dragonite|par
+|move|p2b: Incineroar|Throat Chop|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/210
+|-start|p1b: Basculegion|Throat Chop|[silent]
+|
+|-heal|p2a: Raichu|40/100|[from] Grassy Terrain
+|-heal|p1b: Basculegion|14/210|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798092723
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|move|p1b: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1a: Dragonite|Heat Wave|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|84/100
+|-status|p2a: Primarina|brn
+|
+|-heal|p2a: Primarina|90/100 brn|[from] item: Leftovers
+|-damage|p2a: Primarina|84/100 brn|[from] brn
+|-end|p1b: Basculegion|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798092732
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|40/100
+|turn|7
+|
+|t:|1798092744
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-heal|p2a: Primarina|90/100 brn|[from] item: Leftovers
+|-damage|p2a: Primarina|84/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798092753
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-damage|p2a: Primarina|4/100 brn
+|move|p1a: Dragonite|Heat Wave|p2a: Primarina|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1798092764
+|switch|p2a: Rillaboom|Rillaboom, L50, F|72/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|9
+|
+|t:|1798092777
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Rillaboom|Wood Hammer|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Rillaboom|69/100|[from] Recoil
+|
+|-heal|p2a: Rillaboom|75/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798092777
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|10
+|
+|t:|1798092786
+|move|p2a: Rillaboom|Grassy Glide|p1a: Dragonite
+|-resisted|p1a: Dragonite|2
+|-damage|p1a: Dragonite|18/168 par
+|move|p1b: Sneasler|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Rillaboom
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|
+|win|Stockvishy

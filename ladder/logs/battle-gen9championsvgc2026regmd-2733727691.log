@@ -1,0 +1,271 @@
+|t:|1798100310
+|gametype|doubles
+|player|p1|Opponent|265|1522
+|player|p2|Stockvishy|266|1615
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Scrafty, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798100320
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Scrafty|Scrafty, L50, M|100/100
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1b: Scrafty|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Incineroar|atk|1
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Scrafty|atk|1
+|turn|1
+|
+|t:|1798100337
+|switch|p1b: Regice|Regice, L50|100/100
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Archaludon|Snarl|p1b: Regice|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-damage|p1b: Regice|94/100
+|-unboost|p1b: Regice|spa|1
+|move|p2b: Incineroar|Parting Shot|p1b: Regice
+|-unboost|p1b: Regice|atk|1
+|-unboost|p1b: Regice|spa|1
+|
+|t:|1798100341
+|switch|p2b: Politoed|Politoed, L50, F|197/197|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798100348
+|switch|p1a: Scrafty|Scrafty, L50, M|100/100
+|-ability|p1a: Scrafty|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Politoed|atk|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Scrafty
+|-damage|p1a: Scrafty|62/100
+|move|p2b: Politoed|Hypnosis|p1b: Regice
+|-status|p1b: Regice|slp|[from] move: Hypnosis
+|cant|p1b: Regice|slp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798100356
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|move|p2b: Politoed|Hypnosis|p1a: Froslass
+|-status|p1a: Froslass|slp|[from] move: Hypnosis
+|cant|p1b: Regice|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|100/100 slp|[from] ability: Ice Body
+|upkeep
+|turn|4
+|
+|t:|1798100363
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|move|p2b: Politoed|Protect|p2b: Politoed
+|-singleturn|p2b: Politoed|Protect
+|move|p2a: Archaludon|Electro Shot|p1a: Heatran|[from] lockedmove
+|-damage|p1a: Heatran|33/100
+|-curestatus|p1b: Regice|slp|[msg]
+|move|p1b: Regice|Blizzard|p2a: Archaludon|[spread] p2a
+|-activate|p2b: Politoed|move: Protect
+|-damage|p2a: Archaludon|166/197
+|-status|p2a: Archaludon|frz
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Archaludon|178/197 frz|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798100376
+|move|p1a: Heatran|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|54/197 frz
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|cant|p2a: Archaludon|frz
+|move|p2b: Politoed|Hypnosis|p1b: Regice
+|-status|p1b: Regice|slp|[from] move: Hypnosis
+|cant|p1b: Regice|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Archaludon|66/197 frz|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798100393
+|move|p1a: Heatran|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Politoed|Perish Song|p2b: Politoed
+|-start|p1a: Heatran|perish3|[silent]
+|-start|p1b: Regice|perish3|[silent]
+|-start|p2b: Politoed|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|cant|p1b: Regice|slp
+|
+|-weather|Snowscape|[upkeep]
+|-start|p1a: Heatran|perish3
+|-start|p2b: Politoed|perish3
+|-start|p1b: Regice|perish3
+|upkeep
+|
+|t:|1798100396
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Regice|atk|1
+|turn|7
+|
+|t:|1798100413
+|switch|p2b: Swampert|Swampert, L50, M|177/177
+|move|p2a: Incineroar|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|28/100
+|cant|p1a: Heatran|flinch
+|-curestatus|p1b: Regice|slp|[msg]
+|move|p1b: Regice|Thunderbolt|p2b: Swampert
+|-immune|p2b: Swampert
+|
+|-weather|none
+|-start|p1a: Heatran|perish2
+|-start|p1b: Regice|perish2
+|upkeep
+|turn|8
+|
+|t:|1798100434
+|switch|p1a: Scrafty|Scrafty, L50, M|62/100
+|-ability|p1a: Scrafty|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Swampert|atk|1
+|detailschange|p2b: Swampert|Swampert-Mega, L50, M
+|-mega|p2b: Swampert|Swampert|Swampertite
+|move|p1b: Regice|Protect|p1b: Regice
+|-singleturn|p1b: Regice|Protect
+|move|p2b: Swampert|High Horsepower|p1a: Scrafty
+|-damage|p1a: Scrafty|18/100
+|move|p2a: Incineroar|Flare Blitz|p1b: Regice
+|-activate|p1b: Regice|move: Protect
+|
+|-start|p1b: Regice|perish1
+|upkeep
+|turn|9
+|
+|t:|1798100457
+|move|p1a: Scrafty|Fake Out|p2a: Incineroar
+|-damage|p2a: Incineroar|184/202
+|move|p2b: Swampert|Wave Crash|p1a: Scrafty
+|-damage|p1a: Scrafty|0 fnt
+|faint|p1a: Scrafty
+|-damage|p2b: Swampert|168/177|[from] Recoil
+|move|p1b: Regice|Blizzard|p2b: Swampert|[spread] p2b
+|-miss|p1b: Regice|p2a: Incineroar
+|-damage|p2b: Swampert|138/177
+|-status|p2b: Swampert|frz
+|cant|p2a: Incineroar|flinch
+|
+|-start|p1b: Regice|perish0
+|upkeep
+|faint|p1b: Regice
+|
+|t:|1798100458
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100 slp
+|switch|p1b: Heatran|Heatran, L50, M|28/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|10
+|
+|t:|1798100472
+|cant|p1a: Froslass|slp
+|cant|p2b: Swampert|frz
+|move|p1b: Heatran|Earth Power|p2b: Swampert
+|-damage|p2b: Swampert|81/177 frz
+|move|p2a: Incineroar|Parting Shot|p1a: Froslass
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1a: Froslass|spa|1
+|
+|t:|1798100472
+|switch|p2a: Politoed|Politoed, L50, F|197/197|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798100480
+|cant|p2b: Swampert|frz
+|cant|p1a: Froslass|slp
+|move|p1b: Heatran|Earth Power|p2a: Politoed
+|-damage|p2a: Politoed|137/197
+|move|p2a: Politoed|Hypnosis|p2b: Swampert|[miss]
+|-miss|p2a: Politoed|p2b: Swampert
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798100488
+|-curestatus|p2b: Swampert|frz|[msg]
+|move|p2b: Swampert|High Horsepower|p1a: Froslass
+|-damage|p1a: Froslass|45/100 slp
+|-curestatus|p1a: Froslass|slp|[msg]
+|move|p1a: Froslass|Shadow Ball|p2a: Politoed
+|-damage|p2a: Politoed|89/197
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|138/197|[from] item: Sitrus Berry
+|move|p1b: Heatran|Earth Power|p2b: Swampert
+|-damage|p2b: Swampert|28/177
+|-unboost|p2b: Swampert|spd|1
+|move|p2a: Politoed|Weather Ball|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|13
+|
+|t:|1798100496
+|move|p2b: Swampert|Wave Crash|p1a: Froslass
+|-crit|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2b: Swampert|2/177|[from] Recoil
+|
+|win|Stockvishy

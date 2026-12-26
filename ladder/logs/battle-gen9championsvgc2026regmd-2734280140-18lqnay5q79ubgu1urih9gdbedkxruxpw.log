@@ -1,0 +1,148 @@
+|t:|1798213186
+|gametype|doubles
+|player|p1|Opponent|1|1679
+|player|p2|Stockvishy|266|1715
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, F|
+|teampreview|4
+|
+|t:|1798213194
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Golisopod|Golisopod, L50, M|182/182
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798213196
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Rillaboom|Fake Out|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|174/182
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|move|p2b: Pelipper|Tailwind|p2b: Pelipper
+|-sidestart|p2: Stockvishy|move: Tailwind
+|cant|p2a: Golisopod|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Golisopod|182/182|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798213198
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Pelipper|Weather Ball|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p2a: Golisopod|Leech Life|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798213199
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798213201
+|move|p1a: Sneasler|Fake Out|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|173/182
+|move|p2b: Pelipper|Hurricane|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|cant|p2a: Golisopod|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Golisopod|182/182|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798213202
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|4
+|
+|t:|1798213204
+|switch|p2b: Archaludon|Archaludon, L50, M|197/197
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|move|p1b: Floette|Moonblast|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798213206
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p1a: Rillaboom|U-turn|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|168/182
+|move|p2a: Golisopod|Leech Life|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-heal|p2a: Golisopod|182/182|[from] drain|[of] p1a: Rillaboom
+|faint|p1a: Rillaboom
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798213209
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|move|p2b: Archaludon|Snarl|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|97/100
+|-unboost|p1b: Floette|spa|1
+|move|p2a: Golisopod|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|Stockvishy

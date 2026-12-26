@@ -1,0 +1,143 @@
+|t:|1798131170
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1797
+|player|p2|Opponent|1|1718
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|
+|t:|1798131177
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|turn|1
+|
+|t:|1798131180
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p2a: Sneasler|Fake Out|p1b: Milotic
+|-crit|p1b: Milotic
+|-damage|p1b: Milotic|151/202
+|move|p1a: Arcanine|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|cant|p1b: Milotic|flinch
+|
+|-heal|p1b: Milotic|163/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798131180
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798131183
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Delphox|Psychic|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Milotic|Muddy Water|p2b: Delphox|[spread] p2b
+|-miss|p1b: Milotic|p2a: Basculegion
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|54/100
+|-unboost|p2b: Delphox|accuracy|1
+|
+|-heal|p1b: Milotic|175/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798131186
+|move|p1a: Arcanine|Extreme Speed|p2b: Delphox
+|-damage|p2b: Delphox|16/100
+|move|p2b: Delphox|Psychic|p1b: Milotic
+|-damage|p1b: Milotic|121/202
+|move|p2a: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|upkeep
+|
+|t:|1798131187
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798131189
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Arcanine|Extreme Speed|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|88/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p2b: Kingambit|94/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798131193
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Arcanine|Flare Blitz|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-heal|p2b: Kingambit|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798131193
+|switch|p2a: Delphox|Delphox-Mega, L50, M|16/100
+|turn|6
+|
+|t:|1798131195
+|move|p1b: Rillaboom|Grassy Glide|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|13/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Arcanine
+|-damage|p1a: Arcanine|36/172
+|
+|-heal|p1a: Arcanine|46/172|[from] Grassy Terrain
+|-heal|p2b: Kingambit|18/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798131197
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishSalamence

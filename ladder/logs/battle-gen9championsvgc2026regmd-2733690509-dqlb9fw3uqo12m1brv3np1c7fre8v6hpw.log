@@ -1,0 +1,95 @@
+|t:|1798091260
+|gametype|doubles
+|player|p1|Stockvishy|266|1644
+|player|p2|Opponent|265|1579
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Talonflame, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798091278
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|-enditem|p2a: Primarina|Grassy Seed
+|-boost|p2a: Primarina|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798091292
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|86/100
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|1/100
+|-enditem|p2b: Rillaboom|Sitrus Berry|[eat]
+|-heal|p2b: Rillaboom|26/100|[from] item: Sitrus Berry
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p2b: Rillaboom|32/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798091301
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Rillaboom|Wood Hammer|p2a: Garchomp
+|-damage|p2a: Garchomp|17/100
+|-damage|p1b: Rillaboom|182/207|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-damage|p1b: Rillaboom|126/207|[from] Recoil
+|
+|-heal|p2a: Garchomp|24/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|138/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798091307
+|switch|p2b: Talonflame|Talonflame, L50, F|100/100
+|turn|3
+|
+|t:|1798091311
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|-unboost|p2b: Talonflame|atk|1
+|move|p2b: Talonflame|Dual Wingbeat|p1b: Salamence
+|-damage|p1b: Salamence|144/172
+|-damage|p1b: Salamence|117/172
+|-hitcount|p1b: Salamence|2
+|move|p1a: Sneasler|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|164/187|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|
+|-heal|p1a: Sneasler|175/187|[from] Grassy Terrain
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

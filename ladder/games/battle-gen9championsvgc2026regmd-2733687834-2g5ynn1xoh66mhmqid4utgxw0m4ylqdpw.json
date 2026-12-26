@@ -1,0 +1,258 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733687834-2g5ynn1xoh66mhmqid4utgxw0m4ylqdpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T05:37:50.000Z",
+ "version": "1.5",
+ "arm": "aggressive",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+  "ratingBefore": 1588,
+  "ratingAfter": 1607,
+  "preview": [
+   "Raichu",
+   "Staraptor",
+   "Arcanine-Hisui",
+   "Gholdengo",
+   "Milotic",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Arcanine-Hisui",
+   "Rillaboom",
+   "Staraptor"
+  ],
+  "leads": [
+   "Arcanine-Hisui",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Extreme Speed",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Fake Out",
+     "Grassy Glide",
+     "Wood Hammer"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1576,
+  "preview": [
+   "Raichu",
+   "Primarina",
+   "Kingambit",
+   "Talonflame",
+   "Garchomp",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Garchomp"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Fake Out"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Protect"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Stomping Tantrum"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=aggressive:te=5:op:hb:tp",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3625",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.626",
+    "oppbring {\"mons\":[{\"name\":\"Raichu\",\"lead\":0.570,\"bring\":0.913},{\"name\":\"Primarina\",\"lead\":0.176,\"bring\":0.574},{\"name\":\"Kingambit\",\"lead\":0.196,\"bring\":0.617},{\"name\":\"Talonflame\",\"lead\":0.643,\"bring\":0.772},{\"name\":\"Garchomp\",\"lead\":0.194,\"bring\":0.610},{\"name\":\"Rillaboom\",\"lead\":0.220,\"bring\":0.515}],\"leads\":[{\"lead\":[\"Raichu\",\"Talonflame\"],\"p\":0.288},{\"lead\":[\"Talonflame\",\"Garchomp\"],\"p\":0.124},{\"lead\":[\"Raichu\",\"Rillaboom\"],\"p\":0.101},{\"lead\":[\"Raichu\",\"Kingambit\"],\"p\":0.085},{\"lead\":[\"Primarina\",\"Talonflame\"],\"p\":0.085}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3625",
+     "p": 0.908
+    },
+    {
+     "choice": "team 2635",
+     "p": 0.068
+    },
+    {
+     "choice": "team 3612",
+     "p": 0.024
+    }
+   ],
+   "memory": 2
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 1, move 4 1",
+   "engine": true,
+   "info": [
+    "sims 70305 rows 88 cols 79 dets 4 value 0.751 time 2020 human 0.859"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 0.722
+    },
+    {
+     "choice": "move 2 1, move 4 1",
+     "p": 0.275
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.830",
+    "sims 57096 rows 70 cols 61 dets 4 value 0.594 time 2010 human 0.747"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 0.493
+    },
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.471
+    },
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 0.036
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 4, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.962",
+    "sims 78209 rows 70 cols 55 dets 4 value 0.790 time 2026 human 0.866"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 143112 rows 2 cols 1 dets 4 value 0.943 time 2017 human 0.866"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 1, move 1 2 mega",
+   "engine": true,
+   "info": [
+    "belief 0.962",
+    "sims 84666 rows 48 cols 47 dets 4 value 0.986 time 2008 human 0.866"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1 2 mega",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

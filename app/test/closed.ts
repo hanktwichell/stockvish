@@ -41,6 +41,8 @@ const m = mergeAnswers([a, b]), near = (x: number, y: number) => assert.ok(Math.
 assert.equal(m.choice, 'move 2', 'the likeliest play in the average mix');
 near(m.policy[0][1], 0.7); near(m.values[0][1], 0.55); near(new Map<string, number>(m.values).get('move 3')!, 0.25); near(m.value, 0.6);
 assert.deepEqual([m.sims, m.ms], [30, 10]);
+const w = mergeAnswers([a, { error: 'x' }, b], [3000, 500, 1000]);
+near(w.value, 0.65); near(new Map<string, number>(w.policy).get('move 1')!, 0.45);
 assert.equal(mergeAnswers([{ error: 'x' }, a]).choice, 'move 1', 'a failed guess is left out');
 assert.equal(mergeAnswers([{ error: 'x' }, { error: 'y' }]).error, 'x');
 const forced = { choice: 'pass', policy: [['pass', 1]], values: [], forced: true };

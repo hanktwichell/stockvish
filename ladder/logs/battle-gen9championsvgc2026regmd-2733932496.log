@@ -1,0 +1,134 @@
+|t:|1798139577
+|gametype|doubles
+|player|p1|Opponent|169|1765
+|player|p2|StockvishSalamence|1|1817
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798139584
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|1
+|
+|t:|1798139587
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Raichu|Fake Out|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798139590
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|move|p2b: Arcanine|Head Smash|p1b: Regidrago|[miss]
+|-miss|p2b: Arcanine|p1b: Regidrago
+|
+|upkeep
+|turn|3
+|
+|t:|1798139592
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Milotic|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-damage|p2a: Milotic|94/202
+|
+|-heal|p2a: Milotic|106/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798139594
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Arcanine|Extreme Speed||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Extreme Speed|[of] p2b: Arcanine
+|move|p1b: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|-heal|p2a: Milotic|118/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139594
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|5
+|
+|t:|1798139597
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Milotic|Protect||[still]
+|-fail|p2a: Milotic
+|move|p1b: Regidrago|Dragon Energy|p2a: Milotic|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Milotic|1/202
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p2a: Milotic|13/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798139599
+|move|p1a: Farigiraf|Thunderbolt|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|move|p1b: Regidrago|Dragon Energy|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798139600
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1798139604
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

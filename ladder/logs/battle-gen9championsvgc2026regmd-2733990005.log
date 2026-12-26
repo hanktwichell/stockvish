@@ -1,0 +1,164 @@
+|t:|1798148984
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1717
+|player|p2|Opponent|169|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798148991
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Indeedee|Indeedee, L50, M|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798148994
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Indeedee|Expanding Force|p1a: Indeedee|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-resisted|p1a: Indeedee|1
+|-damage|p1a: Indeedee|115/154
+|move|p2b: Metagross|Steel Roller|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-fieldend|move: Psychic Terrain
+|-damage|p2b: Metagross|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|upkeep
+|
+|t:|1798148995
+|switch|p1a: Gardevoir|Gardevoir, L50, F|171/171
+|-ability|p1a: Gardevoir|Tough Claws|Trace|[from] ability: Trace|[of] p2b: Metagross
+|turn|2
+|
+|t:|1798148997
+|switch|p2a: Milotic|Milotic, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Metagross|Psychic Fangs|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Gardevoir|Trick Room|p1a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1798148997
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1798149000
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1a: Gardevoir|Hyper Voice|p2b: Metagross|[spread] 
+|-activate|p2a: Milotic|move: Protect
+|-activate|p2b: Metagross|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798149003
+|move|p1b: Regidrago|Earth Power|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|1/100
+|-unboost|p2b: Metagross|spd|1
+|-damage|p1b: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Milotic|Ice Beam|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|158/275
+|-status|p1b: Regidrago|frz
+|move|p1a: Gardevoir|Hyper Voice|p2b: Metagross|[spread] p2a,p2b
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Milotic|71/100
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|-heal|p2a: Milotic|77/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798149004
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|5
+|
+|t:|1798149007
+|cant|p1b: Regidrago|frz
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Milotic|Ice Beam|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|72/275 frz
+|
+|-heal|p2a: Milotic|83/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798149009
+|cant|p1b: Regidrago|frz
+|move|p2a: Milotic|Ice Beam|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Gardevoir|Hyper Voice|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Milotic|53/100
+|-damage|p2b: Arcanine|66/100
+|move|p2b: Arcanine|Flare Blitz|p1a: Gardevoir
+|-damage|p1a: Gardevoir|59/171
+|
+|-heal|p2a: Milotic|59/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798149011
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|move|p2a: Milotic|Scald|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|
+|-heal|p2a: Milotic|65/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798149014
+|move|p1a: Gardevoir|Protect||[still]
+|-fail|p1a: Gardevoir
+|move|p2b: Arcanine|Flare Blitz|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|
+|win|Opponent

@@ -1,0 +1,16 @@
+{
+  "name": "stockvish-fairplay",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Fair play review for Pokémon VGC tournaments and battle sites: self-hosted, with a dashboard for reviewers",
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "start": "node src/start.mjs",
+    "demo": "node src/start.mjs --demo",
+    "new-password": "node src/start.mjs --new-password",
+    "test": "node test/run.mjs",
+    "typecheck": "../app/node_modules/.bin/tsc --noEmit -p ."
+  }
+}

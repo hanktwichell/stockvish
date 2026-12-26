@@ -1,0 +1,182 @@
+|t:|1798104641
+|gametype|doubles
+|player|p1|Opponent|265|1702
+|player|p2|Stockvishy|266|1796
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, M|
+|teampreview|4
+|
+|t:|1798104682
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Archaludon|Archaludon, L50, F|197/197
+|switch|p2b: Garchomp|Garchomp, L50, M|185/185
+|turn|1
+|
+|t:|1798104694
+|switch|p2b: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Whimsicott|Moonblast|p2b: Pelipper
+|-damage|p2b: Pelipper|97/166
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|58/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798104709
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Pelipper
+|-damage|p2b: Pelipper|9/166
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|2/100
+|move|p2b: Pelipper|Tailwind|p2b: Pelipper
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798104728
+|switch|p2b: Golisopod|Golisopod, L50, F|182/182
+|move|p1b: Whimsicott|Moonblast|p2b: Golisopod
+|-damage|p2b: Golisopod|115/182
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Kingambit|Low Kick|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|107/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|119/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798104730
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|4
+|
+|t:|1798104750
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Floette|Moonblast|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|131/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798104766
+|move|p1b: Floette|Light of Ruin|p2b: Golisopod|[miss]
+|-miss|p1b: Floette|p2b: Golisopod
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Floette
+|-damage|p1b: Floette|12/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Golisopod
+|-damage|p2b: Golisopod|63/182
+|move|p2b: Golisopod|Leech Life|p1a: Kingambit
+|-damage|p1a: Kingambit|46/100
+|-heal|p2b: Golisopod|119/182|[from] drain|[of] p1a: Kingambit
+|
+|-weather|none
+|-heal|p2a: Archaludon|143/197|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798104782
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Archaludon|Dragon Pulse|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2a: Archaludon|155/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798104782
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|7
+|
+|t:|1798104796
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Archaludon|Dragon Pulse|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-heal|p2a: Archaludon|167/197|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798104808
+|move|p2b: Golisopod|Sucker Punch|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p1a: Charizard|Heat Wave|p2a: Archaludon|[spread] p2a
+|-miss|p1a: Charizard|p2b: Golisopod
+|-damage|p2a: Archaludon|97/197
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Dragon Pulse|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|win|Stockvishy

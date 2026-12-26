@@ -1,0 +1,193 @@
+|t:|1798183773
+|gametype|doubles
+|player|p1|Opponent|102|1577
+|player|p2|Stockvishy|266|1673
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798183782
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Golisopod|Golisopod, L50, M|182/182
+|turn|1
+|
+|t:|1798183794
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Excadrill|Rock Slide|p2b: Golisopod|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|179/224
+|-damage|p2b: Golisopod|155/182
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2b: Golisopod|Iron Head|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-crit|p1b: Gholdengo
+|-damage|p1b: Gholdengo|59/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798183806
+|switch|p2a: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p2b: Golisopod|Sucker Punch|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Excadrill|High Horsepower|p2b: Golisopod
+|-damage|p2b: Golisopod|95/182
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798183806
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|3
+|
+|t:|1798183818
+|move|p2a: Pelipper|Helping Hand|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Helping Hand|[of] p2a: Pelipper
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Golisopod|Leech Life|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p1a: Excadrill|High Horsepower|p2b: Golisopod
+|-damage|p2b: Golisopod|35/182
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Pelipper|156/166|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798183830
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Pelipper|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|move|p2a: Pelipper|Helping Hand|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Helping Hand|[of] p2a: Pelipper
+|move|p2b: Golisopod|Leech Life|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|61/100
+|-heal|p2b: Golisopod|72/182|[from] drain|[of] p1b: Staraptor
+|move|p1a: Excadrill|Rock Slide|p2a: Pelipper|[spread] p2a,p2b
+|-supereffective|p2a: Pelipper|1
+|-damage|p2a: Pelipper|88/166
+|-damage|p2b: Golisopod|48/182
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Pelipper|78/166|[from] Sandstorm
+|-damage|p1b: Staraptor|55/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798183840
+|move|p2b: Golisopod|Iron Head|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|68/100
+|move|p2a: Pelipper|Hurricane|p1b: Staraptor|[miss]
+|-miss|p2a: Pelipper|p1b: Staraptor
+|move|p1b: Staraptor|Brave Bird|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|-damage|p1b: Staraptor|47/100|[from] Recoil
+|cant|p1a: Excadrill|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Pelipper|68/166|[from] Sandstorm
+|-damage|p1b: Staraptor|41/100|[from] Sandstorm
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798183844
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798183853
+|move|p2b: Basculegion|Aqua Jet|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|62/195
+|-damage|p1b: Staraptor|17/100|[from] Recoil
+|move|p2a: Pelipper|Hurricane|p1b: Staraptor|[miss]
+|-miss|p2a: Pelipper|p1b: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Staraptor|12/100|[from] Sandstorm
+|-damage|p2b: Basculegion|50/195|[from] Sandstorm
+|-damage|p2a: Pelipper|58/166|[from] Sandstorm
+|upkeep
+|
+|t:|1798183853
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|turn|7
+|
+|t:|1798183863
+|switch|p2a: Farigiraf|Farigiraf, L50, F|179/224
+|move|p2b: Basculegion|Aqua Jet|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Tyranitar|Knock Off|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|-enditem|p2b: Basculegion|Choice Band|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Basculegion
+|
+|-weather|none
+|upkeep
+|
+|t:|1798183863
+|switch|p2b: Pelipper|Pelipper, L50, M|58/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|8
+|
+|t:|1798183870
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Tyranitar|Knock Off|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|-enditem|p2b: Pelipper|Damp Rock|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Pelipper
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|165/224|[from] Sandstorm
+|upkeep
+|turn|9
+|
+|t:|1798183873
+|move|p1a: Tyranitar|Knock Off|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2a: Farigiraf
+|
+|win|Opponent

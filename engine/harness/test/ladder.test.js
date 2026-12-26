@@ -8,7 +8,7 @@ const {WebSocketServer} = require('ws');
 const {SD_DIR, FORMAT, Teams} = require('../lib/sd');
 const {BattleStream, getPlayerStreams} = require(path.join(SD_DIR, 'dist', 'sim'));
 const {LadderClient, liveGuard, isLocal} = require('../ladder');
-const {randomChoice} = require('../lib/choices');
+const {randomChoice, hiddenRejection} = require('../lib/choices');
 const {loadTeams} = require('../lib/teams');
 const {rng} = require('../lib/stats');
 const P = require('../players');
@@ -55,7 +55,10 @@ class FakeServer {
     } else if (body.startsWith('/utm ')) {
       c.team = body.slice(5);
     } else if (body.startsWith('/search ')) {
-      this.startBattle(c);
+      this.format = body.slice(8);
+      if (/bo3$/.test(this.format)) this.startMatch(c); else this.startBattle(c);
+    } else if (this.match && room === this.match.id && body === '/confirmready') {
+      this.nextGame(this.match);
     } else if (room && this.rooms.has(room)) {
       const r = this.rooms.get(room);
       if ((m = /^\/choose (.*)\|(\d+)$/.exec(body))) r.ps[r.clientSide].write(m[1]);
@@ -75,24 +78,42 @@ class FakeServer {
       r.ps.omniscient.write('>show-openteamsheets');
     }
   }
-  startBattle(c) {
-    const id = `battle-${FORMAT}-${++this.n}`;
-    const clientSide = this.n % 2 ? 'p1' : 'p2';
+  /** A best of three as server/room-battle-bestof.ts runs it: a room for the match, a battle room a game. */
+  startMatch(c) {
+    const m = this.match = {id: `game-bestof3-${this.format}-${++this.n}`, c, side: this.n % 2 ? 'p1' : 'p2', games: 0, wins: {}};
+    m.send = lines => { if (c.ws.readyState === 1) c.ws.send(`>${m.id}\n${lines.join('\n')}`); };
+    m.over = name => {
+      m.wins[name] = (m.wins[name] || 0) + 1;
+      m.send([`|html|${name} won game ${m.games}!`]);
+      if (m.wins[name] === 2) m.send([`|win|${name}`]);
+      else m.send([`|c|~|/uhtml controls,<button class="button notifying" name="send" value="/msgroom ${m.id},/confirmready">I'm ready!</button>`]);
+    };
+    if (!this.opts.battleFirst) m.send(['|init|game', '|title|a match']);
+    this.nextGame(m);
+    if (this.opts.battleFirst) setTimeout(() => m.send(['|init|game', '|title|a match']), 60);
+  }
+  nextGame(m) { m.games++; this.startBattle(m.c, m); }
+  startBattle(c, match = null) {
+    const formatid = match || /random/.test(this.format) ? this.format : FORMAT;
+    const id = `battle-${formatid}-${++this.n}`;
+    const clientSide = match ? match.side : this.n % 2 ? 'p1' : 'p2';
     const botSide = clientSide === 'p1' ? 'p2' : 'p1';
     const stream = new BattleStream();
     const ps = getPlayerStreams(stream);
     const r = {id, stream, ps, clientSide, clientName: c.name, botOts: this.opts.botOts, first: true, held: [],
       timer: null, rqid: 0};
     r.send = lines => {
-      const head = r.first ? ['|init|battle', `|title|${c.name} vs. Bot`, '|j|☆' + c.name] : [];
+      const head = r.first ? ['|init|battle', `|title|${c.name} vs. Bot`, '|j|☆' + c.name,
+        ...(match ? [`|uhtml|bestof|<h2><strong>Game ${match.games}</strong> of <a href="/${match.id}">a best-of-3</a></h2>`] : [])] : [];
       r.first = false;
       if (c.ws.readyState === 1) c.ws.send(`>${id}\n` + [...head, ...lines].join('\n'));
     };
     this.rooms.set(id, r);
-    const botTeam = Teams.pack(this.opts.botTeam || teams[5].sets);
+    if (c.team === 'null') c.team = null;
+    const botTeam = /random/.test(formatid) ? null : Teams.pack(this.opts.botTeam || teams[5].sets);
     const names = {[clientSide]: c.name, [botSide]: 'Bot'};
     const seed = [this.n, 2, 3, 4];
-    ps.omniscient.write(`>start ${JSON.stringify({formatid: FORMAT, seed})}\n` +
+    ps.omniscient.write(`>start ${JSON.stringify({formatid, seed})}\n` +
       `>player p1 ${JSON.stringify({name: names.p1, team: clientSide === 'p1' ? c.team : botTeam})}\n` +
       `>player p2 ${JSON.stringify({name: names.p2, team: clientSide === 'p2' ? c.team : botTeam})}`);
     (async () => {
@@ -104,6 +125,8 @@ class FakeServer {
           req.rqid = ++r.rqid;
           return '|request|' + JSON.stringify(req);
         });
+        const won = match && lines.map(l => /^\|win\|(.*)/.exec(l)).find(Boolean);
+        if (won) setTimeout(() => match.over(won[1]), 30);
         const isRequest = lines[0].startsWith('|request|') || lines[0].startsWith('|error|');
         if (!this.opts.requestFirst) { r.send(lines); continue; }
         // hold the log until the request that follows it has gone out
@@ -169,7 +192,7 @@ test('plays ladder games with open team sheets, log before request', async () =>
     const sheets = [];
     const heur = P.makePlayer('heuristic');
     const player = {name: 'spy', choose(req, ctx) {
-      if (req.teamPreview) sheets.push(ctx.oppSheet.length);
+      if (req.teamPreview) sheets.push(ctx.oppSheet.filter(s => s.nature).length);   // Champions' sheets show natures
       assert.strictEqual(ctx.battle, null);
       return heur.choose(req, ctx);
     }};
@@ -282,7 +305,95 @@ test('a rejoined game keeps the team, arm and spec it was dealt, and leaves the 
   const n = b.game('battle-2');
   assert.deepStrictEqual([n.team.name, n.arm, n.rejoined, b.searching], ['Sun', 'minimax', false, false]);
   // a room nothing is known about, with no search open: no labels rather than wrong ones
+  b.searchEnd -= 20000;
   const u = b.game('battle-3');
   assert.deepStrictEqual([u.team, u.arm, u.rejoined], [null, null, true]);
   fs.rmSync(dir, {recursive: true});
+});
+
+test('an answer the server already has is not sent again; a refused one is', async () => {
+  const kicked = [];
+  const c = Object.assign(Object.create(LadderClient.prototype), {log() {}, kick(g) { kicked.push(g.room); }});
+  const game = room => ({room, errors: [], attempts: 0, timers: {}, pending: null, busy: false, ended: false, last: {req: {rqid: 5}}});
+  const refuse = async msg => { const g = game(msg); c.onError(g, msg); await new Promise(r => setTimeout(r, 400)); return g; };
+  for (const msg of ["[Invalid choice] There's nothing to choose", '[Invalid choice] Sorry, too late to make a different move; the next turn has already started']) {
+    const g = await refuse(msg);
+    assert.strictEqual(g.pending, null); assert.strictEqual(g.attempts, 0); assert.deepStrictEqual(g.errors, [msg]);
+  }
+  assert.deepStrictEqual(kicked, []);
+  const bad = "[Invalid choice] Can't move: Kingambit's Protect is disabled";
+  assert.strictEqual((await refuse(bad)).pending.rqid, 5); assert.deepStrictEqual(kicked, [bad]);
+});
+
+test('best of three: whole matches, sheets always open, one deal a match, other formats left alone', async () => {
+  const fs = require('fs');
+  const format = FORMAT + 'bo3';
+  for (const battleFirst of [false, true]) {   // the match's room may open after its first battle's
+    const dir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'bo3-'));
+    const srv = new FakeServer({battleFirst, requestFirst: battleFirst});
+    const url = await srv.start();
+    try {
+      const sheets = [];
+      const heur = P.makePlayer('heuristic');
+      const player = {name: 'spy', choose(req, ctx) {
+        if (req.teamPreview) sheets.push(ctx.oppSheet.filter(s => s.nature).length);
+        return heur.choose(req, ctx);
+      }};
+      const c = client(url, {player, format, games: 2, logDir: path.join(dir, 'logs'), settle: 5000});
+      c.onFrame && c.onFrame(`>battle-${FORMAT}-999\n|init|battle`);
+      assert.ok(!c.games.size && c.ours(`battle-${format}-1`) && c.ours(`game-bestof3-${format}-1`) && !c.ours(`battle-${FORMAT}-1`));
+      const games = await c.run();
+      assert.strictEqual(c.setResults.length, 2);
+      assert.strictEqual(srv.received.filter(m => m.includes('|/search ')).length, 2);
+      assert.strictEqual(srv.received.filter(m => m.endsWith('|/confirmready')).length, games.length - 2);
+      assert.ok(games.length >= 4 && games.length <= 6 && games.every(g => g.ots && !g.errors.length), JSON.stringify(games));
+      assert.deepStrictEqual(sheets, games.map(() => 6));
+      for (const m of c.setResults) {
+        const mine = games.filter(g => g.match === m.room), wins = mine.filter(g => g.result === 'win').length;
+        assert.deepStrictEqual(mine.map(g => g.game), mine.map((_, i) => i + 1));
+        assert.strictEqual(m.result, wins === 2 ? 'win' : 'loss');
+        const saved = JSON.parse(fs.readFileSync(path.join(dir, 'logs', m.room + '.json'), 'utf8'));
+        assert.deepStrictEqual([saved.wins, saved.losses, saved.games.length], [wins, mine.length - wins, mine.length]);
+      }
+    } finally {
+      await srv.stop();
+      fs.rmSync(dir, {recursive: true, force: true});
+    }
+  }
+});
+
+test('random format: no team, no preview, the engine\'s state from what the request and the log show', async () => {
+  for (const requestFirst of [false, true]) {
+    const srv = new FakeServer({requestFirst});
+    const url = await srv.start();
+    try {
+      const states = [];
+      const {StateBuilder} = require('../state');
+      // random choices: a player that loses Pokemon, so that switches are asked for
+      const r = rng(7);
+      let switches = 0;
+      const player = {name: 'spy', choose(req, ctx) {
+        if (req.forceSwitch) switches++;
+        ctx.memo.spy ||= new StateBuilder(ctx, 'cts');
+        states.push(ctx.memo.spy.build(req));
+        return randomChoice(req, r);
+      }};
+      const c = client(url, {player, team: [], games: 2, settle: 2000, format: 'gen9championsrandomdoublesbattle'});
+      const res = await c.run();
+      assert.strictEqual(res.length, 2);
+      assert.deepStrictEqual(res.flatMap(r => r.errors).filter(e => !hiddenRejection(e)), []);
+      assert.ok(srv.received.some(m => m.endsWith('/utm null')));
+      assert.ok(states.length > 5);
+      // a forced switch is answered on its log, not on the settle timer (without a preview the first turn tells the order)
+      assert.ok(switches > 0);
+      assert.deepStrictEqual(c.logs.filter(x => /answering without the log/.test(x)), []);
+      for (const s of states) {
+        assert.strictEqual(s.teamSize, 6);
+        assert.strictEqual(s.sides[s.side].pokemon.length, 6);
+        assert.strictEqual(s.sides[1 - s.side].pokemon.length + (s.sides[1 - s.side].unseen || [[]])[0].length, 6);
+      }
+    } finally {
+      await srv.stop();
+    }
+  }
 });

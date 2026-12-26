@@ -1,0 +1,164 @@
+|t:|1798174051
+|gametype|doubles
+|player|p1|Opponent|1|1828
+|player|p2|Stockvishy|266|1706
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798174059
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2b: Torkoal|Torkoal, L50, F|177/177
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Arcanine|atk|1
+|-unboost|p1b: Raichu|atk|1
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|1
+|
+|t:|1798174062
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Torkoal
+|-damage|p2b: Torkoal|23/177
+|-status|p2b: Torkoal|par
+|move|p1a: Arcanine|Head Smash|p2b: Torkoal|[miss]
+|-miss|p1a: Arcanine|p2b: Torkoal
+|move|p2b: Torkoal|Eruption|p1b: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|2
+|-damage|p1a: Arcanine|96/100
+|-damage|p1b: Raichu|85/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798174064
+|move|p1b: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1a: Arcanine|Flare Blitz|p2b: Torkoal
+|-resisted|p2b: Torkoal|1
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798174066
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798174068
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|8/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Sneasler|Close Combat|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798174069
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1798174071
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Gholdengo|Shadow Ball|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798174073
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|move|p1b: Raichu|Focus Blast|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|91/155
+|move|p2a: Sneasler|Poison Jab|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|none
+|upkeep
+|
+|t:|1798174073
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|turn|6
+|
+|t:|1798174075
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p1a: Milotic|Hypnosis|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798174078
+|move|p2a: Sneasler|Poison Jab|p1a: Milotic
+|-damage|p1a: Milotic|62/100
+|-status|p1a: Milotic|psn
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p1a: Milotic|Hypnosis|p2a: Sneasler
+|-status|p2a: Sneasler|slp|[from] move: Hypnosis
+|
+|-damage|p1a: Milotic|50/100y psn|[from] psn
+|upkeep
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|74/100 psn|[from] item: Sitrus Berry
+|turn|8
+|
+|t:|1798174081
+|cant|p2a: Sneasler|slp
+|move|p1b: Gholdengo|Make It Rain|p2a: Sneasler
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Sneasler
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|win|Opponent

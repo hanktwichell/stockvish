@@ -1,6 +1,6 @@
 #!/bin/bash
 # setup.sh W NAME=COMMIT... (e.g. /tmp/w v16=14e7b1faf6cc... t14=2f1f2624...): everything a match under ladder conditions needs, in W:
-# a worktree of each version with its engine built (names starting with t: Tyranitar's program), Pokémon Showdown at the version
+# a worktree of each version with its engine built (names starting with t: Tyranitar's program, with s: Salamence's), Pokémon Showdown at the version
 # all matches used, and the file of real teams without our own 15. Run it again if a step failed; done steps are skipped.
 set -e; cd "$(dirname "$0")"; here=$PWD; W=$1; shift; mkdir -p "$W/book" "$W/sd"
 sd=$W/sd/pokemon-showdown; SD=6b6a5c7b17d1d401c508083951078cb94c6a60ee
@@ -15,8 +15,10 @@ for v in "$@"; do
   [ -d "$W/$n" ] || git worktree add -q --detach "$W/$n" "$c"
   (cd "$W/$n/engine/harness" && npm ci --silent >/dev/null)
   if [ "${n:0:1}" = t ]; then cargo build -q --release --manifest-path "$W/$n/tyranitar/ladder/Cargo.toml"
+  elif [ "${n:0:1}" = s ]; then RUSTFLAGS="-C target-cpu=native" cargo build -q --release --manifest-path "$W/$n/salamence/Cargo.toml"   # built for this machine's processor, as its docs ask
   else (cd "$W/$n/engine" && cargo build -q --release); first=${first:-$n}; fi
+  any=${any:-$n}
 done
-(cd "$W/$first/engine" && SHOWDOWN_DIR=$sd node tools/held_book.js "$here/results/teams.txt" "$W/book/book.json")
+(cd "$W/${first:-$any}/engine" && SHOWDOWN_DIR=$sd node tools/held_book.js "$here/results/teams.txt" "$W/book/book.json")
 echo "f96b90e93154e84b85842cfc282e4ac9c28a0ea5cabfdb1397f9bf851f0d752e  $W/book/book.json" | sha256sum -c -
 echo "ready: $W"

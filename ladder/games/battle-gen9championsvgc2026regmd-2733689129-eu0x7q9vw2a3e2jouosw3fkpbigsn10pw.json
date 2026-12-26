@@ -1,0 +1,181 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733689129-eu0x7q9vw2a3e2jouosw3fkpbigsn10pw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T05:42:39.000Z",
+ "version": "1.5",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff (Kingambit)",
+  "ratingBefore": 1604,
+  "ratingAfter": 1621,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "leads": [
+   "Rillaboom",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "High Horsepower"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Rock Slide"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1544,
+  "preview": [
+   "Raichu",
+   "Primarina",
+   "Kingambit",
+   "Talonflame",
+   "Garchomp",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Talonflame"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Talonflame",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=lookahead:te=5:op:hb:tp",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3412",
+   "engine": true,
+   "info": [
+    "playouts 9112 value 0.727",
+    "oppbring {\"mons\":[{\"name\":\"Raichu\",\"lead\":0.487,\"bring\":0.902},{\"name\":\"Primarina\",\"lead\":0.191,\"bring\":0.495},{\"name\":\"Kingambit\",\"lead\":0.262,\"bring\":0.661},{\"name\":\"Talonflame\",\"lead\":0.607,\"bring\":0.773},{\"name\":\"Garchomp\",\"lead\":0.224,\"bring\":0.633},{\"name\":\"Rillaboom\",\"lead\":0.228,\"bring\":0.536}],\"leads\":[{\"lead\":[\"Raichu\",\"Talonflame\"],\"p\":0.206},{\"lead\":[\"Talonflame\",\"Garchomp\"],\"p\":0.138},{\"lead\":[\"Kingambit\",\"Talonflame\"],\"p\":0.107},{\"lead\":[\"Raichu\",\"Kingambit\"],\"p\":0.101},{\"lead\":[\"Primarina\",\"Talonflame\"],\"p\":0.088}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3412",
+     "p": 0.636
+    },
+    {
+     "choice": "team 1236",
+     "p": 0.275
+    },
+    {
+     "choice": "team 3425",
+     "p": 0.069
+    },
+    {
+     "choice": "team 1534",
+     "p": 0.018
+    }
+   ],
+   "memory": 3
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4 1, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 66763 rows 68 cols 79 dets 4 value 0.871 time 2027 human 0.837"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, move 1 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4 1, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.930",
+    "sims 82020 rows 54 cols 46 dets 4 value 0.873 time 2013 human 0.837"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, move 3",
+     "p": 0.998
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

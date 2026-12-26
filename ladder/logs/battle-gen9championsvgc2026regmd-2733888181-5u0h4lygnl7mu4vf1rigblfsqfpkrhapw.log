@@ -1,0 +1,127 @@
+|t:|1798132522
+|gametype|doubles
+|player|p1|Stockvishy|266|1692
+|player|p2|Opponent|miku-ground|1677
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798132574
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798132606
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Regidrago|Draco Meteor|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Charizard|Heat Wave|p1a: Ninetales|[spread] 
+|-activate|p1a: Ninetales|move: Protect
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798132630
+|move|p2b: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Raichu
+|move|p1a: Ninetales|Freeze-Dry|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|25/100
+|move|p2a: Charizard|Scorching Sands|p1a: Ninetales
+|-damage|p1a: Ninetales|95/150
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798132632
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1798132660
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit|[spread] p2a
+|-miss|p1a: Ninetales|p2b: Kingambit
+|-damage|p2a: Charizard|61/100
+|move|p2a: Charizard|Scorching Sands|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-status|p1b: Glimmora|brn
+|move|p1b: Glimmora|Power Gem|p2a: Charizard
+|-supereffective|p2a: Charizard|2
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Glimmora|0 fnt|[from] brn
+|faint|p1b: Glimmora
+|upkeep
+|
+|t:|1798132664
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798132685
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798132704
+|move|p1b: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|3/100
+|move|p1a: Ninetales|Encore|p2a: Basculegion
+|-start|p2a: Basculegion|Encore
+|move|p2a: Basculegion|Last Respects|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent

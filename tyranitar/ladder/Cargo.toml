@@ -1,9 +1,9 @@
 [package]
 name = "tyranitar-ladder"
-version = "1.6.0"
+version = "1.10.0"
 edition = "2021"
 description = "Tyranitar behind the first engine's command protocol, for the Showdown harness"
-license = "MIT"
+license = "AGPL-3.0-only"
 
 [[bin]]
 name = "tyranitar-engine"
@@ -30,6 +30,10 @@ name = "judged"
 path = "src/judged.rs"
 
 [[bin]]
+name = "slips"
+path = "src/slips.rs"
+
+[[bin]]
 name = "climb"
 path = "src/climb.rs"
 
@@ -42,3 +46,7 @@ serde_json = "1"
 opt-level = 3
 lto = "thin"
 debug = 1
+
+[[bin]]
+name = "asked"
+path = "src/asked.rs"

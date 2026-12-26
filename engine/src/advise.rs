@@ -4,7 +4,7 @@
 use crate::position::{determinizations, from_json, team_choice_string};
 use crate::rng::Xoshiro;
 use crate::search::preview::preview_search;
-use crate::search::{search_multi, SearchParams};
+use crate::search::{search_multi_with, SearchParams};
 use crate::state::RequestKind;
 use serde_json::{json, Value};
 
@@ -12,6 +12,8 @@ use serde_json::{json, Value};
 /// values: [[choice, win]...] (the `top` best by their value against the opponent's predicted play), value,
 /// p1_win, sims, dets}`; team preview: `{choice, policy, value, p1_win, playouts}`. The choice is the likeliest of
 /// the search's mix (`pick=max`, the stronger way to play: docs/ENGINE.md); `p1_win` is player 1's win chance.
+/// With `plays` in the state (choice strings), those of them that are legal are searched too, even where the candidates leave them
+/// out (such as not Mega Evolving), and are in `values` even below `top`.
 pub fn best(state: &Value, ms: u64, threads: usize, seed: u64, top: usize, human: f32) -> Value {
     let pos = match from_json(state) {
         Ok(p) => p,
@@ -41,7 +43,7 @@ pub fn best(state: &Value, ms: u64, threads: usize, seed: u64, top: usize, human
         return json!({"choice": c, "policy": [[c, 1.0]], "values": [], "forced": true});
     }
     let cts = state.get("cts").and_then(|x| x.as_bool()).unwrap_or(false);
-    let dets = if cts { 4 } else { 2 };
+    let dets = crate::position::guesses_wanted(b, if cts { 4 } else { 2 });
     let mut boards = vec![*b];
     if dets > 1 {
         if let Ok(ps) = determinizations(state, dets, rng.next_u64()) {
@@ -49,7 +51,10 @@ pub fn best(state: &Value, ms: u64, threads: usize, seed: u64, top: usize, human
         }
     }
     let params = SearchParams { time_ms: ms, deep: 0.5, threads, max_sims: 0, seed: rng.next_u64(), rollout: 0, tree_depth: 0, human };
-    let r = search_multi(&boards, side, &params);
+    // plays the caller wants valued though the search would leave them out (`plays`)
+    let wanted: Vec<&str> = state.get("plays").and_then(|x| x.as_array()).map_or(vec![], |a| a.iter().filter_map(|x| x.as_str()).collect());
+    let extra: Vec<_> = legal.iter().filter(|c| !wanted.is_empty() && wanted.contains(&b.choice_string(side, c).as_str())).copied().collect();
+    let r = search_multi_with(&boards, side, &params, &extra);
     let mut order: Vec<usize> = (0..r.choices.len()).collect();
     order.sort_by(|&a, &c| r.policy[c].partial_cmp(&r.policy[a]).unwrap());
     let policy: Vec<Value> = order
@@ -60,7 +65,7 @@ pub fn best(state: &Value, ms: u64, threads: usize, seed: u64, top: usize, human
     let mut vorder: Vec<usize> = (0..r.row_values.len().min(r.choices.len())).collect();
     vorder.sort_by(|&a, &c| r.row_values[c].partial_cmp(&r.row_values[a]).unwrap());
     let values: Vec<Value> =
-        vorder.iter().take(top).map(|&i| json!([b.choice_string(side, &r.choices[i]), round(r.row_values[i])])).collect();
+        vorder.iter().enumerate().filter(|(k, &i)| *k < top || extra.contains(&r.choices[i])).map(|(_, &i)| json!([b.choice_string(side, &r.choices[i]), round(r.row_values[i])])).collect();
     json!({"choice": b.choice_string(side, &r.best()), "policy": policy, "values": values, "value": round(r.value),
         "p1_win": round(to_p1(r.value)), "sims": r.sims, "dets": boards.len()})
 }

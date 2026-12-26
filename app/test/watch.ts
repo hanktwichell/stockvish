@@ -4,14 +4,14 @@
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { Battle, toID, type PokemonSet } from '../src/ps.ts';
+import { Battle, toID } from '../src/ps.ts';
 import { loadUsage } from '../src/data/usage.ts';
 import { SetFactory, importTeam, exportTeam, makeRng } from '../src/data/sets.ts';
 import { readHp, readCondition, watch, teamFrom, type Reading, type WatchAnswer } from '../src/engine/watch.ts';
 import { policyChoice } from '../src/engine/policy.ts';
 import { positionLog } from '../src/engine/position-log.ts';
 import { handleApi } from '../src/api.ts';
-import NAMES from '../src/data/names.json' with { type: 'json' };
+import { screen } from './battle-screen.ts';
 
 const format = 'gen9championsvgc2026regmc', factory = new SetFactory(format, await loadUsage(format)), dex = factory.dex;
 const file = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
@@ -30,35 +30,7 @@ assert.deepEqual(readCondition({ zone: 'right', text: 'ひか り の か べ �
 assert.equal(readCondition({ zone: 'field', text: 'SHOW STARTS', count: '15' }), null);
 
 // ---- whole games ----
-const names = NAMES as unknown as { langs: string[]; species: Record<string, string[]> };
 const mine = importTeam(file('team-mine.txt')), opp = importTeam(file('team-opp.txt'));
-const nameOf = (species: string, lang: number) => { const n = names.species[String(dex.species.get(species).num)]; return n[lang] || n[0]; };
-const TIMERS: Record<string, [string, number]> = { tailwind: ['Tailwind', 4], reflect: ['Reflect', 5], lightscreen: ['Light Screen', 5], auroraveil: ['Aurora Veil', 5] };
-const WEATHER: Record<string, string> = { raindance: 'Rain', sunnyday: 'Harsh Sunlight', sandstorm: 'Sandstorm', snowscape: 'Snow' };
-
-/** The spectator's screen of a battle at a moment of choice. `order`: whose icon is where. */
-function screen(battle: any, all: PokemonSet[][], order: number[][], lang: number, flipped: boolean): Reading {
-  const sides = flipped ? [1, 0] : [0, 1], pct = (p: any) => Math.max(1, Math.ceil(p.hp / p.maxhp * 100));
-  const base = (p: any) => dex.species.get(p.set.species).name;
-  return {
-    view: 'spectator',
-    slots: sides.flatMap(s => [0, 1].map(k => {
-      const p = battle.sides[s].active[k];
-      return p && !p.fainted && p.hp > 0 ? { name: nameOf(base(p), lang), number: String(pct(p)), bar: p.hp / p.maxhp * 0.98, status: p.status === 'tox' ? 'psn' : p.status || '' } : null;
-    })),
-    icons: sides.map(s => order[s].map(i => {
-      const p = battle.sides[s].pokemon.find((q: any) => base(q) === all[s][i].species);
-      const active = !!p && !p.fainted && battle.sides[s].active.includes(p), seen = !!p && (p.previouslySwitchedIn > 0 || p.fainted);
-      return { active, fainted: !!p?.fainted, hp: seen ? p.hp / p.maxhp : null, status: seen && !p.fainted ? (p.status === 'tox' ? 'psn' : p.status || '') : '' };
-    })),
-    conditions: [
-      ...(WEATHER[battle.field.weather] ? [{ zone: 'field', text: WEATHER[battle.field.weather], count: `${battle.field.weatherState.duration}/5` }] : []),
-      ...(battle.field.terrain ? [{ zone: 'field', text: dex.moves.get(battle.field.terrain).name, count: `${battle.field.terrainState.duration}/5` }] : []),
-      ...sides.flatMap((s, k) => Object.entries(battle.sides[s].sideConditions).filter(([id]) => TIMERS[id]).map(([id, c]: any) => ({ zone: k ? 'right' : 'left', text: TIMERS[id][0], count: `${c.duration}/${TIMERS[id][1]}` }))),
-    ],
-  };
-}
-
 let turns = 0, megas = 0, megaRight = 0, atk = 0, atkRight = 0, out = 0, outRight = 0;
 const SCRIPT = ['eng', 'eng', 'eng', 'eng', 'eng', 'eng', 'jpn', 'kor'];
 for (let g = 0; g < 24; g++) {

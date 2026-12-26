@@ -1,0 +1,124 @@
+|t:|1798185446
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1776
+|player|p2|Opponent|2|1735
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798185453
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798185460
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|42/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798185466
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|move|p1a: Arcanine|Extreme Speed|p2b: Garchomp
+|-damage|p2b: Garchomp|73/100
+|-damage|p1a: Arcanine|177/202|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p2a: Whimsicott|Encore|p1a: Arcanine
+|-start|p1a: Arcanine|Encore
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|48/100
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798185471
+|move|p1a: Arcanine|Extreme Speed|p2b: Garchomp
+|-damage|p2b: Garchomp|45/100
+|-damage|p1a: Arcanine|152/202|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Kingambit|Sucker Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Kingambit|142/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|-damage|p1b: Kingambit|122/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798185472
+|switch|p2b: Sneasler|Sneasler, L50, F|42/100
+|turn|4
+|
+|t:|1798185478
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p1a: Arcanine|Extreme Speed|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|27/100
+|-damage|p1b: Kingambit|102/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798185479
+|switch|p2b: Whimsicott|Whimsicott, L50, M|48/100
+|turn|5
+|
+|t:|1798185485
+|move|p1a: Arcanine|Extreme Speed|p2b: Whimsicott
+|-damage|p2b: Whimsicott|5/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1b: Kingambit|82/207|[from] item: Life Orb
+|move|p2b: Whimsicott|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|13/207
+|
+|-end|p1a: Arcanine|Encore
+|upkeep
+|turn|6
+|
+|t:|1798185491
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2b: Whimsicott|atk|1
+|move|p2b: Whimsicott|Moonblast|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|14/172
+|move|p1a: Arcanine|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|win|StockvishSalamence

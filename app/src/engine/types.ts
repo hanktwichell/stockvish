@@ -21,6 +21,8 @@ export interface MonBoard {
   /** Your side: in the 4 brought. Opponent: known to be brought (true), known not (false), unknown (undefined). */
   brought?: boolean;
   itemConsumed?: boolean;
+  /** Has used Revival Blessing (it has 1 PP, so it's gone for the game). */
+  revivalUsed?: boolean;
   /** Already Mega Evolved. */
   mega?: boolean;
   /** Already Terastallized. */
@@ -32,6 +34,10 @@ export interface MonBoard {
   /** Taunt: true (3 turns) or the number of turns left. */
   taunted?: boolean | number;
   confused?: boolean;
+  /** The last move it used since it came in, when known (what Encore and Disable hit). */
+  lastMove?: string;
+  /** Turns it has slept through so far. */
+  slept?: number;
   /** Choice-locked into this move. */
   lockedMove?: string;
   /** Encored into a move for this many more turns (including this one). */
@@ -81,4 +87,6 @@ export interface Board {
   mine: SideBoard;
   opp: SideBoard;
   field: FieldBoard;
+  /** A logged game's own lines up to this decision, player 1 being you: says more than the board can. */
+  log?: string;
 }

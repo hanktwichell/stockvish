@@ -1,0 +1,210 @@
+|t:|1798162597
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1653
+|player|p2|Opponent|1|1648
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798162605
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|switch|p1b: Gengar|Gengar, L50, M|135/135
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Annihilape|Annihilape, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|1
+|
+|t:|1798162607
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Annihilape|Drain Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|155/275
+|
+|upkeep
+|turn|2
+|
+|t:|1798162611
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Annihilape|Rage Fist|p1b: Sneasler
+|-damage|p1b: Sneasler|132/187
+|
+|upkeep
+|turn|3
+|
+|t:|1798162613
+|move|p1b: Sneasler|Fake Out|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|96/100
+|move|p2b: Annihilape|Drain Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|28/275
+|move|p1a: Regidrago|Draco Meteor|p2b: Annihilape
+|-damage|p2b: Annihilape|29/100
+|-unboost|p1a: Regidrago|spa|2
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|54/100|[from] item: Sitrus Berry
+|-damage|p1a: Regidrago|1/275|[from] item: Life Orb
+|cant|p2a: Golisopod|flinch
+|
+|upkeep
+|turn|4
+|
+|t:|1798162615
+|move|p1b: Sneasler|Close Combat|p2a: Golisopod
+|-damage|p2a: Golisopod|64/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Annihilape|Drain Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-heal|p2b: Annihilape|54/100|[from] drain|[of] p1a: Regidrago
+|faint|p1a: Regidrago
+|move|p2a: Golisopod|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|48/187
+|
+|upkeep
+|
+|t:|1798162616
+|switch|p1a: Gengar|Gengar-Mega, L50, M|135/135
+|turn|5
+|
+|t:|1798162618
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2b: Annihilape|Rage Fist|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p2a: Golisopod|Iron Head|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798162620
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|move|p1a: Gengar|Shadow Ball|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|move|p2a: Golisopod|Iron Head|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|142/172
+|
+|upkeep
+|
+|t:|1798162620
+|switch|p2b: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|7
+|
+|t:|1798162623
+|move|p1b: Incineroar|Fake Out|p2b: Politoed
+|-damage|p2b: Politoed|82/100
+|cant|p2b: Politoed|flinch
+|move|p1a: Gengar|Shadow Ball|p2b: Politoed
+|-damage|p2b: Politoed|24/100
+|move|p2a: Golisopod|Iron Head|p1a: Gengar
+|-damage|p1a: Gengar|59/135
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798162625
+|switch|p1b: Sneasler|Sneasler, L50, F|48/187
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Politoed|Muddy Water|p1b: Sneasler|[spread] p1b
+|-activate|p1a: Gengar|move: Protect
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798162625
+|switch|p1b: Incineroar|Incineroar, L50, M|142/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Politoed|atk|1
+|turn|9
+|
+|t:|1798162628
+|move|p1a: Gengar|Protect||[still]
+|-fail|p1a: Gengar
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Politoed|Muddy Water|p1a: Gengar|[spread] p1b
+|-miss|p2b: Politoed|p1a: Gengar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798162630
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Politoed|Muddy Water|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798162632
+|move|p1a: Gengar|Protect||[still]
+|-fail|p1a: Gengar
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Politoed|Muddy Water|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|win|Opponent

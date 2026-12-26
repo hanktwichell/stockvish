@@ -17,6 +17,10 @@
 //        [--ots accept|reject|ignore] [--ots-wait SEC] [--logs DIR] [--settle MS] [--timer] [--name NAME]
 //        [--live] [-v]
 //
+// Best of three (--format gen9championsvgc2026regmdbo3): --games counts matches. Showdown opens a room for the match (game-bestof3-...)
+// and a battle room per game; a match keeps its team, style and player, and one is "in progress" until its room says who won.
+// One account can play two formats at once, each in its own process with its own --logs folder: a process touches only its format's rooms.
+//
 // The player sees what a Showdown client sees: ctx.battle is null, ctx.log() is the room's battle protocol, ctx.request
 // the request, ctx.team our sets, ctx.oppSheet the opponent's open team sheet if both players agreed to open team
 // sheets (|showteam|), else []. The heuristic and the engine player handle a missing sheet (closed team sheets).
@@ -24,6 +28,7 @@ const fs = require('fs');
 const path = require('path');
 const WebSocket = require('ws');
 const {Teams, FORMAT, toID} = require('./lib/sd');
+const {isRandom} = require('./random_sets');
 const {randomChoice, jointChoices} = require('./lib/choices');
 const {rng, hashSeed, wilson} = require('./lib/stats');
 
@@ -53,8 +58,11 @@ const NON_BATTLE = new Set(['c', 'c:', 'chat', 'j', 'J', 'join', 'l', 'L', 'leav
 
 function sheetFromPacked(packed) {
   return (Teams.unpack(packed) || []).map(s => ({species: s.species, item: s.item || '', ability: s.ability || '',
-    moves: [...s.moves], gender: s.gender || ''}));
+    moves: [...s.moves], gender: s.gender || '', nature: s.nature || ''}));
 }
+
+/** Names in a match's room are escaped as HTML. */
+const unesc = s => String(s).replace(/&(lt|gt|quot|apos|#39|#x2f|amp);/g, (m, k) => ({lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", '#x2f': '/', amp: '&'})[k]);
 
 class LadderClient {
   /**
@@ -68,15 +76,13 @@ class LadderClient {
     this.log = this.opts.log || (s => console.log(s));
     this.player = this.opts.player;
     this.games = new Map();
+    this.bestOf = /bo\d+$/.test(toID(this.opts.format));
+    this.sets = new Map();     // best of three: match room -> {room, team, arm, spec, games, byGame: {1: 'win', ...}}
     this.finished = new Set(); // rooms whose game is over (the server still sends a few lines after |win|)
     this.results = [];
+    this.setResults = [];
     this.statsLog = [];
     this.searching = false;
-    // what each open room was dealt (team, arm, player spec), kept beside the logs: after a dropped connection the games
-    // we rejoin are still theirs, not the latest search's
-    this.dealtFile = this.opts.logDir && this.opts.name ? path.join(this.opts.logDir, '..', `dealt-${toID(this.opts.name)}.json`) : null;
-    this.dealt = {};
-    if (this.dealtFile) try { this.dealt = JSON.parse(fs.readFileSync(this.dealtFile, 'utf8')); } catch {}
     this.loggedIn = false;
     this.closed = false;
   }
@@ -106,9 +112,29 @@ class LadderClient {
     this.ws.send(msg);
   }
 
+  /** Our search is over: another of our accounts may search now. */
+  endTurn() { clearInterval(this.turnWatch); if (this.turns) this.turns.drop(); }
+
+  /** Our search has ended (a game, or the server dropped it): the turn is kept for 2 s more, so that a second search the server may
+   *  have opened meanwhile shows up and is cancelled before another of our accounts searches. Then next(). */
+  release(tries = 0) {
+    if (this.searching) this.searchEnd = Date.now();
+    this.searching = false; clearInterval(this.turnWatch); clearInterval(this.searchWatch); clearTimeout(this.holdTimer);
+    if (!this.turns) { this.holdTimer = setTimeout(() => this.next(), 1000); return; }
+    this.holding = true;
+    this.holdTimer = setTimeout(() => {
+      if (this.closed) return;
+      if (this.open && tries < 5) { this.log('cancelling a search left open on the server'); this.send(`|/cancelsearch ${this.opts.format}`); this.release(tries + 1); return; }
+      this.open = false;
+      this.holding = false; this.endTurn(); this.next();
+    }, 2000);
+  }
+
   fail(e) {
     if (this.closed) return;
     this.closed = true;
+    // the account's other process keeps it online, and its search open: hold our turn until we are back and have cancelled it
+    if (this.turns && this.opts.utmLock && (this.searching || this.open)) { clearInterval(this.turnWatch); this.turns.hold(120000); } else this.endTurn();
     for (const g of this.games.values()) this.clearTimers(g);
     clearTimeout(this.challengeTimer);
     try { this.ws.close(); } catch {}
@@ -118,6 +144,7 @@ class LadderClient {
   async done() {
     if (this.closed || this.finishing) return;
     this.finishing = true;
+    this.endTurn();
     while (this.closing && this.closing.size) await new Promise(r => setTimeout(r, 250));   // games still being saved
     this.closed = true;
     clearTimeout(this.challengeTimer);
@@ -136,9 +163,16 @@ class LadderClient {
       lines = lines.slice(1);
     }
     if (this.opts.verbose) this.log(`<< ${room ? '>' + room + ' ' : ''}${lines.join('\\n').slice(0, 300)}`);
-    if (room.startsWith('battle-')) this.onBattleFrame(room, lines);
+    if (room.startsWith('battle-')) { if (this.ours(room)) this.onBattleFrame(room, lines); }
+    else if (room.startsWith('game-bestof')) { if (this.bestOf && this.ours(room)) this.onSetFrame(room, lines); }
     else for (const line of lines) this.onGlobal(line);
   }
+
+  /** Whether a room is a game (or match) of the format we play: the same account may be playing another one from another process. */
+  ours(room) { return room.replace(/^(battle|game-bestof\d+)-/, '').split('-')[0] === toID(this.opts.format); }
+
+  /** Games, or matches, in progress. */
+  busyCount() { return this.bestOf ? this.sets.size : this.games.size; }
 
   onGlobal(line) {
     const parts = line.split('|');
@@ -152,7 +186,11 @@ class LadderClient {
         this.loggedIn = true;
         this.userName = parts[2].trim();
         this.log(`logged in as ${this.userName} on ${this.opts.server}`);
-        this.next();
+        if (this.opts.mode === 'search' && this.opts.utmLock) {   // a search our last connection left open
+          this.send(`|/cancelsearch ${this.opts.format}`);
+          this.holding = true; clearTimeout(this.holdTimer);
+          this.holdTimer = setTimeout(() => { this.holding = false; if (!this.closed) { this.endTurn(); this.next(); } }, 1500);
+        } else this.next();
       }
       break;
     }
@@ -169,12 +207,32 @@ class LadderClient {
         this.log(`[${room}] replay: ${rep[0]}`);
         break;
       }
+      if (/already searching/i.test(msg)) break;   // the watchdog's repeat search
       this.log(`popup: ${msg.slice(0, 160)}`);
+      // the search was refused: give the turn back and wait a little
+      const limit = /limited to \d+ (games|battles)/.exec(msg);
+      if (limit && this.searching && !this.open) { this.notBefore = Date.now() + (limit[1] === 'games' ? 10000 : 30000); this.redeal(); this.release(); }
       if (/team was rejected|could not be validated|isn't a valid format|format .* not found/i.test(msg)) {
         this.fail(new Error(msg));
       } else if (/challenged less than \d+ seconds after/i.test(msg) && this.opts.mode === 'challenge') {
         this.lastChallenge = Date.now();
         this.next();
+      }
+      break;
+    }
+    case 'updatesearch': {
+      // the server dropped our search (no game started): search again, so we are always queued
+      let j = null;
+      try { j = JSON.parse(parts.slice(2).join('|')); } catch {}
+      if (j) this.open = (j.searching || []).includes(this.opts.format);   // what the server says, whatever we think
+      if (j) this.rooms = Object.keys(j.games || {}).length;   // of every format; a best of three counts twice (its own room and the game's)
+      if (!j || !this.searching || Date.now() - (this.searchAt || 0) < 3000) break;
+      const starting = Object.keys(j.games || {}).some(r => this.ours(r) && !this.games.has(r) && !this.sets.has(r) && !this.finished.has(r));
+      if (!(j.searching || []).includes(this.opts.format) && !starting) {
+        this.release();
+        this.redeal();
+        this.log(this.yielding ? 'letting our other account search' : 'search dropped by the server: searching again');
+        this.yielding = false;
       }
       break;
     }
@@ -218,33 +276,84 @@ class LadderClient {
     this.send(`|/trn ${name},0,${assertion}`);
   }
 
+  /** The team we searched with wasn't played: deal it again, unless its game is about to appear. */
+  redeal() { if (this.opts.combos && this.searchTeam) { this.searchTeam.left++; (this.deck ||= []).push(this.searchTeam); this.dropped = this.searchTeam; this.searchTeam = null; } }
+
+  /** The account's team is shared by its processes: hold a lock for 1.5 s around setting it and searching. */
+  lockTeam() {
+    const f = this.opts.utmLock;
+    try { if (Date.now() - fs.statSync(f).mtimeMs > 1500) fs.unlinkSync(f); } catch {}
+    try { fs.writeFileSync(f, String(process.pid), {flag: 'wx'}); return true; } catch { try { return fs.readFileSync(f, 'utf8') === String(process.pid); } catch { return false; } }
+  }
+
+  /** Our team for /utm; the random formats deal one, and take none (as Showdown's own client sends it). */
+  packedTeam() { return isRandom(this.opts.format) ? 'null' : Teams.pack(this.opts.team); }
+
   /** Starts the next game: a ladder search or a challenge; in accept mode waits for a challenge. */
   next() {
     if (this.closed) return;
-    if (this.results.length >= this.opts.games) { if (!this.games.size) this.done(); return; }
-    if (this.stopFile && fs.existsSync(this.stopFile)) { if (!this.games.size) this.done(); return; }
-    if (this.games.size >= this.opts.concurrent || this.searching) return;
-    if (this.results.length + this.games.size >= this.opts.games) return;
+    const played = this.bestOf ? this.setResults.length : this.results.length, busy = this.busyCount();
+    if (played >= this.opts.games) { if (!busy) this.done(); return; }
+    if (this.stopFile && fs.existsSync(this.stopFile)) { if (!busy) this.done(); return; }
+    if (busy >= this.opts.concurrent || this.searching || this.holding) return;
+    if (played + busy >= this.opts.games) return;
     const {mode, format} = this.opts;
     if (mode === 'search') {
+      // Showdown refuses a search from a player in more than 5 games (whatever the format)
+      const wait = Math.max((this.notBefore || 0) - Date.now(), this.turns && this.rooms > 5 ? 2000 : 0);
+      if (wait > 0) { clearTimeout(this.turnTimer); this.turnTimer = setTimeout(() => this.next(), wait); return; }
+      // --turn-file: our accounts search at the same time only while Showdown can't pair them with each other (turns.js)
+      if (this.turns && !this.turns.take()) { clearTimeout(this.turnTimer); this.turnTimer = setTimeout(() => this.next(), 1000); return; }
+      // --utm-lock: the account's other process may be about to search too, and the team is kept per account: one of them at a time
+      if (this.opts.utmLock && !this.lockTeam()) { clearTimeout(this.turnTimer); this.turnTimer = setTimeout(() => this.next(), 500); return; }
+      this.dropped = null;
       // --team-rotate: each search deals the next team from a shuffled deck of the file's teams
-      if (this.opts.teams && this.opts.teams.length) {
+      if (this.opts.combos) {
+        // --combos: rounds of every team × style pair that still has games left, each round in a new random order
+        if (!this.deck || !this.deck.length) {
+          this.deck = this.opts.combos.filter(c => c.left > 0);
+          for (let i = this.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [this.deck[i], this.deck[j]] = [this.deck[j], this.deck[i]]; }
+          if (!this.deck.length) { if (!busy) this.done(); return; }
+        }
+        this.searchTeam = this.deck.pop(); this.searchTeam.left--;
+        this.searchArm = this.searchTeam.arm; this.searchSpec = this.searchTeam.spec;
+        this.opts.team = this.searchTeam.sets;
+      } else if (this.opts.teams && this.opts.teams.length) {
         if (!this.deck || !this.deck.length) {
           // --balance: one card per (team, A/B arm) pair, so every team plays every arm equally often
           const arms = this.opts.pilots ? this.opts.pilots.flatMap(p => Array(p.weight || 1).fill(p))
             : (this.opts.balanceArms || [null]).map(arm => arm && {name: arm});
-          this.deck = this.opts.teams.flatMap(t => arms.map(p => ({...t, arm: p ? p.name : null, spec: p ? p.spec || null : null})));
-          for (let i = this.deck.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [this.deck[i], this.deck[j]] = [this.deck[j], this.deck[i]]; }
+          const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+          const cards = t => arms.map(p => ({...t, arm: p ? p.name : null, spec: p ? p.spec || null : null}));
+          // --team-block K: one team at a time, K rounds of its arms (shuffled), so the games in progress share a team; teams in random order
+          if (this.opts.teamBlock) this.deck = shuffle([...this.opts.teams]).flatMap(t => shuffle(Array.from({length: this.opts.teamBlock}, () => cards(t)).flat())).reverse();
+          else this.deck = shuffle(this.opts.teams.flatMap(cards));
         }
         this.searchTeam = this.deck.pop();
         this.searchArm = this.searchTeam.arm || null;
         this.searchSpec = this.searchTeam.spec || null;
         this.opts.team = this.searchTeam.sets;
       }
-      this.send(`|/utm ${Teams.pack(this.opts.team)}`);
+      this.send(`|/utm ${this.packedTeam()}`);
       this.send(`|/search ${format}`);
       this.searching = true;
-      this.log(`searching for a ${format} game (${this.results.length + this.games.size + 1}/${this.opts.games}, ${this.games.size} in progress)`);
+      this.searchAt = Date.now();
+      this.yielding = false;
+      if (this.turns) {
+        clearInterval(this.turnWatch);
+        this.turnWatch = setInterval(() => {
+          if (!this.searching || this.closed) { clearInterval(this.turnWatch); return; }
+          if (!this.yielding && (!this.turns.keep() || (Date.now() - this.searchAt > this.opts.turnMs && this.turns.wanted()))) { this.yielding = true; this.send(`|/cancelsearch ${this.opts.format}`); }
+        }, 1000);
+      }
+      // watchdog: re-send a search the server doesn't list, every 60 s, so a lost search never stalls us. Never one it does list: if it
+      // finds us a game at that moment, the repeat opens a second search that we don't know of
+      clearInterval(this.searchWatch);
+      this.searchWatch = setInterval(() => {
+        if (!this.searching) { clearInterval(this.searchWatch); return; }
+        if (!this.yielding && !this.open) { this.send(`|/utm ${this.packedTeam()}`); this.send(`|/search ${format}`); }
+      }, 60000);
+      this.log(`searching for a ${format} ${this.bestOf ? 'match' : 'game'} (${played + busy + 1}/${this.opts.games}, ${busy} in progress)`);
     } else if (mode === 'challenge') {
       // the server cancels a challenge sent less than 10 s after the previous one
       const wait = (this.lastChallenge || 0) + CHALLENGE_GAP - Date.now();
@@ -254,7 +363,7 @@ class LadderClient {
         return;
       }
       this.lastChallenge = Date.now();
-      this.send(`|/utm ${Teams.pack(this.opts.team)}`);
+      this.send(`|/utm ${this.packedTeam()}`);
       this.send(`|/challenge ${this.opts.opponent}, ${format}`);
       this.log(`challenged ${this.opts.opponent} (${this.results.length + 1}/${this.opts.games})`);
     } else {
@@ -270,45 +379,136 @@ class LadderClient {
       return;
     }
     if (this.games.size) return;
-    this.send(`|/utm ${Teams.pack(this.opts.team)}`);
+    this.send(`|/utm ${this.packedTeam()}`);
     this.send(`|/accept ${from}`);
     this.log(`accepted a challenge from ${from}`);
   }
 
   // --- battles ----------------------------------------------------------------------------------------------
 
-  game(room) {
+  game(room, set = null) {
     let g = this.games.get(room);
     if (g) return g;
-    // a room dealt before, or one no search of ours is open for, is a game we rejoin: the open search stays open
-    const was = this.dealt[room] || null;
-    const rejoined = !!was || (this.opts.mode === 'search' && !this.searching);
-    if (!rejoined) this.searching = false;
-    setTimeout(() => this.next(), 1000);   // room for another game: search again
-    g = {room, lines: [], raw: [], side: null, ctx: null, request: null, pending: null, busy: false, started: false,
+    if (set) return this.gameOf(set, room);
+    // a game from before a dropped connection keeps the team, arm and player it was dealt; the open search stays open
+    const old = this.dealt()[room];
+    // no search of ours is open or has just ended: a game we come back to without knowing what it was dealt; no labels rather than wrong ones
+    const stray = !old && this.opts.mode === 'search' && !this.searching && Date.now() - (this.searchEnd || 0) > 10000;
+    if (!old && !stray) this.release();   // room for another game: search again
+    g = this.blank(room);
+    if (stray) {
+      g.rejoined = true; g.team = g.arm = g.spec = null;
+      this.log(`[${room}] rejoined, not known what it was dealt`);
+      g.player = this.opts.playerFactory ? this.opts.playerFactory(null) : this.player;
+      this.games.set(room, g);
+      return g;
+    }
+    // Showdown closes the search just before it opens the game: the team put back a moment ago is the one being played
+    this.takeDropped(old);
+    g.team = this.searchTeam || null;   // the team this game was searched with (--team-rotate)
+    g.arm = this.searchArm || null;     // the A/B arm or pilot dealt with it (--balance, --pilot)
+    g.spec = this.searchSpec || null;   // that pilot's player spec (--pilot NAME=SPEC)
+    if (old) { g.team = old.team; g.arm = old.arm; g.spec = old.spec; g.rejoined = true; this.log(`[${room}] rejoined: ${old.team ? old.team.name : '?'}, ${old.arm}`); }
+    else { this.dealt()[room] = {team: g.team && {name: g.team.name, sets: g.team.sets}, arm: g.arm, spec: g.spec}; this.saveDealt(); }
+    g.player = this.opts.playerFactory ? this.opts.playerFactory(g.spec) : this.player;
+    this.games.set(room, g);
+    return g;
+  }
+
+  takeDropped(old) {
+    if (!old && !this.searchTeam && this.dropped) { const i = (this.deck || []).lastIndexOf(this.dropped); if (i >= 0) { this.deck.splice(i, 1); this.dropped.left--; } this.searchTeam = this.dropped; }
+    if (!old) this.dropped = null;
+  }
+
+  blank(room) {
+    return {room, rejoined: false, lines: [], raw: [], side: null, ctx: null, request: null, pending: null, busy: false, started: false,
       ended: false, error: null, attempts: 0, last: null, choices: [], errors: [], names: {}, ratings: {},
       ots: 'none', oppSheet: [], otsSince: 0, timers: {},
       // when a request is ready to answer (its log has arrived): see ready()
       order: null, sawPreview: false, turnLines: 0, turnDecided: 0, linesAtRequest: 0, linesAtDecision: 0};
-    const dealt = was || (rejoined ? {} : {team: this.searchTeam, arm: this.searchArm, spec: this.searchSpec});
-    g.rejoined = rejoined;
-    g.team = dealt.team || null;   // the team this game was searched with (--team-rotate)
-    g.arm = dealt.arm || null;     // the A/B arm or pilot dealt with it (--balance, --pilot)
-    g.spec = dealt.spec || null;   // that pilot's player spec (--pilot NAME=SPEC)
+  }
+
+  // --- best of three ------------------------------------------------------------------------------------------
+
+  /** A match's room: its games, when to say we are ready for the next one, and who won. */
+  onSetFrame(room, lines) {
+    if (this.finished.has(room)) return;
+    let set = this.sets.get(room);
+    if (!set) {
+      if (!lines.some(l => l.startsWith('|init|'))) return;
+      const old = this.dealt()[room], over = lines.some(l => /^\|(win\||tie(\||$))/.test(l));
+      if (over && !old) { this.finished.add(room); return; }
+      if (!old) this.release();   // room for another match: search again
+      this.takeDropped(old);
+      const from = old || {team: this.searchTeam || null, arm: this.searchArm || null, spec: this.searchSpec || null};
+      set = {room, team: from.team, arm: from.arm, spec: from.spec, games: (old && old.games) || [], byGame: {}, opponent: ''};
+      if (old) this.log(`[${room}] rejoined: ${old.team ? old.team.name : '?'}, ${old.arm}`);
+      this.sets.set(room, set); this.saveSet(set);
+      // battle rooms that opened before their match's room did
+      for (const [r, frames] of [...(this.unplaced || [])]) this.onBattleFrame(r, frames[0]);   // it takes all that were kept
+    }
+    for (const l of lines) {
+      const m = /^\|(win\|(.*)|tie(\||$))/.exec(l);
+      if (m) set.winner = m[2] || '';
+      else if (/ (forfeited the series|lost the series due to|lost by being unavailable)/.test(l)) set.note = l.replace(/^\|\|/, '');
+      const won = /^\|html\|(.*) won game (\d+)!$/.exec(l);
+      if (won) set.byGame[+won[2]] = toID(unesc(won[1])) === toID(this.userName || this.opts.name) ? 'win' : 'loss';
+      if (/\/confirmready"/.test(l)) this.confirm(set);
+    }
+    if (set.winner !== undefined) this.finishSet(set);
+  }
+
+  /** Ready for the match's next game. */
+  confirm(set) {
+    if (set.ready === set.games.length) return;   // once a game
+    set.ready = set.games.length;
+    this.send(`${set.room}|/confirmready`);
+  }
+
+  saveSet(set) { this.dealt()[set.room] = {team: set.team && {name: set.team.name, sets: set.team.sets}, arm: set.arm, spec: set.spec, games: set.games}; this.saveDealt(); }
+
+  /** A match's next battle room: the match's team, style and player spec. */
+  gameOf(set, room) {
+    const g = this.blank(room);
+    Object.assign(g, {team: set.team, arm: set.arm, spec: set.spec, set});
+    if (!set.games.includes(room)) { set.games.push(room); this.saveSet(set); }
     g.player = this.opts.playerFactory ? this.opts.playerFactory(g.spec) : this.player;
     this.games.set(room, g);
-    if (!was) { this.dealt[room] = {team: g.team, arm: g.arm, spec: g.spec}; this.saveDealt(); }
-    if (rejoined) this.log(`[${room}] rejoined${g.team ? ` with ${g.team.name}` : ''}${g.arm ? `, ${g.arm}` : ''}`);
     return g;
+  }
+
+  /** The match is over once its last game is recorded too. */
+  finishSet(set) {
+    if (!this.sets.has(set.room)) return;
+    if ([...this.games.values()].some(g => g.set === set) && (set.waits = (set.waits || 0) + 1) <= 20) { setTimeout(() => this.finishSet(set), 500); return; }
+    for (const g of [...this.games.values()]) if (g.set === set) { g.ended = true; this.clearTimers(g); this.games.delete(g.room); this.finished.add(g.room); if (g.player !== this.player && g.player.close) Promise.resolve(g.player.close()).catch(() => {}); }
+    this.sets.delete(set.room); this.finished.add(set.room);
+    const result = set.winner === '' ? 'tie' : toID(unesc(set.winner)) === toID(this.userName || this.opts.name) ? 'win' : 'loss';
+    const count = r => Object.values(set.byGame).filter(x => x === r).length, wins = count('win'), losses = count('loss');
+    this.setResults.push({room: set.room, result, arm: set.arm, opponent: set.opponent});
+    this.log(`[${set.room}] match ${result} vs ${set.opponent} (${wins}-${losses})${set.note ? ': ' + set.note : ''}`);
+    const save = () => {
+      delete this.dealt()[set.room]; this.saveDealt();
+      if (this.opts.logDir) { fs.mkdirSync(this.opts.logDir, {recursive: true});
+        fs.writeFileSync(path.join(this.opts.logDir, `${set.room}.json`), JSON.stringify({room: set.room, format: this.opts.format, opponent: set.opponent, result, wins, losses,
+          games: set.games, teamName: set.team ? set.team.name : null, arm: set.arm, spec: set.spec, note: set.note || null, ended: new Date().toISOString()})); }
+      if (!this.closed) try { this.send(`|/leave ${set.room}`); } catch {}
+    };
+    save();
+    setTimeout(() => this.next(), 500);
+  }
+
+  /** What each game in progress was dealt, kept in LOGS/../dealt-NAME.json so that a rejoined game keeps its label. */
+  dealt() {
+    if (this.dealtMap) return this.dealtMap;
+    this.dealtFile = this.opts.logDir ? path.join(this.opts.logDir, '..', `dealt-${toID(this.opts.name)}.json`) : null;
+    try { this.dealtMap = JSON.parse(fs.readFileSync(this.dealtFile, 'utf8')); } catch { this.dealtMap = {}; }
+    return this.dealtMap;
   }
 
   saveDealt() {
     if (!this.dealtFile) return;
-    try {
-      fs.mkdirSync(path.dirname(this.dealtFile), {recursive: true});
-      fs.writeFileSync(this.dealtFile + '.tmp', JSON.stringify(this.dealt));
-      fs.renameSync(this.dealtFile + '.tmp', this.dealtFile);
-    } catch (e) { this.log(`dealt teams not saved: ${e.message}`); }
+    try { fs.mkdirSync(path.dirname(this.dealtFile), {recursive: true}); fs.writeFileSync(this.dealtFile + '.tmp', JSON.stringify(this.dealtMap)); fs.renameSync(this.dealtFile + '.tmp', this.dealtFile); } catch (e) { this.log('dealt file: ' + e.message); }
   }
 
   clearTimers(g) {
@@ -317,14 +517,29 @@ class LadderClient {
   }
 
   onBattleFrame(room, lines) {
+    if (this.turns) for (const l of lines) { const m = /^\|raw\|(.+)'s rating: \d+ &rarr; <strong>(\d+)/.exec(l); if (m && toID(m[1]) === toID(this.opts.name)) this.turns.rated(+m[2]); }
     if (this.finished.has(room)) {   // after the end: keep the server's closing lines (rating changes) for the record
       const done = this.closing && this.closing.get(room);
       if (done) for (const l of lines) done.raw.push(l);
       return;
     }
     // a battle we play in: |init|battle, or a request for a room we are already in
+    let set = null;
+    if (!this.games.has(room) && this.bestOf) {
+      // which match is it a game of? The battle's own "Game 1 of <a href="/game-bestof3-...">"; until it says so its frames are kept
+      const kept = (this.unplaced ||= new Map()).get(room) || [];
+      if (!kept.length && !lines.some(l => l === '|init|battle')) return;
+      if (!kept.includes(lines)) kept.push(lines);
+      const m = /\|bestof\|[^\n]*href="\/(game-bestof\d+-[a-z0-9-]+)"/.exec(kept.map(f => f.join('\n')).join('\n'));
+      set = m && this.sets.get(m[1]);
+      if (m && !set && this.finished.has(m[1])) { this.unplaced.delete(room); return; }
+      if (!set) { this.unplaced.set(room, kept); return; }
+      this.unplaced.delete(room);
+      lines = kept.flat();
+      if (lines.some(l => /^\|(win\||tie(\||$))/.test(l))) { this.finished.add(room); return; }   // an earlier game of a match we came back to
+    }
     if (!this.games.has(room) && !lines.some(l => l === '|init|battle' || l.startsWith('|request|'))) return;
-    const g = this.game(room);
+    const g = this.game(room, set);
     let end = null;
     for (const line of lines) {
       g.raw.push(line);
@@ -351,6 +566,8 @@ class LadderClient {
       } else if (cmd === 'turn') {
         g.turn = +parts[2];
         g.turnLines++;
+        // (without a team preview the first turn tells the order)
+        if (!g.order) g.order = g.pending ? 'request-first' : 'log-first';
       } else if (cmd === 'teampreview') {
         g.sawPreview = true;
         // Showdown's servers send a request before the log lines it belongs to; a local BattleStream after them
@@ -395,7 +612,7 @@ class LadderClient {
    */
   ready(g, req) {
     if (g.error) return true;
-    if (req.teamPreview) return g.sawPreview;
+    if (req.teamPreview) return g.sawPreview && (!this.bestOf || g.ots === 'shown');   // best of three: the sheets are always open
     if (req.forceSwitch) {
       return g.order === 'log-first' ? g.lines.length > g.linesAtDecision : g.lines.length > g.linesAtRequest;
     }
@@ -424,6 +641,8 @@ class LadderClient {
       return;
     }
     if (!/^\[(Invalid|Unavailable) choice\]/.test(msg)) return;
+    // the server already has our answer to this request (sent just before the connection dropped): nothing to do until the next one
+    if (/nothing to choose|too late to make a different move/i.test(msg)) { g.errors.push(msg); clearTimeout(g.timers.retry); return; }
     g.error = msg;
     g.attempts++;
     g.errors.push(msg);
@@ -522,12 +741,10 @@ class LadderClient {
     const winner = winnerName === '' ? '' : Object.keys(g.names).find(s => toID(g.names[s]) === toID(winnerName)) || '';
     const result = winnerName === '' ? 'tie' : toID(winnerName) === toID(this.userName || this.opts.name) ? 'win' : 'loss';
     const foe = g.side === 'p1' ? 'p2' : 'p1';
-    const rec = {room: g.room, format: this.opts.format, side: g.side, opponent: g.names[foe] || '', result, winner,
+    if (g.set) { g.set.opponent = g.names[foe] || g.set.opponent; g.set.byGame[g.set.games.indexOf(g.room) + 1] = result; }
+    const rec = {room: g.room, ...(g.set ? {match: g.set.room, game: g.set.games.indexOf(g.room) + 1} : {}), format: this.opts.format, side: g.side, opponent: g.names[foe] || '', result, winner,
       turns: g.turn || 0, ots: g.ots === 'shown', ratings: g.ratings, choices: g.choices, errors: g.errors,
-      player: g.player.name || '', teamName: g.team ? g.team.name : (this.opts.teamName || null),
-      ...(g.rejoined ? {rejoined: true} : {})};
-    delete this.dealt[g.room];
-    this.saveDealt();
+      player: g.player.name || '', teamName: g.team ? g.team.name : (this.opts.teamName || null)};
     if (g.player.endGame && g.ctx) {
       try { await g.player.endGame(g.ctx, {winner, turns: rec.turns, room: g.room}); } catch {}
     }
@@ -535,12 +752,14 @@ class LadderClient {
     if (this.opts.saveReplay) try { this.send(`${g.room}|/savereplay`); } catch {}
     setTimeout(() => {   // wait for the rating lines, then save the game and leave the room
       this.closing.delete(g.room);
+      if (!g.set) { delete this.dealt()[g.room]; this.saveDealt(); }
       if (this.opts.logDir) {
         fs.mkdirSync(this.opts.logDir, {recursive: true});
         fs.writeFileSync(path.join(this.opts.logDir, `${g.room}.json`),
-          JSON.stringify({...rec, replay: (this.replays || {})[g.room] || null, log: g.lines, raw: g.raw, thinking: (g.ctx && g.ctx.memo.thinking) || null, arm: (g.ctx && g.ctx.memo.arm) || null}));
+          JSON.stringify({...rec, rejoined: !!g.rejoined, replay: (this.replays || {})[g.room] || null, log: g.lines, raw: g.raw, thinking: (g.ctx && g.ctx.memo.thinking) || null, arm: (g.ctx && g.ctx.memo.arm) || null}));
       }
-      if (!this.closed) try { this.send(`|/leave ${g.room}`); } catch {}
+      if (!this.closed && !g.set) try { this.send(`|/leave ${g.room}`); } catch {}
+      if (!this.closed && g.set) setTimeout(() => { if (!this.closed) try { this.send(`|/leave ${g.room}`); } catch {} }, 60000).unref();   // the next game's button shows here too
     }, 8000);
     this.results.push({...rec, arm: (g.ctx && g.ctx.memo.arm) || null});
     this.log(`[${g.room}] ${result} vs ${rec.opponent} in ${rec.turns} turns` +
@@ -582,6 +801,7 @@ function parseArgs(argv) {
     else if (k === '--fast-obvious') a.fastObvious = true;
     else if (k === '--balance') a.balance = true;
     else if (k === '--pilot') { const [n, ...rest] = v().split('='); const [spec, w] = rest.join('=').split('@'); (a.pilots ||= []).push({name: n, spec, weight: +w || 1}); }
+    else if (k === '--combos') a.combosFile = v();   // JSON [{file, arm, spec, left}]
     else if (k === '--search') a.mode = 'search';
     else if (k === '--challenge') { a.mode = 'challenge'; a.opponent = v(); }
     else if (k === '--accept') {
@@ -589,9 +809,13 @@ function parseArgs(argv) {
       if (argv[i + 1] && !argv[i + 1].startsWith('--')) a.opponent = v();
     } else if (k === '--games') a.games = +v();
     else if (k === '--concurrent') a.concurrent = +v();
+    else if (k === '--team-block') a.teamBlock = +v();
     else if (k === '--save-replay') a.saveReplay = true;
     else if (k === '--think') { const [lo, hi] = v().split('-').map(Number); a.thinkMin = lo; a.thinkMax = hi; }
     else if (k === '--stop-file') a.stopFile = v();
+    else if (k === '--turn-ms') a.turnMs = +v();
+    else if (k === '--utm-lock') a.utmLock = v();   // shared by one account's processes (two formats)
+    else if (k === '--turn-file') a.turnFile = v();   // shared by all our accounts: one searches at a time
     else if (k === '--server') a.server = v();
     else if (k === '--main') a.server = MAIN_SERVER;
     else if (k === '--format') a.format = v();
@@ -609,7 +833,7 @@ function parseArgs(argv) {
   return a;
 }
 
-const USAGE = `usage: node harness/ladder.js --player SPEC --team FILE [--team-index N]
+const USAGE = `usage: node harness/ladder.js --player SPEC --team FILE [--team-index N]   (no --team in the random formats)
          (--search | --challenge USER | --accept [USER]) [--games N] [--server URL | --main] [--format ID]
          [--ots accept|reject|ignore] [--ots-wait SEC] [--logs DIR] [--settle MS] [--timer] [--name NAME] [--live] [-v]
   credentials: SHOWDOWN_USER, SHOWDOWN_PASS (environment only)
@@ -618,8 +842,9 @@ const USAGE = `usage: node harness/ladder.js --player SPEC --team FILE [--team-i
 
 async function main() {
   let a;
-  try { a = parseArgs(process.argv.slice(2)); } catch (e) { console.error(e.message + '\n' + USAGE); process.exit(2); }
-  if (a.help || (!a.player && !a.pilots) || !a.team || !a.mode) { console.error(USAGE); process.exit(a.help ? 0 : 2); }
+  try { a = parseArgs(process.argv.slice(2));
+    if (a.combosFile) { a.combos = JSON.parse(fs.readFileSync(a.combosFile, 'utf8')); a.team ||= a.combos[0].file; a.pilots = a.combos.map(c => ({name: c.arm, spec: c.spec, weight: 1})); } } catch (e) { console.error(e.message + '\n' + USAGE); process.exit(2); }
+  if (a.help || (!a.player && !a.pilots) || !a.team && !isRandom(a.format) || !a.mode) { console.error(USAGE); process.exit(a.help ? 0 : 2); }
   const guard = liveGuard(a.server, a);
   if (guard) { console.error(guard); process.exit(3); }
   const name = process.env.SHOWDOWN_USER || a.name;
@@ -629,13 +854,16 @@ async function main() {
     console.error('use SHOWDOWN_USER / SHOWDOWN_PASS for a non-local server'); process.exit(2);
   }
   const {loadTeams, validate} = require('./lib/teams');
-  const teams = loadTeams(path.resolve(a.team));
-  const t = teams[a.teamIndex];
+  // the random formats deal the teams: none of ours to load, check or rotate
+  const teams = isRandom(a.format) ? [{name: 'random', sets: []}] : loadTeams(path.resolve(a.team));
+  const t = teams[isRandom(a.format) ? 0 : a.teamIndex];
   if (!t) { console.error(`no team ${a.teamIndex} in ${a.team} (${teams.length} teams)`); process.exit(2); }
-  const problems = validate(t.sets);
+  const problems = isRandom(a.format) ? [] : validate(t.sets);
   if (problems.length) { console.error(`team ${t.name} is not legal:\n  ${problems.join('\n  ')}`); process.exit(2); }
+  if (a.combos) a.combos = a.combos.map(c => { const x = loadTeams(path.resolve(c.file))[0], p = validate(x.sets); if (p.length) { console.error(`team ${x.name} is not legal: ${p.join('; ')}`); process.exit(2); }
+    return {...x, arm: c.arm, spec: c.spec, left: c.left}; });
   let rotate = null;
-  if (a.teamRotate) {
+  if (a.teamRotate && !isRandom(a.format)) {
     rotate = teams.filter(x => { const p = validate(x.sets); if (p.length) console.error(`skipping ${x.name}: ${p.join('; ')}`); return !p.length; });
     console.log(`rotating ${rotate.length} teams: ${rotate.map(x => x.name).join(', ')}`);
   }
@@ -655,11 +883,14 @@ async function main() {
   const client = new LadderClient({...a, otsWait: a.otsWait * 1000, name, pass, player, playerFactory, agent, team: t.sets, teamName: t.name, teams: rotate,
     balanceArms: a.balance && rotate ? String(a.player).split('|').map((_, i) => String.fromCharCode(65 + i)) : null});
   client.stopFile = a.stopFile || null;
+  if (a.turnFile) {   // how our accounts share the search: turns.js
+    client.opts.turnMs = a.turnMs || 45000; client.turns = new (require('./turns').Turns)(a.turnFile, String(client.opts.name).toLowerCase().replace(/[^a-z0-9]/g, ''), client.opts.turnMs > 100000 ? {ahead: client.opts.turnMs} : {}); }
   const stop = () => { console.error('interrupted'); process.exit(130); };
   process.on('SIGINT', stop);
   try {
     const results = await client.run();
     if (a.pilots) for (const arm of [...new Set(results.map(r => r.arm))]) console.log(summary(results.filter(r => r.arm === arm), 'pilot:' + arm));
+    if (client.bestOf) console.log(summary(client.setResults, 'matches'));
     else console.log(summary(results, `${player.name || a.player} (${t.name})`));
     if (player.stats) console.log('engine stats: ' + JSON.stringify(player.stats));
     process.exit(0);

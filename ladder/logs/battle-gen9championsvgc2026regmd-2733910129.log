@@ -1,0 +1,296 @@
+|t:|1798136008
+|gametype|doubles
+|player|p1|Opponent|1|1678
+|player|p2|Stockvishy|266|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798136017
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Dragapult|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1798136024
+|switch|p2a: Archaludon|Archaludon, L50, M|197/197
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|move|p1b: Rillaboom|Fake Out|p2b: Politoed
+|-damage|p2b: Politoed|180/197
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Archaludon
+|-status|p2a: Archaludon|brn
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Politoed|192/197|[from] Grassy Terrain
+|-damage|p2a: Archaludon|185/197 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798136029
+|move|p2b: Politoed|Protect|p2b: Politoed
+|-singleturn|p2b: Politoed|Protect
+|move|p1a: Dragapult|Draco Meteor|p2a: Archaludon
+|-damage|p2a: Archaludon|56/197 brn
+|-unboost|p1a: Dragapult|spa|2
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|move|p1b: Rillaboom|Wood Hammer|p2b: Politoed
+|-activate|p2b: Politoed|move: Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|54/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Dragapult|96/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|60/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|68/197 brn|[from] Grassy Terrain
+|-heal|p2a: Archaludon|80/197 brn|[from] item: Leftovers
+|-heal|p2b: Politoed|197/197|[from] Grassy Terrain
+|-damage|p2a: Archaludon|68/197 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798136034
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Dragapult|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1a: Dragapult|Draco Meteor|p2a: Archaludon
+|-damage|p2a: Archaludon|8/197 brn
+|-unboost|p1a: Dragapult|spa|2
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-damage|p1a: Dragapult|86/100|[from] item: Life Orb
+|move|p2a: Archaludon|Draco Meteor|p1a: Dragapult|[miss]
+|-miss|p2a: Archaludon|p1a: Dragapult
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Dragapult|92/100|[from] Grassy Terrain
+|-heal|p2a: Archaludon|20/197 brn|[from] Grassy Terrain
+|-heal|p2a: Archaludon|32/197 brn|[from] item: Leftovers
+|-damage|p2a: Archaludon|20/197 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798136037
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|move|p2a: Archaludon|Electro Shot||[still]
+|-activate|p1a: Raichu|ability: Lightning Rod
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Raichu
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|67/100
+|-damage|p2b: Incineroar|180/202|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Incineroar|192/202|[from] Grassy Terrain
+|-heal|p1b: Kingambit|72/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798136039
+|switch|p2a: Swampert|Swampert, L50, M|177/177
+|turn|5
+|
+|t:|1798136041
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2a: Swampert|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|37/100
+|-damage|p2b: Incineroar|168/202|[from] Recoil
+|move|p1b: Kingambit|Low Kick|p2a: Swampert
+|-damage|p2a: Swampert|78/177
+|
+|-weather|none
+|-heal|p2a: Swampert|89/177|[from] Grassy Terrain
+|-heal|p2b: Incineroar|180/202|[from] Grassy Terrain
+|-heal|p1b: Kingambit|42/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798136042
+|switch|p1a: Rillaboom|Rillaboom, L50, M|60/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798136044
+|switch|p2b: Politoed|Politoed, L50, M|197/197
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Politoed
+|-damage|p2b: Politoed|175/197
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Swampert|100/177|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|66/100|[from] Grassy Terrain
+|-heal|p2b: Politoed|187/197|[from] Grassy Terrain
+|-heal|p1b: Kingambit|48/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798136047
+|switch|p2a: Incineroar|Incineroar, L50, M|180/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1a: Rillaboom|Grassy Glide|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|159/202
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Politoed|Hypnosis|p1a: Rillaboom
+|-status|p1a: Rillaboom|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|71/100 slp|[from] Grassy Terrain
+|-heal|p2b: Politoed|197/197|[from] Grassy Terrain
+|-heal|p2a: Incineroar|171/202|[from] Grassy Terrain
+|-heal|p1b: Kingambit|54/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798136049
+|move|p2a: Incineroar|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|50/100g
+|cant|p1b: Kingambit|flinch
+|cant|p1a: Rillaboom|slp
+|move|p2b: Politoed|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|8/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Rillaboom|77/100 slp|[from] Grassy Terrain
+|-heal|p2a: Incineroar|183/202|[from] Grassy Terrain
+|-heal|p1b: Kingambit|14/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798136051
+|move|p1b: Kingambit|Sucker Punch|p2b: Politoed
+|-damage|p2b: Politoed|79/197
+|-enditem|p2b: Politoed|Sitrus Berry|[eat]
+|-heal|p2b: Politoed|128/197|[from] item: Sitrus Berry
+|cant|p1a: Rillaboom|slp
+|move|p2b: Politoed|Weather Ball|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2a: Incineroar|Parting Shot|p1a: Rillaboom
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1a: Rillaboom|spa|1
+|
+|t:|1798136053
+|switch|p2a: Swampert|Swampert-Mega, L50, M|100/177|[from] Parting Shot
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Swampert|111/177|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|83/100 slp|[from] Grassy Terrain
+|-heal|p2b: Politoed|140/197|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798136053
+|switch|p1b: Dragapult|Dragapult, L50, F|92/100
+|turn|10
+|
+|t:|1798136055
+|switch|p2b: Incineroar|Incineroar, L50, M|183/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Dragapult|atk|1
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|-curestatus|p1a: Rillaboom|slp|[msg]
+|move|p1a: Rillaboom|Grassy Glide|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|move|p1b: Dragapult|Shadow Ball|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|
+|-weather|none
+|-heal|p2a: Swampert|122/177|[from] Grassy Terrain
+|-heal|p1b: Dragapult|98/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|89/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|195/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798136058
+|move|p2b: Incineroar|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|80/100
+|move|p1b: Dragapult|Draco Meteor|p2b: Incineroar
+|-damage|p2b: Incineroar|47/202
+|-unboost|p1b: Dragapult|spa|2
+|-damage|p1b: Dragapult|89/100|[from] item: Life Orb
+|move|p2a: Swampert|Ice Punch|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|cant|p1a: Rillaboom|flinch
+|
+|upkeep
+|turn|12
+|
+|t:|1798136061
+|move|p2a: Swampert|Ice Punch|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|17/100
+|move|p1a: Rillaboom|Grassy Glide|p2a: Swampert
+|-supereffective|p2a: Swampert|2
+|-damage|p2a: Swampert|14/177
+|move|p2b: Incineroar|Flare Blitz|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Incineroar|35/202|[from] Recoil
+|
+|win|Stockvishy

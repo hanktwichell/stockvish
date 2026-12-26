@@ -1,0 +1,169 @@
+|t:|1798147819
+|gametype|doubles
+|player|p1|Opponent|265|1530
+|player|p2|StockvishSalamence|1|1640
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798147862
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798147876
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Tyranitar
+|-damage|p1a: Tyranitar|60/100
+|-status|p1a: Tyranitar|par
+|move|p1a: Tyranitar|Rock Slide|p2a: Raichu|[spread] p2a,p2b
+|-crit|p2b: Rillaboom
+|-damage|p2a: Raichu|53/137
+|-damage|p2b: Rillaboom|108/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Raichu|45/137|[from] Sandstorm
+|-damage|p2b: Rillaboom|96/207|[from] Sandstorm
+|-heal|p2a: Raichu|53/137|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|108/207|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|66/100 par|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798147895
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Excadrill|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|14/207
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Tyranitar|Rock Slide|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Raichu|45/137|[from] Sandstorm
+|-heal|p2a: Raichu|53/137|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|73/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798147896
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|3
+|
+|t:|1798147911
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Excadrill|High Horsepower|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p1a: Tyranitar|Rock Slide|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p1a: Tyranitar|79/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798147911
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|53/137
+|turn|4
+|
+|t:|1798147925
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Raichu|Fake Out|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2b: Arcanine|Head Smash|p1a: Tyranitar
+|-damage|p1a: Tyranitar|29/100 par
+|cant|p1a: Tyranitar|par
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Raichu|45/137|[from] Sandstorm
+|-heal|p2a: Raichu|53/137|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|35/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798147940
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Excadrill|High Horsepower|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Tyranitar|Rock Slide|p2a: Raichu|[spread] 
+|-activate|p2a: Raichu|move: Protect
+|-activate|p2b: Arcanine|move: Protect
+|
+|-weather|none
+|-heal|p2a: Raichu|61/137|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|41/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798147959
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Arcanine|Flare Blitz|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|move|p1b: Excadrill|High Horsepower|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Tyranitar|Rock Slide|p2b: Arcanine|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|34/172
+|
+|upkeep
+|turn|7
+|
+|t:|1798147975
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Raichu|Focus Blast|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|22/100 par
+|move|p1a: Tyranitar|Rock Slide|p2a: Raichu|[spread] p2a,p2b
+|-supereffective|p2b: Arcanine|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2a: Raichu
+|faint|p2b: Arcanine
+|
+|win|Opponent

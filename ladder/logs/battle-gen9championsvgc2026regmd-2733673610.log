@@ -1,0 +1,131 @@
+|t:|1798087640
+|gametype|doubles
+|player|p1|Opponent|1|1427
+|player|p2|Stockvishy|266|1543
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798087648
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Volcarona|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798087655
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2a: Volcarona
+|-damage|p2a: Volcarona|145/192
+|-damage|p1b: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|-damage|p1b: Rillaboom|73/100|[from] item: Life Orb
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Volcarona|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Volcarona|7/192
+|-damage|p2b: Kingambit|164/207
+|cant|p2a: Volcarona|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Volcarona|19/192|[from] Grassy Terrain
+|-heal|p2b: Kingambit|176/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798087656
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798087664
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|134/168
+|-damage|p2b: Kingambit|136/207
+|move|p1b: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|50/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|
+|-heal|p1b: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|62/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798087672
+|switch|p2a: Volcarona|Volcarona, L50, M|19/192
+|move|p2b: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Salamence|Draco Meteor|p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Volcarona
+|
+|-heal|p2b: Kingambit|74/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798087676
+|switch|p2a: Dragonite|Dragonite, L50, M|134/168
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798087683
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Kingambit|Low Kick|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|-heal|p2b: Kingambit|86/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798087685
+|move|p2a: Dragonite|Dragon Pulse|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|Stockvishy

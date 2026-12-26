@@ -100,6 +100,8 @@ export function estimateDamage(battle: PSBattle, attacker: PSPokemon, defender: 
   const origDepth = battle.eventDepth;
   const origEffect = battle.effect, origEffectState = battle.effectState;
   const prevTera = attacker.terastallized;
+  // Some Pokémon write a message for each estimate, and Showdown stops at 1,000 of them: an estimate leaves none.
+  const origLog = battle.log.length;
   const roll = 100;
   try {
     battle.randomChance = () => false;
@@ -148,6 +150,7 @@ export function estimateDamage(battle: PSBattle, attacker: PSPokemon, defender: 
     battle.eventDepth = origDepth;
     battle.effect = origEffect;
     battle.effectState = origEffectState;
+    if (battle.log.length > origLog) battle.log.length = origLog;
   }
 }
 

@@ -4,9 +4,11 @@
 
 use crate::dex::*;
 use crate::state::*;
-use crate::team::{calc_stats, PokemonSet};
+use crate::team::{calc_stats_at, PokemonSet};
 use crate::usage::{parse_spread, usage};
 use crate::rng::Xoshiro;
+use crate::sim::choice::{Choice, SlotChoice};
+use crate::sim::Ctx;
 use serde_json::Value;
 
 pub struct Position {
@@ -167,8 +169,11 @@ fn build_set(p: &Value, mut r: Option<&mut Xoshiro>, theirs: bool) -> Result<Pok
         }
     }
     if nature == usize::MAX || !have_sp {
+        // a nature the sheet shows: stat points people give it with that nature, if the usage lists any
+        let fits = |x: &String| parse_spread(x).map_or(false, |(n, _)| d.nature_index(&n) == Some(nature));
+        let known = nature != usize::MAX && u.is_some_and(|u| u.spreads.iter().any(|x| fits(&x.0)));
         let spread = u
-            .and_then(|u| draw(&u.spreads, |x| parse_spread(x).is_some(), &mut r).map(|k| &u.spreads[k]))
+            .and_then(|u| draw(&u.spreads, |x| if known { fits(x) } else { parse_spread(x).is_some() }, &mut r).map(|k| &u.spreads[k]))
             .and_then(|(sp, _)| parse_spread(sp));
         match spread {
             Some((nat, ssp)) => {
@@ -189,7 +194,9 @@ fn build_set(p: &Value, mut r: Option<&mut Xoshiro>, theirs: bool) -> Result<Pok
             }
         }
     }
-    Ok(PokemonSet { species, item, ability, moves, nature, sp, level: 50, gender: ' ' })
+    // levels differ in the random formats only
+    let level = p.get("level").and_then(|x| x.as_u64()).unwrap_or(50).clamp(1, 100) as u8;
+    Ok(PokemonSet { species, item, ability, moves, nature, sp, level, gender: ' ' })
 }
 
 /// Which entries of a side's list make up its team in this battle (4 after team preview).
@@ -287,6 +294,24 @@ fn apply_volatile(m: &mut Mon, v: &str) {
             let c = num(a).clamp(0, 6) as u32;
             m.vol.stall_counter = 3u16.pow(c).min(729);
         }
+        // effects of this turn alone: only a switch in the middle of a turn sees them (`rest_of_turn`)
+        "protect" | "detect" => (m.vol.protect, m.vol.stall_active) = (ProtectKind::Protect, true),
+        "spikyshield" => (m.vol.protect, m.vol.stall_active) = (ProtectKind::SpikyShield, true),
+        "kingsshield" => (m.vol.protect, m.vol.stall_active) = (ProtectKind::KingsShield, true),
+        "banefulbunker" => (m.vol.protect, m.vol.stall_active) = (ProtectKind::BanefulBunker, true),
+        "silktrap" => (m.vol.protect, m.vol.stall_active) = (ProtectKind::SilkTrap, true),
+        "burningbulwark" => (m.vol.protect, m.vol.stall_active) = (ProtectKind::BurningBulwark, true),
+        "obstruct" => (m.vol.protect, m.vol.stall_active) = (ProtectKind::Obstruct, true),
+        "followme" | "ragepowder" => m.vol.follow_me = true,
+        "helpinghand" => m.vol.helping_hand = m.vol.helping_hand.max(1),
+        "flinch" => m.vol.flinch = true,
+        // Ally Switch used this many turns in a row, the last of them this turn (":now", mid-turn) or the one before
+        "allyswitch_count" => {
+            m.vol.ally_switch = if b.is_some() { 2 } else { 1 };
+            m.vol.ally_switch_counter = 3u16.pow(num(a).clamp(1, 6) as u32);
+        }
+        // hits taken since it came in (Rage Fist)
+        "timesattacked" => m.times_attacked = num(a).clamp(0, 255) as u8,
         "fakeoutused" => m.move_actions = m.move_actions.max(1),
         "choicelock" => m.vol.choice_lock = a.and_then(|x| d.move_id(x)),
         "encore" => {
@@ -362,6 +387,50 @@ fn apply_volatile(m: &mut Mon, v: &str) {
     }
 }
 
+/// A transformed Pokémon (Ditto): the species it copied, with that Pokémon's stats but its own HP, and its moves at 5 PP.
+/// `t`: {species, baseSpecies, side, moves + pp (our own active one) | ppUsed}.
+fn apply_transform(m: &mut Mon, t: &Value, ability: &str, built: &[Side; 2]) {
+    let d = dex();
+    let Some(cid) = d.species_id(s(t, "species")) else { return };
+    let base = d.species_id(s(t, "baseSpecies"));
+    let side = &built[n(t, "side").clamp(0, 1) as usize];
+    let copied = side.mons[..side.n as usize].iter().find(|x| x.species == cid || Some(x.species) == base);
+    let sp = d.sp(cid);
+    m.transformed = Some(PreTransform { species: m.species, moves: m.moves, pp: m.pp, nmoves: m.nmoves, weight_hg: m.weight_hg });
+    m.species = cid;
+    m.types = sp.types;
+    m.weight_hg = sp.weight_hg;
+    let (points, nature, level) = copied.map_or((m.sp, m.nature, m.level), |c| (c.sp, c.nature, c.level));
+    let st = calc_stats_at(sp, &points, &d.natures[nature as usize], level);
+    m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
+    let shown: Vec<MoveId> = t.get("moves").and_then(|x| x.as_array()).into_iter().flatten().filter_map(|x| d.move_id(x.as_str()?)).take(4).collect();
+    let moves = match copied {
+        _ if !shown.is_empty() => shown,
+        Some(c) => c.moves[..c.nmoves as usize].to_vec(),
+        None => m.moves[..m.nmoves as usize].to_vec(),
+    };
+    m.nmoves = moves.len() as u8;
+    for i in 0..4 {
+        (m.moves[i], m.pp[i]) = moves.get(i).map_or((0, 0), |&id| (id, max_pp(d.mv(id)).min(5)));
+    }
+    if let Some(pp) = t.get("pp").and_then(|x| x.as_array()) {
+        for (i, x) in pp.iter().enumerate().take(moves.len()) {
+            m.pp[i] = x.as_u64().unwrap_or(5).min(5) as u8;
+        }
+    }
+    for (mv, used) in t.get("ppUsed").and_then(|x| x.as_object()).into_iter().flatten() {
+        if let Some(i) = d.move_id(mv).and_then(|id| m.move_slot(id)) {
+            m.pp[i] = m.pp[i].saturating_sub(used.as_u64().unwrap_or(0).min(5) as u8);
+        }
+    }
+    // the ability on show is the copied one, or the Imposter that did it
+    let theirs = if sp.is_mega { sp.abilities.first().copied() } else { copied.map(|c| c.ability) };
+    let shown = d.ability_id(ability).filter(|_| ability != "imposter");
+    if let Some(a) = shown.or(theirs) {
+        m.ability = a;
+    }
+}
+
 /// A commanded Dondozo's Tatsugiri is the commanding Pokémon beside it (Order Up reads its forme).
 fn link_commander(b: &mut Battle) {
     for s in 0..2 {
@@ -372,6 +441,43 @@ fn link_commander(b: &mut Battle) {
             }
             let t = if j != NONE && b.sides[s].mons[j as usize].vol.commanding { j } else { u8::MAX };
             b.sides[s].mons[i as usize].vol.commanded = Some(t);
+        }
+    }
+}
+
+/// Weather, terrain and screens set by a Pokémon whose item isn't known (`setters`: {effect: [side, index in its list]}):
+/// 3 turns more where this guess gives it the item that makes them last 8 turns.
+fn longer_effects(b: &mut Battle, v: &Value, src: &[Vec<usize>; 2]) {
+    let d = dex();
+    for (what, by) in v.get("setters").and_then(|x| x.as_object()).into_iter().flatten() {
+        let (Some(si), Some(li)) = (by.get(0).and_then(|x| x.as_u64()), by.get(1).and_then(|x| x.as_u64())) else { continue };
+        let si = (si as usize).min(1);
+        let Some(ti) = src[si].iter().position(|&i| i == li as usize) else { continue };
+        let item = match what.as_str() {
+            "weather" => match b.field.weather {
+                Weather::Rain => "damprock",
+                Weather::Sun => "heatrock",
+                Weather::Sand => "smoothrock",
+                Weather::Snow => "icyrock",
+                _ => continue,
+            },
+            "terrain" => "terrainextender",
+            _ => "lightclay",
+        };
+        if d.item_id(item) != Some(b.sides[si].mons[ti].item) {
+            continue;
+        }
+        let (f, c) = (&mut b.field, &mut b.sides[si].cond);
+        let turns = match what.as_str() {
+            "weather" => &mut f.weather_turns,
+            "terrain" => &mut f.terrain_turns,
+            "reflect" => &mut c.reflect,
+            "lightscreen" => &mut c.light_screen,
+            "auroraveil" => &mut c.aurora_veil,
+            _ => continue,
+        };
+        if (1..=5).contains(turns) {
+            *turns += 3;
         }
     }
 }
@@ -390,10 +496,26 @@ pub fn determinizations(v: &Value, count: usize, seed: u64) -> Result<Vec<Positi
     Ok(out)
 }
 
-/// A position with the opponent's unknowns drawn by `r` (the likeliest values when None). Our own side is never
-/// sampled.
+/// Where the opponent's Pokémon aren't known until they appear (no team preview), its side has `unseen`: guesses at the
+/// rest of its team, each a list of whole Pokémon. One guess (the first, or drawn by `r`) joins those seen.
+fn with_unseen(v: &Value, r: &mut Option<&mut Xoshiro>) -> Option<Value> {
+    let foe = 1 - n(v, "side").clamp(0, 1) as usize;
+    let guesses = v.get("sides")?.get(foe)?.get("unseen")?.as_array().filter(|g| !g.is_empty())?;
+    let i = r.as_deref_mut().map_or(0, |r| ((r.next_f64() * guesses.len() as f64) as usize).min(guesses.len() - 1));
+    let rest = guesses[i].as_array()?.clone();
+    let mut whole = v.clone();
+    whole["sides"][foe]["pokemon"].as_array_mut()?.extend(rest);
+    Some(whole)
+}
+
+/// A position with the opponent's unknowns drawn by `r` (the likeliest values when None). Of our own side only the
+/// length of a sleep is drawn: the game doesn't tell us either.
 pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Position, String> {
     let d = dex();
+    let whole = with_unseen(v, &mut r);
+    let v = whole.as_ref().unwrap_or(v);
+    // Pokémon a side plays: four after team preview; the random formats play all six
+    let size = v.get("teamSize").and_then(|x| x.as_u64()).unwrap_or(4).clamp(1, 6) as usize;
     let request = s(v, "request");
     let side = n(v, "side").clamp(0, 1) as usize;
     let sides = v.get("sides").and_then(|x| x.as_array()).ok_or("no sides")?;
@@ -405,7 +527,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
     for si in 0..2 {
         let list = sides[si].get("pokemon").and_then(|x| x.as_array()).ok_or("no pokemon")?;
         // our own list after team preview is exactly the brought team; the opponent's may hold all six
-        let picked = if si == side { list.len().min(if request == "teampreview" { 6 } else { 4 }) } else { 4 };
+        let picked = if si == side { list.len().min(if request == "teampreview" { 6 } else { size }) } else { size };
         let theirs = si != side;
         let chosen = pick_entries(list, request, picked, sides[si].get("backs").filter(|_| theirs), if theirs { r.as_deref_mut() } else { None });
         for &i in &chosen {
@@ -418,6 +540,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
     }
     let mut b = Battle::new([&sets[0], &sets[1]]);
     b.turn = n(v, "turn").max(0) as u16;
+    b.sleep_clause = size > 4;
     let f = v.get("field").cloned().unwrap_or(Value::Null);
     b.field.weather = Weather::parse(s(&f, "weather"));
     b.field.weather_turns = if b.field.weather == Weather::None { 0 } else { n(&f, "weatherTurns").clamp(1, 8) as u8 };
@@ -425,6 +548,8 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
     b.field.terrain_turns = if b.field.terrain == Terrain::None { 0 } else { n(&f, "terrainTurns").clamp(1, 8) as u8 };
     b.field.trick_room = n(&f, "trickRoom").clamp(0, 5) as u8;
     b.field.gravity = n(&f, "gravity").clamp(0, 5) as u8;
+    // the teams as they were built, for a transformed Pokémon's copied stats and moves
+    let built = b.sides;
     for si in 0..2 {
         let sv = &sides[si];
         let list = sv.get("pokemon").and_then(|x| x.as_array()).unwrap();
@@ -460,7 +585,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     let sp = d.sp(cid);
                     m.species = cid;
                     m.types = sp.types;
-                    let st = calc_stats(sp, &m.sp, &d.natures[m.nature as usize]);
+                    let st = calc_stats_at(sp, &m.sp, &d.natures[m.nature as usize], m.level);
                     m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
                     // the Mega's own ability: the state's may be the one revealed before it Mega Evolved (an
                     // Intimidate on switch-in, then Mega Salamence's Aerilate)
@@ -480,7 +605,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     let sp = d.sp(cid);
                     m.species = cid;
                     m.types = sp.types;
-                    let st = calc_stats(sp, &m.sp, &d.natures[m.nature as usize]);
+                    let st = calc_stats_at(sp, &m.sp, &d.natures[m.nature as usize], m.level);
                     m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
                     m.weight_hg = sp.weight_hg;
                     if sp.forme == "Hero" {
@@ -488,6 +613,9 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                         m.base_species = cid;
                     }
                 }
+            }
+            if let Some(t) = p.get("transform") {
+                apply_transform(m, t, s(p, "ability"), &built);
             }
             if side_ref.mega_used {
                 m.can_mega = None;
@@ -514,10 +642,15 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                 "tox" => Status::Tox,
                 _ => Status::None,
             };
+            m.own_sleep = m.status == Status::Slp && m.moves[..m.nmoves as usize].iter().any(|&x| d.mv(x).name == "Rest");
             let st_turns = n(p, "statusTurns").max(0) as u8;
             m.status_turns = match m.status {
-                // Champions sleep lasts 2 or 3 turns: what's left after `st_turns` turns asleep
-                Status::Slp => 3u8.saturating_sub(st_turns).max(1),
+                // Champions sleep lasts 2 turns (one time in three) or 3: what's left after `st_turns` turns asleep. The
+                // length is hidden from both players, so it is drawn for either side; Rest's is always 3.
+                Status::Slp => {
+                    let short = !m.own_sleep && st_turns < 2 && r.as_deref_mut().is_some_and(|r| r.next_f64() < 1.0 / 3.0);
+                    (3 - short as u8).saturating_sub(st_turns).max(1)
+                }
                 Status::Frz => 3u8.saturating_sub(st_turns).max(1),
                 Status::Tox => st_turns,
                 _ => 0,
@@ -527,8 +660,9 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     m.boosts[i] = o.get(*k).and_then(|x| x.as_i64()).unwrap_or(0).clamp(-6, 6) as i8;
                 }
             }
-            // PP
-            if let Some(pp) = p.get("pp").and_then(|x| x.as_array()) {
+            // PP (a transformed Pokémon's copied moves have theirs already)
+            if m.transformed.is_some() {
+            } else if let Some(pp) = p.get("pp").and_then(|x| x.as_array()) {
                 for (i, x) in pp.iter().enumerate().take(m.nmoves as usize) {
                     m.pp[i] = x.as_u64().unwrap_or(m.pp[i] as u64).min(64) as u8;
                 }
@@ -558,7 +692,9 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                 }
             }
             // a Choice item the state's sender couldn't know of (a guess, or an open sheet's) locks the user all the same
-            if m.active && m.vol.choice_lock.is_none() && d.item(m.item).is_choice {
+            // (not one swapped onto it since its last move: "newitem")
+            let new_item = p.get("volatiles").and_then(|x| x.as_array()).is_some_and(|x| x.iter().any(|y| y == "newitem"));
+            if m.active && m.vol.choice_lock.is_none() && d.item(m.item).is_choice && !new_item {
                 m.vol.choice_lock = m.last_move.filter(|&x| m.move_slot(x).is_some());
             }
         }
@@ -567,6 +703,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
         side_ref.order = [0, 1, 2, 3, 4, 5];
     }
     link_commander(&mut b);
+    longer_effects(&mut b, v, &src);
     b.request = match request {
         "teampreview" => RequestKind::TeamPreview,
         "switch" => RequestKind::Switch,
@@ -587,7 +724,11 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
                     let i = b.sides[si].active[slot];
                     i == NONE || b.sides[si].mons[i as usize].fainted
                 };
-                if wanted && bench > 0 {
+                // Revival Blessing: this "switch" picks one of our fainted Pokémon to come back, whoever is on the bench
+                if wanted && si == side && v.get("reviving").and_then(|x| x.get(slot)).and_then(|x| x.as_bool()).unwrap_or(false) {
+                    mask |= 1 << slot;
+                    b.sides[si].revival[slot] = true;
+                } else if wanted && bench > 0 {
                     mask |= 1 << slot;
                     bench -= 1;
                 }
@@ -602,13 +743,282 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
             b.switch_mask[si] = mask;
         }
         b.mid_turn = mid;
+        if mid {
+            rest_of_turn(&mut b, v, side, &src, &mut r);
+        }
     }
     Ok(Position { battle: b, side, source_index: src })
 }
+
+/// A switch in the middle of a turn (U-turn, Parting Shot, Eject Button): the turn goes on after it. Those whose `acted` is
+/// false still move: our partner as we chose (`lastChoice`), the opponent's Pokémon as people would (`human::model`), drawn
+/// by `r`, or likeliest first without. A state that doesn't say who has acted ends the turn there, as before.
+fn rest_of_turn(b: &mut Battle, v: &Value, side: usize, src: &[Vec<usize>; 2], r: &mut Option<&mut Xoshiro>) {
+    let mut left = [[false; 2]; 2];
+    let mut said = false;
+    for si in 0..2 {
+        for slot in 0..2 {
+            let i = b.sides[si].active[slot];
+            if i == NONE || b.sides[si].mons[i as usize].fainted {
+                continue;
+            }
+            if let Some(acted) = v["sides"][si]["pokemon"][src[si][i as usize]].get("acted").and_then(|x| x.as_bool()) {
+                said = true;
+                left[si][slot] = !acted && b.switch_mask[si] & (1 << slot) == 0;
+            }
+        }
+        for (key, guard) in [("wideguard", 0), ("quickguard", 1)] {
+            let up = v["sides"][si]["pokemon"].as_array().into_iter().flatten().any(|p| {
+                p.get("volatiles").and_then(|x| x.as_array()).is_some_and(|x| x.iter().any(|y| y == key))
+            });
+            if up {
+                let c = &mut b.sides[si].cond;
+                *(if guard == 0 { &mut c.wide_guard } else { &mut c.quick_guard }) = true;
+            }
+        }
+    }
+    if !said {
+        return;
+    }
+    // the choices as they were at the turn's start: everyone still in place
+    let mut t = *b;
+    (t.request, t.mid_turn, t.switch_mask) = (RequestKind::Move, false, [0, 0]);
+    let mut seed = Xoshiro::new(0x51AB ^ b.turn as u64);
+    let mut ch = [Choice::PASS; 2];
+    let plain = |s: &str| s.replace(" mega", "");
+    let ours = plain(s(v, "lastChoice"));
+    let said: Vec<&str> = ours.split(", ").collect();
+    let mine = t.legal_choices(side, false);
+    let mut switcher = i8::MAX;   // the priority of the move that brought the switch: nobody left has a higher one
+    for slot in 0..2 {
+        let p = Pos::new(side, slot);
+        // (a slot whose Pokémon was gone when we chose isn't in the choice: then the one said is the other's)
+        let part = if said.len() == 2 { said[slot] } else { said[0] };
+        let found = mine.iter().map(|c| c.slots[slot]).find(|c| {
+            let mut one = Choice::PASS;
+            one.slots[slot] = *c;
+            matches!(c, SlotChoice::Move { .. }) && plain(&t.choice_string(side, &one)).split(", ").any(|x| x == part)
+        });
+        let Some(SlotChoice::Move { slot: ms, target, .. }) = found else { continue };
+        if left[side][slot] {
+            ch[side].slots[slot] = SlotChoice::Move { slot: ms, target, mega: false };
+        } else if b.switch_mask[side] & (1 << slot) != 0 && ms < 4 {
+            let m = b.m(p);
+            let id = m.moves[ms as usize];
+            if m.last_move == Some(id) {
+                switcher = t.move_base_priority(p, ms);
+            }
+        }
+    }
+    let foe = 1 - side;
+    if left[foe] != [false; 2] {
+        let mut theirs = t.legal_choices(foe, false);
+        theirs.retain(|c| {
+            (0..2).all(|k| match c.slots[k] {
+                _ if !left[foe][k] => true,
+                SlotChoice::Move { slot: ms, mega: false, .. } => t.move_base_priority(Pos::new(foe, k), ms) <= switcher,
+                _ => false,
+            })
+        });
+        let q = crate::search::human::model().map(|hm| hm.joint_probs(&t, foe, &theirs)).unwrap_or(vec![1.0; theirs.len()]);
+        let list: Vec<(Choice, f64)> = theirs.into_iter().zip(q).map(|(c, x)| (c, x as f64)).collect();
+        let i = if r.is_some() {
+            draw(&list, |_| true, r)
+        } else {
+            (0..list.len()).max_by(|&a, &b| list[a].1.total_cmp(&list[b].1))
+        };
+        if let Some(i) = i {
+            ch[foe] = list[i].0;
+        }
+        for k in 0..2 {
+            if !left[foe][k] {
+                ch[foe].slots[k] = SlotChoice::Pass;
+            }
+        }
+    }
+    let rng = match r {
+        Some(r) => &mut **r,
+        None => &mut seed,
+    };
+    b.resume_turn(&mut Ctx::new(rng), ch);
+}
+
+/// How many guesses a search of this position needs at least: each draws the moves still to come this turn once.
+pub fn guesses_wanted(b: &Battle, dets: usize) -> usize {
+    let theirs = b.queue[..b.qlen as usize].iter().any(|a| a.kind == ActionKind::Move && b.switch_mask[a.side as usize] == 0);
+    if b.request == RequestKind::Switch && b.mid_turn && theirs { dets.max(MID_TURN_GUESSES) } else { dets }
+}
+
+const MID_TURN_GUESSES: usize = 24;
 
 /// Maps a choice made on the battle (team indices) to the state's numbering. Our side's battle team is the
 /// state's own list in order, so a choice string from `Battle::choice_string` already matches Showdown's.
 pub fn team_choice_string(pos: &Position, picks: &[u8; 4]) -> String {
     let idx = &pos.source_index[pos.side];
     format!("team {}", picks.iter().map(|&i| (idx[i as usize] + 1).to_string()).collect::<String>())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// An open sheet's nature comes with stat points people give it with that nature.
+    #[test]
+    fn a_shown_nature_brings_its_points() {
+        let d = dex();
+        let mut r = Xoshiro::new(1);
+        for nat in ["adamant", "jolly"] {
+            let p = serde_json::json!({"species": "sneasler", "baseSpecies": "Sneasler", "item": "?", "ability": "", "moves": [], "nature": nat});
+            for _ in 0..100 {
+                let set = build_set(&p, Some(&mut r), true).unwrap();
+                assert_eq!(d.nature_index(nat), Some(set.nature as usize));
+                let u = usage().get_or_base("Sneasler").unwrap();
+                assert!(u.spreads.iter().filter_map(|x| parse_spread(&x.0)).any(|(n, sp)| d.nature_index(&n) == Some(set.nature as usize) && sp == set.sp));
+            }
+        }
+    }
+
+    /// The model corrected for the choices no record tells: less Protect from a Pokémon that would be knocked out first,
+    /// nothing changed for one in no danger, and the records' chances found again from the corrected ones.
+    #[test]
+    fn unseen_choices_were_attacks() {
+        use crate::search::human::HumanModel;
+        use crate::sim::choice::SlotChoice;
+        let file = format!("{}/data/candidates/human_policy_v16.json", env!("CARGO_MANIFEST_DIR"));
+        let (old, new) = (HumanModel::load(&file).unwrap(), HumanModel::load(&(file + "+unseen")).unwrap());
+        let mon = |sp: &str, at: u32, hp: u32, moves: &[&str]| serde_json::json!({"species": sp, "active": at, "hpPercent": hp, "moves": moves});
+        let at = |hp: u32| {
+            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+                {"pokemon": [mon("Sneasler", 0, 100, &["closecombat", "protect", "direclaw", "fakeout"]), mon("Garchomp", 1, 100, &["earthquake", "protect", "dragonclaw", "rockslide"])]},
+                {"pokemon": [mon("Kingambit", 0, hp, &["kowtowcleave", "protect", "suckerpunch", "lowkick"]), mon("Incineroar", 1, hp, &["flareblitz", "protect", "knockoff", "partingshot"])]}]});
+            from_json(&v).unwrap().battle
+        };
+        let guard = |b: &Battle, q: &[f32], c: &[crate::sim::choice::Choice]| -> f32 {
+            let is = |k: usize, s: &SlotChoice| matches!(*s, SlotChoice::Move { slot, .. } if slot < 4 && dex().mv(b.m(Pos::new(1, k)).moves[slot as usize]).stalling);
+            c.iter().zip(q).map(|(c, q)| q * (0..2).filter(|&k| is(k, &c.slots[k])).count() as f32).sum()
+        };
+        let b = at(20);
+        let c = b.legal_choices(1, false);
+        let (p, q) = (old.joint_probs(&b, 1, &c), new.joint_probs(&b, 1, &c));
+        assert!((q.iter().sum::<f32>() - 1.0).abs() < 1e-4);
+        assert!(guard(&b, &q, &c) < 0.95 * guard(&b, &p, &c), "{} {}", guard(&b, &q, &c), guard(&b, &p, &c));
+        assert!(new.as_recorded(&b, 1, &c, &q).iter().zip(&p).all(|(a, b)| (a - b).abs() < 1e-4));
+        assert!(new.with_unseen(&b, 1, &c, &p).iter().zip(&q).all(|(a, b)| (a - b).abs() < 1e-4));
+        assert_eq!(old.with_unseen(&b, 1, &c, &p), p);
+        // what an unseen choice was: never Protect
+        let o = b.slot_options(1, 0, false);
+        let u = new.probs_unseen(&b, Pos::new(1, 0), &o);
+        assert!((u.iter().sum::<f32>() - 1.0).abs() < 1e-4);
+        assert!(o.iter().zip(&u).all(|(o, u)| *u == 0.0 || !matches!(*o, SlotChoice::Move { slot: 1, .. } | SlotChoice::Switch(_))));
+    }
+
+    /// A sleep's hidden length is drawn in each guess: two turns one time in three; the likeliest guess says three.
+    #[test]
+    fn a_sleep_length_is_drawn() {
+        let of = |turns: u8, moves: &[&str]| {
+            let mon = |sp: &str, st: &str| serde_json::json!({"species": sp, "active": true, "hpPercent": 100, "status": st, "statusTurns": turns, "moves": moves});
+            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+                {"pokemon": [mon("Incineroar", "slp"), mon("Garchomp", "")]}, {"pokemon": [mon("Sneasler", "slp"), mon("Kingambit", "")]}]});
+            let ps = determinizations(&v, 3001, 5).unwrap();
+            [0, 1].map(|t| {
+                let left = |p: &Position| p.battle.sides[t].mons.iter().find(|m| m.status == Status::Slp).unwrap().status_turns;
+                (left(&ps[0]), ps[1..].iter().filter(|p| left(p) == left(&ps[0])).count() as f64 / 3000.0)
+            })
+        };
+        for (turns, likely, share) in [(0, 3, 2.0 / 3.0), (1, 2, 2.0 / 3.0), (2, 1, 1.0)] {
+            for (l, f) in of(turns, &["Protect"]) {
+                assert_eq!(l, likely);
+                assert!((f - share).abs() < 0.04, "after {turns} turns asleep: {f}");
+            }
+        }
+        assert_eq!(of(1, &["Rest"]), [(2, 1.0); 2]);
+    }
+
+    fn mon(sp: &str, item: &str, moves: &[&str], slot: Option<u8>, more: Value) -> Value {
+        let mut v = serde_json::json!({"species": sp, "baseSpecies": sp, "item": item, "ability": "", "moves": moves, "hpPercent": 100, "active": slot, "revealed": true, "brought": 1});
+        for (k, x) in more.as_object().unwrap() {
+            v[k] = x.clone();
+        }
+        v
+    }
+
+    /// What the log only implies about a Pokémon reaches the battle: Ally Switch's repeats, hits taken, a swapped item.
+    #[test]
+    fn counters_from_the_log() {
+        let of = |vol: &[&str]| {
+            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+                {"pokemon": [mon("Annihilape", "choicescarf", &["ragefist", "protect"], Some(0), serde_json::json!({"volatiles": vol})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({}))]},
+                {"pokemon": [mon("Sneasler", "", &["protect"], Some(0), serde_json::json!({})), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({}))]}]});
+            let m = from_json(&v).unwrap().battle.sides[0].mons[0];
+            (m.vol.ally_switch, m.vol.ally_switch_counter, m.times_attacked, m.vol.choice_lock.is_some())
+        };
+        assert_eq!(of(&[]), (0, 0, 0, false));
+        assert_eq!(of(&["allyswitch_count:2", "timesattacked:3", "lastmove:ragefist"]), (1, 9, 3, true));
+        assert_eq!(of(&["allyswitch_count:1:now", "lastmove:ragefist", "newitem"]), (2, 3, 0, false));
+    }
+
+    /// A screen or weather by a Pokémon whose item we don't know lasts 3 turns more where the guess gives it the item.
+    #[test]
+    fn long_screens_follow_the_guess() {
+        let sets = serde_json::json!({"item": "?", "sets": [{"w": 0.5, "item": "lightclay", "moves": ["reflect"]}, {"w": 0.5, "item": "leftovers", "moves": ["reflect"]}]});
+        let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "setters": {"reflect": [1, 0]}, "sides": [
+            {"pokemon": [mon("Incineroar", "", &["protect"], Some(0), serde_json::json!({})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({}))]},
+            {"conditions": {"reflect": 4}, "pokemon": [mon("Grimmsnarl", "?", &["reflect"], Some(0), sets), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({}))]}]});
+        let clay = dex().item_id("lightclay").unwrap();
+        let all = determinizations(&v, 60, 3).unwrap();
+        let long = all.iter().filter(|p| p.battle.sides[1].cond.reflect == 7).count();
+        assert!(all.iter().all(|p| p.battle.sides[1].cond.reflect == if p.battle.sides[1].mons[0].item == clay { 7 } else { 4 }));
+        assert!((10..50).contains(&long), "{long}");
+    }
+
+    /// After our U-turn the turn goes on: those who haven't acted still move, and the turn ends.
+    #[test]
+    fn a_switch_in_mid_turn_goes_on_with_the_turn() {
+        let state = |acted: Option<bool>, partner: bool| {
+            let a = |x: Option<bool>, vol: &[&str]| x.map_or(serde_json::json!({"volatiles": vol}), |x| serde_json::json!({"acted": x, "volatiles": vol}));
+            serde_json::json!({"side": 0, "request": "switch", "turn": 3, "midTurn": true, "forceSwitch": [true, false], "lastChoice": "move 1 1, move 2 2 mega",
+                "field": {"weather": "raindance", "weatherTurns": 3}, "sides": [
+                {"pokemon": [mon("Staraptor", "", &["uturn", "bravebird"], Some(0), a(acted.map(|_| true), &["lastmove:uturn"])), mon("Kingambit", "", &["protect", "ironhead"], Some(1), a(acted.map(|_| partner), &[])),
+                    mon("Ceruledge", "", &["bitterblade", "protect"], None, serde_json::json!({})), mon("Garchomp", "", &["earthquake", "protect"], None, serde_json::json!({}))]},
+                {"pokemon": [mon("Sneasler", "", &["closecombat", "protect", "fakeout", "direclaw"], Some(0), a(acted, &[])), mon("Froslass", "", &["blizzard", "protect", "auroraveil", "shadowball"], Some(1), a(acted, &[])),
+                    mon("Incineroar", "", &["flareblitz"], None, serde_json::json!({})), mon("Primarina", "", &["hypervoice"], None, serde_json::json!({}))]}]})
+        };
+        let after = |v: &Value| {
+            let ps = determinizations(v, 40, 9).unwrap();
+            assert!(ps.iter().all(|p| p.battle.request == RequestKind::Switch && p.battle.mid_turn));
+            let moves: Vec<usize> = ps.iter().map(|p| p.battle.queue[..p.battle.qlen as usize].iter().filter(|a| a.kind == ActionKind::Move).count()).collect();
+            // no Protect or Fake Out: those go before a U-turn
+            for p in &ps {
+                for a in p.battle.queue[..p.battle.qlen as usize].iter().filter(|a| a.kind == ActionKind::Move && a.side == 1) {
+                    let m = p.battle.sides[1].mons[a.mon as usize];
+                    assert!(d_name(m.moves[a.arg as usize]) != "Protect" && d_name(m.moves[a.arg as usize]) != "Fake Out");
+                }
+            }
+            let mut rng = Xoshiro::new(4);
+            let (mut hit, mut rain) = (0, vec![]);
+            for p in &ps {
+                let mut b = p.battle;
+                let mut c = Choice::PASS;
+                c.slots[0] = SlotChoice::Switch(2);
+                b.choose(&mut Ctx::new(&mut rng), [c, Choice::PASS]);
+                hit += (b.sides[0].mons.iter().take(4).any(|m| m.hp < m.maxhp)) as usize;
+                rain.push(b.field.weather_turns);
+            }
+            (moves, hit, rain)
+        };
+        fn d_name(id: MoveId) -> &'static str {
+            &dex().mv(id).name
+        }
+        // everyone to move: three actions, someone of ours gets hurt nearly always, and the rain has a turn less
+        let (moves, hit, rain) = after(&state(Some(false), false));
+        assert!(moves.iter().all(|&n| n == 3) && hit > 25 && rain.iter().all(|&t| t == 2), "{moves:?} {hit} {rain:?}");
+        let (moves, _, _) = after(&state(Some(false), true));
+        assert!(moves.iter().all(|&n| n == 2));
+        // all have acted: only the turn's end is left
+        let (moves, hit, rain) = after(&state(Some(true), true));
+        assert!(moves.iter().all(|&n| n == 0) && hit == 0 && rain.iter().all(|&t| t == 2));
+        // a state that doesn't say: as before, the next turn at once
+        let (moves, hit, rain) = after(&state(None, true));
+        assert!(moves.iter().all(|&n| n == 0) && hit == 0 && rain.iter().all(|&t| t == 3));
+    }
 }

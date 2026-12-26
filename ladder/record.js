@@ -5,6 +5,8 @@
 //   ladder/RESULTS.md            record, rating, and every game with both teams and a link to its replay
 //   ladder/logs/ROOM.log         the battle log, turn by turn (Showdown's protocol, what its replay viewer plays)
 //   ladder/replays/ROOM.html     a replay file like Showdown's "Download replay": open it in a browser
+//   ladder/bo3.json              the best-of-three ladder's matches, from GAMES_DIR/../bo3/games (record-bo3.js)
+//   ladder/random.json           the random doubles ladder's games, from GAMES_DIR/../ditto/games (record-random.js)
 //   ladder/games/ROOM.json       the game's facts as data (teams, what each side revealed, ratings, result)
 // Opponents' user names are replaced with "Opponent": the repository is public. Everything else is as played.
 //
@@ -24,9 +26,9 @@ const teamFile = opt('--team') || path.join(OUT, '..', 'engine', 'teams', 'recom
 const teamIndex = +(opt('--team-index') || 3);
 
 /** The player's settings as published: today's version numbers (they changed on Dec 23, 2026) and no folders of the ladder machine. */
-const named = p => p && String(p).replace(/path=[^:|]*\/tyranitar-v([\d.]+)\//g, (_, v) => `path=tyranitar-v${v === '0.1' ? '1.2' : v}/`)
+const named = p => p && String(p).replace(/path=[^:|]*\/((salamence|metagross)-v[\d.]+)\/[^:|]*/g, 'path=$1/$2-engine').replace(/tp=[^:|]*\/(teams_md\.json)/g, 'tp=$1').replace(/path=[^:|]*\/tyranitar-v([\d.]+)\//g, (_, v) => `path=tyranitar-v${v === '0.1' ? '1.2' : v}/`)
   .replace(/(path|rh|rp|w|h)=[^:|]*\/(v[\d.]+)\/engine\/([^:|]*)/g, (_, k, v, f) => k === 'path' ? `path=${v}/engine` : `${k}=${f}`)
-  .replace(/mem=[^:|]*\/(mem-(?:tyranitar-)?v[\d.]+\.json)/g, 'mem=$1').replace(/mem-v1\.3\.1\.json/g, 'mem-v1.4.json').replace(/mem-v1\.3\.2\.json/g, 'mem-v1.5.json').replace(/(vnet|human_policy)_v131\.json/g, '$1_v14.json');
+  .replace(/mem=[^:|]*\/(mem-(?:(?:tyranitar|salamence|metagross)-)?v[\d.]+\.json)/g, 'mem=$1').replace(/mem-v1\.3\.1\.json/g, 'mem-v1.4.json').replace(/mem-v1\.3\.2\.json/g, 'mem-v1.5.json').replace(/(vnet|human_policy)_v131\.json/g, '$1_v14.json');
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const species = details => details.split(',')[0].trim();
@@ -137,6 +139,12 @@ function setLine(m) {
   return `${m.species}${m.fainted ? ' (fainted)' : ''}${bits.length ? ': ' + bits.join(' · ') : ''}`;
 }
 
+/** Writes a file only when its text changed: thousands of games are already there. */
+function put(file, text) {
+  try { if (fs.readFileSync(file, 'utf8') === text) return; } catch {}
+  fs.writeFileSync(file, text);
+}
+
 function main() {
   for (const d of ['logs', 'replays', 'games']) fs.mkdirSync(path.join(OUT, d), {recursive: true});
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : [];
@@ -177,18 +185,19 @@ function main() {
       thinking: g.thinking || null,   // each decision: turn, choice, the engine's info line and policy (or why it fell back)
       p1: info.sides.p1.name || 'p1', p2: info.sides.p2.name || 'p2',
     };
-    fs.writeFileSync(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
-    fs.writeFileSync(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
+    put(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
+    put(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
     // v1.3 and later by the player that played it (its value net, and `tp` for v1.5, which has v1.4's nets; the files were named v131 until Dec 23), so a game running at a switch keeps its own version; earlier ones by start time
+    const sal = /\/((?:salamence|metagross)-)v([\d.]+)\//.exec(String(g.player || ''));
     const ty = /tyranitar-v([\d.]+)\//.exec(String(g.player || ''));   // Tyranitar plays from a folder named after its version (v1.2 from tyranitar-v0.1, its name until Dec 23)
-    rec.version = ty ? 'tyranitar-' + (ty[1] === '0.1' ? '1.2' : ty[1]) : /reply_v17\.json/.test(String(g.player || '')) ? '1.7' : /vnet_v16\.json/.test(String(g.player || '')) ? '1.6' : /vnet_v(131|14)\.json.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.5' : /vnet_v(131|14)\.json/.test(String(g.player || '')) ? '1.4' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
+    rec.version = sal ? sal[1] + sal[2] : ty ? 'tyranitar-' + (ty[1] === '0.1' ? '1.2' : ty[1]) : /\/v1\.9\/engine\//.test(String(g.player || '')) ? '1.9' : /\/v1\.8\/engine\//.test(String(g.player || '')) ? '1.8' : /reply_v17\.json/.test(String(g.player || '')) ? '1.7' : /vnet_v16\.json/.test(String(g.player || '')) ? '1.6' : /vnet_v(131|14)\.json.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.5' : /vnet_v(131|14)\.json/.test(String(g.player || '')) ? '1.4' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
     if (String(g.player || '').startsWith('pilot:')) { rec.version = 'pilots'; rec.arm = g.arm || String(g.player).slice(6); }   // the pilot campaign: a play style, not an engine
     // teams and styles shuffled together: a game rejoined after its preview may have changed style, so it counts for its team but for no style
     if (!played.sure && (VERSIONS.find(v => v.version === rec.version) || {}).combos) rec.arm = null;
     const oppId = String(oppName || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     if (labels && oppId) met[g.room] = [crypto.createHash('sha256').update(labels.salt + oppId).digest('hex').slice(0, 10), labels.ranks[oppId] ?? null];
     const {p1, p2, ...data} = rec;
-    fs.writeFileSync(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
+    put(path.join(OUT, 'games', `${g.room}.json`), JSON.stringify(data, null, 1) + '\n');
     games.push(rec);
   }
   games.sort((a, b) => a.date.localeCompare(b.date));
@@ -196,6 +205,10 @@ function main() {
   if (rooms.length) fs.writeFileSync(oppFile, '{"about": "Each game\'s opponent: a scrambled label for the account, and whether it has Showdown\'s bot rank (true, false, or null when not known). Written by ladder/record.js.",\n"games": {\n' + rooms.map(r => JSON.stringify(r) + ': ' + JSON.stringify(met[r])).join(',\n') + '\n}}\n');
   fs.writeFileSync(path.join(OUT, 'RESULTS.md'), results(games, ownGames));
   require('child_process').execFileSync(process.execPath, [path.join(OUT, 'build-index.mjs')], {stdio: 'ignore'});   // the page's data
+  const bo3 = path.join(dir, '..', 'bo3', 'games');   // the best-of-three ladder's matches, if there are any
+  if (fs.existsSync(bo3)) require('child_process').execFileSync(process.execPath, [path.join(OUT, 'record-bo3.js'), bo3], {stdio: 'ignore'});
+  const random = path.join(dir, '..', 'ditto', 'games');
+  if (fs.existsSync(random)) require('child_process').execFileSync(process.execPath, [path.join(OUT, 'record-random.js'), random], {stdio: 'ignore'});
   console.log(`recorded ${games.length} games`);
 }
 
@@ -221,7 +234,7 @@ function results(games, ownGames = 0) {
   for (const b of bots) out.push(`- ${b}: ${record(games.filter(g => bot(g) === b))}`);
   out.push('');
   out.push('## Version history', '');
-  out.push('Stockvish is the engine. It has two models, and both play here: Dragonite, which played nearly all of these games, and Tyranitar, a rebuild from scratch. Each has its own version numbers. Each version is the engine build and settings that played; `ladder/versions.json` lists them.', '');
+  out.push('Stockvish is the engine. It has three models, and all play here: Dragonite, which played nearly all of these games, and Tyranitar and Salamence, two rebuilds from scratch. Each has its own version numbers. Each version is the engine build and settings that played; `ladder/versions.json` lists them.', '');
   out.push('| Version | Played (UTC) | Accounts | Engine | Record | What it was |');
   out.push('|---|---|---|---|---|---|');
   for (const v of [...VERSIONS].reverse()) {

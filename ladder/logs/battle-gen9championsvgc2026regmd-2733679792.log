@@ -1,0 +1,135 @@
+|t:|1798088941
+|gametype|doubles
+|player|p1|Stockvishy|266|1664
+|player|p2|Opponent|1|1724
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798088950
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Politoed|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798088952
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Incineroar|Fake Out|p2a: Politoed
+|-damage|p2a: Politoed|82/100
+|cant|p2a: Politoed|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798088955
+|move|p2a: Politoed|Muddy Water|p1b: Incineroar|[spread] p1b
+|-miss|p2a: Politoed|p1a: Floette
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|14/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|57/172|[from] item: Sitrus Berry
+|move|p1a: Floette|Moonblast|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|67/100
+|move|p1b: Incineroar|Flare Blitz|p2b: Golisopod
+|-supereffective|p2b: Golisopod|2
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|-damage|p1b: Incineroar|17/172|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798088955
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798088959
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Politoed|Muddy Water|p1a: Floette|[spread] 
+|-activate|p1a: Floette|move: Protect
+|-miss|p2a: Politoed|p1b: Incineroar
+|move|p1b: Incineroar|Parting Shot|p2b: Rillaboom
+|-unboost|p2b: Rillaboom|atk|1
+|-unboost|p2b: Rillaboom|spa|1
+|
+|t:|1798088961
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187|[from] Parting Shot
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Rillaboom|Wood Hammer|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Politoed|88/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798088963
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|17/100
+|-status|p2b: Rillaboom|slp
+|move|p2a: Politoed|Muddy Water|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Floette|116/173
+|-damage|p1b: Sneasler|99/187
+|move|p1a: Floette|Dazzling Gleam|p2a: Politoed|[spread] p2a,p2b
+|-damage|p2a: Politoed|28/100
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Sneasler|110/187|[from] Grassy Terrain
+|-heal|p2a: Politoed|34/100|[from] Grassy Terrain
+|-heal|p1a: Floette|126/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798088964
+|switch|p2b: Annihilape|Annihilape, L50, F|100/100
+|turn|5
+|
+|t:|1798088966
+|move|p1b: Sneasler|Dire Claw|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|move|p1a: Floette|Moonblast|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|
+|win|Stockvishy

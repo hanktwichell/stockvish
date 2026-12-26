@@ -1,0 +1,131 @@
+|t:|1798094902
+|gametype|doubles
+|player|p1|Stockvishy|266|1645
+|player|p2|Opponent|169|1621
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798094911
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p1b: Gengar|Gengar, L50, M|135/135
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798094913
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Dragapult|U-turn|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Indeedee
+|-activate|p1a: Indeedee|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798094916
+|move|p1a: Indeedee|Helping Hand|p1b: Gengar
+|-singleturn|p1b: Gengar|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Gengar|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|5/100
+|move|p2a: Dragapult|U-turn|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-crit|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Dragapult|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|t:|1798094916
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100|[from] U-turn
+|move|p2b: Sneasler|Close Combat|p1b: Gengar
+|-immune|p1b: Gengar
+|
+|upkeep
+|
+|t:|1798094919
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|turn|3
+|
+|t:|1798094921
+|move|p1b: Gengar|Sludge Bomb|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|23/100
+|-damage|p1a: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|
+|upkeep
+|
+|t:|1798094923
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2b: Dragapult|Dragapult, L50, M|83/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|4
+|
+|t:|1798094925
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Dragapult|Dragon Darts|p1b: Incineroar
+|-damage|p1b: Incineroar|96/172
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Incineroar
+|-damage|p1b: Incineroar|12/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|55/172|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Throat Chop|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|move|p2a: Kingambit|Low Kick|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|upkeep
+|
+|t:|1798094925
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798094927
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Opponent

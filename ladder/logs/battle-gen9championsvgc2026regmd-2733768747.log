@@ -1,0 +1,172 @@
+|t:|1798110630
+|gametype|doubles
+|player|p1|Opponent|265|1623
+|player|p2|Stockvishy|266|1624
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798110672
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798110693
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2b: Rillaboom|140/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|162/172|[from] Sandstorm
+|-damage|p2b: Rillaboom|128/207|[from] Sandstorm
+|-heal|p2b: Rillaboom|140/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798110693
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|
+|t:|1798110709
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|128/207|[from] Sandstorm
+|-heal|p2b: Rillaboom|140/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798110729
+|move|p2a: Excadrill|High Horsepower|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|1/100
+|move|p1b: Excadrill|High Horsepower|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/187
+|move|p2b: Rillaboom|High Horsepower|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|3/100
+|move|p1a: Gholdengo|Make It Rain|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Excadrill
+|faint|p2b: Rillaboom
+|-damage|p1a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-heal|p1b: Excadrill|9/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798110784
+|switch|p2a: Salamence|Salamence-Mega, L50, F|162/172
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|turn|4
+|
+|t:|1798110796
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Excadrill|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|90/100
+|move|p2b: Gholdengo|Make It Rain|p1a: Tyranitar|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|5/100
+|-unboost|p2b: Gholdengo|spa|2
+|move|p1a: Tyranitar|Knock Off|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|-enditem|p2b: Gholdengo|Choice Specs|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2b: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|152/172|[from] Sandstorm
+|-heal|p1b: Excadrill|15/100|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|11/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798110803
+|move|p1b: Excadrill|Rock Slide|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|64/172
+|cant|p2a: Salamence|flinch
+|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar
+|-boost|p1a: Tyranitar|atk|1
+|-boost|p1a: Tyranitar|spe|1
+|
+|-weather|none
+|-heal|p1b: Excadrill|21/100|[from] Grassy Terrain
+|-heal|p1a: Tyranitar|17/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798110808
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Tyranitar|Knock Off|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1b: Excadrill|Rock Slide|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798110814
+|move|p2a: Salamence|Protect||[still]
+|-fail|p2a: Salamence
+|move|p1a: Tyranitar|Knock Off|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|Opponent

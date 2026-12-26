@@ -1,0 +1,133 @@
+|t:|1798086729
+|gametype|doubles
+|player|p1|Opponent|cynthia-gen4|1313
+|player|p2|Stockvishy|266|1446
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798086738
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798086740
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Raichu|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|163/172
+|move|p2a: Sneasler|Close Combat|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Regidrago
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|cant|p2b: Salamence|flinch
+|
+|upkeep
+|
+|t:|1798086741
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1798086743
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|141/172
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|27/100
+|cant|p2b: Salamence|flinch
+|
+|-heal|p1b: Rillaboom|33/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798086746
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|move|p2a: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Raichu
+|move|p2b: Salamence|Hyper Voice|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|79/100
+|
+|-heal|p1b: Heatran|85/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798086747
+|switch|p1a: Rillaboom|Rillaboom, L50, M|33/100
+|turn|4
+|
+|t:|1798086749
+|move|p1a: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|93/157
+|cant|p2a: Sneasler|flinch
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Heatran|68/100
+|faint|p1a: Rillaboom
+|move|p1b: Heatran|Flash Cannon|p2b: Salamence
+|-damage|p2b: Salamence|57/172
+|
+|-heal|p2a: Sneasler|102/157|[from] Grassy Terrain
+|-heal|p1b: Heatran|75/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798086751
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Salamence|Draco Meteor|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-heal|p2a: Sneasler|111/157|[from] Grassy Terrain
+|-heal|p1b: Heatran|81/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798086753
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Heatran
+|
+|win|Stockvishy

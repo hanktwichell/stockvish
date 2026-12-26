@@ -1,0 +1,178 @@
+|t:|1798092761
+|gametype|doubles
+|player|p1|Opponent|102|1688
+|player|p2|Stockvishy|266|1669
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798092770
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Froslass|Froslass, L50, F|177/177
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|1
+|
+|t:|1798092799
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p2b: Basculegion|Flip Turn|p1a: Froslass
+|-damage|p1a: Froslass|63/100
+|
+|t:|1798092802
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207|[from] Flip Turn
+|move|p2a: Froslass|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-crit|p1b: Sneasler
+|-damage|p1a: Froslass|46/100
+|-damage|p1b: Sneasler|32/100
+|move|p1a: Froslass|Shadow Ball|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|180/207
+|move|p1b: Sneasler|Dire Claw|p2b: Kingambit
+|-immune|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798092825
+|switch|p1a: Regice|Regice, L50|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|move|p2a: Froslass|Shadow Ball|p1a: Regice
+|-damage|p1a: Regice|80/100
+|-unboost|p1a: Regice|spd|1
+|move|p1b: Sneasler|Close Combat|p2b: Basculegion
+|-immune|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|86/100|[from] ability: Ice Body
+|upkeep
+|turn|3
+|
+|t:|1798092856
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Basculegion|Flip Turn|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Stockvishy|move: Aurora Veil
+|move|p1a: Regice|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|70/197
+|-status|p2b: Basculegion|par
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|91/100|[from] ability: Ice Body
+|upkeep
+|turn|4
+|
+|t:|1798092881
+|switch|p1b: Froslass|Froslass-Mega, L50, F|46/100
+|switch|p2b: Kingambit|Kingambit, L50, M|180/207
+|move|p2a: Froslass|Blizzard|p1a: Regice|[spread] p1a,p1b
+|-resisted|p1a: Regice|1
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Regice|77/100
+|-damage|p1b: Froslass|27/100
+|move|p1a: Regice|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|141/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|83/100|[from] ability: Ice Body
+|upkeep
+|turn|5
+|
+|t:|1798092900
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|move|p2a: Froslass|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|63/100
+|move|p1a: Regice|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|100/207
+|move|p2b: Kingambit|Iron Head|p1a: Regice
+|-supereffective|p1a: Regice|1
+|-damage|p1a: Regice|27/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798092923
+|move|p2a: Froslass|Shadow Ball|p1a: Regice
+|-damage|p1a: Regice|0 fnt
+|faint|p1a: Regice
+|move|p1b: Heatran|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Froslass|77/177
+|-damage|p2b: Kingambit|32/207
+|move|p2b: Kingambit|Low Kick|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798092924
+|switch|p1b: Sneasler|Sneasler, L50, F|32/100
+|switch|p1a: Froslass|Froslass-Mega, L50, F|27/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|7
+|
+|t:|1798092945
+|switch|p2b: Basculegion|Basculegion, L50, M|70/197 par
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p1a: Froslass|Shadow Ball|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Stockvishy|move: Aurora Veil
+|upkeep
+|turn|8
+|
+|t:|1798092969
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Froslass|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798092974
+|switch|p2b: Kingambit|Kingambit, L50, M|32/207
+|move|p2a: Froslass|Shadow Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

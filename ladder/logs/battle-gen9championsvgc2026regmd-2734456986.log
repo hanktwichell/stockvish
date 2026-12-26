@@ -1,0 +1,145 @@
+|t:|1798244000
+|gametype|doubles
+|player|p1|Stockvishy|266|1722
+|player|p2|Opponent|170|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798244020
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798244044
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Salamence|Draco Meteor|p2b: Indeedee
+|-damage|p2b: Indeedee|40/100
+|-unboost|p1a: Salamence|spa|2
+|move|p2a: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798244048
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798244065
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Arcanine|Head Smash|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p2b: Indeedee|Psychic|p1b: Arcanine
+|-damage|p1b: Arcanine|144/202
+|
+|-heal|p2a: Regidrago|96/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|156/202|[from] Grassy Terrain
+|-heal|p2b: Indeedee|46/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798244082
+|move|p1b: Arcanine|Extreme Speed|p2a: Regidrago
+|-damage|p2a: Regidrago|63/100
+|move|p1a: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|39/100
+|move|p2a: Regidrago|Earth Power|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-damage|p2a: Regidrago|29/100|[from] item: Life Orb
+|move|p2b: Indeedee|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|158/204
+|
+|-heal|p2a: Regidrago|36/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|170/204|[from] Grassy Terrain
+|-heal|p2b: Indeedee|52/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798244082
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798244085
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Regidrago|Draco Meteor|p1a: Rillaboom
+|-damage|p1a: Rillaboom|6/204
+|-unboost|p2a: Regidrago|spa|2
+|-damage|p2a: Regidrago|26/100|[from] item: Life Orb
+|move|p1a: Rillaboom|Wood Hammer|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Rillaboom|0 fnt|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Regidrago|32/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798244086
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798244088
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-heal|p2a: Regidrago|38/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798244090
+|switch|p2a: Metagross|Metagross, L50|100/100
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|win|Opponent

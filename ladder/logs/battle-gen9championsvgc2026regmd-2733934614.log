@@ -1,0 +1,133 @@
+|t:|1798139916
+|gametype|doubles
+|player|p1|Stockvishy|266|1671
+|player|p2|Opponent|265|1594
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798139931
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1798139953
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Garchomp|Earthquake|p1a: Dragonite|[spread] 
+|-activate|p2a: Floette|move: Protect
+|-activate|p1b: Sneasler|move: Protect
+|-immune|p1a: Dragonite
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798139970
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Sneasler|Dire Claw|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p1a: Dragonite|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|23/100
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798139972
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798139990
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2a
+|-miss|p1a: Dragonite|p2b: Garchomp
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|45/100
+|-status|p2a: Kingambit|brn
+|move|p2b: Garchomp|Rock Slide|p1b: Basculegion|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|138/168
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-damage|p2a: Kingambit|40/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798140014
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Dragonite|Heat Wave|p2b: Floette|[spread] p2a,p2b
+|-damage|p2a: Sneasler|56/100
+|-damage|p2b: Floette|68/100
+|move|p1b: Basculegion|Last Respects|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798140015
+|switch|p2b: Garchomp|Garchomp, L50, M|23/100
+|turn|5
+|
+|t:|1798140033
+|move|p1b: Basculegion|Aqua Jet|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Basculegion|184/210|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|move|p2a: Sneasler|Gunk Shot|p1a: Dragonite
+|-damage|p1a: Dragonite|36/168
+|-status|p1a: Dragonite|psn
+|move|p1a: Dragonite|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-damage|p1a: Dragonite|15/168 psn|[from] psn
+|upkeep
+|
+|t:|1798140033
+|switch|p2a: Kingambit|Kingambit, L50, F|40/100 brn
+|turn|6
+|
+|t:|1798140039
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Basculegion|Liquidation|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Stockvishy

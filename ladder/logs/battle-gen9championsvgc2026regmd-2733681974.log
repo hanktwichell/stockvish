@@ -1,0 +1,199 @@
+|t:|1798089417
+|gametype|doubles
+|player|p1|Opponent|169|1646
+|player|p2|Stockvishy|266|1664
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798089426
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798089428
+|move|p2b: Incineroar|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|77/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|36/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|cant|p1b: Sneasler|flinch
+|move|p1a: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|159/207
+|-damage|p2b: Incineroar|165/202
+|
+|upkeep
+|turn|2
+|
+|t:|1798089430
+|switch|p1a: Gengar|Gengar, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-crit|p2b: Salamence
+|-damage|p2b: Salamence|66/172
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798089433
+|switch|p1b: Regidrago|Regidrago, L50|36/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Gengar|Sludge Bomb|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798089435
+|switch|p2b: Kingambit|Kingambit, L50, M|159/207
+|turn|4
+|
+|t:|1798089437
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Gengar|Substitute|p1a: Gengar
+|-start|p1a: Gengar|Substitute
+|-damage|p1a: Gengar|75/100
+|move|p2a: Basculegion|Last Respects|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-end|p1a: Gengar|Substitute
+|
+|upkeep
+|turn|5
+|
+|t:|1798089440
+|switch|p2a: Incineroar|Incineroar, L50, F|165/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|move|p1a: Gengar|Substitute|p1a: Gengar
+|-start|p1a: Gengar|Substitute
+|-damage|p1a: Gengar|50/100g
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|74/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798089440
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798089442
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Gengar|Shadow Ball|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Incineroar|Parting Shot|p2a: Incineroar
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2a: Incineroar|spa|1
+|
+|t:|1798089442
+|switch|p1b: Sneasler|Sneasler, L50, M|77/100|[from] Parting Shot
+|move|p2a: Incineroar|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|8/100
+|-damage|p2a: Incineroar|129/202|[from] Recoil
+|
+|upkeep
+|turn|7
+|
+|t:|1798089445
+|move|p1b: Sneasler|Fake Out|p2a: Incineroar
+|-damage|p2a: Incineroar|104/202
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Gengar|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|19/195
+|cant|p2a: Incineroar|flinch
+|
+|upkeep
+|
+|t:|1798089445
+|switch|p1b: Incineroar|Incineroar, L50, M|74/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|8
+|
+|t:|1798089447
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Gengar|Sludge Bomb|p2a: Incineroar
+|-damage|p2a: Incineroar|40/202
+|move|p1b: Incineroar|Parting Shot|p2a: Incineroar
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2a: Incineroar|spa|1
+|
+|t:|1798089447
+|switch|p1b: Regidrago|Regidrago, L50|36/100|[from] Parting Shot
+|move|p2a: Incineroar|Throat Chop|p1b: Regidrago
+|-damage|p1b: Regidrago|17/100
+|-start|p1b: Regidrago|Throat Chop|[silent]
+|
+|upkeep
+|turn|9
+|
+|t:|1798089449
+|move|p2b: Basculegion|Aqua Jet|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|7/100
+|move|p1b: Regidrago|Dragon Pulse|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p1a: Gengar|Sludge Bomb|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

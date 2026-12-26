@@ -1,0 +1,129 @@
+|t:|1798129200
+|gametype|doubles
+|player|p1|Stockvishy|266|1676
+|player|p2|Opponent|169|1684
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798129210
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798129213
+|switch|p1b: Primarina|Primarina, L50, F|187/187
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Primarina|[spread] 
+|-activate|p1a: Salamence|move: Protect
+|-immune|p1b: Primarina
+|move|p2a: Sneasler|Close Combat|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|136/187
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|
+|-heal|p1b: Primarina|147/187|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798129216
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|move|p2b: Regidrago|Dragon Energy|p1a: Heatran|[spread] p1a
+|-immune|p1b: Primarina
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|126/198
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|upkeep
+|
+|t:|1798129218
+|switch|p1b: Salamence|Salamence-Mega, L50, M|172/172
+|turn|3
+|
+|t:|1798129220
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Salamence|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p2a: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1798129221
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798129223
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1b: Rillaboom|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Rillaboom
+|move|p2b: Regidrago|Dragon Energy|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|57/198
+|-damage|p1b: Rillaboom|86/207
+|move|p1a: Heatran|Heat Wave|p2b: Regidrago|[spread] p2a,p2b
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Farigiraf|71/100
+|-damage|p2b: Regidrago|78/100
+|
+|-heal|p2b: Regidrago|84/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|98/207|[from] Grassy Terrain
+|-heal|p1a: Heatran|69/198|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|77/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798129225
+|move|p1b: Rillaboom|Grassy Glide||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p1b: Rillaboom
+|move|p2b: Regidrago|Dragon Energy|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|15/198
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Heatran|Flash Cannon|p2b: Regidrago
+|-damage|p2b: Regidrago|36/100
+|-unboost|p2b: Regidrago|spd|1
+|move|p2a: Farigiraf|Psychic|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Opponent

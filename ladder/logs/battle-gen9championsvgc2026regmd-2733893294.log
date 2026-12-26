@@ -1,0 +1,218 @@
+|t:|1798133337
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1799
+|player|p2|Opponent|266|1817
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798133357
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|167/167
+|switch|p1b: Kingambit|Kingambit, L50, F|203/203
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798133378
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Raichu|Fake Out|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Gholdengo|Shadow Ball|p1a: Raichu
+|-damage|p1a: Raichu|66/167
+|-damage|p2a: Gholdengo|90/100|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798133399
+|switch|p1b: Ceruledge|Ceruledge, L50, M|182/182
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Gholdengo
+|-damage|p2a: Gholdengo|31/100
+|-status|p2a: Gholdengo|par
+|move|p2b: Raichu|Focus Blast|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p2a: Gholdengo|Shadow Ball|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Gholdengo|22/100 par|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798133401
+|switch|p1a: Kingambit|Kingambit, L50, F|203/203
+|turn|3
+|
+|t:|1798133418
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Gholdengo|Shadow Ball|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|10/182
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|55/182|[from] item: Sitrus Berry
+|-damage|p2a: Gholdengo|12/100 par|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798133423
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Rillaboom
+|-damage|p2b: Rillaboom|79/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Gholdengo|Shadow Ball|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2a: Gholdengo|3/100 par|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|85/100|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|8/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798133423
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|5
+|
+|t:|1798133427
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Gholdengo|Make It Rain|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Staraptor|move: Protect
+|
+|-heal|p2b: Rillaboom|90/100|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|14/100 par|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798133434
+|move|p1b: Staraptor|Protect||[still]
+|-fail|p1b: Staraptor
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|139/203
+|move|p1a: Kingambit|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|44/100
+|move|p2a: Gholdengo|Make It Rain|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|88/203
+|-damage|p1b: Staraptor|40/189
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|5/100 par|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|50/100g|[from] Grassy Terrain
+|-heal|p1a: Kingambit|100/203|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|11/100 par|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798133437
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|10/189
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-heal|p1a: Kingambit|112/203|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|56/100|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|16/100 par|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798133439
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|100/100
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|48/203
+|
+|-heal|p1a: Kingambit|60/203|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|61/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798133440
+|switch|p2a: Gholdengo|Gholdengo, L50|16/100 par
+|turn|9
+|
+|t:|1798133442
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|move|p1b: Staraptor|Close Combat|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|84/100
+|-unboost|p1b: Staraptor|def|1
+|-unboost|p1b: Staraptor|spd|1
+|move|p1a: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|36/100
+|move|p2a: Gholdengo|Make It Rain|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|9/203
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1b: Staraptor
+|-damage|p2a: Gholdengo|7/100 par|[from] item: Life Orb
+|
+|-heal|p2b: Primarina|42/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798133444
+|move|p1a: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Gholdengo|Shadow Ball|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2a: Gholdengo
+|
+|win|Opponent

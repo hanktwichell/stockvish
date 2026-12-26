@@ -1,0 +1,196 @@
+|t:|1798163996
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1601
+|player|p2|Opponent|2|1644
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798164004
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1798164011
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798164017
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|131/275
+|move|p2b: Charizard|Heat Wave|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|58/275
+|move|p1a: Regidrago|Draco Meteor|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Charizard
+|-damage|p1a: Regidrago|31/275|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798164019
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|3
+|
+|t:|1798164025
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Garchomp|Earthquake|p1a: Incineroar|[spread] p2a,p1a,p1b
+|-resisted|p2a: Whimsicott|1
+|-supereffective|p1a: Incineroar|1
+|-supereffective|p1b: Sneasler|1
+|-damage|p2a: Whimsicott|77/100
+|-damage|p1a: Incineroar|64/172
+|-damage|p1b: Sneasler|73/187
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|107/172|[from] item: Sitrus Berry
+|move|p1b: Sneasler|Dire Claw|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798164027
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798164032
+|move|p1a: Incineroar|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|85/100
+|-damage|p1a: Incineroar|86/172|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p2a: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|35/187
+|cant|p2b: Garchomp|flinch
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|23/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798164039
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798164040
+|switch|p1a: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|6
+|
+|t:|1798164046
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Garchomp|Earthquake|p1b: Sneasler|[spread] p2a,p1a,p1b
+|-supereffective|p2a: Kingambit|1
+|-supereffective|p1b: Sneasler|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p1a: Indeedee|100/154
+|-damage|p1b: Sneasler|0 fnt
+|faint|p2a: Kingambit
+|faint|p1b: Sneasler
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798164046
+|switch|p1b: Regidrago|Regidrago, L50|31/275
+|turn|7
+|
+|t:|1798164052
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Garchomp|Earthquake|p1a: Indeedee|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-damage|p1a: Indeedee|46/154
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldstart|move: Trick Room|[of] p1a: Indeedee
+|
+|upkeep
+|turn|8
+|
+|t:|1798164059
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Garchomp|[miss]
+|-miss|p1b: Regidrago|p2b: Garchomp
+|move|p2b: Garchomp|Earthquake|p1b: Regidrago|[spread] p1b
+|-activate|p1a: Indeedee|move: Protect
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|turn|9
+|
+|t:|1798164065
+|move|p1a: Indeedee|Protect||[still]
+|-fail|p1a: Indeedee
+|move|p2b: Garchomp|Earthquake|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|win|Opponent

@@ -1,0 +1,194 @@
+|t:|1798119027
+|gametype|doubles
+|player|p1|Stockvishy|266|1813
+|player|p2|Opponent|169|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798119035
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p1b: Excadrill|Excadrill, L50, M|187/187
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798119038
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1b: Excadrill|High Horsepower|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|move|p1a: Tyranitar|Knock Off|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Milotic|94/100|[from] Sandstorm
+|-heal|p2a: Milotic|100/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798119041
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|move|p1b: Excadrill|High Horsepower|p2b: Salamence
+|-immune|p2b: Salamence
+|move|p1a: Tyranitar|Knock Off|p2b: Salamence
+|-damage|p2b: Salamence|75/100
+|move|p2a: Milotic|Scald|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|43/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Salamence|69/100|[from] Sandstorm
+|-damage|p2a: Milotic|94/100|[from] Sandstorm
+|-heal|p2a: Milotic|100/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798119044
+|switch|p1a: Gholdengo|Gholdengo, L50|183/183
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Salamence|Heat Wave|p1a: Gholdengo|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|99/183
+|move|p2a: Milotic|Scald|p1a: Gholdengo
+|-damage|p1a: Gholdengo|50/183
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Salamence|63/100|[from] Sandstorm
+|-damage|p2a: Milotic|94/100|[from] Sandstorm
+|-heal|p2a: Milotic|100/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798119046
+|move|p1b: Excadrill|Rock Slide|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Milotic|88/100
+|-damage|p2b: Salamence|37/100
+|move|p2b: Salamence|Heat Wave|p1b: Excadrill|[spread] p1a,p1b
+|-supereffective|p1a: Gholdengo|1
+|-supereffective|p1b: Excadrill|1
+|-damage|p1a: Gholdengo|0 fnt
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1a: Gholdengo
+|faint|p1b: Excadrill
+|move|p2a: Milotic|Scald|p1: Gholdengo|[notarget]
+|-fail|p2a: Milotic
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Salamence|31/100|[from] Sandstorm
+|-damage|p2a: Milotic|82/100|[from] Sandstorm
+|-heal|p2a: Milotic|88/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798119047
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p1a: Tyranitar|Tyranitar-Mega, L50, M|177/177
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1798119050
+|switch|p2b: Metagross|Metagross, L50|100/100
+|move|p1a: Tyranitar|Dragon Dance|p1a: Tyranitar
+|-boost|p1a: Tyranitar|atk|1
+|-boost|p1a: Tyranitar|spe|1
+|move|p1b: Rillaboom|Wood Hammer|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1b: Rillaboom|148/207|[from] Recoil
+|
+|-weather|none
+|-heal|p1b: Rillaboom|160/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798119050
+|switch|p2a: Salamence|Salamence, L50, M|31/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|6
+|
+|t:|1798119052
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Metagross|Steel Roller|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|64/100
+|
+|-heal|p2b: Metagross|70/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|172/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798119054
+|switch|p2a: Salamence|Salamence, L50, M|31/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1a: Tyranitar|Rock Slide|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Metagross|60/100
+|faint|p2a: Salamence
+|move|p2b: Metagross|Steel Roller|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|-fieldend|move: Grassy Terrain
+|faint|p1a: Tyranitar
+|move|p1b: Rillaboom|High Horsepower|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|29/100
+|
+|upkeep
+|
+|t:|1798119055
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|8
+|
+|t:|1798119057
+|move|p2b: Metagross|Body Press|p1b: Rillaboom
+|-damage|p1b: Rillaboom|111/207
+|move|p2a: Arcanine|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|win|Opponent

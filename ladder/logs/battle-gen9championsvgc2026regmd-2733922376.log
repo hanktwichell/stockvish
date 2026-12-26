@@ -1,0 +1,172 @@
+|t:|1798137968
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1821
+|player|p2|Opponent|169|1829
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798137976
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|200/200
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|1
+|
+|t:|1798137978
+|switch|p1b: Kingambit|Kingambit, L50, M|203/203
+|move|p2a: Sneasler|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|131/200
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Indeedee|Expanding Force|p1b: Kingambit|[spread] p1a
+|-immune|p1b: Kingambit
+|-damage|p1a: Milotic|53/200
+|move|p1a: Milotic|Hypnosis|p2a: Sneasler|[miss]
+|-miss|p1a: Milotic|p2a: Sneasler
+|
+|-heal|p1a: Milotic|65/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798137981
+|switch|p2a: Metagross|Metagross, L50|100/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Indeedee|Expanding Force|p1a: Milotic|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|upkeep
+|
+|t:|1798137983
+|switch|p1a: Ceruledge|Ceruledge, L50, F|182/182
+|turn|3
+|
+|t:|1798137986
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Indeedee|Expanding Force|p1a: Kingambit|[spread] p1b
+|-immune|p1a: Kingambit
+|-damage|p1b: Ceruledge|82/182
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|127/182|[from] item: Sitrus Berry
+|move|p2a: Metagross|Body Press|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|upkeep
+|
+|t:|1798137987
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798137989
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Indeedee|Expanding Force|p1a: Ceruledge|[spread] p1a
+|-immune|p1b: Kingambit
+|-damage|p1a: Ceruledge|18/182
+|move|p2a: Sneasler|Close Combat|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798137990
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|5
+|
+|t:|1798137992
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Ceruledge|Ally Switch||[still]
+|-fail|p1a: Ceruledge
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798137994
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Sneasler|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p2b: Arcanine|Head Smash|p1a: Kingambit|[miss]
+|-miss|p2b: Arcanine|p1a: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Arcanine
+|-damage|p2b: Arcanine|19/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798137996
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|-heal|p1b: Ceruledge|97/182|[from] drain|[of] p2a: Sneasler
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798137996
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2b: Arcanine|atk|1
+|turn|8
+|
+|t:|1798137999
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|StockvishTyranitar

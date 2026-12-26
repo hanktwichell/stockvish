@@ -104,9 +104,42 @@ pub struct PreviewHistory {
     pub n: f32,
     pub leads: Vec<((u8, u8), f32)>,
     pub brought: [f32; 6],
+    /// How often each was brought in the games a pair led, by pair: a lead mostly comes with the same back. Empty: the
+    /// back two by `brought` alone.
+    pub with: Vec<((u8, u8), [f32; 6])>,
 }
 
+/// How many games' weight the overall rates have beside those of the games with one lead pair (fitted walk-forward on
+/// ladder previews, docs/ENGINE.md, Dec 25).
+const WITH_BASE: f32 = 3.0;
+
 impl PreviewHistory {
+    /// The client's memory of this opponent's earlier previews (`oppPreview` in the state): {n, leads: [[i, j, count]...],
+    /// brought: [6 counts], with: [[i, j, [6 counts]]...]}, by their preview indexes.
+    pub fn from_json(h: &serde_json::Value) -> Option<PreviewHistory> {
+        let mut out = PreviewHistory { n: h.get("n")?.as_f64()? as f32, ..Default::default() };
+        let list = |k: &str| h.get(k).and_then(|x| x.as_array()).into_iter().flatten();
+        let pair = |l: &serde_json::Value| Some((l.get(0)?.as_u64()? as u8, l.get(1)?.as_u64()? as u8)).filter(|&(i, j)| i < 6 && j < 6);
+        for l in list("leads") {
+            if let (Some(p), Some(c)) = (pair(l), l.get(2).and_then(|x| x.as_f64())) {
+                out.leads.push((p, c as f32));
+            }
+        }
+        for (i, c) in list("brought").enumerate().take(6) {
+            out.brought[i] = c.as_f64().unwrap_or(0.0) as f32;
+        }
+        for l in list("with") {
+            let mut had = [0.0; 6];
+            for (i, c) in l.get(2).and_then(|x| x.as_array()).into_iter().flatten().enumerate().take(6) {
+                had[i] = c.as_f64().unwrap_or(0.0) as f32;
+            }
+            if let Some(p) = pair(l) {
+                out.with.push((p, had));
+            }
+        }
+        Some(out)
+    }
+
     /// The opponent's choices as the history predicts them: each option's lead pair by how often it led
     /// (+0.25 for a pair never seen), times the odds of its four being the ones brought.
     pub fn probs(&self, opts: &[TeamChoice]) -> Vec<f32> {
@@ -116,6 +149,32 @@ impl PreviewHistory {
             let (x, y) = (a.min(b), a.max(b));
             0.25 + self.leads.iter().filter(|(p, _)| (p.0.min(p.1), p.0.max(p.1)) == (x, y)).map(|(_, c)| *c).sum::<f32>()
         };
+        if !self.with.is_empty() {
+            // the back two given the lead: the leads' chances stay as counted
+            let key = |a: u8, b: u8| (a.min(b), a.max(b));
+            let mut sums: std::collections::HashMap<(u8, u8), f32> = Default::default();
+            let backs: Vec<f32> = opts
+                .iter()
+                .map(|t| {
+                    let t = t.0;
+                    let k = key(t[0], t[1]);
+                    let led = self.leads.iter().filter(|(p, _)| key(p.0, p.1) == k).map(|(_, c)| *c).sum::<f32>();
+                    let had = self.with.iter().find(|(p, _)| key(p.0, p.1) == k).map(|x| x.1).unwrap_or_default();
+                    let mut w = 1.0;
+                    for i in 0..6u8 {
+                        let base = (self.brought[i as usize] + 2.0 / 3.0) / (n + 1.0);
+                        let r = ((had[i as usize] + WITH_BASE * base) / (led + WITH_BASE)).clamp(0.02, 0.98);
+                        w *= if t.contains(&i) { r } else { 1.0 - r };
+                    }
+                    *sums.entry(k).or_default() += w;
+                    w
+                })
+                .collect();
+            let mut q: Vec<f32> = opts.iter().zip(&backs).map(|(t, w)| lead_w(t.0[0], t.0[1]) * w / sums[&key(t.0[0], t.0[1])]).collect();
+            let z: f32 = q.iter().sum();
+            q.iter_mut().for_each(|x| *x /= z);
+            return q;
+        }
         let mut q: Vec<f32> = opts
             .iter()
             .map(|t| {
@@ -438,8 +497,9 @@ pub fn preview_search_over(boards: &[Battle], side: usize, time_ms: u64, threads
                         .chunks(k.div_ceil(threads))
                         .enumerate()
                         .map(|(ti, w)| {
-                            let (look, op) = (&look, openings.clone());
+                            let (look, op, who) = (&look, openings.clone(), super::human::who());
                             s.spawn(move || {
+                                super::human::put_who(who);
                                 super::human::OPENINGS.with(|o| *o.borrow_mut() = op);
                                 look(ti, w)
                             })
@@ -470,7 +530,7 @@ pub fn matchups(b: &Battle, side: usize) -> Vec<Vec<(f32, f32, bool)>> {
     let mega = |m: &mut Mon| {
         if let Some(s) = m.can_mega {
             let sp = crate::dex::dex().sp(s);
-            let st = crate::team::calc_stats(sp, &m.sp, &crate::dex::dex().natures[m.nature as usize]);
+            let st = crate::team::calc_stats_at(sp, &m.sp, &crate::dex::dex().natures[m.nature as usize], m.level);
             m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
             m.species = s;
             m.types = sp.types;
@@ -530,6 +590,55 @@ pub fn heuristic_preview(b: &Battle, side: usize, rng: &mut Xoshiro) -> TeamChoi
     TeamChoice(pick)
 }
 
+/// One gauntlet team's previews as FILE has them.
+pub struct Seen {
+    pub games: f64,
+    pub hist: PreviewHistory,
+}
+
+/// Reads those: `{"games": N, "leads": {"A+B": times}, "seen": {"A": times}}`, species names of `team`.
+pub fn seen(v: &serde_json::Value, name: &str, team: &[crate::team::PokemonSet]) -> Seen {
+    let id = |s: &str| s.chars().filter(|c| c.is_alphanumeric()).collect::<String>().to_lowercase();
+    let ids: Vec<String> = team.iter().map(|s| id(&crate::dex::dex().sp(s.species).name)).collect();
+    let at = |s: &str| {
+        let x = id(s);
+        let hit = ids.iter().position(|y| *y == x).or_else(|| ids.iter().position(|y| y.starts_with(&x) || x.starts_with(y.as_str())));
+        hit.unwrap_or_else(|| panic!("{name}: {s} isn't in the team")) as u8
+    };
+    let mut h = PreviewHistory::default();
+    for (k, n) in v["leads"].as_object().into_iter().flatten() {
+        let (a, b) = k.split_once('+').unwrap_or_else(|| panic!("{name}: lead pair {k}"));
+        let n = n.as_f64().unwrap_or(0.0) as f32;
+        h.leads.push(((at(a), at(b)), n));
+        h.n += n;
+    }
+    for (k, n) in v["seen"].as_object().into_iter().flatten() {
+        h.brought[at(k) as usize] = n.as_f64().unwrap_or(0.0) as f32;
+    }
+    Seen { games: v["games"].as_f64().unwrap_or(h.n as f64), hist: h }
+}
+
+/// A pick drawn from those previews and the human model's.
+pub fn real_pick(b: &Battle, side: usize, h: &PreviewHistory, rng: &mut Xoshiro) -> TeamChoice {
+    let opts = preview_options(b.sides[side].n as usize);
+    let mut q = h.probs(&opts);
+    if let Some(hm) = super::human::model() {
+        let m = hm.preview_probs(b, side, &opts);
+        let w = h.n / (h.n + 3.0);
+        if m.len() == q.len() {
+            q.iter_mut().zip(&m).for_each(|(a, b)| *a = w * *a + (1.0 - w) * b);
+        }
+    }
+    let mut r = rng.random(1 << 24) as f32 / (1 << 24) as f32 * q.iter().sum::<f32>();
+    for (o, p) in opts.iter().zip(&q) {
+        if r < *p {
+            return *o;
+        }
+        r -= p;
+    }
+    opts[opts.len() - 1]
+}
+
 #[cfg(test)]
 mod history_tests {
     use super::*;
@@ -537,7 +646,7 @@ mod history_tests {
     #[test]
     fn history_favours_the_leads_and_picks_seen() {
         // 4 games: led 0+1 every time, brought 0, 1, 2, 3 every time
-        let h = PreviewHistory { n: 4.0, leads: vec![((0, 1), 4.0)], brought: [4.0, 4.0, 4.0, 4.0, 0.0, 0.0] };
+        let h = PreviewHistory { n: 4.0, leads: vec![((0, 1), 4.0)], brought: [4.0, 4.0, 4.0, 4.0, 0.0, 0.0], ..Default::default() };
         let opts = preview_options(6);
         let q = h.probs(&opts);
         let (best, _) = q.iter().enumerate().max_by(|a, b| a.1.partial_cmp(b.1).unwrap()).unwrap();
@@ -548,6 +657,26 @@ mod history_tests {
         assert_eq!(back, [2, 3]);
         assert!((q.iter().sum::<f32>() - 1.0).abs() < 1e-4);
         assert!(q[best] > 0.2, "{}", q[best]);
+    }
+
+    #[test]
+    fn a_lead_brings_its_own_back() {
+        // two plans, as often: 0+1 with 2 and 3, 4+5 with 0 and 2
+        let v = serde_json::json!({"n": 20.0, "leads": [[0, 1, 10.0], [4, 5, 10.0]], "brought": [20.0, 10.0, 20.0, 10.0, 10.0, 10.0],
+            "with": [[0, 1, [10.0, 10.0, 10.0, 10.0, 0.0, 0.0]], [5, 4, [10.0, 0.0, 10.0, 0.0, 10.0, 10.0]]]});
+        let h = PreviewHistory::from_json(&v).unwrap();
+        let old = PreviewHistory { with: vec![], ..h.clone() };
+        let opts = preview_options(6);
+        let sum = |h: &PreviewHistory, l: [u8; 2], back: Option<[u8; 2]>| -> f32 {
+            let q = h.probs(&opts);
+            assert!((q.iter().sum::<f32>() - 1.0).abs() < 1e-4);
+            opts.iter().zip(&q).filter(|(t, _)| l.contains(&t.0[0]) && l.contains(&t.0[1]) && back.map_or(true, |b| b.contains(&t.0[2]) && b.contains(&t.0[3]))).map(|x| x.1).sum()
+        };
+        // each lead as likely as it was seen, and its back much likelier than by the overall rates
+        assert!((sum(&h, [0, 1], None) - 10.25 / 23.75).abs() < 1e-3);
+        assert!(sum(&h, [0, 1], Some([2, 3])) / sum(&h, [0, 1], None) > 0.6);
+        assert!(sum(&old, [0, 1], Some([2, 3])) / sum(&old, [0, 1], None) < 0.5);
+        assert!(sum(&h, [4, 5], Some([0, 2])) / sum(&h, [4, 5], None) > 0.6);
     }
 }
 
@@ -729,7 +858,7 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
                 vec![play(col)]
             } else {
                 std::thread::scope(|s| {
-                    let hs: Vec<_> = (0..threads as u64).map(|t| { let play = &play; s.spawn(move || play(col + t)) }).collect();
+                    let hs: Vec<_> = (0..threads as u64).map(|t| { let (play, who) = (&play, super::human::who()); s.spawn(move || { super::human::put_who(who); play(col + t) }) }).collect();
                     hs.into_iter().map(|h| h.join().unwrap()).collect()
                 })
             };
@@ -773,7 +902,7 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
                 vec![look(k)]
             } else {
                 std::thread::scope(|s| {
-                    let hs: Vec<_> = (0..threads as u64).map(|t| { let look = &look; s.spawn(move || look(k + t)) }).collect();
+                    let hs: Vec<_> = (0..threads as u64).map(|t| { let (look, who) = (&look, super::human::who()); s.spawn(move || { super::human::put_who(who); look(k + t) }) }).collect();
                     hs.into_iter().map(|h| h.join().unwrap()).collect()
                 })
             };

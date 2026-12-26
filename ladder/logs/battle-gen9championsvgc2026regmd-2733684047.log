@@ -1,0 +1,152 @@
+|t:|1798089866
+|gametype|doubles
+|player|p1|Stockvishy|266|1677
+|player|p2|Opponent|102|1627
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798089875
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798089877
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Basculegion|Last Respects|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|61/100
+|move|p1a: Indeedee|Psychic|p2a: Froslass
+|-damage|p2a: Froslass|42/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|48/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798089879
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|35/177
+|-damage|p2b: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2b: Rillaboom|60/100|[from] Recoil
+|move|p1b: Basculegion|Last Respects|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|54/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|66/100|[from] Grassy Terrain
+|-heal|p1a: Indeedee|46/177|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798089881
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Froslass|Blizzard|p1a: Indeedee|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Basculegion|165/210
+|faint|p1a: Indeedee
+|move|p2b: Rillaboom|Wood Hammer|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Rillaboom|40/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|61/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|46/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798089883
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798089885
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Froslass|Blizzard|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Sneasler|82/155
+|-damage|p1b: Dragonite|60/168
+|move|p1a: Sneasler|Rock Slide|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|28/100
+|-damage|p2b: Rillaboom|28/100
+|-damage|p1a: Sneasler|67/155|[from] item: Life Orb
+|move|p1b: Dragonite|Heat Wave|p2a: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Froslass
+|faint|p2b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|76/155|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798089886
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1798089888
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Sneasler
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798089890
+|move|p2b: Kingambit|Sucker Punch|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|win|Opponent

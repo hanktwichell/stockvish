@@ -17,14 +17,21 @@ pub struct PokemonSet {
 
 /// Champions stats at level 50: HP = base + SP + 75, others = base + SP + 20, then nature (x1.1 / x0.9, truncated).
 pub fn calc_stats(species: &SpeciesData, sp: &[u8; 6], nature: &Nature) -> [u16; 6] {
+    calc_stats_at(species, sp, nature, 50)
+}
+
+/// The same at any level, as the random formats' Level Clause Mod counts them: the first stat point is worth 4 EVs and
+/// each further one 8, in the main series' formula.
+pub fn calc_stats_at(species: &SpeciesData, sp: &[u8; 6], nature: &Nature, level: u8) -> [u16; 6] {
     let mut st = [0u16; 6];
     for i in 0..6 {
         let b = species.base[i] as u32 + sp[i] as u32;
+        let at = |level: u32| (2 * species.base[i] as u32 + 31 + (2 * sp[i] as u32).saturating_sub(1)) * level / 100;
         if i == HP {
-            st[i] = (b + 75) as u16;
+            st[i] = if level == 50 { b + 75 } else { at(level as u32) + level as u32 + 10 } as u16;
             continue;
         }
-        let mut s = b + 20;
+        let mut s = if level == 50 { b + 20 } else { at(level as u32) + 5 };
         if nature.plus == Some(i) {
             s = s * 110 / 100;
         } else if nature.minus == Some(i) {
@@ -38,7 +45,7 @@ pub fn calc_stats(species: &SpeciesData, sp: &[u8; 6], nature: &Nature) -> [u16;
 impl PokemonSet {
     pub fn stats(&self) -> [u16; 6] {
         let d = dex();
-        calc_stats(d.sp(self.species), &self.sp, &d.natures[self.nature])
+        calc_stats_at(d.sp(self.species), &self.sp, &d.natures[self.nature], self.level)
     }
 
     pub fn name(&self) -> &str {

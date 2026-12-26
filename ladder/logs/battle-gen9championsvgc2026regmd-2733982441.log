@@ -1,0 +1,211 @@
+|t:|1798147690
+|gametype|doubles
+|player|p1|Stockvishy|266|1701
+|player|p2|Opponent|102|1705
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798147698
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798147701
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Kingambit|Sucker Punch|p1b: Arcanine
+|-crit|p1b: Arcanine
+|-damage|p1b: Arcanine|55/202
+|move|p2a: Froslass|Shadow Ball|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798147703
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1798147707
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Annihilape
+|-damage|p1a: Annihilape|129/187
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798147709
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Froslass|Shadow Ball|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|22/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798147711
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|move|p1a: Annihilape|Drain Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|57/100
+|-heal|p1a: Annihilape|163/187|[from] drain|[of] p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798147711
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1798147715
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|move|p2b: Sneasler|Swords Dance|p2b: Sneasler
+|-boost|p2b: Sneasler|atk|2
+|move|p2a: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|81/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|127/187|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|86/100|[from] Recoil
+|move|p1a: Annihilape|Drain Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|38/100
+|-heal|p1a: Annihilape|178/187|[from] drain|[of] p2a: Rillaboom
+|
+|-weather|none
+|-heal|p2b: Sneasler|63/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|43/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|187/187|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798147717
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|102/187
+|-damage|p2a: Rillaboom|30/100|[from] Recoil
+|move|p1a: Annihilape|Drain Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1a: Annihilape|134/187|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Sneasler|68/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|145/187|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798147718
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|7
+|
+|t:|1798147720
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|19/100
+|move|p2b: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|97/187
+|-status|p1a: Annihilape|par
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|move|p1a: Annihilape|Rage Fist|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Annihilape|108/187 par|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798147722
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|46/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|-heal|p2a: Kingambit|52/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798147722
+|switch|p1a: Kingambit|Kingambit, L50, F|167/207
+|turn|9
+|
+|t:|1798147725
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Kingambit|Brick Break|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p2a: Kingambit|58/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|179/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798147727
+|move|p2a: Kingambit|Sucker Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|35/204
+|move|p1b: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|46/100
+|move|p1a: Kingambit|Brick Break|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Kingambit|159/207|[from] item: Life Orb
+|
+|win|Stockvishy

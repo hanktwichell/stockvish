@@ -80,6 +80,29 @@ A-Volcarona -0.9 ± 3.0, Floette with Kingambit -3.3 ± 3.1, Floette with Garcho
 Team A was tuned four more times, twice for the metagame and twice for those ladder teams, and played 700 games each in `climb`: -2.3, +0.4, -0.3 and +1.1 points (± 3.2) against its original
 spreads, which it keeps.
 
+## Changing a team: Milotic for Glimmora in Team S (v1.8, taken back in v1.9)
+
+`tyranitar change` tried 818 legal single changes of moves and items and 299 replacements on tuned Team S against the teams of 1,002 ladder games, and checked the best 24 of each on 1,001 others.
+No move or item stood out (best +2.5 ± 2.3, one of 24). Of the 24 best replacements 23 scored higher than the team as it was, and 19 of those took Glimmora out, the member Tyranitar brings
+second least on the ladder (164 of 454 games, 61% won; 63% overall). The best were then tuned and played by Tyranitar itself. Gains over tuned Team S in points, each on new games:
+
+| For Glimmora | quick games, before tuning | `climb`, before tuning, 600 games | `climb`, tuned, 800 games, other opponents | Showdown against Dragonite v1.7, 700 games |
+|---|---|---|---|---|
+| **Milotic** (Leftovers; Muddy Water, Coil, Hypnosis, Protect) | +6.3 ± 2.4 | +1.8 ± 3.6 | +2.0 ± 3.1 | **+4.7 ± 4.7** (503 won, Team S 470) |
+| Sneasler (White Herb) | +3.9 ± 2.5 | +2.6 ± 3.3 | +4.2 ± 2.9 | +2.4 ± 5.0 (487) |
+| Garchomp (Choice Scarf) | +3.7 ± 2.5 | +3.2 ± 3.5 | +3.1 ± 3.0 | |
+| Rillaboom (Assault Vest) | +3.6 ± 2.5 | +4.2 ± 3.3 | +1.4 ± 3.1 | |
+
+Changing a second Pokémon as well added nothing clear. The rule, set before the Showdown games: the better one there is taken if it beats Team S there and is clear of the error together with the second `climb`.
+Milotic: +2.8 ± 2.6. Milotic and Sneasler can't be told apart (Showdown -2.3 ± 4.8, the second `climb` the other way). With the new member the tuning also made Ninetales faster than Sneasler,
+which half of the opponents have. The team is in `teams/ours.txt` of v1.8.
+
+Best of three with open sheets, where opponents see Hypnosis coming, 180 matches each against Dragonite v1.7: 132 won with either team (0.0 ± 9.2), 67.3% and 65.2% of the games. Ladder checks with both
+kinds of sheets: 3,726 decisions, no illegal move or fallback; slowest move 2.04 s, slowest preview 7.7 s. All of this is simulated; the real ladder will tell.
+
+**The ladder's answer: no gain shown.** 250 games each on the normal ladder, both played by v1.8: tuned Team S 167-83, performance 1891 ± 47; with Milotic 154-96, 1855 ± 45, so 36 ± 65 behind.
+That fits a small loss, no difference, or the small gain we had simulated. From v1.9 on Team S has Glimmora again, with the spreads it had in v1.7 (the first team in `teams/ours.txt`).
+
 ## Does following the metagame help? Not shown, in two tests
 
 **C.** B's 18 teams tuned instead for the metagame of Dec 3, before Reg M-D brought Heatran, Regidrago, Regieleki and

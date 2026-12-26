@@ -11,8 +11,12 @@
 //              opponent's play looks like it; each game's belief is its own, and with mem= it carries to the next game
 //   mem=FILE   per-opponent memory (harness/opp_memory.js): an opponent met before with the same team starts with
 //              the sets, Megas and picks it showed then; each finished game is added to FILE
-//   mw=D/S     with mem=: at team preview an earlier game counts D for each game since (0.9), and S times as much if we
-//              had the team we have now (4); without it every game counts the same
+//   mw=D/S[/L] with mem=: at team preview an earlier game counts D for each game since (0.9), and S times as much if we
+//              had the team we have now (4); without it every game counts the same. L: a game they lost counts L times as
+//              much (1; 0.35 for best-of-threes, where people change their plan after a loss). mw=0.9/8@0.8: a game with
+//              our team of now ages by later games with that team alone, the others by 0.8 a game, and the back two are
+//              guessed from what came with each lead
+//   by=NAME    with mem=: the memory is shared with other engines; our own results and turn 1s are NAME's only
 //   op         with mem=: on turn 1 the opponent is expected to do what it did on turn 1 of its earlier games with the
 //              same leads (`oppOpenings` in the state, src/search/human.rs `Openings`); op=2 in preview's turn-1 look too
 //   hb         with mem=: on turn 2, what each of the opponent's Pokémon chose in earlier games moves the prediction
@@ -22,6 +26,9 @@
 //   own[=H]    with mem=: at team preview, how our own plans did against this opponent with these teams (`ownResults` in the
 //              state, src/search/preview.rs `OwnResults`); H: how much a plan's unknowns count for it (0.3). On turn 1,
 //              how our own choices did where both sides led like this (`ownOpenings`, src/search/human.rs `OwnOpenings`)
+//   who=FILE   who the opponent is, for a human model that knows some players by name (`oppWho` in the state,
+//              src/search/human.rs `set_who`): FILE is JSON, from a player's Showdown id to the name in the model (a
+//              hash, so that FILE stays on the machine that plays); a player not in it is "ladder". Read anew each game
 //   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
 //              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
@@ -42,6 +49,8 @@
 //   rp=FILE    moves: a second look at the other side's reply once every pair has been tried, by this network
 //              ($VGC_REPLY, src/search/reply.rs)
 //   ag=N       moves: 1 also expects a second Protect in a row from the other side, 2 considers ours too ($VGC_AGAIN)
+//   fp=N       moves, closed sheets: the first pass tries each of their choices N times over the guesses together, not twice in
+//              each ($VGC_FIRST_PASS)
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
 //   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
 //   A|B|...    an A/B test: one arm per game (ctx.memo.arm)
@@ -253,8 +262,14 @@ function previewHistory(entry, pokemon) {
     const [a, b] = pair.split('+').map(x => idx.get(x));
     if (a !== undefined && b !== undefined) leads.push([a, b, c]);
   }
-  const brought = pokemon.map(p => (entry.brought || {})[baseId(p.baseSpecies || p.species)] || 0);
-  return {n: entry.n, leads, brought};
+  const counts = o => pokemon.map(p => (o || {})[baseId(p.baseSpecies || p.species)] || 0);
+  const out = {n: entry.n, leads, brought: counts(entry.brought)};
+  if (entry.with) {
+    // what they brought with each lead pair: [[i, j, [count a Pokémon]], ...]
+    out.with = Object.entries(entry.with).map(([pair, o]) => [...pair.split('+').map(x => idx.get(x)), counts(o)])
+      .filter(([a, b]) => a !== undefined && b !== undefined);
+  }
+  return out;
 }
 
 /** Our six as the log shows them at team preview (their order is the choice's). */
@@ -289,6 +304,15 @@ function oppIdentity(ctx) {
     else if (p[1] === 'poke' && p[2] === foe) preview.push(p[3].split(',')[0]);
   }
   return name && preview.length ? {name, self, preview} : null;
+}
+
+/** The opponent's name in the human model, from the file `who=` names; "ladder" for a player it doesn't have. */
+function whoIs(file, opp) {
+  const {toID} = require('./lib/sd');
+  let names = {};
+  try { names = JSON.parse(require('fs').readFileSync(file, 'utf8')); } catch { /* no file: everyone is "ladder" */ }
+  const id = opp ? toID(opp.name) : '';
+  return id && Object.hasOwn(names, id) && typeof names[id] === 'string' ? names[id] : 'ladder';
 }
 
 /** What each of the opponent's active Pokémon did in turn `turn`, from this side's protocol log: per slot (a, b)
@@ -326,7 +350,7 @@ function enginePlayer(o = {}) {
   const players = require('./players');
   const fb = o.fallback === 'random' ? players.randomPlayer() : players.heuristicPlayer();
   const stats = {decisions: 0, engine: 0, fallbacks: 0, rejected: 0, illegal: 0, corrected: 0, errors: 0, timeouts: 0,
-    crashes: 0, restarts: 0, ms: 0, lastError: '', lastInfo: ''};
+    crashes: 0, restarts: 0, ms: 0, slowest: 0, lastError: '', lastInfo: ''};
   let eng = null;
   const mem = o.memory ? new (require('./opp_memory').OppMemory)(o.memory) : null;
 
@@ -361,7 +385,7 @@ function enginePlayer(o = {}) {
       if (opp && opp.pokemon) state.oppPreview = previewHistory(entry, opp.pokemon);
       if (o.own !== undefined && us && us.pokemon) {
         const {ownResults, baseId} = require('./opp_memory');
-        const games = ownResults(m.memEntry, us.pokemon.map(p => baseId(p.baseSpecies || p.species)));
+        const games = ownResults(m.memEntry, us.pokemon.map(p => baseId(p.baseSpecies || p.species)), o.by);
         if (games.length) state.ownResults = {hope: o.own, games};
       }
     }
@@ -372,7 +396,7 @@ function enginePlayer(o = {}) {
     if (o.own !== undefined && m.memEntry && !request.teamPreview && !request.forceSwitch && state.turn === 1) {
       const {ownOpenings, sixKey} = require('./opp_memory');
       const mine = ourPreview(ctx);
-      const past = ownOpenings(m.memEntry, sixKey(mine), m.four || []);
+      const past = ownOpenings(m.memEntry, sixKey(mine), m.four || [], o.by);
       if (past) state.ownOpenings = past;
     }
     if (o.habits && m.memEntry && !request.teamPreview && (o.habits > 1 ? state.turn > 1 : state.turn === 2)) {
@@ -383,6 +407,7 @@ function enginePlayer(o = {}) {
       if (h) state.oppHabits = h;
     }
     if (o.backs && m.memEntry && !request.teamPreview) addBacks(m, state, ctx);
+    if (m.who) state.oppWho = m.who;
     const json = JSON.stringify(state);
     const pv = !!request.teamPreview;
     const budget = pv ? o.previewTime : o.movetime;
@@ -406,9 +431,11 @@ function enginePlayer(o = {}) {
     }
     const cmd = pv ? `teampreview ${json} movetime ${budget} threads ${o.threads}\n`
       : `${pre}position ${json}\ngo movetime ${budget} threads ${o.threads}${o.dets ? ` dets ${o.dets}` : ''}${adapt}\n`;
+    m.lastCmd = cmd;
     const t0 = Date.now();
     const lines = await e.send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack);
     stats.ms += Date.now() - t0;
+    stats.slowest = Math.max(stats.slowest, Date.now() - t0);
     const r = parseResponse(lines);
     if (r.errors.length) { stats.errors++; stats.lastError = r.errors[0]; }
     if (r.info.length) stats.lastInfo = r.info[r.info.length - 1];
@@ -424,17 +451,20 @@ function enginePlayer(o = {}) {
     const m = ctx.memo;
     if (!m.sb) {
       // OTS needs the opponent's sheet; without one (a server game where it was not shared) play CTS
-      m.mode = o.mode === 'ots' && !(ctx.oppSheet && ctx.oppSheet.length) ? 'cts' : o.mode;
+      m.random = require('./random_sets').isRandom(ctx.format);
+      m.mode = m.random || o.mode === 'ots' && !(ctx.oppSheet && ctx.oppSheet.length) ? 'cts' : o.mode;
       m.sb = new StateBuilder(ctx, m.mode);
-      if (m.mode === 'cts' && o.infer) {
+      if (o.who) m.who = whoIs(o.who, oppIdentity(ctx));
+      // per-opponent memory (mem=FILE): what this player showed with this team in earlier games. Open sheets need it too:
+      // the sheet says nothing of what they bring, lead and choose, and a best-of-three meets the same team again
+      const opp = mem && oppIdentity(ctx);
+      const entry = opp && mem.lookup(opp.name, opp.preview);
+      if (entry) m.memEntry = entry;
+      // a reader of the engine stays one: the adaptive prior starts from where it ended last time
+      if (entry && typeof entry.belief === 'number') m.beliefStart = 0.8 * entry.belief + 0.2 * 0.8;
+      if (m.mode === 'cts' && o.infer && !m.random) {
         const {Inference} = require('./infer');
         const {teamBook} = require('./team_prior');
-        // per-opponent memory (mem=FILE): what this player showed with this team in earlier games
-        const opp = mem && oppIdentity(ctx);
-        const entry = opp && mem.lookup(opp.name, opp.preview);
-        if (entry) m.memEntry = entry;
-        // a reader of the engine stays one: the adaptive prior starts from where it ended last time
-        if (entry && typeof entry.belief === 'number') m.beliefStart = 0.8 * entry.belief + 0.2 * 0.8;
         m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior)});
         m.infFed = 0;
       }
@@ -459,6 +489,8 @@ function enginePlayer(o = {}) {
         why = err.message;
         if (err.code === 'TIMEOUT') stats.timeouts++;
         else stats.crashes++;
+        // (ENGINE_DUMP=DIR keeps the command that got no answer, to run again by hand)
+        if (process.env.ENGINE_DUMP) fs.writeFileSync(path.join(process.env.ENGINE_DUMP, `${process.pid}-${Date.now()}.txt`), m.lastCmd || '');
         stats.lastError = err.message;
       }
     }
@@ -525,8 +557,13 @@ function enginePlayer(o = {}) {
       if (mine && ctx.memo.acts && ctx.memo.acts.length) mine.opening = ctx.memo.acts;
       const won = result && result.winner !== undefined && result.winner !== '' &&
         (result.winner === ctx.side || toIDLocal(result.winner) === toIDLocal(opp.self));
-      mem.record(opp.name, factsFromLog(lines, foe), mine, won,
-        typeof ctx.memo.belief === 'number' ? ctx.memo.belief : null);
+      const facts = factsFromLog(lines, foe), inf = ctx.memo.inf;
+      if (facts && inf) {
+        // and what the damage and turn orders said of their sets
+        for (; ctx.memo.infFed < lines.length; ctx.memo.infFed++) inf.feed(lines[ctx.memo.infFed]);
+        facts.evidence = inf.evidence();
+      }
+      mem.record(opp.name, facts, mine, won, typeof ctx.memo.belief === 'number' ? ctx.memo.belief : null, o.by, ctx.room || (result && result.room));
     } catch (e) { stats.lastError = 'memory: ' + e.message; }
   }
 
@@ -586,9 +623,15 @@ function single(spec) {
     else if (/^d\d+$/.test(p)) o.dets = +p.slice(1);
     else if (p === 'noinfer') o.infer = false;
     else if (p.startsWith('mem=')) o.memory = p.slice(4);
-    else if (/^mw=[\d.]+\/[\d.]+$/.test(p)) { const [decay, same] = p.slice(3).split('/').map(Number); o.memWeights = {decay, same}; }
+    else if (/^mw=[\d.]+\/[\d.]+(\/[\d.]+)?(@[\d.]+)?$/.test(p)) {
+      const [weights, other] = p.slice(3).split('@');
+      const [decay, same, lost] = weights.split('/').map(Number);
+      o.memWeights = {decay, same, ...(lost === undefined ? {} : {lost}), ...(other === undefined ? {} : {other: +other})};
+    }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
     else if (p === 'bk') o.backs = true;
+    else if (/^by=\w+$/.test(p)) o.by = p.slice(3);
+    else if (p.startsWith('who=')) o.who = p.slice(4);
     else if (/^own(=[\d.]+)?$/.test(p)) o.own = p === 'own' ? 0.3 : +p.slice(4);
     else if (p === 'tp' || p.startsWith('tp=')) o.teamPrior = p.slice(3) || path.join(__dirname, '..', 'data', 'teams_md.json');
     else if (p === 'hb' || p === 'hb=all') o.habits = p === 'hb' ? 1 : 2;
@@ -604,11 +647,11 @@ function single(spec) {
     else if (/^rc=\d+(\/(human|greedy)(\/[\d.]+)?)?$/.test(p)) o.env = {...(o.env || {}), VGC_PREVIEW_RACE: p.slice(3)};   // preview by racing our plans
     else if (/^mr=\d+(\/[\d.]+){0,3}$/.test(p)) o.env = {...(o.env || {}), VGC_MOVE_RACE: p.slice(3)};   // our best moves raced
     else if (/^te=\d+$/.test(p)) o.env = {...(o.env || {}), VGC_TREE_END: p.slice(3)};   // the tree to the end in endgames
-    else if (/^(u|h|w|rh|rp|ag|pick|pvpick|style)=/.test(p)) {
+    else if (/^(u|h|w|rh|rp|ag|fp|pick|pvpick|style)=/.test(p)) {
       // engine settings by environment: usage priors, human policy, value network, how moves are picked
       const [k, v] = [p.slice(0, p.indexOf('=')), p.slice(p.indexOf('=') + 1)];
       const ENV = {u: 'VGC_USAGE', h: 'VGC_HUMAN', w: 'VGC_EVAL_WEIGHTS', rh: 'VGC_RACE_HUMAN2', pick: 'VGC_PICK', pvpick: 'VGC_PICK_PREVIEW',
-        style: 'VGC_STYLE', rp: 'VGC_REPLY', ag: 'VGC_AGAIN'};
+        style: 'VGC_STYLE', rp: 'VGC_REPLY', ag: 'VGC_AGAIN', fp: 'VGC_FIRST_PASS'};
       // relative files are the engine folder's (where data/ is), wherever the client runs from
       o.env = {...(o.env || {}), [ENV[k]]: /^(u|h|w|rh|rp)$/.test(k) && !path.isAbsolute(v) ? path.join(REPO, v) : v};
     }
@@ -621,4 +664,4 @@ function single(spec) {
   return enginePlayer(o);
 }
 
-module.exports = {oppDid, enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};
+module.exports = {oppDid, whoIs, enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};

@@ -1,0 +1,119 @@
+|t:|1798177403
+|gametype|doubles
+|player|p1|Opponent|102|1834
+|player|p2|Stockvishy|266|1851
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798177412
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798177415
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Annihilape|Rage Fist|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|31/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|-heal|p1a: Sneasler|36/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798177417
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|16/204
+|move|p1b: Floette|Dazzling Gleam|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|19/187
+|-damage|p2b: Rillaboom|0 fnt
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|65/187|[from] item: Sitrus Berry
+|faint|p2b: Rillaboom
+|move|p2a: Annihilape|Rage Fist|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2a: Annihilape|76/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798177419
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798177422
+|move|p2b: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Floette|Dazzling Gleam|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Kingambit|91/207
+|faint|p2a: Annihilape
+|
+|-heal|p2b: Kingambit|103/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798177423
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|4
+|
+|t:|1798177426
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Arcanine|Head Smash|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Arcanine
+|-damage|p2a: Arcanine|81/202
+|
+|-heal|p2a: Arcanine|93/202|[from] Grassy Terrain
+|-heal|p2b: Kingambit|115/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798177428
+|move|p1a: Kingambit|Sucker Punch|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p1b: Floette|Dazzling Gleam|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

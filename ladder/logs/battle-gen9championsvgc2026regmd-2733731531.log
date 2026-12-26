@@ -1,0 +1,108 @@
+|t:|1798101309
+|gametype|doubles
+|player|p1|Stockvishy|266|1695
+|player|p2|Opponent|169|1782
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798101335
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798101347
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p1b: Dragapult|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|move|p1a: Floette|Dazzling Gleam|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798101359
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|turn|2
+|
+|t:|1798101370
+|move|p1b: Dragapult|Draco Meteor|p2b: Archaludon
+|-damage|p2b: Archaludon|36/100
+|-unboost|p1b: Dragapult|spa|2
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Dragapult|133/165|[from] item: Life Orb
+|move|p1a: Floette|Dazzling Gleam|p2a: Pelipper|[spread] p2a,p2b
+|-damage|p2a: Pelipper|9/100
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p2a: Pelipper|Weather Ball|p1a: Floette
+|-damage|p1a: Floette|77/173
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798101371
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|turn|3
+|
+|t:|1798101379
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p1b: Dragapult|Shadow Ball|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Floette|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798101382
+|move|p2a: Pelipper|Hurricane|p1b: Dragapult
+|-damage|p1b: Dragapult|15/165
+|move|p1b: Dragapult|Shadow Ball|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-damage|p1b: Dragapult|0 fnt|[from] item: Life Orb
+|faint|p1b: Dragapult
+|
+|win|Stockvishy

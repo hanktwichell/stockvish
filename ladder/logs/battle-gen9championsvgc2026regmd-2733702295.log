@@ -1,0 +1,221 @@
+|t:|1798093940
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1965
+|player|p2|Opponent|#smogonxnpa2025draftee|1925
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Absol, L50, M|
+|poke|p2|Tatsugiri-Droopy, L50, M|
+|poke|p2|Sableye, L50, M|
+|poke|p2|Greninja, L50, M|
+|teampreview|4
+|
+|t:|1798093951
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|184/184
+|switch|p1b: Raichu|Raichu, L50, F|151/151
+|switch|p2a: Glimmora|Glimmora, L50, M|100/100
+|switch|p2b: Sableye|Sableye, L50, M|100/100
+|turn|1
+|
+|t:|1798093960
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Sableye|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|132/151
+|cant|p1b: Raichu|flinch
+|move|p2a: Glimmora|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|42/151
+|move|p1a: Glimmora|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|22/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798093973
+|move|p2b: Sableye|Light Screen|p2b: Sableye
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1b: Raichu|Zap Cannon|p2b: Sableye
+|-damage|p2b: Sableye|53/100
+|-status|p2b: Sableye|par
+|move|p2a: Glimmora|Mortal Spin|p1a: Glimmora|[spread] p1a,p1b
+|-resisted|p1a: Glimmora|2
+|-damage|p1a: Glimmora|182/184
+|-damage|p1b: Raichu|29/151
+|-status|p1b: Raichu|psn
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-sideend|p2: Opponent|Toxic Spikes|[from] move: Mortal Spin|[of] p2a: Glimmora
+|move|p1a: Glimmora|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|-damage|p1b: Raichu|11/151 psn|[from] psn
+|upkeep
+|
+|t:|1798093987
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|turn|3
+|
+|t:|1798093995
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|cant|p2b: Sableye|par
+|move|p1b: Raichu|Zap Cannon|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|move|p1a: Glimmora|Power Gem|p2b: Sableye
+|-damage|p2b: Sableye|20/100y par
+|
+|-damage|p1b: Raichu|0 fnt|[from] psn
+|faint|p1b: Raichu
+|upkeep
+|
+|t:|1798093997
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|4
+|
+|t:|1798094005
+|switch|p2b: Tatsugiri|Tatsugiri-Droopy, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p2a: Dondozo|Bulldoze|p1a: Glimmora|[spread] p1a,p1b
+|-supereffective|p1a: Glimmora|2
+|-damage|p1a: Glimmora|22/184
+|-damage|p1b: Ninetales|147/178
+|-unboost|p1a: Glimmora|spe|1
+|-unboost|p1b: Ninetales|spe|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1b: Ninetales|Encore|p2a: Dondozo
+|-start|p2a: Dondozo|Encore
+|move|p1a: Glimmora|Sludge Bomb|p2a: Dondozo
+|-damage|p2a: Dondozo|85/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|92/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798094010
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Dondozo|Bulldoze|p1b: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|141/207
+|-damage|p1b: Ninetales|116/178
+|-unboost|p1a: Kingambit|spe|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Ninetales|spe|1
+|move|p1b: Ninetales|Freeze-Dry|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|72/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|78/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798094013
+|move|p2a: Dondozo|Bulldoze|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|79/207
+|-damage|p1b: Ninetales|88/178
+|-unboost|p1a: Kingambit|spe|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Ninetales|spe|1
+|move|p1b: Ninetales|Freeze-Dry|p2a: Dondozo
+|-supereffective|p2a: Dondozo|1
+|-damage|p2a: Dondozo|58/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dondozo
+|-crit|p2a: Dondozo
+|-damage|p2a: Dondozo|7/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Dondozo|14/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798094016
+|move|p1a: Kingambit|Sucker Punch|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|move|p1b: Ninetales|Encore||[still]
+|-fail|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798094019
+|switch|p2a: Sableye|Sableye, L50, M|20/100y par
+|turn|8
+|
+|t:|1798094026
+|switch|p1b: Glimmora|Glimmora, L50, F|22/184
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|cant|p2a: Sableye|par
+|move|p2b: Tatsugiri|Substitute|p2b: Tatsugiri
+|-start|p2b: Tatsugiri|Substitute
+|-damage|p2b: Tatsugiri|75/100
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798094035
+|move|p2a: Sableye|Reflect|p2a: Sableye
+|-sidestart|p2: Opponent|Reflect
+|move|p2b: Tatsugiri|Hydro Pump|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Glimmora|Power Gem|p2b: Tatsugiri
+|-end|p2b: Tatsugiri|Substitute
+|
+|-sideend|p2: Opponent|move: Light Screen
+|upkeep
+|
+|t:|1798094035
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|88/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|10
+|
+|t:|1798094043
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|cant|p2a: Sableye|par
+|move|p2b: Tatsugiri|Hydro Pump|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p1b: Glimmora|Sludge Bomb|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|28/100
+|-status|p2b: Tatsugiri|psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Tatsugiri|15/100 psn|[from] psn
+|upkeep
+|turn|11
+|-message|Opponent forfeited.
+|
+|win|StockvishTyranitar

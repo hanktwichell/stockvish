@@ -1,0 +1,172 @@
+|t:|1798136033
+|gametype|doubles
+|player|p1|Opponent|169|1607
+|player|p2|Stockvishy|266|1715
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798136042
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798136045
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Grimmsnarl|atk|1
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p1b: Grimmsnarl|Spirit Break|p2a: Floette
+|-damage|p2a: Floette|119/173
+|-unboost|p2a: Floette|spa|1
+|move|p1a: Golisopod|Swords Dance|p1a: Golisopod
+|-boost|p1a: Golisopod|atk|2
+|
+|-heal|p2a: Floette|129/173|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798136048
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Floette
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2a: Floette|spa|1
+|
+|t:|1798136049
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p2a: Floette|Dazzling Gleam|p1b: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|87/100
+|-damage|p1b: Pelipper|56/100
+|move|p2b: Incineroar|Flare Blitz|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|19/100
+|-damage|p2b: Incineroar|131/172|[from] Recoil
+|move|p1a: Golisopod|Drill Run|p2a: Floette
+|-damage|p2a: Floette|29/173
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Floette|39/173|[from] Grassy Terrain
+|-heal|p2b: Incineroar|141/172|[from] Grassy Terrain
+|-heal|p1a: Golisopod|25/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798136051
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p2b: Incineroar|Flare Blitz|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2b: Incineroar|126/172|[from] Recoil
+|move|p1b: Pelipper|Weather Ball|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Floette|49/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798136053
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|turn|4
+|
+|t:|1798136056
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Rillaboom|Fake Out|p1a: Grimmsnarl
+|-crit|p1a: Grimmsnarl
+|-damage|p1a: Grimmsnarl|77/100
+|move|p2a: Floette|Dazzling Gleam|p1b: Archaludon|[spread] p1a,p1b
+|-supereffective|p1a: Grimmsnarl|1
+|-damage|p1a: Grimmsnarl|0 fnt
+|-damage|p1b: Archaludon|69/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|faint|p1a: Grimmsnarl
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Floette|59/173|[from] Grassy Terrain
+|-heal|p1b: Archaludon|75/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798136056
+|switch|p1a: Pelipper|Pelipper, L50, F|56/100
+|turn|5
+|
+|t:|1798136058
+|move|p1a: Pelipper|Helping Hand|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Helping Hand|[of] p1a: Pelipper
+|move|p2a: Floette|Moonblast|p1b: Archaludon
+|-damage|p1b: Archaludon|24/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Rillaboom|Wood Hammer|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2b: Rillaboom|173/204|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|30/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|185/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798136059
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798136061
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|91/207
+|move|p2b: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|4/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|-damage|p2a: Kingambit|71/207|[from] item: Life Orb
+|
+|win|Stockvishy

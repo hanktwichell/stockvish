@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stockvish engine Elo</title>
-<meta name="description" content="Estimated Elo of every version of the Stockvish engines, Dragonite and Tyranitar.">
+<meta name="description" content="Estimated Elo of every version of the Stockvish engines: Dragonite, Tyranitar, Salamence and Metagross.">
 <link rel="icon" type="image/png" sizes="32x32" href="../../app/web/img/icon-32.png">
 <link rel="stylesheet" href="../../app/web/brand.css">
 <style>
@@ -13,30 +13,37 @@ table{width:100%;border-collapse:collapse;border-top:2px solid var(--text)}
 th,td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
 thead th{color:var(--muted);font-size:15px;padding-block:6px}
 .pic{width:76px}.pic img{display:block;max-width:60px;height:44px;object-fit:contain;margin:auto}
-tbody th{font-weight:600}
+tbody th{font-weight:600}th small{display:block;font-weight:400;font-size:15px;color:var(--muted)}
 .elo{text-align:right;font:600 27px/1.2 var(--display);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
 .pm{text-align:right;color:var(--muted);width:4.2em;font-variant-numeric:tabular-nums;white-space:nowrap}
 thead .elo{font:inherit;font-size:15px}
 p{color:var(--muted);font-size:16px;margin:20px 0 0}a{color:var(--accent)}
 @media(max-width:480px){.pic{width:56px}.pic img{max-width:46px}.elo{font-size:23px}.pm{width:3.4em}}
+.only{text-align:right;width:6.2em;font-variant-numeric:tabular-nums;white-space:nowrap}.only small{color:var(--muted);font-size:15px}
+@media(max-width:480px){thead .only{white-space:normal;line-height:1.2}.only{width:4em}.only small{display:block;line-height:1.2}}
 </style></head>
 <body>
 <header class="site-head"><div class="in"><a class="home" href="../../"><img src="../../app/web/img/dracovish.png" alt="">Stockvish</a>
 <nav aria-label="Stockvish"><a href="../../app/">App</a><a href="../../review/">Game review</a><a href="../../teams/">Team ratings</a><a href="../../ladder/">Ladder</a><a href="../" aria-current="true">Versus</a></nav></div></header>
 <main><h1>Engine Elo</h1>
-<table><thead><tr><th class="pic"></th><th scope="col">Engine</th><th scope="col" class="elo">Elo</th><th scope="col" class="pm">95% ±</th></tr></thead><tbody id="rows"></tbody></table>
+<table><thead><tr><th class="pic"></th><th scope="col">Engine</th><th scope="col" class="elo">Elo</th><th scope="col" class="pm">95% ±</th><th scope="col" class="only">Ladder only</th></tr></thead><tbody id="rows"></tbody></table>
 <p>Estimated from our <a href="../../ladder/">Showdown ladder games</a> and the <a href="../">matches between versions</a>, on the ladder’s scale. Each ± is against Dragonite v1.5. <span id="when"></span></p>
-<p id="new" hidden>Tyranitar v1.5 is new. Its rating so far comes only from 200 games against Dragonite v1.7, played without its memory of opponents.</p>
+<p>“Ladder only” uses nothing but a version’s own ladder games: its wins against the ratings its opponents showed. It doesn’t allow for which teams it played.</p>
+<p>Compare ladder-only ratings only for versions that played on the same days. Between December 24 and 25 the ratings our regular opponents showed rose by about 110 points, and Dragonite v1.5, unchanged, did about 130 points better with the same teams. That lifts the newest versions most. The Elo column compares versions through shared opponents and direct matches, so it’s affected much less.</p>
+<p>A version gets a rating after 100 games, and a ladder-only one after 100 ladder games.</p>
+<p>The top versions are close. In matches with closed team sheets, Tyranitar v1.9 beat Dragonite v1.8 with 53% and Salamence v1.1 with 52%, and Dragonite v1.8 beat Salamence v1.1 with 52%. Both sides play the same 15 teams there.</p>
+<p>The ladder plays with closed team sheets, so matches with open sheets since Dragonite v1.8 don’t count here. Salamence is the best with open sheets: v1.1 won 56% against Dragonite v1.8 and 53% against Tyranitar v1.9.</p>
+<p>Metagross v0.1 is a new engine still in testing. Its rating comes from its first ladder games and 400 test games against Tyranitar v1.8, of which it won 223.</p>
 <p>Tyranitar v1.1 and v1.0 never played the ladder. Their ratings come only from matches where both sides saw full teams.</p>
 </main>
 <script>
 fetch('elo.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
   const body=document.getElementById('rows');
-  for(const e of d.engines){const tr=body.insertRow(),mon=e.key[0]==='d'?'dragonite':'tyranitar';
+  for(const e of d.engines){const tr=body.insertRow(),mon={d:'dragonite',t:'tyranitar',s:'salamence',m:'metagross'}[e.key[0]];
     const pic=tr.insertCell();pic.className='pic';const im=new Image;im.src=`https://play.pokemonshowdown.com/sprites/ani/${mon}.gif`;im.alt='';pic.append(im);
     const th=document.createElement('th');th.scope='row';th.textContent=e.name;tr.append(th);
-    const elo=tr.insertCell();elo.className='elo';elo.textContent=e.elo;const pm=tr.insertCell();pm.className='pm';pm.textContent='±'+e.pm}
-  document.getElementById('new').hidden=!d.engines.some(e=>e.key==='t15'&&!e.ladder&&e.matches===200);
+    const elo=tr.insertCell();elo.className='elo';elo.textContent=e.elo??'–';const pm=tr.insertCell();pm.className='pm';if(e.elo)pm.textContent='±'+e.pm;else{const s=document.createElement('small');s.textContent=`${e.ladder+e.matches} games so far`;th.append(s)}
+    const only=tr.insertCell();only.className='only';if(e.only){const s=document.createElement('small');s.textContent=' ±'+e.onlypm;only.append(e.only,s)}else only.textContent='–'}
   document.getElementById('when').textContent='Updated '+new Date(d.updated*1000).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})+'.';
 });
 </script></body></html>

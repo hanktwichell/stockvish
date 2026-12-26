@@ -1,0 +1,183 @@
+|t:|1798133050
+|gametype|doubles
+|player|p1|Opponent|102|1658
+|player|p2|Stockvishy|266|1664
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Latios, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798133058
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Latios|Latios, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Latios|atk|1
+|turn|1
+|
+|t:|1798133060
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Latios|Luster Purge|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798133064
+|move|p2a: Kingambit|Sucker Punch|p1b: Latios
+|-supereffective|p1b: Latios|1
+|-damage|p1b: Latios|1/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Froslass|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|148/207
+|-damage|p2b: Staraptor|45/189
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Latios|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1b: Latios|spa|2
+|faint|p2b: Staraptor
+|-damage|p1b: Latios|0 fnt|[from] item: Life Orb
+|faint|p1b: Latios
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798133067
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Torkoal|Torkoal, L50, F|177/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|3
+|
+|t:|1798133070
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Torkoal|Protect|p2b: Torkoal
+|-singleturn|p2b: Torkoal|Protect
+|move|p2a: Kingambit|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|84/100
+|-damage|p2a: Kingambit|128/207|[from] item: Life Orb
+|move|p1b: Heatran|Heat Wave|p2b: Torkoal|[spread] p2a
+|-activate|p2b: Torkoal|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798133070
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798133073
+|move|p2a: Sneasler|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|94/100
+|move|p1a: Kingambit|Sucker Punch|p2b: Torkoal
+|-damage|p2b: Torkoal|108/177
+|cant|p1b: Heatran|flinch
+|move|p2b: Torkoal|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|29/100
+|-unboost|p1b: Heatran|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798133076
+|move|p1a: Kingambit|Sucker Punch|p2b: Torkoal
+|-damage|p2b: Torkoal|39/177
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p2b: Torkoal|Weather Ball|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798133077
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|turn|6
+|
+|t:|1798133079
+|move|p1a: Froslass|Blizzard|p2b: Torkoal|[spread] p2a,p2b
+|-resisted|p2b: Torkoal|1
+|-damage|p2a: Sneasler|26/155
+|-damage|p2b: Torkoal|0 fnt
+|-status|p2a: Sneasler|frz
+|faint|p2b: Torkoal
+|-curestatus|p2a: Sneasler|frz|[msg]
+|move|p2a: Sneasler|Poison Jab|p1a: Froslass
+|-resisted|p1a: Froslass|1
+|-damage|p1a: Froslass|81/100
+|-status|p1a: Froslass|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Froslass|69/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798133081
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Froslass|Blizzard|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Froslass|57/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798133084
+|move|p2a: Sneasler|Poison Jab|p1a: Froslass
+|-resisted|p1a: Froslass|1
+|-damage|p1a: Froslass|38/100 psn
+|move|p1a: Froslass|Blizzard|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

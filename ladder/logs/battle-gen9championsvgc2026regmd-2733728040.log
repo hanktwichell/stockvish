@@ -1,0 +1,83 @@
+|t:|1798100401
+|gametype|doubles
+|player|p1|Opponent|266|1579
+|player|p2|Stockvishy|266|1623
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Talonflame, L50, F|
+|poke|p1|Conkeldurr, L50, M|
+|poke|p1|Krookodile, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798100438
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798100462
+|move|p2a: Basculegion|Flip Turn|p1b: Indeedee
+|-damage|p1b: Indeedee|37/100
+|-damage|p2a: Basculegion|163/195|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|t:|1798100464
+|switch|p2a: Golisopod|Golisopod, L50, F|182/182|[from] Flip Turn
+|move|p1a: Basculegion|Flip Turn|p2b: Pelipper
+|-resisted|p2b: Pelipper|1
+|-damage|p2b: Pelipper|118/166
+|
+|t:|1798100471
+|switch|p1a: Conkeldurr|Conkeldurr, L50, M|100/100|[from] Flip Turn
+|move|p2b: Pelipper|Hurricane|p1a: Conkeldurr
+|-supereffective|p1a: Conkeldurr|1
+|-damage|p1a: Conkeldurr|34/100
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|-status|p1a: Conkeldurr|brn|[from] item: Flame Orb
+|upkeep
+|turn|2
+|
+|t:|1798100512
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Golisopod|Iron Head|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Golisopod|152/182|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Conkeldurr|Close Combat|p2a: Golisopod
+|-damage|p2a: Golisopod|43/182
+|-unboost|p1a: Conkeldurr|def|1
+|-unboost|p1a: Conkeldurr|spd|1
+|move|p2b: Pelipper|Hurricane|p1a: Conkeldurr
+|-supereffective|p1a: Conkeldurr|1
+|-damage|p1a: Conkeldurr|0 fnt
+|faint|p1a: Conkeldurr
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

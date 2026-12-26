@@ -1,0 +1,341 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734128989",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T05:06:29.000Z",
+ "version": "salamence-1.0",
+ "arm": "ace4",
+ "result": "loss",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734128989",
+ "us": {
+  "name": "StockvishSalamence",
+  "side": "p2",
+  "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+  "ratingBefore": 1901,
+  "ratingAfter": 1875,
+  "preview": [
+   "Salamence",
+   "Annihilape",
+   "Raichu",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Salamence",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Annihilape"
+  ],
+  "leads": [
+   "Salamence",
+   "Arcanine-Hisui"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Protect",
+     "Flare Blitz"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Annihilape",
+    "moves": [],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1801,
+  "preview": [
+   "Regidrago",
+   "Golisopod",
+   "Farigiraf",
+   "Primarina",
+   "Sneasler",
+   "Torkoal"
+  ],
+  "brought": [
+   "Sneasler",
+   "Regidrago",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Sneasler",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Psychic"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7400:ad:tp=teams_md.json:path=salamence-v1.0/salamence-engine",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1425",
+   "engine": true,
+   "info": [
+    "worlds 4 searches 149 value 0.439"
+   ],
+   "policy": [
+    {
+     "choice": "team 1425",
+     "p": 0.33
+    },
+    {
+     "choice": "team 3546",
+     "p": 0.258
+    },
+    {
+     "choice": "team 2356",
+     "p": 0.163
+    },
+    {
+     "choice": "team 1526",
+     "p": 0.162
+    },
+    {
+     "choice": "team 1456",
+     "p": 0.064
+    },
+    {
+     "choice": "team 3524",
+     "p": 0.024
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4, move 4",
+   "engine": true,
+   "info": [
+    "sims 38489 steps 1600 worlds 6 depth 1.5 value 0.461"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 4",
+     "p": 0.482,
+     "v": 0.461
+    },
+    {
+     "choice": "move 4 mega, move 3 2",
+     "p": 0.328,
+     "v": 0.461
+    },
+    {
+     "choice": "move 2 2 mega, move 3 1",
+     "p": 0.14,
+     "v": 0.461
+    },
+    {
+     "choice": "move 1 mega, move 4",
+     "p": 0.029,
+     "v": 0.461
+    },
+    {
+     "choice": "move 2 2 mega, move 3 2",
+     "p": 0.019,
+     "v": 0.461
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 41725 steps 1776 worlds 6 depth 1.6 value 0.322"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, switch 3",
+     "p": 0.401,
+     "v": 0.322
+    },
+    {
+     "choice": "switch 3, move 2 2",
+     "p": 0.267,
+     "v": 0.322
+    },
+    {
+     "choice": "switch 4, move 3 2",
+     "p": 0.223,
+     "v": 0.322
+    },
+    {
+     "choice": "switch 3, move 3 2",
+     "p": 0.109,
+     "v": 0.322
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [
+    "sims 15139 steps 716 worlds 6 depth 1.9 value 0.188"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, pass",
+     "p": 1,
+     "v": 0.188
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 4 mega, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 68117 steps 2824 worlds 6 depth 1.8 value 0.003"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 mega, move 1 2",
+     "p": 0.841,
+     "v": 0.003
+    },
+    {
+     "choice": "move 4 mega, move 4",
+     "p": 0.087,
+     "v": 0.003
+    },
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.068,
+     "v": 0.003
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 79765 steps 4728 worlds 6 depth 0.9 value 0.002"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.438,
+     "v": 0.002
+    },
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.278,
+     "v": 0.002
+    },
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.176,
+     "v": 0.002
+    },
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.075,
+     "v": 0.002
+    },
+    {
+     "choice": "move 2 2, move 3 2",
+     "p": 0.033,
+     "v": 0.002
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 
     train_vnet.py OUT.json DATA.bin [DATA.bin ...] [--h1 32] [--h2 64] [--epochs 6] [--test-frac 0.05]
                   [--init W.json] [--seed 1] [--ids 1] [--drop 0.1] [--val h_]
-                  (--val: the held-out rows come only from files with that in their names)
+                  (--val: the held-out rows come only from files with that in their names; --six 1: rows of six a side)
     train_vnet.py --eval W.json DATA.bin [...]   (log loss of trained weights on all rows, beside the linear one's)
 
 Each DATA.bin row: result for side 0, turn, then the encoded position (vnet::ROW floats). The last test-frac of each
@@ -26,12 +26,20 @@ FG = int(re.search(r'pub const FG: usize = (\d+);', SRC).group(1))
 ROW = 8 * MF + 2 * SG + FG
 MON_IDS = int(re.search(r'pub const MON_IDS: usize = (\d+);', SRC).group(1))
 IDS = 8 * MON_IDS  # species, item, ability and moves of each Pokémon, after the features
+# --six 1: rows of `vgen` with WHOLE_TEAMS=1 (vnet::XROW6): each side's fifth and sixth Pokémon follow, features then IDs
+MORE = 4
+EXTRA = 0
+
+
+def wide():
+    global EXTRA
+    EXTRA = MORE * (MF + MON_IDS)
 
 
 def read(path):
     """A data file's rows (vgen's, logfeat's): f16 where the name says so, else f32. Mapped, not loaded."""
     half = path.endswith('.f16')
-    w = ROW + IDS + 2
+    w = ROW + IDS + EXTRA + 2
     n = os.path.getsize(path) // (2 if half else 4) // w
     return np.memmap(path, dtype='<f2' if half else '<f4', mode='r', shape=(n, w))
 
@@ -42,7 +50,7 @@ def load(paths, test_frac, vblend=0.0, val=None):
     results. With `val`, only files whose names hold it give test rows; the others are trained on whole."""
     fs = [read(p) for p in paths]
     ks = [int(len(f) * (1 - test_frac)) if not val or val in p else len(f) for p, f in zip(paths, fs)]
-    tr = np.empty((sum(ks), ROW + IDS + 2), dtype=np.float16)
+    tr = np.empty((sum(ks), ROW + IDS + EXTRA + 2), dtype=np.float16)
     te, tt = [], []
     at = 0
     for p, a, k in zip(paths, fs, ks):
@@ -78,13 +86,17 @@ class Net(nn.Module):
         self.v = nn.Linear(h2, 1, bias=False)
 
     def logit(self, x):
-        ids = x[:, ROW:].long().view(-1, 2, 4, MON_IDS)
+        ids = x[:, ROW:ROW + IDS].long().view(-1, 2, 4, MON_IDS)
+        mons = x[:, : 8 * MF].view(-1, 2, 4, MF)
+        if EXTRA:
+            more = x[:, ROW + IDS:]
+            mons = torch.cat([mons, more[:, :MORE * MF].view(-1, 2, 2, MF)], 2)
+            ids = torch.cat([ids, more[:, MORE * MF:].long().view(-1, 2, 2, MON_IDS)], 2)
         x = x[:, :ROW]
         z = (x - self.mean) / self.std
-        mons = x[:, : 8 * MF].view(-1, 2, 4, MF)
         alive = (mons[..., 0] > 0).float().unsqueeze(-1)
         active = (mons[..., 2] > 0.5).float().unsqueeze(-1)
-        h = self.enc(z[:, : 8 * MF].view(-1, 2, 4, MF))
+        h = self.enc((mons - self.mean[:MF]) / self.std[:MF])   # (every slot has the same mean and std)
         if self.ids is not None:
             if self.training and self.drop > 0:  # forget who some are, so the features carry what they can
                 ids = ids * (torch.rand(ids.shape) >= self.drop)
@@ -175,10 +187,13 @@ def evaluate(wpath, paths):
 
 def main():
     a = sys.argv[1:]
+    if a[0] == '--six':
+        wide()
+        a = a[1:]
     if a[0] == '--eval':
         return evaluate(a[1], a[2:])
     out = a[0]
-    opts = {'h1': 32, 'h2': 64, 'epochs': 6, 'test-frac': 0.05, 'init': None, 'lr': 2e-3, 'vblend': 0.0, 'seed': 1, 'ids': 0, 'drop': 0.1, 'val': None}
+    opts = {'h1': 32, 'h2': 64, 'epochs': 6, 'test-frac': 0.05, 'init': None, 'lr': 2e-3, 'vblend': 0.0, 'seed': 1, 'ids': 0, 'drop': 0.1, 'val': None, 'six': 0}
     paths = []
     i = 1
     while i < len(a):
@@ -189,13 +204,15 @@ def main():
         else:
             paths.append(a[i])
             i += 1
+    if opts['six']:
+        wide()
     torch.manual_seed(opts['seed'])
     tr, te, ttr = load(paths, opts['test-frac'], opts['vblend'], opts['val'])
     print(f'{len(tr)} train, {len(te)} test positions', file=sys.stderr)
     mean, std = stats(tr[:, 2: 2 + ROW])
     vocab = None
     if opts['ids']:
-        i = np.concatenate([tr[k:k + 200_000, 2 + ROW:].reshape(-1, MON_IDS).max(0, keepdims=True) for k in range(0, len(tr), 200_000)])
+        i = np.concatenate([tr[k:k + 200_000, 2 + ROW:2 + ROW + IDS].reshape(-1, MON_IDS).max(0, keepdims=True) for k in range(0, len(tr), 200_000)])
         vocab = [int(m) + 1 for m in (i[:, 0].max(), i[:, 1].max(), i[:, 2].max(), i[:, 3:].max())]
     net = Net(opts['h1'], opts['h2'], mean, std, vocab)
     net.drop = opts['drop']

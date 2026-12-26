@@ -5,7 +5,7 @@
  */
 import { toID, type PokemonSet } from '../ps.ts';
 import type { SetFactory } from '../data/sets.ts';
-import type { ReplayData, ReplayAction, ReplayMonState } from '../data/replay.ts';
+import { logUntil, type ReplayData, type ReplayAction, type ReplayMonState } from '../data/replay.ts';
 import type { Board, MonBoard, SideBoard, StatusID } from './types.ts';
 
 /** Full sets per side: the open team sheet if the game had one, else the most likely sets given everything revealed. */
@@ -49,7 +49,12 @@ function monBoard(m: ReplayMonState | undefined, species: string, set: PokemonSe
     boosts: Object.fromEntries(Object.entries(m.boosts).filter(([, v]) => v)), itemConsumed: m.itemConsumed, mega: m.mega, tera: m.tera,
     protectedLastTurn: m.protectedLastTurn, notFirstTurn: m.notFirstTurn,
   };
-  if (withSet) out.set = set; else out.known = knownOf(m);
+  if (m.revivalUsed) out.revivalUsed = true;
+  if (withSet) out.set = set && m.swapped ? { ...set, item: m.swapped } : set; else out.known = knownOf(m);
+  if (m.lastMove) out.lastMove = m.lastMove;
+  if (m.slept) out.slept = m.slept;
+  // Locked by a Choice item: what it was seen holding last, else what the sheet says.
+  if (m.lastUsed && !m.itemConsumed && /^choice/.test(toID(m.known.item || (withSet && set?.item) || ''))) out.lockedMove = m.lastUsed;
   if (fx.encoreMove) out.encore = { move: fx.encoreMove, turns: fx.encoreTurns || 3 };
   if (fx.subHp > 0) out.substituteHp = fx.subHp;
   if (fx.perish > 0) out.perishCount = fx.perish;
@@ -67,10 +72,10 @@ function knownOf(m: ReplayMonState) {
 export function boardFromReplay(r: ReplayData, turn: number, me: 0 | 1, sets: [PokemonSet[], PokemonSet[]], sheets: 'open' | 'closed', formatId = r.formatId): Board {
   const snap = r.turns[turn - 1];
   // You know which 4 you brought, so your side's "brought" comes from the whole game, not just this turn.
-  const last = r.turns[r.turns.length - 1];
+  const brought = r.brought?.[me] || r.turns[r.turns.length - 1].sides[me].mons.filter(m => m.brought).map(m => m.species);
   const side = (s: 0 | 1, withSets: boolean): SideBoard => {
     const ss = snap.sides[s];
-    const everBrought = new Set(s === me ? last.sides[s].mons.filter(m => m.brought).map(m => m.species) : []);
+    const everBrought = new Set(s === me ? brought : []);
     const seen = new Set([...ss.mons.filter(m => m.brought).map(m => m.species), ...everBrought]).size;
     return {
       tailwind: ss.tailwind, reflect: ss.reflect, lightScreen: ss.lightScreen, auroraVeil: ss.auroraVeil,
@@ -82,7 +87,13 @@ export function boardFromReplay(r: ReplayData, turn: number, me: 0 | 1, sets: [P
       }),
     };
   };
+  // Player 1 is you: from the other side, the two change places in every line.
+  const name = (p: string) => (p === 'p1') === (me === 0) ? 'You' : 'Opponent';
+  const lines = logUntil(r, turn)?.filter(l => !/^\|(showteam|j|l|c|c:|raw|html|uhtml|inactive)\|/i.test(l)).join('\n')
+    .replace(/^\|player\|(p[12])\|.*$/gm, (_, p) => `|player|${p}|${name(p)}|1|`).replace(/^(\|-side(?:start|end)\|(p[12]): )[^|\n]*/gm, (_, head, p) => head + name(p));
+  const log = me && lines ? lines.replace(/\bp([12])(?=[ab]?(?:[:|,]|$))/gm, (_, n) => 'p' + (3 - n)) : lines;
   return {
+    ...(log ? { log } : {}),
     formatId, sheets, leadTurn: false, turn: snap.turn, field: { ...snap.field },
     mine: side(me, true), opp: side((1 - me) as 0 | 1, sheets === 'open'),
   };
@@ -92,11 +103,12 @@ export function boardFromReplay(r: ReplayData, turn: number, me: 0 | 1, sets: [P
 export function labelMatches(label: string, x: ReplayAction): boolean {
   const [who, ...rest] = label.split(': ');
   if (!samePokemon(who, x.species)) return false;
+  if (x.forced) return true; // Encore changed its move: it may have been told anything
   const what = rest.join(': ');
   if (x.kind === 'switch') return what.startsWith('switch to ') && samePokemon(what.slice(10), x.switchTo || '');
   const m = /^(Mega Evolve \+ )?(Terastallize \+ )?(.+?)(?: → (?:ally )?(.+)| \(spread\))?$/.exec(what);
   if (!m || toID(m[3]) !== toID(x.move || '') || !!m[1] !== !!x.mega || !!m[2] !== !!x.tera) return false;
-  return !m[4] || !x.targetSpecies || samePokemon(m[4], x.targetSpecies);
+  return !m[4] || !x.targetSpecies || !!x.unsure || samePokemon(m[4], x.targetSpecies);
 }
 
 /** Rank (0-based) of the played actions among the engine's plays, or -1 if absent. */

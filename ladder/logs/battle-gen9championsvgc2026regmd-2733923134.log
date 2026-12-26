@@ -1,0 +1,118 @@
+|t:|1798138086
+|gametype|doubles
+|player|p1|Stockvishy|266|1744
+|player|p2|Opponent|1|1662
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798138094
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|switch|p1b: Torkoal|Torkoal, L50, M|177/177
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|1
+|
+|t:|1798138099
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Sneasler|Fake Out|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Dragapult|Shadow Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|50/155
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p2a: Dragapult|90/100|[from] item: Life Orb
+|move|p1b: Torkoal|Eruption|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-resisted|p2a: Dragapult|1
+|-damage|p2a: Dragapult|35/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798138103
+|move|p2a: Dragapult|Draco Meteor|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1b: Torkoal
+|-damage|p2a: Dragapult|26/100|[from] item: Life Orb
+|move|p2b: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798138106
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Dragapult|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|3
+|
+|t:|1798138109
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|16/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Kingambit|[miss]
+|-miss|p2a: Dragapult|p1a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798138112
+|switch|p2a: Camerupt|Camerupt, L50, M|100/100
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1a: Kingambit|167/207|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798138112
+|switch|p2b: Dragapult|Dragapult, L50, M|26/100
+|turn|5
+|
+|t:|1798138114
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Camerupt
+|-damage|p2a: Camerupt|15/100
+|-damage|p1a: Kingambit|147/207|[from] item: Life Orb
+|move|p2a: Camerupt|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

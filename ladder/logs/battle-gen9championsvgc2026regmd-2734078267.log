@@ -1,0 +1,139 @@
+|t:|1798164937
+|gametype|doubles
+|player|p1|Opponent|102|1686
+|player|p2|StockvishSalamence|1|1585
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798164945
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|switch|p2b: Gengar|Gengar, L50, F|135/135
+|turn|1
+|
+|t:|1798164948
+|detailschange|p2b: Gengar|Gengar-Mega, L50, F
+|-mega|p2b: Gengar|Gengar|Gengarite
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|171/187
+|cant|p2a: Sneasler|flinch
+|move|p1a: Regidrago|Dragon Energy|p2b: Gengar|[spread] p2a,p2b
+|-damage|p2a: Sneasler|26/187
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|upkeep
+|
+|t:|1798164948
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|2
+|
+|t:|1798164951
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Incineroar|34/172
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|77/172|[from] item: Sitrus Berry
+|move|p1b: Raichu|Zap Cannon|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Incineroar|Parting Shot|p1a: Regidrago
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1a: Regidrago|spa|1
+|
+|t:|1798164952
+|switch|p2b: Regidrago|Regidrago, L50|275/275|[from] Parting Shot
+|
+|upkeep
+|turn|3
+|
+|t:|1798164955
+|switch|p2a: Incineroar|Incineroar, L50, M|77/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Raichu|atk|1
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Incineroar|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p1b: Raichu|Zap Cannon|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|
+|t:|1798164955
+|switch|p2a: Sneasler|Sneasler, L50, F|26/187
+|turn|4
+|
+|t:|1798164958
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|move|p2a: Sneasler|Fake Out|p1a: Primarina
+|-damage|p1a: Primarina|87/100
+|move|p1b: Raichu|Focus Blast|p2b: Regidrago
+|-damage|p2b: Regidrago|188/275
+|move|p2b: Regidrago|Dragon Energy|p1a: Primarina|[spread] p1b
+|-immune|p1a: Primarina
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|-damage|p2b: Regidrago|161/275|[from] item: Life Orb
+|
+|-heal|p1a: Primarina|93/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798164959
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798164961
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Regidrago|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Regidrago|move: Protect
+|move|p1a: Primarina|Moonblast|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-heal|p1a: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798164963
+|move|p1b: Regidrago|Dragon Energy|p2b: Regidrago|[spread] p2a,p2b
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2a: Sneasler
+|faint|p2b: Regidrago
+|
+|win|Opponent

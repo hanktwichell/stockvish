@@ -1,0 +1,215 @@
+|t:|1798180952
+|gametype|doubles
+|player|p1|Opponent|169|1868
+|player|p2|StockvishTyranitar|170|1977
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798180960
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Heatran|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798180963
+|switch|p2b: Annihilape|Annihilape, L50, F|217/217
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Dire Claw|p2b: Annihilape
+|-resisted|p2b: Annihilape|1
+|-damage|p2b: Annihilape|178/217
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Heatran|82/100
+|faint|p1a: Sneasler
+|move|p1b: Heatran|Flamethrower|p2b: Annihilape
+|-damage|p2b: Annihilape|114/217
+|
+|-heal|p1b: Heatran|88/100|[from] Grassy Terrain
+|-heal|p2b: Annihilape|127/217|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798180964
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|turn|2
+|
+|t:|1798180967
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|71/100
+|move|p1a: Dondozo|Order Up|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|36/172
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Annihilape|Drain Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|60/100
+|-heal|p2b: Annihilape|140/217|[from] drain|[of] p1a: Dondozo
+|
+|-heal|p1a: Dondozo|66/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|73/100|[from] item: Leftovers
+|-heal|p2b: Annihilape|153/217|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798180970
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|move|p2a: Salamence|Hyper Voice|p1a: Dondozo
+|-damage|p1a: Dondozo|42/100
+|move|p1a: Dondozo|Order Up|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|-boost|p1a: Dondozo|atk|1
+|
+|-heal|p1a: Dondozo|48/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|54/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798180971
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|171/171
+|turn|4
+|
+|t:|1798180973
+|move|p2b: Rillaboom|Grassy Glide|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|27/100
+|move|p1a: Dondozo|Earthquake|p2a: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Arcanine|2
+|-resisted|p2b: Rillaboom|1
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/171
+|-damage|p2b: Rillaboom|161/195
+|move|p2a: Arcanine|Head Smash|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-heal|p2a: Arcanine|11/171|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|173/195|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798180974
+|switch|p1a: Heatran|Heatran, L50, F|88/100
+|turn|5
+|
+|t:|1798180976
+|switch|p2b: Annihilape|Annihilape, L50, F|153/217
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p1b: Tatsugiri|Dragon Pulse|p2b: Annihilape
+|-damage|p2b: Annihilape|80/217
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|134/217|[from] item: Sitrus Berry
+|move|p2a: Arcanine|Head Smash|p1a: Heatran
+|-damage|p1a: Heatran|21/100
+|move|p1a: Heatran|Flamethrower|p2b: Annihilape
+|-damage|p2b: Annihilape|61/217
+|
+|-heal|p2a: Arcanine|21/171|[from] Grassy Terrain
+|-heal|p1a: Heatran|27/100|[from] Grassy Terrain
+|-heal|p2b: Annihilape|74/217|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798180978
+|move|p1b: Tatsugiri|Dragon Pulse|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p1a: Heatran|Flamethrower|p2b: Annihilape
+|-damage|p2b: Annihilape|2/217
+|move|p2b: Annihilape|Drain Punch|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|69/100
+|-heal|p2b: Annihilape|29/217|[from] drain|[of] p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798180979
+|switch|p2a: Rillaboom|Rillaboom, L50, M|173/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1798180981
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Protect
+|move|p2b: Annihilape|Drain Punch|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p1b: Tatsugiri|74/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|33/100|[from] Grassy Terrain
+|-heal|p2b: Annihilape|42/217|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|185/195|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798180983
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1b: Tatsugiri|Dragon Pulse|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|move|p1a: Heatran|Flamethrower|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|47/195
+|move|p2a: Rillaboom|Wood Hammer|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|-damage|p2a: Rillaboom|4/195|[from] Recoil
+|
+|-heal|p1a: Heatran|39/100|[from] Grassy Terrain
+|-heal|p2b: Annihilape|55/217|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|16/195|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798180985
+|move|p1a: Heatran|Flash Cannon|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|move|p2a: Rillaboom|High Horsepower|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|StockvishTyranitar

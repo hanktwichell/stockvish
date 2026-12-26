@@ -43,7 +43,7 @@ export function storyOf(factory: SetFactory, mons: MonTurn[], told: Told[], star
     if (!m.was || m.was.slot === null || m.was.fainted) continue;
     const me: Ref = { side: m.side, species: m.species }, d: Did = { ...me, kind: 'unknown' };
     did.push(d);
-    if (told.some(t => t.kind === 'mega' && same(t.who, me))) d.mega = true;
+    if (told.some(t => t.kind === 'mega' && same(t.who, me)) || (!m.was.mega && m.now.mega)) d.mega = true;
     const at = told.findIndex(t => (t.kind === 'move' || t.kind === 'out' || t.kind === 'cant') && same(t.who, me));
     if (at < 0) continue;
     const t = told[at];

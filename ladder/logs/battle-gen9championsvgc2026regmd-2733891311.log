@@ -1,0 +1,208 @@
+|t:|1798133021
+|gametype|doubles
+|player|p1|Stockvishy|266|1687
+|player|p2|Opponent|169|1613
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|teampreview|4
+|
+|t:|1798133050
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p1a: Gardevoir|Adaptability|Trace|[from] ability: Trace|[of] p2a: Basculegion
+|turn|1
+|
+|t:|1798133065
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Ninetales|atk|1
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Basculegion|Flip Turn|p1a: Gardevoir
+|-damage|p1a: Gardevoir|123/171
+|
+|t:|1798133081
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Ninetales|Aurora Veil|p2b: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Gardevoir|Trick Room|p1a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p1a: Gardevoir
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Gardevoir|133/171|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798133098
+|move|p2a: Rillaboom|Fake Out|p1a: Gardevoir
+|-damage|p1a: Gardevoir|104/171
+|cant|p1a: Gardevoir|flinch
+|move|p1b: Incineroar|Flare Blitz|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|31/100
+|-damage|p1b: Incineroar|131/172|[from] Recoil
+|move|p2b: Ninetales|Blizzard|p1a: Gardevoir|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Gardevoir|73/171
+|-damage|p1b: Incineroar|107/172
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Gardevoir|83/171|[from] Grassy Terrain
+|-heal|p1b: Incineroar|117/172|[from] Grassy Terrain
+|-heal|p2b: Ninetales|37/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798133115
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Gardevoir|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|72/100
+|-damage|p2b: Basculegion|61/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|78/100|[from] Grassy Terrain
+|-heal|p1a: Gardevoir|93/171|[from] Grassy Terrain
+|-heal|p2b: Basculegion|67/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798133117
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|turn|4
+|
+|t:|1798133132
+|switch|p1a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|37/100
+|move|p2a: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|148/187
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a
+|-immune|p2b: Ninetales
+|-damage|p2a: Rillaboom|28/100
+|-damage|p1b: Regidrago|248/275|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regidrago|265/275|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|34/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|159/187|[from] Grassy Terrain
+|-heal|p2b: Ninetales|43/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798133148
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Ninetales|move: Protect
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Regidrago|238/275|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|none
+|-heal|p1b: Regidrago|255/275|[from] Grassy Terrain
+|-heal|p1a: Sneasler|170/187|[from] Grassy Terrain
+|-heal|p2b: Ninetales|49/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798133162
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|6
+|
+|t:|1798133177
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|76/100
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|46/100|[from] Recoil
+|move|p2b: Ninetales|Blizzard|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|
+|t:|1798133178
+|switch|p1a: Gardevoir|Gardevoir-Mega, L50, M|93/171
+|turn|7
+|
+|t:|1798133188
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|move|p2b: Ninetales|Blizzard|p1b: Regidrago|[spread] p1b
+|-activate|p1a: Gardevoir|move: Protect
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|159/275
+|move|p1b: Regidrago|Dragon Energy|p2b: Ninetales|[spread] p2a
+|-immune|p2b: Ninetales
+|-damage|p2a: Staraptor|6/100
+|-damage|p1b: Regidrago|132/275|[from] item: Life Orb
+|
+|upkeep
+|turn|8
+|
+|t:|1798133198
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Gardevoir
+|-damage|p1a: Gardevoir|0 fnt
+|faint|p1a: Gardevoir
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Ninetales|Encore|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798133199
+|switch|p2a: Basculegion|Basculegion, L50, M|67/100
+|turn|9
+|
+|t:|1798133203
+|move|p2a: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|Opponent
