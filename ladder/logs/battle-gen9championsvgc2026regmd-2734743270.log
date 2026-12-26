@@ -1,0 +1,175 @@
+|t:|1798306888
+|gametype|doubles
+|player|p1|Stockvishy|266|1821
+|player|p2|Opponent|102|1723
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798306908
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798306927
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798306949
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|move|p2a: Staraptor|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p1a: Floette|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Incineroar|Parting Shot|p1a: Floette
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1a: Floette|spa|1
+|
+|t:|1798306950
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100|[from] Parting Shot
+|
+|upkeep
+|
+|t:|1798306950
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|turn|3
+|
+|t:|1798306972
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Basculegion|Wave Crash|p2b: Gholdengo
+|-damage|p2b: Gholdengo|23/100
+|-damage|p1b: Basculegion|157/205|[from] Recoil
+|move|p2a: Whimsicott|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|97/205
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|turn|4
+|
+|t:|1798306979
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Kingambit|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-crit|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Basculegion|Wave Crash|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|53/100
+|-damage|p1b: Basculegion|71/205|[from] Recoil
+|
+|upkeep
+|
+|t:|1798306980
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798306984
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|16/205
+|move|p1b: Basculegion|Wave Crash|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|16/100
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|41/100|[from] item: Sitrus Berry
+|-damage|p1b: Basculegion|0 fnt|[from] Recoil
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798306987
+|switch|p1b: Floette|Floette-Mega, L50, F|173/173
+|-ability|p1b: Floette|Fairy Aura
+|turn|6
+|
+|t:|1798306990
+|move|p2a: Whimsicott|Light Screen|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p2b: Incineroar|Parting Shot|p1b: Floette
+|-unboost|p1b: Floette|atk|1
+|-unboost|p1b: Floette|spa|1
+|move|p1b: Floette|Dazzling Gleam|p2a: Whimsicott|[spread] p2a,p2b
+|-damage|p2a: Whimsicott|23/100
+|-damage|p2b: Incineroar|22/100
+|move|p1a: Kingambit|Iron Head|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Babiri Berry|[eat]
+|-enditem|p2a: Whimsicott|Babiri Berry|[weaken]
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|-damage|p1a: Kingambit|167/207|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1798306994
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Incineroar|Parting Shot|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p1a: Kingambit|Iron Head|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1a: Kingambit|147/207|[from] item: Life Orb
+|
+|win|Stockvishy
