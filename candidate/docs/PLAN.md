@@ -2,7 +2,9 @@
 
 **Update, 12:30 UTC: lever 1 is dropped.** At full search depth it scored 49.3 ± 2.4 (1,200 games; the rule was under 50%). So there is no first ladder build yet, and lever 2's kill test comes next, after the base match. If that fails too, I stop and tell you the ceiling. The rest is the plan as it was sent.
 
-**Update, 18:10 UTC: the base is Salamence v1.4.** It scored 51.9 [49.3, 54.6] against Metagross v0.2 over 1,200 full games: not shown to be stronger, but Metagross would have had to be clearly ahead. Lever 2 is taught in Salamence; its judge met its mark (1.7 points less error), and its games are running.
+**Update, 18:10 UTC: the base is Salamence v1.4.** It scored 51.9 [49.3, 54.6] against Metagross v0.2 over 1,200 full games: not shown to be stronger, but Metagross would have had to be clearly ahead. Lever 2 is taught in Salamence; its judge met its mark (1.7 points less error), and its games its games came next.
+
+**Update, 22:00 UTC: lever 2 is dropped too, and I have stopped.** Salamence with the taught judge scored 51.1 ± 2.0 against itself over 1,800 simulator games; the lower end had to be above 50. That is two failed levers in a row. The rest of this file is history: read `CEILING.md`. One thing in it was wrong: v1.4 *is* clearly better than v1.2 with closed sheets against the newest Dragonite and Tyranitar (+5.7 ± 2.0 in Versus's matches, which ended after this was written).
 
 **Bad news first.** Nothing I tested is worth 3 points or more on top of what our best engine, Salamence v1.4, already has. I put the odds of passing your whole list far below 1 in 1,000, and of bar 1 alone at about 1 in 100, because of Salamence and Metagross. Passing bar 1 nine times in ten needs a bot about 4 points better than both of them, with closed **and** open sheets. For open sheets, half of that bar, lever 2 is the only real idea.
 **The price:** about 105 machine-hours to build and test levers 1 and 2, for a bit less than an even chance of one improvement worth 1 to 3 points. The final test takes 240 to 330 hours more. If that isn't worth it to you, say so now.

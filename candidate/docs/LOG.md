@@ -516,3 +516,17 @@ The manager counted the choice again from the raw pairs (49.17 +- 3.57) and read
 - `J0` was never tested in play against Salamence and gets no second try, as written before.
 
 **This is the second failed lever in a row. As the brief says, I stop building and testing here and write what I think the ceiling is: `CEILING.md`.**
+
+### A correction found while writing the ceiling: what Salamence v1.4 gained in Versus (21:55 UTC)
+Versus finished its matches of v1.4 against Dragonite v1.9 and Tyranitar v1.10 today (merged 20:41 UTC). Paired with v1.2's matches over the same 225 team pairings (`lab/versus_gain.py`):
+
+| Sheets | Against | v1.2 | v1.4 | Gain | First half of the rounds | Second half | The opponent's own win chance on turn 1 |
+|---|---|---|---|---|---|---|---|
+| closed | Dragonite v1.9 | 56.1 | 62.8 | +6.7 +- 2.8 | +7.2 +- 3.8 | +6.1 +- 3.8 | -1.9 +- 0.6 |
+| closed | Tyranitar v1.10 | 55.2 | 60.0 | +4.8 +- 2.8 | +7.4 +- 3.6 | +2.1 +- 4.1 | -2.1 +- 0.8 |
+| open | Dragonite v1.9 | 56.5 | 59.5 | +3.0 +- 2.7 | +3.4 +- 3.9 | +2.4 +- 4.0 | -0.4 +- 0.6 |
+| open | Tyranitar v1.10 | 56.1 | 54.9 | -1.2 +- 2.8 | -2.0 +- 3.8 | -0.2 +- 4.3 | -0.4 +- 0.5 |
+
+- Closed sheets, both together: **+5.7 +- 2.0**. Open: +0.9 +- 1.9, not shown. For other teams than these 15 the ranges are wider (Versus gives +2.0 to +13.7 and -0.1 to +8.6 for the two closed gains).
+- My plan and evidence said "v1.4 isn't shown to be stronger than v1.2" (+2.1 +- 3.6 against older engines). For closed sheets that is out of date; both files say so now.
+- Read only, from games other projects had played. Nothing was tuned.
