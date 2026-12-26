@@ -10,6 +10,8 @@
 //!   late=S:left=N            S steps when at most N Pokémon are left in all
 //!   plan=Q                   (own previews) told the other side's plan by a predictor right with chance Q, else a draw from what we expect
 //! or `sw:NET:...` (Salamence's search with sets=, back=, worlds= and val=: `lab::sal`), `sal:NET:...`, `br:NET:...` (exploiter), or one of the shared simulator's. Tellers choose second. The dice depend on SEED and the pair alone.
+//! `LUCK=SAL_NET`: a last column `L<x>` holds the luck of the dice in A's score of the pair: on every turn, what that network says of the position that came, less its mean over 64 other
+//! throws of the same turn. Given the choices, both are draws from one bag, so the luck is 0 on average whatever the network thinks, and score less luck is as honest as the score and steadier.
 use lab::*;
 use metagross::judge::*;
 use metagross::player::Mg;
@@ -210,6 +212,7 @@ fn main() {
     if old.is_empty() { writeln!(out, "{head}").unwrap() }
     let (out, next, res, tal, swt) = (Mutex::new(out), AtomicUsize::new(0), Mutex::new(old), Mutex::new([[0f64; 24]; 2]), Mutex::new([[0f64; 6]; 2]));
     let t0 = std::time::Instant::now();
+    let luck = std::env::var("LUCK").ok().map(|p| salamence::player::net(&p));
     std::thread::scope(|sc| for _ in 0..threads { let (next, res, teams, a, out, done, pool, tal, swt) = (&next, &res, &teams, &a, &out, &done, &pool, &tal, &swt); sc.spawn(move || {
         loop {
             let g = next.fetch_add(1, Ordering::SeqCst);
@@ -220,6 +223,7 @@ fn main() {
             let fours = [random_preview(teams[x].1.len(), &mut r), random_preview(teams[y].1.len(), &mut r)];
             let (mut score, mut turns) = (0.0, 0);
             let mut reads = String::new();
+            let mut lucky = 0f64; let mut lst = salamence::net::Store::new(); let mut xr = Xoshiro::new(seed.wrapping_mul(104_729).wrapping_add(g as u64) ^ 0x10c4);
             for game in 0..2 {
                 // game 0: A has team x and is side 0; game 1: A has team y and is side 1
                 let mut pl = [make(&a[1 + game], r.next_u64()), make(&a[2 - game], r.next_u64())];
@@ -248,6 +252,12 @@ fn main() {
                     for s in 0..2 { let c = ch[1 - s]; match &mut pl[s] { P::C(z) => { if b.request == RequestKind::Move { if let Some(d) = z.read(c) { if s == game { reads.push_str(&format!(" {d:.4}")) } } } } P::S(z) => z.observe(c), P::O(o) => o.observe(&b, s, c) } }
                     let was = b;
                     b.choose(&mut Ctx::new(&mut gr), ch);
+                    if let Some(net) = luck {
+                        if lst.full() { lst = salamence::net::Store::new() }
+                        let mut o = vec![b]; for _ in 0..64 { let mut z = was; let mut dr = Xoshiro::new(xr.next_u64()); z.choose(&mut Ctx::new(&mut dr), ch); o.push(z) }
+                        let v: Vec<f64> = o.iter().map(|z| if z.ended { match z.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 } } else { net.value(z, &mut lst) as f64 }).collect();
+                        let l = v[0] - v[1..].iter().sum::<f64>() / 64.0; lucky += if game == 0 { l } else { -l };
+                    }
                     k.after(&was, &b);
                 }
                 let w0 = match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 };
@@ -257,7 +267,7 @@ fn main() {
                 for s in 0..2 { if let P::C(c) = &pl[s] { let who = if s == game { 0 } else { 1 }; for i in 0..24 { t[who][i] += c.t[i] } } }
                 for s in 0..2 { if let P::S(c) = &pl[s] { let who = if s == game { 0 } else { 1 }; let mut q = swt.lock().unwrap(); for i in 0..6 { q[who][i] += c.t[i] } } }
             }
-            writeln!(out.lock().unwrap(), "{g} {} {turns}{}", score / 2.0, if std::env::var("READS").is_ok() { reads } else { String::new() }).unwrap();
+            writeln!(out.lock().unwrap(), "{g} {} {turns}{}", score / 2.0, if luck.is_some() { format!(" L{:.5}", lucky / 2.0) } else if std::env::var("READS").is_ok() { reads } else { String::new() }).unwrap();
             res.lock().unwrap().push((score / 2.0, turns));
         }
     }); });

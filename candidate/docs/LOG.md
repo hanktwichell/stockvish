@@ -536,3 +536,26 @@ Before choosing lever 3 I worked out what a perfect board of team-preview choice
 - A perfect board is worth +2.3 ± 0.7 points over no searches, +1.5 ± 0.7 over 24 (one second), +0.6 ± 0.7 over 100, **+0.0 ± 0.5 over 170 (about 6.8 s, what we will use)**.
 - A check that only partly holds: the recorded gain of one second of searches over none was +7.2 ± 3.8 (an older network), and this method finds less than one point of it. So the method may understate everything. Against that, 4 s against 0.3 s of preview showed 51.7 ± 4.0 in games.
 - Reading: worth a point at most. Not lever 3.
+
+### Lever 3 chosen, as far as its first check: one network taught by several (written 22:13 UTC, before any number of the check)
+The owner wants the work to go on, and the manager asked for the choice by expected gain for the hours.
+
+**Bad news first, about my own report.** The first `CEILING.md` gave this idea one chance in five and didn't say that averaging has failed three times on record *within* a family: Salamence's two networks 48.2 ± 4.2, its r6 to r9 no better on held-out games ("the networks share their mistakes"), Metagross's three 52.7 ± 3.4 for three times the cost. I had even taken it off my list on Dec 26 for that reason. What has never been tried is averaging *across* families: Salamence's and Metagross's networks have different inputs and learned from different games. The report now says this, and the odds are down to 1 in 10.
+
+| | Idea | Expected | Why here |
+|---|---|---|---|
+| **Lever 3** | Several teachers, one pupil of today's size | +0.5 points, 3 at the most; both halves of bar 1 | The first check needs no match and settles more than this idea (below) |
+| Next | Better guesses of hidden sets | +1, closed sheets only | Our engines already know 70 to 76% of a stranger's items, where most of the gain was seen; 60% of sets told was no better than 30% |
+| Next | A faster search | +1 to +2 if it were four times faster; both halves | Salamence had 50.9 ± 4.2 at 2 s against 0.5 s. A step is about 36 simulated turns in 740 µs, so four times isn't in reach by tidying up |
+| Not again | More self-play | unknown | The Salamence project is doing it (+2.4 ± 1.2 at 48 steps); its networks can become teachers when they are public |
+
+**Why this check first.** Lever 2 made the judge much better at saying how *quick* games end, and that gave +1.1 ± 2.0. Two explanations fit. (a) Quick games are the wrong truth: against games between players who search, it judges no better. (b) The judge no longer decides much at one second a move. Under (b) every idea about a better judge is dead, this one too. The check tells them apart, and measures how wrong today's judge is at all.
+
+**The check, no matches** (`lab/src/bin/truth.rs`): 3,000 positions from games between searching players on the development teams, one a game, seed 23, three in eight of them openings. From each, eight games to the end, four with Salamence's search on both sides and four with Metagross's, 100 steps a move. Six judges are compared with how those games end: Salamence's r8, `J0`, `J0.5`, Metagross's n122, and two averages in log odds with equal weights: r8 with n122, and r8 with n122 and `J0`. The measure is the squared error with the dice of the eight games taken out.
+- **Go on to the pupil** only if one of the two averages has at least a quarter less squared error than r8, the 97.5% interval of the difference clear of zero, **and** at least twice the gain `J0.5` shows here (that much was worth about one point). Otherwise lever 3 is closed without a match.
+- If r8's own error is under 4 points, better judges are closed as a whole at our thinking time.
+- I expect the average to be 10 to 15% better, so more likely than not this closes it (2 in 3).
+- Then, if it passes: the pupil is taught, and its match against Salamence v1.4 gets a rule of its own, sent to the manager before the first game.
+
+### A tool: the luck of the dice taken out of a score (written 22:13 UTC)
+With `LUCK=NET`, `cl` compares on every turn what a network says of the position that came with its mean over 64 other throws of the same turn, and adds up the difference. Given the two choices it is zero on average whatever the network thinks, so taking it off the score is honest. On 378 games of Salamence against itself at 200 steps (seed 890, stopped early for time, no lever in it): interval ± 4.18 as played, ± 3.62 without luck, **worth 1.3 times the games** (`lab/luck.py`). Most of what makes a game's result noisy is not the dice of the turns. It will be printed beside the raw score; the raw score decides unless a rule says otherwise beforehand.

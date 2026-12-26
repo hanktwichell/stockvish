@@ -18,6 +18,7 @@
 | Salamence's new network 52.4 ± 1.2 (4,000 games, 48 steps) | branch `claude/determined-brown-qly6k4`, `salamence/docs/LOG.md`, "Round 10, first half" |
 | A copy beats the likeliest move 57.5 ± 1.9; mixing costs 6 to 9 points against engines | `EVIDENCE.md` section 8 (Metagross's log; 100 steps, open sheets) |
 | The odds for the bars | my judgement, `PLAN.md` section 5; bar 1 unchanged because nothing new passed |
+| Averages within one family: Salamence's two at 600 ms 48.2 ± 4.2; its r8 and r9, r6 to r9: no better on held-out games; Metagross's three at 1,000 steps 52.7 ± 3.4 for three times the cost | `salamence/docs/LOG.md` lines 86 and 108; `metagross/docs/LOG.md` line 194 on branch `claude/project-thread-2b542r` |
 | Tuned spreads +3.5 ± 1.2, +4.4 ± 1.6 | `engine/docs/ENGINE.md` lines 1608 and 1637 |
 | Last retuning +0.52 ± 0.89 (Team A Fake Out, spreads, 8,000 fast games) | `engine/docs/ENGINE.md` line 1824. Changing two Pokemon of it gave +3.2 ± 3.1 in one run (line 1826) |
 | 17,500 games and 66 hours for 1 point, four times in five | mine: 47 points of spread a game (from the base match's pairs), 265 full-time games an hour |
