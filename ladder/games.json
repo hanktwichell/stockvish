@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T04:24:56.343Z",
+ "updated": "2026-12-26T04:25:38.379Z",
  "versions": [
   {
    "version": "1.0",
@@ -1172,6 +1172,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734535235",
+   "date": "2026-12-26T04:24:00.000Z",
+   "result": "win",
+   "turns": 11,
+   "version": "salamence-1.2",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2020,
+   "ratingAfter": 2044,
+   "oppRating": 2092,
+   "opp": "3be1e8a8c6",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Sneasler",
+    "Regidrago",
+    "Whimsicott",
+    "Garchomp",
+    "Farigiraf",
+    "Charizard"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Charizard",
+    "Farigiraf",
+    "Garchomp"
+   ],
+   "archetype": "Mega Charizard Y / Basculegion / Kingambit / Regidrago",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734535235",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734535235.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734535235.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734534878",
    "date": "2026-12-26T04:22:50.000Z",
