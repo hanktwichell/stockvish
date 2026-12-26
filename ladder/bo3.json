@@ -1,7 +1,89 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T13:06:59.434Z",
+ "updated": "2026-12-26T13:08:32.434Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734656382",
+   "date": "2026-12-26T13:05:13.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "tyranitar-1.10",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "rating": 1743,
+   "ratingAfter": 1752,
+   "oppRating": 1526,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Glimmora",
+    "Dragapult",
+    "Whimsicott",
+    "Staraptor",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Glimmora",
+      "Raichu",
+      "Kingambit",
+      "Ninetales-Alola"
+     ],
+     "oppBrought": [
+      "Glimmora",
+      "Whimsicott",
+      "Dondozo",
+      "Tatsugiri"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734656383"
+    },
+    {
+     "result": "win",
+     "turns": 9,
+     "ourBrought": [
+      "Raichu",
+      "Kingambit",
+      "Glimmora",
+      "Ninetales-Alola"
+     ],
+     "oppBrought": [
+      "Glimmora",
+      "Whimsicott",
+      "Dondozo",
+      "Tatsugiri"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734656538"
+    },
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Raichu",
+      "Kingambit",
+      "Glimmora",
+      "Ninetales-Alola"
+     ],
+     "oppBrought": [
+      "Whimsicott",
+      "Dragapult",
+      "Dondozo",
+      "Tatsugiri"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734656690"
+    }
+   ],
+   "archetype": "Mega Tatsugiri-Curly / Mega Raichu Y / Dondozo / Glimmora"
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734655510",
    "date": "2026-12-26T13:01:50.000Z",
