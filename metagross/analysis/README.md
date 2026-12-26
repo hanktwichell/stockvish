@@ -101,7 +101,9 @@ SEED=cts1, dev teams. `cts/cts.sh` is the queue; records in `cts/`, tables `tabl
 | beliefs against no beliefs, both closed (later on Dec 26, build with the Commander fix, `cts/fixed/belief_plain`; the 54 games of the stopped run are not counted) | 1,200 | **51.1% [48.4, 53.7]**, no trouble |
 | beliefs plus their items told against beliefs (`cts/fixed/items_belief`) | 1,200 | **54.3% [51.7, 57.0]** |
 | beliefs plus their moves told against beliefs (`cts/fixed/moves_belief`) | 1,200 | **53.8% [51.2, 56.3]** |
-| beliefs plus their abilities told (`cts/fixed/abil_belief`) | 1,200 | 46.2% [43.7, 48.7], see below; replay on new pairs running |
+| beliefs plus their abilities told (`cts/fixed/abil_belief`) | 1,200 | 46.2% [43.7, 48.7], see below |
+| the same on new pairs (SEED=cts2, `cts/fixed/abil_belief_cts2`) | 1,200 | 48.8% [46.3, 51.2] |
+| honest chances (`MG_BELIEF=sharpen=1`) against the default `sharpen=2` (`cts/fixed/honest_belief`; match.json does not name the knob) | 1,200 | 49.6% [46.9, 52.3] |
 | beliefs plus their back two told (`cts/fixed/backs_belief`) | 1,200 | 51.2% [48.6, 53.7] |
 | beliefs plus their stat points and natures told (`cts/fixed/sp_belief`) | 1,200 | 51.3% [48.8, 53.9] |
 
@@ -121,9 +123,10 @@ SEED=cts1, dev teams. `cts/cts.sh` is the queue; records in `cts/`, tables `tabl
 
 - Told their abilities, the engine scored less than without. Checked on 2,748 decisions of 200 rule-of-thumb games: the belief already
   gives the true ability 0.907, and with it told the chances on the true item (0.665, 0.666), moveset (0.473, 0.474) and whole set (0.377,
-  0.383) hardly move, so no fault was found there. Probably chance; a replay on new pairs (SEED=cts2) decides.
+  0.383) hardly move, so no fault was found there. New pairs gave 48.8% [46.3, 51.2], so the
+  loss is not confirmed; the first run was looked into because it was odd, so the two are not pooled into a claim. No gain either way.
 - The same check shows the default belief (`sharpen=2`) saying more than it knows: items it gives 0.98 are true 81% of the time, items at
-  0.55 28%. Honest chances (`sharpen=1`) against the default: match running.
+  0.55 28%. Honest chances (`sharpen=1`) win no more games: 49.6%.
 
 To resume: `versus/setup.sh /home/user/w` (fails at its last line without an engine argument: then run `npm ci` in
 `engine/harness` and `node tools/held_book.js ../versus/results/teams.txt W/book/book.json` in `engine/`), build
