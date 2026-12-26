@@ -18,6 +18,7 @@
     <nav class="tabs">
       <button data-tab="finder" class="tab active">Team Finder</button>
       <button data-tab="battle" class="tab">Battle Assistant</button>
+      <button data-tab="coach" class="tab">Coach</button>
       <button data-tab="meta" class="tab">Meta</button>
       <button data-tab="watch" class="tab">Watch</button>
       <button data-tab="fair" class="tab">Fair Play</button>
@@ -80,6 +81,34 @@
       <div id="curated"></div>
     </section>
 
+    <!-- COACH -->
+    <section id="tab-coach" class="tab-panel hidden">
+      <div id="coach-home">
+        <div class="card" id="coach-next"></div>
+        <div class="coach-grid">
+          <div class="card">
+            <h2>Review a game</h2>
+            <p class="muted">Play your costliest turns again, then see what was better and why. Paste your team in the Battle Assistant first, so the advice uses your moves.</p>
+            <textarea id="coach-source" rows="2" aria-label="Replay link or battle log" placeholder="Paste a Showdown replay link or battle log"></textarea>
+            <div class="row"><button id="coach-load">Load the game</button><span class="muted small">Pick your side there, then choose <b>Guided review</b>.</span></div>
+          </div>
+          <div class="card">
+            <h2>Train</h2>
+            <p class="muted">Guess the play, then see how the engine rates it.</p>
+            <div class="row wrap"><button id="coach-mine">Your puzzles</button><button id="coach-daily">Daily puzzle</button><button id="coach-random">A top-rated game</button></div>
+            <p class="muted small" id="coach-mine-note"></p>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Prepare</h2>
+          <p class="muted">The opening book finds your lead against eight teams you're likely to meet at the next major, hardest first. For one opponent, use team preview and choose <b>Why this lead</b>.</p>
+          <div class="row wrap"><button id="coach-book">Make my opening book</button><button id="coach-preview">Prepare for one opponent</button></div>
+          <div id="coach-book-out"></div>
+        </div>
+        <div class="card"><h2>Your progress</h2><div id="coach-progress"></div><p class="muted small">Kept in this browser only.</p></div>
+      </div>
+    </section>
+
     <!-- META -->
     <section id="tab-meta" class="tab-panel hidden"><div id="meta"><div class="card"><p class="muted">Loading the forecast…</p></div></div></section>
 
@@ -94,6 +123,7 @@
         <div class="row"><button id="replay-browse" class="small">Browse top-rated games for this regulation</button>
           <button id="puzzle-start" class="small" title="A turn from a random top-rated game: guess the play, then see how the engine and the player rate it">Puzzle: guess the play</button>
           <button id="puzzle-daily" class="small">Daily puzzle</button>
+          <button id="puzzle-mine" class="small hidden">Your puzzles</button>
           <span class="muted small">or review a player's recent games:</span>
           <input id="player-name" class="player-name" placeholder="Showdown username" autocomplete="off">
           <select id="player-count" title="How many of their most recent games"><option value="3">3 games</option><option value="5" selected>5 games</option><option value="10">10 games</option><option value="20">20 games</option></select>
@@ -279,6 +309,7 @@
   <script src="points.js"></script>
   <script src="match.js"></script>
   <script src="fair.js"></script>
+  <script src="coach.js"></script>
   <script src="web-api.js"></script>
   <script src="app.js"></script>
 </body>

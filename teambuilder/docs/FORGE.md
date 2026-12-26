@@ -523,4 +523,87 @@ So tuned spreads need a test per team before anyone takes them. Mega Floette / K
 | Team S + Basculegion + Regidrago | 59.5 ± 2.0 | 4.9 ± 2.8 |
 | Ladder list 6424 (Mega Charizard-Y, Garchomp) | 54.2 ± 2.1 | 10.2 ± 2.9 |
 
-The two tests differ in opponents and in the engine's version, so one of those carries the difference. Real matches between people rate the three teams at 51.6 (Team S version), 49.7 (Martyrs) and 43.0 (6424), our pick at 61.6. The ladder is the trials' purpose, so the same five teams go against `ladder-field` next. The pick's three results on these 50 lists are now 66.0, 65.3 and 62.3.
+The two tests differ in how our four are chosen, which explains most of it (see the end of this page). Real matches between people rate the three teams at 51.6 (Team S version), 49.7 (Martyrs) and 43.0 (6424), our pick at 61.6. The ladder is the trials' purpose, so the same five teams go against `ladder-field` next. The pick's three results on these 50 lists are now 66.0, 65.3 and 62.3.
+
+**The same check by the Dragonite session, with its v1.9 search** (600 games each against the same 50 lists, ± 3.9): The Martyrs + Staraptor + Regidrago 61.5, Team S + Basculegion + Regidrago 61.2, Team S with Dragonite's spreads 60.7, Team A with Fake Out 52.7. The two new teams score as in our run; Team A with Fake Out is 12 points lower. The reason is how our four are chosen, not the engine's version (see the end of this page).
+
+**Moves and items of the tournament pick (Dec 26): keep them.** The Dragonite search prefers other sets for this team. Each change alone and all together, full strength against the 44 lists of `tour-field-2` (`pick-sets.md`, seed 9106, 506 games each):
+
+| Version | Win rate | Against the pick |
+|---|---|---|
+| **The pick as it is** | **69.2 ± 2.0** | |
+| Kingambit: Black Glasses and Low Kick for Life Orb and Brick Break | 68.5 ± 2.0 | −0.7 ± 2.8 |
+| Salamence: Dragon Pulse for Draco Meteor | 67.6 ± 2.0 | −1.6 ± 2.8 |
+| Annihilape: Storm Throw for Drain Punch | 66.6 ± 2.0 | −2.6 ± 2.8 |
+| Raichu: Encore for Focus Blast | 64.4 ± 2.1 | −4.8 ± 2.9 |
+| All of Dragonite's sets (Storm Throw, Encore, the Kingambit change, and Flamethrower for Protect on Salamence) | 61.2 ± 2.1 | −8.0 ± 2.9 |
+
+No single change is proven worse, but none is better, and all of them together are clearly worse. The pick's three results on these lists agree: 68.1 before, 69.2 now, and 67.0 in the openings test.
+
+**The three Dragonite teams against ladder teams (Dec 26): behind Team A with Fake Out again.** Our older Dragonite build, full strength, the 50 lists of `ladder-field`, 488 games each (`dragonite-members-ladder.md`, seed 9108):
+
+| Team | Win rate | Behind Team A with Fake Out |
+|---|---|---|
+| Team A with Fake Out | 70.1 ± 2.0 | |
+| Our tournament pick | 63.4 ± 2.1 | 6.7 ± 2.9 |
+| Team S + Basculegion + Regidrago | 62.3 ± 2.0 | 7.8 ± 2.8 |
+| The Martyrs + Staraptor + Regidrago | 61.6 ± 2.0 | 8.5 ± 2.8 |
+| Ladder list 6424 (Mega Charizard-Y, Garchomp) | 59.8 ± 2.1 | 10.3 ± 2.9 |
+
+The Dragonite session's test puts them ahead of it. The next section explains why.
+
+## Who chooses the four matters more than the engine's version (Dec 26)
+
+The Dragonite session's team test (`engine/tools/swarm/confirm.sh`) had our side draw its four from the human preview model (`pv=h`). Our bots on the ladder search for the best four instead, and so do the tests on this page. Both sessions found this on their own. Here are both ways on the current engine (v1.9's search and networks, `search:50`), against the 44 lists of `tour-field-2`, whose four are always drawn from the human model. 506 games per cell, same seed (`v19-check.md`, `v19-preview.md`):
+
+| Team | We search for the four | We bring what people would | Difference |
+|---|---|---|---|
+| Team S + Basculegion + Regidrago | 69.4 ± 1.9 | 59.8 ± 2.1 | 9.6 ± 3.4 |
+| Team A with Fake Out | 68.7 ± 2.0 | 51.3 ± 2.1 | **17.4 ± 3.3** |
+| **Our tournament pick** | 67.8 ± 2.0 | **63.6 ± 2.0** | **4.2 ± 2.4** |
+| Mega Floette / Kingambit, Tyranitar's spreads | 65.8 ± 2.0 | | |
+| The pick with its old spreads | 63.4 ± 2.0 | | |
+
+- **For our bots, the first three are level.** The 14 to 15 points that the new Team S led by came from the human preview: Team A with Fake Out loses most when its four aren't searched.
+- **On these lists the pick loses least with an ordinary four** (it did not hold on 48 others, see below). It loses least with an ordinary four and is first then, 3.8 ± 2.9 ahead of the new Team S and 12.3 ± 2.9 ahead of Team A with Fake Out. Real matches between people say the same: 61.6 against 51.6 and 49.3.
+- **The pick's new spreads hold up on the current engine:** 4.4 points better than the old ones (± 2.8; ± 3.7 list by list), after 5.5 ± 1.7 on the older build.
+- Team tests for the ladder should let the engine choose our four.
+
+**On 48 fresh lists the pick is last of four when the engine chooses.** Dragonite v1.9 at full strength (`search:200`, a second for the preview) against `tour-field-3`, which none of these teams was tuned or tested on. The lists bring what people would. 506 games each (`v19-final.md`, seed 9110):
+
+| Team | Win rate | Against the pick |
+|---|---|---|
+| **Team S + Basculegion + Regidrago** | **77.5 ± 1.9** | +6.6 ± 2.8 (± 3.6 list by list) |
+| Mega Floette / Kingambit, Tyranitar's spreads | 74.0 ± 2.0 | +3.1 ± 2.8 |
+| Team A with Fake Out | 72.4 ± 2.0 | +1.5 ± 2.8 |
+| Our tournament pick | 70.9 ± 2.0 | |
+
+Over both fields on v1.9 the new Team S is about 4 ± 2 points ahead of the pick. So for a bot at a tournament the new Team S is the better choice. The case for the pick is a person playing it: it rests on real matches between people (61.6 against 51.6), not on this simulator.
+
+**With the four people bring, on the same 48 lists, the pick is only sixth of ten.** Both sides draw their four from the human model (`people-preview.md`, v1.9's networks, `search:50`, seed 9111, 506 games each). The m teams were built from real matches (`meta/match-teams`):
+
+| Team | Win rate | Real matches |
+|---|---|---|
+| Mega Floette / Kingambit, Tyranitar's spreads | 61.3 ± 2.1 | 59.0 ± 1.7 |
+| m07: Raichu / Floette / Kingambit / Incineroar / Rillaboom / Sneasler | 60.9 ± 2.0 | 59.3 ± 2.0 |
+| m06: Kingambit / Floette / Basculegion / Raichu / Rillaboom / Sneasler | 60.0 ± 2.1 | 60.5 ± 2.5 |
+| m01: Basculegion / Kingambit / Raichu / Incineroar / Salamence / Sneasler | 59.3 ± 2.1 | 64.2 ± 2.6 |
+| m08: Incineroar / Basculegion / Golisopod / Sneasler / Raichu / Sinistcha | 56.6 ± 2.1 | 57.6 ± 1.9 |
+| **Our tournament pick** | 55.5 ± 2.1 | 61.3 ± 2.8 |
+| m02, m04, m03, m05 | 54.0, 54.0, 53.8, 51.8 | 64.1, 62.8, 62.8, 61.4 |
+
+Mega Floette / Kingambit is 5.8 ± 3.0 ahead of the pick here and 3.1 ± 2.8 at full strength, 2.0 ± 2.8 behind on `tour-field-2`, and level with it in real matches. On the older build it was behind. The choice between the two is open again.
+
+**This setting is no more like real tournaments than the old one.** Against real matches (`../results/matches/sim-people-preview.md`, 3,069 matches) it scores 0.16 ± 0.05, where 1 is full agreement; the old build with its own preview scores 0.22 ± 0.05 (2,986 matches). Beside the people model it adds nothing certain (0.08 ± 0.06). So bringing people's fours is not a way to choose a team for a person: real matches stay the guide.
+
+**The Martyrs + Staraptor + Regidrago are level with the new Team S.** The same 48 lists, seeds and settings as above:
+
+| Team | We search for the four, v1.9 at full strength (`v19-final.md`, `v19-final-2.md`) | We bring what people would (`people-preview.md`, `people-preview-2.md`) |
+|---|---|---|
+| Team S + Basculegion + Regidrago | 77.5 ± 1.9 | 63.1 ± 2.0 |
+| **The Martyrs + Staraptor + Regidrago** | **76.7 ± 1.9** | **66.3 ± 2.0** |
+| Mega Floette / Kingambit, Tyranitar's spreads | 74.0 ± 2.0 | 61.3 ± 2.1 |
+| Team A with Fake Out | 72.4 ± 2.0 | 54.2 ± 2.1 |
+| Our tournament pick | 70.9 ± 2.0 | 55.5 ± 2.1 |
+
+The Dragonite session's own test with the engine choosing the four has the two level as well (72.6 and 72.4 ± 2.3 over ladder and tournament lists), ahead of Team A with Fake Out (67.7). Real matches between people put them at 49.7 and 51.6, so this is a case for the ladder, not for a person at a tournament.

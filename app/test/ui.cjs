@@ -44,6 +44,14 @@ const { base, SITE, start, ready, think } = require('./serve.cjs');
     assert.match(lead, /Bring .+ \+ .+ lead .+ back/i, `preview recommends a bring and a lead: ${lead}`);
     assert.equal(await page.locator('#preview-results .callout-pick .pk').count(), 4, 'the callout shows all four brought');
     assert.ok(await page.locator('#preview-results table.heat').count(), 'preview shows the matchup table');
+    if (await page.locator('#why-lead').count()) {
+      await page.click('#why-lead');
+      await page.waitForSelector('.lead-coach', { timeout: 240000 });
+      const why = await page.locator('.lead-coach').innerText();
+      assert.match(why, /hardest matchup is|nearly always lead/, `says where the lead is weak: ${why.slice(0, 200)}`);
+      assert.ok(await page.locator('.lead-coach tr:not(.head)').count() >= 1, 'a row for each of their likely leads');
+      console.log(`  why this lead: ${why.split('\n').filter(Boolean)[1].slice(0, 110)}`);
+    }
     if (previewEngine === 'Rust') {
       const card = await page.locator('#preview-results .result-grid').innerText();
       assert.match(card, /From [\d,]+ quick games/, 'your picks come from quick games');
@@ -160,6 +168,40 @@ const { base, SITE, start, ready, think } = require('./serve.cjs');
     await page.click('#best-move');
     await page.waitForSelector('#move-results .replay-compare', { timeout: 240000 });
     console.log(`  replay [${await engineName()}]: ` + (await page.locator('.replay-compare').innerText()));
+    // Guided review: each stop hides the answer until one is chosen; the full review opens at the end.
+    await page.click('#replay-guided');
+    await page.waitForSelector('#review-box .guided', { timeout: 900000 });
+    let stops = 0;
+    while (await page.locator('#review-box [data-stop]').count()) {
+      assert.equal(await page.locator('#review-box .stop-reveal table, #review-box .puzzle-option.right').count(), 0, 'no answer before choosing');
+      await page.locator('#review-box [data-stop]').first().click();
+      assert.ok(await page.locator('#review-box .puzzle-option.right').count() >= 1, 'then the good plays are marked');
+      stops++;
+      await page.click('#review-box [data-next]');
+      await page.waitForFunction(() => !document.querySelector('#review-box .stop-reveal table'));
+    }
+    assert.match(await page.locator('#review-box h3').innerText(), stops ? /better play on \d of \d/ : /No clear mistakes/);
+    await page.click('#guided-full');
+    await page.waitForSelector('#review-box .review table');
+    // The Coach tab remembers the game, and names a habit only once there are enough cases.
+    await page.click('[data-tab=coach]');
+    assert.match(await page.locator('#coach-progress').innerText(), /^1 game reviewed/);
+    assert.match(await page.locator('#coach-progress').innerText(), /No habit yet/);
+    assert.ok((await page.locator('#coach-go').innerText()).length, 'one thing to do next');
+    const habits = await page.evaluate(() => {
+      const game = (key, n) => ({ key, slips: Array.from({ length: n }, (_, i) => ({ turn: i, cost: 10, themes: ['x'] })) });
+      return [[game('a', 2), game('b', 2), game('c', 1)], [game('a', 4), game('b', 4)], [game('a', 1), game('b', 1), game('c', 1)]].map(l => Coach.habits(l).length);
+    });
+    assert.deepEqual(habits, [1, 0, 0], 'five cases in three games');
+    const book = await page.evaluate(() => {
+      const team = (player, place, ...pokemon) => ({ player, place, pokemon, paste: 'x' });
+      return Coach.field({ events: [{ name: 'Small', players: 70, teams: [team('a', 1, 'Garchomp'), team('b', 2, 'Milotic')] }, { name: 'Big', players: 200, teams: [team('c', 1, 'Sylveon'), team('d', 2, 'Raichu'), team('e', 3, 'Garchomp'), { ...team('f', 4, 'Pikachu'), paste: '' }] }] }).map(t => t.name);
+    });
+    assert.deepEqual(book, ['c, #1 of 200 at Big', 'd, #2 of 200 at Big', 'a, #1 of 70 at Small', 'b, #2 of 70 at Small'], 'the best runs, each six once, full lists only');
+    const major = await page.evaluate(() => Coach.field({ field: { forecast: 'Atlanta', teams: [{ event: 'Cup', place: 3, species: ['Garchomp-Mega'], paste: 'x' }, { event: 'Other', place: 1, species: ['Garchomp'], paste: 'x' }, { event: 'Other', place: 2, species: ['Raichu'], paste: 'x' }] }, events: [] }).map(t => t.name));
+    assert.deepEqual(major, ['#3 at Cup', '#2 at Other'], "the forecast's teams in its order, a Mega and its base form being the same team");
+    await page.click('[data-tab=battle]');
+    console.log(`  guided review: ${stops} stop${stops === 1 ? '' : 's'}`);
     await page.click('#replay-review');
     await page.waitForSelector('#review-box .review table', { timeout: 600000 });
     const grades = await page.locator('#review-box .review td .grade').count();
