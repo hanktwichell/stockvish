@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T04:34:57.011Z",
+ "updated": "2026-12-26T04:35:26.511Z",
  "versions": [
   {
    "version": "1.0",
@@ -1079,7 +1079,7 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: one team",
    "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "On the same 1,200 simulator games against Dragonite v1.7 and Tyranitar v1.6, v1.2 won 719 and v1.1 won 660: 4.9 points better (95%: 1.3 to 8.5).",
-   "notes": "Took over from v1.1 between two rounds, as the owner asked. The first Salamence that remembers its opponents; its memory started empty. On Dec 26 at 01:38:24 UTC 4 wrong items in its best-of-three memory of opponents were corrected (an item an opponent only got by a swap). The normal ladder’s memory had none.",
+   "notes": "Took over from v1.1 between two rounds, as the owner asked. The first Salamence that remembers its opponents; its memory started empty. On Dec 26 at 01:38:24 UTC 4 wrong items in its best-of-three memory of opponents were corrected (an item an opponent only got by a swap). The normal ladder’s memory had none. From Dec 26 v1.3 plays the same team beside it, shuffled together, while v1.2 finishes its 250 games.",
    "aces": {
     "account": "StockvishSalamence",
     "per": 250,
@@ -1091,6 +1091,36 @@
       "start": "2026-12-25T21:49:03Z",
       "end": null,
       "why": "v1.1’s best team in the closed-sheet matches between our engines, 59% of 300 games, and v1.1’s last round here: the same team shows what v1.2 changed"
+     }
+    ]
+   }
+  },
+  {
+   "version": "salamence-1.3",
+   "kind": "salamence",
+   "label": "Stockvish Salamence v1.3",
+   "start": "2026-12-26T04:35:09Z",
+   "end": null,
+   "accounts": [
+    "StockvishSalamence"
+   ],
+   "engine": "c281c10",
+   "player": "v1.2 that no longer expects only best play: it leans, up to half, on a network of what ladder opponents choose, trained on 17,446 public ladder games. The rest is the same, and it goes on with v1.2’s memory of opponents",
+   "team": "normal ladder: one team at a time, 250 games each",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.",
+   "evidence": "On the same 1,200 simulator games against Dragonite v1.7 and Tyranitar v1.6, v1.3 won 747 and v1.2 won 719: 2.3 points more (95%: 1.3 fewer to 6.0 more), so not shown to be stronger. The change is made for ladder opponents, which those two aren’t.",
+   "notes": "On the normal ladder since Dec 26, as the owner asked. It joined v1.2’s round with the same team: the two are shuffled together, so they meet the same opponents at the same hours, until each has 250 games. Best of three stays with v1.2.",
+   "aces": {
+    "account": "StockvishSalamence",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Recommended S (ladder Snow)",
+      "style": "its own",
+      "start": "2026-12-26T04:35:09Z",
+      "end": null,
+      "why": "v1.2 is playing its round with this team; shuffled together, the two versions can be compared fairly"
      }
     ]
    }
