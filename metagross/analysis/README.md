@@ -15,6 +15,7 @@ trained or tuned on, and no Salamence code or weights enter Metagross. Tables ar
 | Simulator, 400 steps each, same fours (gap study, seeds 62 and 63) | 1,200 | 49.7% ± 2.4 |
 | Simulator with both engines' previews, 200 steps (gap study) | 586 | 50.7% ± 3.5 |
 | Simulator, 400 steps, every move recorded, 1,600-step referees (`rec`, seed 71) | 302 | 50.0% ± 4.5 |
+| Simulator, 1,600 steps each, same fours (gap tool, seed 62; `tables/traj_x1600.txt`) | 600 | 49.5% ± 3.6 |
 | Simulator, 1,600 steps, five variants on the same positions, 3,200-step referees (seed 81) | 84 | 46.4% |
 
 The Showdown records hold only teams, winner, length and seat, so everything about moves and values comes from the
@@ -29,7 +30,7 @@ simulator, where the two are level. The 2.3 points missing in Showdown are insid
    `tables/offlist.txt`, table 8 of `tables/refs_r400_ref1600.txt`.
 2. **Turn 1.** The win chance (mean of both engines' searched values) falls by 0.8 ± 0.7 points a game on turn 1 over
    the gap study's 1,200 games and by 1.2 ± 1.4 in the 302 recorded ones. Turns 2, 3, 4-5, 6-8 and 9+ are zero within
-   ±1.4. Turn 1 is also where the engines agree least (23% same choice) and where its move is most often off our list.
+   ±1.4. In the 600 games at 1,600 steps turn 1 is +0.2 ± 1.0, so pooled it is about -0.5 ± 0.5. Turn 1 is also where the engines agree least (23% same choice) and where its move is most often off our list.
    `tables/traj_f1_400.txt`, `tables/after.txt`.
 3. **Value.** Salamence's searched value is a little more accurate in every phase: log loss +0.004 (turn 1), +0.006
    (2-3), +0.004 (4-6), +0.016 ± 0.016 (7+) at 1,600 steps on the same 1,841 positions; +0.005 to +0.010 on the 1,200
@@ -57,10 +58,13 @@ simulator, where the two are level. The 2.3 points missing in Showdown are insid
 |---|---|---|
 | `theirs=24` (wider opponent list) | simulator, 400 steps, seeds 62 and 63, 1,200 games, paired with the baseline | 47.9% against 49.7%: **-1.8 ± 3.1, no gain** |
 | five variants at 1,600 steps on the same 526 positions, by Salamence's 3,200-step referee (points a decision; our referee in brackets) | `rec ... var=` | `theirs=24` -0.22 ± 0.33 (+0.17); `mine=24:theirs=24` +0.32 ± 0.35 (+0.29 ± 0.27); `tiem=0.5` +0.03 ± 0.36 (+0.26); `tiep=0.5` +0.26 ± 0.39 (+0.36); twice the steps +0.12 ± 0.41 (+0.28) |
-| `mine=24:theirs=24` at 1,600 steps | simulator, seed 62, 600 games each | see below |
+| `mine=24:theirs=24` at 1,600 steps (the screen's best) | simulator, seed 62, 600 games each on the same pairs | 48.3% against the baseline's 49.5% ± 3.6: **-1.2 ± 4.6, no gain** |
 
 Twice the thinking time changes the choice in 45% of decisions, which is what a new seed alone does, and is worth
 nothing measurable by either referee.
+
+So: level with Salamence in the simulator at 400 and at 1,600 steps, no leak on any cut, and wider lists do not
+help. `tiep=0.5` (+0.26 ± 0.39 in the screen) is the one variant not yet played as a match.
 
 ## What I changed outside this folder
 

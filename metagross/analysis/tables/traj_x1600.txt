@@ -1,0 +1,43 @@
+600 games, A scores 49.5%  (pairs: ±3.6)
+
+mean of both views: points of win chance A gains (+) or loses (-) per game, by the turn it happens in
+  before turn 1 (view of the opening position) -0.16 ± 0.12
+  turn 1     +0.23 ± 0.99
+  turn 2     -0.07 ± 1.08
+  turn 3     -0.07 ± 1.10
+  turn 4-5   +0.36 ± 1.55
+  turn 6-8   -0.37 ± 1.99
+  turn 9-    -0.41 ± 1.82
+  total       -0.50 ± 3.57
+
+Metagross's view: points of win chance A gains (+) or loses (-) per game, by the turn it happens in
+  before turn 1 (view of the opening position) +0.31 ± 0.13
+  turn 1     +0.54 ± 1.05
+  turn 2     -0.03 ± 1.12
+  turn 3     -0.06 ± 1.15
+  turn 4-5   +0.02 ± 1.58
+  turn 6-8   -0.62 ± 1.99
+  turn 9-    -0.66 ± 1.83
+  total       -0.50 ± 3.57
+
+Salamence's view: points of win chance A gains (+) or loses (-) per game, by the turn it happens in
+  before turn 1 (view of the opening position) -0.64 ± 0.17
+  turn 1     -0.07 ± 0.98
+  turn 2     -0.12 ± 1.10
+  turn 3     -0.09 ± 1.12
+  turn 4-5   +0.70 ± 1.59
+  turn 6-8   -0.12 ± 2.03
+  turn 9-    -0.16 ± 1.82
+  total       -0.50 ± 3.57
+
+Calibration of each engine's searched chance (own view), by turn bucket: said -> happened
+  Metagross turns 1-2: logloss 0.5303 | 0.09->0.11 (180)  0.30->0.27 (259)  0.50->0.47 (303)  0.70->0.71 (265)  0.91->0.90 (193)
+  Metagross turns 3-5: logloss 0.4293 | 0.07->0.09 (492)  0.30->0.28 (255)  0.50->0.50 (274)  0.70->0.68 (237)  0.93->0.90 (530)
+  Metagross turns 6-: logloss 0.2864 | 0.03->0.04 (1084)  0.30->0.34 (267)  0.50->0.40 (240)  0.70->0.61 (249)  0.97->0.95 (1129)
+  Salamence turns 1-2: logloss 0.5399 | 0.10->0.07 (174)  0.30->0.33 (256)  0.50->0.49 (320)  0.70->0.70 (264)  0.90->0.90 (186)
+  Salamence turns 3-5: logloss 0.4236 | 0.07->0.08 (478)  0.30->0.31 (258)  0.50->0.48 (277)  0.70->0.71 (280)  0.93->0.91 (497)
+  Salamence turns 6-: logloss 0.2841 | 0.03->0.04 (1085)  0.30->0.38 (256)  0.50->0.55 (241)  0.70->0.68 (272)  0.97->0.95 (1133)
+
+Confident and wrong: move decisions where an engine gave itself >= 85% and lost (or <= 15% and won)
+  Metagross: said >=85% at 1630 decisions, lost 88 (5.4%), in 36 games; the other engine gave it 85% there on average, under 70% in 6; by turn {1: 6, 2: 8, 3: 13, 4: 15, 5: 8, 6: 9, 7: 7, 8: 8, 9: 14}
+  Salamence: said >=85% at 1566 decisions, lost 81 (5.2%), in 30 games; the other engine gave it 89% there on average, under 70% in 3; by turn {1: 5, 2: 10, 3: 6, 4: 11, 5: 10, 6: 11, 7: 8, 8: 4, 9: 16}
