@@ -98,3 +98,55 @@ average; the same at 100, 400 and 1,600 steps).
 All new options are off by default (`src/search.rs`: `take_with`, `take_near`, `solve_anc`, `Params.ralt`, `Params.anchor`;
 `src/player.rs` keys `rel`, `sharp`, `near`, `ralt`, `anchor`). Which of them stays under the exploiter's 55% is that
 thread's to say; nothing here measures it.
+
+# Part 3 (Dec 26): long thinking
+
+The lead's question: Metagross may think 5 s a move; is there a way of spending 2.5 times the steps that gains 3 points over
+spending them as the search does now? All matches n122, likeliest move (`floor=1`), counted in steps, 600 games each, same
+fours; records in `/mnt/project-files/metagross/gap2/` (`x1600s*`, `L_*`, `E3_*`, `M_*`), queues `gap/qM.txt`, `qE.txt`,
+`qF.txt`, `qG.txt`.
+
+## What more steps buy as the search stands
+
+| match | score |
+|---|---|
+| 1,000 steps against our own 400 | 51.0% ± 3.1 |
+| 1,000 steps against Salamence at 400 | 53.7% ± 3.3 (400 each, same pairs: 50.7%; +3.0 ± 4.2) |
+| 1,600 each against Salamence, likeliest move | 49.5% ± 3.6 |
+| 1,600 each, default draw | 48.5% ± 3.2 (the draw costs 1 point here, 4 to 5 at 400 steps) |
+| 1,600 each, `lean=0.6` | 42.8% ± 3.4 (paired with the draw -5.7 ± 4.5: lean turns from +4 at 400 steps to a loss) |
+| lead's 750 ms against Salamence's 300 ms (1,748 steps against 628) | 48.8% ± 3.4 |
+
+## The search is at its own noise floor by about 1,000 steps
+
+`panel/src/bin/conv.rs` (table `gap/conv1.md`, by `gap/conv.py`): 159 positions from quick self-play; each searched twice by
+the plain search with 10,000 steps (the reference and its twin) and three times with each of twelve settings. Shortfall = how
+much worse the reference rates a search's likeliest choice than its own (win chance, against the other side's strategy in
+the reference).
+
+| search | same move as the reference | shortfall |
+|---|---|---|
+| 400 steps | 44% | 0.0075 ± 0.0029 |
+| 1,000 steps | 50% | 0.0041 ± 0.0016 |
+| 2,500 steps | 50% | 0.0045 ± 0.0026 |
+| the reference's twin (10,000 steps) | 55% | 0.0037 |
+
+Two 10,000-step searches name the same likeliest move in 55% of positions, and what they lose to each other is what a
+1,000-step search loses. The step from 400 to 1,000 (0.003 a decision, about nine decisions a game) is the 1 to 3 points
+seen in games; after that, steps change which of several near-equal moves comes out and nothing else. On the same yardstick
+every way of dealing the 1,000 steps differently was equal or worse than plain (paired shortfall against plain, + is
+worse): `halve=1` +0.0003 ± 0.0017, `runs=4` +0.0011 ± 0.0019, `explore=0.2` +0.0013 ± 0.0025, `voi=0.03` +0.0017 ± 0.0023,
+`explore=0.6` +0.0017 ± 0.0018, `widen=0.5` +0.0019 ± 0.0015, `widen=2` +0.0019 ± 0.0018, `base=4` +0.0021 ± 0.0026,
+`voi=0.1` +0.0024 ± 0.0027. (The yardstick is the plain search's own opinion, so it can only show that a setting reaches
+that opinion sooner, not that another opinion is better; for that, games.)
+
+## Ways tried in games (mirrors at 1,000 steps against the plain search unless said)
+
+| way | score | |
+|---|---|---|
+| `voi=0.03`: half of the root steps go to our choices close to the best | 50.2% ± 3.4 | nothing |
+| `halve=1`: late root steps on our 4, then 2 likeliest | 50.2% | nothing |
+| wide root menus `mine=24:theirs=20` | 50.0% | nothing |
+| narrow root menus `mine=8:theirs=8` (deeper tree) | 44.7% | the width is needed |
+| three networks averaged at every position (`ens:`, n122 + n110 + s128's n156) | 52.7% ± 3.4 | 3 points for three times the network cost: no better than plain steps |
+| `mode=0.5` against Salamence at 400 each: answer an opponent that leans to the likeliest move of its searched strategy | 50.8% | nothing (likeliest move alone 50.7%) |
