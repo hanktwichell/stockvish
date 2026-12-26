@@ -1,0 +1,141 @@
+|t:|1798261563
+|gametype|doubles
+|player|p1|StockvishSalamence|1|2055
+|player|p2|Opponent|170|2224
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Charizard, L50, F|
+|teampreview|4
+|
+|t:|1798261584
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798261586
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Raichu
+|move|p1a: Ninetales|Freeze-Dry|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|32/100
+|move|p2b: Charizard|Scorching Sands|p1a: Ninetales
+|-damage|p1a: Ninetales|99/150
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798261587
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|2
+|
+|t:|1798261589
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Regidrago|Draco Meteor|p1b: Ceruledge
+|-damage|p1b: Ceruledge|87/150
+|-unboost|p2a: Regidrago|spa|2
+|move|p2b: Charizard|Scorching Sands|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|5/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|42/150|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|54/100
+|-heal|p1b: Ceruledge|82/150|[from] drain|[of] p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798261592
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Charizard
+|-crit|p2b: Charizard
+|-damage|p2b: Charizard|15/100
+|move|p2a: Regidrago|Draco Meteor|p1b: Ceruledge
+|-damage|p1b: Ceruledge|39/150
+|-unboost|p2a: Regidrago|spa|2
+|move|p1a: Ninetales|Freeze-Dry|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798261593
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798261596
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Ceruledge|[spread] p1a
+|-activate|p1b: Ceruledge|move: Protect
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|7/150
+|cant|p1a: Ninetales|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798261598
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Ninetales|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-damage|p1b: Glimmora|123/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2a: Farigiraf|Psychic|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|-weather|none
+|upkeep
+|
+|t:|1798261598
+|switch|p1b: Ceruledge|Ceruledge, L50, M|39/150
+|turn|6
+|
+|t:|1798261600
+|move|p2b: Sneasler|Rock Slide|p1b: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|1
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1a: Ninetales
+|faint|p1b: Ceruledge
+|
+|win|Opponent

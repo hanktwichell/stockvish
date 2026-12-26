@@ -1,0 +1,167 @@
+|t:|1798262194
+|gametype|doubles
+|player|p1|Opponent|102|1727
+|player|p2|StockvishMetagross|265|1836
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798262201
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798262203
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|73/100
+|cant|p1a: Sneasler|flinch
+|move|p2a: Arcanine|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798262203
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1798262206
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Whimsicott|Encore|p2b: Kingambit
+|-hint|Since gen 7, Dark is immune to Prankster moves.
+|-immune|p2b: Kingambit
+|move|p2a: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|1/100
+|-status|p1a: Kingambit|brn
+|move|p1a: Kingambit|Low Kick|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-crit|p2a: Arcanine
+|-damage|p2a: Arcanine|80/202
+|
+|-heal|p2a: Arcanine|92/202|[from] Grassy Terrain
+|-heal|p1a: Kingambit|6/100 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|1/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798262209
+|move|p2a: Arcanine|Extreme Speed|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Whimsicott|Moonblast|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|55/202
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|53/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|-heal|p1b: Whimsicott|59/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|67/202|[from] Grassy Terrain
+|-heal|p2b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798262211
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|4
+|
+|t:|1798262216
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Arcanine|[spread] 
+|-activate|p2a: Arcanine|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p1b: Whimsicott|64/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|79/202|[from] Grassy Terrain
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798262219
+|move|p2a: Arcanine|Extreme Speed|p1b: Whimsicott
+|-damage|p1b: Whimsicott|21/100
+|move|p1b: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|110/207
+|move|p1a: Floette|Dazzling Gleam|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|26/202
+|-damage|p2b: Kingambit|5/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Floette
+|-resisted|p1a: Floette|1
+|-crit|p1a: Floette
+|-damage|p1a: Floette|33/100
+|-damage|p2b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2b: Kingambit
+|
+|-heal|p1b: Whimsicott|27/100|[from] Grassy Terrain
+|-heal|p1a: Floette|39/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|38/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798262220
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798262224
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Arcanine|Extreme Speed|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-heal|p1b: Whimsicott|33/100|[from] Grassy Terrain
+|-heal|p1a: Floette|45/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|50/202|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798262226
+|move|p1a: Floette|Protect||[still]
+|-fail|p1a: Floette
+|move|p2a: Arcanine|Extreme Speed|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p2b: Rillaboom|Grassy Glide|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|win|StockvishMetagross
