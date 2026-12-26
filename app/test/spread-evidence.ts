@@ -2,29 +2,13 @@
 import assert from 'node:assert/strict';
 import { Battle, type PokemonSet, type StatsTable } from '../src/ps.ts';
 import { makeRng, parseSpread, SetFactory } from '../src/data/sets.ts';
-import type { UsageData } from '../src/data/usage.ts';
 import { battleLines, parseReplay } from '../src/data/replay.ts';
 import { fewSpreads, matchPoints } from '../src/engine/match-points.ts';
 import { boardFromReplay } from '../src/engine/replay-board.ts';
+import { formatId, POINTS, SHARES, sheets, usage, zero } from './points-teams.ts';
 import { MatchEvidence, spreadsSeen, usualSpreads, type MonSpreads, type Sight } from '../src/engine/spread-evidence.ts';
 
-const formatId = 'gen9championsvgc2026regmd', rng = makeRng(11), zero = parseSpread('', true).evs;
-// Speed control, weather, spread moves, screens, Helping Hand, a resist berry, Focus Sash, Unburden and three Megas: what the reader has to follow.
-const set = (species: string, item: string, ability: string, nature: string, moves: string[]): PokemonSet => ({ name: species, species, item, ability, nature, moves, gender: '', evs: zero, ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 }, level: 50 });
-const sheets: [PokemonSet[], PokemonSet[]] = [[
-  set('Charizard', 'Charizardite Y', 'Blaze', 'Modest', ['Heat Wave', 'Weather Ball', 'Protect', 'Air Slash']), set('Whimsicott', 'Focus Sash', 'Prankster', 'Timid', ['Moonblast', 'Tailwind', 'Helping Hand', 'Encore']),
-  set('Kingambit', 'Chople Berry', 'Defiant', 'Adamant', ['Sucker Punch', 'Iron Head', 'Kowtow Cleave', 'Protect']), set('Garchomp', 'Choice Scarf', 'Rough Skin', 'Jolly', ['Earthquake', 'Dragon Claw', 'Rock Slide', 'Poison Jab']),
-  set('Farigiraf', 'Sitrus Berry', 'Armor Tail', 'Quiet', ['Psychic', 'Trick Room', 'Helping Hand', 'Hyper Voice']), set('Rillaboom', 'Assault Vest', 'Grassy Surge', 'Adamant', ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'U-turn']),
-], [
-  set('Tyranitar', 'Tyranitarite', 'Sand Stream', 'Adamant', ['Rock Slide', 'Knock Off', 'Low Kick', 'Protect']), set('Sneasler', 'White Herb', 'Unburden', 'Adamant', ['Close Combat', 'Dire Claw', 'Fake Out', 'Protect']),
-  set('Milotic', 'Leftovers', 'Competitive', 'Bold', ['Muddy Water', 'Icy Wind', 'Recover', 'Ice Beam']), set('Raichu', 'Raichunite Y', 'Lightning Rod', 'Timid', ['Thunderbolt', 'Fake Out', 'Nuzzle', 'Protect']),
-  set('Sylveon', 'Fairy Feather', 'Pixilate', 'Modest', ['Hyper Voice', 'Quick Attack', 'Light Screen', 'Shadow Ball']), set('Incineroar', 'Rocky Helmet', 'Intimidate', 'Careful', ['Flare Blitz', 'Fake Out', 'Parting Shot', 'Knock Off']),
-]];
-const POINTS = ['2/32/0/32/0/32', '32/32/0/32/2/0', '32/0/32/0/2/0', '32/2/0/2/32/0', '32/4/6/4/4/20', '14/20/6/20/6/20'], SHARES = [0.4, 0.2, 0.15, 0.1, 0.1, 0.05];
-const usage: UsageData = {
-  formatId, statsId: '', month: '', rating: 0, battles: 0,
-  entries: sheets.flat().map(s => ({ species: /ite( Y)?$/.test(s.item) ? `${s.species}-Mega${s.item.endsWith(' Y') ? '-Y' : ''}` : s.species, usage: 0.1, abilities: [], items: [], moves: [], teras: [], teammates: [], spreads: [...POINTS.map((p, i) => [`${s.nature}:${p}`, 0.9 * SHARES[i]] as [string, number]), ['Hardy:11/11/11/11/11/11', 0.1]] })),
-};
+const rng = makeRng(11);
 const factory = new SetFactory(formatId, usage);
 
 assert.deepEqual(usualSpreads(sheets[0][3], factory).map(s => +s.weight.toFixed(3)), [0.36, 0.18, 0.135, 0.09, 0.09, 0.045, 0.1], 'usage of this nature, and a tenth for the others');
