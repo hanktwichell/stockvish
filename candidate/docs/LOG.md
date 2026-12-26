@@ -459,3 +459,6 @@ Data, teaching, choice and kill test now run one after the other as soon as the 
 2. **`val=` with Salamence's own network plays exactly the same games as no `val=`**: every score and every length alike, in 6 pairs with drawn fours at 300 steps (seed 901) and in 30 pairs with own previews at 100 steps and no preview clock (seeds 902 and 903, once on one side and once on both).
 3. How far off Salamence's judge is, before and after: comes with the test positions, below.
 Command: `T=(public teams) bash lab/judge_sal.sh W BIN`: data (seed 12), rate, `J0`, `J0.5`, then the mark on seed 22.
+
+- One position of the 4,550 is off by 5.8 points in check 1 on the full test set (none other by more than 1.8). A Pokemon there has about 1 HP, which the record rounds to none. Salamence's own training records round the same way. Left as it is (17:13 UTC).
+- The games are run by `lab/judge_play.sh`: `steps` (measured on seeds 741 to 744, 40 pairs, whole turns only, scores not looked at), `choice`, `kill`.

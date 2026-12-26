@@ -9,7 +9,7 @@ use salamence::player::{net, Sal};
 use salamence::search::{take, Search};
 use vgc::sim::choice::{Choice, TeamChoice};
 
-pub struct Sw { pub s: Sal, pub lv: Level, worth: Option<(&'static Net, Store)>, r: Xoshiro, seen: Vec<(f32, Vec<(Choice, [f32; 4])>)>, /** searches, growth steps, worlds, seconds; previews, searches in them */ pub t: [f64; 6] }
+pub struct Sw { pub s: Sal, pub lv: Level, worth: Option<(&'static Net, Store)>, r: Xoshiro, seen: Vec<(f32, Vec<(Choice, [f32; 4])>)>, /** searches of whole turns, growth steps, worlds, seconds; previews, searches in them */ pub t: [f64; 6] }
 impl Sw {
     pub fn new(spec: &str, seed: u64) -> Sw {
         let mut lv = Level { sets: 1.0, back: 1.0, n: 1 }; let mut worth = None;
@@ -36,7 +36,7 @@ impl Sw {
         if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
         if let Some((n, st)) = self.worth.as_mut() { z.worth = Some((*n, st)) }
         let f = z.run(&w, side, None);
-        for (a, x) in self.t.iter_mut().zip([1.0, f.steps as f64, w.len() as f64, t0.elapsed().as_secs_f64()]) { *a += x }
+        if b.request == RequestKind::Move { for (a, x) in self.t.iter_mut().zip([1.0, f.steps as f64, w.len() as f64, t0.elapsed().as_secs_f64()]) { *a += x } }
         if b.request == RequestKind::Move && !f.types.is_empty() { self.seen = w.iter().map(|x| x.0).zip(f.types).collect() }
         take(&f.mix, self.s.floor, &mut self.r)
     }
