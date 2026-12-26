@@ -52,8 +52,10 @@ fn locked(state: &Value, p: &mut Position) {
         let ours = own(&p.battle); let mut at: Vec<usize> = ours.iter().filter(|x| l.contains(&x.1.as_str())).map(|x| x.0).collect(); at.dedup();
         let only = l.contains(&"move 1") && l.iter().all(|x| *x == "move 1" || !x.starts_with("move"));
         let m = &mut p.battle.sides[me].mons[w]; let holds = m.vol.choice_lock.is_none() && vgc::dex::dex().item(m.item).is_choice;
-        if at.is_empty() && only {
-            if holds && m.vol.disable_turns > 0 { m.vol.choice_lock = Some(m.vol.disable_move) }
+        // the move that cannot be used: disabled, or out of PP. After Struggle that is the lock, though "move 1" may read as a first move without a target too
+        let gone = if m.vol.disable_turns > 0 { Some(m.vol.disable_move) } else { (0..m.nmoves as usize).find(|&j| m.pp[j] == 0).map(|j| m.moves[j]) };
+        if only && (at.is_empty() || holds && gone.is_some() && m.last_move == Some(vgc::ids::ids().m_struggle)) {
+            if holds && gone.is_some() { m.vol.choice_lock = gone }
             if !own(&p.battle).iter().any(|x| x.1 == "move 1") { p.battle.sides[me].mons[w].pp = Default::default() }
         } else if let (true, [i]) = (holds, &at[..]) { if *i < m.nmoves as usize { m.vol.choice_lock = Some(m.moves[*i]) } }
     }
