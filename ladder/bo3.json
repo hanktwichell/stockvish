@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T12:26:29.233Z",
+ "updated": "2026-12-26T12:27:25.659Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734646315",
@@ -95,8 +95,8 @@
    "bot": "StockvishDragonite",
    "team": "Team A (run5 built-02)",
    "rating": 1568,
-   "ratingAfter": null,
-   "oppRating": 1571,
+   "ratingAfter": 1588,
+   "oppRating": 1565,
    "opp": "c117b69211",
    "oppBot": null,
    "oppTeam": [
@@ -126,6 +126,24 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734646248"
+    },
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Basculegion",
+      "Sneasler",
+      "Golisopod",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734646463"
     }
    ],
    "archetype": "Mega Dragonite / Mega Golisopod / Basculegion / Delphox"
