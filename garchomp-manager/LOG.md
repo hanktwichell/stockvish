@@ -128,3 +128,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Lever 1's Showdown rule is now** one look at 4,000 games, 95% interval. Recomputed: keeps a true +1.4 about 46% of the time, a useless lever about 2.5%. Accepted.
 - **Builder's odds for every bar at once:** far below 1 in 1,000. The per-bar odds in its draft multiply to about 1 in 4,400 if the bars were independent.
 - **Next:** four short tests, the setup check, then the plan.
+
+## 2026-12-26 11:10: plan reviewed (commit 3bd9072b2)
+- **Recomputed and matching:** lever 1 with open sheets 50.7% ± 2.4; its simpler half 54.2% ± 2.5; playout judge on new seeds 54.5% ± 6.4; better set guesses 54.2% ± 3.3;
+  weak plan guess 46.2% ± 3.6; longer move lists -1.5 ± 4.5 against Salamence and -3.7 ± 2.7 against a model of ladder players.
+- **Builder's odds:** all bars far below 1 in 1,000; bar 1 about 1 in 100; lever 1 35%, lever 2 15%. Levers 1 and 2: 105 machine-hours. Final test: 240 to 330 hours before the ladder.
+- **Approved under the owner's delegation, once the setup check passes:** order of work (full-depth test of lever 1, base match, lever 1, lever 2 with a kill test, lever 3) and the rules for levers 1 and 2.
+- **Not approved:** the final test. Only the owner can accept it, and nothing is built before he does.
+- **Changed:** lever 1 is tested on v1.2's settings, so no frozen version is used in development; a drop at an early test counts as a failed lever.
+- **Closed:** longer move lists; trusting a weak guess at their plan.
