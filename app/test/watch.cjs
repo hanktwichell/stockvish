@@ -124,6 +124,8 @@ async function part(name, run) {
 
 async function videoFile(page, errors) {
   const { middle, mons, paste } = looks(page);
+  // A side with only one play left gets no value from the engine, and the bar must not break.
+  assert.deepEqual(await page.evaluate('[[{ value: 0.6 }, { value: 0.2 }], [{ value: 0.25 }, { forced: true }], [{ forced: true }, { value: 0.25 }], [{}, {}]].map(Watch.chance).map(x => x && Math.round(x))'), [70, 25, 75, null]);
   // Links that can't work say why.
   for (const [link, why] of [['https://vimeo.com/1', /isn’t a YouTube link/], ['https://www.youtube.com/@someone', /No video in that link/]]) {
     await page.fill('#watch-link', link); await page.press('#watch-link', 'Enter');
@@ -315,6 +317,18 @@ async function youtube(page) {
   const [one, two, next] = middleOf(s => s?.slots, ENDS), forfeit = middleOf(s => s?.say, ENDS).at(-1);
   await middle('^Turn 1$'); await over(one, two); await show(two); await middle('^Turn 2$');
   assert.equal(await page.innerText('#watch-result'), ''); assert.ok(await page.isVisible('#watch-over'));
+  // Both sheets are there, so what hit whom for how much says something about the stat points, and the engine is told.
+  const known = re => page.waitForFunction(s => new RegExp(s).test(document.querySelector('#watch-points').textContent.replace(/\s+/g, ' ')), re, { timeout: 60000 }).catch(async e => { throw new Error(`stat points: ${await page.textContent('#watch-points') || 'nothing'}, not ${re}`, { cause: e }); });
+  await known('^Stat points from (one hit or turn order|\\d+ hits)');
+  // Not with the mouse: the story above it still grows, and would push it away from under the pointer.
+  await page.focus('#watch-points summary'); await page.keyboard.press('Enter');
+  assert.match(await page.innerText('#watch-points'), /Left[^]*Right[^]*Use what the match shows/);
+  if (process.env.KEEP) await page.locator('#watch-points').screenshot({ path: process.env.KEEP.replace('.png', '-points.png') });
+  const tick = () => page.$eval('#watch-points input', x => x.click());
+  await tick(); await known('^Stat points Use what'); await middle('^Turn 2$');
+  await tick(); await known('^Stat points from'); await middle('^Turn 2$');
+  // Only a player that is all in sight is read.
+  await page.$eval('#watch-video', v => v.scrollIntoView({ block: 'center' }));
   await over(two, next); await middle('^Left won$');
   await result('^The left side won in turn 2, with 4 Pokémon left\\. Farigiraf fainted to .*Incineroar’s Flare Blitz\\. Not right\\?$');
   assert.equal(await page.innerText('.watch-l'), '100%');

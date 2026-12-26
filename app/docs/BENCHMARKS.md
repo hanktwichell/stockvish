@@ -962,6 +962,44 @@ Do best moves get better when the engine knows this? On positions from matches o
 - **Take the size with care.** These are two runs added up (1.4 and 4 seconds of thought an option), which was decided after seeing both. Neither shows it alone: the second gave -0.20 ±0.30 for Dragonite and -0.41 ±0.70 for Salamence. The bots played only three different teams, one of which runs nearly the usual points, and the judges are the engines themselves.
 - **Team preview didn't gain.** Over 105 matchups the first pick with three spreads won 0.04 ±0.91 points more quick games against the true team than with the usual points; with the true points 0.87 ±0.87.
 
+### Stat points off a watched match
+
+Can the Watch tab learn the points from the screens alone? Real matches of bots were shown to it as a video would: HP only when players choose, and the game's lines in between. The comparison is the full battle log, which has the HP after every hit.
+
+**What it reads.** 179 matches, 434 games, 3,440 turns:
+
+| | Full log | Screens and lines |
+|---|---|---|
+| Hits | 6,216 | 2,546 (41%) |
+| Turn orders | 4,763 | 3,540 (74%) |
+
+The largest group left out, about 23% of all hits, landed on a Pokémon that was hit twice in the same turn: the screen only gives the sum. Next come attacks whose target isn't clear.
+
+**What it knows from that.** Stat points off per Pokémon, the spread in the middle, with neither side's points known:
+
+| After | Usual points | Screens and lines | Full log |
+|---|---|---|---|
+| 1 game | 19.2 | 19.5 | 18.6 |
+| 2 games | 19.4 | 19.2 | 17.3 |
+| 3 games | 19.5 | 18.6 | 16.5 |
+
+**The ranges on the page.** On 131 matches, 94% of all ranges held the real number, and 86% of those the page lists because the match has narrowed them (1,599 of 1,861): HP 76%, Speed 85%, Attack 91%, Defense 91%, Sp. Atk and Sp. Def 95%.
+
+**What the bar gains.** 364 positions from 202 matches, Dragonite at 0.9 seconds a side. Only one team's points are known to us, so only that team's were learned, and the other kept the usual ones throughout. Points of win chance off the bar that knows the real ones (the mean of two runs):
+
+| | Positions | Usual points | Learned from earlier games | Learned up to this turn |
+|---|---|---|---|---|
+| All | 364 | 2.95 | 2.41 | **2.40** |
+| Game 1 | 168 | 3.06 | 2.77 | 2.66 |
+| Game 2 | 149 | 2.84 | 2.13 | 2.20 |
+| Game 3 | 47 | 2.90 | 1.99 | 2.12 |
+
+- **A small, real gain:** 0.55 ±0.34 points over all. Most of it comes after game 1.
+- **About 1.5 of what's left is the engine's own noise:** two runs with the real points differ by 1.8.
+- **The bar doesn't jump more for it.** From one turn to the next, its move was 3.0 points off the true one, against 3.5 with the usual points. So it learns within a game too, not only between games.
+- **Every line was read here.** On a real stream some are missed. With one line in twelve missing, simulated matches gave about as many facts (371 against 499), and none was impossible with the real points.
+- **A trap we fell into:** 76 opponents' teams were on file without stat points, and a first run took the zeros for real ones. It put the bar 13 points off. Those teams aren't used any more, and no other table here used them.
+
 ### Scarlet and Violet
 
 Dragonite can't play them, so the built-in search was the judge (`scripts/fairplay/older.ts`), and Reg M-D games were measured the same way to compare. This judge sees fewer plays and another scale, so don't compare these with the table above.

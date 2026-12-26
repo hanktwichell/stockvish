@@ -2,29 +2,13 @@
 import assert from 'node:assert/strict';
 import { Battle, type PokemonSet, type StatsTable } from '../src/ps.ts';
 import { makeRng, parseSpread, SetFactory } from '../src/data/sets.ts';
-import type { UsageData } from '../src/data/usage.ts';
 import { battleLines, parseReplay } from '../src/data/replay.ts';
 import { fewSpreads, matchPoints } from '../src/engine/match-points.ts';
 import { boardFromReplay } from '../src/engine/replay-board.ts';
+import { formatId, POINTS, SHARES, sheets, usage, zero } from './points-teams.ts';
 import { MatchEvidence, spreadsSeen, usualSpreads, type MonSpreads, type Sight } from '../src/engine/spread-evidence.ts';
 
-const formatId = 'gen9championsvgc2026regmd', rng = makeRng(11), zero = parseSpread('', true).evs;
-// Speed control, weather, spread moves, screens, Helping Hand, a resist berry, Focus Sash, Unburden and three Megas: what the reader has to follow.
-const set = (species: string, item: string, ability: string, nature: string, moves: string[]): PokemonSet => ({ name: species, species, item, ability, nature, moves, gender: '', evs: zero, ivs: { hp: 31, atk: 31, def: 31, spa: 31, spd: 31, spe: 31 }, level: 50 });
-const sheets: [PokemonSet[], PokemonSet[]] = [[
-  set('Charizard', 'Charizardite Y', 'Blaze', 'Modest', ['Heat Wave', 'Weather Ball', 'Protect', 'Air Slash']), set('Whimsicott', 'Focus Sash', 'Prankster', 'Timid', ['Moonblast', 'Tailwind', 'Helping Hand', 'Encore']),
-  set('Kingambit', 'Chople Berry', 'Defiant', 'Adamant', ['Sucker Punch', 'Iron Head', 'Kowtow Cleave', 'Protect']), set('Garchomp', 'Choice Scarf', 'Rough Skin', 'Jolly', ['Earthquake', 'Dragon Claw', 'Rock Slide', 'Poison Jab']),
-  set('Farigiraf', 'Sitrus Berry', 'Armor Tail', 'Quiet', ['Psychic', 'Trick Room', 'Helping Hand', 'Hyper Voice']), set('Rillaboom', 'Assault Vest', 'Grassy Surge', 'Adamant', ['Fake Out', 'Grassy Glide', 'Wood Hammer', 'U-turn']),
-], [
-  set('Tyranitar', 'Tyranitarite', 'Sand Stream', 'Adamant', ['Rock Slide', 'Knock Off', 'Low Kick', 'Protect']), set('Sneasler', 'White Herb', 'Unburden', 'Adamant', ['Close Combat', 'Dire Claw', 'Fake Out', 'Protect']),
-  set('Milotic', 'Leftovers', 'Competitive', 'Bold', ['Muddy Water', 'Icy Wind', 'Recover', 'Ice Beam']), set('Raichu', 'Raichunite Y', 'Lightning Rod', 'Timid', ['Thunderbolt', 'Fake Out', 'Nuzzle', 'Protect']),
-  set('Sylveon', 'Fairy Feather', 'Pixilate', 'Modest', ['Hyper Voice', 'Quick Attack', 'Light Screen', 'Shadow Ball']), set('Incineroar', 'Rocky Helmet', 'Intimidate', 'Careful', ['Flare Blitz', 'Fake Out', 'Parting Shot', 'Knock Off']),
-]];
-const POINTS = ['2/32/0/32/0/32', '32/32/0/32/2/0', '32/0/32/0/2/0', '32/2/0/2/32/0', '32/4/6/4/4/20', '14/20/6/20/6/20'], SHARES = [0.4, 0.2, 0.15, 0.1, 0.1, 0.05];
-const usage: UsageData = {
-  formatId, statsId: '', month: '', rating: 0, battles: 0,
-  entries: sheets.flat().map(s => ({ species: /ite( Y)?$/.test(s.item) ? `${s.species}-Mega${s.item.endsWith(' Y') ? '-Y' : ''}` : s.species, usage: 0.1, abilities: [], items: [], moves: [], teras: [], teammates: [], spreads: [...POINTS.map((p, i) => [`${s.nature}:${p}`, 0.9 * SHARES[i]] as [string, number]), ['Hardy:11/11/11/11/11/11', 0.1]] })),
-};
+const rng = makeRng(11);
 const factory = new SetFactory(formatId, usage);
 
 assert.deepEqual(usualSpreads(sheets[0][3], factory).map(s => +s.weight.toFixed(3)), [0.36, 0.18, 0.135, 0.09, 0.09, 0.045, 0.1], 'usage of this nature, and a tenth for the others');
@@ -156,6 +140,13 @@ assert.ok(off.now < 0.5 * off.usual, `nearer than the usual points: ${off.now} a
   const r = matchPoints(factory, sheets[0], sheets[1], [{ sights: [hit('Earthquake', 97), hit('Earthquake', 45), hit('Dragon Claw', 100), hit('Rock Slide', 90, 'Milotic'), { kind: 'order', board, first: { side: 1, species: 'Incineroar' }, second: { side: 0, species: 'Garchomp' } }] }]);
   assert.deepEqual(r.told[0].map(x => x.split(' ').slice(0, 2).join(' ')), ['doesn’t fit', '', 'the target’s', 'both have', 'doesn’t fit'], r.told[0].join(' / '));
   assert.equal(r.facts, 1);
+  // Watched rather than played: both sides' points are open, and the sides may sit the other way round in another game.
+  const sights = [hit('Earthquake', 45)], right = { side: 1 as const, species: 'Garchomp' }, left = { side: 0 as const, species: 'Incineroar' };
+  const turned = [{ ...sights[0], board: { ...board, mine: board.opp, opp: board.mine }, user: right, target: left }];
+  const a = matchPoints(factory, sheets[0], sheets[1], [{ sights }], true), b = matchPoints(factory, sheets[0], sheets[1], [{ sights: turned, flipped: true }], true);
+  assert.deepEqual([a.mons, a.mine], [b.mons, b.mine]);
+  assert.deepEqual([a.mine!.length, a.mine!.filter(m => m.hits).map(m => m.species), a.mons.filter(m => m.hits).map(m => m.species)], [6, ['Garchomp'], ['Incineroar']]);
+  assert.equal(r.mine, undefined);
 }
 console.log(`Told by hand: ${told} hits and orders, ${leads} first turns, ${mega} Mega Evolutions; left out ${JSON.stringify(unfit)}. ${(100 * inside / ranges).toFixed(0)}% of true points inside the ranges; ${(off.now / off.usual).toFixed(2)} of the usual points' distance.`);
 console.log(`Spread evidence test passed: ${hits} hits and ${orders} orders all possible with the true points, whose weight goes from ${mean(before).toFixed(2)} to ${mean(gained).toFixed(2)} in three games. Left out: ${JSON.stringify(seen)}`);

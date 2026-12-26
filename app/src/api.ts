@@ -239,9 +239,9 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     return send(200, { team: sets, summaries: sets.map(s => setSummary(s, f.dex)), paste: exportTeam(sets) });
   }
   if (method === 'POST' && p === '/api/match-points') {
-    // Best of three on open sheets: what the games so far (logs, or hits and orders told by hand) say about the opponent's stat points.
+    // Best of three on open sheets: what the games so far (logs, or hits and orders told by hand or watched) say about the opponent's stat points, or both sides'.
     const { matchPoints } = await import('./engine/match-points.ts');
-    return send(200, matchPoints(await factoryFor(body.format), body.mine || [], body.opp || [], body.games || []));
+    return send(200, matchPoints(await factoryFor(body.format), body.mine || [], body.opp || [], body.games || [], !!body.both));
   }
   if (method === 'POST' && p === '/api/speed-tiers') {
     // Speed tiers: both teams and the metagame's most-used Pokémon (calcs only, quick).

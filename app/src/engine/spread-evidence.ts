@@ -45,7 +45,7 @@ export interface Fact {
 /** One thing someone saw at the table, with the board as it stood right before. Side 0 is the match's first team ("mine" on the board). */
 export type Sight = { board: Board } & (
   | { kind: 'hit'; user: Seat; move: string; target: Seat; /** The target's HP afterwards, in per cent. */ left: number; crit?: boolean; helped?: boolean }
-  | { kind: 'order'; first: Seat; second: Seat });
+  | { kind: 'order'; first: Seat; second: Seat; /** What they used, to leave out the ones where priority decided. */ moves?: [string, string] });
 export interface Seat { side: 0 | 1; species: string }
 interface Candidates { side: 0 | 1; index: number; set: PokemonSet; spreads: SpreadWeight[] }
 
@@ -289,6 +289,9 @@ class Measure {
   }
 }
 
+/** A move's priority for this Pokémon as it stands: Prankster, Grassy Glide and the like. */
+const priority = (b: PSBattle, p: PSPokemon, id: string): number => { const m = b.dex.getActiveMove(id); return b.runEvent('ModifyPriority', p, null, m, b.singleEvent('ModifyPriority', m, null, p, null, null, m.priority)); };
+
 /** Reads one game's log into facts. */
 class GameReader extends Measure {
   readonly names: [string, string];
@@ -485,8 +488,7 @@ class GameReader extends Measure {
     if (typeof x === 'string' || typeof y === 'string') return ev.skip(`order: ${typeof x === 'string' ? x : y}`);
     if ([x, y].some(m => ODD_ORDER.has(m.p.item) || ODD_ORDER.has(m.p.ability))) return ev.skip('order: Quick Claw and the like');
     if (move1) {
-      const priority = (p: PSPokemon, id: string) => { const m = b.dex.getActiveMove(id); return b.runEvent('ModifyPriority', p, null, m, b.singleEvent('ModifyPriority', m, null, p, null, null, m.priority)); };
-      if (priority(x.p, move1) !== priority(y.p, move2)) return;
+      if (priority(b, x.p, move1) !== priority(b, y.p, move2)) return;
     }
     this.faster(b, x, y);
   }
@@ -530,6 +532,7 @@ class SightReader extends Measure {
           if (typeof x === 'string' || typeof y === 'string') why = typeof x === 'string' ? x : y as string;
           else if (x.id === y.id) why = 'the same Pokémon twice';
           else if ([x, y].some(m => ODD_ORDER.has(m.p.item) || ODD_ORDER.has(m.p.ability))) why = 'an item or ability can change the order';
+          else if (s.moves && priority(b, x.p, s.moves[0]) !== priority(b, y.p, s.moves[1])) why = 'priority';
           // Even the slowest usual points against the fastest wouldn't do it.
           else if (Math.max(...this.faster(b, x, y).like) < 0.2) why = 'unlikely';
         } else {
