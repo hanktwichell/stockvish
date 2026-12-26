@@ -1,11 +1,11 @@
 {
- "updated": 1798276805,
+ "updated": 1798277164,
  "ref": "d15",
  "engines": [
   {
    "key": "d19",
    "name": "Dragonite v1.9",
-   "elo": 2093,
+   "elo": 2095,
    "pm": 154,
    "ladder": 106,
    "matches": 0,
@@ -35,7 +35,7 @@
   {
    "key": "d18",
    "name": "Dragonite v1.8",
-   "elo": 1848,
+   "elo": 1849,
    "pm": 19,
    "ladder": 1043,
    "matches": 11250,
@@ -45,12 +45,22 @@
   {
    "key": "t110",
    "name": "Tyranitar v1.10",
-   "elo": 1846,
+   "elo": 1845,
    "pm": 65,
-   "ladder": 172,
+   "ladder": 173,
    "matches": 0,
-   "only": 1998,
+   "only": 1997,
    "onlypm": 57
+  },
+  {
+   "key": "s11",
+   "name": "Salamence v1.1",
+   "elo": 1837,
+   "pm": 21,
+   "ladder": 501,
+   "matches": 4500,
+   "only": 1871,
+   "onlypm": 32
   },
   {
    "key": "d17",
@@ -61,16 +71,6 @@
    "matches": 7750,
    "only": 1874,
    "onlypm": 41
-  },
-  {
-   "key": "s11",
-   "name": "Salamence v1.1",
-   "elo": 1836,
-   "pm": 21,
-   "ladder": 501,
-   "matches": 4500,
-   "only": 1871,
-   "onlypm": 32
   },
   {
    "key": "s10",
@@ -138,10 +138,10 @@
    "key": "m02",
    "name": "Metagross v0.2",
    "elo": 1805,
-   "pm": 65,
-   "ladder": 145,
+   "pm": 64,
+   "ladder": 146,
    "matches": 0,
-   "only": 1905,
+   "only": 1904,
    "onlypm": 61
   },
   {
@@ -189,7 +189,7 @@
    "name": "Dragonite v1.5",
    "elo": 1740,
    "pm": 10,
-   "ladder": 5743,
+   "ladder": 5753,
    "matches": 6700,
    "only": 1740,
    "onlypm": 10
@@ -227,7 +227,7 @@
   {
    "key": "d12",
    "name": "Dragonite v1.2",
-   "elo": 1668,
+   "elo": 1669,
    "pm": 28,
    "ladder": 964,
    "matches": 200,
