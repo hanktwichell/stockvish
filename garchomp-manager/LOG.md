@@ -113,3 +113,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Not new:** mixing on Protect turns is close to Metagross's `pmix`.
 - **Not shown alone:** the 52.6% on record for lever 1 was measured together with Metagross's set guessing. It has never been played alone in Showdown.
 - **First line of the plan to be:** no lever clears +3 on top of Salamence v1.3. Plan now expected about 11:15; the delay is accepted.
+
+## 2026-12-26 10:27: early ladder play
+- **Owner, 10:23, in the integrator's session (read there):** "let garchomp onto the ladder as early as necessary to make it perfect".
+- **Reading:** a candidate may play before the final test, started by the integrator. The final test, copies, sessions, spending and the name stay open.
+- **Asked the builder for:** a first build (base plus lever 1, if the full-depth test doesn't drop it), a health check of about 200 games against each of the three
+  newest engines (±7 points, can only stop a broken build), a written ladder plan, a handover, and a date. Development games on the ladder never count for the final test.
+- **Estimate given to the integrator:** not before this evening UTC. No firm date.
+- **Second independent check of the plan** found, before any game was played, that the match script left Metagross without its book of known teams. Fixed by the builder (997268881).
