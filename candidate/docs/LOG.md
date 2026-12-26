@@ -338,3 +338,10 @@ Approved under the owner's delegation, once the setup check passes: `blind1600`,
 ### Showdown setup check (11:19 UTC): passed
 Salamence v1.2 against Dragonite v1.8, closed sheets, 60 pairs, seed `proof-1`: 67-53, **55.8% [48.1, 63.6]**. The interval holds the 60.2% on record, and there was no fallback, illegal move, timeout or crash. Slowest move 2,212 ms, slowest preview 8,279 ms (budget 8,000), 27.6 s a game with two at a time.
 `blind1600` started right after it.
+
+### Salamence v1.4 replaces v1.3 (11:23 UTC)
+Released on Dec 26 at 11:01 UTC, commit `a2f16218e` (checked on `main`, in `ladder/versions.json` and in its handover). Level with v1.3 on the same 1,200 games: 744 wins against 747. By my rule it is now the Salamence of the base match, the possible base and the final opponent.
+- Built from that commit into its own folder; `habit.json`, `ladder.bin` and `salamence.bin` have the sums of its handover.
+- Settings in `match/base.sh`: its `SAL_SET` with `habit=ladder:wont=0.5:pgames=6:pmost=0.9`, memory `mw=0.9/8@0.8:own:op:bk`, starting empty and lasting 50 pairs. With open sheets I add the 0.35 that Versus uses there (`mw=0.9/8/0.35@0.8`); v1.4 itself names no open-sheet setting.
+- Lever 1's on-against-off match is played with v1.3's settings on both sides, v1.3 being an older version now.
+- A v1.5 that appears after the base match has started changes nothing in it.

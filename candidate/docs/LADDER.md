@@ -9,14 +9,14 @@ I play nothing on the ladder myself. The integrator starts a build, on accounts 
 **Before it is handed over**
 1. The base match is finished.
 2. The build plays move for move like its base with the switch off (200 simulator games).
-3. Health check in Showdown at 2 s: 200 games each against Dragonite v1.8, Tyranitar v1.9 and Salamence v1.2, development teams, new seeds `health-1`, closed sheets. That is ± 7 points for each, so it can only stop a broken build. Stop if there is any illegal move, fallback, crash or late answer, or if the upper end is below 50% against any of them. Otherwise it goes on, and nothing is changed because of a score. I propose older versions instead of the frozen ones: they show the same faults, and the final opponents stay unused.
+3. Health check in Showdown at 2 s: 200 games each against Dragonite v1.8, Tyranitar v1.9 and Salamence v1.3, development teams, new seeds `health-1`, closed sheets. That is ± 7 points for each, so it can only stop a broken build. Stop if there is any illegal move, fallback, crash or late answer, or if the upper end is below 50% against any of them. Otherwise it goes on, and nothing is changed because of a score. I propose older versions instead of the frozen ones: they show the same faults, and the final opponents stay unused.
 
 **What the ladder should answer, fixed before the first game**
 - **Faults:** illegal moves, fallbacks, crashes, moves over 3 s, previews over 8 s. Any one stops the round until it is fixed.
 - **Real players:** how often our first guess at their move, leads and four is right, for players we know to be human, for bots and for unknown ones apart. Compared with the 12% of the simulator's ladder player.
-- **Large differences only:** 250 games each with Salamence v1.3, same team, shuffled together over the same hours. The difference is known to about ± 13 to 18 points, so only one above about 15 points means anything. A smaller one keeps nothing and drops nothing.
+- **Large differences only:** 250 games each with Salamence v1.4, same team, shuffled together over the same hours. The difference is known to about ± 13 to 18 points, so only one above about 15 points means anything. A smaller one keeps nothing and drops nothing.
 - Best of three only after the closed-sheet round is clean.
 
-**Handover to the integrator:** commit and branch; build steps; one settings line for closed and one for open sheets; network files with their sha256; the book of known teams; memory on, one file per account; 2 s a move (never over 3), preview budget 6.8 s; the health check's files.
+**Handover to the integrator:** commit and branch; build steps; one settings line for closed and one for open sheets; network files with their sha256; the book of known teams; memory on, the candidate and Salamence v1.4 each with a file of its own (using the memory our bots share needs the owner's yes); 2 s a move (never over 3), preview budget 6.8 s; the health check's files.
 
 **Earliest date:** early on Dec 27 UTC. After today's simulator tests: base match about 5 hours, build and its simulator checks about 4, health check about 2. It does not wait for the 4,000-game match, but it shares this one machine with it: the health check goes first.

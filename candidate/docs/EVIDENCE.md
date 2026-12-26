@@ -10,8 +10,8 @@ The plan is `PLAN.md`. This file holds the numbers for every idea in the brief: 
 
 ## 1. Which engine is strongest, and the setup check
 - Salamence v1.2 against the newest two, matches still running (09:58 UTC): Dragonite v1.9 56.8 ± 2.4 open and 54.8 ± 2.7 closed; Tyranitar v1.10 57.0 ± 2.5 open and 55.3 ± 2.5 closed.
-- Salamence v1.3 over v1.2: +2.3 [-1.3, +6.0], not shown. It has not met the newest version of any other engine, and it has never played open sheets in Showdown (the best-of-three ladder still runs v1.2). v1.4 (+2.0 [-3.2, +7.2] over v1.3 in development) is in its final match.
-- Metagross v0.2 against Salamence v1.1, 2 s a move: closed 50.1% over 1,200 games, open 47.7% over 1,200 (Metagross's log). It has never met v1.2 or v1.3.
+- **Salamence v1.4** came out on Dec 26 at 11:01 UTC. On the same 1,200 games it is level with v1.3 (-0.2 [-3.8, +3.3]) and +2.1 [-1.5, +5.7] over v1.2: not shown to be stronger than either. It has not met the newest version of any other engine, and it has never played open sheets in Showdown (the best-of-three ladder still runs v1.2). Its change is for ladder opponents.
+- Metagross v0.2 against Salamence v1.1, 2 s a move: closed 50.1% over 1,200 games, open 47.7% over 1,200 (Metagross's log). It has never met v1.2, v1.3 or v1.4.
 - On the ladder they can't be told apart: Salamence v1.2 against Dragonite v1.8 with the same team, +15 ± 83 rating points.
 - **Setup:** the simulator reproduces two recorded results of n122 against Salamence v1.1 to the digit (49.5% and 50.7%, 600 games each). In real Showdown, 2 s a move, closed sheets, 120 games: Salamence v1.2 against Dragonite v1.8 55.8 [48.1, 63.6], on record 60.2 ± 2.3 (2,250 games, other teams). No fault of any kind; slowest move 2.2 s, slowest preview 8.3 s with a budget of 8.0.
 
@@ -35,9 +35,9 @@ The plan is `PLAN.md`. This file holds the numbers for every idea in the brief: 
 | A general model of people against the same | 90.8 (92.5) | 93.8 (95.2) | +3.0 ± 2.5 (+2.7 ± 2.6) |
 | **Habits on top of that general model** | 93.8 (95.2) | 95.0 (96.2) | **+1.2 ± 2.3 (+1.0 ± 1.8)** |
 
-- Rows 2 to 4 are gains over an engine with **no** model of people. Salamence v1.3 has one, so the last row is what habits would add: not shown. At a 95% win rate little can show; at an even match the same change would be about 6 points, also not shown.
+- Rows 2 to 4 are gains over an engine with **no** model of people. Salamence has had one since v1.3, so the last row is what habits would add: not shown. At a 95% win rate little can show; at an even match the same change would be about 6 points, also not shown.
 - **How good real predictors are today:** first guess right 34% of the time against Salamence v1.1 (28% without asking our own search) and 12% against the model of ladder players (10% without any model of people).
-- The general model in the last two rows is a network that copies people, inside Metagross's engine. It is like v1.3's, not the same.
+- The general model in the last two rows is a network that copies people, inside Metagross's engine. It is like Salamence's, not the same.
 - On record, against this lever: on real ladder turns Dragonite's network that was told who the opponent is predicted regulars much better and played no better; habits after turn 2 were worth +0.1 [-0.4, +0.6].
 - On record: Salamence v1.3's model of ladder players predicts 0.26 nats a turn better than its own policy, and took 64.2% to 70.2% against a human-like player in its simulator (24 steps).
 - On record: Metagross's habit learning at 60 ms a move: 82.8 → 92.3 against a rule-based player, 58.5 → 78.2 against a network that always plays its likeliest move, 60.5 → 61.3 against a searching engine.
@@ -68,7 +68,7 @@ When the engine works out the opponent's reply, 30% of the weight goes to a vers
 | Known for 30% of their Pokémon | 72% | 58% | 54.2 ± 3.3 |
 | The lab's usual guesses | 60% | 40% | 50 |
 
-- Our engines already guess 70 to 76% of the items of a team they never met, 90% after one to four meetings and 98% after five to nineteen (Dragonite's log). That is the level of the 30% row, and going on to the 60% row gained nothing more here. So I expect 1 to 2 points at most for them. How often v1.3 itself is right on teams it never saw has not been measured; that would be the first step.
+- Our engines already guess 70 to 76% of the items of a team they never met, 90% after one to four meetings and 98% after five to nineteen (Dragonite's log). That is the level of the 30% row, and going on to the 60% row gained nothing more here. So I expect 1 to 2 points at most for them. How often Salamence itself is right on teams it never saw has not been measured; that would be the first step.
 - All four engines already guess sets from damage, speed and items (the shared match program does it for them). From **choices not made**: Metagross wrote it, saw no change on rule-based players' games, and never played it in a match. Not tested.
 
 ## 5. Training on only what a player can know
@@ -95,7 +95,7 @@ The judge is the network that says who is winning.
 
 ## 9. Memory
 - Every shown gain is over **the same engine without memory**: Metagross +7.7 [+2.7, +12.6] and +10.2 [+5.5, +14.9], Salamence v1.2 in its matches. No further memory feature has shown a gain in games on top of an engine's existing memory.
-- What v1.3 lacks: memory shared by all our bots, +0.7 ± 0.5 points a preview on ladder replays, or +1.4 ± 0.6 together with a model of ladder players' picks. Both are our own network's estimate, not games. Both are in v1.4, and Dragonite v1.9 has the shared memory (+1.0 [+0.3, +1.6] by the same kind of estimate). In the final test memories start empty, so sharing can't move bars 1 to 4.
+- What v1.4 added: memory shared by all our bots, +0.7 ± 0.5 points a preview on ladder replays, or +1.4 ± 0.6 together with a model of ladder players' picks. Both are our own network's estimate, not games. Dragonite v1.9 has the shared memory too (+1.0 [+0.3, +1.6] by the same kind of estimate). In the final test memories start empty, so sharing can't move bars 1 to 4.
 - What it learned from its own first turns: in Dragonite since v1.6 and Tyranitar since v1.5 (+1.0 [+0.3, +1.7] a game on replays), not in Salamence, where it is untested.
 - In the final test a 50-pair memory meets an earlier opponent team in 31 to 36% of games.
 
@@ -104,7 +104,7 @@ The judge is the network that says who is winning.
 - Lab, told the plan by a predictor right one time in four: 46.2 ± 3.6, so trusting it costs. Closed. Limit: against a twin our own guess is already right 67% of the time, so this says little about strangers.
 - Preview that learns from our own results: Salamence has done it since v1.2, and its own share was never measured. Tyranitar, together with their leads, -0.8 ± 5.1.
 - Best of three on record: Dragonite v1.8 beat v1.7 in 65.5% [60.3, 70.6] of 330 sets with memory inside the set and two other changes; v1.9 beat v1.8 in 54.4 ± 3.9% of 480 sets, its lead in the third games. The memory's own share is estimated at +1.72 ± 1.69 points a preview against people.
-- Games 2 and 3 against game 1: Dragonite v1.8 rose in two of five matches (+6.1 ± 4.4, +4.1 ± 4.0; the others +2.2, +1.4, 0.0). No other engine did. Metagross's memory inside a set, in games: 49.6 ± 2.2. Salamence v1.3 has one; settings tuned for it are untested.
+- Games 2 and 3 against game 1: Dragonite v1.8 rose in two of five matches (+6.1 ± 4.4, +4.1 ± 4.0; the others +2.2, +1.4, 0.0). No other engine did. Metagross's memory inside a set, in games: 49.6 ± 2.2. Salamence has one; settings tuned for it are untested.
 
 ## 11. Moves never considered, endgames, deeper search
 - Their real choice always on our list (lab, against a twin): 50.2 ± 3.2. Closed there, but against a twin only 4% of their choices are missing from our list; it is 14% against Salamence and 21 to 38% against human-like bots.
@@ -123,7 +123,7 @@ The judge is the network that says who is winning.
 | Work | What it says | What it means here |
 |---|---|---|
 | Poker (Libratus, Pluribus) | near-equilibrium play, then solving again during the hand; exploitation was left out | our searches already do the second part; from general knowledge, not re-read |
-| Diplomacy (Cicero) | planning kept close to a model of how people play | v1.3's ladder model is this idea; from general knowledge, not re-read |
+| Diplomacy (Cicero) | planning kept close to a model of how people play | Salamence's ladder model is this idea; from general knowledge, not re-read |
 | Stratego (2511.07312) | strong play from 163 million games, 3,072 GPU-hours | about a thousand times our budget |
 | Fog-of-war chess, Obscuro (2506.01242) | its evaluation mattered most, limited mixing second | points to the judge, section 7 |
 | StarCraft (AlphaStar) | a league with exploiters, thousands of processor-years | out of reach; not tried here |
