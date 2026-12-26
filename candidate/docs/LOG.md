@@ -578,3 +578,21 @@ If the check passes I still owe, before any match: an honest comparison with Sal
 
 ### The second check (one second a move): sharper before it starts (written 22:34 UTC, no number seen)
 With 99 positions of open sheets the interval would be about ± 0.3 points a turn, too wide for a rule at 0.3 and 0.5. Changed before the start: about 300 positions with open sheets and 207 with closed ones; long searches of 15 s instead of 30 (at most 100,000 steps, for memory). Searches tested, all on the same positions: 1 s as it is, 1 s with `cheap=8` and `cheap=3`, 0.25 s and 4 s as they are. Seeds: positions 871 to 873, searches 31. The rule stays, judged on the point estimates; the first `cheap` that looks good is only a lead and has to repeat on new positions.
+
+### Four readers went over both checks and the record, before any number was looked at (written 22:44 UTC)
+Two tried to break the measuring tools, two searched every engine's log for the next idea. None opened the running file. Nothing voids either check. What changes, all of it before the numbers:
+
+**First check (teachers), stricter.** The gain on all games is exactly the mean of the gains on Salamence's games and on Metagross's, so n122's home advantage can lift an average over the quarter by itself. So for the same average the quarter, and twice `J0.5`'s gain, must also be reached **on Salamence's games alone** (point estimates; the manager's 95% interval clear of zero stays). Also said now:
+- What the positions are: half of the games start from random fours, and half of the later positions come from games with one choice in ten at random. Only about 1,125 of the 3,000 are from plain searched play. `J0` and `J0.5` learned from positions made in a similar way, so their gain may look larger here than in play.
+- r8 made all the positions; n122 is asked from one side only, as its own engine does.
+- An upper end above 4 points for r8's error does *not* show that a better judge is worth having: with this many positions the upper end is above 4 even if the truth is 3.
+
+**Second check (one second a move), corrected.** The tool gives the loss against another *long search*, so it is a lower bound, and I had planned to use it as an upper one. New rule:
+- What decides is the paired difference between 1 s and 4 s. No tidier search can beat four times the time by much. **Closed** if the upper end of that difference is under 0.25 points a turn in both halves (2 points a game with closed sheets, about 1 with open ones, where only half of the turns have more than one guess). **A candidate** if the difference itself is 0.25 or more in either half. Between: open, and only a change already written that shows a gain of its own keeps it alive.
+- Three long searches of 10 s, not two of 15, one of them with `cheap=8`, so that they can judge each other. Tested: 1 s, 4 s, 0.25 s, 1 s with `cheap=8`, 1 s with `base=4:cheap=8` (four throws shared by all choices of a guess before the tree grows).
+- An interval that holds zero won't count as proof that `cheap` does nothing: about 500 positions can't see a quarter back.
+- It says nothing about a search of another *shape*: all of them share menus, depth and network.
+
+**Against `cheap`, found in the record:** Tyranitar tried what reads like the same idea at 2 s a move: 48.2 ± 4.0 and 51.0 ± 4.0 (`tyranitar/docs/PLAYER.md` line 371). Metagross measured that above 1,000 steps a search gives away almost nothing more than the difference between two 10,000-step searches. I now expect the second check to close the idea.
+
+**The scouts' other finds**, for the choice after this: v1.4 leans on its model of ladder players against engines too, up to half of the weight, and nobody has measured at full depth whether that helps or hurts there; `a128` as a network for the team preview alone; the opponent's choices as evidence about their sets (closed sheets only, tried once by Metagross with no gain). None is expected to be worth more than about a point.
