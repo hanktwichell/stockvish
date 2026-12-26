@@ -1,0 +1,249 @@
+|t:|1798324494
+|gametype|doubles
+|player|p1|Opponent|265|1858
+|player|p2|StockvishDragonite|102|2077
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798324514
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798324537
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Raichu|Focus Blast|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798324558
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|33/100
+|move|p1a: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Raichu
+|move|p1b: Floette|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|78/192
+|
+|upkeep
+|
+|t:|1798324560
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798324574
+|switch|p2a: Ceruledge|Ceruledge, L50, F|178/178
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|139/178
+|move|p1b: Floette|Dazzling Gleam|p2a: Ceruledge|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|116/178
+|
+|-heal|p2a: Ceruledge|127/178|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798324583
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Staraptor|12/192|[from] Recoil
+|move|p1b: Floette|Dazzling Gleam|p2a: Ceruledge|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Ceruledge|104/178
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Ceruledge|Bitter Blade|p1b: Floette
+|-damage|p1b: Floette|44/100
+|-heal|p2a: Ceruledge|154/178|[from] drain|[of] p1b: Floette
+|
+|-heal|p1b: Floette|50/100g|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|165/178|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798324583
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798324588
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Basculegion|Liquidation|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|36/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|61/100|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|47/100
+|-heal|p2a: Ceruledge|178/178|[from] drain|[of] p1a: Incineroar
+|move|p1a: Incineroar|Throat Chop|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|45/195
+|-start|p2b: Basculegion|Throat Chop|[silent]
+|
+|-heal|p2b: Basculegion|57/195|[from] Grassy Terrain
+|-heal|p1b: Floette|56/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|52/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798324590
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Basculegion|Liquidation|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p1b: Floette|Dazzling Gleam|p2a: Ceruledge|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|7
+|
+|t:|1798324593
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798324595
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|move|p2a: Ceruledge|Bitter Blade|p1b: Floette
+|-damage|p1b: Floette|12/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798324597
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|
+|upkeep
+|turn|10
+|
+|t:|1798324599
+|move|p1b: Floette|Protect||[still]
+|-fail|p1b: Floette
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|
+|upkeep
+|turn|11
+|
+|t:|1798324601
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|
+|upkeep
+|turn|12
+|
+|t:|1798324603
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|
+|upkeep
+|turn|13
+|
+|t:|1798324606
+|move|p1b: Floette|Protect||[still]
+|-fail|p1b: Floette
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|
+|upkeep
+|turn|14
+|
+|t:|1798324608
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|
+|upkeep
+|turn|15
+|
+|t:|1798324610
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Floette|Moonblast|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|16
+|
+|t:|1798324612
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|StockvishDragonite
