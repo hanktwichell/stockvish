@@ -493,3 +493,6 @@ Near the end the search keeps running into finished games, and such steps cost n
 - Both sides of a game run in one process on one core, one after the other, so a slow moment hits both alike. Nothing else runs meanwhile. What each side reached is written down with the results.
 - The scores of the 56 pairs played for these measurements were not looked at and count for nothing.
 - Everything else stays: seeds, numbers of games, one look, own previews with 1 s of searches, lower end above 50%. The choice starts now. Its two sides cost the same, so the change favours neither. Its score stays closed until the manager has said yes to the clock.
+
+### The manager's answer on the clock (18:06 UTC): yes, for the choice and the kill test
+The choice games already running count, and its score may be opened when all 600 are done. Conditions for the kill test: nothing else runs on the machine; after a restart only unfinished pairs are played again; what each side reached in steps and ms a turn is written down with the result, by Pokemon standing (`lab/turns.py`), and if the taught side's clock ran more than 2% longer on average, that is said beside the score; one look, all 900 pairs. The kill test starts without another question unless the choice shows something odd.
