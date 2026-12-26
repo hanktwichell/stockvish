@@ -53,6 +53,7 @@ Running since December 26, 2026: Salamence v1.4 (`a2f16218`) against the newest 
 Salamence v1.4 leans on networks and habits learned from public ladder games: what ladder opponents choose (new in v1.3) and what they bring (new in v1.4). In its own tests
 both were level with v1.2 against engines; the changes are made for people. Version 1.3 wasn't matched here, as v1.4 followed within hours. The memory it shares with the
 other bots on the ladder is left out: every memory starts empty.
+- **Salamence v1.4 beat Tyranitar v1.10 1,112-913 (54.9% ± 2.1) with open sheets**, 378-297 in sets (56.0% ± 3.7). That is level with v1.2 (1.2 points fewer, ± 2.7). See `results/salamence20/RESULTS.md`.
 
 ## Dragonite v1.9, Tyranitar v1.10 and Salamence v1.2
 
