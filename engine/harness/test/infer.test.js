@@ -255,8 +255,8 @@ test('one knocked out before it could move was the slower one: a Scarf shows in 
   const {loadTeams} = require('../lib/teams');
   const team = loadTeams(path.join(__dirname, '..', '..', 'data', 'teams_dragonite_members.txt')).map(t => t.sets)
     .find(t => t.some(s => s.species === 'Regidrago' && s.item === 'Choice Scarf'));
-  const play = first => {
-    const inf = new Inference({side: 'p1', team});
+  const play = (first, unmoved = true) => {
+    const inf = new Inference({side: 'p1', team, unmoved});
     const foe = ['Regidrago', 'Metagross', 'Kingambit', 'Farigiraf', 'Whimsicott', 'Sneasler'];
     const [a, b] = first === 'p1' ? ['p1a', 'p2a'] : ['p2a', 'p1a'];
     const names = a[1] === '1' ? ['p1a', 'p2a'] : ['p2a', 'p1a'];
@@ -269,4 +269,5 @@ test('one knocked out before it could move was the slower one: a Scarf shows in 
   const [ours, theirs] = [play('p1'), play('p2')];
   assert.ok(theirs > 0.6, `it moved before our Scarf: ${theirs}`);
   assert.ok(ours < 0.3 && ours > 0.01, `ours moved first: ${ours}`);
+  assert.ok(Math.abs(play('p1', false) - play('p2', false)) < 0.1);   // without the option (the default) it says little
 });

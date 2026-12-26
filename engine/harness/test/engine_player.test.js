@@ -94,6 +94,7 @@ test('spec: the preview turn-1 look and the memory weights reach the engine play
   assert.deepStrictEqual(fromSpec('eng:500:ots:mw=0.9/4/0.35').options.memWeights, {decay: 0.9, same: 4, lost: 0.35});
   assert.strictEqual(o.openings, 1);
   assert.strictEqual(fromSpec('eng:500:cts:op=2').options.openings, 2);
+  assert.deepStrictEqual(['eng:500:cts:um', 'eng:500:cts'].map(s => fromSpec(s).options.unmoved), [true, undefined]);
   assert.strictEqual((fromSpec('eng:500:cts').options.env || {}).VGC_PREVIEW_T1, undefined);
   assert.strictEqual(fromSpec('eng:500:cts:pv=8000:rc=3').options.env.VGC_PREVIEW_RACE, '3');
   assert.strictEqual(fromSpec('eng:500:cts:rc=3/human/0.5').options.env.VGC_PREVIEW_RACE, '3/human/0.5');

@@ -103,7 +103,7 @@ function main() {
       const lines = fs.readFileSync(path.join(ladder, g.log), 'utf8').split('\n'), me = read(g).us.side, foe = me === 'p1' ? 'p2' : 'p1';
       const facts = factsFromLog(lines, foe);
       if (!facts || facts.preview.length !== 6) continue;
-      const inf = new Inference({side: me, team, memory: mem.lookup('x', facts.preview), book});
+      const inf = new Inference({side: me, team, memory: mem.lookup('x', facts.preview), book, unmoved: true});
       inf.feedAll(lines);
       facts.evidence = inf.evidence();
       mem.record('x', facts, factsFromLog(lines, me), g.result === 'win');

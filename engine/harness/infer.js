@@ -837,12 +837,13 @@ function calcAbility(ability, mon) {
 // ---------------------------------------------------------------------------------------------------------------
 
 class Inference {
-  /** opts: {side: 'p1'|'p2', team: own PokemonSets, k, memory, book: a TeamBook (harness/team_prior.js)} */
+  /** opts: {side: 'p1'|'p2', team: own PokemonSets, k, memory, book: a TeamBook (harness/team_prior.js), unmoved} */
   constructor(opts) {
     this.side = opts.side;
     this.foe = opts.side === 'p1' ? 'p2' : 'p1';
     this.team = opts.team || [];
     this.k = opts.k || 8;
+    this.unmoved = !!opts.unmoved;    // a Pokémon that never got to move tells of its Speed (`unmovedEvidence`)
     const knownItems = (s, mon) => {
       if (s !== this.side) return null;
       const set = this.team.find(x => (x.name || x.species) === mon.name);
@@ -1280,7 +1281,7 @@ class Inference {
     const t = this.tracker;
     if (t.events.some(e => e.turn === t.turn - 1 && e.type === 'item' && /Quick Claw|Custap/i.test(e.item || ''))) return;
     const moves = this.turnMoves.filter(e => e.own && !e.from && dex.moves.get(e.move).exists);
-    this.unmovedEvidence(moves);
+    if (this.unmoved) this.unmovedEvidence(moves);
     for (let i = 0; i < moves.length; i++) {
       for (let j = i + 1; j < moves.length; j++) {
         const a = moves[i], b = moves[j];
