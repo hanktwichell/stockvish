@@ -1,0 +1,164 @@
+|t:|1798296771
+|gametype|doubles
+|player|p1|Stockvishy|266|1593
+|player|p2|Opponent|1|1706
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|
+|t:|1798296779
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798296781
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Sneasler|Fake Out|p1a: Garchomp
+|-damage|p1a: Garchomp|160/185
+|-damage|p2b: Sneasler|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2a: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|57/185
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|cant|p1a: Garchomp|flinch
+|move|p1b: Golisopod|Iron Head|p2a: Staraptor
+|-damage|p2a: Staraptor|57/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798296783
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p1b: Golisopod|Iron Head|p2a: Staraptor
+|-damage|p2a: Staraptor|31/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798296786
+|move|p2a: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|19/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-damage|p1b: Golisopod|108/182
+|-damage|p2b: Kingambit|90/100|[from] item: Life Orb
+|move|p1b: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|59/100
+|-heal|p1b: Golisopod|140/182|[from] drain|[of] p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798296788
+|switch|p1a: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|4
+|
+|t:|1798296790
+|move|p2a: Staraptor|Brave Bird|p1a: Pelipper
+|-damage|p1a: Pelipper|69/166
+|-damage|p2a: Staraptor|2/100|[from] Recoil
+|move|p1a: Pelipper|Hurricane|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2b: Kingambit|50/100g|[from] item: Life Orb
+|move|p1b: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|15/100
+|-heal|p1b: Golisopod|176/182|[from] drain|[of] p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798296791
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|switch|p1a: Archaludon|Archaludon, L50, F|197/197
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|5
+|
+|t:|1798296793
+|switch|p2b: Sneasler|Sneasler, L50, M|87/100
+|move|p2a: Torkoal|Protect|p2a: Torkoal
+|-singleturn|p2a: Torkoal|Protect
+|move|p1a: Archaludon|Dragon Pulse|p2a: Torkoal
+|-activate|p2a: Torkoal|move: Protect
+|move|p1b: Golisopod|Iron Head|p2a: Torkoal
+|-activate|p2a: Torkoal|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798296795
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|187/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|cant|p1a: Archaludon|flinch
+|move|p2a: Torkoal|Eruption|p1b: Golisopod|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Archaludon|10/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Archaludon|22/197|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798296797
+|move|p2b: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Archaludon
+|move|p1b: Golisopod|Iron Head|p2a: Torkoal
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|83/100
+|move|p2a: Torkoal|Eruption|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|Opponent
