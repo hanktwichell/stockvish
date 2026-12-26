@@ -3,9 +3,9 @@
 Dragonite's or Tyranitar's (their team books and lists end on Dec 20). Open lists show no stat points, so each set gets
 its species' most common spread for its nature (engine/tools/logs/fill_spreads.py). Names of players are left out.
 
-    heldout.py OUTDIR TOURNAMENT_ID...      run from the repository's root; needs SHOWDOWN_DIR (built)
+    heldout.py OUTDIR [--into=NAME] TOURNAMENT_ID...      run from the repository's root; needs SHOWDOWN_DIR (built)
 
-Writes dev.txt (for tuning against) and final.txt (for the final match only), split by a hash of the six.
+Writes dev.txt (for tuning against) and final.txt (for the final match only), split by a hash of the six; with --into, all to NAME.txt.
 """
 import glob, hashlib, json, os, re, subprocess, sys, urllib.request
 
@@ -37,7 +37,7 @@ def known():
     book = json.load(open('engine/data/teams_md.json'))
     out = {six(book['pokemon'][book['sets'][i][0]] for i in t[:6]) for t in book['teams']}
     files = glob.glob('engine/teams/**/*.txt', recursive=True) + ['tyranitar/data/teams.txt'] + glob.glob('teams/**/*.txt', recursive=True) \
-        + glob.glob('teambuilder/meta/**/*.txt', recursive=True)
+        + glob.glob('teambuilder/meta/**/*.txt', recursive=True) + glob.glob('engine/data/teams_*.txt') + glob.glob('salamence/teams/*.txt')
     texts = [open(f).read() for f in files] + [subprocess.run(['zcat', 'engine/teams/ladder/regmd-bo3.txt.gz'], capture_output=True, text=True).stdout]
     for t in texts:
         for team in re.split(r'^===.*$', t, flags=re.M):
@@ -54,7 +54,8 @@ def known():
 
 
 def main():
-    outdir, ids = sys.argv[1], sys.argv[2:]
+    outdir, ids = sys.argv[1], [a for a in sys.argv[2:] if not a.startswith('--into=')]
+    into = next((a[7:] for a in sys.argv[2:] if a.startswith('--into=')), None)
     seen, teams, total = known(), {}, 0
     print(len(seen), 'known sixes')
     for i in ids:
@@ -67,9 +68,9 @@ def main():
             if k in seen or k in teams or any(not x.get('nature') or len(x['attacks']) < 4 for x in d): continue
             teams[k] = '\n\n'.join('\n'.join([f"{species(x)} @ {x['item']}", f"Ability: {x['ability']}", 'Level: 50', f"{x['nature']} Nature"] + [f'- {a}' for a in x['attacks']]) for x in d)
     print(total, 'teams,', len(teams), 'with an unseen six')
-    parts = {'dev': [], 'final': []}
+    parts = {into: []} if into else {'dev': [], 'final': []}
     for k, t in sorted(teams.items()):
-        parts['final' if hashlib.sha256('/'.join(k).encode()).digest()[0] % 2 else 'dev'].append(t)
+        parts[into if into else 'final' if hashlib.sha256('/'.join(k).encode()).digest()[0] % 2 else 'dev'].append(t)
     for name, l in parts.items():
         raw = os.path.abspath(f'{outdir}/{name}.raw')
         open(raw, 'w').write(''.join(f'=== [gen9championsvgc2026regmd] {name[0].upper()}{n + 1:02} ===\n\n{t}\n\n' for n, t in enumerate(l)))

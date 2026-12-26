@@ -1,7 +1,7 @@
 #!/bin/bash
-# Salamence in real Showdown, closed sheets: sal.sh W OPPONENT PAIRS OUT PART PARTS, OPPONENT one of dragonite15 dragonite16 dragonite17 tyranitar12 tyranitar13 tyranitar16
-# (their release settings: ref.sh, and versus/results/tyranitar3/run.sh for the last two). W as in ref.sh. $BIN: salamence-engine; $SAL_NET, $SAL_SET: its network and settings.
-# dragonite17 and tyranitar16 play as on the ladder and remember Salamence for the whole match, one memory for each PART.
+# Salamence in real Showdown, closed sheets: sal.sh W OPPONENT PAIRS OUT PART PARTS, OPPONENT one of dragonite15 dragonite16 dragonite17 dragonite19 tyranitar12 tyranitar13 tyranitar16 tyranitar110
+# (their release settings: ref.sh, and versus/results/tyranitar3/run.sh for dragonite17 and tyranitar16, versus/results/salamence17 and 18 for dragonite19 and tyranitar110). W as in ref.sh. $BIN: salamence-engine; $SAL_NET, $SAL_SET: its network and settings.
+# From dragonite17 and tyranitar16 on they play as on the ladder and remember Salamence for the whole match, one memory for each PART.
 # SHEETS (cts): cts closed, ots open team sheets. MS (2000): time a move; PV (8000): team preview; both sides' (Tyranitar's own preview setting is 7500 at most).
 SHEETS=${SHEETS:-cts}; W=$1; N=$W/v15/engine/data/candidates; H=$(cd "$(dirname "$0")" && pwd); E=$(cd "$H/../../engine" && pwd); TP=$W/v15/engine/data/teams_md.json; MS=${MS:-2000}; PV=${PV:-8000}; PT=$((PV<7500?PV:7500))
 export SHOWDOWN_DIR=$W/sd/pokemon-showdown A=$E A_KEY=${KEY:-salamence} B_KEY=$2 TEAMS=${TEAMS:-$H/../teams/dev.txt} PAIRS=$3 OUT=$4 SEED=${SEED:-dev}
@@ -13,6 +13,8 @@ dragonite16) N=$W/v16/engine/data/candidates; export B=$W/v16/engine B_SPEC="eng
 tyranitar13) export B=$W/t13/engine B_SPEC="eng:$MS:$SHEETS:pv=$PT:ad:tp=$TP:path=$W/t13/tyranitar/ladder/target/release/tyranitar-engine";;
 dragonite17) N=$W/v17/engine/data/candidates; export BLOCK=100000 B=$W/v17/engine B_SPEC="eng:$MS:$SHEETS:pv=$PV:rc=6:rh=$N/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=$N/vnet_v16.json:h=$N/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:path=$W/v17/engine/target/release/engine:op:hb:tp=$TP:own:rp=$N/reply_v17.json:ag=1";;
 tyranitar16) export TYR_TRUST=0.65/0.05/0.2/0.95 BLOCK=100000 B=$W/t16/engine B_SPEC="eng:$MS:$SHEETS:pv=$PT:ad:mem=MEM:mw=0.9/4:own:op:tp=$TP:path=$W/t16/tyranitar/ladder/target/release/tyranitar-engine";;
+dragonite19) N=$W/d19/engine/data/candidates; export BLOCK=100000 B=$W/d19/engine B_SPEC="eng:$MS:$SHEETS:pv=$PV:rc=6:rh=$N/human_policy_v14.json:mr=4/0.5/1:mw=0.9/4:w=$N/vnet_v16.json:h=$N/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:path=$W/d19/engine/target/release/engine:op:hb:tp=$TP:own:rp=$N/reply_v17.json:ag=1";;
+tyranitar110) export TYR_TRUST=0.65/0.05/0.2/0.95 BLOCK=100000 B=$W/t19/engine B_SPEC="eng:$MS:$SHEETS:pv=$PT:ad:mem=MEM:mw=0.9/4:own:op:tp=$TP:path=$W/t110/tyranitar/ladder/target/release/tyranitar-engine";;
 *) echo "unknown opponent $2" >&2; exit 2;;
 esac
 mkdir -p "$OUT"; echo "{\"a\":\"$A_KEY\",\"b\":\"$2\",\"net\":\"$(basename "$SAL_NET")\",\"set\":\"$SAL_SET\",\"ms\":$MS}" > "$OUT/match.json"

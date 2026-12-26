@@ -408,3 +408,11 @@ come. The next round is v1.4 against the same two, open (memory as v1.2's there,
 
 **v1.4 on the ladder since 11:01:44 UTC, Dec 26** (integrator): merged as `2a58155f`, built from `a2f16218e`, on the shared memory with `by=salamence`. v1.2, v1.3 and v1.4 are shuffled with Team S snow until
 each has 250 games; games from 11:01:44 on compare them. At that moment the client changed to Dragonite v1.9's for all three. Team A Fake Out follows; best of three stays on v1.2.
+
+## Version 1.5 (from Dec 26)
+
+**Fresh teams** (`teams/final2.txt`): 147 sixes from seven tournaments of December 23 to 25 that are in no team file of ours, in neither of Salamence's earlier sets and were never met on the
+ladder (483 full teams, 157 with an unseen six, 10 refused by Showdown). `tools/heldout.py --into=final2`, teams renamed G. Locked like the first 79: for final matches only.
+
+**What to beat**: v1.4 (built from `a2f16218e`, its final match's settings, main's harness of 11:00 UTC) on those teams against the newest two, Dragonite v1.9 (`1d1c9eba4`) and Tyranitar v1.10 (`c1970a17d`, playing
+through v1.9's harness `a47ea9f04`, as Versus has it): 300 pairs each, 2 s / 8 s, seed `final2`. No decision hangs on it; v1.5 will play the same games.
