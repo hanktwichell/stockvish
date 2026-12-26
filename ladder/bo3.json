@@ -1,7 +1,89 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T06:46:59.862Z",
+ "updated": "2026-12-26T06:48:23.277Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734571991",
+   "date": "2026-12-26T06:43:51.000Z",
+   "result": "loss",
+   "wins": 1,
+   "losses": 2,
+   "version": "metagross-0.1",
+   "arm": "bo3-1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "rating": 1588,
+   "ratingAfter": 1566,
+   "oppRating": 1555,
+   "opp": "735c402487",
+   "oppBot": null,
+   "oppTeam": [
+    "Basculegion",
+    "Chandelure",
+    "Floette-Eternal",
+    "Kingambit",
+    "Salamence",
+    "Sneasler"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Raichu",
+      "Kingambit",
+      "Staraptor"
+     ],
+     "oppBrought": [
+      "Salamence",
+      "Sneasler",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734571992"
+    },
+    {
+     "result": "loss",
+     "turns": 12,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Raichu",
+      "Staraptor",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Chandelure",
+      "Sneasler",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734572209"
+    },
+    {
+     "result": "loss",
+     "turns": 13,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Glimmora",
+      "Kingambit",
+      "Staraptor"
+     ],
+     "oppBrought": [
+      "Kingambit",
+      "Sneasler",
+      "Basculegion",
+      "Salamence"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734572551"
+    }
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal"
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734571798",
    "date": "2026-12-26T06:43:07.000Z",
