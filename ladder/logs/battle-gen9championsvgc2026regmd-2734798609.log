@@ -1,0 +1,201 @@
+|t:|1798316345
+|gametype|doubles
+|player|p1|Stockvishy|266|1741
+|player|p2|Opponent|102|1674
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798316354
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-fail|p2a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p2a: Kangaskhan
+|-unboost|p2b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798316362
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kangaskhan|Fake Out|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Incineroar|Parting Shot|p2a: Kangaskhan
+|-unboost|p2a: Kangaskhan|atk|1
+|-unboost|p2a: Kangaskhan|spa|1
+|
+|t:|1798316364
+|switch|p1b: Floette|Floette-Eternal, L50, F|173/173|[from] Parting Shot
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798316371
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kangaskhan|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Kangaskhan|Double-Edge|p1b: Floette
+|-damage|p1b: Floette|109/173
+|-damage|p1b: Floette|94/173
+|-hitcount|p1b: Floette|2
+|-damage|p2a: Kangaskhan|87/100|[from] Recoil
+|move|p1b: Floette|Dazzling Gleam|p2b: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|45/100
+|-damage|p2b: Sylveon|61/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798316379
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|move|p2b: Sylveon|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Incineroar|91/172
+|-damage|p1b: Basculegion|111/205
+|move|p1a: Incineroar|Parting Shot|p2a: Torkoal
+|-unboost|p2a: Torkoal|atk|1
+|-unboost|p2a: Torkoal|spa|1
+|
+|t:|1798316381
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187|[from] Parting Shot
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798316387
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Torkoal|Eruption|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|26/205
+|move|p2b: Sylveon|Hyper Voice|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798316389
+|switch|p1b: Floette|Floette-Mega, L50, F|94/173
+|-ability|p1b: Floette|Fairy Aura
+|turn|5
+|
+|t:|1798316394
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1a: Incineroar|Incineroar, L50, M|91/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Incineroar|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798316394
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|turn|6
+|
+|t:|1798316398
+|move|p1a: Sneasler|Dire Claw|p2a: Farigiraf
+|-damage|p2a: Farigiraf|70/100
+|move|p1b: Floette|Moonblast|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p2b: Sylveon|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|69/187
+|-damage|p1b: Floette|18/173
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798316399
+|switch|p2a: Kangaskhan|Kangaskhan-Mega, L50, F|45/100
+|turn|7
+|
+|t:|1798316403
+|switch|p2b: Torkoal|Torkoal, L50, F|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Kangaskhan|Sucker Punch||[still]
+|-fail|p2a: Kangaskhan
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798316405
+|move|p2a: Kangaskhan|Sucker Punch|p1b: Floette
+|-resisted|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p1a: Sneasler|Rock Slide|p2b: Torkoal|[spread] p2b
+|-miss|p1a: Sneasler|p2a: Kangaskhan
+|-supereffective|p2b: Torkoal|1
+|-damage|p2b: Torkoal|64/100
+|cant|p2b: Torkoal|flinch
+|
+|upkeep
+|turn|9
+|
+|t:|1798316408
+|switch|p2a: Sylveon|Sylveon, L50, F|61/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Torkoal|Weather Ball|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798316410
+|move|p2a: Sylveon|Quick Attack|p1a: Sneasler
+|-damage|p1a: Sneasler|32/187
+|move|p1a: Sneasler|Rock Slide|p2a: Sylveon|[spread] p2b
+|-miss|p1a: Sneasler|p2a: Sylveon
+|-supereffective|p2b: Torkoal|1
+|-damage|p2b: Torkoal|32/100
+|move|p2b: Torkoal|Weather Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent
