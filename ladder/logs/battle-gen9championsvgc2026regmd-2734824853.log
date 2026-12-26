@@ -1,0 +1,156 @@
+|t:|1798322205
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1942
+|player|p2|Opponent|2|2009
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798322213
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798322215
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Sneasler|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|87/100
+|cant|p2a: Salamence|flinch
+|move|p2b: Sneasler|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|
+|upkeep
+|turn|2
+|
+|t:|1798322218
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Basculegion|117/210
+|move|p1a: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|48/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798322222
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Salamence
+|-damage|p2a: Salamence|46/100
+|-status|p2a: Salamence|psn
+|move|p2a: Salamence|Hyper Voice|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Kingambit|Iron Head|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-damage|p2a: Salamence|34/100 psn|[from] psn
+|upkeep
+|
+|t:|1798322222
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798322224
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-damage|p2a: Salamence|22/100 psn|[from] psn
+|upkeep
+|
+|t:|1798322225
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|117/210
+|turn|5
+|
+|t:|1798322229
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798322229
+|switch|p2b: Salamence|Salamence-Mega, L50, M|22/100 psn
+|turn|6
+|
+|t:|1798322231
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-damage|p2b: Salamence|9/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798322233
+|move|p1a: Basculegion|Aqua Jet|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent
