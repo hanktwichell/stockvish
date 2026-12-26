@@ -405,3 +405,6 @@ development team that the network itself gives about 30%.
 ### Versus on v1.2 against the newest two (Dec 26, 10:51 UTC)
 Open sheets, sets of three, our 15 teams, 2,025 games each, no fallbacks: Dragonite v1.9 1,144-881, **56.5%** ± 2.1 (v1.8: 59.1), Tyranitar v1.10 1,137-888, **56.1%** ± 2.3 (v1.9: 58.7). Closed sheets to
 come. The next round is v1.4 against the same two, open (memory as v1.2's there, `mw=0.9/4/0.35:own:op`) and closed; v1.3 is skipped.
+
+**v1.4 on the ladder since 11:01:44 UTC, Dec 26** (integrator): merged as `2a58155f`, built from `a2f16218e`, on the shared memory with `by=salamence`. v1.2, v1.3 and v1.4 are shuffled with Team S snow until
+each has 250 games; games from 11:01:44 on compare them. At that moment the client changed to Dragonite v1.9's for all three. Team A Fake Out follows; best of three stays on v1.2.
