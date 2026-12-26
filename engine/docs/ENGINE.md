@@ -1884,3 +1884,6 @@ See the log at the end of this file.
 - Dec 26, **1.10 candidate: Commander ends when its Dondozo switches out** (found by the Metagross project, passed on by the integrator). `harness/tracker.js` ended it only when the Dondozo fainted, so a Tatsugiri that came in and jumped into
   a Dondozo already switching out that turn stayed "commanding" for the engine, on either side. The simulator had it right. `tracker.test.js` now compares both marks with Showdown's in every game it checks, and plays 60 games of a
   team with the pair (two wrong states without the fix, none with it). None of our teams has the pair; about 6% of saved normal-ladder games had one across the table. Always on, unlike `um` and `book=`: it corrects the state.
+- Dec 26, **known gap, random formats only** (from the Ditto agent; not fixed): there `makeTracker` gets no team of ours, so `tracker.js` never notes our own Choice lock. `position.rs` makes up for it from the last move until that is Struggle;
+  after that the engine may answer with a move that isn't offered and the harness falls back (about one decision in 6,700). Dragonite plays only with a given team, where the lock is known, and Ditto has its own harness now. If someone
+  plays random formats with this one again: let `knownItems` fall back to the item in our request's `side.pokemon`.
