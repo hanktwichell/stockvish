@@ -25,6 +25,10 @@
 //! teammate has) or with one move changed for another they use (`min=0.04`: by at least this share), then its best changes put together.
 //! Its spread stays, there are no features, and a worth may differ from the original's by `rest=0.02` (one standard deviation).
 //!
+//! `own=MS` (default 400; 0: our four are drawn from the human preview model, as everything tuned before Dec 26): our side previews as Dragonite
+//! does on the ladder, its race of our plans against what they are likely to bring, MS milliseconds once per team and opponent; every game
+//! between them then draws from that. `rh=FILE`: the race's second human model. In `what=members`' first, quick stages it is off.
+//!
 //! `lock`: members (0-5) to leave alone. `sure=X` (default 0): how many standard errors a member's best must be ahead by to be taken. `log`: the
 //! games, a line each, with every candidate. `new=FILE`: no search, only the check, for the first team of FILE.
 use std::collections::HashMap;
@@ -33,7 +37,7 @@ use std::sync::Mutex;
 use vgc::dex::*;
 use vgc::rng::{FixedRng, Rng, Xoshiro};
 use vgc::search::player::from_spec;
-use vgc::search::preview::{real_pick, seen, Seen};
+use vgc::search::preview::{parse_race, preview_search, real_pick, seen, Seen, OPP_PREVIEW_HISTORY, PREVIEW_RACE, RACE_HUMAN2};
 use vgc::sim::choice::TeamChoice;
 use vgc::sim::damage::ActiveMove;
 use vgc::sim::Ctx;
@@ -414,6 +418,20 @@ struct Setup<'a> {
     pilot: String,
     /// one of these a block, at random
     opp: Vec<String>,
+    /// Our own previews, `own` ms each, by team and opponent: the plans and their shares.
+    own: u64,
+    race_human2: Option<&'static vgc::search::human::HumanModel>,
+    plans: Mutex<HashMap<(u64, usize), Plans>>,
+}
+
+type Plans = std::sync::Arc<Vec<(TeamChoice, f32)>>;
+
+/// A number for a team: its sets and spreads.
+fn team_key(team: &[PokemonSet]) -> u64 {
+    use std::hash::{Hash, Hasher};
+    let mut h = std::hash::DefaultHasher::new();
+    to_paste(team).hash(&mut h);
+    h.finish()
 }
 
 impl Setup<'_> {
@@ -424,10 +442,30 @@ impl Setup<'_> {
     fn foe(&self, seed: u64) -> &str {
         &self.opp[(seed >> 20) as usize % self.opp.len()]
     }
+    /// Dragonite's preview with `team` against field team `o`, kept once made.
+    fn plans(&self, team: &[PokemonSet], o: usize, b: &Battle) -> Plans {
+        let key = (team_key(team), o);
+        if let Some(x) = self.plans.lock().unwrap().get(&key) {
+            return x.clone();
+        }
+        PREVIEW_RACE.with(|c| c.set(parse_race("6")));
+        RACE_HUMAN2.with(|c| c.set(self.race_human2));
+        OPP_PREVIEW_HISTORY.with(|x| *x.borrow_mut() = self.real[o].as_ref().map(|h| h.hist.clone()));
+        let r = preview_search(b, 0, self.own, 1, key.0 ^ o as u64, 3, 0.9);
+        OPP_PREVIEW_HISTORY.with(|x| *x.borrow_mut() = None);
+        let x: Plans = std::sync::Arc::new(r.options.iter().zip(&r.policy).filter(|x| *x.1 >= 0.02).map(|(t, p)| (*t, *p)).collect());
+        self.plans.lock().unwrap().entry(key).or_insert(x).clone()
+    }
     /// Both sides' picks against field team `o`, by the original team.
     fn picks(&self, team: &[PokemonSet], o: usize, seed: u64) -> [TeamChoice; 2] {
         let b = Battle::new([team, &self.field[o].1]);
-        let ours = from_spec(&self.pilot, seed ^ 0x55).team_preview(&b, 0);
+        let ours = if self.own > 0 {
+            let plans = self.plans(team, o, &b);
+            let mut x = Xoshiro::new(seed ^ 0x55).random(1 << 24) as f32 / (1 << 24) as f32 * plans.iter().map(|p| p.1).sum::<f32>();
+            plans.iter().find(|p| { x -= p.1; x < 0.0 }).unwrap_or(&plans[0]).0
+        } else {
+            from_spec(&self.pilot, seed ^ 0x55).team_preview(&b, 0)
+        };
         let mut r = Xoshiro::new(seed ^ 0x1EAD);
         let theirs = match &self.real[o] {
             Some(h) => real_pick(&b, 1, &h.hist, &mut r),
@@ -451,7 +489,7 @@ impl Setup<'_> {
     }
 }
 
-fn setup<'a>(field: &'a [(String, Vec<PokemonSet>)], leads: &Option<serde_json::Value>, share: f64, pilot: &str, opp: &str) -> Setup<'a> {
+fn setup<'a>(field: &'a [(String, Vec<PokemonSet>)], leads: &Option<serde_json::Value>, share: f64, pilot: &str, opp: &str, own: (u64, Option<&'static vgc::search::human::HumanModel>)) -> Setup<'a> {
     let real: Vec<Option<Seen>> = field.iter().map(|(n, t)| leads.as_ref().and_then(|v| v.get(n)).map(|v| seen(v, n, t))).collect();
     let met: f64 = real.iter().flatten().map(|r| r.games).sum();
     let rest = real.iter().filter(|r| r.is_none()).count() as f64;
@@ -467,7 +505,7 @@ fn setup<'a>(field: &'a [(String, Vec<PokemonSet>)], leads: &Option<serde_json::
             c
         })
         .collect();
-    Setup { field, real, cum, pilot: pilot.into(), opp: opp.split('+').map(String::from).collect() }
+    Setup { field, real, cum, pilot: pilot.into(), opp: opp.split('+').map(String::from).collect(), own: own.0, race_human2: own.1, plans: Default::default() }
 }
 
 /// `n` games of `team` on opponents and seeds `from..`, each side picking its four for these very teams. The same numbers mean the
@@ -548,6 +586,7 @@ fn members(team: &[PokemonSet], pool: &[(String, Vec<PokemonSet>)], su: &mut Set
     // PLAYERS:GAMES:KEPT, the last stage's games judging the best few by themselves
     let stages: Vec<(String, usize, usize)> = kv.get("race").map_or("human/human:256:120,lite/human+lite:320:40,lite/human+lite:960:12,lite/human+lite:3200:3", |s| s).split(',').map(|s| { let p: Vec<&str> = s.split(':').collect(); (p[0].into(), p[1].parse().unwrap(), p[2].parse().unwrap()) }).collect();
     let mut now = team.to_vec();
+    let own = su.own;
     let mut from = 0u64;
     for round in 0..num("rounds", 4) {
         let mut arms: Vec<(usize, Vec<PokemonSet>)> = vec![];
@@ -572,6 +611,8 @@ fn members(team: &[PokemonSet], pool: &[(String, Vec<PokemonSet>)], su: &mut Set
         for (play, n, keep) in &stages {
             let (a, b) = play.split_once('/').unwrap();
             su.pilot = a.into();
+            // hundreds of teams: too many to preview each properly
+            su.own = if a == "human" { 0 } else { own };
             su.opp = b.split('+').map(String::from).collect();
             if *play != before {
                 shown.iter_mut().for_each(|x| *x = (vec![], vec![]));
@@ -593,6 +634,7 @@ fn members(team: &[PokemonSet], pool: &[(String, Vec<PokemonSet>)], su: &mut Set
                 left.iter().take(5).map(|&i| { let (mu, se) = ahead(&shown[i].0, &shown[i].1); let m = arms[i].0; format!("{} @ {} for {} {:+.1} ±{:.1}", d.sp(arms[i].1[m].species).name, d.item(arms[i].1[m].item).name, d.sp(now[m].species).name, 100.0 * mu, 196.0 * se) }).collect::<Vec<_>>().join("; "));
         }
         // the best few again, in new games only
+        su.own = own;
         let mut ts: Vec<Vec<PokemonSet>> = left.iter().map(|&i| arms[i].1.clone()).collect();
         ts.push(now.clone());
         let n = num("final", 6000);
@@ -662,7 +704,8 @@ fn main() {
     let weights: Vec<f64> = stages.iter().map(|s| s.4).collect();
     let share: f64 = get("share", "0.5").parse().unwrap();
     let seed0 = num("seed", 1) as u64;
-    let mut su = setup(&field, &leads, share, "human", "human");
+    let own = (num("own", 400) as u64, kv.get("rh").map(|f| vgc::search::human::load_model(f).expect("rh= file")));
+    let mut su = setup(&field, &leads, share, "human", "human", own);
     let locked: Vec<usize> = kv.get("lock").map(|s| s.split(',').map(|x| x.parse().unwrap()).collect()).unwrap_or_default();
     let d = dex();
     let mut rng = Xoshiro::new(seed0 ^ 0x7EA);
@@ -674,7 +717,7 @@ fn main() {
             let field = read(f);
             let play = get("cplay", "lite/human+lite");
             let (a, b) = play.split_once('/').unwrap();
-            let su = setup(&field, &leads, share, a, b);
+            let su = setup(&field, &leads, share, a, b, own);
             let (g, foes) = games(&su, &[team.clone(), new.clone()], 0, num("cgames", 12_000), !seed0, threads);
             for (label, want) in [("all", None), ("people's teams", Some(false)), ("ladder regulars", Some(true))] {
                 let part: Vec<usize> = (0..foes.len()).filter(|&k| want.is_none_or(|w| w == su.real[foes[k]].is_some())).collect();
@@ -898,7 +941,7 @@ fn main() {
         let field = read(f);
         let play = get("cplay", "lite/human+lite");
         let (a, b) = play.split_once('/').unwrap();
-        let su = setup(&field, &leads, share, a, b);
+        let su = setup(&field, &leads, share, a, b, own);
         let n = num("cgames", 20_000);
         let next = AtomicUsize::new(0);
         let res = Mutex::new(vec![(0f64, 0f64, 0f64); field.len()]);

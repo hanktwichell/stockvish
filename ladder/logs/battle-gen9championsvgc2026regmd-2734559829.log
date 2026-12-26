@@ -1,0 +1,157 @@
+|t:|1798264413
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1836
+|player|p2|Opponent|1|1625
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798264421
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Annihilape|Annihilape, L50, F|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|turn|1
+|
+|t:|1798264424
+|move|p2b: Dragapult|Dragon Darts|p1a: Annihilape
+|-damage|p1a: Annihilape|133/187
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Arcanine
+|-damage|p1b: Arcanine|145/202
+|move|p1b: Arcanine|Flare Blitz|p2a: Annihilape
+|-damage|p2a: Annihilape|39/100
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|64/100|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Drain Punch|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|17/202
+|-heal|p2a: Annihilape|93/100|[from] drain|[of] p1b: Arcanine
+|move|p1a: Annihilape|Rage Fist|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|upkeep
+|
+|t:|1798264425
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798264427
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Dragapult|Dragon Darts|p1a: Annihilape
+|-damage|p1a: Annihilape|81/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|127/187|[from] item: Sitrus Berry
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|176/207
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2a: Golisopod|Iron Head|p1a: Annihilape
+|-damage|p1a: Annihilape|30/187
+|
+|upkeep
+|turn|3
+|
+|t:|1798264430
+|move|p2b: Dragapult|Dragon Darts|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|153/207
+|faint|p1a: Annihilape
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-crit|p2b: Dragapult
+|-enditem|p2b: Dragapult|Focus Sash
+|-damage|p2b: Dragapult|1/100
+|-damage|p1b: Kingambit|133/207|[from] item: Life Orb
+|move|p2a: Golisopod|Iron Head|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|85/207
+|
+|upkeep
+|
+|t:|1798264431
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|17/202
+|turn|4
+|
+|t:|1798264433
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Dragapult|Dragon Darts|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|63/207
+|-anim|p2b: Dragapult|Dragon Darts|p1a: Raichu
+|-damage|p1a: Raichu|61/137
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|-damage|p1b: Kingambit|43/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798264434
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|5
+|
+|t:|1798264435
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Golisopod|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2b: Archaludon|Dragon Pulse|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|10/207
+|move|p1b: Kingambit|Brick Break|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|45/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1b: Kingambit
+|
+|-heal|p2b: Archaludon|51/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798264437
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|17/202
+|turn|6
+|
+|t:|1798264438
+|move|p1a: Arcanine|Flare Blitz|p2a: Golisopod
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|move|p2b: Archaludon|Dragon Pulse|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|win|Opponent
