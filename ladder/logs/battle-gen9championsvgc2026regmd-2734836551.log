@@ -1,0 +1,233 @@
+|t:|1798324170
+|gametype|doubles
+|player|p1|Opponent|265|1892
+|player|p2|StockvishDragonite|102|2133
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798324191
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798324215
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1798324241
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|detailschange|p1a: Heatran|Heatran-Mega, L50, M
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p1b: Whimsicott|Encore|p2b: Staraptor
+|-start|p2b: Staraptor|Encore
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1a: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|142/195
+|-damage|p2b: Staraptor|98/192
+|
+|-heal|p2a: Basculegion|154/195|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798324259
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Basculegion|Liquidation|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2a: Basculegion|166/195|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798324266
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|134/207
+|move|p2a: Basculegion|Liquidation|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|63/100
+|
+|-heal|p1a: Rillaboom|69/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|178/195|[from] Grassy Terrain
+|-heal|p2b: Kingambit|146/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798324273
+|switch|p1b: Heatran|Heatran-Mega, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|98/192
+|move|p1a: Rillaboom|Grassy Glide|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|62/192
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|18/100
+|
+|-heal|p1a: Rillaboom|24/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|158/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798324327
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798324330
+|switch|p2a: Basculegion|Basculegion, L50, M|178/195
+|turn|7
+|
+|t:|1798324337
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Heatran|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Basculegion|118/195
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798324337
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|8
+|
+|t:|1798324340
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Whimsicott|Encore|p2a: Basculegion
+|-start|p2a: Basculegion|Encore
+|move|p1b: Basculegion|Wave Crash|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|66/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798324343
+|move|p1a: Whimsicott|Encore|p2b: Ninetales
+|-start|p2b: Ninetales|Encore
+|move|p2b: Ninetales|Protect||[still]
+|-fail|p2b: Ninetales
+|move|p1b: Basculegion|Wave Crash|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Basculegion|47/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798324345
+|switch|p1b: Rillaboom|Rillaboom, L50, F|24/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|30/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798324346
+|move|p2b: Ninetales|Protect||[still]
+|-fail|p2b: Ninetales
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2b: Ninetales
+|-damage|p2b: Ninetales|23/149
+|-damage|p1b: Rillaboom|10/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|15/100|[from] Grassy Terrain
+|-heal|p2b: Ninetales|32/149|[from] Grassy Terrain
+|-end|p2b: Ninetales|Encore
+|upkeep
+|turn|12
+|
+|t:|1798324348
+|switch|p1a: Basculegion|Basculegion, L50, M|47/100
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|none
+|-heal|p1b: Rillaboom|21/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|53/100|[from] Grassy Terrain
+|-heal|p2b: Ninetales|41/149|[from] Grassy Terrain
+|upkeep
+|turn|13
+|
+|t:|1798324350
+|move|p1b: Rillaboom|Grassy Glide|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent
