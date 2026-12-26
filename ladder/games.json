@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T02:58:00.650Z",
+ "updated": "2026-12-26T03:00:14.983Z",
  "versions": [
   {
    "version": "1.0",
@@ -1172,6 +1172,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734509426",
+   "date": "2026-12-26T02:57:53.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "metagross-0.1",
+   "arm": "ace3",
+   "bot": "StockvishMetagross",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1909,
+   "ratingAfter": 1926,
+   "oppRating": 1852,
+   "opp": "d1afb8e476",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Rillaboom",
+    "Kingambit",
+    "Arcanine-Hisui"
+   ],
+   "oppTeam": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "oppBrought": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon"
+   ],
+   "archetype": "Mega Kangaskhan / Mega Tatsugiri-Curly / Torkoal / Dondozo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734509426",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734509426.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734509426.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734509021",
    "date": "2026-12-26T02:56:38.000Z",
