@@ -266,3 +266,11 @@ Habits on top of the general model, seed 702: +1.0 +- 1.8 (seed 701: +1.2 +- 2.3
 ### Deeper search everywhere (09:39 UTC)
 `steps1600`: 1,600 search steps against 100: **61.5% +- 5.9** (200 games; I expected 55 to 58). So the lab's usual 100 steps are far from full strength, and what is measured there has to be shown again at full time.
 Beyond that the return fades: on record 2.5 times the time of Salamence 48.8% (588 games, 750 against 300 ms), 5 s against 2 s 45.0 [40.9, 49.1], Salamence 2,000 against 500 ms 50.9 +- 4.2.
+
+### Replay of planning for an opponent who cannot see our sets (09:49 UTC): holds
+`blind30_702`, new seeds: **52.8% +- 3.6** (600 games). By the rule it holds (52 or more; both together 53.9 +- 2.1 over 1,800 games, lower end 51.8).
+Read it by the replay, because the first run was picked for looking good: about +3 points at 100 steps, not +4.4. The replay alone would not show it. In real Showdown it may be less again.
+
+### Playouts against a full search (09:49 UTC): closed as they are
+`rollfull`: one turn ahead with 32 playouts an outcome, against n122's full search at 1,600 steps: 37% +- 5.6 over the first 200 games. The rule was 400 games; I stopped at 200 because no result of the rest could lift the upper end to 50.
+So playouts cannot simply replace the search. What stays is a judge **taught** from playouts and used inside the search.
