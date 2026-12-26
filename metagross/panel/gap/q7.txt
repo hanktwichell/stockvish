@@ -1,0 +1,8 @@
+# 1,600 steps each (Metagross may get 5 s a move): the default draw, lean, and the likeliest move
+x1600s_lean06|MG:steps=1600:lean=0.6|SAL:steps=1600|62
+x1600s|MG:steps=1600|SAL:steps=1600|62
+x1600s_f1|MG:steps=1600:floor=1|SAL:steps=1600|62
+# the two that work at 400 steps, together
+x400s_lean06_near0002|MG:steps=400:lean=0.6:near=0.0002|SAL:steps=400|62
+x400s_lean06_near0002_b|MG:steps=400:lean=0.6:near=0.0002|SAL:steps=400|63
+anc02m_400|MG:steps=400:anchor=0.02|MG:steps=400|84
