@@ -1,60 +1,59 @@
-# The ceiling (Dec 26, after two failed levers)
+# The ceiling (Dec 26)
 
-**Two levers in a row failed, so I have stopped building and testing, as you asked.** There is no candidate. Our best engine is still Salamence v1.4.
+**Two levers in a row failed, and there is no new bot.** Salamence v1.4 stays our best engine in matches between our engines, though it isn't shown to be stronger than Metagross v0.2.
 
-*A point is one more win in 100 games. x ± y: the truth is very likely within y of x. Not shown: it could still be zero.*
+**My judgement of the ceiling: with this kind of engine and one machine, a new bot would win 50 to 52 games in 100 against Salamence v1.4. You asked for 60.** The numbers below are measured; that sentence is my reading of them.
 
-## What failed
+*A point is one more win in 100 games. x ± y: the truth is very likely within y of x; the lower end is x minus y. Not shown: it could still be zero. Where each number comes from: `CEILING_SOURCES.md`.*
 
-| Lever | Result | Rule |
+## Measured
+
+| Lever, played in our own fast simulator | Result | Rule |
 |---|---|---|
-| 1. Plan for an opponent who can't see our sets | 49.3 ± 2.4 over 1,200 simulator games at full depth (it had looked like 54.4 at little depth) | under 50: dropped |
-| 2. A judge of positions taught by how games really ended | the judge got better (typical error 10.5 → 9.2 points), but Salamence with it scored only **51.1 ± 2.0** over 1,800 simulator games | lower end had to be above 50, it is 49.0: dropped |
+| 1. Plan for an opponent who can't see our sets | 49.3 ± 2.4 with a long search (54.4 with a short one) | under 50: dropped |
+| 2. A new judge (the network that says who is winning), taught half by how quick practice games ended | It judges better, but Salamence with it scored only **51.1 ± 2.0** in 1,800 games | lower end 49.0, not above 50: dropped |
 
-Lever 2 may still be worth something between -1 and +3 points. I can't see gains that small at a sensible price, and that is half of the problem (below).
+Lever 2 is *not shown*, which is not "worthless": its true gain is somewhere between -1 and +3.
 
-## Where our best engine stands
-Full-time games in real Showdown's simulator, Salamence v1.4's score. The first two rows come from the Versus project and are new today.
-
-| Against | Closed sheets | Open sheets | Bar 1 (lower end above 50) |
-|---|---|---|---|
-| Dragonite v1.9 | 62.8 ± 2.4 | 59.5 ± 2.1 | both met |
-| Tyranitar v1.10 | 60.0 ± 2.0 | 54.9 ± 2.1 | both met |
-| Metagross v0.2 (1,200 games in all) | 53.0 ± 3.7 | 50.8 ± 3.8 | neither |
-| itself | 50 | 50 | neither |
-
-So half of bar 1 is already met by the engine we have. The other half is the wall: a new bot must beat Salamence v1.4 itself and Metagross, and for that it has to be about **4 points better than both**, with closed and open sheets.
-
-## What I think the ceiling is
-**1. Playing better against an equal: 0 to 2 points over Salamence v1.4**, with our design, our data and one 4-core machine. That is my judgement, not a measurement.
-- Both levers were worth little or nothing at full depth. Learning from results, longer lists of moves, longer thinking and trusting a prediction of the next move showed no gain either.
-- Two engines with separate networks, Salamence and Metagross, ended up level. That looks like a limit of the shared design.
-- The big numbers belong to things nobody can know: their move (+34), all their sets (+8 to +18).
-
-**2. Against opponents who play like people, there is more room, with closed sheets.** This corrects my plan, which said v1.4 wasn't shown to be better than v1.2. In Versus it is: **+5.7 ± 2.0 points with closed sheets** against Dragonite and Tyranitar together; with open sheets +0.9 ± 2.0, not shown. What v1.3 and v1.4 added is a model of what ladder players choose and bring, and those two engines lean on such models themselves. The gain is there from the first rounds, before any memory fills. I can't tell yet which part made it, or how much is left. Against Metagross, which learned only from itself, v1.4 shows no such lead.
-
-**My odds now:** bar 1 under 1 in 100, your whole list far below 1 in 1,000. "Unbeatable" is out of reach with what we have.
-
-## The second limit: what we can see
-Gains now are likely to be 1 or 2 points. This machine plays about 265 full-time games an hour.
-
-| True gain | Games to show it four times in five | Hours on one machine |
+| Salamence v1.4 on real Showdown, 2 seconds a move | Closed sheets | Open sheets |
 |---|---|---|
-| 3 points | about 2,000 | 8 |
-| 2 points | about 4,400 | 17 |
-| 1 point | about 17,500 | 66 |
+| against Dragonite v1.9 | 62.8 ± 2.4 | 59.5 ± 2.1 |
+| against Tyranitar v1.10 | 60.0 ± 2.0 | 54.9 ± 2.1 |
+| against Metagross v0.2 | 53.0 ± 3.7 | 50.8 ± 3.8 |
 
-Four gains of 1 point would make bar 1 possible. Finding them may take fifteen ideas at 66 hours each: 40 days on one machine, 4 on ten.
+So v1.4 already clears two of the four engines in bar 1. The wall is Metagross and v1.4 itself. To pass nine times in ten, a new bot must be about **4 points better than both**, closed and open. At 3 points it passes a bit under half the time, at 2 almost never.
 
-## What I would do
-1. **Stop the new engine and use Salamence v1.4** as our best bot.
-2. **If you want one more try, make it the line that paid:** what opponents do and bring, closed sheets. First find out which part of v1.3 and v1.4 made the 5.7 points, against older engines only: about 45 hours, no new code. If it is their picks at preview or their moves, push that part. It would help on the ladder and against people. It would probably not reach bar 1, since Metagross and Salamence itself don't play that way.
-3. **Better teams.** Tuned spreads were worth +3.5 to +4.4 and the new Team S +5.9 ± 3.1, all in simulation with Dragonite playing. Nobody has done it with Salamence as the pilot. The last retuning gave nothing (+0.5 ± 0.9), so the easy part may be over. That is the Teams project's work, not mine.
-4. **Ten strong players, ten sets each** (`FINAL_TEST.md`, last section). It is the only way to learn how good we are against people, and nobody here has done it.
-5. **More machines, only if strength is worth money to you.** Ten like this one for two weeks could find and add up small gains: perhaps 2 to 4 points, a guess. Training on hundreds of times more games is what the programs that made a big jump did. No promise.
+## My judgement
+- **Against an equal: 0 to 2 points are left.** Longer thinking and longer lists of moves showed nothing. Three releases of Salamence, v1.2 to v1.4, moved its score against Metagross by only +0.8 ± 3.2.
+- **Against Dragonite and Tyranitar more was possible, with closed sheets.** v1.2 gained 10.9 ± 2.3 points on v1.1, and v1.4 gained 5.7 ± 2.0 on v1.2 (on our 15 teams). My plan said v1.4 wasn't shown to be better; that was wrong. Why it gained isn't known: models of ladder players, memory and the match program changed together. Whether it helps against people isn't shown either.
+- **The best sign that I'm too low:** today the Salamence project taught its network with 300,000 more games, and it beat the old one 52.4 ± 1.2. That was with very short thinking, where lever 1 also looked good.
+
+## Your six bars
+
+| Bar | Can it be met? | My odds |
+|---|---|---|
+| 1. Beats all four | Not with what I have now | 1% |
+| 2. Hard to exploit | Only by mixing moves, which costs points in bar 1. Always playing the likeliest move loses 57.5 to 42.5 against a copy of itself | 5% |
+| 3. Adapts | Perhaps, if I build it for its own sake (then 20%) | 5% |
+| 4. Plays normal | Yes | 75% |
+| 5. Real ladder | 500 games can't show a lead this small | 5% |
+| 6. Clean | Yes, with a shorter preview (6.8 s) | 50% |
+
+All six together: far below 1 in 1,000.
+
+## Better uses of the hours, best first
+
+| | Could gain | Cost | First cheap test | Keep or drop |
+|---|---|---|---|---|
+| **1. One network taught by several.** Salamence's and Metagross's networks learned apart. If they err in different places, their average judges better, and one network can learn it at no cost in thinking time | 0 to 3 points, closed and open, against everyone; 1 in 5 | about 15 hours | no games: is the average nearer to how strong games end? | dropped if it isn't clearly nearer; then 1,800 games or more at 1 second a move, lower end above 50 |
+| **2. Ten strong players, ten sets each.** *Needs your yes* | no strength, but the only way to learn how good we are against people | a few hours, and people's time | three players first | none: it is a measurement |
+| **3. Teams and spreads with Salamence playing** (the Teams project's work) | tuned spreads gave +3.5 to +4.4 with Dragonite playing; the last retuning only +0.5 ± 0.9. Helps the ladder, not bars 1 to 5 | 20 to 40 hours | one tuned team against its original, 4,000 fast games | kept if the lower end is above 0 on fresh opponents |
+
+**More machines: not now.** They would show small gains sooner (1 point takes 17,500 games, 66 hours here), but they don't create any.
+
+## What would change my mind
+- **Up:** idea 1 or Salamence's next version beats v1.4 at one second a move or more with the lower end above 50, and a second step then does it again.
+- **Down:** the new Salamence network loses its gain at full time, or strong players beat v1.4 easily.
 
 ## Not tested
-- The judge taught by results alone in play against Salamence, and either judge with closed sheets: lever 2 was tested with open sheets and hidden back two.
-- Lever 1 inside Salamence: it was tested in Metagross's engine.
-- Exact endgames, set guesses from choices not made, and memory of our own first turns, all in Salamence. I expect 1 to 2 points at most from each.
-- Anything at all against strong people.
+Lever 2's other version, taught by results alone, against Salamence (it lost to the first 295 to 305). Either version with closed sheets. Lever 1 inside Salamence. Anything against strong people. Copies of our own engines inside the bot, which is your decision; I'd still say no, since they beat only ourselves.

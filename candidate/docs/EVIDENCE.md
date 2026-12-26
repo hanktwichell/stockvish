@@ -2,7 +2,7 @@
 
 The plan is `PLAN.md`. This file holds the numbers for every idea in the brief: a quick test, or a reasoned no. Per-pair files are in `results/phase1/`; rules, results and corrections are in `LOG.md`; the final test is in `FINAL_TEST.md`.
 
-**Later the same day (22:00 UTC), where this file is out of date:**
+**Later the same day (21:55 UTC), where this file is out of date:**
 - Versus finished Salamence v1.4 against the newest engines, its score: Dragonite v1.9 62.8 ± 2.4 closed and 59.5 ± 2.1 open, Tyranitar v1.10 60.0 ± 2.0 closed and 54.9 ± 2.1 open (v1.2 on the same pairings: 56.1, 56.5, 55.2, 56.1). So v1.4 gained **+5.7 ± 2.0 points closed** and +0.9 ± 1.9 open on v1.2 (`lab/versus_gain.py`, `results/phase1/versus_gain.out`). Sections 1, 2 and 10 say less than that.
 - The base match: Salamence v1.4 51.9 [49.3, 54.6] against Metagross v0.2 over 1,200 games.
 - Both levers failed at full depth: section 3's at 49.3 ± 2.4, section 7's judge at 51.1 ± 2.0 although its error fell by 1.3 points.

@@ -530,3 +530,9 @@ Versus finished its matches of v1.4 against Dragonite v1.9 and Tyranitar v1.10 t
 - Closed sheets, both together: **+5.7 +- 2.0**. Open: +0.9 +- 1.9, not shown. For other teams than these 15 the ranges are wider (Versus gives +2.0 to +13.7 and -0.1 to +8.6 for the two closed gains).
 - My plan and evidence said "v1.4 isn't shown to be stronger than v1.2" (+2.1 +- 3.6 against older engines). For closed sheets that is out of date; both files say so now.
 - Read only, from games other projects had played. Nothing was tuned.
+
+### A lead closed by calculation, no games: a better preview board (written 22:05 UTC)
+Before choosing lever 3 I worked out what a perfect board of team-preview choices could be worth to Salamence. `lab/src/bin/pvmat.rs` writes the network's whole 90 by 90 board of preview choices for a pairing; `lab/preview_room.py` adds the noise that 24, 100 or 170 quick searches leave, solves the board, and compares it with solving the true one (40 pairings of development teams, 2 draws each).
+- A perfect board is worth +2.3 ± 0.7 points over no searches, +1.5 ± 0.7 over 24 (one second), +0.6 ± 0.7 over 100, **+0.0 ± 0.5 over 170 (about 6.8 s, what we will use)**.
+- A check that only partly holds: the recorded gain of one second of searches over none was +7.2 ± 3.8 (an older network), and this method finds less than one point of it. So the method may understate everything. Against that, 4 s against 0.3 s of preview showed 51.7 ± 4.0 in games.
+- Reading: worth a point at most. Not lever 3.
