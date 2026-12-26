@@ -401,3 +401,7 @@ The locked teams have now been played in five final matches, so v1.5 needs fresh
 Dragonite v1.7 without memory), two programs on one file while a third added 300 games: no trouble, all 18,788 games in the file afterwards, slowest move 2.2 s, preview 7.5 s, saving a game 0.4 s. For
 the best known (1,298 games) the engine got their leads from all our bots' games and as its own results only Salamence's with that team, 2 of about 300. The score, 10-14, says nothing: half were with a
 development team that the network itself gives about 30%.
+
+### Versus on v1.2 against the newest two (Dec 26, 10:51 UTC)
+Open sheets, sets of three, our 15 teams, 2,025 games each, no fallbacks: Dragonite v1.9 1,144-881, **56.5%** ± 2.1 (v1.8: 59.1), Tyranitar v1.10 1,137-888, **56.1%** ± 2.3 (v1.9: 58.7). Closed sheets to
+come. The next round is v1.4 against the same two, open (memory as v1.2's there, `mw=0.9/4/0.35:own:op`) and closed; v1.3 is skipped.
