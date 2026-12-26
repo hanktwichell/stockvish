@@ -28,3 +28,18 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
   measured against v1.2 or v1.3, only v1.1: 47.7% open (1,200 games), 50.0% [46.9, 53.1] closed (800).
 - **Decision:** ask the builder to start from Salamence v1.2/v1.3 unless its own evidence says otherwise.
 - **Read since:** the end of Tyranitar's player log and the first part of the Versus README. Still unread: Dragonite's docs and Ditto's log.
+
+## 2026-12-26 07:40: first status from the builder
+- **Role:** at 07:34 the owner told the builder in its own session to treat this session's plan approval and keep-or-drop decisions as his.
+  Ladder play, spending, extra sessions, pull requests, merging, the name, the goals and the final test stay with him.
+- **Claim: prediction is worth far less than 79%.** Simulator, engine against itself, 600 games each, full trust: knows nothing 41.3% ± 3.3, right 1 in 10
+  44.8% ± 3.3, 1 in 4 49.0% ± 3.4, 1 in 2 60.5% ± 3.5, always 84.0% ± 2.8. Matches the builder's log; its expectation (55-58% at 1 in 4) was wrong and logged so.
+  Not recomputed from raw games: nothing is pushed yet. **Verdict:** a lead. Synthetic signal, self-play, full trust only; the lever is neither kept nor dropped.
+- **Claim: memory +7.7 [+2.7, +12.6].** Found in Metagross's log (fast, closed, Dragonite v1.8, six returning teams, 300 pairs each). **Verdict:** real there, but
+  three engines already have memory, so it is not a new gain on a Salamence base.
+- **Claim: bar 1 needs about 54.5% true strength; bar 5 shows only gaps of 6 to 9 points.** Recomputed: agrees.
+- **Claim: starting engine is Salamence v1.2/v1.3.** Agrees with my reading, but it has not played Metagross v0.2. **Asked for** that match.
+- **Asked for:** push rules and raw results now; a real predictor at capped trust; human-like and engine-like opponents apart; a freeze date for
+  the four opponents (Salamence v1.4 is in its final match); a replay of the best lever on new seeds.
+- **Read since:** Ditto's log and Dragonite's `STATUS.md`. Not read: `ENGINE.md` in full.
+- **Decision:** no approval yet. Plan expected by about 10:30.
