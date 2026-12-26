@@ -1,0 +1,149 @@
+|t:|1798311267
+|gametype|doubles
+|player|p1|Stockvishy|266|1701
+|player|p2|Opponent|102|1613
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798311276
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1798311278
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Sneasler|Rock Slide|p2b: Garchomp|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|86/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Garchomp|Dragon Claw|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|102/168
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798311280
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Sneasler|Rock Slide|p2b: Garchomp|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|73/100
+|-damage|p1b: Sneasler|125/155|[from] item: Life Orb
+|move|p1a: Dragonite|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798311282
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|3
+|
+|t:|1798311284
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Whimsicott|Encore|p1a: Dragonite
+|-start|p1a: Dragonite|Encore
+|move|p1b: Sneasler|Rock Slide|p2b: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|88/100
+|-damage|p2b: Whimsicott|54/100
+|-damage|p1b: Sneasler|110/155|[from] item: Life Orb
+|move|p1a: Dragonite|Dragon Pulse|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|65/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798311287
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-damage|p1b: Sneasler|95/155|[from] item: Life Orb
+|move|p2b: Whimsicott|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798311289
+|switch|p1b: Dragonite|Dragonite-Mega, L50, F|102/168
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|turn|5
+|
+|t:|1798311291
+|move|p2b: Whimsicott|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|move|p1a: Basculegion|Last Respects|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|-weather|none
+|upkeep
+|
+|t:|1798311292
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798311294
+|move|p1a: Basculegion|Aqua Jet|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|17/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|Stockvishy
