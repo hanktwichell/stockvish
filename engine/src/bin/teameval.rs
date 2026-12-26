@@ -9,6 +9,10 @@
 //! with the human model's preview by n / (n + 3), as in the engine's memory of an opponent. A team not in FILE
 //! previews as `opp` does. `field=1`: gauntlet teams are met as often as FILE's `games` say instead of evenly.
 //!
+//! `own=MS [rh=FILE]`: the teams' side previews as Dragonite does, its race for MS milliseconds once per team and gauntlet team, every game between
+//! them drawing from that, whatever `player` would do; `rh`: the race's second human model. `foes=N`: only N draws of a gauntlet team, met in
+//! turn, so that each team needs no more than N of those previews.
+//!
 //! `out=FILE`: a line per game, `team<TAB>game<TAB>gauntlet team<TAB>score`, so two players' runs with one seed can be
 //! compared game by game.
 use std::collections::HashMap;
@@ -16,17 +20,19 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 use vgc::rng::{Rng, Xoshiro};
 use vgc::search::player::{from_spec, Player};
-use vgc::search::preview::{real_pick, seen, PreviewHistory, Seen};
+use vgc::search::preview::{draw_plan, own_plans, real_pick, seen, PreviewHistory, Seen};
+use vgc::sim::choice::TeamChoice;
 use vgc::sim::Ctx;
 use vgc::state::*;
 use vgc::team::{parse_team_file, PokemonSet};
 
-/// `real`: the side that previews as real players did with its team, and those previews.
-fn play(a: &mut dyn Player, b: &mut dyn Player, t0: &[PokemonSet], t1: &[PokemonSet], seed: u64, real: Option<(usize, &PreviewHistory)>) -> f32 {
+/// `real`: the side that previews as real players did with its team, and those previews. `own`: the four of the side that isn't the gauntlet's.
+fn play(a: &mut dyn Player, b: &mut dyn Player, t0: &[PokemonSet], t1: &[PokemonSet], seed: u64, real: Option<(usize, &PreviewHistory)>, own: Option<(usize, TeamChoice)>) -> f32 {
     let mut battle = Battle::new([t0, t1]);
     let mut rng = Xoshiro::new(seed);
     let mut cx = Ctx::new(&mut rng);
     let mut pick = |side: usize| match real {
+        _ if own.is_some_and(|o| o.0 == side) => own.unwrap().1,
         Some((s, h)) if s == side => real_pick(&battle, side, h, &mut Xoshiro::new(seed ^ 0x1EAD)),
         _ if side == 0 => a.team_preview(&battle, 0),
         _ => b.team_preview(&battle, 1),
@@ -71,6 +77,11 @@ fn main() {
     let weights: Vec<f64> = real.iter().map(|r| if field { r.as_ref().map_or(0.0, |r| r.games) } else { 1.0 }).collect();
     let total: f64 = weights.iter().sum();
     assert!(total > 0.0, "field=1 needs leads=FILE with the gauntlet's teams");
+    let own: u64 = get("own", "0").parse().unwrap();
+    let foes: u64 = get("foes", "0").parse().unwrap();
+    let human2 = kv.get("rh").map(|f| vgc::search::human::load_model(f).expect("rh= file"));
+    type Plans = std::sync::Arc<Vec<(TeamChoice, f32)>>;
+    let plans: Mutex<HashMap<(usize, usize), Plans>> = Mutex::default();
     let jobs: Vec<(usize, usize)> = (0..teams.len()).flat_map(|t| (0..games).map(move |g| (t, g))).collect();
     let next = AtomicUsize::new(0);
     let scores = Mutex::new(vec![0f64; teams.len()]);
@@ -86,20 +97,31 @@ fn main() {
                 }
                 let (t, g) = jobs[k];
                 let mut r = Xoshiro::new(seed ^ (g as u64 / 2).wrapping_mul(0x9E3779B97F4A7C15));
+                // who it meets: a draw of its own with `foes`
+                let mut turn = Xoshiro::new(seed ^ (g as u64 / 2 % foes.max(1) + 1).wrapping_mul(0xD1B5_4A32_D192_ED03));
+                let r2 = if foes > 0 { &mut turn } else { &mut r };
                 let o = if field {
-                    let mut x = r.random(1 << 24) as f64 / (1 << 24) as f64 * total;
+                    let mut x = r2.random(1 << 24) as f64 / (1 << 24) as f64 * total;
                     weights.iter().position(|w| { x -= w; x < 0.0 }).unwrap_or(gauntlet.len() - 1)
                 } else {
-                    r.random(gauntlet.len() as u32) as usize
+                    r2.random(gauntlet.len() as u32) as usize
                 };
                 let h = real[o].as_ref().map(|r| &r.hist);
                 let sd = r.next_u64();
+                let four = (own > 0).then(|| {
+                    let known = plans.lock().unwrap().get(&(t, o)).cloned();
+                    let p = known.unwrap_or_else(|| {
+                        let p: Plans = std::sync::Arc::new(own_plans(&Battle::new([&teams[t].1, &gauntlet[o].1]), own, seed ^ o as u64, h, human2));
+                        plans.lock().unwrap().entry((t, o)).or_insert(p).clone()
+                    });
+                    draw_plan(&p, &mut Xoshiro::new(sd ^ 0x0417))
+                });
                 let mut pa = from_spec(&player, sd ^ 0x55);
                 let mut pb = from_spec(&opp, sd ^ 0xAA);
                 let v = if g % 2 == 0 {
-                    play(pa.as_mut(), pb.as_mut(), &teams[t].1, &gauntlet[o].1, sd, h.map(|h| (1, h)))
+                    play(pa.as_mut(), pb.as_mut(), &teams[t].1, &gauntlet[o].1, sd, h.map(|h| (1, h)), four.map(|x| (0, x)))
                 } else {
-                    1.0 - play(pb.as_mut(), pa.as_mut(), &gauntlet[o].1, &teams[t].1, sd, h.map(|h| (0, h)))
+                    1.0 - play(pb.as_mut(), pa.as_mut(), &gauntlet[o].1, &teams[t].1, sd, h.map(|h| (0, h)), four.map(|x| (1, x)))
                 };
                 scores.lock().unwrap()[t] += v as f64;
                 *lines.lock().unwrap() += &format!("{}\t{g}\t{}\t{v}\n", teams[t].0, gauntlet[o].0);
