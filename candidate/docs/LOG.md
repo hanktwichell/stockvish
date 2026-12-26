@@ -208,3 +208,9 @@ On record the turns on which Metagross protects carried 5.6 of the exploiter's 7
 - 600 games a side give about +-5 on each difference, so this can only be a first look. I expect the exploiter to fall by 2 to 4 points and the cost to be 1 to 2.
 
 The copy replays (`q6`) move behind this: they do not count until Hank decides on copies.
+
+### An exploiter that learns from results alone (09:05 UTC)
+X starts as n122 and learns only against a fixed n122 that always plays its likeliest move (bare networks, sets open, 90 rounds of 4,000 games = 360,000 games, 26 minutes on one core).
+- Drawing its moves it went from 29.7% to about 49%. At its likeliest: **53.9% +- 0.8** (10,000 games). n122 against itself is 50 by definition, so this is a real gain of about 4 points, the first in Phase 1 from learning by results.
+- Reading: aimed at one fixed opponent, learning finds a counter where self-play found nothing (50.1). It is still under the 55% of the bar, on a player with no search, after half an hour. A day would probably find more, so E1b in the final test is a serious exploiter.
+- **Next, rule first:** `x_search`, X inside the search against n122 inside the search, 600 games. It asks whether a network taught to beat an older engine still beats it when both search. Lead for "training against a league of our older engines" at 53% or more with the lower end at 50 or above; closed if the upper end is under 53. I expect 49 to 51.
