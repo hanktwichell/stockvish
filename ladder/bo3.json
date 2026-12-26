@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T05:28:20.108Z",
+ "updated": "2026-12-26T05:29:14.570Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734552758",
@@ -83,6 +83,87 @@
     }
    ],
    "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal"
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734552516",
+   "date": "2026-12-26T05:25:33.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1454,
+   "ratingAfter": 1482,
+   "oppRating": 1593,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Grimmsnarl",
+    "Archaludon",
+    "Ceruledge",
+    "Charizard",
+    "Golisopod",
+    "Garchomp"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 10,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Grimmsnarl",
+      "Garchomp",
+      "Charizard",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734552517"
+    },
+    {
+     "result": "loss",
+     "turns": 10,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Garchomp",
+      "Charizard",
+      "Grimmsnarl",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734552809"
+    },
+    {
+     "result": "win",
+     "turns": 9,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Garchomp",
+      "Charizard",
+      "Grimmsnarl",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734553087"
+    }
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp"
   },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734552446",
