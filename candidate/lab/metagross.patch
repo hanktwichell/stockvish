@@ -127,3 +127,74 @@ index 3f3112b81..8ab31bdba 100644
              value: if me == 0 { v } else { 1.0 - v }, each, steps, depth: deep as f32 / steps.max(1) as f32, evals: self.judge.count(), worlds: ws.len(), gap };
          self.nodes.clear();
          self.kept.clear();
+diff --git a/salamence/src/preview.rs b/salamence/src/preview.rs
+index 6b8a5dc95..88d036558 100644
+--- a/salamence/src/preview.rs
++++ b/salamence/src/preview.rs
+@@ -46,7 +46,9 @@ pub fn learn(a: &[Vec<TeamChoice>; 2], cells: &[(usize, usize, f64, f64)], kern:
+ 
+ /// Solves the preview for `me` over weighted worlds. `subset`: only this many random options a side (self-play).
+ /// `past`: what earlier games say of them and of our plans against them.
+-pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>) -> Picked {
++pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>) -> Picked { preview_with(net, st, None, worlds, me, time, p, subset, seed, past) }
++/// `worth`: lever test, see `Search::worth`.
++pub fn preview_with(net: &Net, st: &mut Store, mut worth: Option<(&Net, &mut Store)>, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>) -> Picked {
+     let t0 = Instant::now();
+     let mut r = Xoshiro::new(seed);
+     let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
+@@ -57,7 +59,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
+     let k = n[1];
+     // the net's value of every start; one chance sample per world (only entry effects are random here)
+     let s0 = r.next_u64();
+-    for (w, b) in worlds { for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in net.values(&row.iter().collect::<Vec<_>>(), st).into_iter().enumerate() { g.m[i * k + j] += w / tot * v } } if st.full() { *st = Store::new() } if t0.elapsed() > time { break; } }
++    for (w, b) in worlds { for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); let row: Vec<&Battle> = row.iter().collect(); let v = match worth.as_mut() { Some((n, s)) => { if s.full() { **s = Store::new() } n.values(&row, s) } None => net.values(&row, st) }; for (j, v) in v.into_iter().enumerate() { g.m[i * k + j] += w / tot * v } } if st.full() { *st = Store::new() } if t0.elapsed() > time { break; } }
+     // `m`: win chance of side 0 as known so far. `g` is the game played on it: an opponent met before partly does what it
+     // did then (a shift of each of our options' values), and our options carry their earlier results.
+     let raw = g.m.clone(); let mut m = raw.clone();
+@@ -98,7 +100,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
+             let w = &worlds[draw_w(worlds, &mut r)];
+             let t = start(&w.1, [a[0][i], a[1][j]], r.next_u64());
+             if t.ended { break; }
+-            let f = Search::new(net, st, p.clone(), r.next_u64()).run(&[(1.0, t)], 0, None);
++            let mut z = Search::new(net, st, p.clone(), r.next_u64()); z.worth = worth.as_mut().map(|(n, s)| (*n, &mut **s)); let f = z.run(&[(1.0, t)], 0, None);
+             sum[bq] += f.value; done[bq] += 1; refined += 1;
+             // a searched value replaces the network's; one search of one world counts as much as the network's guess
+             if !p.learn { m[bq] = (sum[bq] + raw[bq]) / (done[bq] as f32 + 1.0) }
+diff --git a/salamence/src/search.rs b/salamence/src/search.rs
+index 3122dc1bc..da66215b5 100644
+--- a/salamence/src/search.rs
++++ b/salamence/src/search.rs
+@@ -189,6 +189,8 @@ pub struct Search<'a> {
+     pub people: Option<(&'a Net, &'a mut Store)>,
+     /// What this opponent did on the first turn of earlier games.
+     pub past: Option<&'a Openings>,
++    /// Lever test: the win chance of another network, with its own cache; the choices stay `net`'s.
++    pub worth: Option<(&'a Net, &'a mut Store)>,
+ }
+ 
+ pub struct Found {
+@@ -209,12 +211,13 @@ pub struct Found {
+ }
+ 
+ impl<'a> Search<'a> {
+-    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None } }
++    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, worth: None } }
+ 
+     fn leaf(&mut self, b: &Battle) -> f32 {
+         if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
+-        match self.judge.as_mut() { Some(j) => j.value(b, self.st), None => self.net.value(b, self.st) }
++        match self.judge.as_mut() { Some(j) => j.value(b, self.st), None => self.values(&[b])[0] }
+     }
++    fn values(&mut self, bs: &[&Battle]) -> Vec<f32> { match self.worth.as_mut() { Some((n, st)) => { if st.full() { **st = Store::new() } n.values(bs, st) } None => self.net.values(bs, self.st) } }
+     fn sample(&mut self, b: &Battle, c: [Choice; 2], seed: u64) -> (Battle, f32) {
+         let mut t = *b;
+         let mut g = Xoshiro::new(seed);
+@@ -251,7 +254,7 @@ impl<'a> Search<'a> {
+                 out.clear();
+                 for j in 0..n[1] { for &seed in &seeds { let mut t = b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), [a[0][i], a[1][j]]); out.push(t); } }
+                 self.sims += out.len() as u64;
+-                let v = self.net.values(&out.iter().collect::<Vec<_>>(), self.st);
++                let v = self.values(&out.iter().collect::<Vec<_>>());
+                 for j in 0..n[1] { cells.push(seeds.iter().zip(&v[j * base..]).map(|(&seed, &v)| Sample { v, node: LEAF, seed, n: 0 }).collect()) }
+             }
+         }

@@ -50,7 +50,7 @@ pub fn write(f: &Feat, me: usize, at: usize, lp: f32, v: f32, out: &mut Vec<u8>)
     debug_assert_eq!(out.len() - start, REC);
     true
 }
-/// A position for the judge: the viewer's features, 0 an opening or 1 later, the share of playouts the viewer won and what the network said.
+/// A position for the judge: the viewer's features, 0 an opening, 1 a later turn or 2 a replacement to be chosen, the share of playouts the viewer won and what the network said.
 pub fn position(f: &Feat, kind: u8, y: f32, v: f32, out: &mut Vec<u8>) {
     let h = |out: &mut Vec<u8>, x: f32| out.extend_from_slice(&half(x).to_le_bytes());
     for tok in 0..8 { for q in 0..F { h(out, f.x[tok][q]) } }

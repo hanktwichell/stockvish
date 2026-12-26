@@ -9,7 +9,7 @@
 //!   look                     one turn ahead only
 //!   late=S:left=N            S steps when at most N Pokémon are left in all
 //!   plan=Q                   (own previews) told the other side's plan by a predictor right with chance Q, else a draw from what we expect
-//! or `sal:NET:...`, `br:NET:...` (exploiter), or one of the shared simulator's. Tellers choose second. The dice depend on SEED and the pair alone.
+//! or `sw:NET:...` (Salamence's search with sets=, back=, worlds= and val=: `lab::sal`), `sal:NET:...`, `br:NET:...` (exploiter), or one of the shared simulator's. Tellers choose second. The dice depend on SEED and the pair alone.
 use lab::*;
 use metagross::judge::*;
 use metagross::player::Mg;
@@ -64,9 +64,11 @@ impl Judge for Both {
 }
 
 struct Cp { mg: Mg, lv: Option<Level>, /** with `blind`: what the pictured opponent knows of us, `bsets=Q` our sets, `bback=Q` our back two (open sheets: bsets=1) */ bl: Level, blind: f32, tell: Option<f32>, trust: f32, menu: bool, miss: bool, late: usize, left: usize, plan: Option<f32>, look: bool, /** `ask=SPEC` (commas for colons): players asked `asks` times each what they would do in the other seat; the search leans on their answers by `trust` */ ask: Vec<Box<dyn Player>>, /** `pred=NET`: another network's first guess at their move, weighed by `askw` against our own network's */ pred: Option<Box<dyn Judge + Send>>, /** `hab=CAP`: this opponent's own habits, learned over the whole run as a tilt on that first guess; the lean may grow to CAP */ hab: f32, key: String, seen: Option<(Vec<Choice>, Vec<f32>, Vec<[f32; metagross::feat::OF]>)>, asks: usize, /** weight of the answers against the network's own first guess */ askw: f32, r: Xoshiro, grid: Vec<f32>, me_top: usize, theirs: Vec<(Choice, f32)>, cols: usize, t: T }
-enum P { C(Cp), O(Box<dyn Player>) }
+enum P { C(Cp), S(lab::sal::Sw), O(Box<dyn Player>) }
+fn level(p: &P) -> Option<Level> { match p { P::C(c) => c.lv, P::S(c) => Some(c.lv), _ => None } }
 fn make(spec: &str, seed: u64) -> P {
     if spec.starts_with("sal:") { return P::O(Box::new(salamence::player::Sal::new(spec, seed))); }
+    if spec.starts_with("sw:") { return P::S(lab::sal::Sw::new(spec, seed)); }
     if spec.starts_with("br:") { return P::O(exploit::make(spec, seed)); }
     // `mgp:`: Metagross's own player as it is, for `habit=CAP` (learns this opponent's habits over the whole run, trusted only as far as they predict)
     if let Some(x) = spec.strip_prefix("mgp:") { return P::O(Box::new(Mg::new(&format!("mg:{x}"), seed))); }
@@ -80,7 +82,7 @@ fn make(spec: &str, seed: u64) -> P {
     for kv in own { let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
         if k == "val" { let j = std::mem::replace(&mut c.mg.judge, Box::new(Rules { n: 0 })); c.mg.judge = Box::new(Two { moves: j, worth: metagross::player::judge(v) }); continue; }
         if k == "pred" { c.pred = Some(metagross::player::judge(v)); if c.trust == 1.0 { c.trust = 0.5 } continue; }
-        if k == "ask" { c.ask.push(match make(&v.replace(',', ":"), seed ^ 0xa5c ^ c.ask.len() as u64) { P::C(z) => Box::new(z.mg), P::O(o) => o }); if c.trust == 1.0 { c.trust = 0.5 } continue; }
+        if k == "ask" { c.ask.push(match make(&v.replace(',', ":"), seed ^ 0xa5c ^ c.ask.len() as u64) { P::C(z) => Box::new(z.mg), P::S(z) => Box::new(z.s), P::O(o) => o }); if c.trust == 1.0 { c.trust = 0.5 } continue; }
         if k == "with" { let j = std::mem::replace(&mut c.mg.judge, Box::new(Rules { n: 0 })); c.mg.judge = Box::new(Both { own: j, net: salamence::player::net(v), st: salamence::net::Store::new() }); continue; }
         let f: f32 = v.parse().unwrap();
         match k { "sets" => c.lv.get_or_insert(l0).sets = f, "back" => c.lv.get_or_insert(l0).back = f, "worlds" => c.lv.get_or_insert(l0).n = f as usize, "blind" => c.blind = f, "tell" => c.tell = Some(f), "trust" => c.trust = f, "menu" => c.menu = true, "miss" => c.miss = true,
@@ -196,17 +198,19 @@ fn main() {
     let limit: f64 = std::env::var("SECS").ok().and_then(|x| x.parse().ok()).unwrap_or(f64::MAX);
     let mut done = vec![false; pairs];
     let mut old: Vec<(f64, usize)> = vec![];
+    let head = format!("# {} | {} | seed {} | {} | {}", a[1], a[2], seed, a[6], if same { "same fours" } else { "own previews" });
     for l in std::fs::read_to_string(&a[7]).unwrap_or_default().lines() {
+        assert!(!l.starts_with('#') || l == head, "{} holds other games: {l}", a[7]);
         let v: Vec<&str> = l.split_whitespace().collect();
         if v.len() < 3 || v[0].starts_with('#') { continue; }
         let g: usize = v[0].parse().unwrap();
         if g < pairs && !done[g] { done[g] = true; old.push((v[1].parse().unwrap(), v[2].parse().unwrap())) }
     }
     let mut out = std::fs::OpenOptions::new().create(true).append(true).open(&a[7]).unwrap();
-    if old.is_empty() { writeln!(out, "# {} | {} | seed {} | {} | {}", a[1], a[2], seed, a[6], if same { "same fours" } else { "own previews" }).unwrap() }
-    let (out, next, res, tal) = (Mutex::new(out), AtomicUsize::new(0), Mutex::new(old), Mutex::new([[0f64; 24]; 2]));
+    if old.is_empty() { writeln!(out, "{head}").unwrap() }
+    let (out, next, res, tal, swt) = (Mutex::new(out), AtomicUsize::new(0), Mutex::new(old), Mutex::new([[0f64; 24]; 2]), Mutex::new([[0f64; 6]; 2]));
     let t0 = std::time::Instant::now();
-    std::thread::scope(|sc| for _ in 0..threads { let (next, res, teams, a, out, done, pool, tal) = (&next, &res, &teams, &a, &out, &done, &pool, &tal); sc.spawn(move || {
+    std::thread::scope(|sc| for _ in 0..threads { let (next, res, teams, a, out, done, pool, tal, swt) = (&next, &res, &teams, &a, &out, &done, &pool, &tal, &swt); sc.spawn(move || {
         loop {
             let g = next.fetch_add(1, Ordering::SeqCst);
             if g >= pairs || t0.elapsed().as_secs_f64() > limit { break; }
@@ -223,14 +227,14 @@ fn main() {
                 let last = if oracle(&pl[0]) { 0 } else { 1 };
                 let b0 = Battle::new([&teams[x].1, &teams[y].1]);
                 let mut picks = fours;
-                if !same { for s in [1 - last, last] { let known = picks[1 - s]; picks[s] = match &mut pl[s] { P::C(c) => c.preview(&b0, s, Some(known)), P::O(o) => o.team_preview(&b0, s) } } }
+                if !same { for s in [1 - last, last] { let known = picks[1 - s]; picks[s] = match &mut pl[s] { P::C(c) => c.preview(&b0, s, Some(known)), P::S(c) => c.preview(&b0, s), P::O(o) => o.team_preview(&b0, s) } } }
                 let mut b = preview::start(&b0, picks, s0);
                 let mut gr = Xoshiro::new(s1);
                 let mut lr = Xoshiro::new(s2);
                 let mut k = Known::start(&b);
                 let six = [&teams[x].1[..], &teams[y].1[..]];
                 // gs[s]: what side 1-s guesses of side s
-                let gs = [0, 1].map(|s| { let l = match &pl[1 - s] { P::C(c) => c.lv, _ => None }.unwrap_or(Level { sets: 1.0, back: 1.0, n: 1 }); Guess::new(pool, six[s], picks[s], l, &mut lr) });
+                let gs = [0, 1].map(|s| { let l = level(&pl[1 - s]).unwrap_or(Level { sets: 1.0, back: 1.0, n: 1 }); Guess::new(pool, six[s], picks[s], l, &mut lr) });
                 // how each side pictures what the other thinks of it: with nothing but the pool
                 let mir = [0, 1].map(|s| Guess::new(pool, six[s], picks[s], match &pl[s] { P::C(c) => c.bl, _ => Level { sets: 0.0, back: 0.0, n: 1 } }, &mut lr));
                 let mut n = 0;
@@ -239,9 +243,9 @@ fn main() {
                     let mut ch = [b.legal_choices(0, true)[0], b.legal_choices(1, true)[0]];
                     for s in [1 - last, last] {
                         let real = if s == last { Some(ch[1 - s]) } else { None };
-                        ch[s] = match &mut pl[s] { P::C(c) => c.choose(&b, s, Some((&gs[1 - s], &mir[s])), &k, real), P::O(o) => o.choose(&b, s) };
+                        ch[s] = match &mut pl[s] { P::C(c) => c.choose(&b, s, Some((&gs[1 - s], &mir[s])), &k, real), P::S(c) => c.choose(&b, s, &gs[1 - s], &k), P::O(o) => o.choose(&b, s) };
                     }
-                    for s in 0..2 { let c = ch[1 - s]; match &mut pl[s] { P::C(z) => { if b.request == RequestKind::Move { if let Some(d) = z.read(c) { if s == game { reads.push_str(&format!(" {d:.4}")) } } } } P::O(o) => o.observe(&b, s, c) } }
+                    for s in 0..2 { let c = ch[1 - s]; match &mut pl[s] { P::C(z) => { if b.request == RequestKind::Move { if let Some(d) = z.read(c) { if s == game { reads.push_str(&format!(" {d:.4}")) } } } } P::S(z) => z.observe(c), P::O(o) => o.observe(&b, s, c) } }
                     let was = b;
                     b.choose(&mut Ctx::new(&mut gr), ch);
                     k.after(&was, &b);
@@ -251,6 +255,7 @@ fn main() {
                 turns += b.turn as usize;
                 let mut t = tal.lock().unwrap();
                 for s in 0..2 { if let P::C(c) = &pl[s] { let who = if s == game { 0 } else { 1 }; for i in 0..24 { t[who][i] += c.t[i] } } }
+                for s in 0..2 { if let P::S(c) = &pl[s] { let who = if s == game { 0 } else { 1 }; let mut q = swt.lock().unwrap(); for i in 0..6 { q[who][i] += c.t[i] } } }
             }
             writeln!(out.lock().unwrap(), "{g} {} {turns}{}", score / 2.0, if std::env::var("READS").is_ok() { reads } else { String::new() }).unwrap();
             res.lock().unwrap().push((score / 2.0, turns));
@@ -261,6 +266,7 @@ fn main() {
     let m = v.iter().map(|x| x.0).sum::<f64>() / n;
     let se = (v.iter().map(|x| (x.0 - m).powi(2)).sum::<f64>() / (n - 1.0).max(1.0) / n).sqrt();
     println!("{} | {}: {:.1}% ± {:.1} ({} games, {:.1} turns, {:.0} s)", a[1], a[2], 100.0 * m, 196.0 * se, v.len() * 2, v.iter().map(|x| x.1).sum::<usize>() as f64 / (2.0 * n), t0.elapsed().as_secs_f64());
+    for (w, t) in swt.into_inner().unwrap().iter().enumerate() { if t[0] > 0.0 { println!("  {}: {:.0} steps, {:.1} worlds and {:.2} s a search; {:.0} searches a preview", ["A", "B"][w], t[1] / t[0], t[2] / t[0], t[3] / t[0], t[5] / t[4].max(1.0)) } }
     let mx = [0, 1].map(|i| metagross::player::MIXED[i].load(std::sync::atomic::Ordering::Relaxed));
     if mx[0] > 0 { println!("  mixp drew on {:.1}% of {} move decisions", 100.0 * mx[1] as f64 / mx[0] as f64, mx[0]) }
     for (w, t) in tal.into_inner().unwrap().iter().enumerate() {

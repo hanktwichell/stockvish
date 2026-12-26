@@ -1,4 +1,4 @@
-//! `srolls NET TEAMS OUT GAMES THREADS SEED REPS LATE`: as `pg rolls`, with Salamence's network and records: positions (each game's opening and LATE later ones) and the share of
+//! `srolls NET TEAMS OUT GAMES THREADS SEED REPS LATE`: as `pg rolls`, with Salamence's network and records: positions (every second game's opening, and LATE later ones of each: whole turns and replacements alike, since the search asks about both) and the share of
 //! REPS quick games side 0 wins from there when the network plays both sides on by its own first guesses. For `train_judge.py --kind sal`.
 use lab::sal::position;
 use lab::*;
@@ -11,12 +11,12 @@ use vgc::search::player::random_preview;
 use vgc::sim::Ctx;
 use vgc::state::*;
 
-/// Plays on from `b` with the network's first guesses, `wild` in a hundred choices at random; keeps the positions of whole turns if asked. Side 0's result.
+/// Plays on from `b` with the network's first guesses, `wild` in a hundred choices at random; keeps every position on the way if asked. Side 0's result.
 fn play(net: &Net, st: &mut Store, mut b: Battle, r: &mut Xoshiro, wild: u32, mut kept: Option<&mut Vec<Battle>>) -> f32 {
     let mut gr = Xoshiro::new(r.next_u64()); let mut k = 0;
     while !b.ended && k < 200 {
         k += 1;
-        if let Some(v) = kept.as_mut() { if b.request == RequestKind::Move { v.push(b) } }
+        if let Some(v) = kept.as_mut() { v.push(b) }
         let l = [0, 1].map(|s| b.legal_choices(s, false));
         let mut c = [l[0][0], l[1][0]];
         if l[0].len() > 1 || l[1].len() > 1 {
@@ -52,8 +52,8 @@ fn main() {
             if start.ended || start.request != RequestKind::Move { continue; }
             let mut seen = vec![]; let wild = [0, 4, 10, 25][r.random(4) as usize];
             play(net, &mut st, start, &mut r, wild, Some(&mut seen)); seen.remove(0);
-            let mut todo = vec![(0u8, start)];
-            for _ in 0..late { if seen.is_empty() { break; } let i = r.random(seen.len() as u32) as usize; todo.push((1, seen.swap_remove(i))); }
+            let mut todo = if g % 4 < 2 { vec![(0u8, start)] } else { vec![] };
+            for _ in 0..late { if seen.is_empty() { break; } let i = r.random(seen.len() as u32) as usize; let b = seen.swap_remove(i); todo.push((if b.request == RequestKind::Move { 1 } else { 2 }, b)); }
             let mut buf = vec![]; let (mut n, mut e) = (0.0, 0.0);
             for (kind, b) in todo {
                 let y = (0..reps).map(|_| play(net, &mut st, b, &mut r, 0, None)).sum::<f32>() / reps as f32;

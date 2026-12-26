@@ -1,5 +1,5 @@
 //! Salamence in the bench: `sw:NET:key=value:...` plays its own search over guessed worlds, as its engine does (a quarter of the steps for a replacement, its belief about
-//! the kind of opponent moved by what they do), with its own keys (`salamence::player`) and `sets=Q back=Q worlds=N` (`Level`), and `val=NET`: the win chance of another network.
+//! the kind of opponent moved by what they do), with its own keys (`salamence::player`) and `sets=Q back=Q worlds=N` (`Level`), and `val=NET`: the win chance of another network, at preview too.
 //! And records of positions for teaching such a network (`bin/srolls.rs`, `train_judge.py --kind sal`).
 use crate::*;
 use salamence::enc::*;
@@ -7,9 +7,9 @@ use salamence::facts::key;
 use salamence::net::{Net, Store};
 use salamence::player::{net, Sal};
 use salamence::search::{take, Search};
-use vgc::sim::choice::Choice;
+use vgc::sim::choice::{Choice, TeamChoice};
 
-pub struct Sw { pub s: Sal, pub lv: Level, worth: Option<(&'static Net, Store)>, r: Xoshiro, seen: Vec<(f32, Vec<(Choice, [f32; 4])>)>, /** searches, growth steps, worlds, seconds */ pub t: [f64; 4] }
+pub struct Sw { pub s: Sal, pub lv: Level, worth: Option<(&'static Net, Store)>, r: Xoshiro, seen: Vec<(f32, Vec<(Choice, [f32; 4])>)>, /** searches, growth steps, worlds, seconds; previews, searches in them */ pub t: [f64; 6] }
 impl Sw {
     pub fn new(spec: &str, seed: u64) -> Sw {
         let mut lv = Level { sets: 1.0, back: 1.0, n: 1 }; let mut worth = None;
@@ -19,7 +19,7 @@ impl Sw {
             Some(("worlds", v)) => { lv.n = v.parse().unwrap(); false }
             Some(("val", v)) => { worth = Some((net(v), Store::new())); false }
             _ => true }).collect();
-        Sw { s: Sal::new(&format!("sal:{}", rest.join(":")), seed), lv, worth, r: Xoshiro::new(seed ^ 0x5a1), seen: vec![], t: [0.0; 4] }
+        Sw { s: Sal::new(&format!("sal:{}", rest.join(":")), seed), lv, worth, r: Xoshiro::new(seed ^ 0x5a1), seen: vec![], t: [0.0; 6] }
     }
     pub fn choose(&mut self, b: &Battle, side: usize, g: &Guess, k: &Known) -> Choice {
         self.seen.clear();
@@ -40,12 +40,19 @@ impl Sw {
         if b.request == RequestKind::Move && !f.types.is_empty() { self.seen = w.iter().map(|x| x.0).zip(f.types).collect() }
         take(&f.mix, self.s.floor, &mut self.r)
     }
+    /// As `Sal::team_preview`: all sheets open, `pv` milliseconds of searches after the table.
+    pub fn preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        let mut p = self.s.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = std::time::Duration::from_millis(200);
+        let f = salamence::preview::preview_with(self.s.net, &mut self.s.st, self.worth.as_mut().map(|(n, s)| (*n, s)), &[(1.0, *b)], side, std::time::Duration::from_millis(self.s.pv), &p, 0, self.r.next_u64(), None);
+        self.t[4] += 1.0; self.t[5] += f.refined as f64;
+        salamence::preview::take(&f.mix, self.s.pfloor, &mut self.r)
+    }
     pub fn observe(&mut self, c: Choice) { let m = std::mem::take(&mut self.seen); if !m.is_empty() { self.s.belief.saw(&m.iter().map(|x| (x.0, &x.1)).collect::<Vec<_>>(), |x| *x == c) } }
 }
 
 /// Bytes of a position's record.
 pub const SREC: usize = 8 * (7 * 2 + NS + ND) + 2 * NF + 2 + 8;
-/// What Salamence's network sees of a position, as its own training records hold it (`salamence::rec`), then 0 an opening or 1 later, the share of playouts side 0 won and what the network said of side 0.
+/// What Salamence's network sees of a position, as its own training records hold it (`salamence::rec`), then 0 an opening, 1 a later turn or 2 a replacement to be chosen, the share of playouts side 0 won and what the network said of side 0.
 pub fn position(b: &Battle, kind: u8, y: f32, v: f32, o: &mut Vec<u8>) {
     let q = |x: f32| (x * 64.0).round().clamp(-127.0, 127.0) as i8 as u8;
     let start = o.len();

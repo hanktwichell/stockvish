@@ -1,6 +1,6 @@
 //! `pg play NET EYE TEAMS OUT GAMES THREADS SEED [LAMBDA]`: self-play by the network alone, every choice drawn at its own odds; both players' decisions recorded.
 //! `pg duel NETA EYEA NETB EYEB TEAMS PAIRS THREADS SEED [top]`: a paired match of two networks without search at a closed table; `top`: likeliest choices.
-//! `pg rolls NET TEAMS OUT GAMES THREADS SEED REPS LATE`: positions (each game's opening and LATE later ones) with the share of REPS quick games won from there.
+//! `pg rolls NET TEAMS OUT GAMES THREADS SEED REPS LATE`: positions (every second game's opening, and LATE later ones of each, whole turns and replacements alike) with the share of REPS quick games won from there.
 //! `pg teams IN OUT`: a team file with the commonest stat points filled in. EYE: info, open, wN (`lab::pg::Eye`). The pool of guesses is $POOL.
 use lab::pg::*;
 use lab::view::*;
@@ -100,7 +100,7 @@ fn main() {
                         let mut b = b; let mut gr = Xoshiro::new(r.next_u64()); let mut k = 0;
                         while !b.ended && k < 200 {
                             k += 1;
-                            if let Some(v) = kept.as_mut() { if b.request == RequestKind::Move { v.push(b) } }
+                            if let Some(v) = kept.as_mut() { v.push(b) }
                             let z = j.see(&b, true);
                             let c = [0, 1].map(|q| if wild > 0 && r.random(100) < wild { z.legal[q][r.random(z.legal[q].len() as u32) as usize] } else { z.legal[q][draw(&z.prior[q], r)] });
                             b.choose(&mut Ctx::new(&mut gr), c);
@@ -109,8 +109,8 @@ fn main() {
                     };
                     let mut seen = vec![]; let wild = [0, 4, 10, 25][r.random(4) as usize];
                     play(start, &mut r, wild, Some(&mut seen)); seen.remove(0);
-                    let mut todo = vec![(0u8, start)];
-                    for _ in 0..late { if seen.is_empty() { break; } let i = r.random(seen.len() as u32) as usize; todo.push((1, seen.swap_remove(i))); }
+                    let mut todo = if g % 4 < 2 { vec![(0u8, start)] } else { vec![] };
+                    for _ in 0..late { if seen.is_empty() { break; } let i = r.random(seen.len() as u32) as usize; let b = seen.swap_remove(i); todo.push((if b.request == RequestKind::Move { 1 } else { 2 }, b)); }
                     let mut buf = vec![]; let (mut n, mut e) = (0.0, 0.0);
                     for (kind, b) in todo {
                         let w: f32 = (0..reps).map(|_| play(b, &mut r, 0, None)).sum::<f32>() / reps as f32;

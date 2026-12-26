@@ -405,3 +405,27 @@ The manager's question: the test as prepared teaches n122 and plays in Metagross
 4. If Metagross takes the base after all, the test stays as written before, in Metagross.
 My odds that it passes: one in five. Salamence's network was already taught partly by results in its own self-play, so there may be less to gain than Tyranitar found.
 - Also from the manager: any candidate's first Showdown match uses the 6.8 s preview budget, so that what is measured is what would ship. (Salamence's preview went over 8,000 ms in 434 of the 600 games.)
+
+### Six fresh readers on lever 2's scripts: faults found before any data was made (14:55 UTC)
+Three read the data maker, the trainer and the test; three more tried to refute what they found. They ran nothing. What held up:
+
+| Found | What it would have done | Now |
+|---|---|---|
+| The data left out every position in which a fainted Pokemon is being replaced or a pivot chosen. The search asks the judge about those all the time: in our simulator a turn stops there. (Tyranitar's doesn't, so its recipe didn't need them.) | pushed the test towards failing, by an unknown amount | every position on the way can be drawn, and the errors are given apart for replacements |
+| The test dealt both sides random fours, so the judge was never used at preview. Salamence's own log: 1 s of preview search was worth 57.2 +- 3.8 against none, "the preview is worth more than the play". | hid part of a real gain | both sides pick their own fours, with their own judge, 1 s of preview searches |
+| 1,200 games miss a true gain of 2 points 63 times in 100, and a miss ends the project. (The mark is 52.4, not 52.7 as I wrote.) | hid real gains | 1,800 games, see below |
+| Nothing said what happens if the teaching itself fails | the test would then judge the trainer, not the idea | a mark for the teaching, below |
+| The trainer taught a row for "no move" that the engine leaves out | next to nothing | fixed for n122; Salamence's trainer never had it |
+| With open sheets, a Pokemon wrongly guessed in the back got a guessed set, not the one on its sheet | noise, alike for both sides. `bopen` and `blindopen` had it too | fixed |
+| A learning rate never tried: the trial ended inside its warm-up | possibly too little learning | two rates tried on a quarter of the data |
+| Half-taught networks under the final name, results of other games taken over silently, a failed data run not noticed, no pooled score | mistakes by hand | each refuses now |
+
+**The rules, changed before any data or game of lever 2, for the manager's yes or no:**
+1. **Data**: 500,000 quick games, three later positions from each and the opening of every second one, 8 playouts each: about 1.75 million positions, as many as before.
+2. **Has the judge learned?** Measured on about 4,500 positions of development teams played out 32 times. At least one of the two versions must bring the error over all of them down by **0.7 points** (half of what Tyranitar got: 1.8 on openings, 1.1 later). If neither does, I may repair the teaching once, which is no failed lever. If the repaired one misses too, lever 2 has failed.
+3. **Choice**: `J0` against `J0.5` directly, 600 games, seeds 751 to 754, instead of each against the old network. It answers the same question better with half the games. A draw goes to `J0`.
+4. **Kill test**: 1,800 games instead of 1,200, on seeds 761 to 772, one look at the end. Same rule: **on only if the lower end is above 50%** (a score of about 52.0). A true 51 passes 17 times in 100, 52 half the time, 53 85 times, and no gain at all 2 or 3 times.
+5. Both with own previews (1 s of searches) and one second's worth of search steps a move, on both sides.
+- Together 2,400 games as before, at about 22 s each: some 3.7 hours, and an hour for data and teaching.
+- What a fail then closes: a judge taught by results, for moves and preview together.
+Commands: `lab/judge_sal.sh` (data, rate, both judges), then `lab/work.sh`, then `score.py --pool`. If Metagross takes the base after all, the same rules hold there, with `pg rolls` and `mg:`.

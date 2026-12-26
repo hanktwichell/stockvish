@@ -4,6 +4,7 @@
 //! (`Pool`): whole sets (item, ability, moves) of that Pokémon from a pool of real teams, those that fit what was seen. Stat points, natures and
 //! abilities are taken as known: Metagross's tests found the points worth nothing visible and the ability guess right 93% of the time.
 pub mod pg;
+pub mod sal;
 pub mod view;
 use std::collections::HashMap;
 use vgc::dex::*;
@@ -88,12 +89,12 @@ pub fn wear(m: &Mon, g: &PokemonSet, seen: u8, item: bool) -> Mon {
     o
 }
 
-pub struct Guess<'a> { pub sets: Vec<Vec<(PokemonSet, f32)>>, pub six: &'a [PokemonSet], pub pick: TeamChoice, pub known: [bool; 4], pub back: bool }
+pub struct Guess<'a> { pub sets: Vec<Vec<(PokemonSet, f32)>>, pub six: &'a [PokemonSet], pub pick: TeamChoice, pub known: [bool; 4], pub back: bool, /** open sheets: a Pokémon wrongly guessed to wait in the back has the set on its sheet too */ pub all: bool }
 impl<'a> Guess<'a> {
     pub fn new(pool: &Pool, six: &'a [PokemonSet], pick: TeamChoice, l: Level, r: &mut Xoshiro) -> Self {
         let mut k = [false; 4]; for x in k.iter_mut() { *x = (r.next_f64() as f32) < l.sets }
         let like = std::env::var("LIKE").ok().and_then(|x| x.parse().ok()).unwrap_or(20.0);
-        Guess { sets: six.iter().map(|m| pool.sets_for(m.species, six, like)).collect(), six, pick, known: k, back: (r.next_f64() as f32) < l.back }
+        Guess { sets: six.iter().map(|m| pool.sets_for(m.species, six, like)).collect(), six, pick, known: k, back: (r.next_f64() as f32) < l.back, all: l.sets >= 1.0 }
     }
     fn set(&self, sp: SpeciesId, ab: AbilityId, m: Option<(&Mon, u8, bool)>, r: &mut Xoshiro) -> Option<PokemonSet> {
         let l = &self.sets[self.six.iter().position(|x| x.species == sp)?];
@@ -127,7 +128,7 @@ impl<'a> Guess<'a> {
                 if !k.seen[foe][j] && !self.back {
                     let q = r.random(left.len() as u32) as usize;
                     let own = left.swap_remove(q);
-                    if own != self.pick.0[j] { set = &self.six[own as usize]; let g = Mon::from_set(set, m.team_index); let (ge, ty) = (m.gender, m.added_type); m = g; m.gender = ge; m.added_type = ty; told = told && r.random(100) < 0; }
+                    if own != self.pick.0[j] { set = &self.six[own as usize]; let g = Mon::from_set(set, m.team_index); let (ge, ty) = (m.gender, m.added_type); m = g; m.gender = ge; m.added_type = ty; told = self.all || told && r.random(100) > 99; /* the draw keeps the dice of older runs */ }
                 }
                 if !told { if let Some(g) = self.set(set.species, set.ability, Some((&m, k.moves[foe][j], k.item[foe][j])), r) { m = wear(&m, &g, k.moves[foe][j], k.item[foe][j]) } }
                 t.sides[foe].mons[j] = m;
