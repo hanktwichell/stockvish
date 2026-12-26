@@ -422,3 +422,20 @@ ladder (483 full teams, 157 with an unseen six, 10 refused by Showdown). `tools/
 
 **What to beat**: v1.4 (built from `a2f16218e`, its final match's settings, main's harness of 11:00 UTC) on those teams against the newest two, Dragonite v1.9 (`1d1c9eba4`) and Tyranitar v1.10 (`c1970a17d`, playing
 through v1.9's harness `a47ea9f04`, as Versus has it): 300 pairs each, 2 s / 8 s, seed `final2`. No decision hangs on it; v1.5 will play the same games.
+
+**Result (15:40 UTC, Dec 26)**, no trouble on either side; slowest move 2.34 s, preview 8.4 s (`match/results/v1.4/fresh/`):
+
+| Opponent | v1.4 | Score | Interval | By hundred pairs |
+|---|---|---|---|---|
+| Dragonite v1.9 | 362-238 | 60.3% | 56.6-64.0 | 61.0 / 56.5 / 63.5 |
+| Tyranitar v1.10 | 353-247 | 58.8% | 55.3-62.3 | 52.0 / 62.0 / 62.5 |
+| Together | 715-485 | **59.6%** | 57.0-62.1 | |
+
+So v1.4 keeps nearly all of its lead against the newest two on teams nobody has seen (62.0% on the first locked teams against v1.7 and v1.6), and is again short of 65%.
+
+**The ladder** (15:00 UTC): 8 Salamence games from 11:01 to 11:35, then none until 13:02, because each search was given up after 45 s and nobody near 2246 came in that time; the integrator raised it to 150 s. Six games in the two
+hours after. At that pace the round to 250 each takes days, so v1.5 doesn't wait for it.
+
+**Direction.** With closed sheets v1.2 scores as with open ones against the same two engines (56.1 and 55.2 against 56.5 and 56.1), so what is hidden no longer costs much there. What is left is judgement. Self-play stopped at round 9 after three
+rounds without a gain, but each had at most 90,000 games and a test of ±3.6 points. For v1.5: several times the games, with today's damage estimates, today's ladder teams and our own in the pool, more
+starts nobody would pick (the preview compares 8,100 of them and self-play showed mostly the good ones), and tests of ±1.5.
