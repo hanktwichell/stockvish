@@ -650,3 +650,7 @@ The new spreads probably help m06 (borrowed over guessed: +3.4 ± 2.0; tuned ove
 | Both | | | **−1.5 ± 1.8** |
 
 The ladder version's 77.5 was the best of several, so the first row probably flatters it; the second is fresh for both. Either way there is no sign of a gain, and the ladder round keeps its version.
+
+**Warning (Dec 26): `meta/ladder-field` has wrong items that never show.** The Dragonite session found that the ladder bot which played 99 of the new Team S's first 141 games holds a Choice Scarf on Regidrago, while our rebuilt lists give it Life Orb or Dragon Fang from usage. Their simulator gave us 87% against one of its sixes; the real score is 17-16. Results on `ladder-field` therefore flatter teams with a fast Regidrago, the new Team S included, by an amount nobody has measured yet. Start no long run or forge search on `ladder-field` until the corrected lists arrive. `tour-field`, `tour-field-2` and `tour-field-3` are not affected: their items and moves are the published ones, and only the spreads are guesses.
+
+The new Team S's ladder rating does not rest on that bot alone: against it 55-44 (its average rating 2217), against everyone else 36-6. A plain performance rating is about the same either way (2258 ± 36 and 2264 ± 78, without the correction for the ladder's rise).
