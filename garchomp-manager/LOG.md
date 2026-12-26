@@ -250,3 +250,14 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Later than planned:** 649 of 3,000 positions at 22:35; result near midnight.
 - **Second check, rule first (22:26):** how much win chance a one-second search gives away when it is split over six guesses at the hidden Pokemon. 0.3 points a turn or less in both halves closes "a better search"; 0.5 or more in either makes it the next candidate. No matches. Runs after the first.
 - **Nothing sent:** on track.
+
+## 2026-12-26 23:50: lever 3 closed by its check, no match played (builder's commit 08a7c56f8)
+- **Question:** does an average of several networks judge positions enough better than Salamence's own (r8) to be worth teaching to one network?
+- **Rule, written before:** a quarter less squared error than r8, and at least twice what lever 2's judge gains, on all games and on Salamence's games alone.
+- **Happened:** r8 with Metagross's network -16% [-20, -11]; with lever 2's judge added -18% [-22, -14]. On Salamence's games alone -14% and -16%. Lever 2's judge alone -11%. I reran the builder's script on the raw file (3,000 positions, 24,000 games) and got the same numbers.
+- **Decision: closed.** Better, but not enough. No match was played, so it isn't a third failed lever.
+- **The surprise holds:** r8 is typically 14.8 points [14.0, 15.6] off on how strong games end. The part shared by both engines' games is 14.0 [13.1, 15.0] by my own script. Better judges are not closed.
+- **Claim corrected:** "misses about half of what decides an opening" is too strong. r8 explains 64% of the differences between openings and misses 36%; over all positions it explains 84%.
+- **What it does not show:** that the 14.8 can be learned. r8 was already taught by searched games. Salamence's 300,000 new ones took 0.0045 to 0.005 off its loss, and its wide network 0.007 to 0.010. On our positions lever 2's judge takes off 0.0054 and the three together 0.0093 (my script). Different positions, so only a rough comparison.
+- **Asked of the builder:** score Salamence's newer networks on the same positions if they can be had; for the preview check, choose with one set of games and score with another; a good result of the one-second check must repeat on new positions before any match.
+- **Next:** one second against four, about 01:05. Then what a search repairs, and the preview.
