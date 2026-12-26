@@ -11,9 +11,10 @@ class Block(nn.Module):
         return x + F.dropout(s.f2(F.relu(s.f1(s.n2(x)))), drop, s.training)
 class Big(nn.Module):
     """Tokens: a side's six (the one out first), then the other's six, then a field token for each side. Read from one side's eyes: `mine` is
-    told apart from `theirs` by the place only; the value is half the difference of the two readings' scores, so the sides are treated alike."""
-    def __init__(s, d=96, layers=2, heads=4, drop=.1):
-        super().__init__(); e = lambda n, m: nn.Embedding(n, m, padding_idx=0); s.d, s.drop = d, drop
+    told apart from `theirs` by the place only; the value is half the difference of the two readings' scores, so the sides are treated alike.
+    With `one`, only side 0's reading, at half the cost; the sides being alike is then learnt from positions turned round."""
+    def __init__(s, d=96, layers=2, heads=4, drop=.1, one=0):
+        super().__init__(); s.one = one; e = lambda n, m: nn.Embedding(n, m, padding_idx=0); s.d, s.drop = d, drop
         s.mon, s.act, s.fld = e(V_MON, d), e(V_ACT, d), e(V_FLD, d); s.num = nn.Linear(8, d); s.place = nn.Parameter(torch.randn(6, d) * .05)
         s.bl = nn.ModuleList([Block(d, heads) for _ in range(layers)]); s.n = nn.LayerNorm(d)
         s.v1, s.v2 = nn.Linear(3 * d, d), nn.Linear(d, 1); s.q = nn.Linear(3 * d, d); s.mv, s.mb = nn.Embedding(2000, d), nn.Embedding(2000, 1); s.sw, s.sb = nn.Linear(d, d), nn.Linear(d, 1)
@@ -27,7 +28,11 @@ class Big(nn.Module):
         # both readings at once: side 0's eyes, then side 1's
         x = torch.cat([torch.cat([t[:, i] + mine, t[:, 1 - i] + foe, f[:, i:i + 1] + p[4], f[:, 1 - i:2 - i] + p[5]], 1) for i in (0, 1)], 0)
         x = F.dropout(x, s.drop, s.training)
+        if s.one: x = x[:b]
         for l in s.bl: x = l(x, s.drop)
+        if s.one:
+            x = s.n(x); a = (x[:, :12] * up.view(b, 12, 1).float()).sum(1) / 6; g = torch.cat([x[:, 0], x[:, 6], a], -1)
+            return s.v2(F.relu(s.v1(g)))[:, 0], torch.stack([s.q(g), s.q(torch.cat([x[:, 6], x[:, 0], a], -1))], 1), x[:, :12].view(b, 2, 6, -1)
         x = s.n(x); w = torch.cat([up, up.flip(1)], 0).view(2 * b, 12, 1).float(); g = torch.cat([x[:, 0], x[:, 6], (x[:, :12] * w).sum(1) / 6], -1)
         v = s.v2(F.relu(s.v1(g)))[:, 0]; q = s.q(g); m = x[:, 0:6]
         return (v[:b] - v[b:]) / 2, torch.stack([q[:b], q[b:]], 1), torch.stack([m[:b], m[b:]], 1)
@@ -36,7 +41,7 @@ class Big(nn.Module):
         z = (s.sw(m) * q[:, :, None]).sum(-1) + s.sb(m)[..., 0]; return torch.where(kind >= 2000, z.gather(2, j), a).masked_fill(kind == 65535, -1e9)
     def dump(s, path, heads):
         """All weights as little-endian f32, behind the shape; matrices by output row."""
-        l = lambda m: [m.weight, m.bias]; w = [torch.tensor([7777., s.d, len(s.bl), heads]), s.mon.weight, s.act.weight, s.fld.weight, *l(s.num), s.place]
+        l = lambda m: [m.weight, m.bias]; w = [torch.tensor([7777., s.d, len(s.bl) + 100 * s.one, heads]), s.mon.weight, s.act.weight, s.fld.weight, *l(s.num), s.place]
         for b in s.bl: w += [*l(b.n1), *l(b.n2), *l(b.qkv), *l(b.o), *l(b.f1), *l(b.f2)]
         for m in (s.n, s.v1, s.v2, s.q, s.sw, s.sb, ): w += l(m)
         np.concatenate([x.detach().numpy().astype('<f4').ravel() for x in w + [s.mv.weight, s.mb.weight]]).tofile(path)
@@ -46,9 +51,9 @@ def losses(net, r, flip, lam):
     return F.binary_cross_entropy_with_logits(p, y), pol, F.binary_cross_entropy_with_logits(p, z)
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('out'); a.add_argument('epochs', type=float); a.add_argument('files', nargs='+'); a.add_argument('--init')
-    for k, v in dict(lam=.3, lr=1.5e-3, hold=20000, bs=1024, drop=.1, wd=1e-2, threads=4, dim=96, layers=2, heads=4).items(): a.add_argument('--' + k, type=type(v), default=v)
+    for k, v in dict(lam=.3, lr=1.5e-3, hold=20000, bs=1024, drop=.1, wd=1e-2, threads=4, dim=96, layers=2, heads=4, one=0).items(): a.add_argument('--' + k, type=type(v), default=v)
     a = a.parse_args(); torch.set_num_threads(a.threads); torch.manual_seed(1); rng = np.random.default_rng(1); D = [np.memmap(f, REC, 'r', shape=(os.path.getsize(f) // REC.itemsize,)) for f in a.files]
-    test, D[-1] = np.array(D[-1][-a.hold:]), D[-1][:-a.hold]; n = sum(map(len, D)); off = np.cumsum([0] + [len(d) for d in D]); net = Big(a.dim, a.layers, a.heads, a.drop)
+    test, D[-1] = np.array(D[-1][-a.hold:]), D[-1][:-a.hold]; n = sum(map(len, D)); off = np.cumsum([0] + [len(d) for d in D]); net = Big(a.dim, a.layers, a.heads, a.drop, a.one)
     if a.init: net.load_state_dict(torch.load(a.init))
     opt = torch.optim.AdamW(net.parameters(), a.lr, weight_decay=a.wd); steps = int(a.epochs * n / a.bs); sch = torch.optim.lr_scheduler.OneCycleLR(opt, a.lr, total_steps=steps + 1, pct_start=.05, final_div_factor=50); t0 = time.time(); m = []
     def check(tag):

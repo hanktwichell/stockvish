@@ -5,7 +5,8 @@ use crate::feat::*;
 const T: usize = 14; const DM: usize = 256; const HM: usize = 128;
 /// A matrix in panels of sixteen outputs (padded), each panel by input; with its bias.
 struct Mat { i: usize, o: usize, w: Vec<f32>, b: Vec<f32> }
-pub struct Big { d: usize, heads: usize, mon: Vec<f32>, act: Vec<f32>, fld: Vec<f32>, num: Mat, place: Vec<f32>, layers: Vec<Layer>, n: Norm, v1: Mat, v2: Mat, q: Mat, sw: Mat, sb: Mat }
+pub struct Big { /// Readings of a position: from both sides' eyes, or side 0's only.
+    reads: usize, d: usize, heads: usize, mon: Vec<f32>, act: Vec<f32>, fld: Vec<f32>, num: Mat, place: Vec<f32>, layers: Vec<Layer>, n: Norm, v1: Mat, v2: Mat, q: Mat, sw: Mat, sb: Mat }
 struct Layer { n1: Norm, n2: Norm, qkv: Mat, o: Mat, f1: Mat, f2: Mat }
 struct Norm { a: Vec<f32>, b: Vec<f32> }
 /// Reads weights one after another.
@@ -73,15 +74,15 @@ struct Room { x: Vec<f32>, y: Vec<f32>, z: Vec<f32>, h: Vec<f32> }
 thread_local! { static ROOM: std::cell::RefCell<Room> = std::cell::RefCell::new(Room { x: vec![0.0; 2 * T * DM], y: vec![0.0; 2 * T * DM], z: vec![0.0; 2 * T * 3 * DM], h: vec![0.0; 2 * T * 2 * DM] }) }
 impl Big {
     pub fn read(r: &mut Reader) -> Big {
-        let h = r.take(4); let (d, layers, heads) = (h[1] as usize, h[2] as usize, h[3] as usize); assert!(d % 16 == 0 && d <= DM && d % heads == 0 && d / heads <= HM, "a size this code takes");
-        Big { d, heads, mon: r.take(V_MON * d), act: r.take(V_ACT * d), fld: r.take(V_FLD * d), num: r.mat(8, d), place: r.take(6 * d), layers: (0..layers).map(|_| Layer { n1: r.norm(d), n2: r.norm(d), qkv: r.mat(d, 3 * d), o: r.mat(d, d), f1: r.mat(d, 2 * d), f2: r.mat(2 * d, d) }).collect(),
+        let h = r.take(4); let (d, layers, heads) = (h[1] as usize, h[2] as usize % 100, h[3] as usize); let reads = if h[2] >= 100.0 { 1 } else { 2 }; assert!(d % 16 == 0 && d <= DM && d % heads == 0 && d / heads <= HM, "a size this code takes");
+        Big { reads, d, heads, mon: r.take(V_MON * d), act: r.take(V_ACT * d), fld: r.take(V_FLD * d), num: r.mat(8, d), place: r.take(6 * d), layers: (0..layers).map(|_| Layer { n1: r.norm(d), n2: r.norm(d), qkv: r.mat(d, 3 * d), o: r.mat(d, d), f1: r.mat(d, 2 * d), f2: r.mat(2 * d, d) }).collect(),
             n: r.norm(d), v1: r.mat(3 * d, d), v2: r.mat(d, 1), q: r.mat(3 * d, d), sw: r.mat(d, d), sb: r.mat(d, 1) }
     }
     pub fn width(&self) -> usize { self.d }
     /// The value's score before the sigmoid; `q`: a vector for each side; `sw`: for each side and place a vector and a figure of its own.
     pub fn look(&self, f: &Feat, q: &mut [f32], sw: &mut [f32]) -> f32 { ROOM.with(|r| self.see(f, q, sw, &mut r.borrow_mut())) }
     fn see(&self, f: &Feat, q: &mut [f32], sw: &mut [f32], room: &mut Room) -> f32 {
-        let d = self.d; let n = 2 * T; let Room { x, y, z, h } = room; let (x, y) = (&mut x[..n * d], &mut y[..n * d]); x.fill(0.0);
+        let d = self.d; let n = self.reads * T; let Room { x, y, z, h } = room; let (x, y) = (&mut x[..2 * T * d], &mut y[..n * d]); x.fill(0.0);
         // side 0's reading: its six, the other's six, the two fields; then side 1's, from the same vectors
         for s in 0..2 {
             for i in 0..6 {
@@ -91,7 +92,7 @@ impl Big {
             }
             let t = &mut x[(12 + s) * d..][..d]; for &k in &f.fld[s] { if k == 0 { break } add(t, &self.fld[k as usize * d..][..d]) }
         }
-        let (a, b) = x.split_at_mut(T * d); b[..6 * d].copy_from_slice(&a[6 * d..12 * d]); b[6 * d..12 * d].copy_from_slice(&a[..6 * d]); b[12 * d..13 * d].copy_from_slice(&a[13 * d..]); b[13 * d..].copy_from_slice(&a[12 * d..13 * d]);
+        if self.reads == 2 { let (a, b) = x.split_at_mut(T * d); b[..6 * d].copy_from_slice(&a[6 * d..12 * d]); b[6 * d..12 * d].copy_from_slice(&a[..6 * d]); b[12 * d..13 * d].copy_from_slice(&a[13 * d..]); b[13 * d..].copy_from_slice(&a[12 * d..13 * d]) } let x = &mut x[..n * d];
         for (t, v) in x.chunks_exact_mut(d).enumerate() { let p = match t % T { 0 => 0, 1..=5 => 1, 6 => 2, 7..=11 => 3, 12 => 4, _ => 5 }; add(v, &self.place[p * d..][..d]) }
         for l in &self.layers {
             l.n1.go(y, x, d); l.qkv.go(z, y, d, n); self.attend(z, y); let o = &mut h[..n * d]; l.o.go(o, y, d, n); add(x, o);
@@ -99,17 +100,18 @@ impl Big {
         }
         self.n.go(y, x, d); let mut v = [0f32; 2]; let mut g = [0f32; 3 * DM]; let mut u = [0f32; DM]; let mut one = [0f32; 16];
         for s in 0..2 {
-            let t = &y[s * T * d..][..T * d]; g[..d].copy_from_slice(&t[..d]); g[d..2 * d].copy_from_slice(&t[6 * d..7 * d]); let m = &mut g[2 * d..3 * d]; m.fill(0.0);
-            for i in 0..12 { let k = if i < 6 { s } else { 1 - s }; if f.num[k][i % 6][0] > 0.0 { add(m, &t[i * d..][..d]) } } for a in m { *a /= 6.0 }
+            // with one reading side 1's own are the second six
+            let (t, own) = if self.reads == 2 { (&y[s * T * d..][..T * d], 0) } else { (&y[..T * d], 6 * s) }; g[..d].copy_from_slice(&t[own * d..][..d]); g[d..2 * d].copy_from_slice(&t[(6 - own) * d..][..d]); let m = &mut g[2 * d..3 * d]; m.fill(0.0);
+            for i in 0..12 { let k = if self.reads == 1 { i / 6 } else if i < 6 { s } else { 1 - s }; if f.num[k][i % 6][0] > 0.0 { add(m, &t[i * d..][..d]) } } for a in m { *a /= 6.0 }
             self.v1.go(&mut u, &g, 3 * d, 1); relu(&mut u[..d]); self.v2.go(&mut one, &u, d, 1); v[s] = one[0]; self.q.go(&mut q[s * d..][..d], &g, 3 * d, 1);
-            for i in 0..6 { let o = &mut sw[(6 * s + i) * (d + 1)..][..d + 1]; self.sw.go(&mut o[..d], &t[i * d..], d, 1); self.sb.go(&mut one, &t[i * d..], d, 1); o[d] = one[0] }
+            for i in 0..6 { let o = &mut sw[(6 * s + i) * (d + 1)..][..d + 1]; self.sw.go(&mut o[..d], &t[(own + i) * d..], d, 1); self.sb.go(&mut one, &t[(own + i) * d..], d, 1); o[d] = one[0] }
         }
-        (v[0] - v[1]) / 2.0
+        if self.reads == 1 { v[0] } else { (v[0] - v[1]) / 2.0 }
     }
     /// `z`: queries, keys and values by token; the answers into `y`.
     fn attend(&self, z: &[f32], y: &mut [f32]) {
         let d = self.d; let k = d / self.heads; let kp = k.div_ceil(16) * 16; let scale = 1.0 / (k as f32).sqrt(); let mut keys = [0f32; HM * 16]; let mut vals = [0f32; HM * T]; let mut out = [0f32; T * HM];
-        for s in 0..2 { let z = &z[s * T * 3 * d..][..T * 3 * d]; for h in 0..self.heads {
+        for s in 0..self.reads { let z = &z[s * T * 3 * d..][..T * 3 * d]; for h in 0..self.heads {
             for t in 0..T { let r = &z[t * 3 * d..][..3 * d]; for (j, a) in r[d + h * k..][..k].iter().enumerate() { keys[j * 16 + t] = a * scale } for (j, a) in r[2 * d + h * k..][..k].iter().enumerate() { vals[(j / 16 * T + t) * 16 + j % 16] = *a } }
             let mut w = [0f32; T * 16]; kernel(&mut w, 16, &z[h * k..], 3 * d, T, &keys[..k * 16], k); for r in w.chunks_exact_mut(16) { softmax(r) }
             out[..T * kp].fill(0.0); kernel(&mut out, kp, &w, 16, T, &vals[..kp * T], T); for t in 0..T { y[(s * T + t) * d + h * k..][..k].copy_from_slice(&out[t * kp..][..k]) }
