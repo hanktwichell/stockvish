@@ -214,3 +214,15 @@ Unfinished, in order of promise:
 4. Machine check: B replaying SEED=dev3 with build 20d7d371f (C had 44.8% there, B's tip build 51.7%).
 
 To resume: read this log and metagross/docs/FINAL_TEST.md (still says MS=2000 and default settings; update it for likeliest-move play before any final test), set up matches with versus/setup.sh as in match/README, merge the branches above after review. Each swarm thread pushed its own branch with a README of its results.
+
+Last reports from the swarm at the stop (each branch has a README with the resume command; PARTIAL means stopped early):
+- A (7z6rdd e844b64b4): Tyranitar open SEED=dev2 **64.0% [59.6, 68.4]**; pooled with SEED=dev 62.9% [59.8, 65.9] over 800 games. Reference Salamence against Tyranitar closed PARTIAL 56.8% for Salamence after 95 pairs.
+- B (b3jpu7 28023184a): old build 20d7d371f on SEED=dev3 PARTIAL 48.3% after 174 pairs; neither a machine nor a build effect is shown (+3.4 [-3.0, +9.9] to C, -3.7 [-10.9, +3.5] to the tip build).
+- C (p3r4ym 793e4fc1a): Salamence closed SEED=dev4 PARTIAL 52.3% [45.5, 59.1] after 111 pairs.
+- D (if9aw3 b5ccc85f2): Salamence open SEED=dev5 PARTIAL 48.1% after 129 pairs; with dev4, 47.4% over 329 pairs.
+- E (2fpr8b b9d74f45c): Dragonite closed SEED=dev3 PARTIAL 61.8% after 131 pairs; three seeds 58.1% [55.4, 60.8] over 531 pairs.
+- F (nv7yqt ae8c0be07): ladder memory against Tyranitar at full time, memory arm PARTIAL **66.3% [62.3, 70.3]** after 233 pairs; base arm never played, so no paired figure at full time. Files in /mnt/project-files/metagross/f-memory-full-t18-mem/.
+- Gap thread (e3vplr 3b4203b73): no way of spending extra steps gains 3 points; write-up panel/gap/README.md part 3.
+- Exploiter (9w83p1 150381b61): pmix=0.15 against Salamence 47.9% ± 2.4 (1,200), exploiter 54.7%; sure=0.6 exploiter 54.3%, against Salamence PARTIAL. Both sit half way between the default and floor=1 on both scales.
+- Responder against Salamence (azj29w 0db1d170a): 47.5% ± 3.1 (600, seed 62 only); it predicts 30% of Salamence's choices. No gain.
+- 6-layer network (not in git; /mnt/project-files/metagross/nets-deep6, state-deep6, deep6-notes): PARTIAL at 36,900 steps, 51.3% ± 2.8 at network 30.
