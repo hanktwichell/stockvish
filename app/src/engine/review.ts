@@ -31,6 +31,8 @@ export interface ReviewTurn {
   grade?: Grade;
   /** Why this turn wasn't graded. */
   skipped?: string;
+  /** What the engine compared, best first, when asked to keep it. */
+  plays?: Play[];
 }
 /** Review with the Engine project's simulator: `ms` of search per turn. */
 export interface RustReview { engine: RustEngine; ms: number }
@@ -48,10 +50,16 @@ export interface ReviewResult {
   ms: number;
   /** Which search ranked the turns. */
   engine?: 'ts' | 'rust';
+  /** The turns that look like they gave up the most, worst first: where a guided review (guided.ts) looks again. */
+  key: number[];
 }
+/** Only some turns, keeping every play compared on them. */
+export interface ReviewOnly { turns: number[]; top: number }
+/** How many turns a guided review looks at again: more than it shows, as some won't hold up. */
+const KEY_TURNS = 5;
 
 export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory, quality: Quality,
-  onProgress?: (msg: string, frac: number) => void, maxTurns = Infinity, rust?: RustReview): Promise<ReviewResult> {
+  onProgress?: (msg: string, frac: number) => void, maxTurns = Infinity, rust?: RustReview, only?: ReviewOnly): Promise<ReviewResult> {
   const t0 = Date.now();
   const sets = inferReplaySets(r, factory);
   const sheets = r.sets[1 - side] ? 'open' : 'closed';
@@ -59,7 +67,8 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
   const counts = noGrades(), limits = rust ? RUST_LIMITS : TS_LIMITS;
   let credit = 0;
   for (let t = 1; t <= Math.min(r.turns.length, maxTurns); t++) {
-    onProgress?.(`Reviewing turn ${t} of ${r.turns.length}`, (t - 1) / r.turns.length);
+    if (only && !only.turns.includes(t)) continue;
+    onProgress?.(only ? `Looking longer at turn ${t}` : `Reviewing turn ${t} of ${r.turns.length}`, only ? turns.length / only.turns.length : (t - 1) / r.turns.length);
     const snap = r.turns[t - 1];
     const played = snap.actions[side];
     const actors = snap.sides[side].mons.filter(m => m.slot !== null && !m.fainted && !m.commanding).length;
@@ -80,13 +89,15 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
         plays = ranked.map(x => ({ ...x, human: 100 * (human[x.labels.join(' / ')] || 0) }));
         mine = (plays as (Play & { rank: number })[]).find(x => matchesPlayed(x.labels));
       } else {
-        const res = await bestMove(board, quality, undefined, gradable ? { top: 3, include: matchesPlayed } : { top: 3 });
+        const res = await bestMove(board, quality, undefined, gradable ? { top: only?.top || 3, include: matchesPlayed } : { top: only?.top || 3 });
         best = res.best[0];
         mine = res.included?.[0];
         plays = mine?.rank === 0 ? [mine, ...res.best.slice(1)] : res.best;
+        if (only && mine && !plays.includes(mine)) plays = [...plays.filter(p => p.labels.join() !== mine!.labels.join()), mine];
       }
       entry.engine = best.labels;
       entry.engineScore = best.score;
+      if (only) entry.plays = plays;
       if (forced) { entry.skipped = "Encore hit before a Pokémon moved and changed its move, so its choice isn't in the log."; continue; }
       if (!gradable) { entry.skipped = "A Pokémon didn't get to act (fainted first, flinched, asleep...), so its choice isn't in the log."; continue; }
       if (!mine) { entry.skipped = rust ? "Stockvish Dragonite couldn't be asked about this play (an effect it doesn't model, or an older build of it)." : "The engine couldn't reproduce this play (an effect or forme it doesn't model)."; continue; }
@@ -111,8 +122,10 @@ export async function reviewGame(r: ReplayData, side: 0 | 1, factory: SetFactory
   }
   const graded = turns.filter(t => t.grade);
   const accuracy = graded.length ? Math.round(credit / graded.length * 100) : null;
+  const key = turns.filter(t => t.grade === 'miss' || t.grade === 'mistake' || t.grade === 'blunder')
+    .sort((a, b) => (b.regret || 0) - (a.regret || 0)).slice(0, KEY_TURNS).map(t => t.turn);
   const won = r.winner ? r.winner === r.players[side] : null;
-  return { player: r.players[side], side, turns, accuracy, credit, counts, won, ms: Date.now() - t0, engine: rust ? 'rust' : 'ts' };
+  return { player: r.players[side], side, turns, accuracy, credit, counts, won, ms: Date.now() - t0, engine: rust ? 'rust' : 'ts', key };
 }
 
 /** How likely a person is to make each play, by its labels; nothing where the engine build can't say. */

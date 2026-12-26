@@ -61,6 +61,10 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Correcting a misread turn** in place, with the later turns worked out again ([DESIGN.md](DESIGN.md#correcting-a-turn)).
 - **Stat points off a watched match:** hits and turn orders read off the screens narrow down both teams' points, for the page to show and the bar to use ([DESIGN.md](DESIGN.md#hits-and-turn-orders-off-the-screen)).
 - **How a watched game ended:** who won, when and with how many left, the last turn's marks, and the score over several games. Where the video doesn't tell, the page asks ([DESIGN.md](DESIGN.md#how-a-game-ended)).
+- **Why this lead:** the preview's lead against each of their likely ones, its weak spot, what does better there, and which parts of it matter ([DESIGN.md](DESIGN.md#why-this-lead)). First part of the coach for tournament players.
+- **Guided review:** your costliest turns, one at a time: choose, then see what was better and why. The turns come back as **Your puzzles** ([DESIGN.md](DESIGN.md#guided-review)).
+- **Coach tab:** what to do next, an opening book for your team against recent top cuts, your puzzles, and the habits your reviews keep finding ([DESIGN.md](DESIGN.md#the-coach-tab)).
+- **Reviews use your own team** when you've pasted it, so they no longer recommend moves you don't run.
 
 - **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
 - **Fair play:** a tab that compares a player's choices with what strong people and engines do in the same positions, and says how unusual they are. With it, how accurate the best tournament players are, and what a match gives away about stat points ([DESIGN.md](DESIGN.md#fair-play), [BENCHMARKS.md](BENCHMARKS.md#fair-play)).
