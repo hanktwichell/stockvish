@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:26:37.499Z",
+ "updated": "2026-12-26T20:27:06.733Z",
  "versions": [
   {
    "version": "1.0",
@@ -386,50 +386,29 @@
       "keep": 8
      }
     ],
-    "round": 2,
+    "round": 3,
     "active": [
-     "Team A (run5 built-02)|cautious",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|cautious",
      "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
      "Charizard sun: Mega Charizard-Y + Mega Metagross|lookahead",
+     "Team A (run5 built-02)|cautious",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|cautious",
      "Mega Salamence + Kingambit + Arcanine-Hisui|greedy",
+     "Team A (run5 built-02)|lookahead",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|greedy",
-     "Team A (run5 built-02)|lookahead",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
+     "Team A (run5 built-02)|greedy",
+     "Recommended S (ladder Snow)|cautious",
      "Team A-Volcarona (run6 built-04)|greedy",
      "Team A-Volcarona (run6 built-04)|cautious",
-     "Team A (run5 built-02)|greedy",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
-     "Team A (run5 built-02)|erratic",
-     "Team A-Volcarona (run6 built-04)|lookahead",
-     "Recommended S (ladder Snow)|cautious",
      "Mega Salamence + Kingambit + Arcanine-Hisui|lookahead",
-     "Team A-Volcarona (run6 built-04)|erratic",
-     "Torkoal sun: Mega Delphox + Mega Staraptor|greedy",
-     "Mega Floette Goodstuff (Kingambit)|cautious",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
      "Recommended S (ladder Snow)|greedy",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|erratic",
-     "Torkoal sun: Mega Delphox + Mega Staraptor|cautious",
-     "Recommended S (ladder Snow)|lookahead",
-     "Recommended S (ladder Snow)|erratic",
-     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|cautious",
-     "Team B (run3 built-02)|cautious",
-     "Team B (run3 built-02)|lookahead",
-     "Team B (run3 built-02)|erratic",
-     "Torkoal sun: Mega Delphox + Mega Staraptor|lookahead",
-     "Dual weather: Mega Charizard-Y + Pelipper + Archaludon|greedy",
-     "Mega Floette Goodstuff (Kingambit)|lookahead",
-     "Team B (run3 built-02)|greedy",
-     "Mega Tyranitar Sand|lookahead",
+     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
+     "Team A-Volcarona (run6 built-04)|erratic",
      "Mega Tyranitar Sand|greedy",
-     "Rain: Mega Golisopod + Mega Raichu-X + Archaludon|cautious",
-     "Mega Froslass + Mega Staraptor (MetaVGC Arena 6)|cautious",
-     "Mega Floette + Mega Garchomp-Z (Dragapult)|lookahead",
-     "Mega Raichu-Y + Mega Salamence Offense|lookahead",
-     "Mega Floette Goodstuff (Kingambit)|greedy"
+     "Team A-Volcarona (run6 built-04)|lookahead"
     ]
    },
    "duel": {
@@ -1244,6 +1223,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734800479",
+   "date": "2026-12-26T20:24:48.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "tyranitar-1.10",
+   "arm": "ace2",
+   "bot": "StockvishTyranitar",
+   "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
+   "teamId": null,
+   "rating": 1974,
+   "ratingAfter": 1943,
+   "oppRating": 1770,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Sneasler",
+    "Salamence",
+    "Kingambit",
+    "Primarina",
+    "Archaludon"
+   ],
+   "oppBrought": [
+    "Primarina",
+    "Salamence",
+    "Sneasler",
+    "Archaludon"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734800479",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734800479.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734800479.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734800332",
    "date": "2026-12-26T20:24:19.000Z",
