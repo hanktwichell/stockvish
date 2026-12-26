@@ -186,3 +186,18 @@ predict far better than a rule-of-thumb player's (300 mirror games at 150 ms wer
 held-out run; the wiring into `src/main.rs` (keep a `Record` per game, call `belief::observe` in the `oppdid` handler with the
 position of the last `go`, and `belief::worlds_after` in `guesses`); a match. Until that is done `choices` stays 0 and the
 engine's answers are unchanged.
+
+---
+
+# Reading sets from choices, on Metagross's own games (Dec 26, 2026): no gain, dropped
+
+480 closed-sheet games of Metagross against itself (n122, `belief=1:blind=0.3:steps=300`, dev teams, seed 20261227, book without them),
+9,318 decisions, 12,060 choices read with the same network. Scored on the tuning half (14,160 Pokémon with a hidden set, 50 teams), against `choices=0`:
+
+| | chance on the true set (item, ability, moves) | log loss of the set |
+|---|---|---|
+| `choices=0.5` | +0.0005 [-0.0000, +0.0010] | -0.0025 [-0.0046, -0.0006] |
+| `choices=1` | +0.0004 [-0.0004, +0.0013] | -0.0022 [-0.0067, +0.0019] |
+
+True item 0.668 in all three; an unseen move 0.760, 0.761, 0.761. Even for a player the network knows best, choices say next to nothing
+about the set, so it is not wired into the engine and no match was played. The held-out half was not used.

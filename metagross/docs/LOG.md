@@ -244,3 +244,6 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - Abilities told, replayed on new pairs (SEED=cts2, 1,200 games): 48.8% [46.3, 51.2]. The loss of the first run is not confirmed, and there is no gain: abilities are not where the points are.
 - Honest chances (`sharpen=1`) against the default: **49.6% [46.9, 52.3]** (1,200). No gain; the default stays.
 - Next: reading items and moves from the opponent's choices (`choices=T`), measured on Metagross's own games before any wiring.
+- **Reading sets from choices: no gain, dropped.** On 480 of Metagross's own games the chance on the true set moves by +0.0005 [-0.0000, +0.0010] at best (`results/belief/README.md`).
+- With Hank's yes the Commander patch and the fixed build (54f7c92e6) were posted to the integrator on PR 3, 19:27 UTC. Not proposed as stronger; full time and open sheets not played.
+- Next: how the guesses are used. Sixteen guessed worlds a move against six, and beliefs without `blind` against with it (400 steps, 1,200 games each), running.

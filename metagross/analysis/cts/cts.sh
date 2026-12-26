@@ -19,3 +19,6 @@ run backs_belief cts "$B" "$B" backs
 run sp_belief cts "$B" "$B" sp
 # honest chances (sharpen=1) against the default (sharpen=2, the belief says more than it knows)
 MG_BELIEF=sharpen=1 run honest_belief cts "$B" "$B" ""
+# how the guesses are used: sixteen guessed worlds a move against the default six; beliefs without the blind opponent against with it
+run worlds16 cts "$B:worlds=16" "$B" ""
+run noblind cts "belief=1:$F" "$B" ""
