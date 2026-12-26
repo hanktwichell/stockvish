@@ -1,0 +1,197 @@
+|t:|1798308376
+|gametype|doubles
+|player|p1|Opponent|102|1624
+|player|p2|Stockvishy|266|1644
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798308385
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Golisopod|Golisopod, L50, F|182/182
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798308390
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p2a: Basculegion|Flip Turn|p1b: Gholdengo
+|-damage|p1b: Gholdengo|59/100
+|
+|t:|1798308393
+|switch|p2a: Golisopod|Golisopod, L50, F|182/182|[from] Flip Turn
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Gholdengo|Shadow Ball|p2a: Golisopod
+|-damage|p2a: Golisopod|95/182
+|-damage|p1b: Gholdengo|50/100g|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798308398
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|move|p2b: Pelipper|Hurricane|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|88/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Pelipper|156/166|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798308402
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Gholdengo|75/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|switch|p2b: Archaludon|Archaludon, L50, F|196/196
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798308407
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1b: Gholdengo|Shadow Ball|p2b: Archaludon
+|-damage|p2b: Archaludon|21/196
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-damage|p1b: Gholdengo|65/100|[from] item: Life Orb
+|move|p2b: Archaludon|Snarl|p1b: Gholdengo|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1a: Sinistcha|70/100
+|-damage|p1b: Gholdengo|44/100
+|-unboost|p1a: Sinistcha|spa|1
+|-unboost|p1b: Gholdengo|spa|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sinistcha|64/100|[from] Sandstorm
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798308413
+|switch|p2b: Pelipper|Pelipper, L50, F|156/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1b: Gholdengo|Make It Rain|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-resisted|p2b: Pelipper|1
+|-damage|p2a: Golisopod|0 fnt
+|-damage|p2b: Pelipper|26/166
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Golisopod
+|-damage|p1b: Gholdengo|34/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798308415
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798308421
+|switch|p1a: Tyranitar|Tyranitar, L50, M|88/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p2a: Basculegion|Last Respects|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p2b: Pelipper|Hurricane|p1a: Tyranitar
+|-resisted|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|77/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|183/195|[from] Sandstorm
+|-damage|p2b: Pelipper|16/166|[from] Sandstorm
+|upkeep
+|
+|t:|1798308423
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Pelipper|atk|1
+|turn|7
+|
+|t:|1798308426
+|switch|p2a: Archaludon|Archaludon, L50, F|21/196
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Tyranitar|Knock Off|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|-enditem|p2a: Archaludon|Assault Vest|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2a: Archaludon
+|move|p2b: Pelipper|Hurricane|p1a: Tyranitar|[miss]
+|-miss|p2b: Pelipper|p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Staraptor|94/100|[from] Sandstorm
+|-damage|p2b: Pelipper|6/166|[from] Sandstorm
+|upkeep
+|
+|t:|1798308426
+|switch|p2a: Basculegion|Basculegion, L50, M|183/195
+|turn|8
+|
+|t:|1798308428
+|move|p2b: Pelipper|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Pelipper
+|move|p1b: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|30/195
+|-damage|p1b: Staraptor|67/100|[from] Recoil
+|move|p1a: Tyranitar|Knock Off|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-enditem|p2a: Basculegion|Choice Band|[from] move: Knock Off|[of] p1a: Tyranitar
+|faint|p2a: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Staraptor|61/100|[from] Sandstorm
+|-damage|p2b: Pelipper|0 fnt|[from] Sandstorm
+|faint|p2b: Pelipper
+|
+|win|Opponent
