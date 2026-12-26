@@ -1,0 +1,132 @@
+|t:|1798293929
+|gametype|doubles
+|player|p1|Stockvishy|266|1758
+|player|p2|Opponent|102|1896
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798293949
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|157/157
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798293972
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|86/100
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Floette|Dazzling Gleam|p1b: Rillaboom|[spread] p1a,p1b
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|15/157
+|-damage|p1b: Rillaboom|140/207
+|move|p1b: Rillaboom|Wood Hammer|p2a: Floette
+|-damage|p2a: Floette|6/100
+|-damage|p1b: Rillaboom|86/207|[from] Recoil
+|
+|-heal|p1a: Sneasler|24/157|[from] Grassy Terrain
+|-heal|p2a: Floette|12/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|92/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|98/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798293988
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2b: Rillaboom|Grassy Glide|p1a: Salamence
+|-resisted|p1a: Salamence|2
+|-damage|p1a: Salamence|159/172
+|move|p1b: Rillaboom|Grassy Glide|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-heal|p2b: Rillaboom|98/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|110/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798293989
+|switch|p2a: Volcarona|Volcarona, L50, F|100/100
+|turn|3
+|
+|t:|1798294012
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Volcarona|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Volcarona|28/100
+|-damage|p2b: Rillaboom|40/100
+|move|p2a: Volcarona|Heat Wave|p1b: Heatran|[spread] p1a
+|-start|p1b: Heatran|ability: Flash Fire
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|126/172
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|130/198
+|
+|-heal|p2a: Volcarona|34/100|[from] Grassy Terrain
+|-heal|p2a: Volcarona|40/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|46/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|142/198|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798294016
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Heatran|Heat Wave|p2a: Volcarona|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Volcarona|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Volcarona
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Heatran|154/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798294017
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798294019
+|move|p1a: Salamence|Hyper Voice|p2a: Basculegion
+|-damage|p2a: Basculegion|40/100
+|move|p2a: Basculegion|Last Respects|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p1b: Heatran|Heat Wave|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Stockvishy

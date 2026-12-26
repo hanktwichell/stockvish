@@ -1,0 +1,205 @@
+|t:|1798308617
+|gametype|doubles
+|player|p1|Stockvishy|266|1605
+|player|p2|Opponent|169|1528
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Latias, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798308625
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Annihilape|Annihilape, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798308627
+|switch|p2a: Latias|Latias, L50, F|100/100
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|182/207
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|cant|p1b: Rillaboom|flinch
+|
+|-heal|p1b: Rillaboom|194/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798308632
+|move|p2a: Latias|Protect|p2a: Latias
+|-singleturn|p2a: Latias|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Dragonite
+|-resisted|p1a: Dragonite|2
+|-damage|p1a: Dragonite|162/168
+|move|p1a: Dragonite|Dragon Pulse|p2a: Latias
+|-activate|p2a: Latias|move: Protect
+|move|p1b: Rillaboom|U-turn|p2a: Latias
+|-activate|p2a: Latias|move: Protect
+|
+|-heal|p1b: Rillaboom|206/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798308637
+|move|p2b: Rillaboom|Grassy Glide|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|172/207
+|move|p1a: Dragonite|Dragon Pulse|p2a: Latias
+|-supereffective|p2a: Latias|1
+|-damage|p2a: Latias|16/100
+|-enditem|p2a: Latias|Sitrus Berry|[eat]
+|-heal|p2a: Latias|41/100|[from] item: Sitrus Berry
+|move|p1b: Rillaboom|Wood Hammer|p2a: Latias
+|-resisted|p2a: Latias|1
+|-damage|p2a: Latias|0 fnt
+|faint|p2a: Latias
+|-damage|p1b: Rillaboom|147/207|[from] Recoil
+|
+|-heal|p1b: Rillaboom|159/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798308640
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|turn|4
+|
+|t:|1798308645
+|move|p2a: Raichu|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|145/207
+|move|p1a: Dragonite|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Raichu|59/100
+|-damage|p2b: Rillaboom|61/100
+|cant|p1b: Rillaboom|flinch
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|71/207
+|-damage|p2b: Rillaboom|50/100g|[from] Recoil
+|
+|-heal|p1b: Rillaboom|83/207|[from] Grassy Terrain
+|-heal|p2a: Raichu|65/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|56/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798308653
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Rillaboom|Grassy Glide|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|11/207
+|-damage|p2b: Rillaboom|44/100|[from] Recoil
+|
+|-heal|p1b: Rillaboom|23/207|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|50/100g|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798308654
+|switch|p2a: Annihilape|Annihilape, L50, F|100/100
+|turn|6
+|
+|t:|1798308659
+|move|p1a: Dragonite|Heat Wave|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Annihilape|79/100
+|-damage|p2b: Rillaboom|9/100
+|move|p1b: Rillaboom|U-turn|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|t:|1798308662
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210|[from] U-turn
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p2a: Annihilape|85/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798308664
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-heal|p2a: Annihilape|91/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798308667
+|move|p1a: Dragonite|Dragon Pulse|p2a: Annihilape
+|-damage|p2a: Annihilape|59/100
+|move|p1b: Basculegion|Liquidation|p2a: Annihilape
+|-damage|p2a: Annihilape|19/100
+|-unboost|p2a: Annihilape|def|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|move|p2a: Annihilape|Rage Fist|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|-heal|p2a: Annihilape|25/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798308670
+|switch|p1a: Rillaboom|Rillaboom, L50, M|23/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|9
+|
+|t:|1798308673
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-heal|p2a: Annihilape|31/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|37/100|[from] item: Leftovers
+|-heal|p1a: Rillaboom|35/207|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798308675
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Annihilape|Protect||[still]
+|-fail|p2a: Annihilape
+|move|p1b: Basculegion|Last Respects|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|win|Stockvishy

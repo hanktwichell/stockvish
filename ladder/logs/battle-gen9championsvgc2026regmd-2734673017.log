@@ -1,0 +1,111 @@
+|t:|1798293996
+|gametype|doubles
+|player|p1|Stockvishy|266|1758
+|player|p2|Opponent|102|1740
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798294005
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|1
+|
+|t:|1798294011
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2b: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Basculegion|55/100
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|move|p2a: Basculegion|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2a: Basculegion|29/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798294014
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|turn|2
+|
+|t:|1798294016
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Whimsicott|Encore||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Encore|[of] p1b: Whimsicott
+|move|p1a: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Whimsicott|move: Protect
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798294019
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|turn|3
+|
+|t:|1798294023
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|move|p2b: Whimsicott|Encore|p1a: Regidrago
+|-start|p1a: Regidrago|Encore
+|move|p1b: Whimsicott|Moonblast|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1a: Regidrago|Dragon Energy|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|-damage|p1a: Regidrago|223/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798294024
+|switch|p2a: Basculegion|Basculegion, L50, M|29/100
+|turn|4
+|
+|t:|1798294027
+|move|p1b: Whimsicott|Tailwind||[still]
+|-fail|p1b: Whimsicott
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Regidrago|196/277|[from] item: Life Orb
+|
+|win|Stockvishy

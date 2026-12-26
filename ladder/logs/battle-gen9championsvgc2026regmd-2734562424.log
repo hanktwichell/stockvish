@@ -1,0 +1,155 @@
+|t:|1798265045
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2213
+|player|p2|Opponent|170|2204
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Registeel, L50|
+|teampreview|4
+|
+|t:|1798265057
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|1
+|
+|t:|1798265060
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|42/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Regidrago|103/277
+|-damage|p1b: Kingambit|177/207
+|move|p1a: Regidrago|Dragon Energy|p2b: Metagross|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Metagross|86/100
+|faint|p2a: Regidrago
+|move|p2b: Metagross|Iron Head|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|134/207
+|
+|upkeep
+|
+|t:|1798265061
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798265064
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Metagross|atk|1
+|move|p2b: Metagross|Iron Head|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|104/207
+|move|p2a: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|30/207
+|-damage|p2a: Basculegion|89/100|[from] Recoil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-crit|p2b: Metagross
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|upkeep
+|
+|t:|1798265064
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|3
+|
+|t:|1798265067
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|turn|4
+|
+|t:|1798265069
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Indeedee|Helping Hand|p2: Basculegion|[notarget]
+|-fail|p2b: Indeedee
+|move|p1a: Staraptor|Protect||[still]
+|-fail|p1a: Staraptor
+|
+|upkeep
+|turn|5
+|
+|t:|1798265071
+|switch|p1b: Kingambit|Kingambit, L50, F|30/207
+|move|p2b: Indeedee|Helping Hand|p2: Basculegion|[notarget]
+|-fail|p2b: Indeedee
+|move|p1a: Staraptor|Protect||[still]
+|-fail|p1a: Staraptor
+|
+|upkeep
+|turn|6
+|
+|t:|1798265073
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Indeedee|Helping Hand|p2: Basculegion|[notarget]
+|-fail|p2b: Indeedee
+|move|p1a: Staraptor|Protect||[still]
+|-fail|p1a: Staraptor
+|
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798265075
+|move|p2b: Indeedee|Helping Hand|p2: Basculegion|[notarget]
+|-fail|p2b: Indeedee
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Basculegion|Liquidation|p2b: Indeedee
+|-damage|p2b: Indeedee|50/100g
+|-enditem|p2b: Indeedee|Red Card|[of] p1b: Basculegion
+|drag|p1b: Regidrago|Regidrago, L50|103/277
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|8
+|
+|t:|1798265077
+|switch|p1a: Kingambit|Kingambit, L50, F|30/207
+|move|p2b: Indeedee|Helping Hand|p2: Basculegion|[notarget]
+|-fail|p2b: Indeedee
+|move|p1b: Regidrago|Draco Meteor|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Indeedee
+|
+|win|StockvishDragonite

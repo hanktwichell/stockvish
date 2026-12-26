@@ -1,0 +1,279 @@
+|t:|1798267883
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2311
+|player|p2|Opponent|170|2111
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Charizard, L50, M|
+|teampreview|4
+|
+|t:|1798267905
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798267908
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Regidrago|Dragon Pulse|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|69/100
+|move|p2b: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|69/192
+|move|p1b: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798267908
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798267911
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Staraptor|[spread] 
+|-activate|p1b: Staraptor|move: Protect
+|-immune|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798267914
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2a: Charizard|Heat Wave|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798267916
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|4
+|
+|t:|1798267919
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Ceruledge|58/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|102/178|[from] item: Sitrus Berry
+|faint|p1a: Regidrago
+|move|p2a: Charizard|Heat Wave|p1b: Ceruledge
+|-start|p1b: Ceruledge|ability: Flash Fire
+|move|p1b: Ceruledge|Bitter Blade|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|31/100
+|-heal|p1b: Ceruledge|161/178|[from] drain|[of] p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798267919
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|5
+|
+|t:|1798267922
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Charizard|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|5/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798267924
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Whimsicott|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|move|p1b: Ceruledge|Protect||[still]
+|-fail|p1b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798267927
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|31/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Whimsicott|Encore|p1a: Ninetales
+|-start|p1a: Ninetales|Encore
+|move|p1a: Ninetales|Protect||[still]
+|-fail|p1a: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798267928
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Ceruledge|Protect||[still]
+|-fail|p1b: Ceruledge
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Charizard|Scorching Sands|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|63/178
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1b: Ceruledge|Encore
+|upkeep
+|turn|9
+|
+|t:|1798267931
+|move|p1a: Ninetales|Protect||[still]
+|-fail|p1a: Ninetales
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Whimsicott|Encore||[still]
+|-fail|p2b: Whimsicott
+|move|p2a: Charizard|Weather Ball|p1a: Ceruledge
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1b: Ninetales|Encore
+|upkeep
+|turn|10
+|
+|t:|1798267933
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Whimsicott|Encore|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|move|p2a: Charizard|Weather Ball|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798267935
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Whimsicott|Encore|p1a: Ninetales
+|-start|p1a: Ninetales|Encore
+|move|p1a: Ninetales|Protect||[still]
+|-fail|p1a: Ninetales
+|move|p2a: Charizard|Weather Ball|p1b: Ceruledge
+|-immune|p1b: Ceruledge|[from] ability: Flash Fire
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|12
+|
+|t:|1798267937
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Charizard|Scorching Sands|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-end|p1a: Ninetales|Encore
+|upkeep
+|turn|13
+|
+|t:|1798267940
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Whimsicott|Encore||[still]
+|-fail|p2b: Whimsicott
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1a: Ninetales|Blizzard|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|upkeep
+|
+|t:|1798267941
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|14
+|
+|t:|1798267943
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Regidrago|Earth Power|p1a: Ninetales
+|-damage|p1a: Ninetales|99/149
+|move|p2a: Charizard|Heat Wave|p1a: Ninetales|[spread] p1a
+|-activate|p1b: Ceruledge|move: Protect
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|upkeep
+|turn|15
+|
+|t:|1798267945
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Regidrago
+|-damage|p2b: Regidrago|75/100
+|move|p2b: Regidrago|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|win|Opponent

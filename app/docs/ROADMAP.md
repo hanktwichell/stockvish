@@ -59,24 +59,28 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Watching a match with an eval bar:** a YouTube video or stream, a video file or a shared window, read turn by turn, with the bar, both sides' best plays and a graph. The game's messages give stat changes, used-up items and what closed sheets hide. Open sheets are read off current broadcasts; closed ones are guessed ([DESIGN.md](DESIGN.md#watching-a-match)).
 - **Turning points of a watched match:** the turns that moved the bar most, why, and every play of both sides marked Brilliant to Blunder ([DESIGN.md](DESIGN.md#the-story-of-a-match)).
 - **Correcting a misread turn** in place, with the later turns worked out again ([DESIGN.md](DESIGN.md#correcting-a-turn)).
+- **Stat points off a watched match:** hits and turn orders read off the screens narrow down both teams' points, for the page to show and the bar to use ([DESIGN.md](DESIGN.md#hits-and-turn-orders-off-the-screen)).
 - **How a watched game ended:** who won, when and with how many left, the last turn's marks, and the score over several games. Where the video doesn't tell, the page asks ([DESIGN.md](DESIGN.md#how-a-game-ended)).
+- **Why this lead:** the preview's lead against each of their likely ones, its weak spot, what does better there, and which parts of it matter ([DESIGN.md](DESIGN.md#why-this-lead)). First part of the coach for tournament players.
+- **Guided review:** your costliest turns, one at a time: choose, then see what was better and why. The turns come back as **Your puzzles** ([DESIGN.md](DESIGN.md#guided-review)).
+- **Coach tab:** what to do next, an opening book for your team against the teams the next major should bring, your puzzles, and the habits your reviews keep finding ([DESIGN.md](DESIGN.md#the-coach-tab)).
+- **Reviews use your own team** when you've pasted it, so they no longer recommend moves you don't run.
 
 - **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
 - **Fair play:** a tab that compares a player's choices with what strong people and engines do in the same positions, and says how unusual they are. With it, how accurate the best tournament players are, and what a match gives away about stat points ([DESIGN.md](DESIGN.md#fair-play), [BENCHMARKS.md](BENCHMARKS.md#fair-play)).
-- **The opponent's stat points over a best-of-three:** worked out from saved replays and from hits and turn orders added on the board, shown as ranges, and used by the engines for the rest of the set ([DESIGN.md](DESIGN.md#their-stat-points)).
+- **The opponent's stat points over a best-of-three:** worked out from saved replays and from hits and turn orders added on the board, shown as ranges, and up to three likely spreads of each Pokémon for the engines to play with for the rest of the set ([DESIGN.md](DESIGN.md#their-stat-points)).
 - **A whole best-of-three from one link:** any of its games, or the match room, brings all of them, to switch between and to save to the notes together ([DESIGN.md](DESIGN.md), "Replay import").
 
 ## Next up
 
 0. **Their stat points, next steps.**
-   - Give the engine two or three likely spreads instead of one, as the fair play check does, and measure whether its moves get better.
-   - Read the hits off a watched match, so the bar learns the points too.
+   - Ask the Engine project to read `spreads` in its own worker, and the desktop app to pass them to its native engine. Until then the desktop app's best moves use the usual points.
 
 0. **Fair play, next steps.**
    - People known to have had help. The followers it learned from are simulated.
    - More strong bots written by others: nine were tested, and only one plays clearly better than people do.
    - Closed sheets: the guessed sets make honest people look engine-like too often.
-   - Refit it when Dragonite or its model of human play changes: `scripts/fairplay/`.
+   - Refit it when Dragonite or its model of human play changes: `scripts/fairplay/`. Then also let its second look vary the opponent's stat points, which the engine doesn't get yet.
    - Somebody who only lets an engine stop their worst blunders (1 turn in 12) rarely shows, even after 20 matches. More matches a player, or a judge closer to the truth, might help.
    - A curve for the score with the longer upper tail it really has, so that "1 in N" fits high scores too.
    - Scarlet/Violet would need a stronger judge: the built-in search hardly tells people from engines.
@@ -88,7 +92,13 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Rate teams nobody has played yet: join the matchup ratings with the finder's simulated games, and check on later majors whether both together say more than either.
    - Battle logs of large online tournaments, if enough players' replays are public.
 
+0. **The coach, next steps.**
+   - Use what a best-of-three has shown of their stat points in **Why this lead** too.
+   - A guided review straight from a watched match.
+
 0. **Watching a match, next steps.**
+   - Read more of the hits: 50% count now, two on the same Pokémon included. The biggest group left out is attacks whose target isn't clear.
+   - Take what was learned along to the Battle Assistant with **Open this turn on the board**.
    - Check it on real streams that play, not only stills: how many messages are caught, where the left side's ability banner is, other overlays, cameras over the game, phone recordings.
    - Team sheets in other broadcasts' styles (NAIC and Worlds 2026 look different), and in other languages.
    - Put in a turn the page missed. A misread turn can be corrected or taken out, but not added.

@@ -1,9 +1,11 @@
 //! Team preview: the 90 × 90 game (which four, which two lead) on the network's value of the position right after the
 //! leads come in, then the lines that matter again with real searches.
+use crate::habit::Habit;
 use crate::net::*;
 use crate::past::Past;
 use crate::search::*;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+use vgc::clock::Instant;
 use vgc::rng::{Rng, Xoshiro};
 use vgc::sim::{choice::TeamChoice, Ctx};
 use vgc::state::*;
@@ -45,8 +47,8 @@ pub fn learn(a: &[Vec<TeamChoice>; 2], cells: &[(usize, usize, f64, f64)], kern:
 }
 
 /// Solves the preview for `me` over weighted worlds. `subset`: only this many random options a side (self-play).
-/// `past`: what earlier games say of them and of our plans against them.
-pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>) -> Picked {
+/// `past`: what earlier games say of them and of our plans against them. `habit`: what people on the ladder pick.
+pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>, habit: Option<&Habit>) -> Picked {
     let t0 = Instant::now();
     let mut r = Xoshiro::new(seed);
     let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
@@ -61,7 +63,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
     // `m`: win chance of side 0 as known so far. `g` is the game played on it: an opponent met before partly does what it
     // did then (a shift of each of our options' values), and our options carry their earlier results.
     let raw = g.m.clone(); let mut m = raw.clone();
-    let trust = past.map_or(0.0, |x| x.trust()); let bonus = past.map_or(vec![], |x| x.ours(&a[me]));
+    let trust = past.map_or(0.0, |x| x.trust(p.pgames, p.pmost)).max(if habit.is_some() { p.wont } else { 0.0 }); let bonus = past.map_or(vec![], |x| x.ours(&a[me]));
     let sign = if me == 0 { 1.0 } else { -1.0 };
     // what a strong player would do without being exact, from the game as it stands
     let loose = |g: &Game, m: &[f32]| -> (Vec<f32>, Vec<f32>) {
@@ -69,16 +71,22 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
         let mut q = u; softmax(&mut q);
         let guess = (0..q.len()).map(|j| 0.4 * g.mix[1 - me][j] + 0.5 * q[j] + 0.1 / q.len() as f32).collect(); (q, guess)
     };
+    let mut v = solve(&mut g, 600);
+    // what they will pick: people's habits given this game, or else that strong player; then what they did before
+    let wont: Option<Vec<f32>> = habit.map(|h| {
+        let foe = 1 - me; let vs = |w: &dyn Fn(usize) -> f32| -> Vec<f32> { (0..n[foe]).map(|q| if me == 0 { 1.0 - (0..n[0]).map(|i| w(i) * raw[i * k + q]).sum::<f32>() } else { (0..k).map(|j| w(j) * raw[q * k + j]).sum::<f32>() }).collect() };
+        let (x, y) = (vs(&|i| g.mix[me][i]), vs(&|_| 1.0 / n[me] as f32)); h.odds(&worlds[0].1, foe, &a[foe], &g.mix[foe], [&x, &y])
+    });
+    let expect = |g: &Game, m: &[f32]| -> Vec<f32> { let b = wont.clone().unwrap_or_else(|| loose(g, m).1); match past.filter(|x| x.n > 0.0) { Some(x) => x.theirs(&a[1 - me], &b, p.pgames), None => b } };
     let play = |g: &mut Game, m: &[f32], iters: usize| -> f32 {
+        let h = if trust > 0.0 { expect(g, m) } else { vec![] };
         g.m.copy_from_slice(m);
         if trust > 0.0 {
-            let h = past.unwrap().theirs(&a[1 - me], &loose(g, m).1);
             for x in 0..n[me] { let at = |y: usize| if me == 0 { x * k + y } else { y * k + x }; let u: f32 = h.iter().enumerate().map(|(y, h)| h * m[at(y)]).sum(); for y in 0..h.len() { g.m[at(y)] = (1.0 - trust) * m[at(y)] + trust * u } }
         }
         if !bonus.is_empty() { for i in 0..n[0] { for j in 0..k { g.m[i * k + j] += sign * bonus[if me == 0 { i } else { j }] } } }
         solve(g, iters)
     };
-    let mut v = solve(&mut g, 600);
     if trust > 0.0 || bonus.iter().any(|x| *x != 0.0) { v = play(&mut g, &m, 600) }
     let mut refined = 0;
     if time > Duration::from_millis(0) {
@@ -88,7 +96,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
             // the cell with the most weight per visit; half of the time off one side's mix
             let e = r.random(4);
             let mut seen = [g.mix[0].clone(), g.mix[1].clone()];
-            if trust > 0.0 { let h = past.unwrap().theirs(&a[1 - me], &loose(&g, &m).1); for (x, h) in seen[1 - me].iter_mut().zip(h) { *x = (1.0 - trust) * *x + trust * h } }
+            if trust > 0.0 { let h = expect(&g, &m); for (x, h) in seen[1 - me].iter_mut().zip(h) { *x = (1.0 - trust) * *x + trust * h } }
             let wx = |i: usize| if e == 0 { 0.3 * seen[0][i] + 0.7 * near(&g, 0, i) } else { seen[0][i] };
             let wy = |j: usize| if e == 1 { 0.3 * seen[1][j] + 0.7 * near(&g, 1, j) } else { seen[1][j] };
             let (x, y): (Vec<f32>, Vec<f32>) = ((0..n[0]).map(wx).collect(), (0..k).map(wy).collect());
@@ -109,8 +117,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
         }
         v = if refined > 0 { play(&mut g, &m, 600) } else { v };
     }
-    let (q, mut guess) = loose(&g, &m);
-    if let Some(x) = past.filter(|x| x.n > 0.0) { guess = x.theirs(&a[1 - me], &guess) }
+    let (q, guess) = (loose(&g, &m).0, expect(&g, &m));
     let guess = a[1 - me].iter().copied().zip(guess).collect();
     // answer an opponent who is partly inexact rather than exactly at the game's solution
     if p.plean > 0.0 {

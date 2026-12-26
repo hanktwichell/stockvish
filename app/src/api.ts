@@ -12,11 +12,13 @@ import { speedTiers } from './engine/speed.ts';
 import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { quickPreview } from './engine/quick-preview.ts';
+import { leadCoach } from './engine/lead-coach.ts';
 import { boardReport } from './engine/report.ts';
 import { battleLines, loadReplaySource, logOf, MATCH_LINK, parseReplay } from './data/replay.ts';
 import { findMatch, firstGame, gameHead, NOT_PUBLIC, splitSources } from './data/match.ts';
-import { inferReplaySets } from './engine/replay-board.ts';
+import { inferReplaySets, withOwnTeam } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
+import { guidedReview } from './engine/guided.ts';
 import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
 import { checkFairPlay, fairStudy, measured } from './engine/fairplay.ts';
@@ -36,6 +38,8 @@ let rustProvider: (() => Promise<RustEngine | null>) | null = null;
 export function provideRust(fn: () => Promise<RustEngine | null>) { rustProvider = fn; }
 /** Team preview: how many quick games for this thinking time, as a multiple of quick-preview.ts's rounds (2,350). */
 const previewScale = (ms: any) => Math.max(0.5, (Number(ms) || 1800) / 1800);
+/** lead-coach.ts: how many quick games, as a multiple of about 10,000. */
+const COACH_SCALE: Record<string, number> = { fast: 1, normal: 2, deep: 4 };
 const RUST_MS: Record<string, number> = { fast: 1500, normal: 4000, deep: 10000 };
 /** The review's Rust engine when the request asks for it (body.engine === 'rust'), else undefined. */
 async function rustFor(body: any, formatId: string): Promise<RustReview | undefined> {
@@ -239,9 +243,9 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     return send(200, { team: sets, summaries: sets.map(s => setSummary(s, f.dex)), paste: exportTeam(sets) });
   }
   if (method === 'POST' && p === '/api/match-points') {
-    // Best of three on open sheets: what the games so far (logs, or hits and orders told by hand) say about the opponent's stat points.
+    // Best of three on open sheets: what the games so far (logs, or hits and orders told by hand or watched) say about the opponent's stat points, or both sides'.
     const { matchPoints } = await import('./engine/match-points.ts');
-    return send(200, matchPoints(await factoryFor(body.format), body.mine || [], body.opp || [], body.games || []));
+    return send(200, matchPoints(await factoryFor(body.format), body.mine || [], body.opp || [], body.games || [], !!body.both));
   }
   if (method === 'POST' && p === '/api/speed-tiers') {
     // Speed tiers: both teams and the metagame's most-used Pokémon (calcs only, quick).
@@ -286,6 +290,10 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     // body.seen: your logged games against them (opp-history.ts), which count too; body.last: your last pick, to judge beside the new ones. Null when those games can't play one of the teams.
     return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: previewScale(body.ms), seen: body.seen, last: body.last }));
   }
+  if (method === 'POST' && p === '/api/lead-coach') {
+    // Why the preview recommends body.pick ({lead, back}), or what any other pick does: the same body as /api/quick-preview.
+    return send(200, await leadCoach(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.pick, body.policy, { scale: COACH_SCALE[body.quality], seen: body.seen }));
+  }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;
     // body.policy: the Engine's human-play model for both sides ({self, opp}: its `policy` answers),
@@ -328,7 +336,16 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
         const { replay, factory } = await loadReplay(String(body.source || ''));
     const side = body.side === 1 ? 1 : 0;
     const rust = await rustFor(body, replay.formatId);
-    const job = startJob('review', prog => reviewGame(replay, side, factory, body.quality || 'fast', prog, Infinity, rust));
+    const job = startJob('review', prog => reviewGame(withOwnTeam(replay, side, body.myTeam), side, factory, body.quality || 'fast', prog, Infinity, rust));
+    return send(200, { id: job.id });
+  }
+  if (method === 'POST' && p === '/api/jobs/guided-review') {
+    // The turns to play again before seeing the answer: the review's body, and its `key` as `turns`.
+    const { replay, factory } = await loadReplay(String(body.source || ''));
+    const rust = await rustFor(body, replay.formatId);
+    const turns = (Array.isArray(body.turns) ? body.turns : []).map(Number).filter((t: number) => t >= 1 && t <= replay.turns.length).slice(0, 5);
+    const side = body.side === 1 ? 1 : 0;
+    const job = startJob('guided-review', prog => guidedReview(withOwnTeam(replay, side, body.myTeam), side, factory, body.quality || 'fast', turns, prog, rust));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && p === '/api/jobs/player-review') {

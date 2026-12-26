@@ -1,0 +1,196 @@
+|t:|1798307295
+|gametype|doubles
+|player|p1|Stockvishy|266|1676
+|player|p2|Opponent|102|1869
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798307317
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Garchomp|Garchomp, L50, F|185/185
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798307344
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|switch|p2a: Swampert|Swampert, L50, F|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p1a: Charizard|Heat Wave|p2a: Swampert|[spread] p2a,p2b
+|-resisted|p2a: Swampert|1
+|-damage|p2a: Swampert|64/100
+|-damage|p2b: Staraptor|10/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798307360
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Swampert|Wave Crash|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|-damage|p2a: Swampert|37/100|[from] Recoil
+|move|p1b: Garchomp|Dragon Claw|p2a: Swampert
+|-damage|p2a: Swampert|11/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798307362
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|turn|3
+|
+|t:|1798307372
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|move|p2b: Staraptor|Brave Bird|p1a: Farigiraf
+|-damage|p1a: Farigiraf|116/224
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|move|p2a: Swampert|Earthquake|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Archaludon|1
+|-damage|p1a: Farigiraf|19/224
+|-damage|p1b: Archaludon|53/197
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|75/224|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|65/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798307373
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|4
+|
+|t:|1798307378
+|switch|p1a: Garchomp|Garchomp, L50, F|185/185
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p2b: Archaludon|Draco Meteor|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Archaludon|77/197|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798307383
+|move|p1b: Archaludon|Dragon Pulse|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|38/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Draco Meteor|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|-unboost|p2b: Archaludon|spa|2
+|faint|p1b: Archaludon
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798307384
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|75/224
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|6
+|
+|t:|1798307386
+|move|p1b: Farigiraf|Psychic|p2a: Pelipper
+|-damage|p2a: Pelipper|53/100
+|move|p2a: Pelipper|Weather Ball|p1a: Garchomp
+|-damage|p1a: Garchomp|73/185
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Farigiraf
+|-damage|p1b: Farigiraf|32/224
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|1/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798307388
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|move|p2a: Pelipper|Weather Ball|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798307390
+|move|p1b: Farigiraf|Helping Hand|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p1a: Garchomp|Dragon Claw|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798307393
+|move|p1b: Farigiraf|Helping Hand|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Pelipper|Protect||[still]
+|-fail|p2a: Pelipper
+|move|p1a: Garchomp|Rock Slide|p2a: Pelipper
+|-supereffective|p2a: Pelipper|1
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|
+|win|Stockvishy

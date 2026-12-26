@@ -1,0 +1,207 @@
+|t:|1798285667
+|gametype|doubles
+|player|p1|Opponent|102|1939
+|player|p2|Stockvishy|266|1953
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|player|p1|
+|player|p1|Opponent|102|
+|
+|t:|1798285679
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798285681
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|128/150
+|cant|p2a: Ninetales|flinch
+|move|p1b: Heatran|Earth Power|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798285683
+|move|p2a: Ninetales|Encore|p1a: Sneasler
+|-start|p1a: Sneasler|Encore
+|move|p1a: Sneasler|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p1a: Sneasler
+|move|p2b: Glimmora|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|35/100
+|move|p1b: Heatran|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798285685
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|26/100
+|move|p2b: Glimmora|Power Gem|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798285687
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Heatran|atk|1
+|move|p2a: Ninetales|Encore|p1b: Heatran
+|-start|p1b: Heatran|Encore
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p1a: Basculegion|Wave Crash|p2a: Ninetales
+|-damage|p2a: Ninetales|48/150
+|-damage|p1a: Basculegion|13/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798285690
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Ninetales
+|-damage|p2a: Ninetales|20/150
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Heatran|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|none
+|upkeep
+|
+|t:|1798285690
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|6
+|
+|t:|1798285692
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|168/207
+|-damage|p2b: Staraptor|49/189
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798285694
+|switch|p2b: Glimmora|Glimmora, L50, F|1/160
+|switch|p1b: Heatran|Heatran, L50, M|35/100
+|turn|7
+|
+|t:|1798285696
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Salamence|Hyper Voice|p2b: Glimmora|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|126/207
+|
+|upkeep
+|turn|8
+|
+|t:|1798285699
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|20/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Salamence|Hyper Voice|p2b: Ninetales|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|87/207
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798285699
+|switch|p2b: Glimmora|Glimmora, L50, F|1/160
+|turn|9
+|
+|t:|1798285701
+|move|p2a: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Glimmora|1
+|-damage|p2a: Kingambit|46/207
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798285703
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

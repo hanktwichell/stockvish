@@ -1,0 +1,219 @@
+|t:|1798294508
+|gametype|doubles
+|player|p1|Stockvishy|266|1811
+|player|p2|Opponent|102|1692
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798294516
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|switch|p1b: Torkoal|Torkoal, L50, F|177/177
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|1
+|
+|t:|1798294518
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p2b: Excadrill|Rock Slide|p1b: Torkoal|[spread] p1a
+|-miss|p2b: Excadrill|p1b: Torkoal
+|-damage|p1a: Staraptor|163/189
+|move|p1a: Staraptor|Close Combat|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Tyranitar
+|move|p1b: Torkoal|Eruption|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|152/189|[from] Sandstorm
+|-damage|p1b: Torkoal|166/177|[from] Sandstorm
+|upkeep
+|
+|t:|1798294519
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|turn|2
+|
+|t:|1798294522
+|move|p1b: Torkoal|Protect|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Torkoal
+|-activate|p1b: Torkoal|move: Protect
+|move|p1a: Staraptor|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|51/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2a: Milotic|Scald|p1a: Staraptor
+|-damage|p1a: Staraptor|121/189
+|-status|p1a: Staraptor|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|110/189 brn|[from] Sandstorm
+|-damage|p2a: Milotic|46/100|[from] Sandstorm
+|-damage|p1b: Torkoal|155/177|[from] Sandstorm
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|70/100|[from] item: Sitrus Berry
+|-damage|p1a: Staraptor|99/189 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798294527
+|move|p2b: Excadrill|High Horsepower|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|51/177
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2a: Milotic|Scald|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|88/189 brn|[from] Sandstorm
+|-damage|p2a: Milotic|64/100|[from] Sandstorm
+|-damage|p1a: Staraptor|77/189 brn|[from] brn
+|upkeep
+|
+|t:|1798294529
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798294533
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Sneasler|Poison Jab|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p1a: Staraptor|Close Combat|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|146/155|[from] Sandstorm
+|-damage|p1a: Staraptor|66/189 brn|[from] Sandstorm
+|-damage|p2a: Milotic|58/100|[from] Sandstorm
+|-damage|p1a: Staraptor|55/189 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798294537
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|2/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Staraptor|Close Combat|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-damage|p1b: Sneasler|46/155
+|
+|-weather|none
+|-damage|p1a: Staraptor|44/189 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798294540
+|move|p2b: Excadrill|Protect||[still]
+|-fail|p2b: Excadrill
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Excadrill
+|move|p1a: Staraptor|Brave Bird|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-damage|p1a: Staraptor|33/189 brn|[from] brn
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798294542
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-boost|p1a: Staraptor|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|7
+|
+|t:|1798294545
+|move|p1b: Sneasler|Close Combat|p2b: Staraptor
+|-damage|p2b: Staraptor|47/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Staraptor|Brave Bird|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1a: Staraptor|31/189 brn|[from] Recoil
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1b: Sneasler
+|
+|-damage|p1a: Staraptor|20/189 brn|[from] brn
+|upkeep
+|
+|t:|1798294545
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|8
+|
+|t:|1798294548
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Staraptor|Close Combat|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-damage|p1a: Staraptor|9/189 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1798294551
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|
+|win|Stockvishy

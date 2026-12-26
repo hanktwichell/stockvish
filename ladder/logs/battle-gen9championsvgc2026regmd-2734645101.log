@@ -1,0 +1,166 @@
+|t:|1798287594
+|gametype|doubles
+|player|p1|Opponent|102|1697
+|player|p2|Stockvishy|266|1818
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798287602
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798287605
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sneasler|Gunk Shot|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|12/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798287607
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|2
+|
+|t:|1798287609
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Glimmora|Sludge Bomb|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798287614
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|3
+|
+|t:|1798287616
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|move|p1b: Whimsicott|Protect||[still]
+|-fail|p1b: Whimsicott
+|move|p1a: Garchomp|Earthquake|p2a: Ceruledge|[spread] p1b,p2a
+|-immune|p2b: Staraptor
+|-resisted|p1b: Whimsicott|1
+|-supereffective|p2a: Ceruledge|1
+|-damage|p1b: Whimsicott|81/100
+|-damage|p2a: Ceruledge|36/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|73/150|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|-heal|p2a: Ceruledge|129/150|[from] drain|[of] p1b: Whimsicott
+|faint|p1b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798287618
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798287621
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|23/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|134/189
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798287623
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Garchomp
+|-damage|p1a: Garchomp|78/100
+|-damage|p2a: Ceruledge|111/150|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|none
+|upkeep
+|
+|t:|1798287623
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|6
+|
+|t:|1798287625
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Glimmora|Earth Power|p1a: Garchomp
+|-damage|p1a: Garchomp|55/100
+|move|p1a: Garchomp|Earthquake|p2b: Staraptor|[spread] p2a
+|-immune|p2b: Staraptor
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|
+|upkeep
+|turn|7
+|
+|t:|1798287627
+|move|p2b: Staraptor|Brave Bird|p1a: Garchomp
+|-crit|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Staraptor|111/189|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|-damage|p2b: Staraptor|75/189|[from] Recoil
+|
+|win|Stockvishy

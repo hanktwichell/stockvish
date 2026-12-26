@@ -1,0 +1,142 @@
+|t:|1798294028
+|gametype|doubles
+|player|p1|Stockvishy|266|1809
+|player|p2|Opponent|102|1883
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798294037
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798294055
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Milotic|50/202
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|100/202|[from] item: Sitrus Berry
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|move|p1a: Milotic|Ice Beam|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|35/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798294076
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|move|p2a: Whimsicott|Moonblast|p1a: Milotic
+|-damage|p1a: Milotic|51/202
+|move|p2b: Regidrago|Dragon Energy|p1a: Milotic|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Milotic|0 fnt
+|-damage|p1b: Dragonite|51/168
+|faint|p1a: Milotic
+|-damage|p2b: Regidrago|25/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798294078
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798294092
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|86/155
+|-unboost|p1b: Sneasler|spa|1
+|move|p2b: Regidrago|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Regidrago|16/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798294092
+|switch|p1b: Dragonite|Dragonite, L50, M|51/168
+|turn|4
+|
+|t:|1798294101
+|switch|p2b: Metagross|Metagross, L50|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Whimsicott|Encore|p1a: Basculegion
+|-start|p1a: Basculegion|Encore
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798294105
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Metagross|Iron Head|p1b: Dragonite
+|-crit|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|upkeep
+|turn|6
+|
+|t:|1798294105
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Metagross|Psychic Fangs|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-end|p1a: Basculegion|Encore
+|upkeep
+|turn|7
+|
+|t:|1798294107
+|move|p2b: Metagross|Psychic Fangs|p1a: Basculegion
+|-damage|p1a: Basculegion|15/210
+|move|p1a: Basculegion|Last Respects|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|move|p2a: Indeedee|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

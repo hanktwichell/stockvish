@@ -1,0 +1,177 @@
+|t:|1798270619
+|gametype|doubles
+|player|p1|Stockvishy|266|1793
+|player|p2|Opponent|102|1687
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798270629
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798270632
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-damage|p2a: Archaludon|64/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798270635
+|move|p1b: Dragonite|Heat Wave|p2a: Archaludon|[spread] p2b
+|-miss|p1b: Dragonite|p2a: Archaludon
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|33/100
+|move|p1a: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|15/100
+|move|p2a: Archaludon|Aura Sphere|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|111/207
+|move|p2b: Kingambit|Iron Head|p1b: Dragonite
+|-damage|p1b: Dragonite|119/168
+|-damage|p2b: Kingambit|6/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798270637
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|move|p1b: Dragonite|Dragon Pulse|p2a: Archaludon
+|-damage|p2a: Archaludon|22/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Aura Sphere|p1a: Basculegion
+|-immune|p1a: Basculegion
+|
+|upkeep
+|turn|4
+|
+|t:|1798270640
+|move|p1b: Dragonite|Dragon Pulse|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p1a: Basculegion|Last Respects|p2b: Primarina
+|-damage|p2b: Primarina|65/100
+|move|p2b: Primarina|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|111/210
+|-unboost|p1a: Basculegion|spa|1
+|
+|-heal|p2b: Primarina|72/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798270640
+|switch|p2a: Kingambit|Kingambit, L50, F|6/100
+|turn|5
+|
+|t:|1798270644
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Primarina|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|18/210
+|
+|-heal|p2b: Primarina|78/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798270646
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Dragonite|Dragon Pulse|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Primarina|Moonblast|p1a: Sneasler
+|-damage|p1a: Sneasler|64/155
+|
+|-heal|p2b: Primarina|84/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798270646
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798270649
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|40/100
+|move|p2b: Primarina|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|-heal|p2b: Primarina|90/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798270651
+|switch|p1b: Kingambit|Kingambit, L50, M|111/207
+|turn|8
+|
+|t:|1798270653
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Primarina|Hyper Voice|p1b: Kingambit
+|-damage|p1b: Kingambit|30/207
+|
+|-heal|p2b: Primarina|97/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798270653
+|switch|p1a: Basculegion|Basculegion, L50, M|18/210
+|turn|9
+|
+|t:|1798270656
+|move|p1a: Basculegion|Last Respects|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|Stockvishy

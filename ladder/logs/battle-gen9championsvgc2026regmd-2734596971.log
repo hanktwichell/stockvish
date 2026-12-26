@@ -1,0 +1,164 @@
+|t:|1798274189
+|gametype|doubles
+|player|p1|Opponent|169|1822
+|player|p2|StockvishMetagross|265|1887
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rhyperior, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798274197
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798274200
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Sneasler|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1a: Regidrago|Dragon Energy|p2b: Staraptor|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798274203
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|116/189
+|move|p1a: Regidrago|Dragon Energy|p2a: Glimmora|[spread] p2a,p2b
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Glimmora|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798274203
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798274206
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|41/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|173/207
+|move|p1b: Primarina|Hyper Voice|p2a: Glimmora|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Kingambit|101/207
+|
+|upkeep
+|turn|4
+|
+|t:|1798274208
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798274211
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Golisopod|Sucker Punch|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p1b: Primarina|Moonblast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798274211
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|6
+|
+|t:|1798274214
+|move|p1a: Golisopod|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit
+|-damage|p2b: Kingambit|7/207
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|51/100
+|
+|-heal|p1b: Primarina|57/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798274216
+|switch|p1a: Regidrago|Regidrago, L50|41/100
+|-status|p1a: Regidrago|psn
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2b: Kingambit|Iron Head|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-heal|p1b: Primarina|63/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798274217
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|8
+|
+|t:|1798274219
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

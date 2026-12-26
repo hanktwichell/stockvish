@@ -1,0 +1,145 @@
+|t:|1798306529
+|gametype|doubles
+|player|p1|Opponent|169|1766
+|player|p2|Stockvishy|266|1654
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798306538
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798306540
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Sneasler|Rock Tomb|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|56/100
+|-unboost|p1a: Froslass|spe|1
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Indeedee|Psychic|p1a: Froslass
+|-damage|p1a: Froslass|32/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798306543
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p1a: Froslass|Blizzard|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Sneasler|62/155
+|-damage|p2b: Indeedee|104/177
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798306544
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|turn|3
+|
+|t:|1798306546
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2a: Sneasler|Rock Tomb|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798306546
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1798306549
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Sneasler|Close Combat|p1b: Regieleki
+|-damage|p1b: Regieleki|6/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1b: Regieleki|Electroweb|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Indeedee|59/177
+|-unboost|p2b: Indeedee|spe|1
+|faint|p2a: Sneasler
+|move|p1a: Primarina|Moonblast|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798306551
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|5
+|
+|t:|1798306554
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Regidrago|Earth Power|p1b: Regieleki
+|-activate|p1b: Regieleki|move: Protect
+|move|p1a: Primarina|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798306556
+|move|p1b: Regieleki|Thunderbolt|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|Opponent

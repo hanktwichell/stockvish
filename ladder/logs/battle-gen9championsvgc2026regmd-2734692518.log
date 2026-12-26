@@ -1,0 +1,201 @@
+|t:|1798297888
+|gametype|doubles
+|player|p1|Stockvishy|266|1653
+|player|p2|Opponent|102|1728
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798297897
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|1
+|
+|t:|1798297899
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Gholdengo|81/100
+|-damage|p2b: Staraptor|16/100
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798297901
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|77/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|123/187|[from] item: Sitrus Berry
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|move|p2a: Gholdengo|Shadow Ball|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-crit|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2a: Gholdengo|71/100|[from] item: Life Orb
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|
+|t:|1798297904
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798297907
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Salamence|Hyper Voice|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Gholdengo|55/100
+|-damage|p2b: Excadrill|72/100
+|move|p2b: Excadrill|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|19/207
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|upkeep
+|turn|4
+|
+|t:|1798297910
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Gholdengo|80/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|move|p1b: Kingambit|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1b: Kingambit
+|move|p1a: Salamence|Draco Meteor|p2b: Sinistcha
+|-damage|p2b: Sinistcha|34/100
+|-unboost|p1a: Salamence|spa|2
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798297911
+|switch|p2a: Excadrill|Excadrill, L50, F|72/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1798297913
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p2b: Sinistcha|Protect|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Sinistcha|[spread] 
+|-activate|p2a: Excadrill|move: Protect
+|-activate|p2b: Sinistcha|move: Protect
+|
+|-heal|p2a: Excadrill|78/100|[from] Grassy Terrain
+|-heal|p2b: Sinistcha|40/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798297915
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|24/100
+|-damage|p1b: Rillaboom|170/204|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|move|p1a: Salamence|Hyper Voice|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2a: Excadrill|66/100
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|move|p2a: Excadrill|Rock Slide|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|104/172
+|-damage|p1b: Rillaboom|131/204
+|
+|-heal|p2a: Excadrill|72/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|143/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798297917
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|
+|-heal|p1b: Rillaboom|155/204|[from] Grassy Terrain
+|-heal|p2a: Excadrill|78/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798297919
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|
+|-heal|p1b: Rillaboom|167/204|[from] Grassy Terrain
+|-heal|p2a: Excadrill|83/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798297921
+|move|p2a: Excadrill|Protect||[still]
+|-fail|p2a: Excadrill
+|move|p1a: Salamence|Hyper Voice|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|66/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|-damage|p1b: Rillaboom|126/204|[from] Recoil
+|
+|win|Stockvishy

@@ -1,0 +1,207 @@
+|t:|1798267850
+|gametype|doubles
+|player|p1|Opponent|1|1727
+|player|p2|StockvishMetagross|265|1825
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798267857
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798267859
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Annihilape|Drain Punch|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798267861
+|move|p1b: Kingambit|Sucker Punch|p2a: Salamence
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|11/172
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p2a: Salamence|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Farigiraf|62/100
+|-damage|p1b: Kingambit|70/100
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798267864
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|132/207
+|-damage|p1b: Kingambit|60/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798267866
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Kingambit|Brick Break|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Kingambit|112/207|[from] item: Life Orb
+|move|p2b: Annihilape|Drain Punch|p1a: Farigiraf
+|-damage|p1a: Farigiraf|19/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|44/100|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798267867
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|5
+|
+|t:|1798267869
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1b: Torkoal|Eruption|p2a: Kingambit|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Annihilape|move: Protect
+|move|p1a: Farigiraf|Psychic|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798267871
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1b: Torkoal|Eruption|p2a: Arcanine|[spread] p2a
+|-activate|p2b: Annihilape|move: Protect
+|-resisted|p2a: Arcanine|2
+|-damage|p2a: Arcanine|157/202
+|move|p1a: Farigiraf|Psychic|p2a: Arcanine
+|-damage|p2a: Arcanine|81/202
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798267873
+|move|p2a: Arcanine|Flare Blitz|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p2b: Annihilape|Drain Punch|p1b: Torkoal
+|-damage|p1b: Torkoal|57/100
+|move|p1b: Torkoal|Eruption|p2b: Annihilape|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|2
+|-damage|p2a: Arcanine|53/202
+|-damage|p2b: Annihilape|115/187
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798267873
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|8
+|
+|t:|1798267875
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p2a: Arcanine|Extreme Speed|p1a: Sneasler
+|-damage|p1a: Sneasler|56/100
+|move|p1a: Sneasler|Rock Slide|p2b: Annihilape|[spread] p2a
+|-activate|p2b: Annihilape|move: Protect
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p1b: Torkoal|Weather Ball|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798267876
+|switch|p2a: Kingambit|Kingambit, L50, F|112/207
+|turn|9
+|
+|t:|1798267877
+|move|p2a: Kingambit|Sucker Punch|p1b: Torkoal
+|-damage|p1b: Torkoal|18/100
+|-damage|p2a: Kingambit|92/207|[from] item: Life Orb
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Annihilape|Drain Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-heal|p2b: Annihilape|159/187|[from] drain|[of] p1a: Sneasler
+|faint|p1a: Sneasler
+|move|p1b: Torkoal|Weather Ball|p2b: Annihilape
+|-damage|p2b: Annihilape|27/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|73/187|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|
+|t:|1798267878
+|switch|p2a: Salamence|Salamence-Mega, L50, F|11/172
+|turn|10
+|
+|t:|1798267879
+|move|p2a: Salamence|Hyper Voice|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|win|StockvishMetagross

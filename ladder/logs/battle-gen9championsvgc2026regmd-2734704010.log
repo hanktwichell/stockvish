@@ -1,0 +1,226 @@
+|t:|1798300050
+|gametype|doubles
+|player|p1|Opponent|169|1867
+|player|p2|StockvishTyranitar|170|1980
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798300058
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798300060
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Pelipper
+|-damage|p1a: Pelipper|38/100
+|move|p1a: Pelipper|Hurricane|p2b: Dragonite
+|-damage|p2b: Dragonite|136/168
+|move|p2a: Kingambit|Iron Head|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|36/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798300063
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p1b: Grimmsnarl|Light Screen|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798300065
+|move|p1b: Grimmsnarl|Parting Shot|p2b: Dragonite
+|-unboost|p2b: Dragonite|atk|1
+|-unboost|p2b: Dragonite|spa|1
+|
+|t:|1798300065
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100|[from] Parting Shot
+|move|p2a: Sneasler|Dire Claw|p1b: Golisopod
+|-damage|p1b: Golisopod|69/100
+|-status|p1b: Golisopod|psn
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1a: Pelipper
+|-damage|p1a: Pelipper|10/100
+|move|p1a: Pelipper|Hurricane|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Golisopod|57/100 psn|[from] psn
+|upkeep
+|
+|t:|1798300068
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798300070
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Basculegion|Liquidation|p1b: Golisopod
+|-damage|p1b: Golisopod|21/100 psn
+|-unboost|p1b: Golisopod|def|1
+|move|p1b: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|140/210
+|-heal|p1b: Golisopod|41/100 psn|[from] drain|[of] p2a: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Golisopod|29/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798300072
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Golisopod|Leech Life|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Golisopod|17/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798300075
+|move|p2b: Kingambit|Sucker Punch|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p2a: Basculegion|Last Respects|p1a: Archaludon
+|-damage|p1a: Archaludon|65/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798300076
+|switch|p2a: Dragonite|Dragonite-Mega, L50, F|136/168
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|36/100
+|turn|7
+|
+|t:|1798300078
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Dragonite
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2a: Dragonite|spa|1
+|
+|t:|1798300079
+|switch|p1b: Pelipper|Pelipper, L50, M|10/100|[from] Parting Shot
+|move|p2a: Dragonite|Dragon Pulse|p1a: Archaludon
+|-damage|p1a: Archaludon|51/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Kingambit|Iron Head|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Aura Sphere|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|17/207
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798300079
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|36/100
+|turn|8
+|
+|t:|1798300081
+|move|p1b: Grimmsnarl|Parting Shot|p2a: Dragonite
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2a: Dragonite|spa|1
+|move|p2b: Kingambit|Sucker Punch|p1a: Archaludon
+|-crit|p1a: Archaludon
+|-damage|p1a: Archaludon|4/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Dragonite|Dragon Pulse|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-weather|none
+|-sideend|p1: Opponent|Reflect
+|upkeep
+|turn|9
+|
+|t:|1798300083
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2b: Kingambit|Low Kick|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|3/100
+|move|p1b: Grimmsnarl|Spirit Break|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|turn|10
+|
+|t:|1798300086
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Grimmsnarl|Spirit Break|p1: Archaludon|[notarget]
+|-fail|p1b: Grimmsnarl
+|
+|upkeep
+|turn|11
+|
+|t:|1798300088
+|move|p2a: Dragonite|Heat Wave|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|0 fnt
+|faint|p1b: Grimmsnarl
+|
+|win|StockvishTyranitar

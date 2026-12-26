@@ -397,3 +397,15 @@ test('random format: no team, no preview, the engine\'s state from what the requ
     }
   }
 });
+
+test('an answer the server dropped for typing too quickly is sent again, unless a newer request is waiting', async () => {
+  const sent = [];
+  const notice = `|raw|<strong class="message-throttle-notice">Your message was not sent because you've been typing too quickly.</strong>`;
+  const c = Object.assign(Object.create(LadderClient.prototype), {log() {}, opts: {throttleRetry: 20}, finished: new Set(), games: new Map(), send(m) { sent.push(m); }});
+  const game = (room, more) => { const g = {room, raw: [], lines: [], errors: [], timers: {}, pending: null, busy: false, ended: false, ...more}; c.games.set(room, g); return g; };
+  const last = {req: {rqid: 7}, choice: 'move 1 +2, switch 3'};
+  game('battle-1', {last}); game('battle-2', {last, pending: {rqid: 9}}); game('battle-3', {}); game('battle-4', {last, busy: true});
+  for (const room of c.games.keys()) { c.onBattleFrame(room, [notice]); c.onBattleFrame(room, [notice]); }
+  await new Promise(r => setTimeout(r, 80));
+  assert.deepStrictEqual(sent, ['battle-1|/choose move 1 +2, switch 3|7']);
+});

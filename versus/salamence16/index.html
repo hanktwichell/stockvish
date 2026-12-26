@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salamence v1.2 against Tyranitar v1.10, open sheets</title>
+<meta name="claude:search" content="A match viewer for two battle engines (Salamence v1.2 against Tyranitar v1.10, open sheets). Dozens of Pokémon double battles play at once, each as a chess-style evaluation bar with a sprite at both ends and the win-loss record in the middle. Selecting a battle replays it move by move on a battlefield with animated sprites, HP bars and a turn log.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161a12);--ink:light-dark(#1b2114,#f0f2ea);--soft:light-dark(#5a624f,#a9b19c);--line:light-dark(#d9ddd0,#363d2c);--d:#5fa3d6;--di:#1b2114;--t:#7fa65a;--ti:#1b2114;--plate:#1b2114;--hit:#d8412f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+.pad{padding-inline:max(16px,2.5vw)}
+.top{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;padding-block:14px}
+h1{font-size:24px;line-height:1.1;margin:0;font-weight:700}
+.top p{margin:0;color:var(--soft);font-size:14px}
+.top a{color:inherit}
+#note{background:var(--plate);color:#fff;padding-block:8px;font-size:14px}
+button,select{font:inherit;color:inherit;background:none;border:1.5px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+select{font-size:16px;background:var(--bg);max-width:100%}
+button:hover,select:hover{border-color:var(--ink)}:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+button[aria-pressed=true],button.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* the big bar */
+#hero{position:relative;height:clamp(170px,26vw,270px);background:var(--t);overflow:hidden}
+#hero .fill{position:absolute;inset:0;background:var(--d);transform-origin:0 0;transition:transform .5s}
+#hero img{position:absolute;bottom:8%;height:74%;image-rendering:auto}
+#hero .l{left:max(16px,7vw);transform:scaleX(-1)}#hero .r{right:max(16px,7vw)}
+#score{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;background:var(--plate);color:#fff;border-radius:14px;padding:12px clamp(14px,3vw,30px);text-align:center;font-variant-numeric:tabular-nums}
+#score b{display:block;font-size:clamp(32px,7vw,68px);line-height:1;font-weight:700;white-space:nowrap}#score span{font-size:14px;color:#d5dbc9}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-block:14px}
+.ctl p{margin:0;font-size:14px;color:var(--soft);flex:1 1 220px}
+.ctl label{display:flex;align-items:center;gap:6px;font-size:14px}
+/* the wall */
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,164px),1fr));gap:14px 12px;padding-bottom:40px}
+.b{display:grid;grid-template-columns:26px 1fr 26px;gap:0 3px;align-items:center;border:0;padding:4px;border-radius:8px;min-height:62px;text-align:left}
+.b:hover{background:light-dark(#eef1e6,#232919)}
+.b img{height:32px;width:26px;object-fit:contain;transition:opacity .3s,filter .3s}.b img.l{transform:scaleX(-1)}
+.b img.out{filter:grayscale(1);opacity:.35}
+.bar{position:relative;height:24px;background:var(--t);border-radius:5px;overflow:hidden}
+.bar i{position:absolute;inset:0;background:var(--d);transform-origin:0 0;transition:transform .45s}
+.bar b{position:absolute;inset:0;margin:auto;width:max-content;height:20px;line-height:20px;padding:0 5px;border-radius:4px;background:var(--plate);color:#fff;font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.nm{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:1.3;color:var(--soft);margin-top:3px}
+.nm span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* one battle */
+#play{padding-bottom:40px}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding-block:4px 12px}.pick label{display:grid;font-size:14px;color:var(--soft);flex:1 1 240px}.pick select{color:var(--ink);width:100%}
+#nums{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px}
+#nums button{min-width:44px;padding:0 8px;border:0;color:var(--ti);background:var(--t);font-weight:500}#nums .w{background:var(--d);color:var(--di)}#nums .x{background:var(--soft)}#nums [aria-current=true]{outline:3px solid var(--ink);outline-offset:2px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.evalrow{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin-bottom:8px}.evalrow img{height:44px;width:44px;object-fit:contain}.evalrow .l{transform:scaleX(-1)}
+.evalrow .bar{height:30px}.evalrow .bar b{height:26px;line-height:26px;font-size:15px}
+#field{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#a9d5ea;container-type:inline-size}
+#field>svg{position:absolute;inset:0;width:100%;height:100%}
+#air{position:absolute;inset:0;transition:background .6s;pointer-events:none}
+.mon{position:absolute;transform:translate(-50%,-100%);transition:opacity .35s}
+.mon img{display:block;transform-origin:50% 100%}
+.mon.go img{animation:go .45s}.mon.hit img{animation:hit .45s}.mon.in img{animation:in .4s}.mon.fnt img{animation:fnt .5s forwards}
+@keyframes go{40%{transform:translate(var(--dx),var(--dy))}}@keyframes hit{25%,75%{opacity:.15}50%{opacity:1}}@keyframes in{from{transform:scale(.1);opacity:.3}}@keyframes fnt{to{transform:translateY(40%);opacity:0}}
+.hud{position:absolute;width:29%;background:rgb(255 255 255/.93);color:#1b2114;border-radius:7px;padding:.7cqw 1.1cqw;font-size:max(10.5px,1.9cqw);line-height:1.25;font-weight:500}
+.hud .n{display:flex;justify-content:space-between;gap:4px}.hud .n span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp{height:max(5px,1cqw);background:#cfd4c4;border-radius:9px;overflow:hidden;margin-top:2px}.hp i{display:block;height:100%;transition:width .45s,background .3s}
+.st{font-size:max(10px,1.6cqw);font-weight:400}.st em{font-style:normal;background:#6b4aa0;color:#fff;border-radius:3px;padding:0 4px;margin-right:4px}
+#say{position:absolute;inset:auto 0 0;background:rgb(27 33 20/.88);color:#fff;padding:1.3cqw 2cqw;font-size:max(13px,2.3cqw);min-height:2.6em}
+.up{position:absolute;font-size:max(10.5px,1.7cqw);background:rgb(27 33 20/.75);color:#fff;border-radius:5px;padding:.2em .6em}
+.bench{display:flex;justify-content:space-between;gap:12px;margin-top:8px}.bench div{display:flex;gap:4px}.bench img{height:40px;width:44px;object-fit:contain}.bench .dead{filter:grayscale(1);opacity:.35}
+#log{height:min(560px,70vh);overflow-y:auto;border:1.5px solid var(--line);border-radius:12px;padding:4px 14px 14px;font-size:15px}
+#log h3{font-size:15px;margin:14px 0 2px}#log button{all:unset;cursor:pointer;text-decoration:underline}#log p{margin:0}#log p.sub{color:var(--soft);padding-left:14px;font-size:14px}#log .future{opacity:.38}
+#log .d::before,#log .t::before{content:"";display:inline-block;width:9px;height:9px;border-radius:9px;margin-right:6px;background:var(--d)}#log .t::before{background:var(--t)}
+@media(max-width:600px){#hero img{height:54%}#hero .l{left:8px}#hero .r{right:8px}#score{padding:10px 12px}#score span{font-size:13px}}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}#log{height:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="note" class="pad" hidden></div>
+<section id="home">
+<header class="top pad"><h1>Salamence v1.2 against Tyranitar v1.10, open sheets</h1><p><a href="../../">Stockvish</a></p><p><a href="../elo/">Engine Elo</a></p><p><a href="../salamence19/">Dragonite v1.9 against Salamence v1.4, open sheets</a></p><p><a href="../salamence20/">Salamence v1.4 against Tyranitar v1.10, open sheets</a></p><p><a href="../tyranitar11/">Dragonite v1.9 against Tyranitar v1.10, open sheets</a></p><p><a href="../salamence21/">Dragonite v1.9 against Salamence v1.4, closed sheets</a></p><p><a href="../salamence22/">Salamence v1.4 against Tyranitar v1.10, closed sheets</a></p><p><a href="../tyranitar12/">Dragonite v1.9 against Tyranitar v1.10, closed sheets</a></p><p id="state">Loading the games</p></header>
+<div id="hero"><div class="fill"></div><img class="l" alt="Salamence" src="https://play.pokemonshowdown.com/sprites/ani/salamence.gif"><img class="r" alt="Tyranitar" src="https://play.pokemonshowdown.com/sprites/ani/tyranitar.gif"><div id="score"><b>0–0</b><span></span></div></div>
+<div class="ctl pad"><button id="run" class="main">Pause</button><button id="end">Skip to the result</button><button id="again">Start over</button>
+<label>Speed <select id="speed"><option value=".5">Half</option><option value="1" selected>Normal</option><option value="3">Fast</option><option value="10">Very fast</option></select></label>
+<label>Battles at once <select id="many"><option>12</option><option>24</option><option selected>48</option><option>96</option></select></label><p id="what"></p></div>
+<div id="wall" class="pad"></div>
+</section>
+<section id="play" class="pad" hidden>
+<header class="top"><button id="back">Back to all battles</button><h1 id="title"></h1></header>
+<div class="pick"><label>Salamence's team<select id="ti"></select></label><label>Tyranitar's team<select id="tj"></select></label></div>
+<div id="nums"></div>
+<div class="cols"><div>
+<div class="evalrow"><img class="l" alt="Salamence" src="https://play.pokemonshowdown.com/sprites/ani/salamence.gif"><div class="bar" id="ev"><i></i><b></b></div><img alt="Tyranitar" src="https://play.pokemonshowdown.com/sprites/ani/tyranitar.gif"></div>
+<div id="field"><svg viewBox="0 0 160 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fc0e6"/><stop offset="1" stop-color="#dff1f4"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9b06a"/><stop offset="1" stop-color="#cdbb7c"/></linearGradient></defs>
+<path fill="url(#g1)" d="M0 0h160v44H0z"/><path fill="#b9cfd0" d="M0 40V30Q14 14 28 27Q40 10 56 25Q74 16 88 28Q106 8 124 24Q142 13 160 27V42H0z"/><path fill="#8ea890" d="M0 42V36Q20 27 42 35Q70 28 96 35Q128 26 160 35V44H0z"/><path fill="url(#g2)" id="ground" d="M0 41Q80 36 160 41V100H0z"/>
+<ellipse cx="109" cy="55" rx="44" ry="7.5" fill="#8c8a4c" opacity=".55"/><ellipse cx="109" cy="54" rx="43" ry="6.6" fill="#d9cf95"/><ellipse cx="50" cy="79.5" rx="56" ry="11" fill="#8c7d45" opacity=".55"/><ellipse cx="50" cy="78" rx="55" ry="9.8" fill="#e3d49b"/></svg><div id="air"></div><div id="mons"></div><div id="say" aria-live="off"></div></div>
+<div class="bench"><div id="bd"></div><div id="bt"></div></div>
+<div class="ctl"><button id="prev">Previous turn</button><button id="pp" class="main">Pause</button><button id="next">Next turn</button><label>Speed <select id="ps"><option value=".6">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option><option value="4">Very fast</option></select></label></div>
+</div><div id="log" tabindex="0" aria-label="Turn log"></div></div>
+</section>
+<script>
+{
+const $=i=>document.getElementById(i),q=(e,s)=>e.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fill=(e,v)=>e.style.transform=`scaleX(${v})`;
+let M,base='',tiles=[],P=[],order=[],played=[],boards=[],on=true,ended=false,clock=0,last=0,view='home';
+const T=i=>M.teams[i],rec=(p,n)=>{let w=0,l=0;for(const g of P[p].games.slice(0,n))g.w===1?w++:g.w===0&&l++;return[w,l]};
+/* best of three: the sets already decided for one side (two games of g 0-2, 3-5, ...) */
+const setsWon=w=>P.reduce((t,x)=>{const c={};for(const g of x.games)if(g.w===w){const s=Math.floor(g.g/3);c[s]=(c[s]||0)+1}return t+Object.values(c).filter(n=>n>1).length},0);
+const spr=(n,side)=>M.sprites[n]?.[side]||M.sprites[n]?.front||M.sprites[n]?.back;
+
+/* ---------- the wall ---------- */
+function board(){const b=el('button','b');b.innerHTML='<img class="l" alt="" src="https://play.pokemonshowdown.com/sprites/ani/salamence.gif"><div class="bar"><i></i><b></b></div><img class="r" alt="" src="https://play.pokemonshowdown.com/sprites/ani/tyranitar.gif"><div class="nm"><span></span><span></span></div>';
+  const o={e:b,i:q(b,'i'),r:q(b,'.bar b'),l:q(b,'.l'),t:q(b,'.r'),n:b.querySelectorAll('.nm span'),p:-1,k:0,s:0,at:0};b.onclick=()=>{if(o.p>=0){const g=P[o.p].games[Math.min(o.k,P[o.p].games.length-1)];location.hash=`g-${g.i}-${g.j}-${g.g}`}};return o}
+function label(o){const[w,l]=rec(o.p,played[o.p]);o.r.textContent=`${w}–${l}`}
+function seat(o,p){o.p=p;o.e.hidden=p<0;if(p<0)return;const x=P[p];o.n[0].textContent=T(x.i).short;o.n[1].textContent=T(x.j).short;o.e.title=`Salamence: ${T(x.i).name}\nTyranitar: ${T(x.j).name}`;o.k=played[p];o.s=0;o.v=.5;look(o,.5);label(o)}
+function look(o,v,done){o.v=v;fill(o.i,v);o.l.classList.toggle('out',!!done&&v<.5);o.t.classList.toggle('out',!!done&&v>.5)}
+const free=()=>order.find(p=>played[p]<P[p].games.length&&!boards.some(b=>b.p===p))??-1;
+function step(o){const g=P[o.p].games[o.k];
+  if(!g){ended?rest(o):seat(o,free());o.at=clock+500;return}
+  if(o.s<g.e.length){look(o,g.e[o.s++]/100);o.at=clock+520+Math.random()*320;return}
+  if(o.s===g.e.length){o.s++;look(o,g.w===1?1:g.w===0?0:.5,g.w>=0);played[o.p]++;label(o);o.at=clock+1000;return}
+  o.k++;o.s=0;if(P[o.p].games[o.k])look(o,.5);o.at=clock+250}
+function head(){let w=0,l=0,n=0;played.forEach((k,p)=>{const[a,b]=rec(p,k);w+=a;l+=b;n+=k});const live=boards.filter(b=>b.p>=0),v=ended||!live.length?(w+l?w/(w+l):.5):live.reduce((s,b)=>s+b.v,0)/live.length;
+  q($('score'),'b').textContent=`${w}–${l}`;q($('score'),'span').textContent=ended?(n?`${(100*w/(w+l)).toFixed(1)}% to Salamence`:'No games yet'):`${n} of ${P.reduce((s,x)=>s+x.games.length,0)} games shown`;fill(q($('hero'),'.fill'),v);
+  $('what').textContent=ended?'Bars show the share of games Salamence won with each pair of teams. Select one to watch its games.':`Blue is Salamence's own estimate of its winning chance; the big bar averages the battles on screen. Select one to watch it.`;$('run').hidden=$('end').hidden=ended}
+function rest(o){const[w,l]=rec(o.p,played[o.p]);look(o,w+l?w/(w+l):.5);o.k=0;o.idle=true}
+function finish(){ended=true;played=P.map(x=>x.games.length);boards=[];tiles=[];$('wall').textContent='';lay()}
+function lay(){for(const[x,p]of P.map((x,p)=>[x,p]).sort((a,b)=>a[0].i-b[0].i||a[0].j-b[0].j)){let o=tiles[p];if(!o){o=tiles[p]=board();seat(o,p);if(played[p])rest(o);else o.at=clock+Math.random()*900}
+    if(o.idle&&played[p]<x.games.length){o.idle=false;o.k=played[p];o.s=0;look(o,.5);o.at=clock+Math.random()*900}$('wall').append(o.e)}head()}
+function start(s){ended=false;tiles=[];$('wall').textContent='';boards=[];if(!s)played=P.map(()=>0);for(let n=0;n<+$('many').value;n++){const o=board();boards.push(o);const want=s?.on?.[n];seat(o,want!=null&&P[want]&&played[want]<P[want].games.length&&!boards.some(b=>b!==o&&b.p===want)?want:free());o.at=clock+Math.random()*900;$('wall').append(o.e)}head()}
+let shown=0;
+function frame(t){requestAnimationFrame(frame);const dt=Math.min(100,t-last);last=t;if(view!=='home'||!on)return;clock+=dt*+$('speed').value;let any=false;
+  for(const o of ended?tiles:boards)if(o&&o.p>=0&&!(ended&&o.idle)){any=true;if(clock>=o.at)step(o)}
+  if(!any){if(!ended)finish();return}if(t-shown>200){shown=t;head()}}
+$('run').onclick=()=>{on=!on;$('run').textContent=on?'Pause':'Play'};$('end').onclick=()=>{on=true;$('run').textContent='Pause';finish()};$('again').onclick=()=>{on=true;$('run').textContent='Pause';start()};$('many').onchange=()=>ended||start({on:boards.map(b=>b.p)});
+
+/* ---------- one battle ---------- */
+const cache={};let R=null; // the battle being shown
+const load=i=>cache[i]??=fetch(`${base}replays/${i}.json${M.gz?'.gz':''}`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(async b=>{const h=new Uint8Array(await b.slice(0,2).arrayBuffer());return new Response(h[0]===31&&h[1]===139?b.stream().pipeThrough(new DecompressionStream('gzip')):b).json()}).catch(()=>{delete cache[i];return[]});
+const POS=[[[29,78],[60,82]],[[83.5,56],[57,54]]]; // near side (Salamence) a, b; far side a, b, in % of the field
+const HUD=[[[2,45],[70,61]],[[69,3],[32,3]]];
+const NICE={sunnyday:'Harsh sun',raindance:'Rain',sandstorm:'Sandstorm',snowscape:'Snow',electricterrain:'Electric Terrain',grassyterrain:'Grassy Terrain',mistyterrain:'Misty Terrain',psychicterrain:'Psychic Terrain',trickroom:'Trick Room'};
+const AIR={sunnyday:'rgb(255 190 60/.22)',raindance:'rgb(40 70 120/.34)',sandstorm:'rgb(190 140 60/.36)',snowscape:'rgb(235 245 255/.45)'},GROUND={electricterrain:'#e3cf4e',grassyterrain:'#7fb257',mistyterrain:'#e2a9c8',psychicterrain:'#b48bd0'};
+const STAT={atk:'Attack',def:'Defense',spa:'Sp. Atk',spd:'Sp. Def',spe:'Speed',accuracy:'accuracy',evasion:'evasiveness'},SK=['Atk','Def','SpA','SpD','Spe','Acc','Eva'];
+const COND={slp:'fell asleep',par:'was paralyzed',brn:'was burned',psn:'was poisoned',tox:'was badly poisoned',frz:'was frozen'};
+const show=s=>s.replace(/^(.*)-Mega(-[XYZ])?$/,(m,a,b)=>`Mega ${a}${b?' '+b[1]:''}`);
+const strip=s=>(s||'').replace(/^(move|ability|item): /,'');
+/* one log line -> {text, sub (indented), side, wait} */
+function read(l){const[,k,a,b,c]=l.split('|'),m=/^p([12])([ab]): (.*)$/.exec(a||''),n=m?show(m[3]):'',side=m?m[1]-1:/^p[12]/.test(a||'')?a[1]-1:-1,s=(text,wait=620,sub=true)=>({text,wait,sub,side});
+  const who=n||(/^p[12][ab]$/.test(a||'')?'\0':'');
+  switch(k){
+  case'switch':return s(`${n} came in`,700,false);case'move':return s(`${n} used ${b}`,850,false);case'-mega':return s(`${b.replace(/-Mega.*$/,'')} became ${show(b)}`,900,false);case'faint':return s(`${n} fainted`,800,false);
+  case'-damage':{const f=/\[from\] (.*)$/.exec(l)?.[1],t={sandstorm:'the sandstorm',brn:'its burn',psn:'poison',tox:'poison',item:'an item',ability:'an ability'}[f]||f;return{...s('',620),hp:b,from:t?` from ${t}`:''}}
+  case'-heal':return{...s('',560),hp:b,heal:1};case'-supereffective':return s('It was super effective',60);case'-resisted':return s('It was resisted',60);case'-crit':return s('A critical hit',60);
+  case'-boost':case'-unboost':return+c?s(`${who}'s ${STAT[b]||b} ${k==='-boost'?'rose':'fell'}${+c>1?' sharply':''}`,420):s(`${who}'s ${STAT[b]||b} won't go further`,420);
+  case'-ability':return s(`${n}'s ${b}`,520,false);case'-activate':return s(/Protect|Detect|Guard|Shield|Bunker/.test(b)&&/^move/.test(b)?`${n} was protected`:`${n}: ${strip(b)}`,520);
+  case'-enditem':return s(c==='[eat]'?`${n} ate its ${b}`:c==='[off]'?`${n} lost its ${b}`:`${n} used up its ${b}`,480);case'-status':return s(`${n} ${COND[b]||b}`,560);case'-curestatus':return s(`${n} recovered`,480);
+  case'cant':if(/^ability/.test(b))return s(`${n}'s ${strip(b)} stopped ${c||'the move'}`,700);return s(b==='flinch'?`${n} flinched`:{slp:`${n} is asleep`,par:`${n} is paralyzed and can't move`,frz:`${n} is frozen`,recharge:`${n} must recharge`}[b]||`${n} can't move (${strip(b)})`,700,false);
+  case'-miss':return s(`It missed${b?' '+show(b.replace(/^p..: /,'')):''}`,600);case'-fail':return s('It failed',500);case'-clearnegativeboost':return s(`${n}'s lowered stats went back to normal`,480);case'-clearboost':return s(`${n}'s stat changes were removed`,480);case'-clearallboost':return s('All stat changes were removed',480);case'-notarget':return s('There was no target',500);case'-hitcount':return s(`Hit ${b} time${b==='1'?'':'s'}`,60);case'-ohko':return s('A one-hit KO',60);case'-item':return s(`${n} has ${b}`,480);case'-endability':return s(`${n} lost its Ability`,480);case'-immune':return s(`It doesn't affect ${n}`,560);case'-block':return s(`${n} blocked it`,500);
+  case'-prepare':return s(`${n} is preparing ${b}`,560);case'-start':return s(`${n}: ${strip(b).replace(/^perish(\d)$/,'perish count $1').replace(/^typechange$/,'type changed')}`,480);case'-end':return s(`${n}: ${strip(b)} ended`,420);
+  case'-weather':return s(!a||a==='none'?'The weather cleared':`${NICE[a]||a} started`,560);case'-fieldstart':return s(`${NICE[strip(a).toLowerCase().replace(/ /g,'')]||strip(a)} started`,560);case'-fieldend':return s(`${NICE[strip(a).toLowerCase().replace(/ /g,'')]||'The '+strip(a)} ended`,480);
+  case'-sidestart':return s(`${strip(b)} is up for \x01`,560);case'-sideend':return s(`${strip(b)} ended for \x01`,460);case'detailschange':case'-transform':return s(`${n} changed form`,560);
+  case'swap':return s(`${n} and its ally switched places`,650);case'win':return s('',1200,false);case'turn':return s('',250);default:return a?s(`${n||a}: ${k.replace(/^-/,'')} ${strip(b)}`,300):null}}
+const slot=l=>{const m=/^\|[^|]*\|p([12])([ab])/.exec(l);return m?[m[1]-1,m[2]==='b'?1:0]:null};
+const copy=s=>({turn:s.turn,field:[...s.field],sides:s.sides.map(x=>({up:[...x.up],active:[...x.active],mons:x.mons.map(m=>[...m])}))});
+
+async function open(i,j,g){const p=P.find(x=>x.i===i&&x.j===j),game=p?.games.find(x=>x.g===g);if(!game){location.hash='';return}
+  view='play';$('home').hidden=true;$('play').hidden=false;clearTimeout(R?.timer);R=null;$('title').textContent=M.sets?`Set ${Math.floor(g/3)+1}, game ${g%3+1}`:`Game ${g+1}`;$('ti').value=i;$('tj').value=j;$('mons').textContent='';$('log').textContent='';$('say').textContent='Loading the battle';
+  $('nums').replaceChildren(...p.games.map(x=>{const b=el('button',x.w===1?'w':x.w===0?'':'x',M.sets?x.g%3+1:x.g+1);if(M.sets&&x.g%3===0&&x.g)b.style.marginLeft='14px';b.title=x.w===1?'Salamence won':x.w===0?'Tyranitar won':'No winner';b.setAttribute('aria-label',`${M.sets?`Set ${Math.floor(x.g/3)+1}, game ${x.g%3+1}`:`Game ${x.g+1}`}, ${b.title}`);b.setAttribute('aria-current',x.g===g);b.onclick=()=>location.hash=`g-${i}-${j}-${x.g}`;return b}));
+  const key=location.hash,all=await load(game.b??i);if(location.hash!==key||view!=='play')return;const r=all.find(x=>x.i===i&&x.j===j&&x.game===g);if(!r){$('say').textContent='This battle has no replay';return}
+  const near=game.p,ev=[];r.steps.forEach((s,n)=>{s.log.forEach(l=>ev.push({n,l}));ev.push({n,sync:1})});
+  R={r,near,ev,game,at:0,V:null,timer:0,go:!still};
+  // the log, one line an event
+  let mon={},box=[],cur=0;const lg=$('log');R.turns=[];
+  ev.forEach((e,x)=>{if(e.sync)return;const k=e.l.split('|')[1];e.o=read(e.l);if(!e.o)return;const s=slot(e.l),o=e.o,id=e.l.split('|')[2],nm=/: (.*)$/.exec(id||'')?.[1];
+    if(k==='swap'&&s){const o=[s[0],1-s[1]];[mon[s],mon[o]]=[mon[o],mon[s]]}
+    if(s&&nm&&k!=='swap')mon[s]=nm;const me=s?show(k==='swap'?nm:mon[s]||''):'';const side=o.side>=0?(o.side===near?'Salamence':'Tyranitar'):'';
+    o.text=o.text.replace('\0',me).replace('\x01',`${side}'s side`);
+    if(k==='turn'){cur=+id;R.turns.push({turn:cur,x});const h=el('h3'),b=el('button','','Turn '+cur);b.onclick=()=>{hold();jump(x)};h.append(b);lg.append(h);e.row=h;return}
+    if(k==='win'){o.text=`${game.w===1?'Salamence':'Tyranitar'} won in ${game.t} turns`}
+    if(k==='-damage'||k==='-heal'){const f=e.l.split('|')[3],m=/^(\d+)\/(\d+)/.exec(f),was=R.hpw?.[mon[s]],max=m?+m[2]:0;(R.hpw??={});const now=m?+m[1]:0,mx=max||R.hpm?.[mon[s]]||1;(R.hpm??={})[mon[s]]=mx;const d=Math.round(100*Math.abs((was??mx)-now)/mx);R.hpw[mon[s]]=now;o.text=k==='-heal'?`${me} regained ${d}%${now?`, now ${Math.round(100*now/mx)}%`:''}`:`${me} lost ${d}%${o.from}, ${now?`${Math.max(1,Math.round(100*now/mx))}% left`:'none left'}`}
+    if(k==='switch'){const m=/(\d+)\/(\d+)/.exec(e.l);if(m){(R.hpw??={})[nm]=+m[1];(R.hpm??={})[nm]=+m[2]}}
+    if(k==='-mega'&&s){const base=nm.replace(/-Mega.*$/,'');for(const z of Object.keys(R.hpw??{}))if(z===base||z.split('-')[0]===base.split('-')[0]){R.hpw[nm]=R.hpw[z];R.hpm[nm]=R.hpm[z]}}
+    if(!o.text)return;const row=el('p',o.sub?'sub':side?(side==='Salamence'?'d':'t'):'',o.text);lg.append(row);e.row=row});
+  $('pp').textContent=R.go?'Pause':'Play';restart()}
+function restart(){const s=copy(R.r.steps[0].state);s.field=[];for(const x of s.sides){x.active=[-1,-1];x.up=[];for(const m of x.mons){m[1]=m[2];m[3]='';m[5]=[]}}R.V=s;R.at=0;draw();mark();$('say').textContent='';if(R.go)R.timer=setTimeout(tick,300)}
+/* to just after event x; the state is the last snapshot before it, then the events since */
+function jump(x){clearTimeout(R.timer);let from=-1;for(let k=0;k<=x;k++)if(R.ev[k].sync)from=k;if(from<0)restart(),clearTimeout(R.timer);else{R.V=copy(R.r.steps[R.ev[from].n].state)}
+  for(let k=from+1;k<=x;k++)apply(R.ev[k]);R.at=x+1;draw();mark();$('say').textContent=R.ev[x].o?.text||(/^\|turn\|/.test(R.ev[x].l||'')?'Turn '+R.ev[x].l.split('|')[2]:'');if(R.go)R.timer=setTimeout(tick,500)}
+function apply(e){const V=R.V;if(e.sync){R.V=copy(R.r.steps[e.n].state);return}const f=e.l.split('|'),k=f[1],s=slot(e.l),S=s&&V.sides[s[0]],m=S&&S.mons[S.active[s[1]]],hp=t=>{const h=/^(\d+)(?:\/(\d+))?(?: (\w+))?/.exec(t||'');if(h&&m){m[1]=+h[1];m[3]=h[3]&&h[3]!=='fnt'?h[3]:h[1]==='0'?'':m[3]}};
+  if(k==='switch'){const nm=f[2].slice(5),i=S.mons.findIndex(x=>x[0]===nm);if(i>=0){if(m)m[5]=[];const o=S.active.indexOf(i);if(o>=0)S.active[o]=-1;S.active[s[1]]=i;S.mons[i][5]=[]}}
+  else if(k==='swap'&&S)S.active.reverse();else if(k==='turn')V.turn=+f[2];else if(!m){if(k==='-weather')V.field=[...V.field.filter(x=>!AIR[x]),...(f[2]&&f[2]!=='none'?[f[2]]:[])];if(k==='-fieldstart'){const t=strip(f[2]).toLowerCase().replace(/ /g,'');V.field=[...V.field.filter(x=>!GROUND[x]||!GROUND[t]),t]}}
+  else if(k==='-damage'||k==='-heal')hp(f[3]);else if(k==='-mega')m[0]=f[3];else if(k==='-status')m[3]=f[3];else if(k==='-curestatus')m[3]='';else if(k==='-enditem')m[4]='';
+  else if(k==='faint')m[1]=0;else if(k==='-boost'||k==='-unboost'){const i=Object.keys(STAT).indexOf(f[3]);if(i>=0){if(!m[5].length)m[5]=[0,0,0,0,0,0,0];m[5][i]=Math.max(-6,Math.min(6,m[5][i]+(k==='-boost'?1:-1)*+f[4]))}}}
+function draw(e){const V=R.V,box=$('mons'),kind=e?.l?.split('|')[1],s=e?.l?slot(e.l):null;const keep={};for(const x of[...box.children])if(x.dataset.k)keep[x.dataset.k]=x;const seen=new Set;
+  V.sides.forEach((S,sd)=>{const near=sd===R.near?0:1;[0,1].forEach(sl=>{const i=S.active[sl],m=S.mons[i];const here=s&&s[0]===sd&&s[1]===sl;if(!m||(m[1]<=0&&!(here&&(kind==='faint'||kind==='-damage'))))return;
+    const key=`m${near}${sl}${m[0]}`,hk='h'+key;seen.add(key);seen.add(hk);const im=spr(m[0],near?'front':'back');let x=keep[key];
+    if(!x){x=el('div','mon');x.dataset.k=key;const g=el('img');g.alt=show(m[0]);if(im){g.src=im[0];if(!M.sprites[m[0]]?.[near?'front':'back']&&!near)g.style.scale='-1 1'}x.append(g);const w=im?(im[0].endsWith('.png')?im[1]*.8:im[1]):90;g.style.width=`${w*(near?.115:.17)}cqw`;x.style.left=POS[near][sl][0]+'%';x.style.top=POS[near][sl][1]+'%';x.style.zIndex=near?1+sl*0:3;x.style.setProperty('--dx',near?'-60%':'60%');x.style.setProperty('--dy',near?'35%':'-35%');box.append(x)}
+    let h=keep[hk];if(!h){h=el('div','hud');h.dataset.k=hk;h.innerHTML='<div class="n"><span></span><span></span></div><div class="hp"><i></i></div><div class="st"></div>';h.style.left=HUD[near][sl][0]+'%';h.style.top=HUD[near][sl][1]+'%';h.style.zIndex=5;box.append(h)}
+    const pc=m[1]>0?Math.max(1,Math.round(100*m[1]/m[2])):0,n=h.querySelectorAll('.n span');n[0].textContent=show(m[0]);n[1].textContent=pc+'%';const bar=q(h,'i');bar.style.width=pc+'%';bar.style.background=pc>50?'#3f9d4b':pc>20?'#e0a21b':'#d8412f';
+    const st=q(h,'.st');st.textContent='';if(m[3])st.append(el('em','',m[3].toUpperCase()));st.append((m[5]||[]).map((b,i)=>b?`${b>0?'+':''}${b} ${SK[i]}`:'').filter(Boolean).join(', '));
+    if(here&&e){const c={move:'go','-damage':'hit',switch:'in',faint:'fnt','-mega':'in'}[kind];if(c){x.classList.remove('go','hit','in','fnt');void x.offsetWidth;x.classList.add(c)}}})});
+  for(const k in keep)if(!seen.has(k))keep[k].remove();box.querySelectorAll('.up').forEach(x=>x.remove());
+  const chip=(t,css)=>{const c=el('div','up',t);c.style.cssText=css+';z-index:6';box.append(c)};if(V.field.length)chip(V.field.map(x=>NICE[x]||x).join(', '),'left:2%;top:3%');
+  V.sides.forEach((S,sd)=>{if(S.up.length)chip(S.up.join(', '),sd===R.near?'left:2%;top:38%':'right:2%;top:59%')});
+  $('air').style.background=AIR[V.field.find(x=>AIR[x])]||'none';$('ground').setAttribute('fill',GROUND[V.field.find(x=>GROUND[x])]||'url(#g2)');
+  for(const[id,sd]of[['bd',R.near],['bt',1-R.near]])$(id).replaceChildren(...V.sides[sd].mons.map(m=>{const g=el('img',m[1]<=0?'dead':''),im=spr(m[0],'front');if(im)g.src=im[0];g.alt=g.title=`${show(m[0])}${m[1]<=0?' (fainted)':''}`;return g}));
+  // the bar: Salamence's estimate as it chose this turn's moves, then the result
+  const over=R.at>=R.ev.length,E=R.game.e,v=over&&R.game.w>=0?R.game.w*100:E[Math.min(Math.max(V.turn,1),E.length)-1]??50;fill(q($('ev'),'i'),v/100);q($('ev'),'b').textContent=over?(R.game.w===1?'Salamence won':R.game.w===0?'Tyranitar won':'No winner'):`Turn ${Math.max(1,V.turn)}: ${v}%`}
+function mark(){let row;R.ev.forEach((e,x)=>{if(e.row){e.row.classList.toggle('future',x>=R.at);if(x<R.at)row=e.row}});const L=$('log');L.scrollTop=row?row.offsetTop-L.offsetTop-L.clientHeight*.7:0}
+function tick(){if(!R||view!=='play')return;let e=R.ev[R.at];if(!e){R.go=false;$('pp').textContent='Watch again';return}R.at++;apply(e);if(e.o||e.sync||R.at>=R.ev.length)draw(e);if(e.row){e.row.classList.remove('future');const L=$('log');L.scrollTop=Math.max(L.scrollTop,e.row.offsetTop-L.offsetTop-L.clientHeight*.7)}
+  if(e.o){const t=e.o.text||(/^\|turn\|/.test(e.l)?'Turn '+e.l.split('|')[2]:'');if(t)$('say').textContent=t}
+  if(R.go)R.timer=setTimeout(tick,(e.sync?60:e.o?.wait??0)/+$('ps').value)}
+const hold=()=>{};
+$('pp').onclick=()=>{if(!R)return;if(R.at>=R.ev.length){R.go=true;$('pp').textContent='Pause';restart();return}R.go=!R.go;$('pp').textContent=R.go?'Pause':'Play';clearTimeout(R.timer);if(R.go)tick()};
+const hop=d=>{if(!R)return;const past=R.turns.filter(t=>t.x<R.at),t=d>0?R.turns.find(t=>t.x>=R.at):past.at(past.at(-1)?.x===R.at-1?-2:-1);if(t)jump(t.x);else if(d<0){clearTimeout(R.timer);restart()}else jump(R.ev.length-1)};
+$('prev').onclick=()=>hop(-1);$('next').onclick=()=>hop(1);$('back').onclick=()=>location.hash='';
+for(const id of['ti','tj'])$(id).onchange=()=>{const p=P.find(x=>x.i===+$('ti').value&&x.j===+$('tj').value);if(p)location.hash=`g-${p.i}-${p.j}-${p.games[0].g}`};
+function route(){const m=/^#g-(\d+)-(\d+)-(\d+)$/.exec(location.hash);if(m)return open(+m[1],+m[2],+m[3]);view='home';if(R)clearTimeout(R.timer);R=null;$('play').hidden=true;$('home').hidden=false}
+addEventListener('hashchange',route);
+
+const json=u=>fetch(`${u}?v=${Math.floor(Date.now()/60000)}`).then(r=>{if(!r.ok)throw Error(u);return r.json()});
+/* the page's own data, or the running match's while match.json names where that is */
+async function get(){let m=await json('match.json'),g;if(m.live)try{const l=await Promise.all(['match.json','games.json'].map(f=>json(m.live+f)));base=m.live;[m,g]=l}catch(e){if(base)throw e}
+  g??=await json('games.json');if(M&&M.updated===m.updated)return false;M=m;
+  const at=Object.fromEntries(P.map((x,p)=>[`${x.i}-${x.j}`,p])),by={};for(const x of g)(by[x.i+'-'+x.j]??=[]).push(x);const fresh=[];
+  for(const[k,a]of Object.entries(by)){a.sort((x,y)=>x.g-y.g);if(k in at)P[at[k]].games=a;else{fresh.push(P.length);P.push({i:a[0].i,j:a[0].j,games:a});played.push(0)}}
+  // a fixed shuffle, so the first boards show a mix of teams
+  let z=7;order=[...order,...fresh.map(p=>[z=(z*48271)%2147483647,p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])];
+  $('note').hidden=!M.note;$('note').textContent=M.note||'';const n=g.length;
+  $('state').textContent=`${n.toLocaleString('en')} of ${M.planned.toLocaleString('en')} games played, as of ${new Date(M.updated*1000).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${n<M.planned&&base?'. New games every 5 minutes':''}${M.sets?`. Sets won: Salamence ${setsWon(1)}, Tyranitar ${setsWon(0)}`:''}`;
+  const ti=$('ti').value,tj=$('tj').value;
+  for(const id of['ti','tj'])$(id).replaceChildren(...Object.entries(M.teams).map(([i,t])=>{const o=el('option','',t.name);o.value=i;return o}));if(ti){$('ti').value=ti;$('tj').value=tj}
+  return true}
+async function boot(s){try{await get();
+  if(s?.played){played=P.map(x=>Math.min(x.games.length,s.played[`${x.i}-${x.j}`]??0));if(s.many)$('many').value=s.many;if(s.speed)$('speed').value=s.speed;start({on:(s.seats||[]).map(k=>P.findIndex(x=>`${x.i}-${x.j}`===k))})}else{start();if(still)finish()}
+  requestAnimationFrame(t=>{last=t;frame(t)});route();
+  if(base)setInterval(()=>get().then(x=>{if(!x)return;if(ended)lay();else{for(const o of boards)if(o.p<0)seat(o,free());head()}}).catch(()=>{}),60000);
+  addEventListener('claude:export',e=>e.detail.setRows('#wall',P.map((x,p)=>{const[w,l]=rec(p,x.games.length);return{"Salamence's team":T(x.i).name,"Tyranitar's team":T(x.j).name,'Salamence won':w,'Tyranitar won':l}})));
+  }catch(e){$('state').textContent="The games didn't load. Reload the page to try again.";console.error(e)}}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>M?{played:Object.fromEntries(P.map((x,p)=>[`${x.i}-${x.j}`,played[p]])),seats:boards.map(b=>P[b.p]?`${P[b.p].i}-${P[b.p].j}`:''),many:$('many').value,speed:$('speed').value}:{});
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script></body></html>

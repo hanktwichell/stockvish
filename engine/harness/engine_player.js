@@ -26,9 +26,14 @@
 //   own[=H]    with mem=: at team preview, how our own plans did against this opponent with these teams (`ownResults` in the
 //              state, src/search/preview.rs `OwnResults`); H: how much a plan's unknowns count for it (0.3). On turn 1,
 //              how our own choices did where both sides led like this (`ownOpenings`, src/search/human.rs `OwnOpenings`)
+//   book=FILE  team preview: against a six the preview book knows (src/bin/previewbook.rs) with the very team we play, pick from
+//              its plans, tried with the real search, instead of searching (`previewBook` in the state); with own, our
+//              results with them against this opponent count as before, so a plan that keeps losing makes way
 //   who=FILE   who the opponent is, for a human model that knows some players by name (`oppWho` in the state,
 //              src/search/human.rs `set_who`): FILE is JSON, from a player's Showdown id to the name in the model (a
 //              hash, so that FILE stays on the machine that plays); a player not in it is "ladder". Read anew each game
+//   um         closed sheets: a Pokémon knocked out or flinched before it could move counts as the slower one (harness/infer.js
+//              `unmovedEvidence`)
 //   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
 //              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
@@ -272,6 +277,35 @@ function previewHistory(entry, pokemon) {
   return out;
 }
 
+const books = new Map();   // the preview books by file: {mtime, pages}
+
+/**
+ * The preview book's page (book=FILE, JSON lines from src/bin/previewbook.rs) for our team, sets and all, against their six:
+ * [[the four as our preview indexes, leads first], score, games] a plan; null if it has none. FILE is read again when it changes.
+ */
+function bookPage(file, ours, theirs) {
+  const {sixKey} = require('./opp_memory');
+  let b = books.get(file);
+  try {
+    const mtime = fs.statSync(file).mtimeMs;
+    if (!b || b.mtime !== mtime) {
+      b = {mtime, pages: fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(l => l.us && l.them)};
+      books.set(file, b);
+    }
+  } catch (e) {   // half written or gone: the last good copy, else a normal preview
+    if (!b) { console.error(`preview book ${file}: ${e.message}`); return null; }
+  }
+  const {toID} = require('./lib/sd');
+  const set = p => [p.species, p.item, ...p.moves.map(m => m.id || m).map(toID).sort()].map(toID).join(' ');
+  const mine = ours.map(set);
+  const foe = sixKey(theirs);
+  // the last one written wins, so a page is refreshed by adding it again
+  const page = b.pages.filter(l => sixKey(l.them) === foe && l.us.length === mine.length && l.us.every(p => mine.includes(set(p)))).pop();
+  if (!page) return null;
+  const at = page.us.map(p => mine.indexOf(set(p)));
+  return page.tried.map(([four, score, games]) => [four.map(i => at[i]), score, games]);
+}
+
 /** Our six as the log shows them at team preview (their order is the choice's). */
 function ourPreview(ctx) {
   const pre = `|poke|${ctx.side}|`;
@@ -389,6 +423,11 @@ function enginePlayer(o = {}) {
         if (games.length) state.ownResults = {hope: o.own, games};
       }
     }
+    if (o.book && request.teamPreview) {
+      const [us, foe] = ctx.side === 'p1' ? state.sides : [state.sides[1], state.sides[0]];
+      const page = bookPage(o.book, us.pokemon, foe.pokemon.map(p => p.baseSpecies || p.species));
+      if (page) { state.previewBook = page; stats.booked = (stats.booked || 0) + 1; }
+    }
     if (o.openings && m.memEntry && (request.teamPreview ? o.openings > 1 : state.turn === 1)) {
       const past = require('./opp_memory').openings(m.memEntry);
       if (past.length) state.oppOpenings = past;
@@ -465,7 +504,7 @@ function enginePlayer(o = {}) {
       if (m.mode === 'cts' && o.infer && !m.random) {
         const {Inference} = require('./infer');
         const {teamBook} = require('./team_prior');
-        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior)});
+        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior), unmoved: o.unmoved});
         m.infFed = 0;
       }
     }
@@ -630,7 +669,9 @@ function single(spec) {
     }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
     else if (p === 'bk') o.backs = true;
+    else if (p === 'um') o.unmoved = true;
     else if (/^by=\w+$/.test(p)) o.by = p.slice(3);
+    else if (p.startsWith('book=')) o.book = path.isAbsolute(p.slice(5)) ? p.slice(5) : path.join(REPO, p.slice(5));
     else if (p.startsWith('who=')) o.who = p.slice(4);
     else if (/^own(=[\d.]+)?$/.test(p)) o.own = p === 'own' ? 0.3 : +p.slice(4);
     else if (p === 'tp' || p.startsWith('tp=')) o.teamPrior = p.slice(3) || path.join(__dirname, '..', 'data', 'teams_md.json');
@@ -664,4 +705,4 @@ function single(spec) {
   return enginePlayer(o);
 }
 
-module.exports = {oppDid, whoIs, enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};
+module.exports = {oppDid, whoIs, bookPage, enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};

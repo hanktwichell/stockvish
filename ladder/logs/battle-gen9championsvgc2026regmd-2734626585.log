@@ -1,0 +1,208 @@
+|t:|1798282737
+|gametype|doubles
+|player|p1|Opponent|170|2308
+|player|p2|StockvishSalamence|1|2161
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Registeel, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798282762
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1798282765
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-immune|p2b: Ninetales
+|move|p1b: Metagross|Psychic Fangs|p2b: Ninetales
+|-damage|p2b: Ninetales|62/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798282767
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a
+|-immune|p2b: Ninetales
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|129/207
+|move|p1b: Metagross|Psychic Fangs|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|31/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798282767
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Metagross|atk|1
+|turn|3
+|
+|t:|1798282769
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|107/207
+|-damage|p2b: Staraptor|126/189
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798282772
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1a: Indeedee|Psychic Seed
+|-boost|p1a: Indeedee|spd|1|[from] item: Psychic Seed
+|move|p1b: Metagross|Psychic Fangs|p2b: Ceruledge
+|-damage|p2b: Ceruledge|39/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|76/150|[from] item: Sitrus Berry
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798282772
+|switch|p1b: Regidrago|Regidrago, L50|31/100
+|turn|5
+|
+|t:|1798282774
+|switch|p2a: Staraptor|Staraptor, L50, M|126/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p1b: Regidrago|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798282776
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2b: Ceruledge|Bitter Blade|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|71/100
+|-heal|p2b: Ceruledge|106/150|[from] drain|[of] p1a: Basculegion
+|move|p1b: Regidrago|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|30/150
+|-unboost|p2b: Ceruledge|spd|1
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798282779
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Regidrago|Earth Power|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p2b: Staraptor|Brave Bird|p1a: Indeedee
+|-damage|p1a: Indeedee|49/100
+|-damage|p2b: Staraptor|96/189|[from] Recoil
+|
+|upkeep
+|turn|8
+|
+|t:|1798282781
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Regidrago|Earth Power|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p2b: Staraptor|Close Combat|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Indeedee
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798282781
+|switch|p1a: Basculegion|Basculegion, L50, M|71/100
+|turn|9
+|
+|t:|1798282783
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|21/100
+|move|p1b: Regidrago|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798282784
+|switch|p2a: Kingambit|Kingambit, L50, F|107/207
+|turn|10
+|
+|t:|1798282786
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|57/189
+|-damage|p1a: Basculegion|11/100|[from] item: Life Orb
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Staraptor|49/189|[from] Recoil
+|
+|win|StockvishSalamence

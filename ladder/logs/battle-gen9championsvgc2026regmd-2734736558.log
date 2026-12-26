@@ -1,0 +1,140 @@
+|t:|1798305770
+|gametype|doubles
+|player|p1|Opponent|102|1841
+|player|p2|Stockvishy|266|1811
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798305779
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Torkoal|Torkoal, L50, F|177/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|1
+|
+|t:|1798305783
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Fake Out|p2b: Torkoal
+|-damage|p2b: Torkoal|146/177
+|-damage|p2b: Torkoal|139/177
+|-hitcount|p2b: Torkoal|2
+|move|p2a: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|57/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1b: Farigiraf|Psychic Noise|p2b: Torkoal
+|-damage|p2b: Torkoal|75/177
+|-start|p2b: Torkoal|move: Heal Block
+|cant|p2b: Torkoal|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798305788
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|move|p2a: Sneasler|Close Combat|p1a: Sylveon
+|-resisted|p1a: Sylveon|1
+|-damage|p1a: Sylveon|68/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1b: Farigiraf|Thunderbolt|p2b: Torkoal
+|-damage|p2b: Torkoal|25/177
+|move|p2b: Torkoal|Weather Ball|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p2b: Torkoal|move: Heal Block
+|upkeep
+|
+|t:|1798305789
+|switch|p1b: Kangaskhan|Kangaskhan-Mega, L50, F|100/100
+|turn|3
+|
+|t:|1798305793
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kangaskhan|Fake Out|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Sylveon|Hyper Voice|p2b: Torkoal|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-resisted|p2b: Torkoal|1
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798305795
+|switch|p2b: Delphox|Delphox, L50, M|160/160
+|turn|4
+|
+|t:|1798305798
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p1b: Kangaskhan|Sucker Punch|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|42/160
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|16/160
+|-hitcount|p2b: Delphox|2
+|move|p2b: Delphox|Heat Wave|p1a: Sylveon|[spread] p1b
+|-miss|p2b: Delphox|p1a: Sylveon
+|-damage|p1b: Kangaskhan|47/100
+|move|p2a: Sneasler|Close Combat|p1b: Kangaskhan
+|-supereffective|p1b: Kangaskhan|1
+|-damage|p1b: Kangaskhan|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kangaskhan
+|move|p1a: Sylveon|Hyper Voice|p2b: Delphox|[spread] p2a,p2b
+|-resisted|p2b: Delphox|1
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/155
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798305799
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|turn|5
+|
+|t:|1798305801
+|move|p1a: Sylveon|Quick Attack|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Torkoal
+|-damage|p1b: Torkoal|53/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Torkoal|Eruption|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

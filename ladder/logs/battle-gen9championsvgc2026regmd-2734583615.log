@@ -1,0 +1,119 @@
+|t:|1798270452
+|gametype|doubles
+|player|p1|Opponent|102|1813
+|player|p2|Stockvishy|266|1864
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798270471
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798270498
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|23/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Salamence|Hyper Voice|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Raichu|1
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Whimsicott|8/100
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798270500
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798270513
+|move|p1b: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|138/195
+|move|p1a: Regidrago|Dragon Energy|p2b: Salamence|[spread] p2a,p2b
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Salamence|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Salamence
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798270515
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|3
+|
+|t:|1798270520
+|move|p2a: Incineroar|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|75/100
+|move|p1b: Whimsicott|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|165/202
+|-unboost|p2a: Incineroar|spa|1
+|cant|p1a: Regidrago|flinch
+|
+|upkeep
+|turn|4
+|
+|t:|1798270524
+|move|p1b: Whimsicott|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|132/202
+|move|p1a: Regidrago|Dragon Energy|p2a: Incineroar
+|-damage|p2a: Incineroar|6/202
+|-damage|p1a: Regidrago|66/100|[from] item: Life Orb
+|move|p2a: Incineroar|Throat Chop|p1a: Regidrago
+|-damage|p1a: Regidrago|23/100
+|-start|p1a: Regidrago|Throat Chop|[silent]
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798270526
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|move|p1b: Whimsicott|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Opponent

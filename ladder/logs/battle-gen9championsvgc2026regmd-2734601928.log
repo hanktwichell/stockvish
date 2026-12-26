@@ -1,0 +1,194 @@
+|t:|1798275652
+|gametype|doubles
+|player|p1|Opponent|102|1803
+|player|p2|Stockvishy|266|1829
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798275660
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798275678
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Floette|[spread] p1b
+|-activate|p1a: Floette|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|45/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-heal|p1b: Rillaboom|51/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798275696
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|176/204
+|move|p2a: Salamence|Hyper Voice|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Floette|74/100
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Floette|Dazzling Gleam|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Rillaboom|110/204
+|faint|p2a: Salamence
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p1a: Floette|80/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|122/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798275698
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1798275708
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Incineroar|Parting Shot|p2b: Arcanine
+|-unboost|p2b: Arcanine|atk|1
+|-unboost|p2b: Arcanine|spa|1
+|
+|t:|1798275709
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100|[from] Parting Shot
+|
+|-heal|p1a: Floette|86/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798275716
+|switch|p2b: Rillaboom|Rillaboom, L50, F|122/204
+|move|p1b: Basculegion|Aqua Jet|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|100/204
+|move|p1a: Floette|Dazzling Gleam|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|120/207
+|-damage|p2b: Rillaboom|22/204
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|33/100
+|-damage|p2a: Kingambit|100/207|[from] item: Life Orb
+|
+|-heal|p1a: Floette|39/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|34/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|112/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798275721
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|70/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Kingambit|50/207|[from] item: Life Orb
+|
+|-heal|p1a: Floette|45/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|46/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|62/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798275723
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|turn|6
+|
+|t:|1798275727
+|move|p1b: Incineroar|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|28/204
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|cant|p2b: Rillaboom|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1798275730
+|move|p2a: Kingambit|Sucker Punch|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2a: Kingambit|42/207|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|82/100
+|-damage|p2b: Rillaboom|16/204|[from] Recoil
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Incineroar|75/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798275730
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|8
+|
+|t:|1798275733
+|move|p2a: Arcanine|Head Smash|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Stockvishy

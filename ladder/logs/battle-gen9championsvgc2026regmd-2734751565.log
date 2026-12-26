@@ -1,0 +1,164 @@
+|t:|1798308276
+|gametype|doubles
+|player|p1|Stockvishy|266|1688
+|player|p2|Opponent|1|1612
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798308284
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798308286
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Annihilape|Drain Punch|p2a: Indeedee
+|-damage|p2a: Indeedee|62/100
+|-damage|p1b: Annihilape|156/187|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798308290
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Salamence|Draco Meteor|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Indeedee
+|move|p1b: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1b: Annihilape|187/187|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798308291
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Armarouge|Armarouge, L50, M|100/100
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798308293
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Armarouge|Expanding Force|p1a: Rillaboom
+|-damage|p1a: Rillaboom|138/204
+|move|p1b: Annihilape|Rage Fist|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-heal|p1a: Rillaboom|150/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798308296
+|move|p1a: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|66/100
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Armarouge|Expanding Force|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-crit|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|
+|-heal|p2a: Sneasler|72/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798308298
+|switch|p1b: Salamence|Salamence-Mega, L50, M|172/172
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|5
+|
+|t:|1798308300
+|move|p2b: Armarouge|Wide Guard|p2b: Armarouge
+|-singleturn|p2b: Armarouge|Wide Guard
+|move|p2a: Sneasler|Rock Slide|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Arcanine|1
+|-crit|p1a: Arcanine
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Arcanine|64/202
+|-damage|p1b: Salamence|112/172
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler|[spread] 
+|-activate|p2a: Sneasler|move: Wide Guard
+|-activate|p2b: Armarouge|move: Wide Guard
+|move|p1a: Arcanine|Head Smash|p2b: Armarouge
+|-supereffective|p2b: Armarouge|1
+|-enditem|p2b: Armarouge|Focus Sash
+|-damage|p2b: Armarouge|1/100
+|-ability|p2b: Armarouge|Weak Armor|boost
+|-unboost|p2b: Armarouge|def|1
+|-boost|p2b: Armarouge|spe|2
+|
+|-heal|p2a: Sneasler|78/100|[from] Grassy Terrain
+|-heal|p2b: Armarouge|6/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|76/202|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798308302
+|move|p2b: Armarouge|Wide Guard|p2b: Armarouge
+|-singleturn|p2b: Armarouge|Wide Guard
+|move|p1a: Arcanine|Extreme Speed|p2b: Armarouge
+|-damage|p2b: Armarouge|0 fnt
+|faint|p2b: Armarouge
+|move|p2a: Sneasler|Rock Slide|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Arcanine|1
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Salamence|48/172
+|faint|p1a: Arcanine
+|cant|p1b: Salamence|flinch
+|
+|-heal|p2a: Sneasler|84/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798308304
+|move|p2a: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|win|Opponent

@@ -1,0 +1,137 @@
+|t:|1798279023
+|gametype|doubles
+|player|p1|Opponent|1|1792
+|player|p2|Stockvishy|266|1880
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|player|p2|
+|player|p2|Stockvishy|266|
+|player|p2|Stockvishy|266|
+|
+|t:|1798279048
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798279051
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|118/224
+|-status|p2a: Farigiraf|par
+|move|p2b: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|28/100
+|move|p1a: Armarouge|Armor Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798279053
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798279057
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Armarouge|[spread] p1a,p1b
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|68/100
+|-damage|p1b: Indeedee|69/100
+|move|p1a: Armarouge|Expanding Force|p2b: Dragonite|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Dragonite|123/168
+|
+|upkeep
+|turn|3
+|
+|t:|1798279061
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Basculegion|Liquidation|p1b: Indeedee
+|-damage|p1b: Indeedee|17/100
+|-damage|p2a: Basculegion|175/210|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Armarouge|Expanding Force|p2b: Dragonite|[spread] p2a,p2b
+|-damage|p2a: Basculegion|30/210
+|-damage|p2b: Dragonite|32/168
+|
+|upkeep
+|turn|4
+|
+|t:|1798279064
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Dragonite|Dragon Pulse|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|74/100
+|move|p2a: Basculegion|Liquidation|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|
+|upkeep
+|
+|t:|1798279066
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|28/100
+|turn|5
+|
+|t:|1798279069
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Raichu|Fake Out|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Psychic Terrain
+|move|p2a: Basculegion|Last Respects|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|164/207
+|
+|upkeep
+|
+|t:|1798279069
+|switch|p1a: Indeedee|Indeedee-F, L50, F|17/100
+|turn|6
+|
+|t:|1798279073
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Basculegion|0 fnt|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|faint|p2a: Basculegion
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Stockvishy

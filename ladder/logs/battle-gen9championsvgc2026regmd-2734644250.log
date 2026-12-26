@@ -1,0 +1,181 @@
+|t:|1798287383
+|gametype|doubles
+|player|p1|Opponent|102|1670
+|player|p2|Stockvishy|266|1831
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798287391
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798287394
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Low Kick|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|146/207
+|-status|p2a: Kingambit|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Dragonite|158/168|[from] Sandstorm
+|-damage|p1b: Milotic|94/100|[from] Sandstorm
+|-damage|p2a: Kingambit|134/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798287403
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|move|p2a: Kingambit|Iron Head|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|88/100
+|move|p1b: Milotic|Ice Beam|p2b: Sneasler
+|-damage|p2b: Sneasler|108/155
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|99/155|[from] Sandstorm
+|-damage|p1b: Milotic|88/100|[from] Sandstorm
+|-damage|p2a: Kingambit|122/207 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798287408
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|90/155|[from] Sandstorm
+|-damage|p1b: Milotic|82/100|[from] Sandstorm
+|-damage|p2a: Kingambit|110/207 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798287410
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Milotic
+|-damage|p2b: Sneasler|75/155|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-crit|p1a: Gholdengo
+|-damage|p1a: Gholdengo|26/100
+|move|p1a: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|53/207 brn
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2b: Sneasler
+|-damage|p1a: Gholdengo|16/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Kingambit|41/207 brn|[from] brn
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798287415
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|158/168
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Dragonite|atk|1
+|turn|5
+|
+|t:|1798287418
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Dragonite|Dragon Pulse|p1b: Staraptor
+|-crit|p1b: Staraptor
+|-damage|p1b: Staraptor|20/100y
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798287422
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Tyranitar|Rock Slide|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Basculegion|141/210
+|-damage|p2b: Dragonite|74/168
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Basculegion|Liquidation|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|
+|upkeep
+|
+|t:|1798287423
+|switch|p1a: Gholdengo|Gholdengo, L50|16/100
+|turn|7
+|
+|t:|1798287425
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2b: Dragonite|Heat Wave|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798287431
+|switch|p2a: Kingambit|Kingambit, L50, M|41/207 brn
+|move|p1a: Gholdengo|Protect||[still]
+|-fail|p1a: Gholdengo
+|move|p2b: Dragonite|Dragon Pulse|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|win|Stockvishy

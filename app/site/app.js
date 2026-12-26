@@ -125,6 +125,7 @@ async function init() {
     },
   });
   Watch.init();
+  Coach.init();
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
   $('#my-saved').addEventListener('change', loadSavedTeam);
   $('#my-save').addEventListener('click', saveTeam);
@@ -144,6 +145,8 @@ async function init() {
   $('#replay-browse').addEventListener('click', browseReplays);
   $('#puzzle-start').addEventListener('click', () => startPuzzle(false));
   $('#puzzle-daily').addEventListener('click', () => startPuzzle(false, true));
+  $('#puzzle-mine').addEventListener('click', practiseMine);
+  renderMineLabel();
   renderDailyLabel();
   $('#player-review').addEventListener('click', reviewPlayer);
   $('#player-name').addEventListener('keydown', e => { if (e.key === 'Enter') reviewPlayer(); });
@@ -200,6 +203,7 @@ function showTab(name) {
   $('#think-field').classList.toggle('hidden', name !== 'battle');
   if (name === 'meta') Meta.show();
   if (name === 'fair') Fair.show();
+  if (name === 'coach') Coach.render();
 }
 
 async function loadSpecies() {
@@ -708,6 +712,7 @@ function renderReplay() {
       <label class="field-inline">Turn <input id="replay-turn" type="range" min="1" max="${r.turns.length}" value="${k}"> <b>${k}</b> / ${r.turns.length}</label>
       <button id="replay-apply" class="primary">Put turn ${k} on the board</button>
       <button id="replay-review" title="Run the engine on every turn and grade each play, like a chess engine's game review">Review ${esc(r.players[me] || 'this player')}'s game</button>
+      <button id="replay-guided" title="Play your costliest turns again before seeing the answer">Guided review</button>
       <button id="replay-puzzle" title="A random turn of this game as a puzzle: guess the play before you see it">Puzzle from this game</button>
       ${r.id ? '<button id="replay-share" class="small" title="A link that opens this game at this turn, from this side">Copy link to this turn</button> <span id="replay-share-status" class="muted small"></span>' : ''}
       <button id="replay-note" title="Log this game's leads and brought Pokémon in your notes on ${esc(r.players[1 - me] || 'the opponent')}'s team">Save to notes on ${esc(r.players[1 - me] || 'opponent')}'s team</button>
@@ -722,6 +727,7 @@ function renderReplay() {
   $('#replay-turn').addEventListener('input', e => { S.replayTurn = Number(e.target.value); renderReplay(); });
   $('#replay-apply').addEventListener('click', applyReplayTurn);
   $('#replay-review').addEventListener('click', reviewReplay);
+  $('#replay-guided').addEventListener('click', guidedReview);
   $('#replay-note').addEventListener('click', recordReplayGame);
   $('#replay-share')?.addEventListener('click', async () => {
     const url = `${location.origin}${location.pathname}#game=${r.id}/${me}/${k}`;
@@ -822,13 +828,18 @@ function wireEvalGraph(box, r, onPick) {
   });
 }
 
+/** Your pasted team, unless the box only holds what the app guessed from this game. The server checks that it's the team played. */
+const ownTeam = () => (S.replay?.inferred[S.replaySide] && $('#my-paste').value.trim() === S.replay.pastes[S.replaySide].trim() ? null : S.my.team);
+/** What a review of the loaded game asks for. */
+const reviewAsk = () => ({ myTeam: ownTeam(), source: S.replay.source, side: S.replaySide, ...reviewTime(), engine: reviewEngine(S.replay?.formatId) });
 async function reviewReplay() {
-  const box = $('#review-box');
-  box.innerHTML = '';
+  $('#review-box').innerHTML = '';
   let r;
-  try {
-    r = await runJob('/api/jobs/review', { source: S.replay.source, side: S.replaySide, ...reviewTime(), engine: reviewEngine(S.replay?.formatId) }, $('#review-progress'), $('#replay-review'));
-  } catch { return; }
+  try { r = await runJob('/api/jobs/review', reviewAsk(), $('#review-progress'), $('#replay-review')); } catch { return; }
+  showReview(r);
+}
+function showReview(r) {
+  const box = $('#review-box');
   S.review = r;
   const rows = r.turns.map(t => t.grade ? `<tr>
       <td class="num">${t.turn}</td>
@@ -859,6 +870,129 @@ async function reviewReplay() {
   };
   $$('[data-review-turn]', box).forEach(b => b.addEventListener('click', () => pick(Number(b.dataset.reviewTurn))));
   wireEvalGraph(box, r, pick);
+}
+
+/* ---------------- guided review ---------------- */
+
+/**
+ * The turns that gave up the most (src/engine/guided.ts), one at a time: you choose first, then see what was better.
+ * The verdicts stay hidden until the end. Every turn shown is kept as one of your puzzles.
+ */
+async function guidedReview() {
+  const box = $('#review-box'), btn = $('#replay-guided'), ask = reviewAsk(), replay = S.replay;
+  box.innerHTML = '';
+  let review, g;
+  try {
+    review = await runJob('/api/jobs/review', ask, $('#review-progress'), btn);
+    g = await runJob('/api/jobs/guided-review', { ...ask, turns: review.key }, $('#review-progress'), btn);
+  } catch { return; }
+  if (S.replay !== replay) return; // another game was loaded meanwhile
+  const answers = [];
+  const step = async i => {
+    if (i >= g.stops.length) return finish();
+    const stop = g.stops[i];
+    S.replaySide = ask.side; S.replayTurn = stop.turn;
+    renderReplay();
+    await applyReplayTurn();
+    box.innerHTML = `<div class="review guided"><div class="muted small">Guided review · ${i + 1} of ${g.stops.length}</div><div id="stop"></div></div>`;
+    askStop($('#stop'), stop, { did: replay.turns[stop.turn - 1].actions[1 - ask.side].map(actionText), guessed: g.guessed, next: i + 1 < g.stops.length ? 'Next turn' : 'Finish', onAnswer: ok => {
+      answers.push(ok);
+      if (replay.id) keepPuzzle({ id: replay.id, side: ask.side, stop, guessed: g.guessed, opponent: replay.players[1 - ask.side] }, ok);
+    }, onNext: () => step(i + 1) });
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  const finish = () => {
+    const n = g.stops.length, right = answers.filter(Boolean).length, turns = g.focus?.turns || [];
+    box.innerHTML = `<div class="review guided">
+      <h3>${n ? `You found a better play on ${right} of ${n} turn${n === 1 ? '' : 's'}` : 'No clear mistakes in this game'}</h3>
+      ${n ? `<p>To work on, from this game: <b>${esc(g.focus?.text || 'the turns above')}</b>${turns.length ? ` (turn${turns.length === 1 ? '' : 's'} ${turns.join(' and ')})` : ''}. One game doesn't make a habit; review a few of your games to see what repeats.</p>` : '<p>Nothing you played clearly gave up ground when the engine looked longer.</p>'}
+      ${g.dropped ? `<p class="muted small">${g.dropped} turn${g.dropped === 1 ? '' : 's'} looked like a mistake at first and didn't hold up.</p>` : ''}
+      ${n ? `<p class="muted small">${replay.id ? 'These turns are now in <b>Your puzzles</b>, and come back in a few days.' : "A pasted game can't be loaded again later, so these turns aren't kept as puzzles."}</p>` : ''}
+      <div class="row"><button class="primary" id="guided-full">Show the full review</button></div></div>`;
+    $('#guided-full').addEventListener('click', () => showReview(review));
+    renderMineLabel();
+  };
+  Coach.log({
+    key: `${replay.id || `${replay.players.join(' v ')}, ${replay.turns.length} turns, ${replay.winner}`}:${ask.side}`, accuracy: review.accuracy, won: review.won,
+    slips: g.stops.map(s => ({ turn: s.turn, cost: s.cost, themes: s.themes.map(t => t.text) })),
+  });
+  if (g.stops.length) step(0); else finish();
+}
+
+/** One turn to answer. `onAnswer(ok)` runs once; `onNext` when they move on. */
+function askStop(el, stop, { did = [], guessed = false, next, onAnswer, onNext }) {
+  const lines = l => l.map(x => `<span class="play-line">${esc(x)}</span>`).join(''), key = l => [...l].sort().join('|');
+  el.innerHTML = `<h3>Turn ${stop.turn}: what would you play?</h3>
+    <p class="muted small">The board shows the position. More than one answer can be right.${guessed ? ' <b>Your moves were guessed from the game</b>, so an answer may use one you don\u2019t run. Paste your team above for exact answers.' : ''}</p>
+    <div class="puzzle-options">${stop.options.map((o, i) => `<button class="puzzle-option" data-stop="${i}">${lines(o.labels)}</button>`).join('')}</div>
+    <div class="stop-reveal" aria-live="polite"></div>`;
+  $$('[data-stop]', el).forEach(b => b.addEventListener('click', () => {
+    const pick = stop.options[Number(b.dataset.stop)], best = Math.max(...stop.options.map(o => o.score));
+    $$('[data-stop]', el).forEach((x, i) => { x.disabled = true; if (stop.options[i].ok) x.classList.add('right'); });
+    b.classList.add('picked');
+    onAnswer(pick.ok);
+    const verdict = pick.ok ? (key(pick.labels) === key(stop.best) ? "Yes, that's the engine's play." : 'Yes, as good as the best, as far as the engine can tell.')
+      : pick.played ? `That's what was played. It gave up about ${stop.cost} points.` : `Not this one: it gives up about ${Math.round((best - pick.score) * 10) / 10} points.`;
+    const small = key(stop.fix) !== key(stop.best);
+    $('.stop-reveal', el).innerHTML = `
+      <p class="recommend">${verdict}</p>
+      <table><tr><th>Play</th><th class="num">Win chance</th><th></th></tr>
+      ${[...stop.options].sort((a, c) => c.score - a.score).map(o => `<tr class="${o.ok ? 'best' : ''}"><td>${lines(o.labels)}</td><td class="num">${o.score}</td>
+        <td>${o.ok ? '<span class="tag">good</span> ' : ''}${o.played ? '<span class="tag la">played</span> ' : ''}${o === pick ? '<span class="tag both">your pick</span>' : ''}</td></tr>`).join('')}</table>
+      <ul class="why">
+        ${stop.themes.length ? `<li><b>${stop.themes.map(t => esc(t.text)).join('; ')}.</b>${small ? ` The smallest change that fixes it: ${stop.fix.map(esc).join(' and ')}.` : ''}</li>` : ''}
+        ${stop.facts.map(f => `<li>${esc(f)}</li>`).join('')}
+        ${stop.likely.length ? `<li>Likeliest from them: ${stop.likely.map(l => `${l.labels.map(esc).join(' and ')} (${l.share}%)`).join('; ')}.</li>` : ''}
+        ${did.length ? `<li>What they did: ${did.map(esc).join(' and ')}.</li>` : ''}
+      </ul>
+      <p class="muted small">Win chances are the engine's, and it overstates what one play costs. It also knows what their Pokémon showed later in the game. Damage is what the panel shows for this board.</p>
+      <div class="row"><button class="primary" data-next>${next}</button></div>`;
+    $('[data-next]', el).addEventListener('click', onNext);
+  }));
+}
+
+/* Your puzzles: turns from your guided reviews. They come back after 1, 3, 7 and 21 days; a miss starts again. */
+const PUZZLE_DAYS = [1, 3, 7, 21], DAY = 864e5, MAX_PUZZLES = 200;
+const myPuzzles = () => { try { const l = JSON.parse(localStorage.getItem('vgc.myPuzzles')); return Array.isArray(l) ? l : []; } catch { return []; } };
+const saveMine = list => { try { localStorage.setItem('vgc.myPuzzles', JSON.stringify(list.slice(-MAX_PUZZLES))); } catch { /* storage full or blocked: this one isn't kept */ } renderMineLabel(); };
+const duePuzzles = () => myPuzzles().filter(p => p.due <= Date.now()).sort((a, b) => a.due - b.due);
+/** Adds a turn, or moves one on: found, it waits longer and after the last wait it's done; missed, it starts again. */
+function keepPuzzle(p, ok) {
+  const list = myPuzzles(), same = x => x.id === p.id && x.side === p.side && x.stop.turn === p.stop.turn, old = list.find(same), rest = list.filter(x => !same(x));
+  if (ok && old && old.due > Date.now()) return old.step; // answered again before it was due: it still waits
+  const step = ok ? (old ? old.step + 1 : 1) : 0;
+  saveMine(step >= PUZZLE_DAYS.length ? rest : [...rest, { ...p, step, due: Date.now() + PUZZLE_DAYS[step] * DAY }]);
+  return step;
+}
+function renderMineLabel() {
+  const all = myPuzzles(), due = duePuzzles().length, btn = $('#puzzle-mine');
+  btn.classList.toggle('hidden', !all.length);
+  btn.textContent = `Your puzzles (${due ? `${due} due` : 'none due'})`;
+  btn.disabled = !due;
+  btn.title = due ? 'Turns from your guided reviews, to play again' : all.length ? `Next one: ${new Date(Math.min(...all.map(p => p.due))).toLocaleDateString()}` : '';
+}
+async function practiseMine() {
+  const [p] = duePuzzles(), box = $('#review-box'), btn = $('#puzzle-mine');
+  if (!p) return renderMineLabel();
+  btn.disabled = true;
+  try {
+    $('#replay-source').value = `https://replay.pokemonshowdown.com/${p.id}`;
+    Match.forget();
+    S.replay = await api('/api/import-replay', { source: $('#replay-source').value });
+    S.replaySide = p.side; S.replayTurn = p.stop.turn;
+    renderReplay();
+    await applyReplayTurn();
+  } catch (e) {
+    box.innerHTML = `<p class="error">Couldn't load that game: ${esc(e.message)} <button class="small" id="mine-drop">Remove this puzzle</button></p>`;
+    $('#mine-drop').addEventListener('click', () => { saveMine(myPuzzles().filter(x => !(x.id === p.id && x.side === p.side && x.stop.turn === p.stop.turn))); box.innerHTML = ''; });
+    return renderMineLabel();
+  }
+  box.innerHTML = `<div class="review guided"><div class="muted small">Your puzzles · against ${esc(p.opponent || 'an opponent')}</div><div id="stop"></div></div>`;
+  askStop($('#stop'), p.stop, { did: S.replay.turns[p.stop.turn - 1].actions[1 - p.side].map(actionText), guessed: p.guessed, next: 'Next puzzle', onAnswer: ok => {
+    const step = keepPuzzle(p, ok);
+    $('#stop').insertAdjacentHTML('beforeend', `<p class="muted small">${step >= PUZZLE_DAYS.length ? 'Solved four times: done with this one.' : `Back in ${PUZZLE_DAYS[step]} day${PUZZLE_DAYS[step] === 1 ? '' : 's'}.`}</p>`);
+  }, onNext: () => { if (duePuzzles().length) practiseMine(); else box.innerHTML = '<div class="review guided"><p>No more puzzles due today.</p></div>'; } });
+  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 /** The replay's teams in the two team boxes, from the chosen side. */
@@ -1306,13 +1440,13 @@ const backCell = back => `<span class="back">${back.map(n => `<span class="pk">$
 /** Marks the pick you made last game. */
 const lastTag = (p, last) => (last && samePick(p, last) ? '<span class="tag last-pick" title="What you brought and led in your last game against them">last game</span>' : '');
 /** The recommendation at the top of a preview card, with the actions that follow from it. */
-const previewCallout = (best, win) => `<div class="callout">
+const previewCallout = (best, win, why = false) => `<div class="callout">
       <div class="callout-main">
         <div class="callout-label">Bring</div>
         <div class="callout-pick">${leadCell(best.lead)}<span class="callout-sep">lead</span>${backCell(best.back)}<span class="callout-sep">back</span></div>
         <div class="muted small">Win chance <b class="win">${win}</b></div>
       </div>
-      <div class="callout-actions"><button class="primary" data-lead-best title="Put this bring and lead on the battle board">Start with this</button>${planBtn()}</div>
+      <div class="callout-actions"><button class="primary" data-lead-best title="Put this bring and lead on the battle board">Start with this</button>${why ? '<button id="why-lead" title="How this lead does against each lead they are likely to open with, its weak spot, and what it depends on">Why this lead</button>' : ''}${planBtn()}</div>
     </div>`;
 
 /** The one-on-one matchup heat table (both engines' preview cards). */
@@ -1324,6 +1458,51 @@ function matchupDetails(t) {
       </table></div>
       <p class="muted small">Green = you win the 1-on-1 (KO first, counting speed); red = they do. Hover a cell for the moves used.</p>
     </details>`;
+}
+
+/* ---------------- why this lead ---------------- */
+
+/** "Why this lead" (src/engine/lead-coach.ts): opens under the recommendation. `ask` is what the preview asked with. */
+function wireWhyLead(out, ask, pick) {
+  $('#why-lead', out)?.addEventListener('click', async e => {
+    const box = $('#lead-coach', out), btn = e.currentTarget;
+    btn.disabled = true;
+    box.innerHTML = '<p class="muted small">Playing this lead against each of theirs…</p>';
+    try {
+      const r = await api('/api/lead-coach', { ...ask, pick });
+      box.innerHTML = r ? leadCoachHtml(r) : '<p class="muted">The quick games can\u2019t play one of these teams, so there is nothing to explain it with.</p>';
+    } catch (err) { box.innerHTML = `<p class="error">${esc(err.message)}</p>`; }
+    btn.disabled = false;
+    box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+}
+
+/** Every sentence states a number from the games or the damage table; a cause only when taking it away cost games. */
+function leadCoachHtml(r) {
+  const pair = l => l.map(esc).join(' + '), weak = r.leads[r.weak], several = r.leads.length > 1;
+  const hit = h => (h ? `${esc(h.from)}'s ${esc(h.move)} → ${esc(h.to)} <b>${h.dmg}%</b>` : '<span class="muted">none</span>');
+  const answer = b => `<div>${leadCell(b.lead)} <span class="nowrap"><b>${b.win}%</b> <span class="muted small">±${b.margin}</span></span></div>`;
+  const helps = r.reasons.filter(x => x.clear && x.worth > 0), hurts = r.reasons.filter(x => x.clear && x.worth < 0), unsure = r.reasons.filter(x => !x.clear);
+  const part = x => `<b>${esc(x.who)}'s ${esc(x.what)}</b>`;
+  const o = r.order;
+  return `<div class="lead-coach">
+    <h3>Why ${pair(r.pick.lead)}</h3>
+    <p>${several ? `Its hardest matchup is <b>${pair(weak.lead)}</b>: ${weak.win}% there, ${r.pick.win}% over the leads below.` : `They nearly always lead <b>${pair(weak.lead)}</b>, and it wins ${weak.win}% there.`}
+      ${weak.better.length ? `If you expect that lead, <b>${pair(weak.better[0].lead)}</b> does better (${weak.better[0].win}%).` : 'No other lead of yours clearly does better there.'}</p>
+    <div class="scroll-x"><table><tr class="head"><th>If they lead</th><th class="num">Likely</th><th class="num">You win</th><th>Biggest hits</th><th>Clearly better</th></tr>
+    ${r.leads.map((l, k) => `<tr class="${several && k === r.weak ? 'weak' : ''}"><td>${leadCell(l.lead)}${several && k === r.weak ? ' <span class="tag bad-tag">weak spot</span>' : ''}</td>
+      <td class="num" data-label="Likely">${l.share}%</td><td class="num nowrap" data-label="You win"><b>${l.win}%</b> <span class="muted small">±${l.margin}</span></td>
+      <td class="small"><span class="muted">Yours</span> ${hit(l.yourHit)}<br><span class="muted">Theirs</span> ${hit(l.theirHit)}</td>
+      <td data-label="Clearly better">${l.better.map(answer).join('') || '<span class="muted">nothing</span>'}</td></tr>`).join('')}
+    </table></div>
+    <ul class="why">
+      ${helps.map(x => `<li>${part(x)} is a reason: with ${esc(x.instead)} instead, you win ${x.worth} points less often in these games (±${x.margin}).</li>`).join('')}
+      ${o?.clear ? (o.gain > 0 ? `<li>The same four led any other way does worse. The next best, ${pair(o.lead)}, wins ${o.gain} points less often (±${o.margin}).</li>` : `<li>The same four does better led by <b>${pair(o.lead)}</b>: ${-o.gain} points more (±${o.margin}).</li>`) : o ? `<li>Leading the same four with ${pair(o.lead)} is about as good.</li>` : ''}
+      ${hurts.map(x => `<li>${part(x)} isn't helping here: with ${esc(x.instead)} instead, you win ${-x.worth} points more often (±${x.margin}).</li>`).join('')}
+      ${unsure.length ? `<li class="muted">No clear difference without ${unsure.map(x => `${esc(x.who)}'s ${esc(x.what)}`).join(', ')}.</li>` : ''}
+    </ul>
+    <p class="muted small">From ${r.games.toLocaleString()} quick games in ${(r.ms / 1000).toFixed(1)}s, scaled to real battles. The leads shown are ${r.covered}% of what they're likely to open with. The quick games' players look one turn ahead, so they can undervalue plans that pay off later. Damage is each Pokémon's best attack at full HP${S.sheets === 'closed' ? ', against their likeliest sets' : ''}.</p>
+  </div>`;
 }
 
 /* ---------------- game plan ---------------- */
@@ -2176,7 +2355,7 @@ const LOOK_MS = 2000;
  */
 async function* looksAt(pos, fits, left, who = { id: 'rust' }) {
   const plays = playsLike(pos, fits), looks = [];
-  const asks = pos.guesses?.length ? pos.guesses : [{ log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams }];
+  const asks = pos.guesses?.length ? pos.guesses : [{ log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, spreads: pos.spreads }];
   for (let i = 0, ms = 0; ; i++) {
     if (i % asks.length === 0) {
       const t = left();
@@ -2187,7 +2366,7 @@ async function* looksAt(pos, fits, left, who = { id: 'rust' }) {
     const given = i || asks.length > 1 ? ms : 500;
     const ask = () => askRust({ op: 'best', id: Date.now() + i, ...asks[i % asks.length], ms: given, top: 300, seed: i + 1, ...(plays.length ? { plays } : {}) }, who.id === 'salamence' ? 'salamence' : 0);
     let r = await ask().catch(e => { if (['Stopped', 'Cancelled'].includes(e.message)) throw e; return { error: e.message }; });
-    if (r.error && !i && who.id === 'salamence') { killRust('salamence'); Object.assign(who, { id: 'rust', instead: true }); r = await ask(); }
+    if (r.error && !i && who.id === 'salamence') { console.warn(`Salamence gave way to Dragonite: ${r.error}`); killRust('salamence'); Object.assign(who, { id: 'rust', instead: true }); r = await ask(); }
     if (r.error) throw new Error(r.error);
     looks.push({ r, ms: given });
     yield looks;
@@ -2318,7 +2497,8 @@ async function rustPreview() {
   out.innerHTML = `
   <div class="card">
     <h2>Team preview <span class="tag la">${DRAGONITE}</span></h2>
-    ${previewCallout(best, `${win}%`)}
+    ${previewCallout(best, `${win}%`, !!quick)}
+    <div id="lead-coach"></div>
     ${hist.html}
     <div class="result-grid">
       <div>
@@ -2344,6 +2524,7 @@ async function rustPreview() {
   $$('[data-lead]', out).forEach(b => b.addEventListener('click', () => startBoard(picks[Number(b.dataset.lead)], start)));
   $('[data-lead-best]', out).addEventListener('click', () => startBoard(best, start));
   out.scrollIntoView({ behavior: 'smooth' });
+  if (quick) wireWhyLead(out, { format: S.format, sheets: S.sheets, myTeam: S.my.team, oppTeam: S.opp.team, policy: theirs.policy, seen: hist.seen, quality: thinkQuality() }, best);
   wirePlan(out, { picks: [best, ...picks.filter(p => !samePick(p, best))], oppPicks, table: pos.table, engine: DRAGONITE, win });
 }
 

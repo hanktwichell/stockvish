@@ -1,0 +1,157 @@
+|t:|1798295402
+|gametype|doubles
+|player|p1|Stockvishy|266|1807
+|player|p2|Opponent|102|1938
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798295410
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|182/182
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798295438
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Staraptor|Close Combat|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|121/166
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Regidrago|Dragon Energy|p1b: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|110/182
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Golisopod|Leech Life|p2b: Regidrago
+|-damage|p2b: Regidrago|49/100
+|-heal|p1a: Golisopod|179/182|[from] drain|[of] p2b: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798295441
+|switch|p1b: Archaludon|Archaludon, L50, M|197/197
+|turn|2
+|
+|t:|1798295461
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|move|p2a: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|39/197
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Regidrago|Dragon Energy|p1a: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|1
+|-enditem|p1a: Garchomp|Haban Berry|[eat]
+|-enditem|p1a: Garchomp|Haban Berry|[weaken]
+|-damage|p1a: Garchomp|88/185
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798295461
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|179/182
+|turn|3
+|
+|t:|1798295470
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1b: Golisopod|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|1
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p1b: Golisopod|144/182
+|faint|p1a: Garchomp
+|move|p1b: Golisopod|Leech Life|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|-heal|p1b: Golisopod|182/182|[from] drain|[of] p2b: Regidrago
+|faint|p2b: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798295471
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1798295473
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Heatran|Earth Power|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798295475
+|move|p2a: Staraptor|Brave Bird|p1b: Golisopod
+|-damage|p1b: Golisopod|122/182
+|-damage|p2a: Staraptor|88/100|[from] Recoil
+|move|p2b: Heatran|Earth Power|p1b: Golisopod
+|-damage|p1b: Golisopod|73/182
+|move|p1b: Golisopod|Leech Life|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|84/100
+|-heal|p1b: Golisopod|88/182|[from] drain|[of] p2b: Heatran
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798295478
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Heatran|Earth Power|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798295481
+|move|p2a: Staraptor|Brave Bird|p1b: Golisopod
+|-damage|p1b: Golisopod|28/182
+|-damage|p2a: Staraptor|76/100|[from] Recoil
+|move|p2b: Heatran|Earth Power|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|Opponent

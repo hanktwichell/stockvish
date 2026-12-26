@@ -1,0 +1,148 @@
+|t:|1798296060
+|gametype|doubles
+|player|p1|Opponent|102|1715
+|player|p2|Stockvishy|266|1768
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798296068
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|199/199
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Basculegion|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798296078
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Salamence
+|-resisted|p1b: Salamence|2
+|-damage|p1b: Salamence|90/100
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798296081
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|179/207
+|
+|-heal|p2a: Kingambit|191/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798296083
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|137/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798296087
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Heatran|Heatran, L50, M|168/168
+|turn|4
+|
+|t:|1798296090
+|switch|p2b: Rillaboom|Rillaboom, L50, M|199/199
+|move|p1b: Salamence|Hyper Voice|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Heatran|138/168
+|-damage|p2b: Rillaboom|1/199
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Heatran
+|-damage|p2a: Heatran|39/168
+|move|p2a: Heatran|Heat Wave|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Kingambit|26/100
+|-damage|p1b: Salamence|68/100
+|
+|-heal|p1a: Kingambit|32/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|49/168|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|13/199|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798296095
+|move|p2b: Rillaboom|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|56/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|cant|p1b: Salamence|flinch
+|
+|-heal|p1a: Kingambit|38/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|25/199|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798296095
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|137/189
+|turn|6
+|
+|t:|1798296098
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Salamence|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Staraptor
+|faint|p2b: Rillaboom
+|
+|win|Opponent
