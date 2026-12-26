@@ -103,3 +103,7 @@ All arena scores: 32 search steps a turn unless said, sets open, against `hum`, 
   more games each (seed 7003), and 1.2 ships only if the difference over all 2,400 is clearly above zero (its 95% interval).
 - **1.2 against v1.1 in Showdown**, 2 s a move, three games at once, sets hidden, 200 games: **83-117 (41.5% ±6.8)**, a clear loss, larger than the arena's 46.0%. 2 fallbacks in 3,322 decisions (v1.1: none; cause not looked
   at), slowest move 2.02 s. So far this candidate has a proven cost against engines and no proven gain against the human-like player; the 1,600 further games each decide.
+- **Dec 26: 1.2 is dropped.** The deciding 1,600 more games each against the human-like player (0.5 s, sets hidden, seed 7003), with the first 800: the 1.2 candidate 2,225 of 2,400, v1.1 2,205; difference by pairs of games
+  **+0.83 ±1.47 points**. The rule set before these games asked for an interval clearly above zero. It is not, and the candidate lost to v1.1 83-117. v1.1 stays the version in play; the number 1.2 is still free.
+  What this says: the gain seen in our own arena with sets open (+3.2 ±1.6) did not show with sets hidden in Showdown; a player that wins 92% leaves little room to measure one. Next measures of doubles need a stronger human-like
+  opponent, or real ladder games.
