@@ -1,0 +1,172 @@
+|t:|1798276928
+|gametype|doubles
+|player|p1|Opponent|101|1769
+|player|p2|StockvishMetagross|265|1993
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798276936
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1a: Kangaskhan
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798276942
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Torkoal
+|-damage|p1a: Torkoal|60/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|53/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798276948
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|move|p1a: Torkoal|Earth Power|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p2a: Glimmora|Power Gem|p1a: Torkoal
+|-supereffective|p1a: Torkoal|1
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|move|p2b: Staraptor|Close Combat|p1b: Sylveon
+|-resisted|p1b: Sylveon|1
+|-damage|p1b: Sylveon|73/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798276949
+|switch|p1a: Farigiraf|Farigiraf, L50, F|53/100
+|turn|3
+|
+|t:|1798276954
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Farigiraf|Helping Hand|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Kingambit|75/207
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798276958
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Sylveon|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|119/160
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|6/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798276958
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|turn|5
+|
+|t:|1798276961
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798276963
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|189/189
+|move|p1a: Kangaskhan|Double-Edge|p2a: Staraptor
+|-damage|p2a: Staraptor|71/189
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|26/189
+|-hitcount|p2a: Staraptor|2
+|-damage|p1a: Kangaskhan|74/100|[from] Recoil
+|move|p2b: Ceruledge|Bitter Blade|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|29/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798276966
+|switch|p2a: Glimmora|Glimmora, L50, M|119/160
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|
+|upkeep
+|turn|8
+|
+|t:|1798276968
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|move|p2b: Glimmora|Earth Power|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|3/100
+|-unboost|p1a: Kangaskhan|spd|1
+|
+|upkeep
+|turn|9
+|
+|t:|1798276970
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Kangaskhan
+|-immune|p1a: Kangaskhan
+|move|p2b: Glimmora|Earth Power|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|
+|win|StockvishMetagross
