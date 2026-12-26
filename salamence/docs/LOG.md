@@ -473,3 +473,14 @@ Tyranitar the later rounds are worse: its memory of us may be catching up.
 
 Versus asked whether the ladder models could know our engines. Both learned only what the *opponents* of our bots chose. Checked again: 16,872 of the 17,446 games have both names, and in every one exactly one account is
 ours. But 14,371 of them were against accounts with the bot rank: "ladder opponents" are largely other people's bots, not mainly people, which may be why the models help against engines too.
+
+**Round 10, second half** (300,000 games by `a64`, 20:00-21:59 UTC). `b64`: all 600,000 games, 12,000 steps from `a64`. Held-out loss on the last part (full / value-only records), and play:
+
+| Network | s12 | Play, 48 steps, given leads |
+|---|---|---|
+| r8 | 0.3709 / 0.3817 | |
+| `a64` | 0.3664 / 0.3766 | 52.4% ± 1.2 against r8 |
+| `b64` | 0.3645 / 0.3755 | **51.4% ± 1.3** against `a64` (4,000 games) |
+| `a128` (first half only) | 0.3640 / 0.3718 | |
+
+A correction to the first half: on these games, which neither had seen, `a128` is 0.007 to 0.010 better than r8 and `a64` 0.0045 to 0.005, so 1.5 to 2 times, not four.
