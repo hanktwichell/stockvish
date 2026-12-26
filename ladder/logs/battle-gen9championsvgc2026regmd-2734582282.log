@@ -1,0 +1,104 @@
+|t:|1798270101
+|gametype|doubles
+|player|p1|Opponent|170|2260
+|player|p2|StockvishSalamence|1|2081
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798270108
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798270111
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Regidrago|Draco Meteor|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Blizzard|p1b: Charizard|[spread] p1b
+|-miss|p2a: Ninetales|p1a: Regidrago
+|-damage|p1b: Charizard|65/100
+|move|p1b: Charizard|Scorching Sands|p2a: Ninetales
+|-damage|p2a: Ninetales|95/150
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798270112
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|2
+|
+|t:|1798270114
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798270116
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Charizard
+|-damage|p1b: Charizard|38/100
+|move|p2a: Ninetales|Blizzard|p1a: Garchomp|[spread] p1a,p1b
+|-supereffective|p1a: Garchomp|2
+|-damage|p1a: Garchomp|1/100
+|-damage|p1b: Charizard|3/100
+|move|p1a: Garchomp|Earthquake|p2b: Ceruledge|[spread] p2a,p2b
+|-immune|p1b: Charizard
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|7/150
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p1b: Charizard|Weather Ball|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798270118
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798270121
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Charizard|Weather Ball|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent
