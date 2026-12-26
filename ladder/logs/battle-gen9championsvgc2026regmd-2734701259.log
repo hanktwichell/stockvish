@@ -1,0 +1,300 @@
+|t:|1798299554
+|gametype|doubles
+|player|p1|Opponent|169|1895
+|player|p2|Stockvishy|266|1713
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, M|
+|teampreview|4
+|
+|t:|1798299563
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|switch|p2b: Garchomp|Garchomp, L50, F|185/185
+|turn|1
+|
+|t:|1798299565
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Grimmsnarl|Parting Shot|p2b: Garchomp
+|-unboost|p2b: Garchomp|atk|1
+|-unboost|p2b: Garchomp|spa|1
+|
+|t:|1798299565
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100|[from] Parting Shot
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Garchomp|Rock Slide|p1a: Pelipper|[spread] p1a,p1b
+|-supereffective|p1a: Pelipper|1
+|-damage|p1a: Pelipper|71/100
+|-damage|p1b: Sinistcha|88/100
+|move|p2a: Charizard|Heat Wave|p1a: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Pelipper|1
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1a: Pelipper|55/100
+|-damage|p1b: Sinistcha|44/100
+|-status|p1a: Pelipper|brn
+|move|p1b: Sinistcha|Strength Sap|p2b: Garchomp
+|-unboost|p2b: Garchomp|atk|1
+|-heal|p1b: Sinistcha|100/100
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Pelipper|49/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798299567
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|switch|p1a: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|move|p2a: Charizard|Heat Wave|p1b: Archaludon|[spread] p1a,p1b
+|-damage|p1a: Grimmsnarl|77/100
+|-damage|p1b: Archaludon|87/100
+|-status|p1a: Grimmsnarl|brn
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Grimmsnarl|71/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798299570
+|switch|p2a: Garchomp|Garchomp, L50, F|185/185
+|move|p1a: Grimmsnarl|Light Screen|p1a: Grimmsnarl
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Grimmsnarl
+|-damage|p1a: Grimmsnarl|42/100 brn
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Garchomp
+|-immune|p2a: Garchomp
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1a: Grimmsnarl|36/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798299572
+|move|p1a: Grimmsnarl|Reflect|p1a: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|56/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1b: Archaludon|[spread] p1a
+|-miss|p2b: Archaludon|p1b: Archaludon
+|-resisted|p1a: Grimmsnarl|2
+|-damage|p1a: Grimmsnarl|34/100 brn
+|-unboost|p1a: Grimmsnarl|spa|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|131/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|143/197|[from] item: Leftovers
+|-damage|p1a: Grimmsnarl|28/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798299575
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Grimmsnarl|Parting Shot|p2a: Garchomp
+|-unboost|p2a: Garchomp|atk|1
+|-unboost|p2a: Garchomp|spa|1
+|
+|t:|1798299575
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100|[from] Parting Shot
+|-heal|p1b: Archaludon|81/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|69/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Aura Sphere|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|155/197|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798299577
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, F|155/155
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Archaludon|Snarl|p1a: Sinistcha|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|75/100
+|-damage|p1b: Archaludon|61/100
+|-unboost|p1a: Sinistcha|spa|1
+|-unboost|p1b: Archaludon|spa|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Aura Sphere|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|23/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1a: Sinistcha|Life Dew|p1a: Sinistcha|[spread] p1a,p1b
+|-heal|p1a: Sinistcha|100/100
+|-heal|p1b: Archaludon|86/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Archaludon|35/197|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798299580
+|switch|p1a: Pelipper|Pelipper, L50, F|49/100 brn
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p2a: Charizard|Heat Wave|p1b: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|38/100 brn
+|-damage|p1b: Archaludon|76/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|47/197|[from] item: Leftovers
+|-damage|p1a: Pelipper|32/100 brn|[from] brn
+|upkeep
+|
+|t:|1798299582
+|switch|p2a: Garchomp|Garchomp, L50, F|185/185
+|turn|8
+|
+|t:|1798299585
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Archaludon|100/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|87/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|72/100
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798299586
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|turn|9
+|
+|t:|1798299588
+|move|p2b: Farigiraf|Helping Hand|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|56/100
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Farigiraf
+|-damage|p2b: Farigiraf|27/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|83/224|[from] item: Sitrus Berry
+|move|p1a: Sinistcha|Life Dew||[still]|[spread] p1a,p1b
+|-fail|p1a: Sinistcha|heal
+|-heal|p1b: Archaludon|81/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798299591
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|87/100
+|-damage|p2a: Garchomp|155/185|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p1b: Archaludon|Dragon Pulse|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-enditem|p2a: Garchomp|Haban Berry|[eat]
+|-enditem|p2a: Garchomp|Haban Berry|[weaken]
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p2b: Farigiraf|Psychic|p1a: Sinistcha
+|-damage|p1a: Sinistcha|65/100
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|turn|11
+|
+|t:|1798299593
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|Reflect
+|upkeep
+|turn|12
+|
+|t:|1798299595
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|win|Opponent
