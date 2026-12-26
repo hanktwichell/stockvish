@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T17:41:15.588Z",
+ "updated": "2026-12-26T17:41:50.948Z",
  "versions": [
   {
    "version": "1.0",
@@ -1244,6 +1244,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734742543",
+   "date": "2026-12-26T17:39:21.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Floette + Mega Garchomp-Z (Dragapult)",
+   "teamId": null,
+   "rating": 1848,
+   "ratingAfter": 1821,
+   "oppRating": 1764,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Dragapult",
+    "Garchomp",
+    "Floette-Eternal",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Metagross",
+    "Regidrago",
+    "Sneasler",
+    "Indeedee-F",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Whimsicott",
+    "Indeedee-F",
+    "Metagross",
+    "Sneasler"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Indeedee-F / Metagross",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734742543",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734742543.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734742543.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734742456",
    "date": "2026-12-26T17:39:06.000Z",
