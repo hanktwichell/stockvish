@@ -595,3 +595,15 @@ Over both fields on v1.9 the new Team S is about 4 ± 2 points ahead of the pick
 Mega Floette / Kingambit is 5.8 ± 3.0 ahead of the pick here and 3.1 ± 2.8 at full strength, 2.0 ± 2.8 behind on `tour-field-2`, and level with it in real matches. On the older build it was behind. The choice between the two is open again.
 
 **This setting is no more like real tournaments than the old one.** Against real matches (`../results/matches/sim-people-preview.md`, 3,069 matches) it scores 0.16 ± 0.05, where 1 is full agreement; the old build with its own preview scores 0.22 ± 0.05 (2,986 matches). Beside the people model it adds nothing certain (0.08 ± 0.06). So bringing people's fours is not a way to choose a team for a person: real matches stay the guide.
+
+**The Martyrs + Staraptor + Regidrago are level with the new Team S.** The same 48 lists, seeds and settings as above:
+
+| Team | We search for the four, v1.9 at full strength (`v19-final.md`, `v19-final-2.md`) | We bring what people would (`people-preview.md`, `people-preview-2.md`) |
+|---|---|---|
+| Team S + Basculegion + Regidrago | 77.5 ± 1.9 | 63.1 ± 2.0 |
+| **The Martyrs + Staraptor + Regidrago** | **76.7 ± 1.9** | **66.3 ± 2.0** |
+| Mega Floette / Kingambit, Tyranitar's spreads | 74.0 ± 2.0 | 61.3 ± 2.1 |
+| Team A with Fake Out | 72.4 ± 2.0 | 54.2 ± 2.1 |
+| Our tournament pick | 70.9 ± 2.0 | 55.5 ± 2.1 |
+
+The Dragonite session's own test with the engine choosing the four has the two level as well (72.6 and 72.4 ± 2.3 over ladder and tournament lists), ahead of Team A with Fake Out (67.7). Real matches between people put them at 49.7 and 51.6, so this is a case for the ladder, not for a person at a tournament.
