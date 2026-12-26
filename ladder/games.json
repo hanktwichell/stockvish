@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T11:44:35.372Z",
+ "updated": "2026-12-26T11:45:28.802Z",
  "versions": [
   {
    "version": "1.0",
@@ -1236,6 +1236,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734636622",
+   "date": "2026-12-26T11:43:58.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Team A-Volcarona (run6 built-04)",
+   "teamId": "engine/recommended/A-Volcarona",
+   "rating": 1926,
+   "ratingAfter": 1941,
+   "oppRating": 1840,
+   "opp": "b75ae9fbb0",
+   "oppBot": true,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Sneasler",
+    "Salamence",
+    "Kingambit",
+    "Primarina",
+    "Archaludon"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Primarina",
+    "Archaludon",
+    "Basculegion"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734636622",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734636622.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734636622.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734636509",
+   "date": "2026-12-26T11:43:31.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1941,
+   "ratingAfter": 1953,
+   "oppRating": 1852,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Glimmora",
+    "Staraptor",
+    "Kingambit",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Sneasler",
+    "Salamence",
+    "Kingambit",
+    "Primarina",
+    "Archaludon"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Kingambit",
+    "Salamence",
+    "Primarina"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734636509",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734636509.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734636509.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734636348",
    "date": "2026-12-26T11:42:45.000Z",
