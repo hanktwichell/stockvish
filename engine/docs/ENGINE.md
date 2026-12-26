@@ -1759,3 +1759,9 @@ See the log at the end of this file.
   memories hear only of each other; what v1.9 repairs is what it remembers of people's own sets, which this match doesn't test.
   `opp_memory.js build` now takes folders, names the teams it can't find, and no longer counts again the old games of a pairing with over 300 of them (11 have; `recent` holds 300 rooms); games that come in late
   are put in their place by room number.
+- Dec 26, **the new teams with the real search, all 24 seeds** (4,512 games a team). Points more than Team S with Dragonite's spreads, field B / tournament lists / both: Team S + Basculegion + Regidrago +9.3 ±2.7 / +6.2 ±2.8 /
+  **+7.8 ±2.0**; The Martyrs + Staraptor + Regidrago +7.0 ±2.8 / +3.7 ±2.9 / +5.4 ±2.0; ladder list 6424 +7.8 ±2.8 / +2.6 ±2.9 / +5.3 ±2.0; ladder list 1239 +0.5 ±2.8 / -5.4 ±2.9 / -2.4 ±2.0. The new Team S leads on both.
+  Against Team A Fake Out it is 15 points ahead.
+- Dec 26, second round (`data/teams_dragonite_round2.txt`, running): the four ladder lists that came out best of `spreadtune` (6424, 1239, 1519, 188, now with Dragonite's sets or members) against the new Team S, new seeds. With the fast
+  player they stand at 80.5, 81.6, 80.6 and 79.6%, the new Team S at 81.1.
+- Dec 26, **the shared memory's preview, repeated with other dice**: 808 previews, 96 games a pick: **+1.0 (+0.3 to +1.6)** points for the shared memory with `mw=0.9/8@0.8` over v1.8's own (first run +0.6 ±0.8). It goes into v1.9.
