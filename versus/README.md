@@ -52,6 +52,8 @@ Dragonite v1.9 mends what the engine is told of the battle and remembers what a 
 What it learns from the other bots' games on the ladder is left out here: every memory starts empty. Tyranitar v1.10 judges positions with a network taught by the results of quick
 games; it beat v1.9 849-751 in its own test. Its program plays through v1.9's harness, as in that test: the harness of its commit has Dragonite v1.9's changes, which aren't its own.
 
+- **Tyranitar v1.10 beat Dragonite v1.9 1,107-918 (54.7% ± 2.2) with open sheets**, 383-292 in sets (56.7% ± 3.3). That is level with the versions before them (0.9 points, ± 3.0). See `results/tyranitar11/RESULTS.md`.
+
 ## Salamence v1.2 against Dragonite v1.8 and Tyranitar v1.9
 
 Played December 25 and 26, 2026: Salamence v1.2 (`97528904`) against the newest versions of the other two, played exactly like the round below:
