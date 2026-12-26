@@ -2187,7 +2187,7 @@ async function* looksAt(pos, fits, left, who = { id: 'rust' }) {
     const given = i || asks.length > 1 ? ms : 500;
     const ask = () => askRust({ op: 'best', id: Date.now() + i, ...asks[i % asks.length], ms: given, top: 300, seed: i + 1, ...(plays.length ? { plays } : {}) }, who.id === 'salamence' ? 'salamence' : 0);
     let r = await ask().catch(e => { if (['Stopped', 'Cancelled'].includes(e.message)) throw e; return { error: e.message }; });
-    if (r.error && !i && who.id === 'salamence') { killRust('salamence'); Object.assign(who, { id: 'rust', instead: true }); r = await ask(); }
+    if (r.error && !i && who.id === 'salamence') { console.warn(`Salamence gave way to Dragonite: ${r.error}`); killRust('salamence'); Object.assign(who, { id: 'rust', instead: true }); r = await ask(); }
     if (r.error) throw new Error(r.error);
     looks.push({ r, ms: given });
     yield looks;

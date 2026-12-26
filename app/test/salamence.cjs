@@ -17,6 +17,7 @@ const { base, start, ready, think } = require('./serve.cjs');
     browser = await chromium.launch();
     const context = await browser.newContext({ viewport: { width: 1400, height: 1000 }, serviceWorkers: 'block' }), page = await context.newPage();
     page.on('pageerror', e => errors.push(e.message));
+    const warned = []; page.on('console', m => { if (['warning', 'error'].includes(m.type())) warned.push(m.text()); });
     const loaded = []; page.on('request', r => { if (/vgc\.wasm|worker\.js/.test(r.url())) loaded.push(new URL(r.url()).pathname); });
     const teams = async () => {
       await page.goto(base + '/');
@@ -41,7 +42,7 @@ const { base, start, ready, think } = require('./serve.cjs');
     let r = await best();
     assert.equal(r.who, 'Stockvish Dragonite'); assert.ok(!loaded.some(u => u.includes('/salamence/')), 'nothing of Salamence is loaded unasked');
     await page.selectOption('#engine', 'salamence'); r = await best();
-    assert.equal(r.who, 'Stockvish Salamence'); assert.match(r.text, /From Stockvish Salamence \(Rust/);
+    assert.equal(r.who, 'Stockvish Salamence', `${warned.join('; ') || 'no warning'}\n${r.text}`); assert.match(r.text, /From Stockvish Salamence \(Rust/);
     assert.ok(!/move \d/.test(await page.locator('#move-results .recommend').innerText()));
     assert.ok(await page.locator('#move-results h3:has-text("Opponent") + table tr').count() > 1, 'the likely plays beside it');
     assert.ok(loaded.some(u => u.endsWith('/salamence/vgc.wasm')));
@@ -67,7 +68,7 @@ const { base, start, ready, think } = require('./serve.cjs');
     // Salamence can't be loaded: Dragonite answers, and the card says why.
     await page.route('**/salamence/*', x => x.abort());
     await teams(); assert.equal(await page.locator('#engine').inputValue(), 'salamence', 'the choice is remembered'); r = await best();
-    assert.equal(r.who, 'Stockvish Dragonite'); assert.match(r.text, /Salamence couldn’t be loaded/);
+    assert.equal(r.who, 'Stockvish Dragonite'); assert.match(r.text, /Salamence couldn’t be loaded/); assert.ok(warned.some(w => /^Salamence gave way to Dragonite: ./.test(w)), 'and the reason is kept');
     // A build without it offers no such choice, whatever was chosen before.
     await page.route('**/engine/features.json', x => x.fulfill({ json: { ops: ['best', 'plays', 'policy'] } }));
     await teams();
