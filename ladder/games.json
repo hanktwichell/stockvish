@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T09:30:37.166Z",
+ "updated": "2026-12-26T09:33:03.575Z",
  "versions": [
   {
    "version": "1.0",
@@ -1232,6 +1232,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734607879",
+   "date": "2026-12-26T09:30:44.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1908,
+   "ratingAfter": 1923,
+   "oppRating": 1825,
+   "opp": "d1afb8e476",
+   "oppBot": null,
+   "ourBrought": [
+    "Kingambit",
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Torkoal",
+    "Sylveon",
+    "Dondozo",
+    "Tatsugiri"
+   ],
+   "oppBrought": [
+    "Kangaskhan",
+    "Farigiraf",
+    "Sylveon",
+    "Torkoal"
+   ],
+   "archetype": "Mega Kangaskhan / Mega Tatsugiri-Curly / Torkoal / Dondozo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734607879",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734607879.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734607879.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734607711",
+   "date": "2026-12-26T09:29:54.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1894,
+   "ratingAfter": 1908,
+   "oppRating": 1758,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Heatran",
+    "Ninetales-Alola",
+    "Basculegion",
+    "Staraptor",
+    "Farigiraf",
+    "Regidrago"
+   ],
+   "oppBrought": [
+    "Heatran",
+    "Staraptor",
+    "Ninetales-Alola",
+    "Regidrago"
+   ],
+   "archetype": "Mega Staraptor / Basculegion / Farigiraf / Heatran",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734607711",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734607711.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734607711.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734607675",
    "date": "2026-12-26T09:29:41.000Z",
