@@ -1,0 +1,169 @@
+|t:|1798324534
+|gametype|doubles
+|player|p1|Opponent|265|1833
+|player|p2|StockvishTyranitar|265|1960
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Kommo-o, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798324542
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|172/172
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798324572
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|54/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Dragonite
+|-resisted|p2b: Dragonite|2
+|-damage|p2b: Dragonite|157/172
+|-damage|p1b: Rillaboom|52/100|[from] Recoil
+|move|p1a: Primarina|Hyper Voice|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Kingambit|141/207
+|-damage|p2b: Dragonite|134/172
+|
+|-heal|p2a: Kingambit|153/207|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|57/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798324599
+|move|p2b: Dragonite|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|22/100
+|move|p2a: Kingambit|Low Kick|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Primarina|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|8/172
+|
+|-heal|p2a: Kingambit|165/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798324600
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|turn|3
+|
+|t:|1798324618
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Primarina|Hyper Voice|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Kingambit|99/207
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-heal|p2a: Kingambit|111/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798324620
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|4
+|
+|t:|1798324628
+|switch|p1b: Kommo-o|Kommo-o, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|move|p2b: Basculegion|Last Respects|p1b: Kommo-o
+|-damage|p1b: Kommo-o|40/100
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p1b: Kommo-o|46/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|52/100|[from] item: Leftovers
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798324633
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|38/100
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|-heal|p1b: Kommo-o|58/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|65/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798324634
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|100/100
+|turn|6
+|
+|t:|1798324637
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|25/155
+|-status|p2a: Sneasler|par
+|move|p1b: Kommo-o|Clanging Scales|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Basculegion|134/197
+|faint|p2a: Sneasler
+|-unboost|p1b: Kommo-o|def|1
+|move|p2b: Basculegion|Last Respects|p1b: Kommo-o
+|-damage|p1b: Kommo-o|0 fnt
+|faint|p1b: Kommo-o
+|
+|upkeep
+|
+|t:|1798324638
+|switch|p2a: Kingambit|Kingambit, L50, F|111/207
+|turn|7
+|
+|t:|1798324640
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1798324642
+|move|p2b: Basculegion|Aqua Jet|p1a: Raichu
+|-damage|p1a: Raichu|61/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|win|StockvishTyranitar
