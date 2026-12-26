@@ -1,0 +1,158 @@
+|t:|1798286409
+|gametype|doubles
+|player|p1|Opponent|102|1908
+|player|p2|Stockvishy|266|1891
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798286418
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798286421
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|90/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|132/207
+|-damage|p2b: Sneasler|5/155
+|cant|p1b: Staraptor|flinch
+|move|p2a: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|1/100
+|-damage|p2a: Kingambit|112/207|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798286424
+|switch|p2b: Farigiraf|Farigiraf, L50, M|226/226
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|5/100
+|-damage|p2a: Kingambit|92/207|[from] item: Life Orb
+|move|p1a: Regidrago|Dragon Energy|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|89/207
+|-damage|p2b: Farigiraf|219/226
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798286426
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-boost|p1b: Staraptor|atk|1
+|turn|3
+|
+|t:|1798286429
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Staraptor
+|move|p2b: Farigiraf|Psychic|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|83/100
+|
+|upkeep
+|
+|t:|1798286429
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1798286433
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Heatran
+|move|p2b: Farigiraf|Psychic|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|upkeep
+|
+|t:|1798286433
+|switch|p1a: Regidrago|Regidrago, L50|5/100
+|turn|5
+|
+|t:|1798286437
+|move|p1a: Regidrago|Draco Meteor|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Staraptor
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2b: Farigiraf|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798286437
+|switch|p2a: Sneasler|Sneasler, L50, M|5/155
+|turn|6
+|
+|t:|1798286439
+|move|p2b: Farigiraf|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Sneasler|Poison Jab|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798286441
+|move|p2b: Farigiraf|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Sneasler|Poison Jab|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Stockvishy

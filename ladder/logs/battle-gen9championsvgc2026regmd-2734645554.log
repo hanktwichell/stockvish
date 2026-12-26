@@ -1,0 +1,115 @@
+|t:|1798287706
+|gametype|doubles
+|player|p1|Opponent|102|1689
+|player|p2|Stockvishy|266|1830
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798287714
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798287716
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Floette|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-damage|p1a: Floette|64/100
+|move|p2a: Incineroar|Flare Blitz|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2a: Incineroar|170/202|[from] Recoil
+|
+|upkeep
+|
+|t:|1798287717
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|2
+|
+|t:|1798287721
+|move|p2b: Salamence|Hyper Voice|p1b: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Garchomp|72/100
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|move|p1b: Whimsicott|Moonblast|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|38/172
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|2/202
+|move|p2a: Incineroar|Snarl|p1b: Whimsicott|[spread] p1a,p1b
+|-resisted|p1b: Whimsicott|1
+|-damage|p1a: Garchomp|64/100
+|-damage|p1b: Whimsicott|0 fnt
+|-unboost|p1a: Garchomp|spa|1
+|faint|p1b: Whimsicott
+|
+|upkeep
+|
+|t:|1798287722
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798287725
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Incineroar|0 fnt|[from] Recoil
+|faint|p2a: Incineroar
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Salamence
+|-immune|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798287727
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798287729
+|move|p2b: Salamence|Hyper Voice|p1a: Garchomp
+|-damage|p1a: Garchomp|26/100
+|move|p2a: Basculegion|Liquidation|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Basculegion|171/195|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|
+|win|Stockvishy
