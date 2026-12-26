@@ -196414,7 +196414,7 @@ One team and play style at a time, 250 games each, then the next pick.
 
 ## Best team and play style: Stockvish Dragonite v1.5
 
-All 19 teams in all 6 play styles, shuffled together: 3878 games so far, round 1 of 4, to 30 games per pair still in. The rating also leans on the team's other styles and the style's other teams (`ladder/grid.js`); ± is one standard error.
+All 19 teams in all 6 play styles, shuffled together: 3878 games so far, round 2 of 4, to 60 games per pair still in. The rating also leans on the team's other styles and the style's other teams (`ladder/grid.js`); ± is one standard error.
 
 | # | Team | Style | Rating | Record | Still in |
 |---|---|---|---|---|---|
@@ -196472,51 +196472,51 @@ All 19 teams in all 6 play styles, shuffled together: 3878 games so far, round 1
 | 52 | Mega Floette + Mega Garchomp-Z (Dragapult) | lookahead | 1699 ±37 | 18-12 | yes |
 | 53 | Mega Raichu-Y + Mega Salamence Offense | lookahead | 1698 ±37 | 21-9 | yes |
 | 54 | Mega Floette Goodstuff (Kingambit) | greedy | 1698 ±37 | 14-16 | yes |
-| 55 | Mega Tyranitar Sand | cautious | 1697 ±37 | 15-15 | yes |
-| 56 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | lookahead | 1695 ±39 | 14-17 | yes |
+| 55 | Mega Tyranitar Sand | cautious | 1697 ±37 | 15-15 | no |
+| 56 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | lookahead | 1695 ±39 | 14-17 | no |
 | 57 | Torkoal sun: Mega Delphox + Mega Staraptor | aggressive | 1695 ±44 | 4-2 | no |
-| 58 | Mega Floette + Mega Garchomp-Z (Dragapult) | greedy | 1695 ±37 | 17-13 | yes |
+| 58 | Mega Floette + Mega Garchomp-Z (Dragapult) | greedy | 1695 ±37 | 17-13 | no |
 | 59 | Recommended S (ladder Snow) | minimax | 1694 ±38 | 15-12 | no |
 | 60 | Mega Gardevoir + Indeedee Trick Room | lookahead | 1694 ±38 | 20-10 | no |
-| 61 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | greedy | 1693 ±39 | 13-17 | yes |
-| 62 | Mega Floette + Mega Garchomp-Z (Dragapult) | cautious | 1690 ±37 | 15-15 | yes |
+| 61 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | greedy | 1693 ±39 | 13-17 | no |
+| 62 | Mega Floette + Mega Garchomp-Z (Dragapult) | cautious | 1690 ±37 | 15-15 | no |
 | 63 | Mega Floette Goodstuff (Kingambit) | minimax | 1690 ±38 | 20-9 | no |
-| 64 | Mega Raichu-Y + Mega Salamence Offense | greedy | 1689 ±37 | 18-12 | yes |
-| 65 | Mega Raichu-Y + Mega Salamence Offense | cautious | 1683 ±37 | 13-17 | yes |
+| 64 | Mega Raichu-Y + Mega Salamence Offense | greedy | 1689 ±37 | 18-12 | no |
+| 65 | Mega Raichu-Y + Mega Salamence Offense | cautious | 1683 ±37 | 13-17 | no |
 | 66 | Mega Gardevoir + Indeedee Trick Room | cautious | 1683 ±40 | 8-9 | no |
 | 67 | Team B (run3 built-02) | minimax | 1683 ±39 | 13-10 | no |
 | 68 | Torkoal sun: Mega Delphox + Mega Staraptor | minimax | 1683 ±44 | 5-4 | no |
-| 69 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | lookahead | 1683 ±39 | 9-21 | yes |
-| 70 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | erratic | 1682 ±39 | 12-18 | yes |
-| 71 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | cautious | 1681 ±37 | 17-13 | yes |
-| 72 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | erratic | 1681 ±39 | 14-16 | yes |
-| 73 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | greedy | 1681 ±37 | 14-16 | yes |
-| 74 | Mega Froslass + Regieleki Aurora Veil | lookahead | 1679 ±37 | 17-13 | yes |
-| 75 | Torkoal sun: Mega Delphox + Mega Staraptor | erratic | 1677 ±39 | 8-22 | yes |
-| 76 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | lookahead | 1674 ±37 | 12-18 | yes |
-| 77 | Mega Floette + Mega Garchomp-Z (Dragapult) | erratic | 1674 ±37 | 17-13 | yes |
+| 69 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | lookahead | 1683 ±39 | 9-21 | no |
+| 70 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | erratic | 1682 ±39 | 12-18 | no |
+| 71 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | cautious | 1681 ±37 | 17-13 | no |
+| 72 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | erratic | 1681 ±39 | 14-16 | no |
+| 73 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | greedy | 1681 ±37 | 14-16 | no |
+| 74 | Mega Froslass + Regieleki Aurora Veil | lookahead | 1679 ±37 | 17-13 | no |
+| 75 | Torkoal sun: Mega Delphox + Mega Staraptor | erratic | 1677 ±39 | 8-22 | no |
+| 76 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | lookahead | 1674 ±37 | 12-18 | no |
+| 77 | Mega Floette + Mega Garchomp-Z (Dragapult) | erratic | 1674 ±37 | 17-13 | no |
 | 78 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | aggressive | 1672 ±44 | 4-2 | no |
-| 79 | Mega Froslass + Regieleki Aurora Veil | cautious | 1672 ±37 | 15-15 | yes |
-| 80 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | greedy | 1669 ±37 | 14-16 | yes |
-| 81 | Mega Froslass + Regieleki Aurora Veil | greedy | 1668 ±37 | 15-15 | yes |
+| 79 | Mega Froslass + Regieleki Aurora Veil | cautious | 1672 ±37 | 15-15 | no |
+| 80 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | greedy | 1669 ±37 | 14-16 | no |
+| 81 | Mega Froslass + Regieleki Aurora Veil | greedy | 1668 ±37 | 15-15 | no |
 | 82 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | minimax | 1668 ±44 | 5-3 | no |
-| 83 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | erratic | 1665 ±37 | 16-14 | yes |
+| 83 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | erratic | 1665 ±37 | 16-14 | no |
 | 84 | Mega Floette Goodstuff (Kingambit) | aggressive | 1665 ±39 | 8-13 | no |
 | 85 | Mega Tyranitar Sand | aggressive | 1664 ±40 | 9-9 | no |
 | 86 | Mega Floette + Mega Garchomp-Z (Dragapult) | aggressive | 1664 ±39 | 13-12 | no |
 | 87 | Mega Gardevoir + Indeedee Trick Room | aggressive | 1664 ±39 | 18-12 | no |
 | 88 | Mega Gardevoir + Indeedee Trick Room | erratic | 1662 ±41 | 10-7 | no |
-| 89 | Mega Floette Goodstuff (Kingambit) | erratic | 1661 ±37 | 11-19 | yes |
+| 89 | Mega Floette Goodstuff (Kingambit) | erratic | 1661 ±37 | 11-19 | no |
 | 90 | Dual weather: Mega Charizard-Y + Pelipper + Archaludon | aggressive | 1659 ±44 | 0-6 | no |
-| 91 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | erratic | 1657 ±37 | 16-14 | yes |
+| 91 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | erratic | 1657 ±37 | 16-14 | no |
 | 92 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | aggressive | 1656 ±38 | 14-14 | no |
-| 93 | Mega Tyranitar Sand | erratic | 1655 ±37 | 12-18 | yes |
+| 93 | Mega Tyranitar Sand | erratic | 1655 ±37 | 12-18 | no |
 | 94 | Mega Gardevoir + Indeedee Trick Room | greedy | 1654 ±39 | 8-18 | no |
 | 95 | Mega Tyranitar Sand | minimax | 1654 ±39 | 12-10 | no |
-| 96 | Mega Raichu-Y + Mega Salamence Offense | erratic | 1653 ±37 | 14-16 | yes |
+| 96 | Mega Raichu-Y + Mega Salamence Offense | erratic | 1653 ±37 | 14-16 | no |
 | 97 | Mega Froslass + Mega Staraptor (MetaVGC Arena 6) | minimax | 1651 ±38 | 13-11 | no |
-| 98 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | lookahead | 1651 ±37 | 13-17 | yes |
-| 99 | Mega Froslass + Regieleki Aurora Veil | erratic | 1650 ±37 | 16-14 | yes |
+| 98 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | lookahead | 1651 ±37 | 13-17 | no |
+| 99 | Mega Froslass + Regieleki Aurora Veil | erratic | 1650 ±37 | 16-14 | no |
 | 100 | Mega Froslass + Regieleki Aurora Veil | aggressive | 1650 ±38 | 15-11 | no |
 | 101 | Mega Raichu-Y + Mega Salamence Offense | aggressive | 1649 ±38 | 13-17 | no |
 | 102 | Rain: Mega Golisopod + Mega Raichu-X + Archaludon | minimax | 1648 ±44 | 2-5 | no |
