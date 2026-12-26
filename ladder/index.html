@@ -3,79 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stockvish on the ladder</title>
+<title>Best of one: Stockvish on the ladder</title>
 <link rel="icon" type="image/png" sizes="32x32" href="../app/web/img/icon-32.png">
 <link rel="stylesheet" href="../app/web/brand.css">
-<style>
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--body); }
-  a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
-  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  main { max-width: 1240px; margin: 0 auto; padding: 0 max(24px, 4vw) 72px; }
-  h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -.02em; text-wrap: balance; margin: 0; }
-  h1 { font-size: clamp(34px, 5vw, 64px); line-height: 1.05; }
-  h2 { font-size: 27px; line-height: 1.2; margin-bottom: 14px; }
-  .sub { font-size: 18px; max-width: 42em; margin: 14px 0 0; }
-  .opening { padding: clamp(32px, 5vw, 64px) 0 20px; }
-  .facts { display: flex; flex-wrap: wrap; gap: 10px 48px; margin: 24px 0 0; padding: 16px 0; border-block: 1px solid var(--line); }
-  .facts div { display: flex; align-items: baseline; gap: 8px; }
-  .facts dt { order: 1; color: var(--muted); } .facts dd { margin: 0; font: 600 22px/1.2 var(--display); font-variant-numeric: lining-nums; }
-  .part { padding-top: 48px; }
-  .part.card { min-width: 0; }
-  .scroll { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-  th { color: var(--muted); font-weight: 600; font-size: 15px; white-space: nowrap; border-bottom: 2px solid var(--text); }
-  th.sort { padding-block: 0; } th.sort button { all: unset; cursor: pointer; padding: 10px 0; } th.sort button:hover { color: var(--text); }
-  th.sort button:focus-visible { outline: 3px solid var(--accent); }
-  th.sort[data-dir="asc"], th.sort[data-dir="desc"] { color: var(--text); }
-  th.sort[data-dir="asc"] button::after { content: " ▲"; font-size: .7em; } th.sort[data-dir="desc"] button::after { content: " ▼"; font-size: .7em; }
-  tr.arch:hover td { background: var(--panel-2); } tr.arch.on td { background: var(--mark); }
-  tr.arch button { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
-  tr.arch button:focus-visible { outline: 3px solid var(--accent); }
-  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .small { font-size: 15px; }
-  td .small { color: var(--muted); }
-  details summary { cursor: pointer; color: var(--accent); font-weight: 600; }
-  details p { margin: 8px 0 0; max-width: 60em; overflow-wrap: anywhere; }
-  /* won on the left, lost on the right, with the halfway mark */
-  .bar { position: relative; height: 10px; margin-top: 7px; background: color-mix(in srgb, var(--red) 35%, transparent); min-width: 120px; }
-  .bar i { display: block; height: 100%; background: var(--good); }
-  .bar::after { content: ""; position: absolute; inset: -3px auto -3px 50%; border-left: 2px solid var(--text); }
-  .res { font-weight: 700; } .res.win { color: var(--good); } .res.loss { color: var(--red); }
-  .mons { line-height: 1.45; }
-  .mon { white-space: nowrap; } .mon + .mon::before { content: ", "; white-space: normal; }
-  .mon.out { color: var(--muted); }
-  .filters { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; margin: 24px 0 0; }
-  .part .filters { margin: 0 0 14px; }
-  .filters label { color: var(--muted); display: flex; gap: 8px; align-items: center; }
-  select, input { min-height: 40px; background: var(--panel); color: var(--text); border: 1px solid var(--muted); border-radius: 4px; padding: 6px 10px; font: inherit; max-width: 100%; }
-  input { width: 180px; }
-  .seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--muted); border-radius: 4px; overflow: hidden; }
-  .seg button, .more { background: transparent; color: var(--text); border: 0; min-height: 40px; padding: 6px 14px; font: inherit; cursor: pointer; }
-  .seg button + button { border-left: 1px solid var(--line); }
-  .seg button:hover { background: var(--panel-2); }
-  .seg button.on { background: var(--accent); color: var(--on-accent); font-weight: 600; }
-  .seg button:focus-visible { outline-offset: -3px; }
-  .more { border: 1px solid var(--muted); border-radius: 4px; margin-top: 20px; font-weight: 600; }
-  .more:hover { background: var(--panel-2); }
-  .count { color: var(--muted); }
-  .links a { margin-right: 10px; white-space: nowrap; }
-  .note { color: var(--muted); max-width: 48em; margin: 0 0 16px; }
-  @media (max-width: 900px) {
-    .hide-m { display: none; }
-    .filters label { width: 100%; justify-content: space-between; } .filters label > * { width: 68%; }
-    /* a game is a block on a phone, not a row wider than the screen */
-    #games thead { display: none; }
-    #games tr { display: grid; grid-template-columns: auto auto 1fr; gap: 2px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-    #games td { border: 0; padding: 0; } #games td:nth-child(3)::after { content: " turns"; }
-    #games td:nth-child(2) { order: -1; } #games td:nth-child(4), #games td:nth-child(6), #games td:nth-child(7), #games td:nth-child(8) { grid-column: 1 / -1; }
-    #games td:nth-child(4):not(:empty)::before { content: "Rating "; color: var(--muted); }
-    #games td:nth-child(6)::before { content: "We brought"; } #games td:nth-child(7)::before { content: "They had"; }
-    #games td:nth-child(6)::before, #games td:nth-child(7)::before { display: block; margin-top: 6px; font-weight: 600; }
-    #games .links a { display: inline-block; padding: 8px 8px 8px 0; }
-  }
-</style>
+<link rel="stylesheet" href="ladder.css?v=1">
 </head>
 <body>
 <header class="site-head">
@@ -92,8 +23,9 @@
 
 <main>
   <div class="opening">
+    <nav class="types" aria-label="Battle type"><a href="./" aria-current="page">Best of one</a><a href="bo3/">Best of three</a><a href="random/">Random doubles</a></nav>
     <h1><span id="t-rec">Loading the record</span></h1>
-    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Tyranitar and Salamence, two rebuilds from scratch, play here too. Each engine has its own account: StockvishDragonite, StockvishTyranitar and StockvishSalamence. Stockvishy tests teams and play styles, and earlier games were played on Stockvish Bot and Stockvish 1.0. All of these play [Gen 9 Champions] VGC 2026 Reg M-D. Stockvish Ditto plays random doubles on StockvishDitto: <a href="#random-card">see its results</a>. <a href="../versus/elo/">See an estimated Elo for every version</a>.</p>
+    <p class="sub" id="sub">How Stockvish is doing on the Pokémon Showdown ladder. Nearly all of these games were played by Dragonite, its first model. Three engines written from scratch play here too: Tyranitar, Salamence and Metagross, the newest. Each engine has its own account: StockvishDragonite, StockvishTyranitar, StockvishSalamence and StockvishMetagross. Stockvishy tests teams and play styles, and earlier games were played on Stockvish Bot and Stockvish 1.0. These are single games of [Gen 9 Champions] VGC 2026 Reg M-D. <a href="bo3/">Best of three</a> and <a href="random/">random doubles</a> have their own ratings, and their own pages. <a href="../versus/elo/">See an estimated Elo for every version</a>.</p>
     <div class="filters">
       <div class="seg" id="f-bot" role="group" aria-label="Account"><button data-v="" class="on">All accounts</button></div>
       <div class="seg" id="f-ver" role="group" aria-label="Version"><button data-v="" class="on">All versions</button></div>
@@ -127,7 +59,7 @@
 
   <section class="part">
     <h2>Record against each archetype</h2>
-    <p class="note">Archetypes come from 50 Champions tournaments. A team belongs to the one it shares at least four Pokémon with. Pick one to see its games.</p>
+    <p class="note">Archetypes come from 93 Champions tournaments. A team belongs to the one it shares at least four Pokémon with. Pick one to see its games.</p>
     <div class="scroll"><table id="arch"><thead><tr>
       <th class="sort" data-k="name"><button>Opponent’s archetype</button></th><th class="sort num" data-k="n"><button>Games</button></th>
       <th class="sort num" data-k="w"><button>Wins</button></th><th class="sort num" data-k="l"><button>Losses</button></th><th class="sort num" data-k="pct"><button>Win rate</button></th><th class="hide-m"></th>
@@ -140,23 +72,17 @@
     <div class="scroll"><table id="vers"><thead><tr><th>Version</th><th>Played (UTC)</th><th class="hide-m">Accounts</th><th class="num">Record</th><th class="num">Rating</th></tr></thead><tbody></tbody></table></div>
   </section>
 
-  <div id="random-card"></div>
-  <div id="bo3-card"></div>
   <div id="combo-cards"></div>
   <div id="pilot-cards"></div>
 </main>
 
 <script src="grid.js"></script>
+<script src="common.js?v=1"></script>
 <script>
-const $ = id => document.getElementById(id);
-const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// these two were parts of this page once
+if (location.hash === '#random-card') location.replace('random/'); if (location.hash === '#bo3-card') location.replace('bo3/');
 let games = [], versions = [], state = {ver: '', bot: '', res: '', team: '', arch: '', mon: '', sort: 'date', dir: 'desc', asort: 'n', adir: 'desc', shown: 25, archShown: 12};
-const count = n => n.toLocaleString('en-US');
-const press = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
 
-const pct = (w, n) => n ? Math.round(100 * w / n) + '%' : '–';
-const mons = (all, brought) => '<div class="mons">' + all.map(m =>
-  `<span class="mon${brought && !brought.includes(m) ? ' out' : ''}">${esc(m)}</span>`).join('') + '</div>';
 
 const vname = n => { const v = versions.find(v => v.version === n); return v && /^(tyranitar|salamence|metagross)$/.test(v.kind) ? v.label.replace(/^Stockvish /, '') : 'Dragonite v' + n; };
 
@@ -173,17 +99,6 @@ function versTable() {
         return `<div class="small">${v.kind === 'pilots' ? '' : 'arm '}${esc(a)}: ${x.filter(g => g.result === 'win').length}-${x.filter(g => g.result === 'loss').length}</div>`; }).join('') : ''}</td><td class="num">${r ? r.ratingAfter : '–'}</td>
 </tr><tr><td colspan="5"><details><summary>What it was</summary><p>${esc(v.player)}; ${esc(v.team)}. ${esc(v.notes)}${v.engine ? ` Engine <code>${esc(v.engine)}</code>.` : ''}</p></details></td></tr>`;
   }).join('');
-}
-
-// Performance rating: the rating at which the expected wins against these opponents equal the actual ones, and its
-// standard error. Combos dealt in a shuffle share one account rating, so their average ratings can't tell them apart.
-function performance(gs) {
-  const xs = gs.filter(g => g.oppRating != null && (g.result === 'win' || g.result === 'loss')), w = xs.filter(g => g.result === 'win').length;
-  if (!w || w === xs.length) return null;
-  const p = r => xs.map(g => 1 / (1 + 10 ** ((g.oppRating - r) / 400)));
-  let lo = 0, hi = 4000;
-  for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (p(m).reduce((a, x) => a + x, 0) < w) lo = m; else hi = m; }
-  return {r: Math.round(lo), se: Math.round(400 / Math.LN10 / Math.sqrt(p(lo).reduce((a, x) => a + x * (1 - x), 0)))};
 }
 
 // A version with `spreads` ({start, per, arm, pairs: [{team, tuned}]}): the same teams with their original and with tuned spreads, dealt together from `start`.
@@ -310,8 +225,7 @@ function pilotTable() {
 }
 
 function tiles() {
-  // an account or version that only plays random doubles shows its record there
-  const games = view().length ? view() : randomView();
+  const games = view();
   const w = games.filter(g => g.result === 'win').length, l = games.filter(g => g.result === 'loss').length;
   $('t-rec').textContent = `${count(w)} ${w === 1 ? 'win' : 'wins'} and ${count(l)} ${l === 1 ? 'loss' : 'losses'}`;
   $('t-pct').textContent = pct(w, w + l);
@@ -320,8 +234,9 @@ function tiles() {
     const x = gs.find(g => g.ratingAfter != null) || gs.find(g => g.rating != null); return x ? (x.ratingAfter ?? x.rating) : '–'; };
   const latest = games.reduce((a, g) => g.date > a ? g.date : a, ''), day = latest && new Date(Date.parse(latest) - 864e5).toISOString();
   const bots = [...new Set(games.filter(g => g.date >= day).map(g => g.bot))];   // accounts that played in the last day
-  $('t-rating').textContent = bots.length ? bots.map(now).join(' and ') : '–';
-  $('t-rating-l').textContent = bots.length > 1 ? `ladder rating (${bots.join(' and ')})` : 'ladder rating';
+  const top = bots.map(b => [now(b), b]).filter(x => x[0] !== '–').sort((a, b) => b[0] - a[0])[0];
+  $('t-rating').textContent = top ? top[0] : '–';
+  $('t-rating-l').textContent = top && bots.length > 1 ? `highest rating now (${top[1]})` : 'ladder rating';
   const all = games.flatMap(g => [g.rating, g.ratingAfter]).filter(x => x != null);
   $('t-peak').textContent = all.length ? Math.max(...all) : '–';
 }
@@ -368,47 +283,11 @@ function gameTable() {
     <td><div class="small">${esc(g.bot)}${g.version === 'pilots' ? ' · pilot ' + esc(g.arm) : versions.some(v => /^(tyranitar|salamence|metagross)$/.test(v.kind) && v.version === g.version) || g.arm === 'dragonite' || aceStyle(g) ? ` · ${esc(vname(g.version))}${aceStyle(g) ? ' ' + esc(aceStyle(g)) : ''}` : versions.some(v => v.version === g.version && v.pilots) ? ' · Dragonite v' + esc(g.version) + ' ' + esc(g.arm || '') : (g.version ? ' · Dragonite v' + esc(g.version) : '') + (g.arm ? ' arm ' + esc(g.arm) : '')} · ${esc(g.team)}</div>${mons(g.ourBrought)}</td>
     <td>${mons(g.oppTeam, g.oppBrought)}<div class="small">${esc(g.archetype)}</div></td>
     <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Showdown</a>` : ''}<a href="${esc(g.file)}">file</a><a href="${esc(g.log)}">log</a></td>
-  </tr>`).join('') || `<tr><td colspan="8">${!games.length && randomView().length ? 'Ditto plays only random doubles. <a href="#random-card">Its games are further down</a>.' : 'No games match these filters. Try clearing one.'}</td></tr>`;
+  </tr>`).join('') || `<tr><td colspan="8">No games match these filters. Try clearing one.</td></tr>`;
   for (const th of $('games').querySelectorAll('th.sort')) th.dataset.dir = th.dataset.k === state.sort ? state.dir : '';
 }
 
-// The random doubles ladder (random.json): Stockvish Ditto, with teams dealt by Showdown; it has its own ratings.
-let random = [];
-const randomView = () => random.filter(g => (!state.bot || g.bot === state.bot) && (!state.ver || g.version === state.ver));
-function randomTable() {
-  const box = $('random-card');
-  if (!random.length) { box.innerHTML = ''; return; }
-  const all = randomView(), name = v => v ? 'Ditto v' + v.replace('ditto-', '') : '–', n = state.randomShown || 10;
-  const rows = [...new Set(all.map(g => g.version + '|' + g.bot))].map(k => { const [v, bot] = k.split('|'), gs = all.filter(g => g.version === v && g.bot === bot), w = gs.filter(g => g.result === 'win').length, l = gs.filter(g => g.result === 'loss').length, p = performance(gs.filter(g => g.oppRating != null)), rated = gs.filter(g => g.ratingAfter != null);
-    return `<tr><td>${esc(name(v))}<div class="small">${esc(bot)}</div></td><td class="num">${w}-${l}</td><td class="num">${pct(w, w + l)}</td><td class="num">${p ? `${p.r} <span class="small">±${p.se}</span>` : '–'}</td><td class="num">${rated.length ? `${rated[0].ratingAfter}<div class="small">highest ${Math.max(...rated.map(g => g.ratingAfter))}</div>` : '–'}</td></tr>`; }).join('');
-  const list = all.slice(0, n).map(g => `<tr><td class="num">${esc(g.date.slice(5, 16).replace('T', ' '))}</td><td><b>${g.result === 'win' ? 'Win' : g.result === 'loss' ? 'Loss' : 'Tie'}</b></td><td class="num">${g.oppRating ?? '–'}</td><td style="min-width:13rem">${esc(g.ourTeam.join(', '))}</td><td style="min-width:13rem">${esc(g.oppTeam.join(', '))}</td><td class="links">${g.replay ? `<a href="${esc(g.replay)}">Watch</a>` : ''}</td></tr>`).join('');
-  box.innerHTML = `<section class="part"><h2>Random doubles: Stockvish Ditto</h2>
-    <p class="note">A ladder where Showdown deals both teams, six Pokémon a side with no team preview. Stockvish Ditto is a separate engine built for it. Its ratings are separate, so these games aren’t counted anywhere else on this page. Performance is the rating at which the expected wins equal the actual ones.</p>
-    ${all.length ? `<div class="scroll"><table><thead><tr><th>Version</th><th class="num">Record</th><th class="num">Win rate</th><th class="num">Performance</th><th class="num">Ladder rating</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <h3>Latest games</h3><div class="scroll"><table><thead><tr><th class="num">Date (UTC)</th><th>Result</th><th class="num">Opponent’s rating</th><th>Our Pokémon</th><th>Theirs</th><th>Replay</th></tr></thead><tbody>${list}</tbody></table></div>
-    ${all.length > n ? '<button class="more" id="more-random">Show more games</button>' : ''}` : '<p>No random doubles games for this choice.</p>'}</section>`;
-  if ($('more-random')) $('more-random').onclick = () => { state.randomShown = n + 50; randomTable(); };
-}
-
-// The best-of-three ladder (bo3.json): matches, not games; it has its own ratings.
-let bo3 = [];
-function bo3Table() {
-  const box = $('bo3-card');
-  if (!bo3.length) { box.innerHTML = ''; return; }
-  const all = bo3.filter(m => (!state.bot || m.bot === state.bot) && (!state.ver || m.version === state.ver)), wl = ms => { const w = ms.filter(m => m.result === 'win').length; return `${w}-${ms.filter(m => m.result === 'loss').length}`; };
-  const keys = [...new Set(all.map(m => [m.version, m.bot, m.team].join('|')))];
-  const rows = keys.map(k => { const ms = all.filter(m => [m.version, m.bot, m.team].join('|') === k), g = ms.reduce((a, m) => [a[0] + m.wins, a[1] + m.losses], [0, 0]), p = performance(ms), rated = ms.filter(m => m.ratingAfter != null), w = ms.filter(m => m.result === 'win').length;
-    return `<tr><td>${esc(vname(ms[0].version))}</td><td>${esc(ms[0].team)}</td><td class="num">${wl(ms)}</td><td class="num">${pct(w, ms.length)}</td><td class="num">${g[0]}-${g[1]}</td><td class="num">${p ? `${p.r} <span class="small">±${p.se}</span>` : '–'}</td><td class="num">${rated.length ? `${rated[0].ratingAfter}<div class="small">highest ${Math.max(...rated.map(m => m.ratingAfter))}</div>` : '–'}</td></tr>`; }).join('');
-  const list = all.slice(0, state.bo3Shown || 10).map(m => `<tr><td class="num">${esc(m.date.slice(5, 16).replace('T', ' '))}</td><td><b>${m.result === 'win' ? 'Win' : m.result === 'loss' ? 'Loss' : 'Tie'}</b> ${m.wins}-${m.losses}</td><td>${esc(vname(m.version))}</td><td class="num">${m.oppRating ?? '–'}</td><td style="min-width:14rem">${esc(m.oppTeam.join(', '))}</td><td class="links">${m.games.map((g, i) => g.replay ? `<a href="${esc(g.replay)}">Game ${i + 1}</a>` : `Game ${i + 1} `).join('')}</td></tr>`).join('');
-  box.innerHTML = `<section class="part"><h2>Best of three</h2>
-    <p class="note">A second ladder: up to three games against the same opponent with the same teams, and one rating change per match. Showdown shows both team sheets in every match there. Its ratings are separate, so these matches aren’t counted anywhere else on this page. Performance is the rating at which the expected match wins equal the actual ones.</p>
-    ${all.length ? `<div class="scroll"><table><thead><tr><th>Version</th><th>Team</th><th class="num">Matches</th><th class="num">Win rate</th><th class="num">Games</th><th class="num">Performance</th><th class="num">Ladder rating</th></tr></thead><tbody>${rows}</tbody></table></div>
-    <h3>Latest matches</h3><div class="scroll"><table><thead><tr><th class="num">Date (UTC)</th><th>Result</th><th>Version</th><th class="num">Opponent’s rating</th><th>Their team</th><th>Replays</th></tr></thead><tbody>${list}</tbody></table></div>
-    ${all.length > (state.bo3Shown || 10) ? '<button class="more" id="more-bo3">Show more matches</button>' : ''}` : '<p>No best-of-three matches for this choice.</p>'}</section>`;
-  if ($('more-bo3')) $('more-bo3').onclick = () => { state.bo3Shown = (state.bo3Shown || 10) + 50; bo3Table(); };
-}
-
-function render() { state.shown = 25; randomTable(); bo3Table(); versTable(); comboTable(); pilotTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
+function render() { state.shown = 25; versTable(); comboTable(); pilotTable(); tiles(); archTable(); gameTable(); $('f-arch').value = state.arch; }
 
 function setup() {
   const opts = (sel, vals) => sel.insertAdjacentHTML('beforeend', vals.map(v => `<option>${esc(v)}</option>`).join(''));
@@ -443,10 +322,6 @@ fetch('games.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
   if (known.length) $('sub').insertAdjacentHTML('beforeend', ` Showdown pairs a bot only with other bots and with players who agreed to meet them, so ${(100 * vsBots / known.length).toFixed(0)}% of these games were against other bots.`);
   $('sub').insertAdjacentHTML('beforeend', ` Updated ${esc(d.updated.slice(0, 16).replace('T', ' '))} UTC.`);
   setup(); render();
-  fetch('random.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {games: []}).then(b => { random = b.games; const have = [...$('f-bot').children].map(x => x.dataset.v); $('f-bot').insertAdjacentHTML('beforeend', [...new Set(random.map(g => g.bot))].filter(x => !have.includes(x)).map(x => `<button data-v="${esc(x)}" aria-pressed="false">${esc(x)}</button>`).join(''));
-    $('f-ver').insertAdjacentHTML('beforeend', [...new Set(random.map(g => g.version))].filter(Boolean).map(x => `<button data-v="${esc(x)}" aria-pressed="false">Ditto v${esc(x.replace('ditto-', ''))}</button>`).join(''));
-    randomTable(); if (location.hash === '#random-card') $('random-card').scrollIntoView(); }).catch(() => {});
-  fetch('bo3.json', {cache: 'no-store'}).then(r => r.ok ? r.json() : {matches: []}).then(b => { bo3 = b.matches; bo3Table(); }).catch(() => {});
 }).catch(e => { $('t-rec').textContent = 'The games did not load'; $('sub').textContent = 'Reload the page to try again. The reason given was: ' + e.message; });
 </script>
 </body>

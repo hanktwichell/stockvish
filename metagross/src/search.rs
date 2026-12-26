@@ -40,9 +40,12 @@ pub struct Params {
     pub alt: f32,
     /// At the root: the same answering in turn (the other side answers our strategy, we answer that), with `ralt` times the usual rounds (0: as before).
     pub ralt: f32,
+    /// Every solve, at the root and inside the tree, is held to the network's first guesses: each side pays `anchor` (in win chance) times
+    /// the distance of its strategy from them (0: off). See `solve_anc`.
+    pub anchor: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0 } }
+    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0, anchor: 0.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -73,6 +76,41 @@ pub fn solve(m: &[f32], n: usize, k: usize, reg: &mut [Vec<f32>; 2], mix: &mut [
         let v: f32 = ux.iter().zip(&x).map(|(a, b)| a * b).sum();
         for i in 0..n { reg[0][i] = (reg[0][i] + ux[i] - v).max(0.0) }
         for j in 0..k { reg[1][j] = (reg[1][j] + v - uy[j]).max(0.0) }
+        let w = (t + 1) as f32;
+        for i in 0..n { sx[i] += w * x[i] }
+        for j in 0..k { sy[j] += w * y[j] }
+    }
+    let tot = (iters * (iters + 1)) as f32 / 2.0;
+    for i in 0..n { mix[0][i] = sx[i] / tot }
+    for j in 0..k { mix[1][j] = sy[j] / tot }
+    (0..n).map(|i| mix[0][i] * m[i * k..(i + 1) * k].iter().zip(&mix[1]).map(|(a, b)| a * b).sum::<f32>()).sum()
+}
+
+/// What a side gains by choice i beyond its win chance when its strategy is held to the first guesses `p`: `l`·(ln p_i − ln x_i).
+/// With it a choice the first guesses like is worth playing a little more than the game alone says, and one already played more
+/// than they say a little less: the solve settles near x ∝ p·exp(value / l) instead of wherever equal values leave it.
+#[inline]
+fn pull(l: f32, p: f32, x: f32) -> f32 { l * (p.max(1e-6).ln() - x.max(1e-3).ln()) }
+
+/// `solve` with both sides anchored to their first guesses (`prior`) with weight `l`: regret matching on each choice's win chance
+/// plus `pull`. Returns the game's own value under the strategies found (the anchor is not part of what a position is worth).
+pub fn solve_anc(m: &[f32], n: usize, k: usize, reg: &mut [Vec<f32>; 2], mix: &mut [Vec<f32>; 2], iters: usize, prior: &[Vec<f32>; 2], l: f32) -> f32 {
+    if n == 1 && k == 1 { mix[0][0] = 1.0; mix[1][0] = 1.0; return m[0]; }
+    let (mut x, mut y) = (vec![0f32; n], vec![0f32; k]);
+    let (mut sx, mut sy) = (vec![0f32; n], vec![0f32; k]);
+    let (mut ux, mut uy) = (vec![0f32; n], vec![0f32; k]);
+    for t in 0..iters {
+        strategy(&reg[0], &mut x);
+        strategy(&reg[1], &mut y);
+        uy.fill(0.0);
+        for i in 0..n { let r = &m[i * k..(i + 1) * k]; ux[i] = r.iter().zip(&y).map(|(a, b)| a * b).sum(); if x[i] > 0.0 { for j in 0..k { uy[j] += x[i] * r[j] } } }
+        // each side's own gain: side 0 wants the value high, side 1 low
+        for i in 0..n { ux[i] += pull(l, prior[0][i], x[i]) }
+        for j in 0..k { uy[j] = -uy[j] + pull(l, prior[1][j], y[j]) }
+        let vx: f32 = ux.iter().zip(&x).map(|(a, b)| a * b).sum();
+        let vy: f32 = uy.iter().zip(&y).map(|(a, b)| a * b).sum();
+        for i in 0..n { reg[0][i] = (reg[0][i] + ux[i] - vx).max(0.0) }
+        for j in 0..k { reg[1][j] = (reg[1][j] + uy[j] - vy).max(0.0) }
         let w = (t + 1) as f32;
         for i in 0..n { sx[i] += w * x[i] }
         for j in 0..k { sy[j] += w * y[j] }
@@ -191,7 +229,7 @@ impl<'a> Search<'a> {
         // regrets start at the priors, so that ties and noise fall their way
         let mut reg = [prior[0].iter().map(|p| p * 0.1).collect::<Vec<f32>>(), prior[1].iter().map(|p| p * 0.1).collect::<Vec<f32>>()];
         let mut mix = [vec![0.0; n], vec![0.0; k]];
-        let v = if self.p.alt > 0.0 { solve_alt(&m, n, k, &mut reg, &mut mix, (iters as f32 * self.p.alt) as usize) } else { solve(&m, n, k, &mut reg, &mut mix, iters) };
+        let v = if self.p.anchor > 0.0 { solve_anc(&m, n, k, &mut reg, &mut mix, iters, &prior, self.p.anchor) } else if self.p.alt > 0.0 { solve_alt(&m, n, k, &mut reg, &mut mix, (iters as f32 * self.p.alt) as usize) } else { solve(&m, n, k, &mut reg, &mut mix, iters) };
         Some(Node { b, a, prior, m, cells, vis: vec![0; n * k], reg, mix, v })
     }
     fn expand(&mut self, b: Battle, h: u32) -> u32 {
@@ -242,12 +280,12 @@ impl<'a> Search<'a> {
         let mut cell = std::mem::take(&mut self.nodes[n].cells[q]);
         let mut vis = self.nodes[n].vis[q];
         let (v, d) = self.grow_cell(&b, c, &mut cell, &mut vis, depth);
-        let alt = self.p.alt;
+        let (alt, anc) = (self.p.alt, self.p.anchor);
         let nd = &mut self.nodes[n];
         nd.cells[q] = cell; nd.vis[q] = vis; nd.m[q] = v;
         for s in 0..2 { for r in nd.reg[s].iter_mut() { *r *= 0.5 } }
         let rows = nd.a[0].len();
-        nd.v = if alt > 0.0 { solve_alt(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, (30.0 * alt) as usize) } else { solve(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, 30) };
+        nd.v = if anc > 0.0 { solve_anc(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, 30, &prior, anc) } else if alt > 0.0 { solve_alt(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, (30.0 * alt) as usize) } else { solve(&nd.m, rows, k, &mut nd.reg, &mut nd.mix, 30) };
         d
     }
 
@@ -342,7 +380,7 @@ impl<'a> Search<'a> {
         let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect();
         let mut mix = vec![1.0 / n as f32; n];
         let ts = Instant::now();
-        let mut v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust, self.p.ralt);
+        let mut v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust, self.p.ralt, self.p.anchor);
         // with a deadline the growth ends early enough for the last solve, which is this one again: twice what it took just now
         let room = if hard.is_some() { ts.elapsed() * 2 + Duration::from_micros(300) } else { Duration::ZERO };
         let (mut last, mut gap) = (Instant::now(), Duration::ZERO);
@@ -370,13 +408,13 @@ impl<'a> Search<'a> {
             if steps % 8 == 0 {
                 for r in reg.iter_mut() { *r *= 0.5 }
                 for y in ws.iter_mut() { for r in y.1.reg[foe].iter_mut() { *r *= 0.5 } }
-                v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 60, &model, trust, self.p.ralt);
+                v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 60, &model, trust, self.p.ralt, self.p.anchor);
             }
         }
         if steps > 0 {
             for r in reg.iter_mut() { *r *= 0.2 }
             for y in ws.iter_mut() { for r in y.1.reg[foe].iter_mut() { *r *= 0.2 } }
-            v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust, self.p.ralt);
+            v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust, self.p.ralt, self.p.anchor);
         }
         let cell = |nd: &Node, i: usize, j: usize| if me == 0 { nd.m[i * nd.a[1].len() + j] } else { 1.0 - nd.m[j * n + i] };
         let each = (0..n).map(|i| ws.iter().map(|(p, nd)| p * (0..nd.a[foe].len()).map(|j| nd.mix[foe][j] * cell(nd, i, j)).sum::<f32>()).sum()).collect();
@@ -389,7 +427,9 @@ impl<'a> Search<'a> {
 }
 
 /// Several games (worlds with weights) in which side `me` must play one strategy. Leaves the strategies in the nodes and returns side 0's value.
-fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize, model: &[Option<Vec<f32>>], trust: f32, alt: f32) -> f32 {
+fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f32], iters: usize, model: &[Option<Vec<f32>>], trust: f32, alt: f32, anc: f32) -> f32 {
+    // our first guesses are the same in every world
+    let pm: Vec<f32> = if anc > 0.0 { ws[0].1.prior[me].clone() } else { vec![] };
     let iters = if alt > 0.0 { ((iters as f32 * alt) as usize).max(1) } else { iters };
     let n = reg.len();
     let foe = 1 - me;
@@ -410,8 +450,16 @@ fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f
             for i in 0..n { if x[i] > 0.0 { let r = &m[i * k..(i + 1) * k]; for j in 0..k { uy[j] += x[i] * r[j] } } }
             let v: f32 = uy.iter().zip(y.iter()).map(|(a, b)| a * b).sum();
             // the other side wants side 0's value low when we are side 0, high when we are side 1
+            if anc > 0.0 {
+                let g: Vec<f32> = (0..k).map(|j| -sign * uy[j] + pull(anc, z.1.prior[foe][j], y[j])).collect();
+                let vg: f32 = g.iter().zip(y.iter()).map(|(a, b)| a * b).sum();
+                let r = &mut z.1.reg[foe];
+                for j in 0..k { r[j] = (r[j] + g[j] - vg).max(0.0) }
+            } else {
             let r = &mut z.1.reg[foe];
             for j in 0..k { r[j] = (r[j] - sign * (uy[j] - v)).max(0.0) }
+            }
+            let r = &mut z.1.reg[foe];
             // in turn: what we answer is its strategy after this round's lesson, not before
             if alt > 0.0 { strategy(r, y) }
             // what we meet in this world: the answering opponent, and with `trust` the one who cannot see our sets
@@ -422,6 +470,12 @@ fn solve_worlds(ws: &mut [(f32, Node)], me: usize, reg: &mut [f32], mix: &mut [f
                 if let Some(md) = md { u[i] += z.0 * trust * r.iter().zip(md.iter()).map(|(a, b)| a * b).sum::<f32>() }
             }
             for j in 0..k { sy[q][j] += (t + 1) as f32 * y[j] }
+        }
+        if anc > 0.0 {
+            let g: Vec<f32> = (0..n).map(|i| sign * u[i] + pull(anc, pm[i], x[i])).collect();
+            let vg: f32 = g.iter().zip(&x).map(|(a, b)| a * b).sum();
+            for i in 0..n { reg[i] = (reg[i] + g[i] - vg).max(0.0); sx[i] += (t + 1) as f32 * x[i] }
+            continue;
         }
         let v: f32 = u.iter().zip(&x).map(|(a, b)| a * b).sum();
         for i in 0..n { reg[i] = (reg[i] + sign * (u[i] - v)).max(0.0); sx[i] += (t + 1) as f32 * x[i] }

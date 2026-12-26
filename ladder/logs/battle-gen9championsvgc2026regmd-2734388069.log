@@ -1,0 +1,274 @@
+|t:|1798232043
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1764
+|player|p2|Opponent|101|1662
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798232050
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|1
+|
+|t:|1798232054
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Raichu|Zap Cannon|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|37/100
+|-status|p2a: Kangaskhan|par
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|0 fnt
+|faint|p2a: Kangaskhan
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798232055
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|2
+|
+|t:|1798232059
+|move|p2b: Farigiraf|Helping Hand|p2a: Torkoal
+|-singleturn|p2a: Torkoal|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Torkoal|Eruption|p1b: Kingambit|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798232063
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Torkoal|Eruption|p1b: Kingambit|[spread] 
+|-activate|p1b: Kingambit|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|move|p2b: Farigiraf|Psychic Noise|p1a: Ceruledge
+|-damage|p1a: Ceruledge|104/150
+|-start|p1a: Ceruledge|move: Heal Block
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798232067
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1b: Kingambit
+|move|p2a: Torkoal|Eruption|p1a: Ceruledge|[spread] p1b
+|-activate|p1a: Ceruledge|move: Protect
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Farigiraf|Psychic Noise|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1a: Ceruledge|move: Heal Block
+|upkeep
+|
+|t:|1798232067
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|5
+|
+|t:|1798232071
+|move|p1a: Ceruledge|Protect||[still]
+|-fail|p1a: Ceruledge
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Torkoal|Eruption|p1b: Raichu|[spread] 
+|-activate|p1b: Raichu|move: Protect
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|move|p2b: Farigiraf|Psychic Noise|p1a: Ceruledge
+|-damage|p1a: Ceruledge|62/150
+|-start|p1a: Ceruledge|move: Heal Block
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798232075
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|move|p1b: Raichu|Zap Cannon|p2a: Sylveon
+|-damage|p2a: Sylveon|51/100
+|-status|p2a: Sylveon|par
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798232080
+|switch|p2b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Sylveon|Hyper Voice|p1a: Ninetales|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-damage|p1a: Ninetales|75/150
+|move|p1a: Ninetales|Blizzard|p2a: Sylveon|[spread] p2a,p2b
+|-resisted|p2b: Torkoal|1
+|-damage|p2a: Sylveon|24/100 par
+|-damage|p2b: Torkoal|74/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798232084
+|switch|p1a: Ceruledge|Ceruledge, L50, F|62/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|99/150|[from] item: Sitrus Berry
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Torkoal|Earth Power|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Sylveon|Hyper Voice|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|64/150
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798232088
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Sylveon
+|-damage|p2a: Sylveon|4/100 par
+|move|p2b: Torkoal|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2a: Sylveon|Hyper Voice|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|24/150
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798232088
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|75/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|10
+|
+|t:|1798232092
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Sylveon|Hyper Voice|p1b: Ninetales|[spread] 
+|-activate|p1a: Ceruledge|move: Protect
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|11
+|
+|t:|1798232096
+|move|p1b: Ninetales|Blizzard|p2a: Sylveon|[spread] p2a,p2b
+|-damage|p2a: Sylveon|0 fnt
+|-damage|p2b: Farigiraf|61/100
+|faint|p2a: Sylveon
+|move|p1a: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-damage|p2b: Farigiraf|26/100
+|-heal|p1a: Ceruledge|63/150|[from] drain|[of] p2b: Farigiraf
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|51/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798232097
+|switch|p2a: Torkoal|Torkoal, L50, F|74/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|12
+|
+|t:|1798232101
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Torkoal|Earth Power|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|move|p2b: Farigiraf|Psychic Noise|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|move|p1b: Ninetales|Blizzard|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|48/100
+|-damage|p2b: Farigiraf|15/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|13
+|
+|t:|1798232105
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Torkoal|Earth Power|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|move|p2b: Farigiraf|Psychic Noise|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|move|p1b: Ninetales|Blizzard|p2a: Torkoal|[spread] p2a
+|-miss|p1b: Ninetales|p2b: Farigiraf
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|21/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|14
+|
+|t:|1798232109
+|move|p2a: Torkoal|Earth Power|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|move|p2b: Farigiraf|Psychic Noise|p1b: Ninetales
+|-damage|p1b: Ninetales|21/150
+|-start|p1b: Ninetales|move: Heal Block
+|move|p1b: Ninetales|Blizzard|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2a: Torkoal
+|faint|p2b: Farigiraf
+|
+|win|StockvishMetagross

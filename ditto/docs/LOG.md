@@ -72,3 +72,12 @@
 - **Where the time goes** (one thread, 0.25 s a turn): with round 4's network about half on the network and its facts, a quarter on the simulator, a tenth on the menus, the rest on solving; with the larger one the
   network takes 70%. Both are already written for the processor, so the next gain is sought in what the search looks at: menu sizes, share of exploring steps, samples of a turn's chance. These came from Salamence
   and were not tuned for six a side.
+- **Settings of the search**, one at a time against the defaults, round 4's network, sets open, 0.25 s a turn, 400 games each: choices looked at inside the tree (6) 4 50.2%, 8 52.0%; exploring steps (0.5)
+  0.25 49.8%, 0.75 48.5%; samples of a turn's chance (1) 0.5 50.5%, 2 53.0%; choices at the root (24 and 16) 12 and 8 48.2%, 40 and 28 49.2%. All within ±4.1 to 4.8: nothing shows. The best of them, twice the samples,
+  is being played again on new teams, since the best of eight is likely lucky. **The larger network at 1 s a turn** (round 6's against round 4's): 50.3% ±5.1 (300 games). Dropped.
+- **Eight of v1.1's losses read turn by turn**: again close games. In three a second Protect in a row failed (one in three works), each time in a position already going wrong.
+- **Several cores** (`threads`; `go ... threads N`): the guesses at the hidden sets are trees of their own, so they grow side by side; with fewer guesses than cores several trees grow from one guess and pool what
+  they find at its root. On four free cores 89,000 outcomes in 1.5 s against 26,000 on one (3.4 times), 30 MB of memory; on an overloaded machine as many as on one. On one core it plays exactly as before. Four times the
+  time was worth 56% to 61% with sets open. A match of four cores against one follows when the machine is free; and how many guesses are best (4, 8, 16).
+- The ladder's machine has 4 cores, shared by all our engines (load 1.5 to 3 as a rule), so four a game is out and two is the candidate. With two busy loops beside it on 4 cores, 2 s a move: 62,800 outcomes on two
+  cores against 36,000 on one (1.75 times), 63,500 on four; slowest move 2.02 s in all three. What twice the search is worth is being measured over 1,000 games.

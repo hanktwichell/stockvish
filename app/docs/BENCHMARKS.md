@@ -219,6 +219,25 @@ What does more time buy? `npx tsx scripts/think-time.ts` asked Dragonite about 1
 - The recommended play changes little with time: even the shortest search gives up less than a point. With 12 positions the differences in the last two columns are within chance, except perhaps from the shortest to the longest.
 - In real play the Engine project found no gain from more time either (6 s against 2 s: -0.5 ±0.8 points a move).
 
+## Salamence in the browser
+
+Salamence beats Dragonite on open sheets natively. Does it still, as WebAssembly on one thread, and should the app ask it for the best move? Its network is written for processor instructions a browser doesn't offer, so it loses more speed there than Dragonite does.
+
+500 games with both engines as WebAssembly in one simulator, 0.5 s a move each, 100 tournament teams, December 25, 2026. Each pair of games has the same teams, fours and leads with the sides swapped. Dragonite had the app's settings, Salamence v1.2 its own.
+
+| | Score | 95% margin | Time a turn |
+|---|---|---|---|
+| **Salamence against Dragonite** | **63.8%** | ±3.5 | 0.57 s and 0.59 s |
+
+- **It beats Dragonite in the browser too.** Both engines saw both teams whole here, stat points and the back two included, which a player doesn't. In Showdown matches with real open sheets, on native builds, Salamence v1.1 scored 55.8% ± 2.5 against Dragonite v1.8 ([versus/](../../versus/README.md)): expect an edge of that size, not of 14 points. On closed sheets the two are level there.
+- **But not against people, so Dragonite stays the default.** From the Engine project's log (`engine/docs/ENGINE.md`, December 25):
+  - On 1,064 turns of people's open-sheet games, each choice played on from what the other side really did, Salamence's gave up 1.9 ± 0.8 points of win chance a move against Dragonite's by one judge and 1.5 ± 1.0 by the other, which is Salamence's own policy.
+  - In best-of-three sets on Showdown's ladder with open sheets, Dragonite v1.8 won 65.6% ± 4.7 of its games and Salamence v1.0 59.1% ± 4.9, against opponents rated about alike.
+  - Dragonite plays to people's habits. Another engine doesn't have them.
+- **One slow instruction.** `mul_add` in the network's attention step is a library call in WebAssembly. Plain arithmetic instead gave 1.54 times the simulations in the same time (6 replay positions, 2 s each).
+- **Averaging looks of 2 s suits it too** (`think-time.ts`, 10 positions): five averaged give up 0.68 points and vary by ±1.5, one search of 10 s gives up 0.77 and varies by ±3.4. Only the 0.5 s look the page starts with is much worse (2.5), and it counts for little in the average.
+- A first look at a position takes Salamence 0.2 to 0.7 s, about 2,000 simulations. Its simulations count for more than Dragonite's: each ends in its network's judgement.
+
 ## The meta forecast, blind
 
 Built on 28 Scarlet/Violet majors, frozen in a public commit, run once on the 16 Champions majors ([META.md](META.md)).
@@ -913,6 +932,73 @@ Open sheets hide the points. `spread-evidence.ts` works them out from how much h
 Those bots play only four teams. On 149 other matches with unknown spreads, earlier games also predicted later hits and turn orders better than usage did.
 
 People don't give up less as a match goes on, though (8.6, 8.6, 10.2), so whatever they learn doesn't show here.
+
+### Stat points in the Battle Assistant
+
+The same reader shows the opponent's points over a best-of-three. On 282 matches of bots whose points we know, seen from the other chair, for each Pokémon that had taken part in a hit or an order:
+
+| | Points off, the spread in the middle | Ranges that hold the real number |
+|---|---|---|
+| Before the match (the usual spread) | 21.0 | 96% |
+| After 1 game | 19.0 | 92% |
+| After 2 games | 17.7 | 90% |
+| After 3 games | 16.7 | 88% |
+
+Points off are added up over HP, the attacking stat, both defences and Speed, out of 66 a Pokémon has. By stat, the ranges hold for HP and Speed 80 to 85% of the time, for the others 94 to 98%. The player's own points weren't known here. With them, as in the app, hits should tell more; that isn't measured.
+
+### What the engine does with them
+
+Do best moves get better when the engine knows this? On positions from matches of bots whose points we know, it chose a play in the same time with the usual points (as before), one likely spread, three, or the true ones. Dragonite and Salamence, both told the true points and given longer, then said what each play gives up. Points of win chance a move, against the usual points; less is better:
+
+| Games 2 and 3 | Positions | One spread | Three spreads | The true points |
+|---|---|---|---|---|
+| Dragonite | 366 | -0.20 ±0.23 | **-0.33 ±0.24** | -0.31 ±0.23 |
+| Salamence | 345 | +0.13 ±0.50 | -0.34 ±0.40 | -0.31 ±0.47 |
+| Both | 711 | -0.04 ±0.29 | **-0.33 ±0.23** | -0.31 ±0.27 |
+
+- **A small gain, about a third of a point a move in the later games.** Three spreads did as well as the true points, so there's no more to win here. For scale, Dragonite gives up about 1.2 a move by these judges.
+- **In game 1 nothing changes** (three spreads: +0.15 ±0.34 for Dragonite, +0.04 ±0.72 for Salamence), as little is known by then.
+- **Three rather than one.** One spread, the middle one, was no better than the usual points for Salamence. Two or all of them did about as well as three in the first run.
+- **Take the size with care.** These are two runs added up (1.4 and 4 seconds of thought an option), which was decided after seeing both. Neither shows it alone: the second gave -0.20 ±0.30 for Dragonite and -0.41 ±0.70 for Salamence. The bots played only three different teams, one of which runs nearly the usual points, and the judges are the engines themselves.
+- **Team preview didn't gain.** Over 105 matchups the first pick with three spreads won 0.04 ±0.91 points more quick games against the true team than with the usual points; with the true points 0.87 ±0.87.
+
+### Stat points off a watched match
+
+Can the Watch tab learn the points from the screens alone? Real matches of bots were shown to it as a video would: HP only when players choose, and the game's lines in between. The comparison is the full battle log, which has the HP after every hit.
+
+**What it reads.** 179 matches, 434 games, 3,440 turns:
+
+| | Full log | Screens and lines |
+|---|---|---|
+| Hits | 6,216 | 2,546 (41%) |
+| Turn orders | 4,763 | 3,540 (74%) |
+
+The largest group left out, about 23% of all hits, landed on a Pokémon that was hit twice in the same turn: the screen only gives the sum. Next come attacks whose target isn't clear.
+
+**What it knows from that.** Stat points off per Pokémon, the spread in the middle, with neither side's points known:
+
+| After | Usual points | Screens and lines | Full log |
+|---|---|---|---|
+| 1 game | 19.2 | 19.5 | 18.6 |
+| 2 games | 19.4 | 19.2 | 17.3 |
+| 3 games | 19.5 | 18.6 | 16.5 |
+
+**The ranges on the page.** On 131 matches, 94% of all ranges held the real number, and 86% of those the page lists because the match has narrowed them (1,599 of 1,861): HP 76%, Speed 85%, Attack 91%, Defense 91%, Sp. Atk and Sp. Def 95%.
+
+**What the bar gains.** 364 positions from 202 matches, Dragonite at 0.9 seconds a side. Only one team's points are known to us, so only that team's were learned, and the other kept the usual ones throughout. Points of win chance off the bar that knows the real ones (the mean of two runs):
+
+| | Positions | Usual points | Learned from earlier games | Learned up to this turn |
+|---|---|---|---|---|
+| All | 364 | 2.95 | 2.41 | **2.40** |
+| Game 1 | 168 | 3.06 | 2.77 | 2.66 |
+| Game 2 | 149 | 2.84 | 2.13 | 2.20 |
+| Game 3 | 47 | 2.90 | 1.99 | 2.12 |
+
+- **A small, real gain:** 0.55 ±0.34 points over all. Most of it comes after game 1.
+- **About 1.5 of what's left is the engine's own noise:** two runs with the real points differ by 1.8.
+- **The bar doesn't jump more for it.** From one turn to the next, its move was 3.0 points off the true one, against 3.5 with the usual points. So it learns within a game too, not only between games.
+- **Every line was read here.** On a real stream some are missed. With one line in twelve missing, simulated matches gave about as many facts (371 against 499), and none was impossible with the real points.
+- **A trap we fell into:** 76 opponents' teams were on file without stat points, and a first run took the zeros for real ones. It put the bar 13 points off. Those teams aren't used any more, and no other table here used them.
 
 ### Scarlet and Violet
 

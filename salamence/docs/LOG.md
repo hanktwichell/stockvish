@@ -241,3 +241,92 @@ This was the third time these 79 teams were played in a final match (v1.0, v1.1,
   **47.7%** ± 2.9 closed, falling from 50.0% in rounds 1-5 to 45.5% in 6-10 as Tyranitar's memory fills.
 - The integrator, against the unchanged Dragonite v1.5 in the same hours (ratings rose by about 110 that night): v1.1 with Team A Fake Out +30 ± 52,
   Dragonite v1.8 with the same team +300 ± 57. Memory explains some of that, not all: v1.1 won 56% even without the opponent that beat it 38 times.
+
+### Why Dragonite does better on the ladder with the same team, first look (Dec 25, 19:55 UTC)
+
+From the public logs of both Team A Fake Out rounds, 250 games each:
+- **Turn 1**: v1.1 lost 0.30 Pokémon a game and took 0.17, Dragonite v1.8 0.16 and 0.33. For v1.1 that is one opponent, the one met 61 times
+  (0.75 against 0.07); without it 0.16 against 0.20. Memory is the answer to that one. Dragonite's surplus (0.41 without its most-met opponent) stays unexplained.
+- **Protect**: v1.1 30 per 100 turns, Dragonite 16, alike in every split. Its opponents: 29 and 36.
+- **It is not the way one choice is taken from the mix.** Attacks are split over moves and targets and Protect is one choice, so the likeliest
+  choice favours it, but only a little: of the Pokémon that could protect, 24.1% by the mix, 27.7% by the likeliest choice (387 positions).
+- **Protecting less doesn't help.** The mix's weight of a choice times 0.5 or 0.2 for each Protect in it, against Dragonite v1.5's search in the
+  simulator (open sheets, 24 steps, same teams and seeds, 1,200 games each): 54.9% ± 2.5 as it is, 53.8% ± 2.4 at 0.5, 50.9% ± 2.5 at 0.2. The setting
+  was dropped. People may punish Protect differently from an engine; this says nothing about that.
+
+v1.2's own ladder rounds, with Team S snow and Team A Fake Out, are the next evidence.
+
+## Version 1.3: opponents who don't play perfectly (Dec 25)
+
+**The question.** v1.2's search expects the opponent's best play. How well does that say what ladder opponents do? The 500 games of the two
+Team A Fake Out rounds (v1.1's and Dragonite v1.8's), hidden sets filled in from the whole game (`engine/tools/logs/fill_closed.js`), 5,729
+choices of single Pokémon (`bin/foe`; mean log chance, 0 is perfect, 3% of a blind guess mixed in):
+
+| Expecting | All | Bots | People |
+|---|---|---|---|
+| best play, as v1.2 | -1.99 | -1.99 | -1.92 |
+| a person (`h0`, from games between people) | -1.43 | -1.47 | -1.35 |
+| our own policy | -1.36 | -1.38 | -1.31 |
+| best blend of these and the engine type (fitted here) | -1.28 | -1.30 | -1.21 |
+| **the ladder network below** | **-1.20** | -1.22 | -1.23 |
+| a blind guess | -2.21 | -2.22 | -2.20 |
+
+**What it would have been worth** (`bin/gain`): in each position where both of the opponent's choices are known, the choice of a search that leans on
+the models against the plain search's, both against what the opponent really did, 16 outcomes each judged by a small search. Added up over
+a game: leaning 0.3/0.3/0.3 on person, engine and own policy **+5.2 ± 3.0** points of win chance; half as much +4.4 ± 2.7; the plain search
+again with other random numbers -0.1 ± 2.6. In v1.1's games +10.2 ± 4.5, in Dragonite's +0.2 ± 3.8. It is judged by our own network, so it is a
+reason to try, not a result.
+
+**The ladder network.** 17,446 ladder games against 435 opponents (public logs, names scrambled; none are our engines). Trained on what the opponents
+chose, 147,857 choices of 14,178 games. Left out: one opponent in eight ("new"), the two rounds above and all games from 08:00 on Dec 25
+("late"), and opponents with a team of `teams/final.txt`. From `salamence.bin`'s weights; log loss a turn:
+
+| Trained on | Late | New |
+|---|---|---|
+| nothing (v1.2's policy) | 2.156 | 2.230 |
+| ladder, 200 steps | 1.978 | 2.031 |
+| ladder, 1,200 / 3,000 steps | 1.956 / 2.107 | 2.083 / 2.286 (it overfits) |
+| ladder and Reg M-D games between people, 350 steps | 1.925 | 1.983 |
+| **ladder and people's M-D and M-B games, 800 steps (`l5`)** | **1.896** | **1.976** |
+| people first, then the ladder | 1.955 | 1.999 |
+
+`l5` was picked on "late", which the 500 games are part of, among six.
+
+**Worth on the 500 games with `l5`**: leaning 0.9 **+8.3 ± 3.3** points a game, 0.7 +6.8 ± 2.8, 0.5 +6.6 ± 2.6, the control -0.1 ± 2.6; at 0.5 +9.4 ± 4.2
+in v1.1's games and +3.9 ± 3.0 in Dragonite's.
+
+**In the simulator** (open sheets, 24 steps, same teams and seeds, 1,200 games each; the belief moves within a game with what they do):
+
+| | Against a player on `h0` (games between people), 24 steps | Against Dragonite v1.5's search, 50 ms |
+|---|---|---|
+| as v1.2 | 64.2 ± 2.4 | 54.6 ± 2.3 |
+| **`ph=0.6`, at most 0.5** | **70.2 ± 2.5** | **57.7 ± 2.5** |
+| `ph=0.8`, at most 0.8 | 68.3 ± 2.3 | 56.1 ± 2.4 |
+
+The candidate is the middle one, `people=ladder:ph=0.6:pe=0:ps=0:cap=0.5`. What was seen on turn 1 of earlier games now works together with it.
+
+**Rule for the development match, set beforehand**: 600 games against `dragonite17`, v1.2's development games (372 won). The change is made for opponents who
+don't play perfectly, and an engine is not one, so here it only has to do no harm: v1.3 goes to the final match with at least 357 wins (2.5 points under v1.2's score).
+The final match on the locked teams then decides against both engines, again beside v1.2's same games: v1.3 is released if it isn't shown to be worse (the
+difference's interval reaches 0 or above, and at most 2.5 points under).
+
+**Development match (23:50 UTC): 374-226 against `dragonite17`, 62.3% [58.6, 66.0]**, v1.2 372 on the same games: +0.3 [-4.8, +5.5]. No harm, as asked
+(357), and no gain against this engine that shows. The final match started 23:51 UTC: locked teams, 2 s / 8 s, 300 pairs each against `dragonite17` and `tyranitar16`.
+
+**Final match (04:21 UTC, Dec 26):**
+
+| Opponent | v1.3 | v1.2, same games | Difference |
+|---|---|---|---|
+| Dragonite v1.7 | 370-230, 61.7% [57.7, 65.7] | 359-241 | +1.8 [-3.6, +7.3] |
+| Tyranitar v1.6 | 377-223, 62.8% [59.3, 66.3] | 360-240 | +2.8 [-2.2, +7.8] |
+| Together | 747-453, 62.3% [59.6, 64.9] | 719-481 | **+2.3 [-1.3, +6.0]** |
+
+By the rule set beforehand v1.3 is released: not worse. **It isn't shown to be stronger either**, and it is short of 65%. By thirds of the match v1.3 won 262, 238 and
+247 of 400, v1.2 238, 238 and 243: most of the difference is in the first third, so it may well be chance.
+
+Around the match: some light conversions ran, at low priority, beside its first ten games or so. The machine restarted at 03:38 with 1,018 games played; the
+match went on from there with its memories, and a pair cut in half was played again from its start, so each side may remember one game twice.
+No fallbacks. One choice was refused for a reason the player couldn't see ("trapped"); the harness asks again, and doesn't count it as a fault. The slowest previews
+(9.0 s, 8.5 s) were both the first after a program started. This was the fourth time these 79 teams were played in a final match. Nothing was tuned on them.
+
+**The ladder on v1.2, so far (03:30 UTC):** 73-41 with Team S snow, 64%, where v1.1 won 142 of 250 (57%). It has not played since 02:25.

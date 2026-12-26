@@ -1,0 +1,189 @@
+|t:|1798254839
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1958
+|player|p2|Opponent|102|1769
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798254846
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798254848
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Raichu|Fake Out|p2a: Milotic
+|-damage|p2a: Milotic|95/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Milotic
+|-damage|p2a: Milotic|26/100
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|51/100|[from] item: Sitrus Berry
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|cant|p2a: Milotic|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798254850
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Milotic|76/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Kingambit|Sucker Punch|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|move|p1a: Raichu|Zap Cannon|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|61/100
+|-status|p2b: Sinistcha|par
+|
+|upkeep
+|
+|t:|1798254851
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|100/100
+|turn|3
+|
+|t:|1798254853
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p2a: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|101/204
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-heal|p1b: Rillaboom|113/204|[from] Grassy Terrain
+|-heal|p2b: Sinistcha|66/100 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798254855
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|91/100
+|cant|p2b: Sinistcha|par
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-heal|p1b: Rillaboom|125/204|[from] Grassy Terrain
+|-heal|p2b: Sinistcha|72/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798254855
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1798254857
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Sinistcha|atk|1
+|move|p1a: Raichu|Zap Cannon|p2a: Gholdengo
+|-damage|p2a: Gholdengo|34/100
+|-status|p2a: Gholdengo|par
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Salamence|2
+|-crit|p1b: Salamence
+|-damage|p1a: Raichu|64/137
+|-heal|p2b: Sinistcha|93/100 par|[from] drain|[of] p1a: Raichu
+|-damage|p1b: Salamence|148/172
+|-heal|p2b: Sinistcha|100/100 par|[from] drain|[of] p1b: Salamence
+|
+|-heal|p1a: Raichu|72/137|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|40/100 par|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798254858
+|cant|p2a: Gholdengo|par
+|move|p1a: Raichu|Zap Cannon|p2a: Gholdengo
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p1b: Salamence|Draco Meteor|p2b: Sinistcha
+|-damage|p2b: Sinistcha|40/100 par
+|-unboost|p1b: Salamence|spa|2
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Salamence|2
+|-damage|p1a: Raichu|3/137
+|-heal|p2b: Sinistcha|60/100 par|[from] drain|[of] p1a: Raichu
+|-damage|p1b: Salamence|131/172
+|-heal|p2b: Sinistcha|65/100 par|[from] drain|[of] p1b: Salamence
+|
+|-heal|p1a: Raichu|11/137|[from] Grassy Terrain
+|-heal|p2b: Sinistcha|70/100 par|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798254860
+|switch|p1b: Kingambit|Kingambit, L50, F|167/207
+|move|p1a: Raichu|Zap Cannon|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|36/100 par
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Raichu|0 fnt
+|-heal|p2b: Sinistcha|40/100 par|[from] drain|[of] p1a: Raichu
+|-damage|p1b: Kingambit|133/207
+|-heal|p2b: Sinistcha|49/100 par|[from] drain|[of] p1b: Kingambit
+|faint|p1a: Raichu
+|
+|-heal|p1b: Kingambit|145/207|[from] Grassy Terrain
+|-heal|p2b: Sinistcha|55/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798254861
+|switch|p1a: Salamence|Salamence, L50, F|131/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2b: Sinistcha|atk|1
+|turn|8
+|
+|t:|1798254862
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|cant|p2b: Sinistcha|par
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|-damage|p1b: Kingambit|111/207|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|faint|p2b: Sinistcha
+|-damage|p1b: Kingambit|91/207|[from] item: Life Orb
+|
+|win|StockvishMetagross
