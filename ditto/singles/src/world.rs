@@ -162,7 +162,9 @@ fn own_mon(k: &Known, f: &Format, o: &OwnMon, r: &mut BattleRng) -> PokemonState
     if o.terastallized.is_some() { p.terastallized = true; p.types = p.tera_types().unwrap_or(p.types) }
     for (i, s) in p.moves.iter_mut().enumerate() { let n = m.and_then(|m| m.revealed(s.id)).map_or(s.max_pp, |u| s.max_pp.saturating_sub(u.pp_spent)); s.pp = n.min(t.last_pp(i).unwrap_or(n)) }
     p.ability = if o.active { o.ability } else { o.base_ability }; p.item = o.item; p.hp = o.hp; p.stats[Stat::Hp] = o.max_hp; p.set_stats[Stat::Hp] = o.max_hp;
-    if let Some(m) = m { status(&mut p, m, r) }
+    // its status as the request has it (the log may show a disguise in its place)
+    let mut m = m.copied().unwrap_or_default(); if m.status != o.status { m.status = o.status; m.status_turns = 0; m.flags.set(MonFlags::SLEEP_FROM_REST, false) }
+    status(&mut p, &m, r);
     p
 }
 fn hazards(c: &mut SideConditions, s: &PublicSide, turn: u16, clay: impl Fn(u8) -> bool) {
@@ -189,6 +191,7 @@ pub fn world(k: &Known, foe: &[RandomSet], reply: Option<SlotAction>, base: &Bat
     for (s, side) in [(k.me, pm), (k.me.foe(), pf)] {
         let out = &mut st.sides[s.index()]; let slot = &side.slots[0];
         if let Some(m) = slot.row.and_then(|w| side.mon(w)) && !m.is_fainted() && out.team[0].hp > 0 { out.active[0] = Some(0); active(&mut out.team[0], k, s, slot, m, f, turn, &mut r) }
+        if s == k.me && out.active[0].is_some() && let Some(w) = slot.row { let id = id_of(k, s, w); if out.team[0].ability == ab::ILLUSION && out.team[0].id != id { out.team[0].illusion = Some(id) } }
         let its: Vec<(u8, Option<ItemId>)> = out.team.iter().map(|p| (p.id, p.item)).collect(); hazards(&mut out.conditions, side, st.turn, |w| { let id = id_of(k, s, w); its.contains(&(id, Some(it::LIGHT_CLAY))) }); out.fainted_this_turn = force && k.fell[s.index()] == Some(k.log.turn); out.fainted_last_turn = k.fell[s.index()].is_some_and(|t| t + 1 == k.log.turn); out.total_fainted = side.fainted; if side.tera_used { out.gimmicks_used.insert(Gimmick::Terastallize) }
         if let Some(mv) = side.future[0].move_id { out.future_moves[0] = Some(FutureMove { move_id: mv, source_side: s.foe(), source_id: 0, ending_turn: st.turn + 2u16.saturating_sub(side.future[0].turns as u16) }); out.conditions.slots[0].order.push(SlotCondition::FutureMove) }
         for (i, p) in out.team.iter_mut().enumerate() { let w = if s == k.me { k.view().own_row(p.id) } else { Some(p.id) }; if let Some(w) = w { p.record.times_attacked = k.hits[s.index()][w as usize & 7] } p.volatile_counters.ability_order = i as u16 * 2 + 1; p.volatile_counters.item_order = i as u16 * 2 + 2 }
@@ -212,6 +215,7 @@ pub fn world(k: &Known, foe: &[RandomSet], reply: Option<SlotAction>, base: &Bat
     if force {
         q[me] = sw; let down = pf.slots[0].row.and_then(|w| pf.mon(w)).is_some_and(|m| m.is_fainted()); q[1 - me] = if k.over && down && pf.standing() > 0 { sw } else { Request::Wait };
         let mut rest = [None; 2]; if !k.over { rest[1 - me] = reply }
+        if k.own.mons.iter().any(|m| m.reviving) { st.sides[me].conditions.slots[0].order.push(SlotCondition::RevivalBlessing); st.sides[me].team[0].switch_flag = SwitchFlag::True } else
         if st.sides[me].active[0].is_some() { st.sides[me].team[0].skip_before_switch_out = true }
         for s in 0..2 { if q[s] == sw && st.sides[s].active[0].is_none() { st.sides[s].team[0].switch_flag = SwitchFlag::Fainted } }
         b.set_up_mid(st, q, k.last_move, Seed::fast(crate::mix(seed)), rest, !k.over);
