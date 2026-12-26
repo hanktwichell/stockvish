@@ -216,3 +216,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **A gap in the rule:** "a draw goes to J0" never said what a draw is. The builder read it as an equal score and told me. I agree: calling 295-305 a draw afterwards would change the rule after the score.
 - **Set now, before any kill-test score:** if J0.5 fails, lever 2 has failed. J0 gets no second try.
 - **Running since 19:00:** J0.5 against Salamence as it is, 1,800 games, seeds 761-772, one second a move, one look, about 21:50.
+
+## 2026-12-26 21:54: lever 2 FAILED; two in a row, the builder stops (commit 4705a9dd9)
+- **J0.5 against Salamence as it is:** 919-881, 51.06% ± 2.01 [49.04, 53.07] over 1,800 games, seeds 761-772, one second a move. Recomputed from the raw pairs: 900 pairs, none missing or doubled, same settings on both sides but for the judge, clocks equal (1,003.2 against 1,003.3 ms a turn).
+- **Rule written beforehand:** lower end above 50%. It isn't, so **lever 2 is dropped.**
+- **Not shown is not "no effect":** the true gain lies between about -1 and +3 points.
+- **Failed levers in a row: 2 of 2.** By the owner's brief the builder stops building and testing. No second try for J0.
+- **Next:** the builder finishes `CEILING.md`; I check it and bring it to the owner with better uses for the hours.
