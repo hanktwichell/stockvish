@@ -236,3 +236,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Lever 3 as proposed, one network taught by several: not approved yet.** The report left out older evidence against it: Metagross tried averaging twice, Dragonite once (48.8 ± 4.9), Salamence found little, and the builder had taken it off its own list. Lever 2 cut the judge's error by 1.28 points and that was worth 51.1 ± 2.0 in games.
 - **Asked for:** that evidence in the log and report, a first mark in numbers (at least twice lever 2's cut, or data showing why less is enough), a comparison with Salamence's running work on v1.5, and the runners-up.
 - **To watch:** if Salamence v1.5 passes its own test, it becomes the base and an opponent in the final test.
+
+## 2026-12-26 22:14: lever 3's first check approved with one more condition (commit 027501ed9)
+- **The builder corrected itself before my message reached it:** averaging failed three times on record within one engine family; its odds for lever 3 go from 1 in 5 to 1 in 10. The report says so now. Averaging Salamence's with Metagross's network has not been tried.
+- **The check, no matches:** 3,000 positions, eight games each to the end by searching engines (half Salamence, half Metagross, 100 steps). Go on only if an average has a quarter less squared error than Salamence's network, clear of zero, and at least twice what lever 2's judge gains here. Rule pushed 22:13, before any number.
+- **Added by me:** half of the truth is played by Metagross, which can favour an average with its network in it. The same average must also be better on Salamence's own games alone, clear of zero.
+- **Also:** better judges are closed as a whole only if the upper end of today's error is under 4 points.
+- **Builder's guess:** 2 in 3 that this closes lever 3. It would not count as a failed lever, as no match is played.
+- **Next:** result about 23:45.
