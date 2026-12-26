@@ -27,7 +27,7 @@ closed. A lever stays open only if information as good as a real predictor's (no
 | `plan=Q` | own previews: their four and leads, right with chance Q | 100%: 57; 25%: 52 | first guess right 22-30% against regulars, 5% against strangers (Tyranitar) |
 | exploiter against Salamence | the best responder that asks *Metagross's* search what it would do in the other seat | 48-52 | reachable in full |
 
-*Times: until 08:57 UTC I wrote some headings by feel, up to ten minutes fast. They now follow the commits, and new ones come from the clock (`date -u`).*
+*Times: until 09:59 UTC I wrote headings by feel, up to ten minutes fast. They were corrected to the commit times; from then on a script writes them from the clock.*
 
 ## Dec 26, 07:21 UTC: twins, with and without the hidden information (written before it ran)
 
@@ -130,7 +130,7 @@ I expect: nothing against Salamence from its habits or our own search, 5 to 8 po
   It did learn to play a drawn mix far better (67.5 against 50), because it became surer of its moves.
 - Limits: one small network (64 wide), one learning recipe, one hour, a start from an already searched-for network. This does not show that a hundred million games would fail. It shows no slope to extrapolate from.
 
-### Real predictors against Salamence (Dec 26, 08:40 UTC), first half
+### Real predictors against Salamence (Dec 26, 08:37 UTC), first half
 Salamence v1.1's network and search, 100 steps, 600 games each, seed 701, half trust. The base (no predictor) scored 47.3% +- 3.4 there with the seats the other way round; its twin run is still playing.
 
 | Predictor | First guess right | Nats a turn | Score |
@@ -153,11 +153,11 @@ O after 240 rounds against n122, 100 steps each, likeliest move: **46.8% +- 3.3*
 *Corrected 08:41 UTC:* this log said the result-trained twin had seen more games than any of our engines. Wrong: Metagross's log has a farm of 1,142,000 games and Tyranitar v1.10's judge used 600,000. The finding stands, the comparison does not.
 *Taken off the list:* `both_nets` (averaging two networks): Metagross's log has tried it twice and found nothing.
 
-### Added to the list, rule first (08:43 UTC): `blind30`
+### Added to the list, rule first (08:41 UTC): `blind30`
 Answering, with 30% of the weight, an opponent that cannot see our sets, over six guesses at theirs. On record 52.6% [49.8, 55.4] (Metagross, 500 pairs, 0.5 s a move). It is the only idea with a positive record between engines that Salamence does not have, so it gets 1,200 games (seed 701, 100 steps).
 A lead if it scores 52% or more with the lower end at 50% or above; closed if the upper end is under 52%; else not shown. I expect 51 to 52.5%.
 
-### How quickly being read can be noticed: what will be done with it (08:43 UTC)
+### How quickly being read can be noticed: what will be done with it (08:41 UTC)
 `mg_sal` gives a player's "read" values against an ordinary engine, `mg_br` against an exploiter with an exact copy. `lab/reads.py` sets the alarm so that at most 1 in 100 runs of 100 ordinary games raises it, and counts the games until the exploiter is noticed.
 - Worth building if it is noticed within 25 games at the median: over 100 games the exploiter then gets about 57.5% for 25 games and 51.4% after, 52.9% in all, and ordinary matches cost nothing.
 - Dropped if the median is above 60 games (55.1% or more in all: it fails the bar). Between: only with a cheaper mix from the first game.
@@ -222,16 +222,16 @@ X starts as n122 and learns only against a fixed n122 that always plays its like
 - Items right 84%, unseen moves 90%, whole sets 76%, against 60, 73 and 40% for the guesses. Dragonite's log has items at 76% before the first meeting, 90% after one to four, so this is about what one or two earlier meetings give.
 - So sets are worth about 4 of the 11 points of full knowledge to someone who has met the team before; the other half is mostly the back two and the last quarter of the sets. For strangers better guessing can't bring items from 60% beyond about 70 to 76%: by this line 1 to 2 points.
 
-### Endgame time (09:17 UTC): the first positive test between two copies of the same engine
+### Endgame time (09:15 UTC): the first positive test between two copies of the same engine
 `late`: 1,600 search steps once five or fewer Pokemon are left on the field and bench together, 100 steps otherwise, against 100 throughout: **54.0% +- 3.2** (600 games). I expected 51 to 52.
 - **It is probably not a gain we can have.** At 2 s a move our engines already make some 2,400 steps (Metagross's log: 1,176 a second), more in endgames, where a step is cheaper. It says that search pays in endgames, which Dragonite's log also found, not that ours is too shallow there.
 - **The question that counts, rule first:** `late8`, 12,800 steps in endgames against 1,600 there, all else equal, 600 games (seeds 711 to 714). At the usual rate 1,600 steps take about 1.4 s and 12,800 about 11 s, less in endgames.
   Lead for "exact or longer endgames" at 53% or more with the lower end at 50 or above. Closed if the upper end is under 53. I expect 50 to 51.
 
-### Replay of learned habits on seed 702, first half (09:17 UTC)
+### Replay of learned habits on seed 702, first half (09:15 UTC)
 Against the network that copies people: 85.3% +- 2.7 without, 91.5% +- 2.1 with, **+6.2 +- 3.3** on the same games. It holds on new seeds (+4.5 +- 2.9 before).
 
-### A better judge of positions (09:27 UTC): the strongest lead so far
+### A better judge of positions (09:25 UTC): the strongest lead so far
 `roll32`: one turn ahead on 8 x 8 menus, each outcome judged by 32 quick games drawn from n122's own first guesses, against the same look with n122's own win chance: **58.0% +- 5.2** (200 games; I expected 55 to 60).
 - Same moves considered, same depth, same policy. Only the judgement differs, so **the network's judgement is what limits the engine**. It also explains why more time buys nothing: more search with the same judge.
 - On record, the same direction: Tyranitar v1.10 taught its judge from 600,000 quick games, cut its typical error at openings from 12.5 to 10.7 points of win chance (Salamence's: 11.9) and beat v1.9 53.1 +- 2.4 in real Showdown. It was not shown better against other engines.
@@ -247,7 +247,7 @@ To make room, `late8` and the copy replays move to after the plan.
 ### Replay of learned habits and the general model of people, seed 702 (09:24 UTC)
 Against the model of ladder players, on the same games: habits 96.0% against 92.5%, **+3.5 +- 2.4**; the general model 95.2%, +2.7 +- 2.6. By the rule (3 points and the interval above 0) habits pass on both opponents, the general model does not on this seed alone.
 
-### Planning for an opponent who cannot see our sets (09:30 UTC): a lead by its rule
+### Planning for an opponent who cannot see our sets (09:28 UTC): a lead by its rule
 `blind30`, closed sheets, six guesses: 30% of the opponent we answer plays without knowing our sets and our back two. **54.4% +- 2.5** over 1,200 games (I expected 51 to 52.5; rule: lead at 52 or more with the lower end at 50 or above).
 - On record 52.6% [49.8, 55.4] over 1,000 real Showdown games (Metagross, 0.5 s a move). Two independent tests now point the same way, and Salamence has nothing like it.
 - It needs no information about the opponent and attacks the fault named in the brief: guessing the hidden sets and then playing as if everyone saw everything.
@@ -267,10 +267,10 @@ Habits on top of the general model, seed 702: +1.0 +- 1.8 (seed 701: +1.2 +- 2.3
 `steps1600`: 1,600 search steps against 100: **61.5% +- 5.9** (200 games; I expected 55 to 58). So the lab's usual 100 steps are far from full strength, and what is measured there has to be shown again at full time.
 Beyond that the return fades: on record 2.5 times the time of Salamence 48.8% (588 games, 750 against 300 ms), 5 s against 2 s 45.0 [40.9, 49.1], Salamence 2,000 against 500 ms 50.9 +- 4.2.
 
-### Replay of planning for an opponent who cannot see our sets (09:49 UTC): holds
+### Replay of planning for an opponent who cannot see our sets (09:48 UTC): holds
 `blind30_702`, new seeds: **52.8% +- 3.6** (600 games). By the rule it holds (52 or more; both together 53.9 +- 2.1 over 1,800 games, lower end 51.8).
 Read it by the replay, because the first run was picked for looking good: about +3 points at 100 steps, not +4.4. The replay alone would not show it. In real Showdown it may be less again.
 
-### Playouts against a full search (09:49 UTC): closed as they are
+### Playouts against a full search (09:48 UTC): closed as they are
 `rollfull`: one turn ahead with 32 playouts an outcome, against n122's full search at 1,600 steps: 37% +- 5.6 over the first 200 games. The rule was 400 games; I stopped at 200: the other half would have had to score about 56% to lift the upper end to 50.
 So playouts cannot simply replace the search. What stays is a judge **taught** from playouts and used inside the search.
