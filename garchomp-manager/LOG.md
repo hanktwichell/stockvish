@@ -152,3 +152,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Running since 11:19:** lever 1 at 1,600 search steps, 1,200 games, about 2 hours. Under 50%: dropped.
 - **Then:** Salamence v1.4 against Metagross v0.2. The pushed plan still says v1.3; the builder received the change at 11:19:53 and is making it. To check before the match counts.
 - **Waiting for the owner:** the final test. No candidate is built before that.
+
+## 2026-12-26 12:08: hourly check (commit 53e67351e)
+- **Status:** on track, nothing sent to the builder. Lever 1's full-depth test was a third done at 11:44, expected to end about 12:35.
+- **Base match:** `match/base.sh` now names v1.4 `a2f16218e`; its settings line and memory match those in v1.4's own log. Not started.
+- **Lever 2's kill test:** rule pushed at 11:44, before any data: 600,000 quick games, then 1,200 games at 1,600 steps on new seeds; goes on only if the lower end is above 50%.
+- **Waiting for the owner:** the final test.
