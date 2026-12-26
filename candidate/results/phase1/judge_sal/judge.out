@@ -1,0 +1,18 @@
+every Pokemon standing (1231): in points, off by 0.183 on average, 1.064 at most; with 16-bit layers 0.252
+some gone (3319): in points, off by 0.107 on average, 5.793 at most; with 16-bit layers 0.133
+replacements (1169): in points, off by 0.124 on average, 5.793 at most; with 16-bit layers 0.161
+500000 games, 1749855 positions, 1608 s, mean square distance of the network from the playouts 0.0243
+17:37
+2e-4 after pass 2: error openings 10.37 ± 0.92 (650), later 8.81 ± 0.55 (2731), replacements 10.57 ± 0.85 (1169), all 9.52 ± 0.42 (4550)
+1e-3 after pass 2: error openings 10.22 ± 0.94 (650), later 8.63 ± 0.54 (2731), replacements 10.31 ± 0.85 (1169), all 9.33 ± 0.41 (4550)
+rate 1e-3
+17:38
+J0 after pass 4: error openings 9.41 ± 0.93 (650), later 8.03 ± 0.54 (2731), replacements 9.66 ± 0.82 (1169), all 8.68 ± 0.41 (4550)
+17:44
+J0.5 after pass 4: error openings 10.06 ± 0.89 (650), later 8.32 ± 0.53 (2731), replacements 10.13 ± 0.89 (1169), all 9.08 ± 0.41 (4550)
+17:50
+6d4fa58e76bee26a46147603f01ff11af65608bfbab84a586a49fe9b95c7926a  sal/J0.5.bin
+3ce4868f3593a95e535b82de7e240107723f1442cbd157a12fbf5dbcf979bcbd  sal/J0.bin
+old network: error openings 12.19 ± 0.70 (1300), later 9.69 ± 0.43 (5429), replacements 11.08 ± 0.68 (2370), all 10.45 ± 0.33 (9099)
+J0.bin: error openings 10.32 ± 0.68 (1300), later 8.07 ± 0.38 (5429), replacements 9.30 ± 0.60 (2370), all 8.75 ± 0.29 (9099); all together 1.70 points smaller [1.46, 1.94]
+J0.5.bin: error openings 10.80 ± 0.67 (1300), later 8.47 ± 0.40 (5429), replacements 9.71 ± 0.61 (2370), all 9.17 ± 0.30 (9099); all together 1.29 points smaller [1.15, 1.42]

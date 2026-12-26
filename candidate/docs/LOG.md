@@ -462,3 +462,34 @@ Command: `T=(public teams) bash lab/judge_sal.sh W BIN`: data (seed 12), rate, `
 
 - One position of the 4,550 is off by 5.8 points in check 1 on the full test set (none other by more than 1.8). A Pokemon there has about 1 HP, which the record rounds to none. Salamence's own training records round the same way. Left as it is (17:13 UTC).
 - The games are run by `lab/judge_play.sh`: `steps` (measured on seeds 741 to 744, 40 pairs, whole turns only, scores not looked at), `choice`, `kill`.
+
+### Lever 2: the taught judge is better, the mark is met (18:04 UTC)
+Data: 500,000 quick games of Salamence's own network, 1,749,855 positions, 27 minutes. Rate 1e-3 (error 9.33 against 9.52 for 2e-4 after two passes over a quarter of the data). Four passes over all of it, 6 minutes for each judge.
+
+**The mark, read once**, on 9,099 positions of development teams nothing was chosen by (seed 22), each played out 32 times. Typical error of the win chance in points, the playouts' own luck taken out:
+
+| Judge | Openings | Later turns | Replacements | All | Smaller than Salamence's own by |
+|---|---|---|---|---|---|
+| Salamence's own | 12.19 +- 0.70 | 9.69 +- 0.43 | 11.08 +- 0.68 | 10.45 +- 0.33 | |
+| `J0` (results alone) | 10.32 +- 0.68 | 8.07 +- 0.38 | 9.30 +- 0.60 | 8.75 +- 0.29 | **1.70 [1.46, 1.94]** |
+| `J0.5` (half its own opinion) | 10.80 +- 0.67 | 8.47 +- 0.40 | 9.71 +- 0.61 | 9.17 +- 0.30 | 1.29 [1.15, 1.42] |
+
+- Expected: about what Tyranitar got (1.8 on openings, 1.1 later). Happened: about that, and a little more on later turns. The mark was 0.7: **met by both, no repair needed.** It says that the judge is nearer to how quick games end, not that it wins games.
+- The engine reads both files as the trainer does (off by 0.1 to 0.2 points, at most 1.2; 200 games, seed 98).
+- Files: `results/phase1/judge_sal/`. Checksums of the judges in `judge.out`.
+
+### Lever 2's depth: a clock instead of a number of steps (changed at 18:04 UTC, before any score was looked at)
+Agreed was: measure how many steps each side makes in one second a move, and give each side its own number. I measured it as agreed (seeds 741 to 744, 40 pairs, four games at once): 14,273 steps alone and 13,716 with a second network. **These averages stand for no real turn.** Turn by turn (seeds 745 to 748, 16 pairs, 667 turns):
+
+| Pokemon standing | Turns (alone) | Typical steps in 1 s, alone | With a second network |
+|---|---|---|---|
+| all 8 | 101 | 1,352 | 1,328 |
+| 6 or 7 | 99 | 1,824 | 1,824 |
+| 4 or 5 | 70 | 5,024 | 4,496 |
+| 2 or 3 | 64 | 36,928 | 34,640 |
+
+Near the end the search keeps running into finished games, and such steps cost next to nothing. A tenth of the turns makes 70% of all steps. With 14,000 steps for every turn the first turns would take about ten seconds, and no other single number would be right for both ends either.
+- **So both sides play by the clock: one second for every move.** That is what was meant: each side gets the depth it can pay for, and what the second network costs (about 2% on the first turns, 5 to 10% later) is counted by itself. It is also how they play in Showdown. The price: the games can't be repeated move for move.
+- Both sides of a game run in one process on one core, one after the other, so a slow moment hits both alike. Nothing else runs meanwhile. What each side reached is written down with the results.
+- The scores of the 56 pairs played for these measurements were not looked at and count for nothing.
+- Everything else stays: seeds, numbers of games, one look, own previews with 1 s of searches, lower end above 50%. The choice starts now. Its two sides cost the same, so the change favours neither. Its score stays closed until the manager has said yes to the clock.

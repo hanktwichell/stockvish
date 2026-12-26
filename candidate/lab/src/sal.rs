@@ -36,6 +36,7 @@ impl Sw {
         if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
         if let Some((n, st)) = self.worth.as_mut() { z.worth = Some((*n, st)) }
         let f = z.run(&w, side, None);
+        if std::env::var("STEPS").is_ok() && b.request == RequestKind::Move { eprintln!("turn {} left {} worlds {} steps {} ms {:.0} second {}", b.turn, (0..2).map(|s| (0..b.sides[s].n as usize).filter(|&i| b.sides[s].mons[i].hp > 0).count()).sum::<usize>(), w.len(), f.steps, 1e3 * t0.elapsed().as_secs_f64(), self.worth.is_some()) }
         if b.request == RequestKind::Move { for (a, x) in self.t.iter_mut().zip([1.0, f.steps as f64, w.len() as f64, t0.elapsed().as_secs_f64()]) { *a += x } }
         if b.request == RequestKind::Move && !f.types.is_empty() { self.seen = w.iter().map(|x| x.0).zip(f.types).collect() }
         take(&f.mix, self.s.floor, &mut self.r)
