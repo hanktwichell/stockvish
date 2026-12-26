@@ -360,7 +360,7 @@ A judge taught by results, as Tyranitar v1.10 did it, but for n122 and inside Me
 
 ### Lever 1 at full search depth (12:27 UTC): DROPPED
 `blind1600`, 1,600 steps a move on both sides, closed sheets, 1,200 games on seeds 741 to 748: **49.3% +- 2.4**. The rule was: under 50% drops it. I had expected 51 to 52.
-- At 100 steps the same change had 54.2% +- 2.5 (and 52.8% +- 3.6 on new seeds). So the gain belonged to a shallow search. That is the third lever that answers a guessed opponent and loses its gain with depth, after `lean` and the ladder model against engines.
+- At 100 steps the same change had 54.2% +- 2.5 (and 52.8% +- 3.6 on new seeds). So the gain belonged to a shallow search. That is the second lever of this kind that loses its gain with depth, after Metagross's `lean`.
 - The interval reaches to 51.7, so a gain of 1.5 points isn't ruled out. The rule was written to stop here all the same, and 16 hours of Showdown for a half chance of showing 1.5 points would be badly spent.
 - By hundred and fifty games: 43.3, 45.3, 52.0, 45.3, 50.7, 52.0, 51.3, 54.7: nothing strange in that spread.
 - It counts as **the first failed lever**. Next is lever 2's kill test, after the base match. If that fails too, I stop and write down the ceiling.
