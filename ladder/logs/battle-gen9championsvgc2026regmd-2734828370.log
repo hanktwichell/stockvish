@@ -1,0 +1,143 @@
+|t:|1798322805
+|gametype|doubles
+|player|p1|Opponent|101|1703
+|player|p2|Stockvishy|170|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798322814
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798322817
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Garchomp
+|-damage|p1b: Garchomp|14/100
+|-damage|p2b: Rillaboom|179/204|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-damage|p2b: Rillaboom|124/204|[from] Recoil
+|
+|-heal|p1b: Garchomp|20/100y|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|136/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798322823
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|85/100
+|move|p1a: Floette|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Arcanine|Flare Blitz|p1a: Floette
+|-damage|p1a: Floette|16/100
+|
+|-heal|p1a: Floette|22/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|91/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798322825
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|3
+|
+|t:|1798322831
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|25/137
+|move|p2b: Raichu|Zap Cannon|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Arcanine|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|1/100
+|
+|-heal|p2b: Raichu|33/137|[from] Grassy Terrain
+|-heal|p1a: Floette|28/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|6/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798322833
+|switch|p1a: Garchomp|Garchomp, L50, F|20/100y
+|move|p2a: Arcanine|Extreme Speed|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1a: Garchomp
+|-immune|p1a: Garchomp
+|
+|-heal|p2b: Raichu|41/137|[from] Grassy Terrain
+|-heal|p1a: Garchomp|26/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798322836
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|5
+|
+|t:|1798322838
+|move|p2a: Arcanine|Extreme Speed|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Arcanine|177/202|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Raichu|Zap Cannon|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|37/100
+|-status|p1b: Whimsicott|par
+|
+|-heal|p2b: Raichu|49/137|[from] Grassy Terrain
+|-heal|p1b: Whimsicott|43/100 par|[from] Grassy Terrain
+|-heal|p2a: Arcanine|189/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798322844
+|switch|p1a: Floette|Floette-Mega, L50, F|28/100
+|-ability|p1a: Floette|Fairy Aura
+|turn|6
+|
+|t:|1798322853
+|move|p2a: Arcanine|Extreme Speed|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Whimsicott|Encore|p2a: Arcanine
+|-start|p2a: Arcanine|Encore
+|move|p2b: Raichu|Zap Cannon|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|win|Stockvishy
