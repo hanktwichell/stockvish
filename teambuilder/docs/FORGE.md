@@ -607,3 +607,52 @@ Mega Floette / Kingambit is 5.8 ± 3.0 ahead of the pick here and 3.1 ± 2.8 at 
 | Our tournament pick | 70.9 ± 2.0 | 55.5 ± 2.1 |
 
 The Dragonite session's own test with the engine choosing the four has the two level as well (72.6 and 72.4 ± 2.3 over ladder and tournament lists), ahead of Team A with Fake Out (67.7). Real matches between people put them at 49.7 and 51.6, so this is a case for the ladder, not for a person at a tournament.
+
+**Review of the tournament pick on v1.9 (Dec 26): it stays for now.** Full strength against the 50 lists of `tour-field`, 506 games each (`pick-review.md`, seed 9112):
+
+| Team | Win rate | Against the pick (list by list) |
+|---|---|---|
+| m06: Kingambit / Floette / Basculegion / Raichu / Rillaboom / Sneasler | 76.6 ± 1.9 | +2.9 ± 2.8 |
+| **Our tournament pick** | 73.7 ± 2.0 | |
+| Mega Floette / Kingambit, Tyranitar's spreads | 72.5 ± 2.0 | −1.2 ± 3.2 |
+| m07 | 71.5 ± 1.9 | −2.2 ± 3.1 |
+| m01 | 69.3 ± 2.0 | −4.4 ± 2.7 |
+
+Over all three tournament fields with the engine choosing the four, Mega Floette / Kingambit is level with the pick: 0.0 ± 2.1. In real matches the two are level as well, so there is no reason to change. m06 is the only one ahead of the pick here and with people's fours (4.5 ± 2.9), and level in real matches (60.5 ± 2.5 against 61.3 ± 2.8). It was the best of several, so it gets fresh games on the two other fields (`m06-check-2`, `m06-check-3`) before we say more.
+
+**m06 on fresh games: level with the pick.** Full strength on v1.9, about 700 games each per field (`m06-check-2.md`, `m06-check-3.md`):
+
+| Field | m06 | Our pick | Difference (list by list) |
+|---|---|---|---|
+| `tour-field-2` | 73.6 ± 1.6 | 73.8 ± 1.6 | −0.3 ± 2.8 |
+| `tour-field-3` | 73.6 ± 1.7 | 71.9 ± 1.7 | +1.7 ± 3.1 |
+| Both | | | **+0.6 ± 2.1** |
+
+So its lead in the review was mostly luck, and the pick stays. m06 still has guessed spreads, which were worth about 5 points to the pick when tuned. Its spreads are being tuned against `tour-field` only (the Dragonite engine's `spreadtune`); the two other fields judge the result, together with a version that borrows tuned spreads from our other teams (`../results/candidates/m06-spreads`).
+
+**m06 with better spreads: still no better than the pick, which stays.** Full strength on v1.9, 506 games per version and field (`m06-spreads-2.md`, `m06-spreads-3.md`). The last column is the difference from the pick, list by list, over both fields:
+
+| Version | `tour-field-2` | `tour-field-3` | Against the pick |
+|---|---|---|---|
+| Our pick | 74.5 ± 1.9 | 75.7 ± 1.9 | |
+| m06, spreads borrowed from our other teams | 73.2 ± 2.0 | 75.7 ± 1.9 | −0.5 ± 2.2 |
+| m06, tuned with `spreadtune` | 73.2 ± 1.9 | 74.1 ± 1.9 | −1.4 ± 2.6 |
+| m06, guessed spreads | 68.0 ± 2.0 | 73.7 ± 2.0 | −4.2 ± 2.1 |
+
+The new spreads probably help m06 (borrowed over guessed: +3.4 ± 2.0; tuned over guessed: +2.0 ± 1.8), but neither is proven. With the earlier 1,400 games, guessed m06 is 1.8 ± 1.5 behind the pick. If someone wants to play m06, use the borrowed spreads (`../results/candidates/m06-spreads`). Tuning one Pokémon at a time did no better than borrowing.
+
+**New Team S with the Dragonite session's retuned spreads and sets: not better here.** Same six Pokémon (`../results/candidates/team-s-retuned`). At 50 ms a move their own test had it +3.0 ± 2.8 ahead of the ladder version. Full strength on v1.9, 506 games per version and field (`team-s-retuned-3.md`, `team-s-retuned-2.md`; the ladder version on `tour-field-3` is the `v19-final` cell, same lists and seed):
+
+| Field | Retuned | Ladder version | Difference (list by list) |
+|---|---|---|---|
+| `tour-field-3` | 74.3 ± 2.0 | 77.5 ± 1.9 | −3.2 ± 2.6 |
+| `tour-field-2` | 75.0 ± 2.0 | 74.8 ± 1.9 | +0.2 ± 2.6 |
+| Both | | | **−1.5 ± 1.8** |
+
+The ladder version's 77.5 was the best of several, so the first row probably flatters it; the second is fresh for both. Either way there is no sign of a gain, and the ladder round keeps its version.
+
+**Warning (Dec 26): `meta/ladder-field` has wrong items that never show.** The Dragonite session found that the ladder bot which played 99 of the new Team S's first 141 games holds a Choice Scarf on Regidrago, while our rebuilt lists give it Life Orb or Dragon Fang from usage. Their simulator gave us 87% against one of its sixes; the real score is 17-16. Results on `ladder-field` therefore flatter teams with a fast Regidrago, the new Team S included, by an amount nobody has measured yet. Start no long run or forge search on `ladder-field` until the corrected lists arrive. `tour-field`, `tour-field-2` and `tour-field-3` are not affected: their items and moves are the published ones, and only the spreads are guesses.
+
+The new Team S's ladder rating does not rest on that bot alone: against it 55-44 (its average rating 2217), against everyone else 36-6. A plain performance rating is about the same either way (2258 ± 36 and 2264 ± 78, without the correction for the ladder's rise).
+
+**Corrected ladder lists: `meta/ladder-field-2`.** 60 teams met since Dec 26 02:00 UTC (98.8% of 2,074 games), from the Dragonite session (`engine/tools/swarm/now`, commit fd0e23edc). Items that showed are certain; the others are the likeliest from damage, speed and turn order in up to 60 of our games. On these lists the new Team S beats the strong bot's four teams 62.4% of the time in their simulator, against 55.6 ± 9.8% on the ladder, so most of the error is gone. `forge.mjs` now uses these lists by default. Older results on `ladder-field` are not comparable with new ones.
