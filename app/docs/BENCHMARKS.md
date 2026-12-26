@@ -937,14 +937,30 @@ People don't give up less as a match goes on, though (8.6, 8.6, 10.2), so whatev
 
 The same reader shows the opponent's points over a best-of-three. On 282 matches of bots whose points we know, seen from the other chair, for each Pokémon that had taken part in a hit or an order:
 
-| | Points off, the spread the engine gets | Ranges that hold the real number |
+| | Points off, the spread in the middle | Ranges that hold the real number |
 |---|---|---|
 | Before the match (the usual spread) | 21.0 | 96% |
 | After 1 game | 19.0 | 92% |
 | After 2 games | 17.7 | 90% |
 | After 3 games | 16.7 | 88% |
 
-Points off are added up over HP, the attacking stat, both defences and Speed, out of 66 a Pokémon has. By stat, the ranges hold for HP and Speed 80 to 85% of the time, for the others 94 to 98%. The player's own points weren't known here. With them, as in the app, hits should tell more; that isn't measured, and neither is how much better the engine's moves get.
+Points off are added up over HP, the attacking stat, both defences and Speed, out of 66 a Pokémon has. By stat, the ranges hold for HP and Speed 80 to 85% of the time, for the others 94 to 98%. The player's own points weren't known here. With them, as in the app, hits should tell more; that isn't measured.
+
+### What the engine does with them
+
+Do best moves get better when the engine knows this? On positions from matches of bots whose points we know, it chose a play in the same time with the usual points (as before), one likely spread, three, or the true ones. Dragonite and Salamence, both told the true points and given longer, then said what each play gives up. Points of win chance a move, against the usual points; less is better:
+
+| Games 2 and 3 | Positions | One spread | Three spreads | The true points |
+|---|---|---|---|---|
+| Dragonite | 366 | -0.20 ±0.23 | **-0.33 ±0.24** | -0.31 ±0.23 |
+| Salamence | 345 | +0.13 ±0.50 | -0.34 ±0.40 | -0.31 ±0.47 |
+| Both | 711 | -0.04 ±0.29 | **-0.33 ±0.23** | -0.31 ±0.27 |
+
+- **A small gain, about a third of a point a move in the later games.** Three spreads did as well as the true points, so there's no more to win here. For scale, Dragonite gives up about 1.2 a move by these judges.
+- **In game 1 nothing changes** (three spreads: +0.15 ±0.34 for Dragonite, +0.04 ±0.72 for Salamence), as little is known by then.
+- **Three rather than one.** One spread, the middle one, was no better than the usual points for Salamence. Two or all of them did about as well as three in the first run.
+- **Take the size with care.** These are two runs added up (1.4 and 4 seconds of thought an option), which was decided after seeing both. Neither shows it alone: the second gave -0.20 ±0.30 for Dragonite and -0.41 ±0.70 for Salamence. The bots played only three different teams, one of which runs nearly the usual points, and the judges are the engines themselves.
+- **Team preview didn't gain.** Over 105 matchups the first pick with three spreads won 0.04 ±0.91 points more quick games against the true team than with the usual points; with the true points 0.87 ±0.87.
 
 ### Scarlet and Violet
 
