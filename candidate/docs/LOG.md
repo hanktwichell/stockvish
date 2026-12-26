@@ -78,3 +78,25 @@ Bare networks, 3,000-5,000 games each. "Draws" plays at random by its own chance
 - With search on (100 steps, likeliest, 600 games, seed 801) against n122: O 48.7% +- 3.2, I 46.0% +- 3.1. **No gain.**
 - Bare networks at their likeliest against n122 with 100 steps of search: n122 30.8% +- 3.8, O after 80 rounds 31.0% +- 4.1 (400 games each).
 - Hidden information: no difference so far.
+
+### Rules written before their tests (Dec 26, 08:05 UTC)
+
+**Which engine to build from.** Salamence v1.3 (`c281c1019`) against Metagross v0.2 (`7c52c5f27`), which have never met, in real Showdown at full time (2 s a move, 8 s of preview),
+Metagross's 100 development teams, 300 pairs with closed and 300 with open sheets (600 games each), seed `base-1`, `match/base.sh`. Each side has its own release's settings. A memory lasts 50 pairs; Salamence has one, Metagross v0.2 has none.
+- Metagross becomes the base only if it is ahead over all 1,200 games with the lower end above 50%.
+- Otherwise the base is Salamence v1.3: it has beaten the newest Dragonite and Tyranitar, which Metagross has not met, and it already has memory and a model of ladder players.
+- 1,200 games show a true lead of about 4 points (80% power). A smaller one is not a reason to change this choice.
+
+**Showdown setup.** Salamence v1.2 against Dragonite v1.8, closed sheets, 60 pairs, seed `proof-1`. On record 60.2% +- 2.3 (2,250 games, other teams). The setup passes if there is no fallback, illegal move,
+timeout or crash and the interval holds 60.2%. This only shows that the machine and harness are sound; the exact proof is the simulator's (49.5% and 50.7%, reproduced to the digit).
+
+**Real predictors at half trust** (simulator, n122 at 100 steps, likeliest move, 600 games each, seed 701; base matches run on the same games):
+| Test | Predictor | Opponent, not one it was fitted on |
+|---|---|---|
+| `ask_own` | Metagross's own search asked what it would do in the other seat, a quarter of the weight | Salamence v1.1 |
+| `habit_sal`, `hl_habit`, `hm_habit` | the opponent's habits, learned from its moves over the whole run and trusted only as far as they have predicted (`habit=0.5`) | Salamence v1.1; a network that copies people; the shared model of ladder players |
+| `hm_pred` | the network that copies people, 60% of the weight | the shared model of ladder players (fitted on other games by other means) |
+| `ask_copy` | an exact copy of the opponent | Salamence v1.1: the ceiling for carrying copies of known engines |
+
+Reading: kept as a lead only if it gains 3 points or more on the base match with the interval of the paired difference above 0; dropped if the upper end is under 3; anything between is "not shown" and is replayed on seed 702 before it can be ranked first.
+I expect: nothing against Salamence from its habits or our own search, 5 to 8 points against the two human-like players, 5 to 8 from the exact copy.

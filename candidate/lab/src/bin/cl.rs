@@ -63,20 +63,23 @@ impl Judge for Both {
     fn values(&mut self, ts: &[Battle]) -> Vec<f32> { if self.st.full() { self.st = salamence::net::Store::new() } let o = self.net.values(&ts.iter().collect::<Vec<_>>(), &mut self.st); self.own.values(ts).into_iter().zip(o).zip(ts).map(|((a, b), t)| if t.ended { a } else { mean(a, b) }).collect() }
 }
 
-struct Cp { mg: Mg, lv: Option<Level>, blind: f32, tell: Option<f32>, trust: f32, menu: bool, miss: bool, late: usize, left: usize, plan: Option<f32>, look: bool, /** `ask=SPEC` (commas for colons): players asked `asks` times each what they would do in the other seat; the search leans on their answers by `trust` */ ask: Vec<Box<dyn Player>>, asks: usize, /** weight of the answers against the network's own first guess */ askw: f32, r: Xoshiro, grid: Vec<f32>, me_top: usize, theirs: Vec<(Choice, f32)>, cols: usize, t: T }
+struct Cp { mg: Mg, lv: Option<Level>, blind: f32, tell: Option<f32>, trust: f32, menu: bool, miss: bool, late: usize, left: usize, plan: Option<f32>, look: bool, /** `ask=SPEC` (commas for colons): players asked `asks` times each what they would do in the other seat; the search leans on their answers by `trust` */ ask: Vec<Box<dyn Player>>, /** `pred=NET`: another network's first guess at their move, weighed by `askw` against our own network's */ pred: Option<Box<dyn Judge + Send>>, asks: usize, /** weight of the answers against the network's own first guess */ askw: f32, r: Xoshiro, grid: Vec<f32>, me_top: usize, theirs: Vec<(Choice, f32)>, cols: usize, t: T }
 enum P { C(Cp), O(Box<dyn Player>) }
 fn make(spec: &str, seed: u64) -> P {
     if spec.starts_with("sal:") { return P::O(Box::new(salamence::player::Sal::new(spec, seed))); }
     if spec.starts_with("br:") { return P::O(exploit::make(spec, seed)); }
+    // `mgp:`: Metagross's own player as it is, for `habit=CAP` (learns this opponent's habits over the whole run, trusted only as far as they predict)
+    if let Some(x) = spec.strip_prefix("mgp:") { return P::O(Box::new(Mg::new(&format!("mg:{x}"), seed))); }
     if !spec.starts_with("mg:") { return P::O(vgc::search::player::from_spec(spec, seed)); }
     let mut own = vec![];
-    let keys = ["sets", "back", "worlds", "blind", "tell", "trust", "menu", "miss", "roll", "look", "late", "left", "plan", "val", "with", "ask", "asks", "askw"];
+    let keys = ["sets", "back", "worlds", "blind", "tell", "trust", "menu", "miss", "roll", "look", "late", "left", "plan", "val", "with", "ask", "asks", "askw", "pred"];
     let rest: Vec<&str> = spec.split(':').filter(|x| { let m = keys.contains(&x.split('=').next().unwrap()); if m { own.push(*x) } !m }).collect();
-    let mut c = Cp { mg: Mg::new(&rest.join(":"), seed), lv: None, blind: 0.0, tell: None, trust: 1.0, menu: false, miss: false, late: 0, left: 0, plan: None, look: false, ask: vec![], asks: 1, askw: 0.8, r: Xoshiro::new(seed ^ 0xc1), grid: vec![], me_top: 0, theirs: vec![], cols: 0, t: [0.0; 24] };
+    let mut c = Cp { mg: Mg::new(&rest.join(":"), seed), lv: None, blind: 0.0, tell: None, trust: 1.0, menu: false, miss: false, late: 0, left: 0, plan: None, look: false, ask: vec![], pred: None, asks: 1, askw: 0.8, r: Xoshiro::new(seed ^ 0xc1), grid: vec![], me_top: 0, theirs: vec![], cols: 0, t: [0.0; 24] };
     if !spec.contains("floor=") { c.mg.floor = 1.0 }
     let l0 = Level { sets: 0.0, back: 0.0, n: 6 };
     for kv in own { let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
         if k == "val" { let j = std::mem::replace(&mut c.mg.judge, Box::new(Rules { n: 0 })); c.mg.judge = Box::new(Two { moves: j, worth: metagross::player::judge(v) }); continue; }
+        if k == "pred" { c.pred = Some(metagross::player::judge(v)); if c.trust == 1.0 { c.trust = 0.5 } continue; }
         if k == "ask" { c.ask.push(match make(&v.replace(',', ":"), seed ^ 0xa5c ^ c.ask.len() as u64) { P::C(z) => Box::new(z.mg), P::O(o) => o }); if c.trust == 1.0 { c.trust = 0.5 } continue; }
         if k == "with" { let j = std::mem::replace(&mut c.mg.judge, Box::new(Rules { n: 0 })); c.mg.judge = Box::new(Both { own: j, net: salamence::player::net(v), st: salamence::net::Store::new() }); continue; }
         let f: f32 = v.parse().unwrap();
@@ -114,12 +117,13 @@ impl Cp {
                 tell = Some((s.legal[foe].iter().copied().zip(post).collect::<Vec<_>>(), self.trust));
             } }
         }
-        if !self.ask.is_empty() {
+        if !self.ask.is_empty() || self.pred.is_some() {
             let s = self.mg.judge.see(b, true);
             if s.legal[foe].len() > 1 {
                 let pr = &s.prior[foe];
-                let n = (self.ask.len() * self.asks) as f32;
+                let n = ((self.ask.len() + self.pred.is_some() as usize) * self.asks) as f32;
                 let mut post: Vec<f32> = pr.iter().map(|x| (1.0 - self.askw) * x).collect();
+                if let Some(j) = self.pred.as_mut() { let z = j.see(b, true); if z.legal[foe] == s.legal[foe] { for (a, x) in post.iter_mut().zip(&z.prior[foe]) { *a += self.askw * self.asks as f32 / n * x } } else { for (a, x) in post.iter_mut().zip(pr) { *a += self.askw * self.asks as f32 / n * x } } }
                 for q in self.ask.iter_mut() { for _ in 0..self.asks { let c = q.choose(b, foe); match s.legal[foe].iter().position(|x| *x == c) { Some(i) => post[i] += self.askw / n, None => for (a, x) in post.iter_mut().zip(pr) { *a += self.askw / n * x } } } }
                 if let Some(at) = real.and_then(|c| s.legal[foe].iter().position(|x| *x == c)) {
                     let top = |v: &[f32]| (0..v.len()).max_by(|&a, &b| v[a].total_cmp(&v[b])).unwrap();
@@ -169,7 +173,7 @@ impl Cp {
         preview::take(&f.mix, self.mg.pfloor, &mut self.r)
     }
 }
-fn oracle(p: &P) -> bool { matches!(p, P::C(c) if c.tell.is_some() || c.menu || c.miss || c.plan.is_some() || !c.ask.is_empty()) }
+fn oracle(p: &P) -> bool { matches!(p, P::C(c) if c.tell.is_some() || c.menu || c.miss || c.plan.is_some() || !c.ask.is_empty() || c.pred.is_some()) }
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
