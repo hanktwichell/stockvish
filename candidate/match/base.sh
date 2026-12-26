@@ -22,7 +22,8 @@ export SHOWDOWN_DIR=$W/sd/pokemon-showdown A=${a%%|*} A_SPEC=${a#*|} B=${b%%|*} 
 # the referee puts the natures on open sheets, as the ladder does
 export REF=$W/m02/engine
 export SAL_SET=floor=1:pfloor=1:learn=1; case "$2 $3" in *s13*) SAL_SET=$SAL_SET:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5;; esac
-[ "$SHEETS" = cts ] && export MG_SET=belief=1:blind=0.3
+# Metagross reads its book of known teams from MG_BOOK only; without it it plays from the usage lists alone and says nothing
+[ "$SHEETS" = cts ] && export MG_SET=belief=1:blind=0.3 MG_BOOK=$TP
 [ -n "$MINUTES" ] && export UNTIL=$(($(date +%s) + MINUTES * 60))
 mkdir -p "$OUT"
 echo "{\"a\":\"$2\",\"b\":\"$3\",\"sheets\":\"$SHEETS\",\"seed\":\"$SEED\",\"pairs\":$4,\"block\":$BLOCK,\"teams\":\"$(basename "$TEAMS")\",\"a_spec\":\"$A_SPEC\",\"b_spec\":\"$B_SPEC\",\"sal_set\":\"$SAL_SET\",\"mg_set\":\"${MG_SET:-}\"}" | sed "s|$W|W|g" > "$OUT/match.json"

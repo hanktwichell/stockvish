@@ -294,3 +294,16 @@ Four reviewers who had not seen my conclusions tried to break the draft. Every s
 ### The final test proposal, third version (10:12 UTC)
 - The copy (E1) now plays half with closed sheets, told our sets. The preview budget is 7.0 s, not 7.5: Salamence went over 8 s with budgets of 9.0 and 8.5. The ladder's noise is now given for the difference of the two engines (9 to 13 points).
 - How the untouched teams were counted. Stores read: `teambuilder/meta/events`, `teambuilder/meta/matches`, `tour-field-2`, `ladder/bo3.json`, `tyranitar/data/events.json`. Of the 125 sixes in `final.txt`, one was only met in play and 19 were listed at an event before Dec 23 (20 together); 97 are left if the public replays of Dec 23 are taken out as well.
+
+### Second independent check, and what it changes (10:22 UTC)
+Three new reviewers read the rewritten plan. The mistakes that matter most:
+- **My match script never gave Metagross its book of known teams** (`MG_BOOK`), so with closed sheets it would have played below its release strength. Found before any game was played with it; fixed in `match/base.sh`.
+- The cheapest check of the first lever is not the 16-hour match in Showdown but the same simulator test at the depth we really search. It has not been done at more than 100 steps, and `lean`, a lever of the same kind, lost there (42.8% +- 3.4 at 1,600 steps after a gain at 400).
+- Two tests announced at the start were never played (hidden sets at a real guesser's level, preview plan at a real predictor's level), and the test of moves the search never considers looked only at their moves, against a twin.
+- Preview budget: 9.0 and 8.5 s were the slowest previews, not the budgets (8.0 s). With the same overrun 7.0 s would still go over 8 s, so the proposal is now 6.8 s.
+
+**New tests, rules first** (n122, 300 pairs, seed 701 unless said):
+- `sets30`: closed sheets, 30% of their Pokemon known besides the usual guesses, against the usual six guesses. I expect 52. Lever 6 stays open only if it scores 52% or more.
+- `plan25`: own previews, told their four and leads right one time in four, against not told. I expect 52. A lever only at 53% or more.
+- `wide_sal`, `wide_hm`: lists of 32 of our and 28 of their moves instead of 16 and 14, same steps, against Salamence v1.1 and against the model of ladder players, on the same games as `mg_sal` and `hm_base`. Their real move is off our list there on 14% and 38% of the turns. A lever if either gains 3 or more with the lower end above 0; I expect 0 to 1.
+- `blind1600`: lever 1 at 1,600 steps a move for both sides, closed sheets, 1,200 games on seeds 741 to 748. **Under 50%: lever 1 is dropped** without the match in Showdown. 50% or more: the match decides. A true 1.5 points passes about seven times in eight, a lever worth nothing half the time. I expect 51 to 52.
