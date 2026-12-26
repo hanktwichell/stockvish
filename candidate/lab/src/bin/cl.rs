@@ -12,6 +12,11 @@
 //! or `sw:NET:...` (Salamence's search with sets=, back=, worlds= and val=: `lab::sal`), `sal:NET:...`, `br:NET:...` (exploiter), or one of the shared simulator's. Tellers choose second. The dice depend on SEED and the pair alone.
 //! `LUCK=SAL_NET`: a last column `L<x>` holds the luck of the dice in A's score of the pair: on every turn, what that network says of the position that came, less its mean over 64 other
 //! throws of the same turn. Given the choices, both are draws from one bag, so the luck is 0 on average whatever the network thinks, and score less luck is as honest as the score and steadier.
+//! `SHADOW=file;SPEC;SPEC... TIMES=K` (`sw:` players, both sides the same spec): on every decision of either seat the seat's own spec chooses K times (its own choice in the game is one of them) and each SPEC
+//! K times, all with the same clock and knowledge and each with its own dice and belief. What a choice is worth: the mean win chance after the turn over the same 32 throws, against each of the K choices of
+//! the other seat, by each network of `JUDGES=NET,mg=NET,...`. The same search often chooses differently twice, so one choice against one says little and K against K says about K times as much for its cost.
+//! A line of the file: pair, game, seat, SPEC number, decisions, how often a choice of SPEC and one of the seat's own spec differ (sum), then for every judge the sum over the game of SPEC's worth less its
+//! own spec's, in points of win chance (`shadow.py`).
 use lab::*;
 use metagross::judge::*;
 use metagross::player::Mg;
@@ -188,6 +193,14 @@ impl Cp {
         preview::take(&f.mix, self.mg.pfloor, &mut self.r)
     }
 }
+enum Eye { S(&'static salamence::net::Net, salamence::net::Store), M(Box<dyn Judge + Send>) }
+impl Eye {
+    fn new(x: &str) -> Eye { match x.strip_prefix("mg=") { Some(p) => Eye::M(metagross::player::judge(p)), None => Eye::S(salamence::player::net(x), salamence::net::Store::new()) } }
+    fn mean(&mut self, bs: &[Battle]) -> f64 {
+        let v = match self { Eye::S(n, st) => { if st.full() { *st = salamence::net::Store::new() } n.values(&bs.iter().collect::<Vec<_>>(), st) } Eye::M(j) => j.values(bs) };
+        v.iter().map(|x| *x as f64).sum::<f64>() / v.len() as f64
+    }
+}
 fn oracle(p: &P) -> bool { matches!(p, P::C(c) if c.tell.is_some() || c.menu || c.miss || c.plan.is_some() || !c.ask.is_empty() || c.pred.is_some()) }
 
 fn main() {
@@ -212,8 +225,13 @@ fn main() {
     if old.is_empty() { writeln!(out, "{head}").unwrap() }
     let (out, next, res, tal, swt) = (Mutex::new(out), AtomicUsize::new(0), Mutex::new(old), Mutex::new([[0f64; 24]; 2]), Mutex::new([[0f64; 6]; 2]));
     let t0 = std::time::Instant::now();
+    let shade = std::env::var("SHADOW").ok(); let shade: Vec<&str> = shade.as_deref().unwrap_or("").split(';').filter(|x| !x.is_empty()).collect();
+    let dark = shade.first().map(|p| Mutex::new(std::fs::OpenOptions::new().create(true).append(true).open(p).unwrap())); let shade = &shade[shade.len().min(1)..];
+    let times: usize = std::env::var("TIMES").ok().map_or(1, |x| x.parse().unwrap());
+    let eyes = std::env::var("JUDGES").unwrap_or_default();
     let luck = std::env::var("LUCK").ok().map(|p| salamence::player::net(&p));
-    std::thread::scope(|sc| for _ in 0..threads { let (next, res, teams, a, out, done, pool, tal, swt) = (&next, &res, &teams, &a, &out, &done, &pool, &tal, &swt); sc.spawn(move || {
+    std::thread::scope(|sc| for _ in 0..threads { let (next, res, teams, a, out, done, pool, tal, swt, dark, eyes) = (&next, &res, &teams, &a, &out, &done, &pool, &tal, &swt, &dark, &eyes); sc.spawn(move || {
+        let mut eyes: Vec<Eye> = eyes.split(',').filter(|x| !x.is_empty()).map(Eye::new).collect();
         loop {
             let g = next.fetch_add(1, Ordering::SeqCst);
             if g >= pairs || t0.elapsed().as_secs_f64() > limit { break; }
@@ -242,12 +260,37 @@ fn main() {
                 // how each side pictures what the other thinks of it: with nothing but the pool
                 let mir = [0, 1].map(|s| Guess::new(pool, six[s], picks[s], match &pl[s] { P::C(c) => c.bl, _ => Level { sets: 0.0, back: 0.0, n: 1 } }, &mut lr));
                 let mut n = 0;
+                // the shadows' own dice come from the pair alone, so the game is the same with and without them
+                let mut sr = Xoshiro::new(seed.wrapping_mul(15_485_863).wrapping_add((2 * g + game) as u64));
+                // sh[0]: the seats' own spec again, one short; then each SPEC
+                let mut sh: Vec<[Vec<lab::sal::Sw>; 2]> = if shade.is_empty() { vec![] } else { assert_eq!(a[1], a[2]); std::iter::once((a[1].as_str(), times - 1)).chain(shade.iter().map(|x| (*x, times))).map(|(x, k)| [0, 1].map(|_| (0..k).map(|_| lab::sal::Sw::new(x, sr.next_u64())).collect())).collect() };
+                let mut tally = vec![[(0usize, 0f64, vec![0f64; eyes.len()]), (0, 0.0, vec![0f64; eyes.len()])]; shade.len()];
                 while !b.ended && n < 300 {
                     n += 1;
                     let mut ch = [b.legal_choices(0, true)[0], b.legal_choices(1, true)[0]];
                     for s in [1 - last, last] {
                         let real = if s == last { Some(ch[1 - s]) } else { None };
                         ch[s] = match &mut pl[s] { P::C(c) => c.choose(&b, s, Some((&gs[1 - s], &mir[s])), &k, real), P::S(c) => c.choose(&b, s, &gs[1 - s], &k), P::O(o) => o.choose(&b, s) };
+                    }
+                    if !sh.is_empty() {
+                        let seeds: Vec<u64> = (0..32).map(|_| sr.next_u64()).collect(); let free = [0, 1].map(|s| b.legal_choices(s, false).len() > 1);
+                        let mut made: Vec<[Vec<Choice>; 2]> = sh.iter_mut().map(|two| { let mut o = [vec![], vec![]]; for s in 0..2 { if free[s] { for x in two[s].iter_mut() { o[s].push(x.choose(&b, s, &gs[1 - s], &k)); x.observe(ch[1 - s]) } } } o }).collect();
+                        for s in 0..2 { made[0][s].push(ch[s]) }
+                        let mut known: Vec<([Choice; 2], Vec<f64>)> = vec![];
+                        let mut worth = |c: [Choice; 2]| -> Vec<f64> {
+                            if let Some(x) = known.iter().find(|x| x.0 == c) { return x.1.clone(); }
+                            let l: Vec<Battle> = seeds.iter().map(|&x| { let mut z = b; z.choose(&mut Ctx::new(&mut Xoshiro::new(x)), c); z }).collect();
+                            let v: Vec<f64> = eyes.iter_mut().map(|e| e.mean(&l)).collect(); known.push((c, v.clone())); v
+                        };
+                        for s in 0..2 { if !free[s] { continue; }
+                            let mut against = |own: &[Choice]| -> Vec<f64> { let mut t = vec![]; for &x in own { for &y in &made[0][1 - s] { let v = worth(if s == 0 { [x, y] } else { [y, x] }); if t.is_empty() { t = v } else { for (a, b) in t.iter_mut().zip(v) { *a += b } } } } let n = (own.len() * made[0][1 - s].len()) as f64; t.iter().map(|x| if s == 0 { x / n } else { 1.0 - x / n }).collect() };
+                            let was = against(&made[0][s]);
+                            for q in 1..made.len() {
+                                let is = against(&made[q][s]); let y = &mut tally[q - 1][s]; y.0 += 1;
+                                y.1 += made[q][s].iter().map(|x| made[0][s].iter().filter(|z| *z != x).count()).sum::<usize>() as f64 / (times * times) as f64;
+                                for ((t, i), w) in y.2.iter_mut().zip(is).zip(&was) { *t += 100.0 * (i - w) }
+                            }
+                        }
                     }
                     for s in 0..2 { let c = ch[1 - s]; match &mut pl[s] { P::C(z) => { if b.request == RequestKind::Move { if let Some(d) = z.read(c) { if s == game { reads.push_str(&format!(" {d:.4}")) } } } } P::S(z) => z.observe(c), P::O(o) => o.observe(&b, s, c) } }
                     let was = b;
@@ -260,6 +303,7 @@ fn main() {
                     }
                     k.after(&was, &b);
                 }
+                if let Some(f) = dark { let mut f = f.lock().unwrap(); for (q, two) in tally.iter().enumerate() { for s in 0..2 { let y = &two[s]; writeln!(f, "{g} {game} {s} {q} {} {:.3} {}", y.0, y.1, y.2.iter().map(|x| format!("{x:.4}")).collect::<Vec<_>>().join(" ")).unwrap() } } }
                 let w0 = match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 };
                 score += if game == 0 { w0 } else { 1.0 - w0 };
                 turns += b.turn as usize;

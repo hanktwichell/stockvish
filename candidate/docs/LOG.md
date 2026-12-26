@@ -596,3 +596,18 @@ Two tried to break the measuring tools, two searched every engine's log for the 
 **Against `cheap`, found in the record:** Tyranitar tried what reads like the same idea at 2 s a move: 48.2 ± 4.0 and 51.0 ± 4.0 (`tyranitar/docs/PLAYER.md` line 371). Metagross measured that above 1,000 steps a search gives away almost nothing more than the difference between two 10,000-step searches. I now expect the second check to close the idea.
 
 **The scouts' other finds**, for the choice after this: v1.4 leans on its model of ladder players against engines too, up to half of the weight, and nobody has measured at full depth whether that helps or hurts there; `a128` as a network for the team preview alone; the opponent's choices as evidence about their sets (closed sheets only, tried once by Metagross with no gain). None is expected to be worth more than about a point.
+
+### A finer test for changes of decisions, tried out (written 23:16 UTC; a trial of the tool at 150 steps, no lever in it)
+A match of 1,800 games sees 3 points four times in five. For ideas worth 1 point I built a test that plays no match: Salamence plays itself, and on every decision of both seats its own search chooses several times and the changed search chooses as often, with the same knowledge and time. Every choice is judged by the mean win chance after the turn against each choice the other seat made (`SHADOW=` of `cl`, `lab/shadow.py`), by three networks: r8, `J0` and Metagross's n122.
+
+| Trial, 54 pairs, 4 choices each | Differs from its own spec | Points a game (r8 / J0 / n122) | Should be |
+|---|---|---|---|
+| the same search again | 50% of decisions | -1.5 ± 1.4 / -0.8 ± 1.4 / -1.0 ± 1.4 | 0 |
+| draws from its mix (`floor=0.15`) | 54% | -2.1 ± 1.4 / -2.5 ± 1.5 / -2.3 ± 1.6 | below 0, as in matches |
+| 20 steps instead of 150 | 54% | +0.2 ± 1.7 / -1.2 ± 1.5 / -1.9 ± 1.7 | well below 0 |
+| no model of ladder players | 56% | -1.6 ± 1.8 / -0.3 ± 1.8 / -0.9 ± 1.7 | open |
+
+- **It can't see depth.** Twenty steps against 150 is several points in matches and hardly shows here: the judge looks once, just after the turn. So it is only for changes in what we expect of the opponent or in how we choose, not for faster or deeper search or a better judge.
+- The control is off by two of its standard errors with one judge of three. It is zero by construction, so I take that for chance, and will run the control again beside every use.
+- For the same machine time its interval is about 2.5 times narrower than a match's.
+- **Learned on the way: the same search, run twice on the same position, plays a different move in half of all decisions.** Among equal engines much of the game is a guessing game, and which of the near-equal moves is right depends on what the other side happened to choose. That is one more reason why better judging and deeper looking move the score so little.
