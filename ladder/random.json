@@ -1,7 +1,39 @@
 {
  "about": "Random doubles ladder games, newest first. Written by ladder/record-random.js.",
- "updated": "2026-12-26T18:57:51.604Z",
+ "updated": "2026-12-26T19:02:17.386Z",
  "games": [
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2734770358",
+   "date": "2026-12-26T18:57:10Z",
+   "result": "win",
+   "turns": 11,
+   "version": "ditto-1.1",
+   "bot": "StockvishDitto",
+   "rating": 1845,
+   "ratingAfter": 1850,
+   "oppRating": 1498,
+   "opp": "ea6fb25935",
+   "oppBot": null,
+   "ourTeam": [
+    "Luxray",
+    "Volcarona",
+    "Empoleon",
+    "Mudsdale",
+    "Squawkabilly",
+    "Sandaconda"
+   ],
+   "oppTeam": [
+    "Tatsugiri",
+    "Arcanine-Hisui",
+    "Overqwil",
+    "Seviper",
+    "Gyarados",
+    "Torterra"
+   ],
+   "decisions": 13,
+   "missed": 0,
+   "replay": "https://replay.pokemonshowdown.com/gen9championsrandomdoublesbattle-2734770358"
+  },
   {
    "room": "battle-gen9championsrandomdoublesbattle-2734768349",
    "date": "2026-12-26T18:51:20Z",
@@ -29,6 +61,36 @@
     "Slurpuff"
    ],
    "decisions": 11,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2734767701",
+   "date": "2026-12-26T18:49:30Z",
+   "result": "loss",
+   "turns": 14,
+   "version": "ditto-1.1",
+   "bot": "StockvishDitto",
+   "rating": 1881,
+   "ratingAfter": 1845,
+   "oppRating": 1490,
+   "opp": "c5c319cfe5",
+   "oppBot": null,
+   "ourTeam": [
+    "Feraligatr",
+    "Lopunny",
+    "Perrserker",
+    "Pincurchin",
+    "Chesnaught",
+    "Gliscor"
+   ],
+   "oppTeam": [
+    "Musharna",
+    "Tsareena",
+    "Runerigus",
+    "Whimsicott"
+   ],
+   "decisions": 19,
    "missed": 0,
    "replay": null
   },
