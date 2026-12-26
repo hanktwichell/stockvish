@@ -112,3 +112,18 @@ I expect: nothing against Salamence from its habits or our own search, 5 to 8 po
   `tell10_t50` is taken off the list: it could only show less.
 - `all_known`, closed sheets, their sets and back two known against six guesses at them: **60.8% +- 3.4** (600 games; I expected 60-62). The guesses had the item right 59%, an unseen move 73%, the whole set 39% and a back Pokemon 43% of the time.
   That is the ceiling of all hidden-set work: about 11 points. How much of it better guessing can reach is what `sets60` and `blind30` ask.
+
+### Twins, final (Dec 26, 08:32 UTC): both ideas closed at this scale
+
+240 rounds each, 480,000 games and 8.5 million decisions a twin, one core each, 60 and 68 minutes. Bare networks, development teams.
+
+| Match | Drawn | Likeliest | Games |
+|---|---|---|---|
+| **I (only what a player can know) v O (everything) on six guesses, closed** | **49.1% +- 0.9** | 49.4% +- 0.8 | 10,000 each |
+| O v n122, open | 67.5% +- 0.8 | 50.1% +- 0.8 | 10,000 each |
+| I v n122 on six guesses, closed | 66.7% +- 1.1 | 49.2% +- 1.1 | 6,000 each |
+
+- **Rule: close if the upper end is under 52%. It is 50.0%. Closed.** I expected 52 to 53% for I and was wrong: with a bare network, training on the hidden-information view is worth nothing, or slightly less than nothing.
+- **Learning from results: no gain in strength either.** O started from n122 and after more games than any of our engines was ever trained on (they had about 330,000, each with a search on every move) it plays its best move exactly as well as n122 does.
+  It did learn to play a drawn mix far better (67.5 against 50), because it became surer of its moves.
+- Limits: one small network (64 wide), one learning recipe, one hour, a start from an already searched-for network. This does not show that a hundred million games would fail. It shows no slope to extrapolate from.
