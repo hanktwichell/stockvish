@@ -318,6 +318,18 @@ async function youtube(page) {
   await middle('^Turn 1$');
   // Asked only now: right after loading, the page hasn't looked for the engine yet.
   const marks = await page.evaluate('!!S.rustAvailable');
+  // The guided review below needs a mistake to ask about, whatever the engine thinks of this game's first turn.
+  await page.evaluate(() => {
+    const ask = api, run = runJob;
+    api = async (path, body) => { const r = await ask(path, body); if (path === '/api/grade' && body.opening && r.mark && body.did[0].side === 0) Object.assign(r.mark, { grade: 'blunder', cost: 30 }); return r; };
+    runJob = async (path, body, ...rest) => {
+      const g = await run(path, body, ...rest);
+      if (path !== '/api/jobs/guided-watch') return g;
+      window.looked = { turns: body.turns.length, checked: g.checked };
+      const play = (score, ok, played, ...labels) => ({ labels, score, ok, played, human: 5 }), a = play(60, true, false, 'Incineroar: Fake Out → Gholdengo', 'Rillaboom: Protect'), b = play(30, false, true, 'Incineroar: Flare Blitz → Gholdengo', 'Rillaboom: Wood Hammer → Whimsicott');
+      return g.stops.length ? g : { ...g, dropped: 0, stops: [{ turn: body.turns[0].turn, options: [a, b], best: a.labels, played: b.labels, fix: a.labels, cost: 30, grade: 'blunder', themes: [], facts: [], likely: [] }] };
+    };
+  });
   await over(one, two); await show(two); await middle('^Turn 2$');
   assert.equal(await page.innerText('#watch-result'), ''); assert.ok(await page.isVisible('#watch-over'));
   // Both sheets are there, so what hit whom for how much says something about the stat points, and the engine is told.
@@ -376,6 +388,8 @@ async function youtube(page) {
       await page.click('#watch-coach [data-full]'); await middle('^Left won$');
       assert.ok(!await hidden()); assert.equal(await page.innerText('.watch-l'), '100%');
     }
+    assert.ok(stops >= 1);
+    assert.deepEqual(await page.evaluate('looked'), { turns: 1, checked: 1 }, 'the engine looked at the turn again');
     const kept = await page.evaluate(() => ({ log: JSON.parse(localStorage.getItem('vgc.coachLog')), mine: myPuzzles() }));
     assert.deepEqual(kept.log.map(g => g.won), [true]);
     assert.equal(kept.log[0].slips.length, stops);
@@ -383,7 +397,8 @@ async function youtube(page) {
     assert.ok(kept.mine.every(p => p.position.board.mine.mons.length === 6));
     if (stops) {
       // One that's due again comes with its board, not with a replay.
-      await page.evaluate(() => { saveMine(myPuzzles().map(p => ({ ...p, due: 0 }))); practiseMine(); });
+      await page.evaluate(() => { saveMine(myPuzzles().map(p => ({ ...p, due: 0 }))); });
+      await page.click('[data-tab=coach]'); await page.click('#coach-mine');
       await page.waitForSelector('#review-box [data-stop]', { timeout: 20000 });
       assert.equal(Number(await page.inputValue('#turn')), kept.mine[0].stop.turn);
       assert.match(await page.innerText('#board-card .notice'), /of a match you watched/);
@@ -391,6 +406,8 @@ async function youtube(page) {
       assert.match(await page.innerText('#review-box'), /Back in \d+ days?/);
       await page.click('[data-tab=watch]');
     }
+    // Only a player that is all in sight is read, and the review ends at the list of plays.
+    await page.$eval('#watch-video', v => v.scrollIntoView({ block: 'center' }));
     console.log(`  guided review of a watched match: ${stops} stop${stops === 1 ? '' : 's'}`);
   }
   // The next game, which a forfeit ends: the page can't know whose, and asks.
