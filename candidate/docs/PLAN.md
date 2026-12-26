@@ -1,61 +1,63 @@
 # Plan (Phase 1, Dec 26)
 
-**Bad news first.** No idea I tested clears +3 points on top of what our best engine, Salamence v1.3, already does. Bar 1 needs about that much: at a true 53.5% against every engine it is a coin flip, at 53% one in five. I put it at 2%, and all six bars together at well under 1 in 1,000.
-**What the work can realistically buy:** about 120 machine-hours of building and testing, for an even chance of one improvement worth 1 to 3 points. If that isn't worth it to you, say so now.
+**Bad news first.** Nothing I tested is worth 3 points or more on top of what our best engine, Salamence v1.3, already has. I put the odds of passing your whole list far below 1 in 1,000, and of bar 1 alone at about 1 in 100, because of Salamence and Metagross. Passing bar 1 nine times in ten needs a bot about 4 points better than both of them, with closed **and** open sheets. For open sheets, half of that bar, lever 2 is the only real idea.
+**The price:** about 105 machine-hours to build and test levers 1 and 2, for a bit less than an even chance of one improvement worth 1 to 3 points. The final test takes 240 to 330 hours more. If that isn't worth it to you, say so now.
 
-*x ± y: the truth is very likely within y of x. Not shown: that range includes no gain. Numbers and sources: `EVIDENCE.md`, `FINAL_TEST.md`.*
+*A point is one more win in 100 games, not ladder rating. x ± y: the truth is very likely within y of x. Not shown: it could still be zero.*
 
 ## 1. What is wrong or out of date in the prompt
-- The repo is `vgc-engine` now. Newest releases: Dragonite v1.9, Tyranitar v1.10, Salamence v1.3, Metagross v0.2. Salamence v1.4 is in its final match; if it is released before you accept the final test, it becomes both the base and the opponent.
-- **Told the opponent's move:** your 79% is a ceiling (I get 84.0 ± 2.8). Told as well as our best predictor could, it gains nothing between engines (48.8 ± 3.4).
-- **The exploiter's 57.5%** is a simulator result with open sheets and little thinking time. Nobody has measured it at full time.
-- **Remembering opponents** was only ever shown to beat the same engine without memory. Three of our four engines already remember.
+- The repo is `vgc-engine` now. Newest: Dragonite v1.9, Tyranitar v1.10, Salamence v1.3, Metagross v0.2. Salamence v1.4 is in its final match; if it comes out before you accept the final test, it replaces v1.3 there and as the base.
+- **Told the opponent's move:** your 79% is a ceiling (I get 84.0 ± 2.8). Real predictors name the exact turn 34% of the time against Salamence and 12% against our model of ladder players. Even one that is right 41% of the time gained nothing between engines (48.8 ± 3.4).
+- **The 57.5% exploiter** was measured with open sheets and little thinking time, never at full time.
+- **Remembering opponents** was only shown to beat the same engine without memory. Three of our four engines already remember.
 - **Metagross's untouched team list isn't:** 20 of its 125 teams were known elsewhere.
-- **500 ladder games can't decide bar 5.** They leave ±9 to ±13 points on the difference, and nearly all opponents there are bots now.
+- **500 ladder games can't decide bar 5:** they leave ±9 to ±13 points on the difference.
 
 ## 2. What to build from
-**Salamence v1.3.** The version before it leads the newest Dragonite and Tyranitar in all four running matches (54.8 to 57.0%, each ± 2.4 to 2.7). v1.3 itself has met neither, nor Metagross v0.2. Its match with Metagross, 1,200 games, comes next; Metagross becomes the base only if it wins at 95%.
+**Salamence v1.3.** The version before it leads the newest Dragonite and Tyranitar in all four running matches (54.8 to 57.0%, each ± 2.4 to 2.7, not final). But v1.3 isn't shown to be stronger than v1.2 (+2.3 ± 3.6), has met none of the newest three, and has never played open sheets in Showdown. Its match with Metagross v0.2 comes next, 1,200 games. Metagross becomes the base only if it wins by more than luck explains (about 53%).
 **Setup check:** two recorded simulator results reproduced to the digit. @@PROOF@@
 
 ## 3. The levers, ranked by what we can really reach
-Simulator tests with little thinking time, mostly 600 games; those find a true 5 points four times in five, so 3 points usually ends "not shown". In real Showdown I expect half of a gain to survive (my guess). Hours are for one 4-core machine, to build and decide.
+Simulator tests on Metagross's engine, **not yet on Salamence**, with little thinking time, mostly 600 games. Those find a true 5 points four times in five; 3 points usually ends "not shown". I expect about half of a simulator gain to survive in real Showdown. Hours: one 4-core machine, build and decide.
 
-| | Lever | Ceiling | Reachable against engines | Against human-like bots | Hours | Odds |
+| | Lever | With perfect knowledge | Reachable against engines | Against human-like bots | Hours | Odds I keep it |
 |---|---|---|---|---|---|---|
-| 1 | **Plan for an opponent who can't see our sets** | – | closed sheets **+2.8 ± 3.6** on new seeds (+4.4 ± 2.5 before)@@OPEN@@ | not measured | 45 | 35% |
-| 2 | **Teach the network that says who is winning from finished games** | +8.0 ± 5.2 | Tyranitar v1.10: +3.1 ± 2.4 over itself, nothing shown against others | not measured | 60 | 20% |
-| 3 | **Draw our move at random only when it's a Protect** (bar 2) | | exploiter @@MIX@@; cost -0.8 ± 4.4 | not measured | 25 | 20% |
-| 4 | Learn this opponent's habits | +34 | +0.2 ± 4.6 | +1.1 ± 1.5 on top of the general model of people v1.3 already has (+3 to +6 only over an engine with no such model) | 20 | 20% |
-| 5 | Memory: shared by all our bots, own first turns | +10.8 | +1.4 ± 0.6 a preview on replays, already in v1.4 | same | 25 | 20% |
-| 6 | Better set guessing | +10.8 | 1 to 2 points at most (my estimate); three engines already read damage, speed and items | same | 30 | 10% |
+| 1 | **Plan for an opponent who can't see our sets** | – | closed sheets +2.8 ± 3.6 over itself@@OPEN@@; nothing shown against Dragonite (-2.5 ± 9) | not measured | 45 | 35% |
+| 2 | **Teach the network that says who is winning from finished games** | +8.0 ± 5.2 | Tyranitar v1.10 in Showdown: +3.1 ± 2.4 over itself, nothing shown against others | not measured | 60 | 15% |
+| 3 | **Draw at random only when our move is a Protect** (for bar 2) | | exploiter 59.2 → 56.2 (-3.0 ± 3.9); cost 0.8 ± 4.4 | not measured | 25 | 15% |
+| 4 | Learn this opponent's habits | +34 | +0.2 ± 4.6 | +1.1 ± 1.5 on top of a general model of people, which v1.3 has (+3 to +6 without one) | 20 | 10% |
+| 5 | Memory: what we learned from our own first turns | | untested in Salamence | +1.0 ± 0.7 a game on replays (Tyranitar) | 25 | 10% |
+| 6 | Guess hidden sets better | +10.8 ± 3.4 | @@SETS@@; all four already read damage, speed and items; choices not made: untested | not measured | 30 | 10% |
 | 7 | Longer or exact endgames | | +4.0 ± 3.2, but at 2 s we already search that deep | not measured | 15 | 10% |
 
-**Closed at our scale:** training on only what a player can know (49.1 ± 0.9); learning to play from results (50.1 ± 0.8 after 480,000 games); a league or a trained counter-network (53.9 ± 0.8 without search, 47.3 ± 3.5 with it); noticing that we are being read (takes over 200 games); moves the search never considers (50.2 ± 3.2).
-**No, with reasons:** longer thinking or faster hardware (0.5 to 2 s: 50.9 ± 4.2); preview that learns and best-of-three memory (nothing shown in games so far); more human data (we already use the public replays); teams and spreads (both sides share teams in bars 1 to 5). Published systems that learned from results used about a thousand times our computing.
-**Better use of the hours?** For ladder rating probably better teams, though that isn't shown there either. For strength, levers 1 and 2 are improvements to Salamence, whatever we call the result.
+**Closed at our scale:** training on only what a player can know (49.1 ± 0.9 against its twin); learning to play from results (50.1 ± 0.8 after 480,000 games); a network trained to beat one engine (47.3 ± 3.5 inside the search), so I ran no league; noticing that we are being read (takes over 200 games); moves the search never considers (@@WIDE@@).
+**No for now:** longer thinking (0.5 to 2 s: 50.9 ± 4.2, not shown); more hardware, unless it is enough to train hundreds of times more, as the Stratego and StarCraft programs did; more human data (no larger set found); preview that learns from results and best-of-three memory (v1.3 has both; no gain from more of either was shown).
+**Better use of the hours?** For your ladder rating, yes: a better team gained 5.9 ± 3.1 and tuned spreads about 4, in simulation with Dragonite playing. Nothing here has shown as much. It can't help bars 1 to 5, where both sides share teams.
 
 ## 4. The first lever
 **Lever 1:** when the engine works out the opponent's reply, 30% of the weight goes to a version of them that has to guess our sets.
-- **One-day test that can kill it, with nothing to build:** Metagross v0.2 already has the switch. On against off, real Showdown, 2 s a move, closed sheets, 4,000 games, about 16 hours.
-- **Keep** if the lower end is above 50% (a score of about 51.5%). **Otherwise drop it;** there is no in-between. This finds a true 3 points nearly always and a true 1.5 points half the time.
-- If kept, I build it into Salamence v1.3, and the same test decides again there, then against older Dragonite and Tyranitar versions. It must not help an exploiter who knows our sets by 3 points or more.
-- Then lever 2. If two in a row fail, I stop and tell you the ceiling.
-- **The likeliest way this fails:** three earlier levers of this kind gained in the simulator and showed nothing at full time. This test is the cheapest check of that.
+1. **Today, about 2 hours:** the same simulator test at the depth we really search, 1,200 games. **Under 50%: dropped.**
+2. **Within a day (16 hours), nothing to build:** Metagross v0.2 has the switch. On against off, real Showdown, 2 s a move, closed sheets, 4,000 games, one look. **Kept if the lower end is above 50% (about 51.5%), otherwise dropped.** A true 3 points passes nearly always, a true 1.5 half the time, a useless lever 1 time in 40.
+3. Then I build it into v1.3 and the same test decides again. It is also dropped if an exploiter with an exact copy that knows our sets gains 3 points or more from it (closed sheets, 2,000 simulator games with and without).
+
+**If Metagross becomes the base,** it already has lever 1. The first lever is then its own memory of opponents, finished but unreleased (+7.7 ± 5.0 and +10.2 ± 4.7 over itself without it, in fast games).
+**Lever 2 gets a kill test too,** about half a day: teach the network from 600,000 quick games, then play it against the present one inside the full search, 1,200 simulator games. It goes on only if the lower end is above 50%. I can't show that it would do better than Tyranitar's, hence 15%.
+**Likeliest way all this fails:** three earlier levers like lever 1 looked better in the simulator and none was shown at full time. Step 1 is the cheapest check. If two levers in a row fail, I stop and tell you the ceiling.
 
 ## 5. The final test
-`FINAL_TEST.md` has the exact commits, sizes, exploiters and pass marks. One build with one settings line plays every part. About 200 machine-hours before the ladder. The teams come from events after the freeze; their fingerprint is published before the first game.
+`FINAL_TEST.md` has the exact commits, sizes, exploiters and pass marks. One build with one settings line plays every part. Teams come from events after the freeze; their fingerprint is published before the first game.
 
 | Bar | My odds | Why |
 |---|---|---|
-| 1. Beats all four, open and closed | 2% | needs +3.5 to 4.5 points over v1.3, open sheets too. 60%: under 1% |
-| 2. Hard to exploit | 5% | needs random moves, which cost strength in bars 1 and 4 |
-| 3. Adapts | 25% | needs lever 4 as well |
-| 4. Plays normal | 75% | about 15% if we mix as much as bar 2 wants |
+| 1. Beats all four, open and closed | 1% | needs about 4 points over v1.3 and Metagross; your 60% goal: far under 1% |
+| 2. Hard to exploit | 5% | needs random moves, which cost strength in bar 1 |
+| 3. Adapts | 5% | needs lever 4; about 20% if I build that whatever happens to levers 1 to 3 |
+| 4. Plays normal | 75% | |
 | 5. Ladder | 5% | too few games to show a real lead |
-| 6. Clean | 50% | one crash or late preview in 30,000 games fails it |
+| 6. Clean | 50% | one crash or late preview in some 30,000 games fails it |
 
 ## What I need from you
 1. Accept or change `FINAL_TEST.md`; your choices are marked there. I build nothing before that.
-2. OK for lever 1's test?
+2. OK for lever 1's test in Showdown?
 3. The engine's name.
 4. May it carry copies of our older engines to predict them (+4.5 ± 4.7, not shown)? I'd say no: that beats ourselves, not people.

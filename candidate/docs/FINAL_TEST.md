@@ -4,7 +4,7 @@ Only the owner can accept or change this. Places where I propose something other
 It runs **once**, on one frozen commit with one settings line for every part. Nothing is stopped early because it looks good or bad. If a machine or harness breaks, the broken shard is resumed at the first unfinished pair; no finished pair is replayed or dropped.
 
 ## Frozen before the first game
-- **Candidate**: one commit, one network, one settings line, 2 s a move on one core (as its opponents), preview budget 7.0 s (Salamence went over 8 s with budgets of 9.0 and 8.5). 3 s only if that is frozen too; it adds about 27 hours.
+- **Candidate**: one commit, one network, one settings line, 2 s a move on one core (as its opponents), preview budget 6.8 s (with a budget of 8.0 s Salamence took up to 9.0 s on the first preview after a start). 3 s only if that is frozen too; it adds about 27 hours.
 - **Opponents**, each with its own release's settings:
 
 | Engine | Commit | Settings from |
@@ -14,9 +14,10 @@ It runs **once**, on one frozen commit with one settings line for every part. No
 | Salamence v1.3 | `c281c101944afd7d0ad973a315e079b50c87b5c4` | `candidate/match/base.sh` |
 | Metagross v0.2 | `7c52c5f27a45ffd695d1154cf33d42232298de5c` | `candidate/match/base.sh` |
 
-- **Which versions are "the latest"**: the newest release of each engine on `main` on the day this file is accepted. A later release does not replace it (**owner's choice**). Salamence v1.4 is in its final match today: if it is released before you accept, it replaces v1.3 in this table, and as the engine to build from.
+- **Which versions are "the latest"**: the newest version of each engine in `ladder/versions.json` on `main` on the day this file is accepted (Metagross itself is not on `main`). A later release does not replace it (**owner's choice**). Salamence v1.4 is in its final match today: if it is released before you accept, it replaces v1.3 in this table, and as the engine to build from.
 - Nothing is trained or tuned against these versions. Said plainly: older versions share their networks (Salamence v1.1 to v1.3 one file, Dragonite v1.8 and v1.9 all four), so developing against older versions is weaker protection than it sounds. If the candidate is built from Salamence v1.3 (or Metagross v0.2), it also descends from an engine it is tested against; a win there says it improved on its parent, not that it was never tuned to it.
 - **Showdown** `6b6a5c7b17d1d401c508083951078cb94c6a60ee`. **Seeds** `final-1-<match>-<shard>`.
+- **Metagross's book** of known teams (`MG_BOOK`) and the others' are the one made by `versus/setup.sh`, without the final teams.
 - **Teams**: a new list from events dated after the last of the five commits was frozen, so that no engine can have seen it: one team for each six not already known, made by one script that reads every store of teams in the repository, at least 100 teams, its sha256 committed before the first game.
   - `metagross/teams/final.txt` (sha256 `c0e25c40d50130577e882184e30e9a773808dc6c742f7490b03f6382b603c174`) is **not** untouched, as I first wrote. Of its 125 sixes, two have been met by Dragonite, 19 were listed at events before Dec 23, and ten were in public replays of Dec 23 that a network may have learned from. Counted together that is 20 teams with a match or a listing before Dec 23, and 28 with the Dec 23 replays. It is the fallback: 97 teams without all 28, or 105 without the 20.
 - **Memories** start empty and last 50 pairs, for both sides alike. **No engine may remember its own team lists**: a pair swaps the two teams, so that would show it the opponent's hidden team in most closed games.
@@ -29,14 +30,14 @@ Eight matches, four engines with closed and open sheets, 1,000 pairs (2,000 game
 - **Pass**: lower end above 50% in all eight. **Fail**: any upper end below 50%. Goal: 60% as the estimate.
 - 2,000 games give ±2.0 to 2.1 points. Passing all eight nine times in ten needs a true 54.2 to 54.5% against every one. At a true 53% it passes about one time in five, at 52% almost never.
 
-## 2. Hard to exploit (about 110 machine-hours)
+## 2. Hard to exploit (about 145 to 235 machine-hours, with tuning the exploiters and E2's entry test)
 The candidate plays at its shipped 2 s a move; an exploiter may use 10 s on one core.
 - **E1, the copy**: holds the exact candidate, everything but its dice. The better of two, chosen on development teams, plays 500 pairs with open and 500 with closed sheets in the simulator. With closed sheets it is told our sets, because somebody who studies us would know them:
   (a) asks its copy 6 times a turn and at preview, and answers that (`metagross/exploit`, at most 30 settings tried);
   (b) a network trained by results against the frozen candidate for 24 hours of a 4-core machine (at 100 search steps; at full time a day gives too few games to learn from).
 - **E2, the student**: no copy. It meets the candidate 200 games in a row, both keep their memories, and it may spend 60 s of one core after each game refitting its model of the candidate and choosing among eight ways of playing. Thirty runs, half with closed sheets. Games 101 to 200 count. The games of a run are linked, so the interval comes from the 30 run scores, not from 3,000 games.
 - E1 is judged on all 1,000 pairs, both halves are printed, and neither half may score above 55%. For each exploiter: **pass** if the upper end is at most 55%, **fail** if the lower end is above 55%, else **not shown**. A true 52.5% passes about two times in three for E1, and one time in two to four in five for E2, depending on how much the runs differ.
-- An exploiter counts only if it first scores 55% or more against Metagross v0.2, which always plays its likeliest move. (E1a has: 57.5% ± 1.9, in the simulator.) E1 meets this if either of its two versions does. E2 has to meet it itself, and nobody has built such a student yet. If it can't, its line reads **not shown**, never pass, and so does bar 2. That is the likeliest ending of this bar as written (**owner's choice**: keep it so, or let E1 alone decide).
+- An exploiter counts only if it first scores 55% or more against Metagross v0.2, which always plays its likeliest move. (E1a scored 57.5% ± 1.9 at 100 search steps with open sheets; it still has to do so under these conditions.) E1 meets this if either of its two versions does. E2 has to meet it itself, and nobody has built such a student yet. If it can't, its line reads **not shown**, never pass, and so does bar 2. That is the likeliest ending of this bar as written (**owner's choice**: keep it so, or let E1 alone decide).
 
 ## 3. Adapts (about 15 machine-hours)
 The candidate against its own twin, the same commit with memory and adaptation off, against the same opponents, teams and seeds. The difference counts.
@@ -44,17 +45,17 @@ The candidate against its own twin, the same commit with memory and adaptation o
 - **Strangers**: every memory wiped before every game, 12,000 games a side in the simulator at 100 steps. **Pass**: lower end above -2 points. A twin that loses nothing then passes nine times in ten; with 2,000 games it would pass one time in three. This is the one decision taken in the simulator (**owner's choice**: his brief wants decisions from Showdown at full time). It counts only if the shipped memory and adaptation code runs there unchanged, shown by feeding 100 finished Showdown games through both and getting the same memory and the same moves. If that fails, it is played on Showdown: 3,000 games a side, margin -4, about 25 more hours.
 
 ## 4. Plays normal (about 15 machine-hours)
-The panel of `metagross/panel2` on Showdown (human-like, rule-based, older versions): 3,000 games for the candidate and the same 3,000 for the best engine of the four, named at the freeze. **Pass**: lower end of the difference above -3 points. (**Owner's choice**: "at least as good" taken word for word fails an exactly equal candidate half the time, however many games are played.)
+The human-like and the rule-based players of `metagross/panel2` on Showdown (not its older engines, which the brief doesn't ask for): 3,000 games for the candidate and the same 3,000 for the best engine of the four, named at the freeze. **Pass**: lower end of the difference above -3 points. (**Owner's choice**: "at least as good" taken word for word fails an exactly equal candidate half the time, however many games are played.)
 
 ## 5. Real ladder (needs the owner's yes, bot accounts, the integrator)
-The candidate and our best engine with the same team on two bot accounts over the same hours, in an order drawn at random: at least 500 games each, then at least 250 best-of-three sets each. Reported raw, and against what the opponents' ratings predict, with intervals grouped by opponent. Today's bots play 11 to 15 ladder games an hour each, so this takes about 3 to 4 days with both accounts running side by side.
-- **Pass**: lower end above 0. **Honest warning**: a handful of opponents supply most games, so 500 games leave about ±9 points for each engine and ±9 to ±13 on the difference. Unless the candidate is about ten points better, this ends "not shown". Showing 3 points would take about 9,000 games each.
+The candidate and our best engine with the same team on two bot accounts over the same hours, in an order drawn at random: at least 500 games each, then at least 250 best-of-three sets each. Reported raw, and against what the opponents' ratings predict, with intervals grouped by opponent. Today Salamence and Dragonite v1.9 play 11 to 15 ladder games an hour (Tyranitar 19, Metagross 51), so this takes 2 to 4 days with both accounts running side by side.
+- **Pass**: lower end above 0. **Honest warning**: a handful of opponents supply most games, so 500 games leave about ±9 points for each engine and ±9 to ±13 on the difference. Even a candidate ten points better passes only about half the time. Showing 3 points would take about 9,000 to 19,000 games each.
 
 ## 6. Clean
 Over every game above, on the candidate's side: no illegal choice, fallback, timeout or crash. A choice refused for something no player could see (a hidden trapping ability) is listed, not counted. Every move answered in 1 to 3 s and every preview under 8 s at the engine; the worst times are listed.
 
 ## Hours and order
-About **200 machine-hours before the ladder**: 8 to 9 days on one 4-core machine, 2 to 3 on four (extra sessions need the owner's yes). Order: a clean run of 100 games; the four closest matches of part 1; the rest; the exploiters last. A failed attempt uses up its team list: a second try needs new events, and says that it is the second.
+About **240 to 330 machine-hours before the ladder**: 10 to 14 days on one 4-core machine, 3 to 4 on four (extra sessions need the owner's yes). Order: a clean run of 100 games; the four closest matches of part 1; the rest; the exploiters last. A failed attempt uses up its team list: a second try needs new events, and says that it is the second.
 
 ## Against strong humans (needs the owner's yes)
 Ten invited players with a proven record (top cut at a regional or better, or the ladder's top 100) who know they face a bot, ten best-of-three sets each with open sheets, on two different days, after studying 20 of its games. In half the sets the player picks both teams. 100 sets give about ±10 points: a true 60% is shown only half the time, a true 65% nearly nine times in ten. It is reported by player and by day, not as a pass line.

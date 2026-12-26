@@ -307,3 +307,7 @@ Three new reviewers read the rewritten plan. The mistakes that matter most:
 - `plan25`: own previews, told their four and leads right one time in four, against not told. I expect 52. A lever only at 53% or more.
 - `wide_sal`, `wide_hm`: lists of 32 of our and 28 of their moves instead of 16 and 14, same steps, against Salamence v1.1 and against the model of ladder players, on the same games as `mg_sal` and `hm_base`. Their real move is off our list there on 14% and 38% of the turns. A lever if either gains 3 or more with the lower end above 0; I expect 0 to 1.
 - `blind1600`: lever 1 at 1,600 steps a move for both sides, closed sheets, 1,200 games on seeds 741 to 748. **Under 50%: lever 1 is dropped** without the match in Showdown. 50% or more: the match decides. A true 1.5 points passes about seven times in eight, a lever worth nothing half the time. I expect 51 to 52.
+
+### Drawing only on Protect turns, second half (10:23 UTC): on the line, not shown
+`ex_top` and `ex_mix1`, seeds 711 to 714, open sheets, 600 games each: the exploiter with an exact copy scores 59.2% +- 3.3 against always the likeliest move and **56.2% +- 3.2** against `mixp=1`, on the same games -3.0 +- 3.9. The rule said "a lead if it falls by 3 or more and the cost is 2 or less": met by nothing to spare (-3.0, cost 0.8 +- 4.4), and neither number is shown.
+It stays on the list as a lead, but it can't carry bar 2 alone: at a true 56 the exploiter passes no test of 55%. The exploiter was tuned against other ways of drawing, so against this one it may still do better.
