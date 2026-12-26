@@ -70,6 +70,25 @@ equal). So the facts do carry something a young network has not worked out; whet
 Also untested: a network trained on its own self-play with the rich options over many rounds, and the cost at equal time
 (options cost 17.6 us against 14.2 us a position, on policy nodes only).
 
-To resume: networks, logs and the three scripts are in `/mnt/project-files/metagross/exp/` (`ftr`/`ftb` .bin and .pt, the starting
-weights `n108-init.avg`, `gen.sh`, `ft.sh`, `sc.sh`). The self-play files (11.6 GB) were not kept; `gen.sh` writes them again from
+## Result of the pair trained from nothing, Dec 26
+
+Same 1,027,268 positions, 4,000 steps each (batch 1,024, one cycle to 2e-3, same seed and batches), on the lead's tip 45f6d377e
+(merged; the first 16 facts still equal `src/feat.rs`'s, and the berry difference is gone there: 0 of 25,462 pairs).
+
+| held out | plain | rich |
+|---|---|---|
+| choice loss at step 500 / 1,000 / 2,000 / 3,000 / 4,000 | 1.4713 / 1.4108 / 1.3589 / 1.3343 / 1.3289 | 1.4560 / 1.4033 / 1.3516 / 1.3290 / 1.3235 |
+| value loss at 4,000 (turns 0-1) | 0.3766 (0.5986) | 0.3760 (0.5934) |
+
+In the simulator, development teams, same fours, both sides' sets open, rich against plain:
+- **400 search steps each, floor=1: 50.1% ± 2.8 (800 games)**
+- priors alone: 50.6% ± 0.6 (20,000 games), and on a second seed 50.5% ± 0.4 (40,000 games)
+
+**Verdict: the richer options make the first guesses a little better (about half a point in priors-only play, shown on 60,000
+games; choice loss lower by 0.005 all the way to the end, so it is not only a faster start), and nothing of it is seen once the
+search runs.** Together with the fine-tuned pair: not worth a change of the main network's inputs or a retraining for it. What is
+still open is only a network that makes its own self-play with these options over many rounds.
+
+To resume: networks, logs and the three scripts are in `/mnt/project-files/metagross/exp/` (`ftr`/`ftb` and `scr`/`scb` .bin and .pt, the starting
+weights `n108-init.avg`, `gen.sh`, `ft.sh`, `sc.sh`). The self-play files (11.6 GB) are not in the shared folder; `gen.sh` writes them again from
 fixed seeds in about 35 minutes, and `sc.sh b --base` / `sc.sh r` run the from-nothing pair (paths inside are `/home/user/xd`).
