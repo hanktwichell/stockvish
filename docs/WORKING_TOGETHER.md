@@ -24,6 +24,7 @@ current.
 | `versus/` (matches between our engines and versions) | Stockvish Versus agent | `claude/optimistic-fermi-8y2jab` |
 | `fairplay/` (the fair play check as a service for tournaments and battle sites, in the making) | Stockvish Fair Play agent | `claude/fair-play-product` |
 | `README.md`, `index.html`, `docs/`, `scripts/`, `review/`, `teams/`, `ladder/` (live Showdown ladder record) | Integrator | `claude/gifted-goldberg-pftqj9` |
+| Pages built from the ladder games: team ratings (`teambuilder/site/`), `versus/elo/elo.json`, the tournament count on the ladder page (`scripts/refresh-site.sh`) | Site refresher, which runs the script every minute and pushes to `main` itself, as the owner asked on Dec 26 | `claude/peaceful-gauss-da8bmx` |
 
 - **Edit only your own folder.** If you need a change in someone else's folder, message its owner with what and why,
   or send a patch for them to apply. Don't commit into their folder yourself.
