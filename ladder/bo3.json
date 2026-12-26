@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T10:12:56.720Z",
+ "updated": "2026-12-26T10:14:51.814Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734616200",
@@ -13,7 +13,7 @@
    "bot": "StockvishDragonite",
    "team": "Team A (run5 built-02)",
    "rating": 1600,
-   "ratingAfter": null,
+   "ratingAfter": 1619,
    "oppRating": 1584,
    "opp": "e9e65cb62b",
    "oppBot": null,
@@ -44,6 +44,23 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734616201"
+    },
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Farigiraf",
+      "Dragonite",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Salamence",
+      "Garchomp",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734616429"
     }
    ],
    "archetype": "Mega Delphox / Basculegion / Clefable / Garchomp"
