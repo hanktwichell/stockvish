@@ -83,3 +83,6 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
   (316). Neither is shown better than the one before. Equal time, 0.3 s a move, `b2` against `r3`: 47.5% ±4.8 (320): not told apart, so the small one stays the main one. No round 4 in the same way.
 - **Why**: the small network's training loss (0.5082) is no better than on held-out games (0.5050), so it is not short of games but of room, and it is trained with a fifth of its units dropped. A line of play costs some 10 us and its look 3 us, so a
   network several times wider is nearly free. Being tried on rounds 2 and 3, one pass from scratch each: no dropping, 1,024 wide, and products of pairs of units.
+- **Room it was.** One pass over rounds 2 and 3 from scratch (2.73 million positions), held-out result and policy loss, time a look: as before 0.5079, 1.4261, 3.4 us; nothing dropped 0.5042, 1.3692; **1,024 wide and nothing dropped 0.4993, 1.3429**, 12.3 us; the
+  same with pairs multiplied 0.5021, 1.3561, 9.2 us (left out). `r3`, after all its rounds, has 0.5020 and 1.3208. The engine agrees with the trainer to 5e-6 and 5e-5 on 2,000 positions for each. Next: the wide one trained two passes more (`w1`), the usual one a
+  pass more without dropping (`s1`), and both played against `r3` at equal lines and equal time.
