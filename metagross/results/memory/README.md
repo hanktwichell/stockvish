@@ -19,4 +19,14 @@ an arm, same pairs in both arms. `match/compare_arms.py MEM_DIR BASE_DIR` gives 
 | Tyranitar v1.8, 0.5 s a move, 2 s preview | 55.7% [51.9, 59.5] | 65.8% [62.5, 69.2] | +10.2 [+5.5, +14.9] |
 
 By thirds of the match, without memory against Tyranitar: 60.0 / 58.5 / 48.5 (it learns us); with memory: 63.0 / 68.0 / 66.5.
-Not measured apart: which of the four parts carries the gain. Full-time matches: see below when they are in.
+## Full time (2 s a move, 8 s preview): partial, stopped when development was halted (Dec 26, 10:20 UTC)
+- Dragonite v1.8, memory arm only: **52.5% [48.5, 56.4] after 264 of 300 pairs** (`full-d18-mem-partial/`), clean. The arm without
+  memory was never played on these six teams, so there is **no full-time comparison**: the fast-time gain is not confirmed at full time.
+  (On the 100 dev teams, without memory, the lead's match gave 58.8% [54.4, 63.1]; other teams, and Dragonite forgetting little there.)
+- Tyranitar v1.8 at full time was being played on matches machine F from commit e635cc4bd; its numbers are with that thread.
+
+## Not done
+The base arm at full time; the four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets; a check for no harm against
+opponents that never return. To resume: `versus/setup.sh` as in `match/mg.sh`'s head, a file with the first six teams of `teams/dev.txt`,
+then `run_full.sh d18` (edit its paths; rerun until both arms hold 300 pairs) and `run_part.sh TAG HARNESS_SPEC ENGINE_KEYS` for one
+fast arm, e.g. `run_part.sh past "mem=MEM:" ":past=1"`.
