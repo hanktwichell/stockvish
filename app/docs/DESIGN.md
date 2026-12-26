@@ -211,7 +211,7 @@ On 15 of the ladder's Reg M-D games, 15 of 15 turns held up in the second look. 
 
 `web/coach.js`: one thing to do next, and one place to start reviewing, training and preparing.
 
-- **Opening book.** The best runs among recent top-cut teams with full lists, eight at most, by players over place: second of 200 comes before first of 70. For each: Dragonite's model of what people would bring, the quick preview's pick, and "why this lead" at Fast. Hardest first. It is kept until the team or regulation changes.
+- **Opening book.** The first eight different teams of the [meta forecast's](META.md) field: real lists that together look like what the next major should bring, and any number of the first ones is a fair sample. A past regulation has its majors' top cuts there. Without either, recent top cuts with full lists, by players over place: second of 200 comes before first of 70. For each: Dragonite's model of what people would bring, the quick preview's pick, and "why this lead" at Fast. Hardest first. It is kept until the team or regulation changes.
 - **Habits** need 5 cases over 3 games, and accuracy is compared only between two spans of 10 games. Less than that is mostly luck.
 - **Private.** `vgc.coachLog` and `vgc.book` stay in the browser.
 
@@ -220,6 +220,8 @@ On 15 of the ladder's Reg M-D games, 15 of 15 turns held up in the second look. 
 The project site serves Stockvish at `/app/` (which redirects to `app/site/`) with no server behind it. `npm run build:web` (`scripts/build-web.ts`, esbuild) produces `site/`, and the built files are committed because Pages serves `main` as it is.
 
 The Engine project's build (`engine/web/dist`) isn't in git, so it can be older than the engine. `build:web` then stops and says what to run, rather than put the site back to an old engine.
+
+**While a new version goes up**, GitHub Pages can serve some of its files and not others for a minute, and browsers keep old ones for ten. Three things keep that from stopping anyone: the page tries again for about a minute, replacing what the browser remembers (`web-src/web-api.js`), and says it's waiting; the version before leaves its `chunks/` on the site for one more, for pages that are still open; and `test/update.cjs` plays such a changeover.
 
 | Piece | Desktop app | Web build |
 |---|---|---|

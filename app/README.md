@@ -90,6 +90,15 @@ Each result shows:
 
 **Test against** picks who the simulated games are against: the field forecast for the next major (real teams with their real sets, the default where there is one), or recent top cuts and teams drawn from usage.
 
+### Coach
+
+One thing to do next, and one place to start:
+
+- **Review a game:** paste a replay, pick your side and choose **Guided review**. You play your costliest turns again before you see what was better.
+- **Train:** your own puzzles from those reviews, the daily puzzle, or a turn from a top-rated game.
+- **Prepare:** **Make my opening book** finds your lead against eight teams, hardest first, with the lead of theirs to watch for. The teams are real ones that together look like what the next major should bring ([how](docs/META.md)); a regulation without a forecast has teams from its majors or recent top cuts. It takes about a minute.
+- **Your progress:** reviewed games, and habits once a slip has come up five times over three games. It stays in this browser.
+
 ### Meta
 
 - **What people will bring** to the next major: each Pokémon's share of teams with a likely range, next to the last major and the latest week online.

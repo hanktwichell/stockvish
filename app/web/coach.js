@@ -3,7 +3,7 @@
  * The Coach tab: what to do next, and one place to start preparing, training and reviewing. The work itself is done by
  * the pages it opens (app.js): team preview, puzzles and the guided review. What it adds of its own:
  *
- *  - the opening book: your lead, its win chance and its weak spot against recent top-cut teams;
+ *  - the opening book: your lead, its win chance and its weak spot against teams you're likely to meet;
  *  - habits: the kinds of slip your guided reviews keep finding, named only once there are enough of them.
  *
  * Everything it remembers stays in this browser: vgc.coachLog (reviewed games) and vgc.book (the last opening book).
@@ -49,23 +49,30 @@ const Coach = (() => {
     if (!S.my.team.length) return { text: 'Start with your team.', why: 'The coach needs it for leads, openings and advice you can follow.', label: 'Paste my team', go: () => { showTab('battle'); $('#my-paste').focus(); } };
     if (!games().length) return { text: 'Review a game you lost.', why: 'It finds the turns that cost the most, and lets you try them again.', label: 'Choose a game', go: () => $('#coach-source').focus() };
     if (!daily) return { text: "Today's puzzle is waiting.", why: 'One turn from a top-rated game.', label: 'Daily puzzle', go: () => { open(); $('#puzzle-daily').click(); } };
-    return { text: 'Prepare for your next opponent.', why: 'See your lead against recent top-cut teams, and where each one is weak.', label: 'Opening book', go: () => $('#coach-book').click() };
+    return { text: 'Prepare for your next opponent.', why: "See your lead against the teams you're likely to meet, and where each one is weak.", label: 'Opening book', go: () => $('#coach-book').click() };
   }
   /** Opens the part of the Battle Assistant where replays, reviews and puzzles are. */
   const open = () => { showTab('battle'); $('#import-card').open = true; };
 
   /* ---- opening book ---- */
 
-  /** Recent top cuts with full lists, without the same six twice. The best runs first: second of 200 beat more people than first of 70. */
+  /**
+   * Whom to prepare for, without the same six twice: teams that together look like the field forecast for the next major
+   * (the first ones are a fair sample), a past regulation's major top cuts, or where there's neither, recent top cuts
+   * with full lists. Of those the best runs come first: second of 200 beat more people than first of 70.
+   */
   function field(c) {
-    const seen = new Set([S.my.team.map(t => toID(t.species)).sort().join()]), out = [];
-    const all = (c?.events || []).flatMap(e => e.teams.filter(t => t.paste).map(t => ({ name: `${t.player}, #${t.place}${e.players ? ` of ${e.players}` : ''} at ${e.name}`, run: (e.players || 64) / t.place, species: t.pokemon, paste: t.paste })));
-    for (const t of all.sort((a, b) => b.run - a.run)) {
-      const key = t.species.map(toID).sort().join();
+    const six = list => list.map(baseId).sort().join(), seen = new Set([six(S.my.team.map(t => t.species))]), out = [];
+    const all = c?.field?.teams?.length ? c.field.teams.map(t => ({ name: `${t.place ? `#${t.place} at` : 'A team from'} ${t.event}`, species: t.species, paste: t.paste }))
+      : (c?.events || []).flatMap(e => e.teams.filter(t => t.paste).map(t => ({ name: `${t.player}, #${t.place}${e.players ? ` of ${e.players}` : ''} at ${e.name}`, run: (e.players || 64) / t.place, species: t.pokemon, paste: t.paste }))).sort((a, b) => b.run - a.run);
+    for (const t of all) {
+      const key = six(t.species);
       if (!seen.has(key)) { seen.add(key); out.push(t); }
     }
     return out.slice(0, BOOK);
   }
+  /** What those teams are, for the foot of the book. */
+  const fieldNote = f => (f?.forecast ? `Real teams from recent online events that together look like the field forecast for ${f.forecast}` : f?.teams?.length ? "Teams from this regulation's majors" : 'Recent top-cut teams whose full lists were published');
   const bookKey = () => `${S.format}|${S.my.team.map(t => `${t.species}@${t.item}:${[...t.moves].sort()}`).sort().join('|')}`;
 
   let making = false;
@@ -90,7 +97,7 @@ const Coach = (() => {
         if (why) rows.push({ ...t, lead: why.pick.lead, back: why.pick.back, win: why.pick.win, margin: why.pick.margin, first: why.leads[0], weak: why.leads[why.weak], several: why.leads.length > 1 });
       }
       if (!rows.length) throw new Error("The quick games can't play your team, so there is no book for it.");
-      const book = { key, rows, at: Date.now() };
+      const book = { key, rows, at: Date.now(), note: fieldNote(S.curated?.field) };
       write('vgc.book', book);
       showBook(book);
     } catch (e) { box.innerHTML = `<p class="error">${esc(e.message)}</p>`; }
@@ -103,14 +110,14 @@ const Coach = (() => {
     for (const r of rows) by.set(r.lead.join(' + '), (by.get(r.lead.join(' + ')) || 0) + 1);
     const [top, n] = [...by].sort((a, b) => b[1] - a[1])[0] || [];
     box.innerHTML = `${status ? `<p class="muted" role="status">${esc(status)}</p>` : ''}
-      ${!status && rows.length ? `<p>Hardest: <b>${esc(rows[0].name)}</b> (${rows[0].win}%). ${n > 1 ? `Your usual lead is <b>${esc(top)}</b>, in ${n} of ${rows.length}.` : 'Each team asks for a different lead.'}</p>` : ''}
+      ${!status && rows.length ? `<p>Hardest: the team with <b>${rows[0].species.slice(0, 3).map(esc).join(', ')}</b> (${rows[0].win}%). ${n > 1 ? `Your usual lead is <b>${esc(top)}</b>, in ${n} of ${rows.length}.` : 'Each team asks for a different lead.'}</p>` : ''}
       ${rows.length ? `<div class="coach-book">${rows.map(r => `<div class="opening">
         <div class="team-strip">${r.species.map(sp => `<span class="mon-chip">${showdownSprite(sp)}${esc(sp)}</span>`).join('')}</div>
         <div class="muted small">${esc(r.name)}</div>
         <p>Lead <b>${r.lead.map(esc).join(' + ')}</b>, with ${r.back.map(esc).join(' and ')} behind. <span class="nowrap"><b>${r.win}%</b> <span class="muted small">±${r.margin}</span></span></p>
         <p class="small">They're likeliest to lead ${r.first.lead.map(esc).join(' + ')} (${r.first.share}%). ${r.several ? `Watch for <b>${r.weak.lead.map(esc).join(' + ')}</b>: ${r.weak.win}% there${r.weak.better.length ? `, where ${r.weak.better[0].lead.map(esc).join(' + ')} does better (${r.weak.better[0].win}%)` : ''}.` : ''}</p>
         <button class="small" data-study="${r.i}">Study this matchup</button></div>`).join('')}</div>
-        <p class="muted small">Recent top-cut teams whose full lists were published, on open sheets; stat points are the usual ones. From quick games scaled to real battles, so use it to choose what to study.${book.at ? ` Made ${new Date(book.at).toLocaleDateString()}.` : ''}</p>` : ''}`;
+        <p class="muted small">${esc(book.note || fieldNote())}, on open sheets; stat points are the usual ones. From quick games scaled to real battles, so use it to choose what to study.${book.at ? ` Made ${new Date(book.at).toLocaleDateString()}.` : ''}</p>` : ''}`;
     $$('[data-study]', box).forEach(b => b.addEventListener('click', () => setOpponent({ paste: book.rows[Number(b.dataset.study)].paste })));
   }
 
