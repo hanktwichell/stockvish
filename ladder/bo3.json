@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T00:33:32.603Z",
+ "updated": "2026-12-26T00:34:39.302Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734462717",
@@ -62,6 +62,87 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734462968"
+    }
+   ]
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734462325",
+   "date": "2026-12-26T00:30:04.000Z",
+   "result": "loss",
+   "wins": 1,
+   "losses": 2,
+   "version": "metagross-0.1",
+   "arm": "bo3-1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "rating": 1452,
+   "ratingAfter": 1433,
+   "oppRating": 1469,
+   "opp": "735c402487",
+   "oppBot": null,
+   "oppTeam": [
+    "Basculegion",
+    "Chandelure",
+    "Floette-Eternal",
+    "Kingambit",
+    "Salamence",
+    "Sneasler"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 9,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Glimmora",
+      "Staraptor",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Kingambit",
+      "Salamence",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734462326"
+    },
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Glimmora",
+      "Staraptor",
+      "Kingambit",
+      "Ceruledge"
+     ],
+     "oppBrought": [
+      "Kingambit",
+      "Salamence",
+      "Sneasler",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734462675"
+    },
+    {
+     "result": "loss",
+     "turns": 14,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Glimmora",
+      "Kingambit",
+      "Staraptor"
+     ],
+     "oppBrought": [
+      "Chandelure",
+      "Sneasler",
+      "Salamence",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734462997"
     }
    ]
   },
