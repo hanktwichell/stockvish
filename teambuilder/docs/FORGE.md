@@ -607,3 +607,15 @@ Mega Floette / Kingambit is 5.8 ± 3.0 ahead of the pick here and 3.1 ± 2.8 at 
 | Our tournament pick | 70.9 ± 2.0 | 55.5 ± 2.1 |
 
 The Dragonite session's own test with the engine choosing the four has the two level as well (72.6 and 72.4 ± 2.3 over ladder and tournament lists), ahead of Team A with Fake Out (67.7). Real matches between people put them at 49.7 and 51.6, so this is a case for the ladder, not for a person at a tournament.
+
+**Review of the tournament pick on v1.9 (Dec 26): it stays for now.** Full strength against the 50 lists of `tour-field`, 506 games each (`pick-review.md`, seed 9112):
+
+| Team | Win rate | Against the pick (list by list) |
+|---|---|---|
+| m06: Kingambit / Floette / Basculegion / Raichu / Rillaboom / Sneasler | 76.6 ± 1.9 | +2.9 ± 2.8 |
+| **Our tournament pick** | 73.7 ± 2.0 | |
+| Mega Floette / Kingambit, Tyranitar's spreads | 72.5 ± 2.0 | −1.2 ± 3.2 |
+| m07 | 71.5 ± 1.9 | −2.2 ± 3.1 |
+| m01 | 69.3 ± 2.0 | −4.4 ± 2.7 |
+
+Over all three tournament fields with the engine choosing the four, Mega Floette / Kingambit is level with the pick: 0.0 ± 2.1. In real matches the two are level as well, so there is no reason to change. m06 is the only one ahead of the pick here and with people's fours (4.5 ± 2.9), and level in real matches (60.5 ± 2.5 against 61.3 ± 2.8). It was the best of several, so it gets fresh games on the two other fields (`m06-check-2`, `m06-check-3`) before we say more.
