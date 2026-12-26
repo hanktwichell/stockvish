@@ -176,12 +176,12 @@
 
   <section class="ladder" aria-labelledby="ladder-h">
     <div class="wrap">
-      <h2 id="ladder-h"><span id="wins">9,839</span> wins and <span id="losses">7,567</span> losses on the Showdown ladder</h2>
+      <h2 id="ladder-h"><span id="wins">10,317</span> wins and <span id="losses">7,908</span> losses on the Showdown ladder</h2>
       <div>
         <p>Dragonite played most of those games, and Tyranitar and Salamence the rest, all in Reg M-D. The count includes the experiments that went badly.</p>
-        <p>Every game is saved with its replay, so you can check any of them. <a href="ladder/">Look through the games</a></p>
+        <p>Every game is saved with its replay, so you can check any of them. <a href="ladder/">Look through the games</a>, or see how the engines do in <a href="ladder/bo3/">best-of-three matches</a></p>
       </div>
-      <p class="ditto"><b>Random doubles: <span id="ditto-wins">265</span> wins and <span id="ditto-losses">35</span> losses.</b> Showdown deals both teams there, and Stockvish Ditto, an engine of its own, plays them. <a href="ladder/#random-card">See Ditto’s games</a></p>
+      <p class="ditto"><b>Random doubles: <span id="ditto-wins">272</span> wins and <span id="ditto-losses">36</span> losses.</b> Showdown deals both teams there, and Stockvish Ditto, an engine of its own, plays them. <a href="ladder/random/">See Ditto’s games</a></p>
     </div>
   </section>
 
@@ -245,7 +245,7 @@ npm start   <span># then open http://localhost:3000</span></pre>
 <pre tabindex="0">cd stockvish/engine
 cargo build --release
 ./target/release/engine</pre>
-        <p>There are four models of Stockvish. Dragonite plays most of the games and runs in the app. <a href="https://github.com/hanktwichell/stockvish/tree/main/tyranitar">Tyranitar</a>, written from scratch, now plays on the ladder too, and tunes a team’s EV spreads by playing simulated games. <a href="https://github.com/hanktwichell/stockvish/tree/main/salamence">Salamence</a> learned by playing itself, and has its own ladder account. <a href="https://github.com/hanktwichell/stockvish/tree/main/ditto">Ditto</a> is the newest and plays only random doubles.</p>
+        <p>There are five models of Stockvish. Dragonite plays most of the games and runs in the app. <a href="https://github.com/hanktwichell/stockvish/tree/main/tyranitar">Tyranitar</a>, written from scratch, now plays on the ladder too, and tunes a team’s EV spreads by playing simulated games. <a href="https://github.com/hanktwichell/stockvish/tree/main/salamence">Salamence</a> learned by playing itself, and has its own ladder account. <a href="https://github.com/hanktwichell/stockvish/tree/main/ditto">Ditto</a> plays only random doubles. <a href="https://github.com/hanktwichell/stockvish/tree/claude/project-thread-2b542r/metagross">Metagross</a> is the newest, also written from scratch, and joined the ladder on December 25 as v0.1.</p>
         <p>All of it is <a href="https://github.com/hanktwichell/stockvish">on GitHub</a>: <a href="https://github.com/hanktwichell/stockvish/tree/main/engine">the engine</a>, <a href="https://github.com/hanktwichell/stockvish/tree/main/app">the app</a> and <a href="https://github.com/hanktwichell/stockvish/tree/main/teambuilder">the team lab</a>.</p>
       </div>
     </div>

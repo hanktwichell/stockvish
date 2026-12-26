@@ -1,0 +1,216 @@
+|t:|1798256134
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1874
+|player|p2|Opponent|102|1731
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798256141
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798256143
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Arcanine|Head Smash|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798256145
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Charizard|Weather Ball|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Arcanine|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Whimsicott|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798256146
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Charizard|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|3
+|
+|t:|1798256149
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Whimsicott|12/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798256151
+|move|p1a: Arcanine|Extreme Speed|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Arcanine
+|-damage|p1a: Arcanine|82/202
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Arcanine|94/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798256152
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798256154
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|80/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Arcanine|106/202|[from] Grassy Terrain
+|-heal|p2b: Kingambit|85/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798256157
+|move|p2b: Kingambit|Sucker Punch|p1a: Arcanine
+|-damage|p1a: Arcanine|22/202
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Charizard|62/100
+|-damage|p2b: Kingambit|66/100
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Charizard|Heat Wave|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|2
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Salamence|106/172
+|faint|p1a: Arcanine
+|
+|-weather|none
+|upkeep
+|
+|t:|1798256157
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798256159
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Floette|[spread] p2a
+|-activate|p2b: Floette|move: Protect
+|-damage|p2a: Charizard|21/100
+|move|p2a: Charizard|Heat Wave|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Rillaboom|54/204
+|-damage|p1b: Salamence|56/172
+|
+|-heal|p1a: Rillaboom|66/204|[from] Grassy Terrain
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798256162
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p2b: Floette|Protect||[still]
+|-fail|p2b: Floette
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1a: Rillaboom|Wood Hammer|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|-damage|p1a: Rillaboom|16/204|[from] Recoil
+|
+|-heal|p1a: Rillaboom|28/204|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798256164
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-heal|p1a: Rillaboom|40/204|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798256165
+|move|p2a: Charizard|Protect||[still]
+|-fail|p2a: Charizard
+|move|p1b: Salamence|Draco Meteor|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2a: Charizard
+|
+|win|StockvishMetagross

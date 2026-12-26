@@ -104,9 +104,42 @@ pub struct PreviewHistory {
     pub n: f32,
     pub leads: Vec<((u8, u8), f32)>,
     pub brought: [f32; 6],
+    /// How often each was brought in the games a pair led, by pair: a lead mostly comes with the same back. Empty: the
+    /// back two by `brought` alone.
+    pub with: Vec<((u8, u8), [f32; 6])>,
 }
 
+/// How many games' weight the overall rates have beside those of the games with one lead pair (fitted walk-forward on
+/// ladder previews, docs/ENGINE.md, Dec 25).
+const WITH_BASE: f32 = 3.0;
+
 impl PreviewHistory {
+    /// The client's memory of this opponent's earlier previews (`oppPreview` in the state): {n, leads: [[i, j, count]...],
+    /// brought: [6 counts], with: [[i, j, [6 counts]]...]}, by their preview indexes.
+    pub fn from_json(h: &serde_json::Value) -> Option<PreviewHistory> {
+        let mut out = PreviewHistory { n: h.get("n")?.as_f64()? as f32, ..Default::default() };
+        let list = |k: &str| h.get(k).and_then(|x| x.as_array()).into_iter().flatten();
+        let pair = |l: &serde_json::Value| Some((l.get(0)?.as_u64()? as u8, l.get(1)?.as_u64()? as u8)).filter(|&(i, j)| i < 6 && j < 6);
+        for l in list("leads") {
+            if let (Some(p), Some(c)) = (pair(l), l.get(2).and_then(|x| x.as_f64())) {
+                out.leads.push((p, c as f32));
+            }
+        }
+        for (i, c) in list("brought").enumerate().take(6) {
+            out.brought[i] = c.as_f64().unwrap_or(0.0) as f32;
+        }
+        for l in list("with") {
+            let mut had = [0.0; 6];
+            for (i, c) in l.get(2).and_then(|x| x.as_array()).into_iter().flatten().enumerate().take(6) {
+                had[i] = c.as_f64().unwrap_or(0.0) as f32;
+            }
+            if let Some(p) = pair(l) {
+                out.with.push((p, had));
+            }
+        }
+        Some(out)
+    }
+
     /// The opponent's choices as the history predicts them: each option's lead pair by how often it led
     /// (+0.25 for a pair never seen), times the odds of its four being the ones brought.
     pub fn probs(&self, opts: &[TeamChoice]) -> Vec<f32> {
@@ -116,6 +149,32 @@ impl PreviewHistory {
             let (x, y) = (a.min(b), a.max(b));
             0.25 + self.leads.iter().filter(|(p, _)| (p.0.min(p.1), p.0.max(p.1)) == (x, y)).map(|(_, c)| *c).sum::<f32>()
         };
+        if !self.with.is_empty() {
+            // the back two given the lead: the leads' chances stay as counted
+            let key = |a: u8, b: u8| (a.min(b), a.max(b));
+            let mut sums: std::collections::HashMap<(u8, u8), f32> = Default::default();
+            let backs: Vec<f32> = opts
+                .iter()
+                .map(|t| {
+                    let t = t.0;
+                    let k = key(t[0], t[1]);
+                    let led = self.leads.iter().filter(|(p, _)| key(p.0, p.1) == k).map(|(_, c)| *c).sum::<f32>();
+                    let had = self.with.iter().find(|(p, _)| key(p.0, p.1) == k).map(|x| x.1).unwrap_or_default();
+                    let mut w = 1.0;
+                    for i in 0..6u8 {
+                        let base = (self.brought[i as usize] + 2.0 / 3.0) / (n + 1.0);
+                        let r = ((had[i as usize] + WITH_BASE * base) / (led + WITH_BASE)).clamp(0.02, 0.98);
+                        w *= if t.contains(&i) { r } else { 1.0 - r };
+                    }
+                    *sums.entry(k).or_default() += w;
+                    w
+                })
+                .collect();
+            let mut q: Vec<f32> = opts.iter().zip(&backs).map(|(t, w)| lead_w(t.0[0], t.0[1]) * w / sums[&key(t.0[0], t.0[1])]).collect();
+            let z: f32 = q.iter().sum();
+            q.iter_mut().for_each(|x| *x /= z);
+            return q;
+        }
         let mut q: Vec<f32> = opts
             .iter()
             .map(|t| {
@@ -587,7 +646,7 @@ mod history_tests {
     #[test]
     fn history_favours_the_leads_and_picks_seen() {
         // 4 games: led 0+1 every time, brought 0, 1, 2, 3 every time
-        let h = PreviewHistory { n: 4.0, leads: vec![((0, 1), 4.0)], brought: [4.0, 4.0, 4.0, 4.0, 0.0, 0.0] };
+        let h = PreviewHistory { n: 4.0, leads: vec![((0, 1), 4.0)], brought: [4.0, 4.0, 4.0, 4.0, 0.0, 0.0], ..Default::default() };
         let opts = preview_options(6);
         let q = h.probs(&opts);
         let (best, _) = q.iter().enumerate().max_by(|a, b| a.1.partial_cmp(b.1).unwrap()).unwrap();
@@ -598,6 +657,26 @@ mod history_tests {
         assert_eq!(back, [2, 3]);
         assert!((q.iter().sum::<f32>() - 1.0).abs() < 1e-4);
         assert!(q[best] > 0.2, "{}", q[best]);
+    }
+
+    #[test]
+    fn a_lead_brings_its_own_back() {
+        // two plans, as often: 0+1 with 2 and 3, 4+5 with 0 and 2
+        let v = serde_json::json!({"n": 20.0, "leads": [[0, 1, 10.0], [4, 5, 10.0]], "brought": [20.0, 10.0, 20.0, 10.0, 10.0, 10.0],
+            "with": [[0, 1, [10.0, 10.0, 10.0, 10.0, 0.0, 0.0]], [5, 4, [10.0, 0.0, 10.0, 0.0, 10.0, 10.0]]]});
+        let h = PreviewHistory::from_json(&v).unwrap();
+        let old = PreviewHistory { with: vec![], ..h.clone() };
+        let opts = preview_options(6);
+        let sum = |h: &PreviewHistory, l: [u8; 2], back: Option<[u8; 2]>| -> f32 {
+            let q = h.probs(&opts);
+            assert!((q.iter().sum::<f32>() - 1.0).abs() < 1e-4);
+            opts.iter().zip(&q).filter(|(t, _)| l.contains(&t.0[0]) && l.contains(&t.0[1]) && back.map_or(true, |b| b.contains(&t.0[2]) && b.contains(&t.0[3]))).map(|x| x.1).sum()
+        };
+        // each lead as likely as it was seen, and its back much likelier than by the overall rates
+        assert!((sum(&h, [0, 1], None) - 10.25 / 23.75).abs() < 1e-3);
+        assert!(sum(&h, [0, 1], Some([2, 3])) / sum(&h, [0, 1], None) > 0.6);
+        assert!(sum(&old, [0, 1], Some([2, 3])) / sum(&old, [0, 1], None) < 0.5);
+        assert!(sum(&h, [4, 5], Some([0, 2])) / sum(&h, [4, 5], None) > 0.6);
     }
 }
 

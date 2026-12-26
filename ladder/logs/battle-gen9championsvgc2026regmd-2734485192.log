@@ -1,0 +1,180 @@
+|t:|1798249355
+|gametype|doubles
+|player|p1|Opponent|101|1824
+|player|p2|StockvishDragonite|170|1952
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798249364
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|turn|1
+|
+|t:|1798249369
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Kangaskhan|Fake Out|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Farigiraf
+|-damage|p1b: Farigiraf|70/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798249373
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Garchomp|Garchomp, L50, M|183/183
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Kangaskhan|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|move|p1a: Kangaskhan|Double-Edge|p2a: Garchomp
+|-damage|p2a: Garchomp|98/183
+|-damage|p1a: Kangaskhan|87/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-damage|p2a: Garchomp|77/183
+|-damage|p1a: Kangaskhan|75/100|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-hitcount|p2a: Garchomp|2
+|-damage|p1a: Kangaskhan|58/100|[from] Recoil
+|
+|upkeep
+|turn|3
+|
+|t:|1798249377
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Garchomp|move: Protect
+|-damage|p2b: Incineroar|87/172
+|move|p2b: Incineroar|Parting Shot|p1a: Kangaskhan
+|-unboost|p1a: Kangaskhan|atk|1
+|-unboost|p1a: Kangaskhan|spa|1
+|
+|t:|1798249380
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187|[from] Parting Shot
+|move|p1a: Kangaskhan|Double-Edge|p2b: Sneasler
+|-damage|p2b: Sneasler|94/187
+|-damage|p2b: Sneasler|72/187
+|-hitcount|p2b: Sneasler|2
+|-damage|p1a: Kangaskhan|41/100|[from] Recoil
+|
+|upkeep
+|turn|4
+|
+|t:|1798249384
+|switch|p1a: Farigiraf|Farigiraf, L50, M|70/100
+|switch|p2a: Incineroar|Incineroar, L50, F|87/172
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1798249386
+|switch|p2a: Floette|Floette-Mega, L50, F|173/173
+|-ability|p2a: Floette|Fairy Aura
+|turn|5
+|
+|t:|1798249391
+|move|p1b: Sylveon|Hyper Voice|p2a: Floette|[spread] p2a,p2b
+|-damage|p2a: Floette|106/173
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Farigiraf|Psychic Noise|p2a: Floette
+|-damage|p2a: Floette|70/173
+|-start|p2a: Floette|move: Heal Block
+|move|p2a: Floette|Dazzling Gleam|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|21/100
+|-damage|p1b: Sylveon|65/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|46/100|[from] item: Sitrus Berry
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798249391
+|switch|p2b: Garchomp|Garchomp, L50, M|77/183
+|turn|6
+|
+|t:|1798249394
+|move|p2b: Garchomp|Earth Power|p1b: Sylveon
+|-damage|p1b: Sylveon|40/100
+|move|p2a: Floette|Dazzling Gleam|p1b: Sylveon|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1a: Farigiraf
+|faint|p1b: Sylveon
+|
+|-end|p2a: Floette|move: Heal Block
+|upkeep
+|
+|t:|1798249395
+|switch|p1a: Kangaskhan|Kangaskhan-Mega, L50, F|41/100
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|7
+|
+|t:|1798249399
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Kangaskhan|Fake Out|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Torkoal|Weather Ball|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798249403
+|move|p2b: Garchomp|Earth Power|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|8/100
+|move|p2a: Floette|Dazzling Gleam|p1a: Kangaskhan|[spread] p1a,p1b
+|-resisted|p1b: Torkoal|1
+|-damage|p1a: Kangaskhan|1/100
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|move|p1a: Kangaskhan|Double-Edge|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|-damage|p1a: Kangaskhan|0 fnt|[from] Recoil
+|faint|p1a: Kangaskhan
+|
+|win|StockvishDragonite

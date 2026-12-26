@@ -31,8 +31,7 @@ VERSION=${VERSION:-1.1}
 mkdir -p $S/games
 publish() { ( cd /home/user/vgc-engine && flock -n 9 || exit 0
     node ladder/record.js $S/games >/dev/null 2>&1 || true
-    git add ladder && git commit -q -m "Ladder: results update" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_012Cc21WUrJ4VMAR48UmsLGY" 2>/dev/null \
-      && git push -q origin HEAD:claude/gifted-goldberg-pftqj9 && git push -q origin HEAD:main || true ) 9>$S/publish.lock; }
+    git add ladder && git commit -q -m "Ladder: results update" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_012Cc21WUrJ4VMAR48UmsLGY" 2>/dev/null; bash $S/sync-main.sh >/dev/null || true ) 9>$S/publish.lock; }
 ( while sleep 600; do publish; done ) &
 PUB=$!
 # ROTATE=1: deal one of our 11 teams per game (teams/showdown-teams.txt); otherwise team S

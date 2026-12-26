@@ -1,0 +1,346 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734541926",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T04:47:08.000Z",
+ "version": "metagross-0.1",
+ "arm": "ace3",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734541926",
+ "us": {
+  "name": "StockvishMetagross",
+  "side": "p1",
+  "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+  "ratingBefore": 1799,
+  "ratingAfter": 1810,
+  "preview": [
+   "Salamence",
+   "Annihilape",
+   "Raichu",
+   "Arcanine-Hisui",
+   "Kingambit",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Salamence",
+   "Rillaboom",
+   "Kingambit"
+  ],
+  "leads": [
+   "Salamence",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [
+     "Tailwind",
+     "Hyper Voice"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Wood Hammer"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Protect",
+     "Brick Break",
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1660,
+  "preview": [
+   "Tyranitar",
+   "Excadrill",
+   "Milotic",
+   "Sinistcha",
+   "Staraptor",
+   "Gholdengo"
+  ],
+  "brought": [
+   "Tyranitar",
+   "Excadrill",
+   "Staraptor",
+   "Sinistcha"
+  ],
+  "leads": [
+   "Tyranitar",
+   "Excadrill"
+  ],
+  "revealed": [
+   {
+    "species": "Tyranitar",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Excadrill",
+    "moves": [
+     "Rock Slide",
+     "Protect",
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sinistcha",
+    "moves": [
+     "Rage Powder"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:1500:cts:pv=7000:ad:tp=teams_md.json:path=metagross-v0.1/metagross-engine",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1645",
+   "engine": true,
+   "info": [
+    "worlds 3 searches 195 value 0.608"
+   ],
+   "policy": [
+    {
+     "choice": "team 2316",
+     "p": 0.26
+    },
+    {
+     "choice": "team 1645",
+     "p": 0.171
+    },
+    {
+     "choice": "team 3514",
+     "p": 0.168
+    },
+    {
+     "choice": "team 3516",
+     "p": 0.161
+    },
+    {
+     "choice": "team 1546",
+     "p": 0.14
+    },
+    {
+     "choice": "team 3546",
+     "p": 0.029
+    },
+    {
+     "choice": "team 1256",
+     "p": 0.027
+    },
+    {
+     "choice": "team 1625",
+     "p": 0.021
+    },
+    {
+     "choice": "team 1246",
+     "p": 0.02
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 163658 steps 1560 worlds 6 depth 1.5 value 0.750"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 4 2",
+     "p": 0.639,
+     "v": 0.75
+    },
+    {
+     "choice": "move 3 mega, move 3 1",
+     "p": 0.301,
+     "v": 0.749
+    },
+    {
+     "choice": "switch 4, move 4 2",
+     "p": 0.06,
+     "v": 0.748
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, switch 4",
+   "engine": true,
+   "info": [
+    "sims 200061 steps 1736 worlds 6 depth 1.5 value 0.871"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 4 2",
+     "p": 0.385,
+     "v": 0.871
+    },
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.38,
+     "v": 0.871
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.126,
+     "v": 0.871
+    },
+    {
+     "choice": "move 1, move 4 2",
+     "p": 0.071,
+     "v": 0.871
+    },
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.038,
+     "v": 0.87
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, move 4",
+   "engine": true,
+   "info": [
+    "sims 230282 steps 1568 worlds 6 depth 1.5 value 0.909"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 4",
+     "p": 0.469,
+     "v": 0.909
+    },
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.245,
+     "v": 0.909
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.221,
+     "v": 0.909
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.039,
+     "v": 0.908
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.023,
+     "v": 0.906
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 269656 steps 2680 worlds 6 depth 1.7 value 0.994"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.674,
+     "v": 0.994
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.313,
+     "v": 0.994
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.013,
+     "v": 0.993
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "sims 360892 steps 14104 worlds 6 depth 0.9 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.552,
+     "v": 1
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.448,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
