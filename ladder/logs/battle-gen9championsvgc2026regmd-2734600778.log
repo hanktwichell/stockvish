@@ -1,0 +1,183 @@
+|t:|1798275294
+|gametype|doubles
+|player|p1|StockvishMetagross|265|2008
+|player|p2|Opponent|102|1883
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798275313
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798275333
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|92/100
+|cant|p2a: Rillaboom|flinch
+|move|p1b: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|39/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Gholdengo|Shadow Ball|p1a: Raichu
+|-damage|p1a: Raichu|34/137
+|-unboost|p1a: Raichu|spd|1
+|-damage|p2b: Gholdengo|90/100|[from] item: Life Orb
+|
+|-heal|p1a: Raichu|42/137|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|96/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|44/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798275355
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Rillaboom|Grassy Glide|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|175/189
+|move|p1b: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Rillaboom
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-heal|p2b: Gholdengo|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798275356
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-boost|p1b: Staraptor|atk|1
+|turn|3
+|
+|t:|1798275365
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p2b: Gholdengo|Make It Rain|p1b: Staraptor|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Staraptor|62/189
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|90/100|[from] item: Life Orb
+|
+|-heal|p2b: Gholdengo|96/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798275371
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Primarina
+|-damage|p2a: Primarina|16/100
+|-damage|p1b: Staraptor|13/189|[from] Recoil
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|-heal|p2b: Gholdengo|100/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|22/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|28/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798275377
+|move|p2b: Gholdengo|Protect||[still]
+|-fail|p2b: Gholdengo
+|move|p1b: Staraptor|Close Combat|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Primarina
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798275377
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|100/100
+|turn|6
+|
+|t:|1798275380
+|switch|p1a: Raichu|Raichu, L50, M|42/137
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798275382
+|move|p1a: Raichu|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|92/100
+|cant|p2a: Staraptor|flinch
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1798275384
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Raichu|Focus Blast|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798275386
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Staraptor|Brave Bird|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Staraptor|0 fnt|[from] Recoil
+|faint|p1b: Staraptor
+|
+|win|StockvishMetagross
