@@ -46,7 +46,7 @@ const Points = (() => {
   function apply() {
     if (S.sheets !== 'open' || !S.opp.sheet) return;
     const was = JSON.stringify(S.opp.team);
-    S.opp.team = S.opp.sheet.map((s, i) => { const evs = using() && result?.mons[i]?.evs; return evs ? { ...s, evs } : s; });
+    S.opp.team = S.opp.sheet.map((s, i) => { const m = using() && result?.mons[i]; return m?.evs ? { ...s, evs: m.evs, spreads: m.spreads } : s; });
     if (JSON.stringify(S.opp.team) === was) return;
     refreshReport();
     if ($('#speed-wrap').open) loadSpeedTiers();
@@ -69,7 +69,7 @@ const Points = (() => {
     const rows = r.mons.map((m, i) => ({ ...m, i })).filter(m => m.learned.length), rest = r.mons.filter(m => !m.learned.length && !m.known), given = r.mons.filter(m => m.known);
     const cell = x => `<span class="pt"><b>${STAT[x.stat]}</b> ${span(x.value)} <span class="muted">(${span(x.points)} ${unit()}; before: ${span(x.usual)})</span></span>`;
     return `${rows.length ? `<table class="points-table"><tr><th>Pokémon</th><th>What the hits and turn orders say</th><th>The engine plays it with</th></tr>
-      ${rows.map(m => `<tr><td><span class="pt-mon">${showdownSprite(m.species)}${esc(m.species)}</span></td><td>${told(m).map(cell).join('')}</td><td class="small">${m.evs ? asPlayed(m.evs) : '—'}</td></tr>`).join('')}</table>` : ''}
+      ${rows.map(m => `<tr><td><span class="pt-mon">${showdownSprite(m.species)}${esc(m.species)}</span></td><td>${told(m).map(cell).join('')}</td><td class="small">${m.spreads ? m.spreads.map(s => `<span class="pt">${asPlayed(s.evs)}${m.spreads.length > 1 ? ` <span class="muted">${Math.round(100 * s.w)}%</span>` : ''}</span>`).join('') : '—'}</td></tr>`).join('')}</table>` : ''}
       ${rest.length ? `<p class="muted small">Nothing telling yet about ${rest.map(m => esc(m.species)).join(', ')}.</p>` : ''}
       ${given.length ? `<p class="muted small">On the sheet already: ${given.map(m => esc(m.species)).join(', ')}.</p>` : ''}
       ${rows.length ? `<label class="checkbox small"><input type="checkbox" data-use-points ${using() ? 'checked' : ''}> Use these points for previews, best moves and damage</label>` : ''}

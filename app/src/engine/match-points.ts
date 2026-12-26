@@ -23,9 +23,13 @@ export interface MonPoints {
   learned: StatID[];
   /** What to play with: the usual spread nearest to all that's likely. Without facts, null. */
   evs: StatsTable | null;
+  /** The same for the search, which can play more than one: a few spreads that stand for all that's likely, with their weights. */
+  spreads?: { w: number; evs: StatsTable }[];
 }
 export interface MatchPoints { mons: MonPoints[]; /** Per game: for told games, '' or why a sight doesn't count. */ told: string[][]; /** Hits and orders that counted. */ facts: number; /** Games of other teams, or that can't be read. */ unread: number; ms: number }
 
+/** How many spreads of a Pokémon the engines get (docs/BENCHMARKS.md, "What the engine does with them"). */
+const SPREADS = 3;
 /** The share of the weight left out at either end of a range. */
 const TAIL = 0.05;
 
@@ -46,12 +50,26 @@ function range(list: { v: number; w: number }[]): [number, number] {
   return [lo, hi];
 }
 
-/** The spread with the fewest points between it and the others, each by its weight: a little nearer the truth than the likeliest one. */
-export function middleSpread(spreads: SpreadWeight[]): StatsTable {
-  const far = (a: StatsTable) => spreads.reduce((t, s) => t + s.weight * STATS.reduce((d, k) => d + Math.abs(a[k] - s.evs[k]), 0), 0);
-  let best = spreads[0].evs, least = Infinity;
-  for (const s of spreads) { const d = far(s.evs); if (d < least - 1e-9) { least = d; best = s.evs; } }
-  return best;
+const far = (a: StatsTable, b: StatsTable) => STATS.reduce((d, k) => d + Math.abs(a[k] - b[k]), 0);
+/**
+ * The `k` spreads with the fewest points between all that's likely and the nearest of them, each with the weight of those
+ * it stands for, the heaviest first. One alone is the middle: a little nearer the truth than the likeliest spread.
+ */
+export function fewSpreads(all: SpreadWeight[], k: number): { w: number; evs: StatsTable }[] {
+  // The unlikeliest don't move it, and there can be hundreds.
+  const list = [...all].sort((a, b) => b.weight - a.weight).slice(0, 80);
+  const nearest = (picks: SpreadWeight[], s: SpreadWeight) => picks.reduce((b, p, i) => (far(p.evs, s.evs) < far(picks[b].evs, s.evs) ? i : b), 0);
+  const cost = (picks: SpreadWeight[]) => list.reduce((t, s) => t + s.weight * far(picks[nearest(picks, s)].evs, s.evs), 0);
+  let picks: SpreadWeight[] = [], least = Infinity;
+  const take = (next: SpreadWeight[]) => { const c = cost(next); if (c < least - 1e-9) { least = c; picks = next; return true; } return false; };
+  while (picks.length < Math.min(k, list.length)) { const had = picks; least = Infinity; for (const s of list) if (!had.includes(s)) take([...had, s]); }
+  for (let moved = true, round = 0; moved && round < 4 && picks.length > 1; round++) {
+    moved = false;
+    for (let i = 0; i < picks.length; i++) for (const s of list) if (!picks.includes(s) && take(picks.map((p, j) => (j === i ? s : p)))) moved = true;
+  }
+  const w = picks.map(() => 0), whole = list.reduce((t, s) => t + s.weight, 0);
+  for (const s of list) w[nearest(picks, s)] += s.weight / whole;
+  return picks.map((p, i) => ({ w: Math.round(w[i] * 1000) / 1000, evs: p.evs })).filter(x => x.w > 0).sort((a, b) => b.w - a.w);
 }
 
 /** `mine` and `opp`: the sheets, points or none. `games`: the match so far, in order. */
@@ -75,7 +93,7 @@ export function matchPoints(f: SetFactory, mine: PokemonSet[], opp: PokemonSet[]
     const gain = (r: StatRange) => (r.usual[1] - r.usual[0]) - (r.points[1] - r.points[0]), uses = new Set(set.moves.map(m => f.dex.moves.get(m).category));
     const matters = (s: StatID) => s === 'atk' ? uses.has('Physical') : s === 'spa' ? uses.has('Special') : true;
     const learned = known ? [] : ranges.filter(r => matters(r.stat) && gain(r) >= most / 5).sort((a, b) => gain(b) - gain(a)).map(r => r.stat);
-    return { species: set.species, nature: set.nature, known, hits: facts.filter(x => x.kind === 'hit').length, orders: facts.filter(x => x.kind === 'order').length, ranges, learned, evs: known || !facts.length ? null : middleSpread(after[i].spreads) };
+    return { species: set.species, nature: set.nature, known, hits: facts.filter(x => x.kind === 'hit').length, orders: facts.filter(x => x.kind === 'order').length, ranges, learned, ...(known || !facts.length ? { evs: null } : { evs: fewSpreads(after[i].spreads, 1)[0].evs, spreads: fewSpreads(after[i].spreads, SPREADS) }) };
   });
   const told: string[][] = [];
   let at = 0;

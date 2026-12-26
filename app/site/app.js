@@ -2176,7 +2176,7 @@ const LOOK_MS = 2000;
  */
 async function* looksAt(pos, fits, left, who = { id: 'rust' }) {
   const plays = playsLike(pos, fits), looks = [];
-  const asks = pos.guesses?.length ? pos.guesses : [{ log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams }];
+  const asks = pos.guesses?.length ? pos.guesses : [{ log: pos.log, request: pos.request, sheets: pos.sheets, teams: pos.teams, spreads: pos.spreads }];
   for (let i = 0, ms = 0; ; i++) {
     if (i % asks.length === 0) {
       const t = left();
