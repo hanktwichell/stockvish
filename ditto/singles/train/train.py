@@ -4,15 +4,15 @@ both sides at random."""
 import sys, time, argparse, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 V_MON, V_ACT, V_FLD = 1 + 1500 + 620 + 330 + 20 + 20 + 900 + 24, 1 + 91 + 128 + 900 + 900 + 32, 201
 REC = np.dtype([('mon', '<u2', (2, 6, 14)), ('num', '<f4', (2, 6, 8)), ('act', '<u2', (2, 24)), ('fld', '<u2', (2, 16)), ('kind', '<u2', (2, 13)), ('share', '<f4', (2, 13)), ('v', '<f4'), ('z', '<f4')])
-M, H1, H2, Q = 96, 256, 48, 48
+M, H1, H2, Q, PAIR = 96, 256, 48, 48, 0 # the usual shape; --shape M,H1,H2,Q,PAIR for another. PAIR 1: the first layer's halves are multiplied, unit by unit
 class Net(nn.Module):
     """Each Pokemon gives a vector for its place (side, on the field or not), each fact of the field one too; their sum is the first layer,
     so the engine keeps the vectors of Pokemon that did not change."""
     def __init__(s):
         super().__init__(); e = lambda n, d: nn.Embedding(n, d, padding_idx=0)
         s.mon, s.act, s.fld = e(V_MON, M), e(V_ACT, 2 * H1), e(V_FLD, 2 * H1); s.num = nn.Linear(8, M)
-        s.place = nn.Parameter(torch.randn(4, H1, M) * (1 / M) ** .5); s.b1 = nn.Parameter(torch.zeros(H1)); s.l2, s.out = nn.Linear(H1, H2), nn.Linear(H2, 1)
-        s.q = nn.Linear(H1, 2 * Q); s.mv, s.mb = nn.Embedding(2000, Q), nn.Embedding(2000, 1); s.sw = nn.Linear(M, Q + 1)
+        s.place = nn.Parameter(torch.randn(4, H1, M) * (1 / M) ** .5); s.b1 = nn.Parameter(torch.zeros(H1)); s.l2, s.out = nn.Linear(H1 // (1 + PAIR), H2), nn.Linear(H2, 1)
+        s.q = nn.Linear(H1 // (1 + PAIR), 2 * Q); s.mv, s.mb = nn.Embedding(2000, Q), nn.Embedding(2000, 1); s.sw = nn.Linear(M, Q + 1)
         for x in (s.mon, s.act, s.fld, s.mv): nn.init.normal_(x.weight, 0, 0.05)
         nn.init.zeros_(s.mb.weight)
         # a plain sum of each fact's worth, the same on both sides: what little data already teaches well
@@ -23,7 +23,7 @@ class Net(nn.Module):
         lin = (s.wm(mon).sum((2, 3, 4)) + s.wn(num).sum((2, 3)) + s.wa(act).sum((2, 3)) + s.wf(fld).sum((2, 3)))
         x = torch.stack([h[:, 0, 0], h[:, 0, 1:].sum(1), h[:, 1, 0], h[:, 1, 1:].sum(1)], 1); a = s.b1 + torch.einsum('bpm,phm->bh', x, s.place)
         for t in (s.act(act).sum(2), s.fld(fld).sum(2)): a = a + t[:, 0, :H1] + t[:, 1, H1:]
-        a = d(F.relu(a)); v = s.out(F.relu(s.l2(a)))[:, 0] + lin[:, 0] - lin[:, 1]; q = s.q(a).view(-1, 2, Q)
+        a = F.relu(a); a = d(a[:, :H1 // 2] * a[:, H1 // 2:] if PAIR else a); v = s.out(F.relu(s.l2(a)))[:, 0] + lin[:, 0] - lin[:, 1]; q = s.q(a).view(-1, 2, Q)
         return v, q, s.sw(h)
     def policy(s, q, sw, kind):
         sel = kind != 65535; k = kind.clamp(max=1999); m = (s.mv(k) * q[:, :, None]).sum(-1) + s.mb(k)[..., 0]
@@ -32,7 +32,8 @@ class Net(nn.Module):
     def dump(s, path):
         """All weights as little-endian f32, in this order; matrices by output row."""
         w = [s.mon.weight, s.act.weight, s.fld.weight, s.num.weight, s.num.bias, s.place, s.b1, s.l2.weight, s.l2.bias, s.out.weight, s.out.bias, s.q.weight, s.q.bias, s.mv.weight, s.mb.weight, s.sw.weight, s.sw.bias, s.wm.weight, s.wa.weight, s.wf.weight, s.wn.weight]
-        np.concatenate([x.detach().numpy().astype('<f4').ravel() for x in w]).tofile(path)
+        head = [np.array([7778, M, H1, H2, Q, PAIR], '<f4')] if (M, H1, H2, Q, PAIR) != (96, 256, 48, 48, 0) else []
+        np.concatenate(head + [x.detach().numpy().astype('<f4').ravel() for x in w]).tofile(path)
 def batch(r, flip):
     t = lambda x, d=torch.long: torch.from_numpy(np.ascontiguousarray(x)).to(d); f = lambda x: np.where(flip.reshape((-1,) + (1,) * (x.ndim - 1)), x[:, ::-1], x)
     g = lambda n: f(r[n]); v = np.where(flip, 1 - r['v'], r['v']); z = np.where(flip, 1 - r['z'], r['z'])
@@ -42,7 +43,8 @@ def losses(net, r, flip, lam):
     ok = (tot > 0) & ((kind != 65535).sum(-1) > 1); pol = -(share / tot.clamp(min=1e-6)[..., None] * lp.masked_fill(kind == 65535, 0)).sum(-1)[ok].mean()
     return F.binary_cross_entropy_with_logits(p, y), pol, F.binary_cross_entropy_with_logits(p, z)
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('out'); a.add_argument('epochs', type=float); a.add_argument('files', nargs='+'); a.add_argument('--init'); a.add_argument('--lam', type=float, default=.5); a.add_argument('--lr', type=float, default=2e-3); a.add_argument('--hold', type=int, default=20000); a.add_argument('--bs', type=int, default=1024); a.add_argument('--drop', type=float, default=.2); a.add_argument('--wd', type=float, default=1e-3); a.add_argument('--threads', type=int, default=2); a = a.parse_args()
+    a = argparse.ArgumentParser(); a.add_argument('out'); a.add_argument('epochs', type=float); a.add_argument('files', nargs='+'); a.add_argument('--init'); a.add_argument('--lam', type=float, default=.5); a.add_argument('--lr', type=float, default=2e-3); a.add_argument('--hold', type=int, default=20000); a.add_argument('--bs', type=int, default=1024); a.add_argument('--drop', type=float, default=.2); a.add_argument('--wd', type=float, default=1e-3); a.add_argument('--threads', type=int, default=2); a.add_argument('--shape'); a = a.parse_args()
+    if a.shape: M, H1, H2, Q, PAIR = map(int, a.shape.split(','))
     torch.set_num_threads(a.threads); torch.manual_seed(1); rng = np.random.default_rng(1); D = [np.memmap(f, REC, 'r', shape=(__import__('os').path.getsize(f) // REC.itemsize,)) for f in a.files]
     # held out: the last positions of the last file, whole games but the one cut
     test, D[-1] = np.array(D[-1][-a.hold:]), D[-1][:-a.hold]; n = sum(map(len, D)); off = np.cumsum([0] + [len(d) for d in D]); net = Net(); net.drop = a.drop
