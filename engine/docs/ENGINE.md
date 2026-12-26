@@ -1895,3 +1895,19 @@ See the log at the end of this file.
   Used that way in the move race (its value right after the turn mixed into each played-on game), on 4,204 ladder turns against the real reply at 1 s a move, points of win chance a move against v1.9's
   own choice by two judges (people's model on both sides / Salamence's bare policy on both sides): weight 0.45 **-0.14 ±0.24 / +0.19 ±0.29**, weight 0.8 **-0.67 ±0.31 / -0.14 ±0.36**. It changes 31% and 42% of the choices.
   Dropped for the moves. Knowing better who is ahead isn't knowing better which move is best: what a network gets wrong about a position is mostly wrong for all our choices alike, and cancels.
+- Dec 26, **the eight leading teams on the corrected lists** (`tools/swarm/compare.sh`: Dragonite's own preview, real fours of the opponents, the 60 sixes of `tools/swarm/now` weighted as met; ten seeds of 200 games
+  each, 8001-8002, 8101-8104 and 8201-8204, 2,000 games a team; the ± of the gap is from the ten seeds):
+
+  | Team | Won | Behind The Martyrs | Seeds The Martyrs won more |
+  |---|---|---|---|
+  | The Martyrs + Staraptor + Regidrago | **76.0%** | | |
+  | new Team S (Basculegion, Regidrago) | 72.6% | 3.5 ±2.6 | 9 of 10 |
+  | ladder list 5438 | 70.2% | 5.8 ±1.7 | 10 |
+  | ladder list 7264 | 69.8% | 6.2 ±3.2 | 9 |
+  | Team S with Dragonite spreads | 68.8% | 7.2 ±3.1 | 10 |
+  | Team A Fake Out | 67.0% | 9.1 ±4.2 | 10 |
+  | Floette Goodstuff, retuned sets | 66.2% | 9.9 ±3.2 | 10 |
+  | Team A Fake Out, retuned | 64.1% | 11.9 ±2.6 | 10 |
+
+  The other side is played by our engine, so the percentages are no forecast of the ladder; the order is what counts. The retuned Fake Out isn't better than the original (its gain was against
+  the old, wrong sheets) and is dropped.
