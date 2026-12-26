@@ -13,6 +13,8 @@
 //! them drawing from that, whatever `player` would do; `rh`: the race's second human model. `foes=N`: only N draws of a gauntlet team, met in
 //! turn, so that each team needs no more than N of those previews.
 //!
+//! `book=BOOK.jsonl`: the teams' side brings what `previewbook` found best against the gauntlet team, if it's in there; else as above.
+//!
 //! `out=FILE`: a line per game, `team<TAB>game<TAB>gauntlet team<TAB>score`, so two players' runs with one seed can be
 //! compared game by game.
 use std::collections::HashMap;
@@ -80,6 +82,11 @@ fn main() {
     let own: u64 = get("own", "0").parse().unwrap();
     let foes: u64 = get("foes", "0").parse().unwrap();
     let human2 = kv.get("rh").map(|f| vgc::search::human::load_model(f).expect("rh= file"));
+    let book: HashMap<(String, String), [u8; 4]> = kv.get("book").map_or(HashMap::new(), |f| {
+        let text = std::fs::read_to_string(f).unwrap();
+        let row = |l| serde_json::from_str::<serde_json::Value>(l).unwrap();
+        text.lines().map(row).map(|v| ((v["team"].as_str().unwrap().into(), v["foe"].as_str().unwrap().into()), serde_json::from_value(v["plan"].clone()).unwrap())).collect()
+    });
     type Plans = std::sync::Arc<Vec<(TeamChoice, f32)>>;
     let plans: Mutex<HashMap<(usize, usize), Plans>> = Mutex::default();
     let jobs: Vec<(usize, usize)> = (0..teams.len()).flat_map(|t| (0..games).map(move |g| (t, g))).collect();
@@ -108,14 +115,15 @@ fn main() {
                 };
                 let h = real[o].as_ref().map(|r| &r.hist);
                 let sd = r.next_u64();
-                let four = (own > 0).then(|| {
+                let known = book.get(&(teams[t].0.clone(), gauntlet[o].0.clone())).map(|p| TeamChoice(*p));
+                let four = known.or_else(|| (own > 0).then(|| {
                     let known = plans.lock().unwrap().get(&(t, o)).cloned();
                     let p = known.unwrap_or_else(|| {
                         let p: Plans = std::sync::Arc::new(own_plans(&Battle::new([&teams[t].1, &gauntlet[o].1]), own, seed ^ o as u64, h, human2));
                         plans.lock().unwrap().entry((t, o)).or_insert(p).clone()
                     });
                     draw_plan(&p, &mut Xoshiro::new(sd ^ 0x0417))
-                });
+                }));
                 let mut pa = from_spec(&player, sd ^ 0x55);
                 let mut pb = from_spec(&opp, sd ^ 0xAA);
                 let v = if g % 2 == 0 {
