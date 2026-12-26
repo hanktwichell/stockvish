@@ -1,5 +1,7 @@
 # Plan (Phase 1, Dec 26)
 
+**Update, 12:30 UTC: lever 1 is dropped.** At full search depth it scored 49.3 ± 2.4 (1,200 games; the rule was under 50%). So there is no first ladder build yet, and lever 2's kill test comes next, after the base match. If that fails too, I stop and tell you the ceiling. The rest is the plan as it was sent.
+
 **Bad news first.** Nothing I tested is worth 3 points or more on top of what our best engine, Salamence v1.4, already has. I put the odds of passing your whole list far below 1 in 1,000, and of bar 1 alone at about 1 in 100, because of Salamence and Metagross. Passing bar 1 nine times in ten needs a bot about 4 points better than both of them, with closed **and** open sheets. For open sheets, half of that bar, lever 2 is the only real idea.
 **The price:** about 105 machine-hours to build and test levers 1 and 2, for a bit less than an even chance of one improvement worth 1 to 3 points. The final test takes 240 to 330 hours more. If that isn't worth it to you, say so now.
 

@@ -57,7 +57,7 @@ When the engine works out the opponent's reply, 30% of the weight goes to a vers
 - Judged on the new seeds alone it is not shown. Alone it has never been played in Showdown.
 - Metagross v0.2 already plays this way with closed sheets. The other three don't.
 - **Warning from the record:** three earlier levers that also answer a guessed opponent looked better in the simulator, and none was shown at full time: Metagross's `lean` (up at 400 search steps, 42.8 ± 3.4 at 1,600), Salamence's ladder model against engines (+2.3 [-1.3, +6.0]), and its models fitted to one engine.
-- So the next test is the same one at 1,600 steps, 1,200 games (`blind1600`). Under 50% the lever is dropped.
+- **At full search depth (1,600 steps a move, 1,200 games, new seeds) it scored 49.3 ± 2.4. Dropped by its rule** (under 50%). The gain belonged to the shallow search.
 
 ## 4. Hidden sets
 

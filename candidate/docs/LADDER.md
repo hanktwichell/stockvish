@@ -1,5 +1,7 @@
 # First ladder build (proposal, nothing built yet)
 
+**Dec 26, 12:30 UTC: there is no build to play.** Lever 1 was dropped at full search depth (49.3 ± 2.4 over 1,200 games). What follows holds for the next candidate, with its lever in place of lever 1.
+
 I play nothing on the ladder myself. The integrator starts a build, on accounts registered as bots, with the owner's word. No opponent names, chat or raw replays come into the repository.
 
 **What plays.** The base chosen by the base match, plus lever 1: with closed sheets, 30% of the weight in working out their reply goes to an opponent who has to guess our sets. With open sheets it plays exactly as the base. If the simulator test at full depth (`blind1600`) drops lever 1, there is no build worth playing yet. If Metagross wins the base match, it already has lever 1, and the first build is Metagross v0.2 with its own memory of opponents.
