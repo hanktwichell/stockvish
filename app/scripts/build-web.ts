@@ -214,7 +214,7 @@ async function main() {
     writeFileSync(path.join(OUT, 'salamence/worker.js'), spreadsWorker(salamenceWorker(worker)));
     writeFileSync(path.join(OUT, 'engine/worker.js'), spreadsWorker(worker));
     renameSync(path.join(OUT, 'salamence.wasm'), path.join(OUT, 'salamence/vgc.wasm'));
-    writeFileSync(path.join(OUT, 'engine/SOURCE.txt'), `Built by the Engine project's engine/web/build.js; copied from ${engineFrom}.\n`);
+    writeFileSync(path.join(OUT, 'engine/SOURCE.txt'), `Built by the Engine project's engine/web/build.js; copied from ${engineFrom}.\nworker.js also has this app's src/engine/spreads-worker.ts around it.\n`);
   } else rmSync(path.join(OUT, 'salamence.wasm'));
   if (!engineFrom) console.warn(`  no Engine build at ${path.relative(ROOT, engineDist)}: the web app will offer only the TypeScript engine`);
 
