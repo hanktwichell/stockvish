@@ -1887,3 +1887,11 @@ See the log at the end of this file.
 - Dec 26, **known gap, random formats only** (from the Ditto agent; not fixed): there `makeTracker` gets no team of ours, so `tracker.js` never notes our own Choice lock. `position.rs` makes up for it from the last move until that is Struggle;
   after that the engine may answer with a move that isn't offered and the harness falls back (about one decision in 6,700). Dragonite plays only with a given team, where the lock is known, and Ditto has its own harness now. If someone
   plays random formats with this one again: let `knownItems` fall back to the item in our request's `side.pokemon`.
+- Dec 26, **Salamence v1.4 beats v1.9 head to head** (Versus, no fallbacks): closed sheets 1,412-838 (we won 37.2% ±2.4), open 1,204-821 (40.5% ±2.1). Dragonite gives itself 59 to 63% on turn 1 of those
+  games. On the ladder the order is the other way round by `ladder_fit.py` (v1.9 with the new Team S 2189 ±97, Salamence v1.3 2062 ±109; the teams differ).
+- Dec 26, **Salamence's network predicts our real games better than ours, and that gives no better moves.** On ladder games of Dec 25 after 08:00, seen by neither, the log loss of who wins is lower with
+  Salamence's self-play network on every turn from 1 to 5, by 0.012 to 0.021 (± 0.005 to 0.009). Best of all is a mix: its value at the first position and our played-on games' result, 0.4 to 0.5 on the network
+  (turn 1: .6547 for the better one alone, .6495 mixed; turn 4: .4337, .4237).
+  Used that way in the move race (its value right after the turn mixed into each played-on game), on 4,204 ladder turns against the real reply at 1 s a move, points of win chance a move against v1.9's
+  own choice by two judges (people's model on both sides / Salamence's bare policy on both sides): weight 0.45 **-0.14 ±0.24 / +0.19 ±0.29**, weight 0.8 **-0.67 ±0.31 / -0.14 ±0.36**. It changes 31% and 42% of the choices.
+  Dropped for the moves. Knowing better who is ahead isn't knowing better which move is best: what a network gets wrong about a position is mostly wrong for all our choices alike, and cancels.
