@@ -104,6 +104,8 @@ SEED=cts1, dev teams. `cts/cts.sh` is the queue; records in `cts/`, tables `tabl
 | beliefs plus their abilities told (`cts/fixed/abil_belief`) | 1,200 | 46.2% [43.7, 48.7], see below |
 | the same on new pairs (SEED=cts2, `cts/fixed/abil_belief_cts2`) | 1,200 | 48.8% [46.3, 51.2] |
 | honest chances (`MG_BELIEF=sharpen=1`) against the default `sharpen=2` (`cts/fixed/honest_belief`; match.json does not name the knob) | 1,200 | 49.6% [46.9, 52.3] |
+| sixteen guessed worlds a move (`worlds=16`) against the default six (`cts/fixed/worlds16`) | 1,200 | 49.7% [47.0, 52.3] |
+| beliefs without the blind opponent against the default `blind=0.3` (`cts/fixed/noblind`) | 1,200 | 50.7% [48.1, 53.2] |
 | beliefs plus their back two told (`cts/fixed/backs_belief`) | 1,200 | 51.2% [48.6, 53.7] |
 | beliefs plus their stat points and natures told (`cts/fixed/sp_belief`) | 1,200 | 51.3% [48.8, 53.9] |
 
@@ -127,6 +129,9 @@ SEED=cts1, dev teams. `cts/cts.sh` is the queue; records in `cts/`, tables `tabl
   loss is not confirmed; the first run was looked into because it was odd, so the two are not pooled into a claim. No gain either way.
 - The same check shows the default belief (`sharpen=2`) saying more than it knows: items it gives 0.98 are true 81% of the time, items at
   0.55 28%. Honest chances (`sharpen=1`) win no more games: 49.6%.
+- `worlds16` had 5 timeouts with fallbacks (2 and 3 a side) in 4 games: the machine stalled once, in all four parts at the same time (about
+  their 70th game, moves up to 17 s on both sides). Without those pairs 49.5% over 1,192 games. The 16-world side took 663 ms a move
+  against 527 ms, and came within 0.3 s of the 2 s limit at least once in 37 games, so a few of its searches may have been cut short.
 
 To resume: `versus/setup.sh /home/user/w` (fails at its last line without an engine argument: then run `npm ci` in
 `engine/harness` and `node tools/held_book.js ../versus/results/teams.txt W/book/book.json` in `engine/`), build
