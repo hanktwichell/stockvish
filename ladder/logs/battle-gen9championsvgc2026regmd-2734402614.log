@@ -1,0 +1,232 @@
+|t:|1798234495
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1768
+|player|p2|Opponent|266|1972
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798234503
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|turn|1
+|
+|t:|1798234505
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Raichu|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|91/100
+|cant|p2a: Regidrago|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798234507
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|20/100r
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798234510
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|54/100
+|move|p1a: Raichu|Zap Cannon|p2b: Heatran
+|-damage|p2b: Heatran|59/100
+|-status|p2b: Heatran|par
+|move|p2a: Regidrago|Draco Meteor|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798234511
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|4
+|
+|t:|1798234514
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Ceruledge|Bitter Blade|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|55/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798234517
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Kingambit|Sucker Punch|p2b: Heatran
+|-damage|p2b: Heatran|30/100 par
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|171/207
+|move|p2b: Heatran|Heat Wave|p1a: Kingambit|[spread] p1a
+|-start|p1b: Ceruledge|ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|1/207
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798234520
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ceruledge|Ally Switch||[still]
+|-fail|p1b: Ceruledge
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Heatran|Heat Wave|p1b: Ceruledge|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-immune|p1b: Ceruledge|[from] ability: Flash Fire
+|
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798234524
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|upkeep
+|
+|t:|1798234525
+|switch|p2b: Froslass|Froslass-Mega, L50, F|20/100r
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|turn|8
+|
+|t:|1798234529
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p1a: Kingambit|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|38/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798234529
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Froslass|atk|1
+|turn|9
+|
+|t:|1798234531
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-damage|p1b: Staraptor|32/189
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|4/100
+|-unboost|p1b: Staraptor|def|1
+|-unboost|p1b: Staraptor|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798234534
+|move|p1a: Kingambit|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-crit|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798234534
+|switch|p2b: Regidrago|Regidrago, L50|54/100
+|turn|11
+|
+|t:|1798234536
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|17/100
+|move|p1b: Staraptor|Brave Bird|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1b: Staraptor|16/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798234538
+|move|p1a: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishSalamence

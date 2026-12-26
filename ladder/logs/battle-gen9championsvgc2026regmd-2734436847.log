@@ -1,0 +1,162 @@
+|t:|1798240325
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1764
+|player|p2|Opponent|101|1685
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798240332
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-fail|p2a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p2a: Kangaskhan
+|-unboost|p2b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798240337
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1b: Staraptor|Close Combat|p2a: Kangaskhan
+|-supereffective|p2a: Kangaskhan|1
+|-damage|p2a: Kangaskhan|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kangaskhan
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|17/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|41/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798240337
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|2
+|
+|t:|1798240342
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Torkoal|Eruption|p1a: Ceruledge|[spread] 
+|-activate|p1b: Staraptor|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|move|p2b: Farigiraf|Psychic Noise|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798240347
+|move|p2a: Torkoal|Eruption|p1b: Staraptor|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-damage|p1b: Staraptor|62/189
+|move|p2b: Farigiraf|Psychic Noise|p1a: Ceruledge
+|-damage|p1a: Ceruledge|107/150
+|-start|p1a: Ceruledge|move: Heal Block
+|cant|p1a: Ceruledge|move: Heal Block|Bitter Blade
+|move|p1b: Staraptor|Close Combat|p2b: Farigiraf
+|-crit|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798240348
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|turn|4
+|
+|t:|1798240351
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Torkoal
+|-damage|p2a: Torkoal|83/100
+|move|p2a: Torkoal|Eruption|p1b: Staraptor|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2b: Sylveon|Hyper Voice|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|60/150
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1a: Ceruledge|move: Heal Block
+|upkeep
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|97/150|[from] item: Sitrus Berry
+|
+|t:|1798240353
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|turn|5
+|
+|t:|1798240357
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Torkoal|Eruption|p1a: Ceruledge|[spread] 
+|-activate|p1b: Glimmora|move: Protect
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|move|p2b: Sylveon|Hyper Voice|p1a: Ceruledge|[spread] p1a
+|-activate|p1b: Glimmora|move: Protect
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|66/150
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2b: Sylveon
+|faint|p2b: Sylveon
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798240358
+|move|p1b: Glimmora|Spiky Shield||[still]
+|-fail|p1b: Glimmora
+|move|p1a: Ceruledge|Bitter Blade|p2a: Torkoal
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|37/100
+|move|p2a: Torkoal|Eruption|p1b: Glimmora|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|119/160
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798240360
+|move|p1b: Glimmora|Earth Power|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|win|StockvishMetagross

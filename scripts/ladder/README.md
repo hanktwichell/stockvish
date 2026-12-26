@@ -12,7 +12,9 @@ Copies of the scripts that run on the ladder machine, so that they outlive it. T
 | `bo3.sh` | The best-of-three ladder, next to an account's normal games. |
 | `combo-count.js` | Games and losses for each version, team and style. |
 | `perfrel.py` | Each round against Dragonite v1.5 in the same hours. Use this to compare rounds from different days: the shown ratings of the whole pool drift. |
+| `fix-mem.sh` | Corrects items in the live opponent memories that an opponent only got by a swap (Trick). First run on Dec 25, 2026, 22:20:49 UTC, so the rounds running then have a part before and a part after. `--dry` only counts. |
 | `publish-now.sh` | Records the finished games and publishes the page. |
+| `sync-main.sh` | Takes in what others pushed to `main` and pushes ours; `loop` does it every minute. Needed since Dec 26, 2026, when the site refresher began to push there too. |
 
 An account can play both ladders at once, one process each. A process only touches the games of its own format, and the two take turns setting the account's team (`--utm-lock`). Showdown stops all of an account's searches whenever one of its games starts, so the client searches again after each start. Two more things follow from it:
 

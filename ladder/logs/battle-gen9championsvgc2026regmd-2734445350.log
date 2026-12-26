@@ -1,0 +1,166 @@
+|t:|1798241826
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1540
+|player|p2|Opponent|169|1662
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Kingambit, L50, F, shiny|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798241833
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|turn|1
+|
+|t:|1798241835
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p2b: Floette|Dazzling Gleam|p1a: Dragonite|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Dragonite|1
+|-crit|p1a: Dragonite
+|-damage|p1a: Dragonite|53/168
+|
+|upkeep
+|turn|2
+|
+|t:|1798241838
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Dragonite|Heat Wave|p2a: Sinistcha|[spread] p2a
+|-activate|p2b: Floette|move: Protect
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|38/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798241841
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Dragonite|Heat Wave|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|86/100
+|-damage|p2b: Floette|76/100
+|move|p2b: Floette|Dazzling Gleam|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|upkeep
+|
+|t:|1798241843
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798241845
+|move|p2a: Incineroar|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|199/207
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|6/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|31/100|[from] item: Sitrus Berry
+|cant|p1a: Kingambit|flinch
+|move|p2b: Floette|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798241846
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798241850
+|move|p2b: Floette|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|30/210
+|move|p1b: Basculegion|Last Respects|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p1a: Kingambit|Iron Head|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|upkeep
+|
+|t:|1798241850
+|switch|p2b: Sinistcha|Sinistcha, L50|38/100
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|6
+|
+|t:|1798241852
+|move|p2b: Sinistcha|Protect|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Sneasler
+|-damage|p2a: Sneasler|56/100
+|move|p2a: Sneasler|Poison Jab|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|turn|7
+|
+|t:|1798241853
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-crit|p2b: Sinistcha
+|-enditem|p2b: Sinistcha|Colbur Berry|[eat]
+|-enditem|p2b: Sinistcha|Colbur Berry|[weaken]
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|
+|win|StockvishMetagross

@@ -1,0 +1,134 @@
+|t:|1798249247
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1838
+|player|p2|Opponent|170|1718
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798249267
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798249295
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-crit|p1a: Kingambit
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p2a: Ninetales|Hypnosis|p1b: Farigiraf
+|-status|p1b: Farigiraf|slp|[from] move: Hypnosis
+|cant|p1b: Farigiraf|slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798249295
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798249315
+|cant|p1b: Farigiraf|slp
+|move|p2b: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|115/224 slp
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Aurora Veil|p2a: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Basculegion|Last Respects|p2a: Ninetales
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|14/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798249339
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|-curestatus|p1b: Farigiraf|slp|[msg]
+|move|p1b: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|76/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798249348
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|83/210
+|-damage|p2b: Staraptor|51/100|[from] Recoil
+|move|p2a: Regidrago|Dragon Energy|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1a: Basculegion
+|faint|p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798249349
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|turn|5
+|
+|t:|1798249351
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798249353
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Regidrago|Dragon Energy|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|win|Opponent

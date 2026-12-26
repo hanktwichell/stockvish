@@ -1,0 +1,295 @@
+|t:|1798239927
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1910
+|player|p2|Opponent|266|1891
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798239934
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798239937
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Heatran
+|-damage|p2b: Heatran|40/100
+|-status|p2b: Heatran|par
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2b: Heatran|Flash Cannon|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798239938
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1798239940
+|move|p1a: Ninetales|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|172/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798239940
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798239943
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2b: Basculegion|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|72/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|114/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798239946
+|move|p1a: Ninetales|Encore|p2b: Basculegion
+|-start|p2b: Basculegion|Encore
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|61/207
+|
+|-weather|Snowscape|[upkeep]
+|-end|p2a: Kingambit|Encore
+|upkeep
+|turn|5
+|
+|t:|1798239949
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Ninetales|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Ninetales
+|-resisted|p1a: Ninetales|1
+|-crit|p1a: Ninetales
+|-damage|p1a: Ninetales|98/150
+|move|p1b: Kingambit|Iron Head|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798239952
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|54/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Ninetales
+|-resisted|p1a: Ninetales|1
+|-damage|p1a: Ninetales|38/150
+|
+|-end|p2b: Basculegion|Encore
+|upkeep
+|turn|7
+|
+|t:|1798239954
+|move|p2b: Basculegion|Aqua Jet|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|25/207
+|move|p1b: Kingambit|Iron Head|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-end|p2a: Kingambit|Encore
+|upkeep
+|
+|t:|1798239955
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|8
+|
+|t:|1798239957
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1a: Ceruledge|[spread] 
+|-activate|p1a: Ceruledge|move: Protect
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798239959
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|40/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Ceruledge|101/150
+|faint|p1a: Kingambit
+|
+|upkeep
+|turn|10
+|
+|t:|1798239962
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798239964
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Regidrago
+|-damage|p2b: Regidrago|16/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge
+|-crit|p1b: Ceruledge
+|-damage|p1b: Ceruledge|61/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|98/150|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|12
+|
+|t:|1798239966
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798239968
+|move|p1b: Ceruledge|Protect||[still]
+|-fail|p1b: Ceruledge
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge
+|-damage|p1b: Ceruledge|71/150
+|
+|upkeep
+|turn|14
+|
+|t:|1798239970
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|46/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge
+|-damage|p1b: Ceruledge|44/150
+|
+|upkeep
+|turn|15
+|
+|t:|1798239973
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Regidrago|Dragon Energy|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|16
+|
+|t:|1798239975
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|-activate|p2b: Regidrago|move: Struggle
+|move|p2b: Regidrago|Struggle|p1b: Ceruledge
+|-damage|p1b: Ceruledge|22/150
+|-damage|p2b: Regidrago|0 fnt|[from] recoil
+|faint|p2b: Regidrago
+|move|p1b: Ceruledge|Bitter Blade|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1798239977
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|18
+|
+|t:|1798239979
+|move|p1b: Ceruledge|Bitter Blade|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1b: Ceruledge|70/150|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|win|StockvishSalamence

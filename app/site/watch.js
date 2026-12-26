@@ -371,7 +371,7 @@ const Watch = (() => {
     if (a.change === 'game' && !back) game = Math.max(0, ...entries.map(e => e.game)) + 1;
     commit(a, key, t);
   }
-  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed, story: a.story, heard: a.heard, end: a.end, sig: JSON.stringify(a.boards) });
+  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed, story: a.story, sights: a.sights, heard: a.heard, end: a.end, sig: JSON.stringify(a.boards) });
 
   function commit(a, key, t) {
     const turn = a.state.turn;
@@ -723,12 +723,47 @@ const Watch = (() => {
       if (on() && x.relearned === learned && (x.depth < 2 || x.wanted)) x.failed = true;
     }
   }
+  const pointsOn = () => localStorage.getItem('vgc.watchPoints') !== '0';
+  /**
+   * Neither sheet shows stat points, but the hits and turn orders of the match so far give them away (match-points.ts).
+   * The boards for the engine, with everyone's likely points as far as they were known when the turn began.
+   */
+  async function withPoints(e) {
+    // Until it's worked out again, what was there stays on the page.
+    const none = () => { e.points = null; return e.boards; };
+    if (!pointsOn() || e.guessed.some(Boolean)) return none();
+    const games = new Map();
+    for (const x of entries) {
+      if (x.match !== e.match || !x.sights?.length || x.game > e.game || (x.game === e.game && x.turn > e.turn)) continue;
+      // The same players can sit the other way round in another game.
+      if (!games.has(x.game)) games.set(x.game, { sights: [], flipped: !!x.state.swapped !== !!e.state.swapped });
+      games.get(x.game).sights.push(...x.sights);
+    }
+    if (!games.size) return none();
+    const [left, right] = e.boards, sets = s => s.mons.map(m => m.set), r = await api('/api/match-points', { format: S.format, mine: sets(left.mine), opp: sets(left.opp), games: [...games.values()], both: true }).catch(() => null);
+    if (!r) return none();
+    e.points = { teams: [r.mine, r.mons], facts: r.facts, games: games.size };
+    const play = (s, mons) => ({ ...s, mons: s.mons.map((m, i) => (mons[i].evs ? { ...m, set: { ...m.set, evs: mons[i].evs, spreads: mons[i].spreads } } : m)) });
+    return [left, right].map((b, k) => ({ ...b, mine: play(b.mine, e.points.teams[k]), opp: play(b.opp, e.points.teams[1 - k]) }));
+  }
+  /** Judge the game on screen again, with or without the learned points. */
+  function usePoints(on) {
+    localStorage.setItem('vgc.watchPoints', on ? '1' : '0');
+    judging++;
+    for (const e of entries) if (e.boards && e.game === current?.game) Object.assign(e, { score: null, plays: null, depth: 0, ranked: null, marks: null, markedFor: null, failed: false });
+    if (current) show(current);
+  }
+  /** The left side's chance by the engine's two answers. A side with a single play gets it without a value: then the other's view counts. */
+  function chance([left, right]) {
+    const seen = [left.value, right.value == null ? null : 1 - right.value].filter(v => v != null);
+    return seen.length ? 100 * seen.reduce((a, b) => a + b, 0) / seen.length : null;
+  }
   async function think(e, depth, on) {
     if (!e.boards) { if (e.end) Object.assign(e, scored(e.end)); draw(); return; }
     let owed = false; // a question about a play that got no answer: to be asked again
     try {
       if (!S.rustAvailable) { if (e.depth < depth) await judgeBuiltIn(e, on); return; }
-      const pos = await Promise.all(e.boards.map(board => api('/api/engine-position', { board })));
+      const pos = await Promise.all((await withPoints(e)).map(board => api('/api/engine-position', { board })));
       e.legal = pos.map(p => p.labels);
       if (!e.depth) Object.assign(e, { ranked: null, human: null, also: null }); // from the start, maybe with other sets
       while ((e.depth < depth || e.wanted) && on()) {
@@ -740,12 +775,12 @@ const Watch = (() => {
         e.also = wanted; e.alsoOf = told;
         e.wanted = false;
         owed = wanted.some(w => w.length);
-        const r = await Promise.all(pos.map((p, i) => askRust({ op: 'best', id: Date.now() + i, log: p.log, request: p.request, sheets: p.sheets, teams: p.teams, ms, top: 300, ...(wanted[i].length ? { plays: wanted[i] } : {}) }, SLOTS[i])));
+        const r = await Promise.all(pos.map((p, i) => askRust({ op: 'best', id: Date.now() + i, log: p.log, request: p.request, sheets: p.sheets, teams: p.teams, spreads: p.spreads, ms, top: 300, ...(wanted[i].length ? { plays: wanted[i] } : {}) }, SLOTS[i])));
         if (!on()) return;
         const bad = r.find(x => x.error);
         if (bad) throw new Error(bad.error);
         if (!again) {
-          e.score = 50 * (r[0].value + 1 - r[1].value);
+          e.score = chance(r) ?? entries.findLast(x => x.game === e.game && x.turn < e.turn && x.score != null)?.score ?? 50;
           e.plays = r.map((x, i) => pos[i].labels[canonicalChoice(x.choice)] || pos[i].labels[canonicalChoice(x.choice, false)] || null);
           e.depth++;
         }
@@ -816,8 +851,9 @@ const Watch = (() => {
     draw();
   }
   async function judgeBuiltIn(e, on) {
+    const [board] = await withPoints(e);
     if (!on()) return;
-    const { id } = await api('/api/jobs/move', { board: e.boards[0], quality: 'fast' });
+    const { id } = await api('/api/jobs/move', { board, quality: 'fast' });
     for (;;) {
       await new Promise(r => setTimeout(r, 400));
       if (!on()) { await api(`/api/jobs/${id}/cancel`, {}); return; }
@@ -849,7 +885,7 @@ const Watch = (() => {
     const turn = e && (over ? (e.end?.won == null ? 'Game over' : `${sideName(e.end.won)} won`) : `Turn ${e.turn}`);
     status(!e ? (src?.kind === 'youtube' && !src.video ? 'Not started' : 'Waiting for a battle') : has || over ? turn : `${turn}, thinking`);
     $('#watch-board').disabled = !e?.boards; $('#watch-correct').disabled = !e?.shown || !!e.closing;
-    sides(e); result(); graph(); recap();
+    sides(e); result(); graph(); recap(); points(e);
     if (e) note(`An estimate by ${S.rustAvailable ? DRAGONITE : 'the built-in search'}. It knows what the video shows${e.guessed.some(Boolean) ? `, and guesses the ${e.guessed.every(Boolean) ? 'sets of both teams' : `${SIDES[e.guessed.indexOf(true)]} side’s sets`}` : ''}. Stat changes, used-up items and the like come from what the game writes, so what the video doesn’t show is missing.${e.state.fromStart ? '' : ' Turns count from when you joined.'}`);
   }
 
@@ -965,6 +1001,20 @@ const Watch = (() => {
     for (const b of $$('[data-fill]', box)) b.onclick = () => { const e = list[Number(b.dataset.fill)]; if (e !== current) go(e); openFix(e, true); };
   }
 
+  /** What the match so far says about both teams' stat points. */
+  let shownPoints = '';
+  function points(e) {
+    const box = $('#watch-points'), p = e?.points, can = !!e?.boards && !e.guessed.some(Boolean), on = pointsOn(), what = JSON.stringify([can, on, p]);
+    if (what === shownPoints || (can && on && e.score == null)) return;
+    shownPoints = what;
+    box.classList.toggle('hidden', !can || (on && !p?.facts));
+    $('summary', box).textContent = `Stat points${!p ? '' : p.facts === 1 ? ' from one hit or turn order' : ` from ${p.facts} hits and turn orders`}`;
+    $('div', box).innerHTML = p ? `<p class="small">Team sheets don’t show stat points, but damage and who moves first give them away.${p.games > 1 ? ` This counts ${p.games} games of the match.` : ''}</p>
+      ${p.teams.map((team, side) => `<h4><span class="watch-dot ${SIDES[side]}">${sideName(side)}</span></h4><div class="table-wrap">${Points.rows(team)}</div>`).join('')}
+      ${p.teams.flat().some(m => m.learned.length) ? '<p class="muted small">Stats are at level 50. In test matches with known points, these ranges held the real number about 6 times in 7 (HP 3 in 4).</p>' : ''}` : '';
+    $('input', box).checked = on;
+  }
+
   /** This turn on the Battle Assistant's board, the left side as "you". */
   function toBoard() {
     const e = current;
@@ -984,6 +1034,7 @@ const Watch = (() => {
     $('#watch-board').addEventListener('click', toBoard);
     $('#watch-correct').addEventListener('click', () => openFix(current));
     $('#watch-over').addEventListener('click', () => { asking = current?.game ?? null; result(); $('#watch-result [data-won]')?.focus({ preventScroll: true }); });
+    $('#watch-points input').addEventListener('change', e => usePoints(e.target.checked));
     $('#watch-reset').addEventListener('click', () => { sheetDone = ''; startOver(); });
     $('#format').addEventListener('change', () => { if (src) { startOver(); if (!fmt().champions) say('Watching works for Pokémon Champions. Choose one of its regulations at the top.', true); else say(''); } });
     const typed = debounce(changed, 600);
@@ -992,5 +1043,5 @@ const Watch = (() => {
       Picture.addBox(which, { areas: at(side), paste: () => at(side).value, noteAt: () => $(`#watch-${which}-read`), titles: `${which === 'left' ? 'Left' : 'Right'} side’s team from a picture`, use: paste => { fill(side, paste, ''); auto[side] = null; changed(); } });
     });
   }
-  return { init };
+  return { init, chance };
 })();
