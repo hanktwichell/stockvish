@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T16:36:33.805Z",
+ "updated": "2026-12-26T16:37:43.407Z",
  "versions": [
   {
    "version": "1.0",
@@ -1236,6 +1236,45 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734720008",
+   "date": "2026-12-26T16:35:34.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "metagross-0.2",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2022,
+   "ratingAfter": 2032,
+   "oppRating": 1824,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Kingambit",
+    "Ninetales-Alola"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Whimsicott",
+    "Staraptor",
+    "Incineroar",
+    "Gholdengo",
+    "Raichu"
+   ],
+   "oppBrought": [
+    "Gholdengo",
+    "Raichu",
+    "Whimsicott",
+    "Regidrago"
+   ],
+   "archetype": "Mega Raichu Y / Mega Staraptor / Gholdengo / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734720008",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734720008.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734720008.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734718877",
    "date": "2026-12-26T16:32:15.000Z",
