@@ -6,7 +6,7 @@
 import assert from 'node:assert/strict';
 import { Battle, STATS, toID, type PokemonSet, type StatsTable } from '../src/ps.ts';
 import { exportTeam, makeRng, parseSpread, SetFactory } from '../src/data/sets.ts';
-import { MatchEvidence, usualSpreads, type Sight } from '../src/engine/spread-evidence.ts';
+import { about, likeOf, MatchEvidence, usualSpreads, type Sight } from '../src/engine/spread-evidence.ts';
 import { fewSpreads } from '../src/engine/match-points.ts';
 import { watch, type WatchAnswer, type WatchAsk } from '../src/engine/watch.ts';
 import { linesOf } from './battle-lines.ts';
@@ -66,7 +66,7 @@ function game(teams: PokemonSet[][], flipped: boolean, missed: number): Sight[][
       if (hit?.kind === 'hit' && !mended) { mended++; mend(ask, last, hit); }
       assert.deepEqual(last.unknown, []);
       if (last.sights) out.push(last.sights);
-      if (process.env.SHOW && last.sights) console.log(turn, last.sights.map(s => s.kind === 'hit' ? `${s.user.species} ${s.move} ${s.target.species} ${s.left}` : `${s.first.species}<${s.second.species}`).join(' | '));
+      if (process.env.SHOW && last.sights) console.log(turn, last.sights.map(s => s.kind === 'hit' ? `${s.user.species} ${s.move} ${s.target.species} ${s.left}` : s.kind === 'double' ? `${s.hits.map(h => `${h.user.species} ${h.move}`).join(' + ')} ${s.target.species} ${s.left}` : `${s.first.species}<${s.second.species}`).join(' | '));
     }
     for (const s of b.sides) if (!s.isChoiceDone()) { let ok = false; for (let k = 0; k < 40 && !ok; k++) ok = s.choose(random(s.activeRequest)); if (!ok) s.autoChoose(); }
     b.commitChoices();
@@ -75,7 +75,7 @@ function game(teams: PokemonSet[][], flipped: boolean, missed: number): Sight[][
 }
 
 const far = (a: StatsTable, b: StatsTable) => STATS.reduce((t, k) => t + Math.abs(a[k] - b[k]), 0);
-let hits = 0, orders = 0, turns = 0, wrong = 0, rough = 0, misled = 0; const off = { usual: 0, now: 0, rough: 0 }, why: Record<string, number> = {};
+let hits = 0, doubles = 0, orders = 0, turns = 0, wrong = 0, rough = 0, misled = 0; const off = { usual: 0, now: 0, rough: 0 }, why: Record<string, number> = {};
 const GAMES = 3, MATCHES = Number(process.env.MATCHES || 8);
 for (let m = 0; m < MATCHES; m++) {
   const at = sheets.map(t => t.map(() => { let r = rng(); return Math.max(0, SHARES.findIndex(p => (r -= p) <= 0)); }));
@@ -89,18 +89,18 @@ for (let m = 0; m < MATCHES; m++) {
       if (!missed) for (const w of exact.told) if (w) why[w] = (why[w] || 0) + 1;
       for (const f of exact.facts) {
         const place = (k: number) => { const c = exact.mons[k]; return at[flipped ? 1 - c.side : c.side][c.index]; };
-        const p = f.like[place(f.a) * exact.mons[f.b].spreads.length + place(f.b)];
-        if (!(p > 1e-3)) { if (missed) misled++; else wrong++; if (process.env.SHOW) console.log(`WRONG match ${m} game ${f.game} turn ${f.turn}: ${f.text}`); }
-        if (missed) rough++; else if (f.kind === 'hit') hits++; else orders++;
+        const p = likeOf(f, about(f).map(place), exact.mons[f.b].spreads.length);
+        if (!(p > (f.trio ? 1e-5 : 1e-3))) { if (missed) misled++; else wrong++; if (process.env.SHOW) console.log(`WRONG match ${m} game ${f.game} turn ${f.turn}: ${f.text}`); }
+        if (missed) rough++; else if (f.trio) doubles++; else if (f.kind === 'hit') hits++; else orders++;
       }
     }
     const seen = new MatchEvidence(sights, own, factory).seen();
     own.forEach((t, s) => t.forEach((x, i) => { const truth = teams[flipped ? 1 - s : s][i].evs; if (missed) off.rough += far(fewSpreads(seen[s][i].spreads, 1)[0].evs, truth); else { off.now += far(fewSpreads(seen[s][i].spreads, 1)[0].evs, truth); off.usual += far(fewSpreads(usualSpreads(x, factory), 1)[0].evs, truth); } }));
   }
 }
-console.log(`Watched hits: ${hits} hits and ${orders} orders from ${turns} turns of ${MATCHES} matches, ${wrong} impossible; with 1 line in 12 unread ${rough} facts, ${misled} impossible. Points off the real ones per Pokémon: ${[off.usual, off.now, off.rough].map(x => (x / MATCHES / 12).toFixed(1)).join(', ')} (before, after three games, with lines unread).`, why);
+console.log(`Watched hits: ${hits} hits, ${doubles} pairs of hits and ${orders} orders from ${turns} turns of ${MATCHES} matches, ${wrong} impossible; with 1 line in 12 unread ${rough} facts, ${misled} impossible. Points off the real ones per Pokémon: ${[off.usual, off.now, off.rough].map(x => (x / MATCHES / 12).toFixed(1)).join(', ')} (before, after three games, with lines unread).`, why);
 assert.equal(wrong, 0);
 assert.ok(misled <= rough * 0.01, 'unread lines mislead');
 assert.ok(mended && turnsRight > 100);
-assert.ok(hits > turns * 0.4 && orders > turns, 'too few facts');
+assert.ok(hits > turns * 0.4 && doubles > turns * 0.05 && orders > turns, 'too few facts');
 assert.ok(off.now < off.usual * 0.7 && off.rough < off.usual * 0.8, 'the points come nearer');

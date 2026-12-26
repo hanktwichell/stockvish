@@ -1,0 +1,172 @@
+|t:|1798280344
+|gametype|doubles
+|player|p1|StockvishMetagross|265|2042
+|player|p2|Opponent|102|1881
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798280364
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|turn|1
+|
+|t:|1798280386
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|105/207
+|-damage|p2a: Basculegion|82/100|[from] Recoil
+|move|p2b: Floette|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Glimmora|Sludge Bomb|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|28/100
+|
+|upkeep
+|
+|t:|1798280387
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Floette|atk|1
+|turn|2
+|
+|t:|1798280402
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1a: Glimmora|Sludge Bomb|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798280416
+|move|p2a: Raichu|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|176/189
+|cant|p1b: Staraptor|flinch
+|move|p1a: Glimmora|Sludge Bomb|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-crit|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|upkeep
+|
+|t:|1798280416
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-boost|p1b: Staraptor|atk|1
+|turn|4
+|
+|t:|1798280420
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Incineroar|Fake Out|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2b: Incineroar|87/100|[from] Spiky Shield|[of] p1a: Glimmora
+|move|p2a: Raichu|Zap Cannon|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798280424
+|switch|p2b: Basculegion|Basculegion, L50, M|82/100
+|move|p1b: Staraptor|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Raichu
+|move|p1a: Glimmora|Power Gem|p2b: Basculegion
+|-damage|p2b: Basculegion|30/100
+|
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798280425
+|switch|p2a: Incineroar|Incineroar, L50, M|87/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-boost|p1b: Staraptor|atk|1
+|turn|6
+|
+|t:|1798280427
+|move|p2a: Incineroar|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|164/189
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|58/189
+|cant|p1b: Staraptor|flinch
+|move|p1a: Glimmora|Earth Power|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|7
+|
+|t:|1798280429
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Glimmora|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|40/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|64/100|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Flare Blitz|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798280431
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1a: Glimmora|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|13/100
+|-unboost|p2a: Incineroar|spd|1
+|move|p2a: Incineroar|Flare Blitz|p1b: Ceruledge
+|-start|p1b: Ceruledge|ability: Flash Fire
+|
+|upkeep
+|turn|9
+|
+|t:|1798280433
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Glimmora|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|StockvishMetagross

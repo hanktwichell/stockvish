@@ -1,0 +1,153 @@
+|t:|1798260825
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1826
+|player|p2|Opponent|169|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Kingambit, L50, M, shiny|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798260832
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|turn|1
+|
+|t:|1798260836
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Raichu|Fake Out|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798260838
+|move|p2a: Incineroar|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|105/137
+|cant|p1a: Raichu|flinch
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|move|p1b: Arcanine|Flare Blitz|p2b: Floette
+|-damage|p2b: Floette|59/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798260841
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Floette|84/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1a: Raichu|Zap Cannon|p2a: Sinistcha
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|62/100
+|-status|p2a: Sinistcha|par
+|move|p2b: Floette|Dazzling Gleam|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Arcanine|124/202
+|faint|p1a: Raichu
+|move|p1b: Arcanine|Head Smash|p2a: Sinistcha|[miss]
+|-miss|p1b: Arcanine|p2a: Sinistcha
+|
+|upkeep
+|
+|t:|1798260843
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|turn|4
+|
+|t:|1798260844
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Floette|Dazzling Gleam|p1a: Annihilape|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|upkeep
+|
+|t:|1798260846
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798260848
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|move|p1b: Arcanine|Protect||[still]
+|-fail|p1b: Arcanine
+|move|p2b: Floette|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|36/204
+|move|p1a: Rillaboom|Wood Hammer|p2b: Floette
+|-damage|p2b: Floette|25/100
+|-damage|p1a: Rillaboom|5/204|[from] Recoil
+|
+|-heal|p2b: Floette|31/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|136/202|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|17/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798260849
+|move|p2a: Incineroar|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Floette|Moonblast|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|21/202
+|-unboost|p1b: Arcanine|spa|1
+|move|p1b: Arcanine|Head Smash|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|36/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|61/100|[from] item: Sitrus Berry
+|
+|-heal|p2b: Floette|37/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|33/202|[from] Grassy Terrain
+|-heal|p2a: Incineroar|67/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798260851
+|move|p2b: Floette|Moonblast|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-crit|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|Opponent

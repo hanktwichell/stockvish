@@ -1,0 +1,215 @@
+|t:|1798276536
+|gametype|doubles
+|player|p1|Opponent|102|1782
+|player|p2|Stockvishy|266|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Kommo-o, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798276556
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|167/167
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1798276578
+|switch|p1b: Kommo-o|Kommo-o, L50, F|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Gengar|Gengar-Mega, L50, F
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2a: Raichu|Fake Out|p1b: Kommo-o
+|-damage|p1b: Kommo-o|91/100
+|move|p1a: Gengar|Perish Song|p1a: Gengar
+|-start|p1a: Gengar|perish3|[silent]
+|-immune|p1b: Kommo-o|[from] ability: Soundproof
+|-start|p2a: Raichu|perish3|[silent]
+|-start|p2b: Incineroar|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p2b: Incineroar|Throat Chop|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|
+|-heal|p1b: Kommo-o|98/100|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|100/100|[from] item: Leftovers
+|-start|p2a: Raichu|perish3
+|-start|p2b: Incineroar|perish3
+|upkeep
+|
+|t:|1798276578
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|2
+|
+|t:|1798276589
+|move|p1a: Rillaboom|Fake Out|p2b: Incineroar
+|-damage|p2b: Incineroar|174/202
+|move|p2a: Raichu|Zap Cannon|p1b: Kommo-o
+|-resisted|p1b: Kommo-o|1
+|-damage|p1b: Kommo-o|63/100
+|-status|p1b: Kommo-o|par
+|cant|p2b: Incineroar|flinch
+|move|p1b: Kommo-o|Clangorous Soul|p1b: Kommo-o
+|-boost|p1b: Kommo-o|atk|1
+|-boost|p1b: Kommo-o|def|1
+|-boost|p1b: Kommo-o|spa|1
+|-boost|p1b: Kommo-o|spd|1
+|-boost|p1b: Kommo-o|spe|1
+|-damage|p1b: Kommo-o|31/100 par
+|
+|-heal|p1b: Kommo-o|37/100 par|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|43/100 par|[from] item: Leftovers
+|-heal|p2b: Incineroar|186/202|[from] Grassy Terrain
+|-start|p2a: Raichu|perish2
+|-start|p2b: Incineroar|perish2
+|upkeep
+|turn|3
+|
+|t:|1798276605
+|move|p2a: Raichu|Zap Cannon|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|78/100
+|-status|p1a: Rillaboom|par
+|move|p1b: Kommo-o|Aura Sphere|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|46/202
+|move|p2b: Incineroar|Flare Blitz|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Incineroar|0 fnt|[from] Recoil
+|faint|p2b: Incineroar
+|
+|-heal|p1b: Kommo-o|50/100y par|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|56/100 par|[from] item: Leftovers
+|-start|p2a: Raichu|perish1
+|upkeep
+|
+|t:|1798276607
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798276610
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Kommo-o
+|-activate|p1b: Kommo-o|move: Protect
+|
+|-heal|p1b: Kommo-o|62/100 par|[from] Grassy Terrain
+|-heal|p1b: Kommo-o|68/100 par|[from] item: Leftovers
+|-start|p2a: Raichu|perish0
+|faint|p2a: Raichu
+|upkeep
+|
+|t:|1798276610
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798276614
+|move|p2a: Sneasler|Close Combat|p1b: Kommo-o
+|-damage|p1b: Kommo-o|25/100 par
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Basculegion|Last Respects|p1b: Kommo-o
+|-damage|p1b: Kommo-o|0 fnt
+|faint|p1b: Kommo-o
+|move|p1a: Primarina|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|99/195
+|
+|-heal|p2b: Basculegion|111/195|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798276616
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Sneasler|Gunk Shot|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798276618
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798276620
+|move|p2a: Sneasler|Close Combat|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|77/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|16/100
+|move|p1a: Primarina|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|15/195
+|
+|upkeep
+|turn|9
+|
+|t:|1798276622
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798276624
+|move|p1a: Primarina|Protect||[still]
+|-fail|p1a: Primarina
+|move|p2a: Sneasler|Rock Tomb|p1a: Primarina
+|-damage|p1a: Primarina|1/100
+|-unboost|p1a: Primarina|spe|1
+|move|p2b: Basculegion|Liquidation|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|Stockvishy

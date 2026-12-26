@@ -1,0 +1,169 @@
+|t:|1798267068
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1824
+|player|p2|Opponent|102|1753
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798267075
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798267100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Raichu|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1a: Raichu
+|move|p2b: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Kingambit|108/207
+|faint|p1a: Raichu
+|move|p1b: Kingambit|Brick Break|p2a: Farigiraf
+|-damage|p2a: Farigiraf|65/100
+|-damage|p1b: Kingambit|88/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798267101
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|2
+|
+|t:|1798267118
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Salamence|Draco Meteor|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|80/100
+|-unboost|p1a: Salamence|spa|2
+|
+|-heal|p2b: Heatran|86/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|71/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798267145
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|56/100
+|-damage|p2b: Staraptor|73/100
+|move|p1b: Rillaboom|High Horsepower|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p2a: Farigiraf|Psychic|p1a: Salamence
+|-damage|p1a: Salamence|109/172
+|-unboost|p1a: Salamence|spd|1
+|
+|-heal|p2a: Farigiraf|62/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798267158
+|switch|p1b: Kingambit|Kingambit, L50, F|88/207
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Farigiraf|49/100
+|-damage|p2b: Staraptor|34/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|74/100|[from] item: Sitrus Berry
+|move|p2b: Staraptor|Close Combat|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|70/172
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Farigiraf|Psychic|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-heal|p2a: Farigiraf|80/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|100/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798267158
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|turn|5
+|
+|t:|1798267162
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|96/204
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Rillaboom|High Horsepower|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|17/100
+|-damage|p1b: Kingambit|80/207|[from] item: Life Orb
+|
+|-heal|p1a: Rillaboom|108/204|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|86/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|92/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798267166
+|switch|p2a: Heatran|Heatran, L50, M|86/100
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|-heal|p2a: Heatran|92/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|104/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798267166
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798267168
+|move|p1b: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|37/100
+|-damage|p1b: Kingambit|84/207|[from] item: Life Orb
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent

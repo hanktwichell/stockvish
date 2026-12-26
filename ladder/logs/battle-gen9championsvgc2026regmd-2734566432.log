@@ -1,0 +1,158 @@
+|t:|1798266047
+|gametype|doubles
+|player|p1|Opponent|101|1824
+|player|p2|Stockvishy|266|1718
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798266055
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798266060
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2b: Raichu|Zap Cannon|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|47/100
+|-status|p1a: Kangaskhan|par
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|2/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|27/100|[from] item: Sitrus Berry
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Kangaskhan|Hammer Arm|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Kangaskhan|spe|1
+|faint|p2a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798266063
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798266068
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Kangaskhan|atk|1
+|-unboost|p1b: Torkoal|atk|1
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798266072
+|switch|p1a: Farigiraf|Farigiraf, L50, F|27/100
+|move|p2a: Incineroar|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2a: Incineroar
+|move|p1b: Torkoal|Eruption|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|135/202
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798266073
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798266075
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Torkoal|Eruption|p2b: Basculegion|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|70/202
+|move|p2a: Incineroar|Snarl|p1b: Torkoal|[spread] p1a,p1b
+|-resisted|p1a: Sylveon|1
+|-damage|p1a: Sylveon|95/100
+|-damage|p1b: Torkoal|84/100
+|-unboost|p1a: Sylveon|spa|1
+|-unboost|p1b: Torkoal|spa|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798266078
+|move|p2b: Basculegion|Aqua Jet|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|64/100
+|move|p1b: Torkoal|Eruption|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Incineroar|42/202
+|-damage|p2b: Basculegion|146/195
+|move|p1a: Sylveon|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Incineroar|5/202
+|-damage|p2b: Basculegion|88/195
+|move|p2a: Incineroar|Throat Chop|p1b: Torkoal
+|-damage|p1b: Torkoal|33/100
+|-start|p1b: Torkoal|Throat Chop|[silent]
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798266081
+|switch|p1b: Farigiraf|Farigiraf, L50, F|27/100
+|move|p1a: Sylveon|Quick Attack|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p2b: Basculegion|Last Respects|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|-weather|none
+|upkeep
+|
+|t:|1798266082
+|switch|p1a: Kangaskhan|Kangaskhan-Mega, L50, F|47/100 par
+|turn|7
+|
+|t:|1798266084
+|move|p1a: Kangaskhan|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

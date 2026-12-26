@@ -1,0 +1,129 @@
+|t:|1798276325
+|gametype|doubles
+|player|p1|StockvishMetagross|265|2038
+|player|p2|Opponent|102|1865
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798276333
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798276353
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p2a: Gholdengo|Shadow Ball|p1a: Raichu
+|-damage|p1a: Raichu|44/137
+|-unboost|p1a: Raichu|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798276369
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798276384
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|31/100
+|move|p1a: Raichu|Zap Cannon|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|36/100
+|-status|p2a: Whimsicott|par
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798276384
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|turn|4
+|
+|t:|1798276390
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-resisted|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Ninetales|Blizzard|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Whimsicott
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798276391
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|5
+|
+|t:|1798276393
+|move|p2a: Regidrago|Earth Power|p1a: Staraptor
+|-immune|p1a: Staraptor
+|move|p2b: Gholdengo|Make It Rain|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1b: Ninetales|2
+|-damage|p1a: Staraptor|47/189
+|-damage|p1b: Ninetales|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Ninetales
+|move|p1a: Staraptor|Brave Bird|p2a: Regidrago
+|-damage|p2a: Regidrago|44/100
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|
+|win|Opponent

@@ -58,5 +58,21 @@ The lists choose their own preview, without knowing our lead. Within a round, ev
 | Salamence + Rillaboom | Annihilape + Kingambit | 62.1 ± 3.1 |
 
 - **The first pass's favorite four did not hold up.** Its two openings came last here, though no gap is larger than its error (4.9 ± 4.7 at most, compared list by list).
-- **There is no best opening against everyone.** Choose for the opponent. The engine does, and it most often brings Raichu and Arcanine-Hisui, the two that the first pass wanted left home.
+- **No opening stands out against everyone.** The engine's own choice came first here but not in the next test, so this is no reason to prefer it.
 - A fixed opening is worth preparing only for a known matchup, like the one above.
+
+## A guide that picks the opening for each opponent (Dec 26): no gain
+
+**The idea.** The games above also show which of our Pokémon do well against which of theirs. A ridge regression on who comes and who leads, times the opponent's Pokémon (19 seen on five or more lists), within each list. Fitted to the first pass, its matchup part predicted the 1,320 full-strength games on the 44 other lists better than chance (z = 3.2 to 3.7 by list; shuffled opponents did as well in 0 to 0.5% of 200 tries).
+
+**The test.** The guide was then fitted to both sets of games and its pick fixed (`salamence-guide-picks.tsv`) for 48 lists in neither set, `meta/tour-field-3`, before any game was played there. Full strength, 12 games per opening and list (`salamence-guide-test.tsv`):
+
+| Opening | Games | Win rate (± by list) |
+|---|---|---|
+| **Default: Salamence + Rillaboom, then Arcanine-Hisui + Kingambit** | 576 | **63.9 ± 3.3** |
+| The guide's pick for the list | 576 | 62.2 ± 3.6 |
+| *the engine's own choice* | 576 | 58.9 ± 2.7 |
+
+- **The guide is not better than the default** (−1.7 ± 4.5; ahead on 22 lists, behind on 22). It had expected to gain 17 points, which is what the best of 90 noisy guesses looks like. Don't use it.
+- **The engine's own choice isn't better either.** It was 2.3 ± 4.8 ahead of the default on the 44 lists before and is 5.0 ± 4.1 behind here: 1.9 ± 3.1 behind over both.
+- **So the default stays**, except in matchups tested on their own, such as Regidrago + Charizard above.

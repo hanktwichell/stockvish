@@ -48,6 +48,7 @@ function compare(battle, tracker, sideId) {
       }
       eq(`${who} fakeoutused`, m.moveActions > 0, p.activeMoveActions > 0);
       if (m.slot !== null) eq(`${who} lastmove`, m.lastMove, p.lastMove ? p.lastMove.id : '');
+      eq(`${who} moves used`, [...m.movesUsed].sort().join(), p.moveSlots.filter(x => x.used).map(x => x.id).sort().join());
       const stall = p.volatiles.stall;
       // Unburden is on (the engine doubles its Speed for `itemlost`)
       if (toID(p.ability) === 'unburden' && !p.item) {

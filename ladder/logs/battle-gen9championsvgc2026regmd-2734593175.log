@@ -1,0 +1,171 @@
+|t:|1798273116
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2354
+|player|p2|Opponent|170|2208
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Charizard, L50, M|
+|teampreview|4
+|
+|t:|1798273125
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|1
+|
+|t:|1798273129
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|47/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Regidrago|83/277
+|-damage|p1b: Kingambit|170/207
+|move|p1a: Regidrago|Dragon Energy|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Charizard|79/100
+|faint|p2a: Regidrago
+|move|p2b: Charizard|Weather Ball|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798273132
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|2
+|
+|t:|1798273134
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Charizard|Heat Wave|p1b: Ninetales|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|148/195
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798273136
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|83/277
+|move|p2a: Whimsicott|Encore||[still]
+|-fail|p2a: Whimsicott
+|move|p1a: Basculegion|Liquidation|p2b: Garchomp
+|-damage|p2b: Garchomp|46/100
+|-damage|p1a: Basculegion|124/195|[from] ability: Rough Skin|[of] p2b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798273139
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Garchomp|Earthquake|p1a: Basculegion|[spread] p2a,p1b
+|-activate|p1a: Basculegion|move: Protect
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|82/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Whimsicott|Moonblast|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798273139
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|149/149
+|turn|5
+|
+|t:|1798273141
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p2b: Garchomp|Earthquake|p1b: Ninetales|[spread] p1a,p1b
+|-activate|p2a: Whimsicott|move: Protect
+|-damage|p1a: Basculegion|28/195
+|-damage|p1b: Ninetales|89/149
+|move|p1b: Ninetales|Blizzard|p2b: Garchomp|[spread] p2b
+|-activate|p2a: Whimsicott|move: Protect
+|-supereffective|p2b: Garchomp|2
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798273142
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, M|79/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|turn|6
+|
+|t:|1798273144
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Charizard|Heat Wave|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798273146
+|move|p2a: Whimsicott|Encore|p1b: Ninetales
+|-start|p1b: Ninetales|Encore
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2b: Charizard|Weather Ball|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798273147
+|move|p1b: Ninetales|Protect||[still]
+|-fail|p1b: Ninetales
+|move|p2b: Charizard|Weather Ball|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Opponent
