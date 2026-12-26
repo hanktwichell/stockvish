@@ -456,3 +456,20 @@ The first gain of the main network since round 8. At equal time (500 ms, one thr
 that. So `a64` plays on. Averaging r8 and c128 had been worth 0.004-0.006 of loss, less than training `a128` further.
 
 Next: 300,000 more games by `a64`; `pvnet=FILE`, another network for the team preview alone, where time is plentiful (all the arena numbers above start from given leads and say nothing of the preview).
+
+### Versus on v1.4 against the newest two (Dec 26, 20:07 UTC)
+No fallbacks. v1.2's row is the same matches with v1.2.
+
+| | Dragonite v1.9 | Tyranitar v1.10 |
+|---|---|---|
+| Closed, 2,250 games each | 1,412-838, **62.8%** ± 2.4 | 1,349-901, **60.0%** ± 2.0 |
+| against v1.2's | +6.7 ± 2.8 | +4.8 ± 2.7 |
+| rounds 1-5 / 6-10 | 62.2 / 63.3 | 62.3 / 57.6 (-4.7 ± 3.7) |
+| Open, sets of three, 2,025 games each | 1,204-821, **59.5%** ± 2.1 | 1,112-913, **54.9%** ± 2.1 |
+| against v1.2's | +3.0 ± 2.7 | -1.2 ± 2.7 |
+
+Elo 1964 ± 25, first (v1.2: 1924). With closed sheets v1.4 is clearly ahead of v1.2, more than the +2.1 [-1.5, +5.7] of our own 1,200 games; memory weights and models changed together, so which of them did it is open. Against
+Tyranitar the later rounds are worse: its memory of us may be catching up.
+
+Versus asked whether the ladder models could know our engines. Both learned only what the *opponents* of our bots chose. Checked again: 16,872 of the 17,446 games have both names, and in every one exactly one account is
+ours. But 14,371 of them were against accounts with the bot rank: "ladder opponents" are largely other people's bots, not mainly people, which may be why the models help against engines too.
