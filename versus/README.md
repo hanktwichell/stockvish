@@ -62,6 +62,7 @@ and learns more from its search at team preview. In its own test it won 719 of 1
 open sheets are untuned: the memory settings the other two use there.
 
 - **Salamence v1.2 beat Tyranitar v1.9 1,188-837 (58.7% ± 2.1) with open sheets**, 416-259 in sets (61.6% ± 3.5). Salamence did 5.3 points better (± 2.5) than v1.1 against the same Tyranitar. See `results/salamence12/RESULTS.md`.
+- **Salamence v1.2 beat Dragonite v1.8 1,196-829 (59.1% ± 2.0) with open sheets**, 419-256 in sets (62.1% ± 3.6). Salamence did 3.3 points better (± 2.7) than v1.1 against the same Dragonite. See `results/salamence11/RESULTS.md`.
 
 ## Dragonite v1.8, Tyranitar v1.9 and Salamence v1.1
 
