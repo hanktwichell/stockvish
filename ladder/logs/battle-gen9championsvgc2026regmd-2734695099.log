@@ -1,0 +1,147 @@
+|t:|1798298386
+|gametype|doubles
+|player|p1|Stockvishy|266|1785
+|player|p2|Opponent|169|1709
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798298418
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|160/160
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1798298428
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|37/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Delphox|Psyshock|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Delphox|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Delphox|117/160
+|-damage|p1b: Kingambit|158/207
+|
+|upkeep
+|turn|2
+|
+|t:|1798298439
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Delphox|Heat Wave|p2a: Regidrago|[spread] p2b
+|-miss|p1a: Delphox|p2a: Regidrago
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|24/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Delphox|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Delphox|71/160
+|-damage|p1b: Kingambit|131/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798298449
+|switch|p1b: Farigiraf|Farigiraf, L50, M|226/226
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2b: Kingambit
+|move|p1a: Delphox|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Regidrago|15/100
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Regidrago|Dragon Energy|p1a: Delphox|[spread] p1a,p1b
+|-damage|p1a: Delphox|55/160
+|-damage|p1b: Farigiraf|201/226
+|
+|upkeep
+|
+|t:|1798298450
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1798298460
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Delphox|Heat Wave|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-resisted|p2b: Charizard|1
+|-crit|p2b: Charizard
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Charizard|56/100
+|faint|p2a: Regidrago
+|move|p2b: Charizard|Heat Wave|p1a: Delphox|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|6/160
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798298460
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798298471
+|move|p1a: Delphox|Heat Wave|p2b: Charizard|[spread] p2a
+|-miss|p1a: Delphox|p2b: Charizard
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|15/100
+|move|p2b: Charizard|Weather Ball|p1a: Delphox
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|45/226
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|101/226|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|move|p1b: Farigiraf|Psychic|p2b: Charizard
+|-damage|p2b: Charizard|24/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Farigiraf|115/226|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798298473
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798298483
+|switch|p1b: Kingambit|Kingambit, L50, M|131/207
+|move|p1a: Sneasler|Poison Jab|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|win|Stockvishy
