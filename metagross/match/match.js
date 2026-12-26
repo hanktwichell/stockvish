@@ -16,7 +16,8 @@ const {runBattle} = at(E.REF || E.A, 'battle.js'), {loadTeams} = at(E.A, 'lib/te
 const K = [E.A_KEY, E.B_KEY], teams = loadTeams(E.TEAMS), PAIRS = +E.PAIRS, SEED = E.SEED || '1', BLOCK = +(E.BLOCK || 50);
 fs.mkdirSync(path.join(E.OUT, 'mem'), {recursive: true});
 // Ceiling tests: MG_CHEAT tells player A what it couldn't know, read off the referee's battle. "sp": their stat points and natures;
-// "backs": which two they kept in the back. (Their items, moves and abilities: give A an `ots` spec.)
+// "backs": which two they kept in the back. (Their items, moves and abilities together: give A an `ots` spec; one of them alone:
+// "items", "moves", "abil" in a comma list.) THINK=1 keeps each engine's own win chance per decision in the game's row.
 if (E.MG_CHEAT) {
   const S = at(E.A, 'state.js'), build = S.StateBuilder.prototype.build, id = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   S.StateBuilder.prototype.build = function (req, inf) {
@@ -26,6 +27,14 @@ if (E.MG_CHEAT) {
     if (E.MG_CHEAT.includes('sp')) for (const p of foe.pokemon) {
       const set = truth.find(t => base(t.species) === p.baseSpecies); if (!set) continue;
       p.nature = id(set.nature || 'serious'); p.sp = Object.fromEntries(['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => [k, (set.evs && set.evs[k]) || 0]));
+    }
+    // their items, their moves or their abilities alone (cts spec; what an ots spec gives together), to price each unknown apart
+    const part3 = ['items', 'moves', 'abil'].filter(k => E.MG_CHEAT.split(',').includes(k));
+    if (part3.length) for (const p of foe.pokemon) {
+      const set = truth.find(t => base(t.species) === p.baseSpecies); if (!set) continue;
+      if (part3.includes('items') && p.item === '?') p.item = id(set.item);
+      if (part3.includes('abil') && !p.ability) p.ability = id(set.ability);
+      if (part3.includes('moves')) for (const m of (set.moves || []).map(id)) if (!p.moves.includes(m)) p.moves.push(m);
     }
     if (E.MG_CHEAT.includes('backs') && !req.teamPreview && foe.pokemon.length > 4) {
       const four = c.battle.sides[c.side === 'p1' ? 1 : 0].pokemon.map(p => base(p.set.species));
@@ -68,6 +77,7 @@ fs.writeFileSync(file, lines.filter(r => done.has(r.pair)).map(r => JSON.stringi
       rows.push({pair, g, teams: [teams[ta].name, teams[tb].name], p1: K[sides[0]], winner: w, turns: res.turns, seconds: Math.round((Date.now() - t0) / 100) / 10,
         slow, slowPv, moves: took.map(x => x.length), mean: took.map(x => Math.round(x.reduce((s, y) => s + y, 0) / Math.max(1, x.length))),
         trouble: Object.fromEntries(K.map((k, z) => [k, Object.fromEntries(['fallbacks', 'rejected', 'trapped', 'illegal', 'corrected', 'errors', 'timeouts', 'crashes', 'restarts'].map(s => [s, (players[z].stats[s] || 0) - (before[z][s] || 0)]).filter(y => y[1]))])),
+        ...(E.THINK ? {think: memo.map(m => ((m && m.thinking) || []).map(t => { const v = /value ([0-9.]+)/.exec((t.info || []).join(' ')); return [t.turn, v ? +v[1] : null, t.preview ? 1 : 0]; }))} : {}),
         why: memo.flatMap((m, z) => ((m && m.thinking) || []).filter(t => t.why).map(t => `${K[z]} turn ${t.turn}: ${t.why}`))});
       if (E.LOGS) fs.appendFileSync(path.join(E.OUT, `logs.${part}.jsonl`), JSON.stringify({pair, g, p1: K[sides[0]], log: res.log || res.logs || null}) + '\n');
     }

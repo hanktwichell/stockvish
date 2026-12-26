@@ -201,7 +201,7 @@ impl Table {
         let open = if odd { legal } else { open };
         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
-        let mut p = self.s.p.clone(); p.steps = 0;
+        let mut p = self.s.p.clone(); // `steps=N` in MG_SET (tests under load): stop after N growth steps, the clock still the limit
         // a replacement is a smaller choice: a quarter of the time
         let ms = if b.request == RequestKind::Move { ms } else { ms / 4 };
         self.asked = asked;
