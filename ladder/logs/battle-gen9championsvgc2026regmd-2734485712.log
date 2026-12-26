@@ -1,0 +1,166 @@
+|t:|1798249452
+|gametype|doubles
+|player|p1|Opponent|266|1830
+|player|p2|StockvishTyranitar|170|2069
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798249460
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798249462
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Farigiraf|98/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|154/224|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798249464
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|3/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p1b: Froslass|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|168/207
+|-damage|p2b: Sneasler|8/155
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|165/207
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798249466
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798249468
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|40/100
+|move|p2b: Basculegion|Last Respects|p1b: Heatran
+|-damage|p1b: Heatran|41/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798249471
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Kingambit|Low Kick|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798249473
+|switch|p1b: Froslass|Froslass-Mega, L50, F|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798249474
+|switch|p1a: Heatran|Heatran, L50, M|41/100
+|turn|6
+|
+|t:|1798249477
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Froslass|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|40/210
+|move|p2a: Kingambit|Iron Head|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|16/100
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798249480
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|upkeep
+|
+|t:|1798249481
+|switch|p1a: Regidrago|Regidrago, L50|3/100
+|turn|8
+|
+|t:|1798249483
+|move|p2b: Basculegion|Aqua Jet|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|43/207
+|move|p2a: Kingambit|Low Kick|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|StockvishTyranitar

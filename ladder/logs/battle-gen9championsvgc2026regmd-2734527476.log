@@ -1,0 +1,146 @@
+|t:|1798257436
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1882
+|player|p2|Opponent|266|1687
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798257443
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|1
+|
+|t:|1798257446
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Raichu|Fake Out|p2b: Primarina
+|-damage|p2b: Primarina|91/100
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|cant|p2b: Primarina|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798257449
+|move|p1b: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|38/100
+|move|p2a: Raichu|Zap Cannon|p1a: Annihilape|[miss]
+|-miss|p2a: Raichu|p1a: Annihilape
+|move|p1a: Annihilape|Rage Fist|p2b: Primarina
+|-damage|p2b: Primarina|54/100
+|move|p2b: Primarina|Moonblast|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|59/187
+|-unboost|p1a: Annihilape|spa|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|105/187|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798257451
+|move|p1b: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Annihilape|Drain Punch|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|7/100
+|-heal|p1a: Annihilape|149/187|[from] drain|[of] p2b: Primarina
+|-enditem|p2b: Primarina|Sitrus Berry|[eat]
+|-heal|p2b: Primarina|31/100|[from] item: Sitrus Berry
+|move|p2b: Primarina|Moonblast|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|upkeep
+|
+|t:|1798257454
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798257456
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|upkeep
+|
+|t:|1798257456
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|5
+|
+|t:|1798257458
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|1/100
+|move|p1b: Raichu|Zap Cannon|p2b: Heatran
+|-damage|p2b: Heatran|31/100
+|-status|p2b: Heatran|par
+|move|p2a: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|26/204
+|cant|p2b: Heatran|par
+|
+|-heal|p2a: Basculegion|7/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|38/204|[from] Grassy Terrain
+|-heal|p2b: Heatran|37/100 par|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798257460
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Raichu|Focus Blast|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p2a: Basculegion|13/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|50/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798257462
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|StockvishMetagross

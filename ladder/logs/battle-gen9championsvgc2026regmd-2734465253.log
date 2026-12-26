@@ -1,0 +1,210 @@
+|t:|1798245560
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1853
+|player|p2|Opponent|170|1763
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798245580
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798245598
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|21/207
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798245598
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798245610
+|move|p1a: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|54/100
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|83/210
+|-damage|p2b: Staraptor|30/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798245611
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798245622
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798245628
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|move|p1b: Farigiraf|Psychic|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|89/100
+|move|p1a: Basculegion|Last Respects|p2a: Regidrago
+|-damage|p2a: Regidrago|24/100
+|move|p2a: Regidrago|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798245628
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|turn|5
+|
+|t:|1798245632
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|30/100
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Heatran|Heat Wave|p1a: Dragonite|[spread] p1b
+|-activate|p1a: Dragonite|move: Protect
+|-damage|p1b: Farigiraf|160/224
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798245632
+|switch|p2a: Regidrago|Regidrago, L50|24/100
+|turn|6
+|
+|t:|1798245635
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|74/100
+|move|p2b: Heatran|Power Gem|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|119/168
+|move|p1b: Farigiraf|Psychic|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|65/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798245638
+|move|p1a: Dragonite|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Heatran|Power Gem|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|33/168
+|move|p1b: Farigiraf|Psychic|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|56/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798245639
+|move|p1a: Dragonite|Dragon Pulse|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|41/100
+|move|p2b: Heatran|Power Gem|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Farigiraf|Psychic|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-crit|p2b: Heatran
+|-damage|p2b: Heatran|26/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798245642
+|move|p2b: Heatran|Heat Wave|p1b: Farigiraf
+|-damage|p1b: Farigiraf|72/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|128/224|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Psychic|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|17/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798245643
+|move|p2b: Heatran|Flash Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|46/224
+|move|p1b: Farigiraf|Psychic|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|7/100
+|
+|upkeep
+|turn|11
+|
+|t:|1798245645
+|move|p2b: Heatran|Earth Power|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|Opponent
