@@ -1,0 +1,206 @@
+|t:|1798281751
+|gametype|doubles
+|player|p1|Stockvishy|266|1778
+|player|p2|Opponent|102|1816
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798281759
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798281778
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2b: Heatran|Heatran-Mega, L50, M
+|-mega|p2b: Heatran|Heatran|Heatranite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Heatran|Heat Wave|p1b: Glimmora|[spread] p1b
+|-start|p1a: Ceruledge|ability: Flash Fire
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|106/160
+|-status|p1b: Glimmora|brn
+|move|p1b: Glimmora|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-damage|p2b: Heatran|10/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Glimmora|96/160 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798281794
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|121/150
+|move|p1b: Glimmora|Power Gem|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Glimmora|86/160 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798281815
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Ceruledge|Shadow Sneak||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p1a: Ceruledge
+|move|p2b: Heatran|Flash Cannon|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798281817
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798281824
+|move|p2a: Farigiraf|Helping Hand|p2b: Heatran
+|-singleturn|p2b: Heatran|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Heatran|Earth Power|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|39/100
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2a: Farigiraf
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|64/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798281829
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|54/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798281834
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Kingambit|Sucker Punch|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p1a: Ceruledge|Bitter Blade|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|upkeep
+|
+|t:|1798281835
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|64/100
+|turn|7
+|
+|t:|1798281838
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|59/207
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|43/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798281841
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|move|p1b: Kingambit|Iron Head|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798281843
+|move|p2a: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Regidrago|33/100|[from] item: Life Orb
+|move|p1a: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798281843
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|10
+|
+|t:|1798281845
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Ninetales|Encore|p1a: Ceruledge
+|-start|p1a: Ceruledge|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798281848
+|move|p2a: Regidrago|Protect||[still]
+|-fail|p2a: Regidrago
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Regidrago
+|-damage|p2a: Regidrago|12/100
+|move|p1b: Ninetales|Freeze-Dry|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Stockvishy
