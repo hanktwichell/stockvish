@@ -23,6 +23,7 @@ each side through its own harness at its release settings. Intervals are 95%, wo
 | **full_n114_s11_cts** (2 s, 8 s, closed sheets, against Salamence v1.1) | n114 | `belief=1:blind=0.3` | 400 | **53.0% [48.6, 57.4]** | none |
 | partial_n112_d18_cts (2 s, 8 s, closed; stopped, another machine played it) | n112 | `belief=1:blind=0.3` | 48 | 56.2% [45.5, 67.0] | none |
 | **full_n114_d18_ots** (2 s, 8 s, open sheets, against Dragonite v1.8) | n114 | plain | 400 | **52.2% [47.9, 56.6]** | none |
+| belief3 (fast, closed mirror, lead's head at d68633e06) | n122 | `belief=1:blind=0.3` with the new belief reading against the same with `MG_BELIEF=harness_points=0` | 1,000 | 48.4% [45.5, 51.3] | none |
 
 Against Dragonite v1.8 unless the row says otherwise.
 
