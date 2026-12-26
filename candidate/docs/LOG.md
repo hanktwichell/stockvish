@@ -224,9 +224,25 @@ X starts as n122 and learns only against a fixed n122 that always plays its like
 
 ### Endgame time (09:17 UTC): the first positive test between two copies of the same engine
 `late`: 1,600 search steps once five or fewer Pokemon are left on the field and bench together, 100 steps otherwise, against 100 throughout: **54.0% +- 3.2** (600 games). I expected 51 to 52.
-- **It is probably not a gain we can have.** At 2 s a move our engines already make some 2,000 to 4,000 steps, in endgames too. It says that search pays in endgames, which Dragonite's log also found, not that ours is too shallow there.
-- **The question that counts, rule first:** `late8`, 12,800 steps in endgames against 1,600 there, all else equal, 600 games (seeds 711 to 714). 1,600 is about what one second gives, 12,800 four to six seconds.
+- **It is probably not a gain we can have.** At 2 s a move our engines already make some 2,400 steps (Metagross's log: 1,176 a second), more in endgames, where a step is cheaper. It says that search pays in endgames, which Dragonite's log also found, not that ours is too shallow there.
+- **The question that counts, rule first:** `late8`, 12,800 steps in endgames against 1,600 there, all else equal, 600 games (seeds 711 to 714). At the usual rate 1,600 steps take about 1.4 s and 12,800 about 11 s, less in endgames.
   Lead for "exact or longer endgames" at 53% or more with the lower end at 50 or above. Closed if the upper end is under 53. I expect 50 to 51.
 
 ### Replay of learned habits on seed 702, first half (09:17 UTC)
 Against the network that copies people: 85.3% +- 2.7 without, 91.5% +- 2.1 with, **+6.2 +- 3.3** on the same games. It holds on new seeds (+4.5 +- 2.9 before).
+
+### A better judge of positions (09:27 UTC): the strongest lead so far
+`roll32`: one turn ahead on 8 x 8 menus, each outcome judged by 32 quick games drawn from n122's own first guesses, against the same look with n122's own win chance: **58.0% +- 5.2** (200 games; I expected 55 to 60).
+- Same moves considered, same depth, same policy. Only the judgement differs, so **the network's judgement is what limits the engine**. It also explains why more time buys nothing: more search with the same judge.
+- On record, the same direction: Tyranitar v1.10 taught its judge from 600,000 quick games, cut its typical error at openings from 12.5 to 10.7 points of win chance (Salamence's: 11.9) and beat v1.9 53.1 +- 2.4 in real Showdown. It was not shown better against other engines.
+  32 quick games have an error of up to 8.8 points from luck alone. Salamence tried 8 a leaf: 51.0 +- 6.1.
+- It would help against every opponent, needs no information about them and does not make us easier to read.
+- **Rules, before they run.**
+  1. `roll32_731`, `_732`: replay on new seeds, 200 games. With only 200, both seeds sets together must have the lower end above 50, and the new one alone must be above 53.
+  2. `rollfull`: the same played-out look against n122's **full search at 1,600 steps** (about 1.4 s a move), 400 games. The played-out look takes 0.4 to 0.7 s, so this is a fair fight at our real thinking time.
+     Lower end above 50: playouts can go into an engine as they are. Upper end below 50: only a network taught from playouts can use the lead. Between: not shown. I expect 46 to 50, because a search of 1,600 steps is itself worth about 10 points over one look.
+
+To make room, `late8` and the copy replays move to after the plan.
+
+### Replay of learned habits and the general model of people, seed 702 (09:24 UTC)
+Against the model of ladder players, on the same games: habits 96.0% against 92.5%, **+3.5 +- 2.4**; the general model 95.2%, +2.7 +- 2.6. By the rule (3 points and the interval above 0) habits pass on both opponents, the general model does not on this seed alone.
