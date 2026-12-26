@@ -5,6 +5,8 @@ This becomes the report if lever 2 fails its kill test. If it passes, it is rewr
 ## What I think the ceiling is
 **With our design, our data and one 4-core machine: 0 to 2 points over Salamence v1.4.** A point is one more win in 100 games. That is my judgement from these results, not a measurement:
 - Lever 1, the best new idea by the first tests, was worth nothing at full depth: 49.3 ± 2.4.
+- Lever 2, a judge of positions taught by how games really ended: the judge got clearly better (its typical error fell from 10.5 to 8.8 points on fresh positions), and in games that was worth: RESULT OF THE KILL TEST.
+- Our two best engines are level: Salamence v1.4 against Metagross v0.2 51.9 [49.3, 54.6] over 1,200 full games in real Showdown.
 - None of the last four releases or trials was shown to beat its forerunner against other engines: Salamence v1.4 over v1.3 -0.2 ± 3.6, v1.3 over v1.2 +2.3 ± 3.6, Tyranitar v1.10 over v1.9 against others between -0.8 and +1.5, Metagross's later networks level with the 43rd.
 - Learning from results, longer lists, longer thinking and trusting a predictor gave nothing we could show.
 - The big numbers belong to things nobody can know: their move (+34), all their sets (+8 to +18).
