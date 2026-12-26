@@ -244,3 +244,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Also:** better judges are closed as a whole only if the upper end of today's error is under 4 points.
 - **Builder's guess:** 2 in 3 that this closes lever 3. It would not count as a failed lever, as no match is played.
 - **Next:** result about 23:45.
+
+## 2026-12-26 22:34: lever 3's check on track, a second check queued (commit 18e8a0054)
+- **My conditions are in the builder's log and its script,** written before any number was looked at. I read `lab/truth.py`: it takes the games' own luck out correctly and gives Salamence's and Metagross's games apart.
+- **Later than planned:** 649 of 3,000 positions at 22:35; result near midnight.
+- **Second check, rule first (22:26):** how much win chance a one-second search gives away when it is split over six guesses at the hidden Pokemon. 0.3 points a turn or less in both halves closes "a better search"; 0.5 or more in either makes it the next candidate. No matches. Runs after the first.
+- **Nothing sent:** on track.
