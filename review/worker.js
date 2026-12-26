@@ -665,6 +665,7 @@ var module = {exports: {}};
           m.switchedThisTurn = true;
         }
         switchOut(m) {
+          if (m.volatiles.commanded) for (const x of this.sides[m.side].mons) delete x.volatiles.commanding;
           m.slot = null;
           m.boosts = {};
           m.volatiles = {};

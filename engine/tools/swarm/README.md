@@ -16,4 +16,7 @@ holds teams in testing (Team S with its tuned spreads, then ten teams with tuned
 
 `field/`: the 50 sixes our bots met most since Dec 24 09:00 UTC (90.5% of 5,498 games), how they lead and what they bring, made by
 `teambuilder/scripts/ladder-opponents.py --field`. The list of Dec 22 (`teambuilder/meta/ladder-field`) covers only 56% of v1.8's games, so rebuild it before a new
-round of tuning. Opponents are named by their six, never by player; spreads are guessed.
+round of tuning. Opponents are named by their six, never by player. Since Dec 26 the sets, spreads included, are what our own games say (`tools/logs/field_sheets.js`).
+
+`now/`: the same for the 60 sixes met since Dec 26 02:00 UTC (98.8% of 2,074 games). `compare.sh DIR TEAMS SEED...` plays every team of a file against them as often as we
+meet them, with the real search and our own preview (`data/teams_dragonite_compare.txt`: the teams in question).

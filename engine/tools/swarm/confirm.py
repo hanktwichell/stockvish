@@ -1,4 +1,4 @@
-"""confirm.py TEAMS OUT...: win rate of each team of `confirm.sh`'s runs on field B (b*.out) and the tournament field (t*.out), and against TEAMS' first two, game by game."""
+"""confirm.py TEAMS OUT...: win rate of each team of `confirm.sh`'s runs on field B (b*.out) and the tournament field (t*.out), or of `compare.sh`'s (n*.out), and against TEAMS' first two, game by game."""
 import collections, os, re, sys
 names = [re.sub(r'^\[[^]]*\] *', '', m) for m in re.findall(r'^=== (.*?) ===', open(sys.argv[1]).read(), re.M)]
 W = collections.defaultdict(dict)
@@ -9,7 +9,8 @@ for f in sys.argv[2:]:
 def ci(v):
     m = sum(v) / len(v)
     return f'{100*m:+6.1f} ±{196*sum((x-m)**2 for x in v)**.5/len(v):.1f}'
-for k, what in (('b', 'field B'), ('t', 'tournament teams')):
+for k, what in (('n', 'the lists met now'), ('b', 'field B'), ('t', 'tournament teams')):
+    if not any(key[1] == k for key in W): continue
     print(what)
     for n in names:
         w = W[n, k]
