@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T22:14:15.040Z",
+ "updated": "2026-12-26T22:16:28.678Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734830525",
@@ -67,6 +67,88 @@
    "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp"
   },
   {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734829951",
+   "date": "2026-12-26T22:11:11.000Z",
+   "result": "loss",
+   "wins": 1,
+   "losses": 2,
+   "version": "1.9",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1614,
+   "ratingAfter": 1595,
+   "oppRating": 1630,
+   "opp": "dc0aeafd53",
+   "oppBot": null,
+   "oppTeam": [
+    "Heatran",
+    "Ninetales-Alola",
+    "Basculegion",
+    "Staraptor",
+    "Farigiraf",
+    "Regidrago"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 7,
+     "ourBrought": [
+      "Kingambit",
+      "Farigiraf",
+      "Dragonite",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Regidrago",
+      "Heatran"
+     ],
+     "openSheets": true,
+     "replay": null
+    },
+    {
+     "result": "loss",
+     "turns": 9,
+     "ourBrought": [
+      "Kingambit",
+      "Farigiraf",
+      "Dragonite",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Heatran",
+      "Regidrago"
+     ],
+     "openSheets": true,
+     "replay": null
+    },
+    {
+     "result": "loss",
+     "turns": 8,
+     "ourBrought": [
+      "Kingambit",
+      "Farigiraf",
+      "Dragonite",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Regidrago",
+      "Heatran"
+     ],
+     "openSheets": true,
+     "replay": null
+    }
+   ],
+   "archetype": "Mega Staraptor / Basculegion / Farigiraf / Heatran"
+  },
+  {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734829930",
    "date": "2026-12-26T22:11:08.000Z",
    "result": "loss",
@@ -77,8 +159,8 @@
    "bot": "StockvishMetagross",
    "team": "Recommended S (ladder Snow)",
    "rating": 1789,
-   "ratingAfter": null,
-   "oppRating": 1643,
+   "ratingAfter": 1759,
+   "oppRating": 1600,
    "opp": "dc0aeafd53",
    "oppBot": null,
    "oppTeam": [
@@ -115,6 +197,24 @@
      "ourBrought": [
       "Glimmora",
       "Raichu",
+      "Staraptor"
+     ],
+     "oppBrought": [
+      "Ninetales-Alola",
+      "Regidrago",
+      "Heatran",
+      "Staraptor"
+     ],
+     "openSheets": true,
+     "replay": null
+    },
+    {
+     "result": "loss",
+     "turns": 11,
+     "ourBrought": [
+      "Raichu",
+      "Kingambit",
+      "Glimmora",
       "Staraptor"
      ],
      "oppBrought": [
