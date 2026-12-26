@@ -50,6 +50,14 @@ pub fn write(f: &Feat, me: usize, at: usize, lp: f32, v: f32, out: &mut Vec<u8>)
     debug_assert_eq!(out.len() - start, REC);
     true
 }
+/// A position for the judge: the viewer's features, 0 an opening or 1 later, the share of playouts the viewer won and what the network said.
+pub fn position(f: &Feat, kind: u8, y: f32, v: f32, out: &mut Vec<u8>) {
+    let h = |out: &mut Vec<u8>, x: f32| out.extend_from_slice(&half(x).to_le_bytes());
+    for tok in 0..8 { for q in 0..F { h(out, f.x[tok][q]) } }
+    for q in 0..G { h(out, f.g[q]) }
+    for tok in 0..8 { for q in 0..7 { out.extend_from_slice(&f.ids[tok][q].to_le_bytes()) } }
+    out.extend_from_slice(&(kind as u16).to_le_bytes()); h(out, y); h(out, v);
+}
 /// Generalised advantages for one player's decisions of a game: the win chance is the value, `z` the result.
 pub fn finish(buf: &mut [u8], n: usize, z: f32, lam: f32) {
     let get = |b: &[u8], i: usize| f32::from_le_bytes(b[(i + 1) * REC - 12..(i + 1) * REC - 8].try_into().unwrap());

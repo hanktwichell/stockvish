@@ -348,3 +348,12 @@ Released on Dec 26 at 11:01 UTC, commit `a2f16218e` (checked on `main`, in `ladd
 
 ### Do both engines read their settings? (11:28 UTC): yes
 Three smoke runs of the match script (2 pairs each: v1.4 against Metagross with closed and with open sheets, Metagross with lever 1 on against off): no trouble. Then both settings broken on purpose: with a wrong `habit=` file v1.4 crashes at once, and with a wrong `MG_BOOK` Metagross says that it goes on with the usage lists alone. With the real script neither happens, so v1.4 has its model of ladder picks and Metagross its book. (Without `MG_BOOK` at all it would have said nothing: that was my bug.)
+
+### Lever 2's kill test, prepared, rules first (11:44 UTC)
+A judge taught by results, as Tyranitar v1.10 did it, but for n122 and inside Metagross's search.
+- **Data** (`pg rolls`): 600,000 quick games between 9,349 public teams (none of their sixes is a development team), three positions a game (the opening and two later ones), each played out 8 times by n122's own first guesses. One core makes about 1,500 playouts a second beside the running test.
+- **Teaching** (`train_judge.py`): a copy of n122 learns the share won. Two versions: results alone (`J0`), and half results, half n122's own opinion (`J0.5`). Only its value is used; the moves come from n122 (`val=`).
+- **How far off the judge is today**, on 4,000 positions of development teams played out 32 times: 11.7 +- 0.5 points on openings, 10.6 +- 0.8 later. A trial with 2% of the data brought 11.4 and 10.4, so the trainer works. Tyranitar went from 12.5 to 10.7 and from 10.7 to 9.6.
+- **Choice of the version**: 600 games each against n122 at 100 steps, open sheets with the back two hidden, seed 751. The better one goes on. This choice shows nothing by itself.
+- **Kill test**: that one against n122, both at 1,600 steps, open sheets with the back two hidden, 1,200 games, new seeds 761 to 768. **It goes on only if the lower end is above 50%** (about 52.7). Otherwise lever 2 has failed. I expect 51 to 53: one chance in four.
+- It runs after the base match, whatever `blind1600` says, unless the manager puts something else first.

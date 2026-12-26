@@ -1,9 +1,11 @@
 //! `pg play NET EYE TEAMS OUT GAMES THREADS SEED [LAMBDA]`: self-play by the network alone, every choice drawn at its own odds; both players' decisions recorded.
 //! `pg duel NETA EYEA NETB EYEB TEAMS PAIRS THREADS SEED [top]`: a paired match of two networks without search at a closed table; `top`: likeliest choices.
+//! `pg rolls NET TEAMS OUT GAMES THREADS SEED REPS LATE`: positions (each game's opening and LATE later ones) with the share of REPS quick games won from there.
 //! `pg teams IN OUT`: a team file with the commonest stat points filled in. EYE: info, open, wN (`lab::pg::Eye`). The pool of guesses is $POOL.
 use lab::pg::*;
 use lab::view::*;
 use lab::*;
+use metagross::judge::{terminal, Judge, NetJudge};
 use metagross::net::Net;
 use metagross::search::draw;
 use std::io::Write;
@@ -72,6 +74,56 @@ fn main() {
             let t = tot.into_inner().unwrap();
             println!("{} games, {} decisions, {:.1} turns, {:.0} games a second, entropy {:.3}{}", games, t[0], t[1] / games as f64, games as f64 / t0.elapsed().as_secs_f64(), t[2] / t[0], if foe.is_some() { format!(", score {:.1}%", 100.0 * t[3] / games as f64) } else { String::new() });
         }
+        // positions and how often side 0 wins from there when the network plays both sides on by its own first guesses (`train_judge.py`)
+        "rolls" => {
+            let net = Net::load(&a[2]).unwrap(); let teams = read_teams(&a[3]);
+            let (games, threads, seed, reps, late): (usize, usize, u64, usize, usize) = (a[5].parse().unwrap(), a[6].parse().unwrap(), a[7].parse().unwrap(), a[8].parse().unwrap(), a[9].parse().unwrap());
+            let out = Mutex::new(std::io::BufWriter::with_capacity(1 << 22, std::fs::File::create(&a[4]).unwrap()));
+            let (next, tot) = (AtomicUsize::new(0), Mutex::new([0f64; 2])); let t0 = std::time::Instant::now();
+            std::thread::scope(|sc| for _ in 0..threads { let (net, teams, out, next, tot) = (&net, &teams, &out, &next, &tot); sc.spawn(move || {
+                let mut j = NetJudge::new(net);
+                loop {
+                    let g = next.fetch_add(1, Ordering::SeqCst); if g >= games { break; }
+                    let mut r = Xoshiro::new(seed.wrapping_mul(1_000_003).wrapping_add(g as u64));
+                    let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize);
+                    let b0 = Battle::new([&teams[x].1, &teams[y].1]);
+                    let q = [random_preview(6, &mut r), random_preview(6, &mut r)];
+                    let mut picks = q;
+                    // half the games: each side takes the best of eight random plans against a random one of the other side
+                    if g % 2 == 0 { for s in 0..2 { let mut best = -1.0; for _ in 0..8 {
+                        let c = random_preview(6, &mut r); let mut z = q; z[s] = c;
+                        let v = j.see(&metagross::preview::start(&b0, z, 1), false).value; let v = if s == 0 { v } else { 1.0 - v };
+                        if v > best { best = v; picks[s] = c } } } }
+                    let start = metagross::preview::start(&b0, picks, r.next_u64());
+                    if start.ended || start.request != RequestKind::Move { continue; }
+                    let mut play = |b: Battle, r: &mut Xoshiro, wild: u32, mut kept: Option<&mut Vec<Battle>>| -> f32 {
+                        let mut b = b; let mut gr = Xoshiro::new(r.next_u64()); let mut k = 0;
+                        while !b.ended && k < 200 {
+                            k += 1;
+                            if let Some(v) = kept.as_mut() { if b.request == RequestKind::Move { v.push(b) } }
+                            let z = j.see(&b, true);
+                            let c = [0, 1].map(|q| if wild > 0 && r.random(100) < wild { z.legal[q][r.random(z.legal[q].len() as u32) as usize] } else { z.legal[q][draw(&z.prior[q], r)] });
+                            b.choose(&mut Ctx::new(&mut gr), c);
+                        }
+                        terminal(&b)
+                    };
+                    let mut seen = vec![]; let wild = [0, 4, 10, 25][r.random(4) as usize];
+                    play(start, &mut r, wild, Some(&mut seen)); seen.remove(0);
+                    let mut todo = vec![(0u8, start)];
+                    for _ in 0..late { if seen.is_empty() { break; } let i = r.random(seen.len() as u32) as usize; todo.push((1, seen.swap_remove(i))); }
+                    let mut buf = vec![]; let (mut n, mut e) = (0.0, 0.0);
+                    for (kind, b) in todo {
+                        let w: f32 = (0..reps).map(|_| play(b, &mut r, 0, None)).sum::<f32>() / reps as f32;
+                        let me = r.random(2) as usize; let f = metagross::feat::Feat::new(&b, me, false); let v = net.eval(&f, false).value; let y = if me == 0 { w } else { 1.0 - w };
+                        position(&f, kind, y, v, &mut buf); n += 1.0; e += ((y - v) as f64).powi(2);
+                    }
+                    out.lock().unwrap().write_all(&buf).unwrap();
+                    let mut t = tot.lock().unwrap(); t[0] += n; t[1] += e;
+                }
+            }); });
+            let t = tot.into_inner().unwrap();
+            println!("{} games, {} positions, {:.0} s, mean square distance of the network from the playouts {:.4}", games, t[0], t0.elapsed().as_secs_f64(), t[1] / t[0]);
+        }
         "duel" => {
             let nets = [Net::load(&a[2]).unwrap(), Net::load(&a[4]).unwrap()];
             let eyes = [eye(&a[3]), eye(&a[5])];
@@ -117,6 +169,6 @@ fn main() {
             let se = (v.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (n - 1.0) / n).sqrt();
             println!("{} {} against {} {}: {:.1}% ± {:.1} ({} games, {:.0} s)", a[2], a[3], a[4], a[5], 100.0 * m, 196.0 * se, 2 * v.len(), t0.elapsed().as_secs_f64());
         }
-        _ => panic!("play, duel or teams"),
+        _ => panic!("play, rolls, duel or teams"),
     }
 }
