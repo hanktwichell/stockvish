@@ -1,0 +1,6 @@
+# the search answers an opponent that partly plays the network's first guess (lean), still drawing above 0.15
+x400s_lean03|MG:steps=400:lean=0.3|SAL:steps=400|62
+x400s_lean06|MG:steps=400:lean=0.6|SAL:steps=400|62
+# four times the steps again
+x1600s_f1|MG:steps=1600:floor=1|SAL:steps=1600|62
+x1600s|MG:steps=1600|SAL:steps=1600|62
