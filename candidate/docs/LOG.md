@@ -216,3 +216,8 @@ X starts as n122 and learns only against a fixed n122 that always plays its like
 - Drawing its moves it went from 29.7% to about 49%. At its likeliest: **53.9% +- 0.8** (10,000 games). n122 against itself is 50 by definition, so this is a real gain of about 4 points, the first in Phase 1 from learning by results.
 - Reading: aimed at one fixed opponent, learning finds a counter where self-play found nothing (50.1). It is still under the 55% of the bar, on a player with no search, after half an hour. A day would probably find more, so E1b in the final test is a serious exploiter.
 - **Next, rule first:** `x_search`, X inside the search against n122 inside the search, 600 games. It asks whether a network taught to beat an older engine still beats it when both search. Lead for "training against a league of our older engines" at 53% or more with the lower end at 50 or above; closed if the upper end is under 53. I expect 49 to 51.
+
+### Hidden sets at the accuracy a returning opponent gives (09:06 UTC)
+`sets60`: closed sheets, their real set known for 60% of their Pokemon, the back two not known, against the usual six guesses: **53.7% +- 3.3** (600 games).
+- Items right 84%, unseen moves 90%, whole sets 76%, against 60, 73 and 40% for the guesses. Dragonite's log has items at 76% before the first meeting, 90% after one to four, so this is about what one or two earlier meetings give.
+- So sets are worth about 4 of the 11 points of full knowledge to someone who has met the team before; the other half is mostly the back two and the last quarter of the sets. For strangers better guessing can't bring items from 60% beyond about 70 to 76%: by this line 1 to 2 points.
