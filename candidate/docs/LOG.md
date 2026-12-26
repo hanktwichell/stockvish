@@ -503,3 +503,6 @@ The choice games already running count, and its score may be opened when all 600
 - This says nothing about either against Salamence as it is. The kill test has seeds of its own, so the choice can't colour it.
 - Both reached the same depth, 1.00 s a turn. The table by Pokemon standing comes with the kill test: this run was started before the script wrote it down.
 **Kill test starts now:** `bash lab/judge_play.sh kill W cl J0.5`, 1,800 games, seeds 761 to 772, one look over all 900 pairs, lower end above 50% or lever 2 has failed. My odds: one in five, as before.
+
+### Before any score of the kill test exists (19:02 UTC)
+The manager counted the choice again from the raw pairs (49.17 +- 3.57) and reads "a draw" the same way: `J0.5` stays in. **If `J0.5` fails, lever 2 has failed.** `J0` gets no kill test of its own as a second try, since that would be the better of two looks. `CEILING.md` may name it as not tested in play against Salamence.
