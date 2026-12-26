@@ -47,12 +47,16 @@ games are played that way, and open sheets change who wins (Salamence does 6 to 
 
 ## Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10
 
-Running since December 26, 2026: Salamence v1.4 (`a2f16218`) against the newest versions of the other two, played exactly like the round below:
+Played December 26, 2026: Salamence v1.4 (`a2f16218`) against the newest versions of the other two, played exactly like the round below:
 2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each. Dragonite v1.9 against Tyranitar v1.10 is in that round.
 
 Salamence v1.4 leans on networks and habits learned from public ladder games: what ladder opponents choose (new in v1.3) and what they bring (new in v1.4). In its own tests
 both were level with v1.2 against engines; the changes are made for people. Version 1.3 wasn't matched here, as v1.4 followed within hours. The memory it shares with the
 other bots on the ladder is left out: every memory starts empty.
+- **Salamence v1.4 beat Tyranitar v1.10 1,112-913 (54.9% ± 2.1) with open sheets**, 378-297 in sets (56.0% ± 3.7). That is level with v1.2 (1.2 points fewer, ± 2.7). See `results/salamence20/RESULTS.md`.
+- **Salamence v1.4 beat Dragonite v1.9 1,204-821 (59.5% ± 2.1) with open sheets**, 429-246 in sets (63.6% ± 3.6). It did 3.0 points better (± 2.7) than v1.2. See `results/salamence19/RESULTS.md`.
+- **Salamence v1.4 beat Tyranitar v1.10 1,349-901 (60.0% ± 2.0) with closed sheets.** It did 4.8 points better (± 2.7) than v1.2, more in the first half of the match than in the second. See `results/salamence22/RESULTS.md`.
+- **Salamence v1.4 beat Dragonite v1.9 1,412-838 (62.8% ± 2.4) with closed sheets.** It did 6.7 points better (± 2.8) than v1.2. See `results/salamence21/RESULTS.md`.
 
 ## Dragonite v1.9, Tyranitar v1.10 and Salamence v1.2
 
