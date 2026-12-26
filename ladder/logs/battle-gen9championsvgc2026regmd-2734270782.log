@@ -1,0 +1,203 @@
+|t:|1798211352
+|gametype|doubles
+|player|p1|Stockvishy|266|1694
+|player|p2|Opponent|102|1708
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798211361
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|167/167
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798211365
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Sneasler|Close Combat|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Raichu|Zap Cannon|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|24/100
+|-status|p2a: Milotic|par
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|49/100 par|[from] item: Sitrus Berry
+|move|p2a: Milotic|Icy Wind|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|144/167
+|-damage|p1b: Sneasler|120/155
+|-unboost|p1a: Raichu|spe|1
+|-unboost|p1b: Sneasler|spe|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798211370
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Sneasler|Rock Tomb|p2b: Excadrill
+|-resisted|p2b: Excadrill|2
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-damage|p1b: Sneasler|33/155
+|-status|p1b: Sneasler|brn
+|
+|-damage|p1b: Sneasler|24/155 brn|[from] brn
+|upkeep
+|
+|t:|1798211372
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798211374
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Gunk Shot|p2b: Staraptor|[miss]
+|-miss|p1b: Sneasler|p2b: Staraptor
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798211376
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|144/167
+|turn|4
+|
+|t:|1798211379
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Raichu|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Basculegion|Liquidation|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|94/100|[from] Sandstorm
+|-damage|p1b: Raichu|134/167|[from] Sandstorm
+|-damage|p1a: Basculegion|183/195|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798211383
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|171/207
+|-enditem|p1a: Kingambit|Life Orb|[from] move: Knock Off|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|88/100|[from] Sandstorm
+|-damage|p1b: Raichu|124/167|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798211386
+|switch|p1b: Basculegion|Basculegion, L50, M|183/195
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|-enditem|p1b: Basculegion|Focus Sash|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1b: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|82/100|[from] Sandstorm
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798211386
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|124/167
+|turn|7
+|
+|t:|1798211390
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Tyranitar|Knock Off|p1b: Raichu
+|-damage|p1b: Raichu|48/167
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Raichu|38/167|[from] Sandstorm
+|-damage|p2b: Staraptor|76/100|[from] Sandstorm
+|upkeep
+|turn|8
+|
+|t:|1798211395
+|switch|p2b: Milotic|Milotic, L50, M|49/100 par
+|move|p1b: Raichu|Zap Cannon|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|move|p2a: Tyranitar|Knock Off|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-weather|none
+|upkeep
+|
+|t:|1798211399
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|76/100
+|turn|9
+|
+|t:|1798211401
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|win|Opponent

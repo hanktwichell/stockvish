@@ -1,0 +1,201 @@
+|t:|1798149212
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1677
+|player|p2|Opponent|1|1633
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|
+|t:|1798149219
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Gengar|Gengar, L50, M|135/135
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|turn|1
+|
+|t:|1798149221
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Delphox|atk|1
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2b: Delphox|Psychic|p1a: Incineroar
+|-immune|p1a: Incineroar
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798149223
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|move|p1a: Incineroar|Fake Out|p2b: Delphox
+|-damage|p2b: Delphox|83/100
+|cant|p2b: Delphox|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|101/187
+|
+|upkeep
+|turn|3
+|
+|t:|1798149226
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Delphox|Psychic|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|124/154
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798149228
+|move|p1b: Indeedee|Helping Hand|p1a: Incineroar
+|-singleturn|p1a: Incineroar|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Incineroar|104/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1798149228
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798149231
+|move|p2b: Delphox|Psychic|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|89/154
+|move|p2a: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Incineroar|Throat Chop|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|
+|upkeep
+|
+|t:|1798149232
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Gengar|Gengar-Mega, L50, M|135/135
+|turn|6
+|
+|t:|1798149234
+|switch|p1a: Sneasler|Sneasler, L50, F|101/187
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|36/187
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Basculegion|Last Respects|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798149237
+|switch|p1b: Incineroar|Incineroar, L50, F|104/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Basculegion|Last Respects|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|33/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|76/172|[from] item: Sitrus Berry
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|8
+|
+|t:|1798149239
+|move|p2b: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|2/187
+|move|p2a: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Incineroar
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|76/100
+|-status|p2b: Basculegion|par
+|
+|upkeep
+|
+|t:|1798149240
+|switch|p1b: Gengar|Gengar-Mega, L50, M|135/135
+|turn|9
+|
+|t:|1798149242
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Gengar|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|10
+|
+|t:|1798149244
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Sneasler
+|move|p1b: Gengar|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|StockvishSalamence

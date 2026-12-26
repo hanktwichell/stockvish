@@ -1,0 +1,282 @@
+|t:|1798114163
+|gametype|doubles
+|player|p1|Opponent|266|1663
+|player|p2|Stockvishy|266|1843
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Basculegion, L50, M, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Heatran, L50, F, shiny|
+|poke|p1|Sneasler, L50, F, shiny|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798114204
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F, shiny|100/100
+|switch|p1b: Heatran|Heatran, L50, F, shiny|100/100
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1798114224
+|move|p2b: Rillaboom|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|95/100
+|cant|p1b: Heatran|flinch
+|move|p2a: Gholdengo|Shadow Ball|p1b: Heatran
+|-damage|p1b: Heatran|36/100
+|move|p1a: Incineroar|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|15/183
+|-damage|p1a: Incineroar|72/100|[from] Recoil
+|
+|-heal|p1b: Heatran|43/100|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|26/183|[from] Grassy Terrain
+|-heal|p1a: Incineroar|78/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798114241
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Gholdengo|Shadow Ball|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Incineroar|Parting Shot|p2b: Sneasler
+|-unboost|p2b: Sneasler|atk|1
+|-unboost|p2b: Sneasler|spa|1
+|
+|t:|1798114255
+|switch|p1a: Rillaboom|Rillaboom, L50, M, shiny|100/100|[from] Parting Shot
+|
+|-heal|p1b: Heatran|49/100|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|37/183|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798114265
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|163/187
+|cant|p2b: Sneasler|flinch
+|move|p1b: Heatran|Earth Power|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-heal|p2b: Sneasler|174/187|[from] Grassy Terrain
+|-heal|p1b: Heatran|55/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798114266
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|4
+|
+|t:|1798114289
+|switch|p1a: Incineroar|Incineroar, L50, F, shiny|78/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Heatran|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-damage|p1a: Incineroar|47/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|72/100|[from] item: Sitrus Berry
+|
+|-heal|p2b: Sneasler|185/187|[from] Grassy Terrain
+|-heal|p1b: Heatran|61/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|78/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798114310
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Incineroar|49/100
+|-damage|p1b: Heatran|43/100
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|18/100
+|
+|-heal|p2b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Heatran|24/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|55/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798114318
+|switch|p1a: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-damage|p1a: Rillaboom|89/100
+|move|p2a: Salamence|Hyper Voice|p1b: Heatran|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|29/100
+|
+|-heal|p1b: Heatran|30/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|35/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798114335
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1b: Heatran|Magma Storm|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-heal|p1b: Heatran|36/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|41/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798114360
+|switch|p1a: Incineroar|Incineroar, L50, F, shiny|55/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-end|p1b: Heatran|Substitute
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p2a: Salamence|Hyper Voice|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Incineroar|23/100
+|-damage|p1b: Heatran|18/100
+|move|p1b: Heatran|Magma Storm|p2b: Sneasler
+|-damage|p2b: Sneasler|3/187
+|-activate|p2b: Sneasler|move: Magma Storm|[of] p1b: Heatran
+|
+|-heal|p2b: Sneasler|14/187|[from] Grassy Terrain
+|-heal|p1b: Heatran|24/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|29/100|[from] Grassy Terrain
+|-damage|p2b: Sneasler|0 fnt|[from] move: Magma Storm|[partiallytrapped]
+|faint|p2b: Sneasler
+|upkeep
+|
+|t:|1798114360
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|turn|9
+|
+|t:|1798114403
+|switch|p1a: Rillaboom|Rillaboom, L50, M, shiny|41/100
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Heatran|30/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798114416
+|switch|p1a: Incineroar|Incineroar, L50, F, shiny|29/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|10
+|
+|t:|1798114427
+|move|p1a: Incineroar|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|187/207
+|move|p2a: Salamence|Hyper Voice|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|1
+|-damage|p1a: Incineroar|0 fnt
+|-damage|p1b: Heatran|12/100
+|faint|p1a: Incineroar
+|move|p1b: Heatran|Magma Storm|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|11/207
+|-activate|p2b: Rillaboom|move: Magma Storm|[of] p1b: Heatran
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p1b: Heatran|18/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|23/207|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|0 fnt|[from] move: Magma Storm|[partiallytrapped]
+|faint|p2b: Rillaboom
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798114442
+|switch|p1a: Basculegion|Basculegion, L50, M, shiny|100/100
+|turn|11
+|
+|t:|1798114447
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1b: Heatran|Magma Storm|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798114452
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1b: Heatran|Magma Storm|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798114456
+|move|p1a: Basculegion|Last Respects|p2a: Salamence
+|-damage|p2a: Salamence|42/172
+|move|p2a: Salamence|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|28/100
+|-unboost|p2a: Salamence|spa|2
+|move|p1b: Heatran|Magma Storm|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|Opponent

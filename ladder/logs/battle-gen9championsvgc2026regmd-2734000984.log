@@ -1,0 +1,182 @@
+|t:|1798150796
+|gametype|doubles
+|player|p1|StockvishDragonite|170|1274
+|player|p2|Opponent|102|1317
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798150804
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-fail|p1b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1b: Dragonite
+|turn|1
+|
+|t:|1798150806
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Kingambit|Sucker Punch|p2b: Heatran
+|-damage|p2b: Heatran|37/100
+|move|p2a: Salamence|Draco Meteor|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|83/168
+|-unboost|p2a: Salamence|spa|2
+|move|p1b: Dragonite|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Heatran|Heat Wave|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Dragonite|48/168
+|faint|p1a: Kingambit
+|-damage|p2b: Heatran|27/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798150809
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798150811
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-heal|p1a: Basculegion|14/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798150812
+|switch|p2a: Heatran|Heatran, L50, F|27/100
+|turn|3
+|
+|t:|1798150815
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Rillaboom|Grassy Glide||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2b: Rillaboom
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|44/100
+|
+|-heal|p1a: Basculegion|27/210|[from] Grassy Terrain
+|-heal|p2a: Heatran|33/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|50/100g|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798150818
+|move|p2b: Rillaboom|Grassy Glide||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2b: Rillaboom
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Farigiraf|Psychic|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|16/100
+|move|p2a: Heatran|Heat Wave|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Farigiraf|138/224
+|faint|p1a: Basculegion
+|-damage|p2a: Heatran|6/100|[from] item: Life Orb
+|
+|-heal|p1b: Farigiraf|152/224|[from] Grassy Terrain
+|-heal|p2a: Heatran|12/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798150818
+|switch|p1a: Dragonite|Dragonite-Mega, L50, F|48/168
+|turn|5
+|
+|t:|1798150820
+|move|p1b: Farigiraf|Helping Hand|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p1b: Farigiraf|166/224|[from] Grassy Terrain
+|-heal|p2a: Heatran|18/100|[from] Grassy Terrain
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798150822
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1b: Farigiraf|Psychic|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|2/100
+|
+|-heal|p1b: Farigiraf|180/224|[from] Grassy Terrain
+|-heal|p2a: Heatran|8/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798150824
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798150827
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|move|p1a: Dragonite|Heat Wave|p2a: Heatran
+|-start|p2a: Heatran|ability: Flash Fire
+|move|p1b: Farigiraf|Psychic|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|StockvishDragonite

@@ -1,0 +1,153 @@
+|t:|1798143119
+|gametype|doubles
+|player|p1|Opponent|169|1627
+|player|p2|Stockvishy|266|1690
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Terrakion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798143150
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Terrakion|Terrakion, L50|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798143162
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Terrakion|Rock Slide|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|180/226
+|-damage|p2b: Dragonite|123/168
+|cant|p2b: Dragonite|flinch
+|move|p1b: Rillaboom|Wood Hammer|p2b: Dragonite
+|-resisted|p2b: Dragonite|2
+|-damage|p2b: Dragonite|88/168
+|-damage|p1b: Rillaboom|94/100|[from] Recoil
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p2a: Farigiraf|194/226|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798143169
+|move|p1a: Terrakion|Protect|p1a: Terrakion
+|-singleturn|p1a: Terrakion|Protect
+|move|p2a: Farigiraf|Psychic|p1a: Terrakion
+|-activate|p1a: Terrakion|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|43/226
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|99/226|[from] item: Sitrus Berry
+|-damage|p1b: Rillaboom|75/100|[from] Recoil
+|move|p2b: Dragonite|Dragon Pulse|p1a: Terrakion
+|-activate|p1a: Terrakion|move: Protect
+|
+|-heal|p2a: Farigiraf|113/226|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|81/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798143175
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|move|p2a: Farigiraf|Psychic|p1a: Froslass
+|-damage|p1a: Froslass|46/100
+|-start|p2a: Farigiraf|Disable|Psychic|[from] ability: Cursed Body|[of] p1a: Froslass
+|move|p1b: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Rillaboom|63/100|[from] Recoil
+|move|p2b: Dragonite|Dragon Pulse|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-heal|p1b: Rillaboom|69/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798143202
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798143229
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|6/210
+|move|p2a: Basculegion|Last Respects|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Dragonite|Heat Wave|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|21/100
+|
+|-heal|p1b: Rillaboom|27/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|19/210|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798143256
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Dragonite|Dragon Pulse|p1a: Sneasler
+|-damage|p1a: Sneasler|39/100
+|move|p1a: Sneasler|Gunk Shot|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|-heal|p1b: Rillaboom|32/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|44/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798143258
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798143263
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Sneasler|Acrobatics|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798143267
+|move|p1a: Sneasler|Acrobatics|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

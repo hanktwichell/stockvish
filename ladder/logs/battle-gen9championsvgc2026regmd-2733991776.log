@@ -1,0 +1,143 @@
+|t:|1798149274
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1717
+|player|p2|Opponent|2|1691
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798149288
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-ability|p1a: Gardevoir|Prankster|Trace|[from] ability: Trace|[of] p2a: Whimsicott
+|turn|1
+|
+|t:|1798149291
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|move|p2a: Whimsicott|Moonblast|p1b: Indeedee
+|-damage|p1b: Indeedee|108/154
+|move|p2b: Gholdengo|Make It Rain|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|97/172
+|-damage|p1b: Indeedee|12/154
+|-unboost|p2b: Gholdengo|spa|2
+|move|p1b: Indeedee|Trick Room|p1b: Indeedee
+|-fieldstart|move: Trick Room|[of] p1b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798149295
+|switch|p1b: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p1b: Gardevoir|Good as Gold|Trace|[from] ability: Trace|[of] p2b: Gholdengo
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Incineroar|Flare Blitz|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|63/100
+|-damage|p1a: Incineroar|64/172|[from] Recoil
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|107/172|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798149298
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Whimsicott|Protect||[still]
+|-fail|p2a: Whimsicott
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Gardevoir|Hyper Voice|p2b: Regidrago|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-damage|p2a: Whimsicott|12/100
+|move|p1a: Incineroar|Throat Chop|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|upkeep
+|
+|t:|1798149299
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1798149303
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Gardevoir|Expanding Force|p2b: Regidrago|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798149304
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1798149307
+|move|p1a: Regidrago|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|17/100
+|-damage|p1a: Regidrago|248/275|[from] item: Life Orb
+|move|p1b: Gardevoir|Expanding Force|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Charizard|29/100
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Charizard|Heat Wave|p1b: Gardevoir|[spread] p1b
+|-miss|p2a: Charizard|p1a: Regidrago
+|-damage|p1b: Gardevoir|63/171
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798149311
+|move|p2a: Charizard|Heat Wave|p1b: Gardevoir|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|172/275
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|move|p1a: Regidrago|Dragon Energy|p2a: Charizard
+|-crit|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|-damage|p1a: Regidrago|145/275|[from] item: Life Orb
+|
+|win|StockvishSalamence

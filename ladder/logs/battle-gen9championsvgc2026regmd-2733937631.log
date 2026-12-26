@@ -1,0 +1,175 @@
+|t:|1798140386
+|gametype|doubles
+|player|p1|Opponent|169|1646
+|player|p2|Stockvishy|266|1679
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Terrakion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798140416
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Terrakion|Terrakion, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798140442
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Terrakion|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|27/207
+|-unboost|p1b: Terrakion|def|1
+|-unboost|p1b: Terrakion|spd|1
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798140448
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Dragonite|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|60/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|48/100
+|move|p1a: Heatran|Flash Cannon|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p1a: Heatran|54/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|66/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798140451
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798140478
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|6/210
+|move|p2b: Dragonite|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|25/100
+|move|p2a: Basculegion|Liquidation|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2a: Basculegion|19/210|[from] Grassy Terrain
+|-heal|p1a: Heatran|60/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|31/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798140505
+|switch|p2b: Farigiraf|Farigiraf, L50, M|226/226
+|move|p1b: Rillaboom|Grassy Glide||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p1b: Rillaboom
+|move|p2a: Basculegion|Last Respects|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-heal|p2a: Basculegion|32/210|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|37/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798140532
+|switch|p1a: Terrakion|Terrakion, L50|100/100
+|turn|5
+|
+|t:|1798140543
+|move|p2a: Basculegion|Aqua Jet|p1a: Terrakion
+|-supereffective|p1a: Terrakion|1
+|-damage|p1a: Terrakion|35/100
+|move|p1a: Terrakion|Close Combat|p2b: Farigiraf
+|-damage|p2b: Farigiraf|111/226
+|-unboost|p1a: Terrakion|def|1
+|-unboost|p1a: Terrakion|spd|1
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|167/226|[from] item: Sitrus Berry
+|move|p1b: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|16/226
+|-damage|p1b: Rillaboom|13/100|[from] Recoil
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p2b: Farigiraf|30/226|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|18/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|45/210|[from] Grassy Terrain
+|-heal|p1a: Terrakion|41/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798140555
+|move|p1a: Terrakion|Protect|p1a: Terrakion
+|-singleturn|p1a: Terrakion|Protect
+|move|p2b: Farigiraf|Psychic|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Basculegion|Liquidation|p1a: Terrakion
+|-activate|p1a: Terrakion|move: Protect
+|
+|-heal|p2b: Farigiraf|44/226|[from] Grassy Terrain
+|-heal|p2a: Basculegion|58/210|[from] Grassy Terrain
+|-heal|p1a: Terrakion|47/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798140556
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|turn|7
+|
+|t:|1798140562
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Farigiraf|Psychic|p1a: Terrakion
+|-supereffective|p1a: Terrakion|1
+|-damage|p1a: Terrakion|0 fnt
+|faint|p1a: Terrakion
+|move|p2a: Basculegion|Last Respects|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798140566
+|move|p2b: Farigiraf|Psychic|p1b: Froslass
+|-damage|p1b: Froslass|57/100
+|move|p2a: Basculegion|Last Respects|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|win|Stockvishy

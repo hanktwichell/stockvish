@@ -1,0 +1,153 @@
+|t:|1798141548
+|gametype|doubles
+|player|p1|Opponent|169|1826
+|player|p2|StockvishTyranitar|170|1920
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798141579
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|switch|p2b: Kingambit|Kingambit, L50, F|203/203
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798141595
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1b: Floette|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|46/203
+|move|p2a: Milotic|Hypnosis|p1b: Floette|[miss]
+|-miss|p2a: Milotic|p1b: Floette
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798141597
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Floette|atk|1
+|turn|2
+|
+|t:|1798141611
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Floette|Dazzling Gleam|p2a: Milotic|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Milotic|127/200
+|move|p2a: Milotic|Hypnosis|p1b: Floette
+|-status|p1b: Floette|slp|[from] move: Hypnosis
+|move|p1a: Rillaboom|Wood Hammer|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1a: Rillaboom|79/100|[from] Recoil
+|
+|-heal|p1a: Rillaboom|85/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798141612
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|3
+|
+|t:|1798141625
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-boost|p2b: Staraptor|atk|1
+|move|p2b: Staraptor|Brave Bird|p1b: Floette
+|-damage|p1b: Floette|8/100 slp
+|-damage|p2b: Staraptor|136/189|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1a: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|85/100
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Incineroar|91/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798141637
+|switch|p1b: Rillaboom|Rillaboom, L50, F|85/100
+|turn|4
+|
+|t:|1798141649
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|107/189
+|cant|p2b: Staraptor|flinch
+|move|p1a: Incineroar|Flare Blitz|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|91/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|97/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798141662
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Incineroar
+|move|p2a: Ninetales|Blizzard|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|20/100y
+|move|p1b: Rillaboom|Wood Hammer|p2a: Ninetales
+|-damage|p2a: Ninetales|23/152
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|32/152|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798141666
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|turn|6
+|
+|t:|1798141670
+|move|p2b: Staraptor|Brave Bird|p1b: Garchomp
+|-damage|p1b: Garchomp|14/100
+|-damage|p2b: Staraptor|84/189|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-damage|p2b: Staraptor|32/189|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1b: Garchomp
+|-supereffective|p1b: Garchomp|2
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|win|StockvishTyranitar

@@ -46,14 +46,15 @@ export function closedGuesses(board: Board, factory: SetFactory): EngineQuestion
 }
 
 /** Several `best` answers for the same decision as one: the average mix and win chances. */
-export function mergeAnswers(answers: any[]): any {
-  const good = answers.filter(a => a && !a.error && Array.isArray(a.values));
+export function mergeAnswers(answers: any[], weights?: number[]): any {
+  const ok = (a: any) => a && !a.error && Array.isArray(a.values), good = answers.filter(ok);
   if (good.length < 2) return good[0] || answers[0];
+  const w = weights ? weights.filter((_, i) => ok(answers[i])) : good.map(() => 1), whole = w.reduce((a, b) => a + b, 0);
   const average = (field: 'values' | 'policy', missing: (a: any) => number) => {
     const by = good.map(a => new Map<string, number>(a[field]));
-    return [...new Set(by.flatMap(m => [...m.keys()]))].map(c => [c, good.reduce((t, a, i) => t + (by[i].get(c) ?? missing(a)), 0) / good.length] as [string, number]).sort((a, b) => b[1] - a[1]);
+    return [...new Set(by.flatMap(m => [...m.keys()]))].map(c => [c, good.reduce((t, a, i) => t + w[i] * (by[i].get(c) ?? missing(a)), 0) / whole] as [string, number]).sort((a, b) => b[1] - a[1]);
   };
-  const policy = average('policy', () => 0), mean = (f: string) => typeof good[0][f] === 'number' ? good.reduce((t, a) => t + (a[f] ?? good[0][f]), 0) / good.length : undefined;
+  const policy = average('policy', () => 0), mean = (f: string) => typeof good[0][f] === 'number' ? good.reduce((t, a, i) => t + w[i] * (a[f] ?? good[0][f]), 0) / whole : undefined;
   return {
     ...good[0], choice: policy[0]?.[0] ?? good[0].choice, policy, values: average('values', a => Math.min(...a.values.map((v: [string, number]) => v[1]))),
     value: mean('value'), p1_win: mean('p1_win'), sims: good.reduce((t, a) => t + (a.sims || 0), 0), ...(good[0].ms ? { ms: good.reduce((t, a) => t + (a.ms || 0), 0) } : {}),

@@ -1,0 +1,153 @@
+|t:|1798140285
+|gametype|doubles
+|player|p1|Opponent|1|1671
+|player|p2|StockvishSalamence|1|1837
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Delphox, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798140293
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|1
+|
+|t:|1798140296
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|84/100
+|cant|p1a: Sneasler|flinch
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Arcanine|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798140298
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Arcanine|Flare Blitz|p1a: Farigiraf
+|-damage|p1a: Farigiraf|46/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|71/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798140300
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Arcanine|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Farigiraf|Psychic|p2a: Milotic
+|-damage|p2a: Milotic|166/202
+|
+|-heal|p2a: Milotic|178/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798140300
+|switch|p1b: Sneasler|Sneasler, L50, M|84/100
+|turn|4
+|
+|t:|1798140302
+|move|p1b: Sneasler|Rock Slide|p2a: Milotic|[spread] p2a,p2b
+|-supereffective|p2b: Arcanine|1
+|-damage|p2a: Milotic|139/202
+|-damage|p2b: Arcanine|86/172
+|move|p2b: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Milotic|Muddy Water|p1a: Farigiraf
+|-damage|p1a: Farigiraf|42/100
+|move|p1a: Farigiraf|Thunderbolt|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|85/202
+|
+|-heal|p2a: Milotic|97/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798140303
+|switch|p1b: Delphox|Delphox, L50, F|100/100
+|turn|5
+|
+|t:|1798140305
+|detailschange|p1b: Delphox|Delphox-Mega, L50, F
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p1b: Delphox|Psychic|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Milotic|Muddy Water|p1a: Farigiraf|[spread] p1b
+|-miss|p2a: Milotic|p1a: Farigiraf
+|-supereffective|p1b: Delphox|1
+|-crit|p1b: Delphox
+|-damage|p1b: Delphox|35/100
+|move|p1a: Farigiraf|Thunderbolt|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|41/202
+|
+|-heal|p2a: Milotic|53/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798140306
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|6
+|
+|t:|1798140308
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Delphox|Psychic|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p2a: Milotic|65/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798140310
+|move|p1a: Farigiraf|Helping Hand|p1b: Delphox
+|-singleturn|p1b: Delphox|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Delphox|Heat Wave|p2b: Raichu|[spread] p2b
+|-miss|p1b: Delphox|p2a: Milotic
+|-damage|p2b: Raichu|4/137
+|move|p2b: Raichu|Zap Cannon|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p2a: Milotic|Muddy Water|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|
+|win|StockvishSalamence

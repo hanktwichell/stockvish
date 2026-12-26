@@ -1,0 +1,201 @@
+|t:|1798178588
+|gametype|doubles
+|player|p1|Opponent|169|1831
+|player|p2|StockvishTyranitar|170|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798178595
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|217/217
+|switch|p2b: Rillaboom|Rillaboom, L50, M|195/195
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798178598
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|91/100
+|cant|p1b: Salamence|flinch
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798178601
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Annihilape|107/217
+|-damage|p2b: Rillaboom|79/195
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|161/217|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Drain Punch|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2b: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Rillaboom|14/195|[from] Recoil
+|
+|-heal|p2a: Annihilape|174/217|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|26/195|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798178601
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798178603
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Salamence
+|-resisted|p1b: Salamence|2
+|-damage|p1b: Salamence|85/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Annihilape|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Annihilape|187/217|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798178606
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|171/171
+|turn|4
+|
+|t:|1798178608
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Annihilape
+|-damage|p2a: Annihilape|126/217
+|move|p1b: Salamence|Hyper Voice|p2b: Arcanine|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|22/217
+|move|p2a: Annihilape|Drain Punch|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-heal|p2a: Annihilape|111/217|[from] drain|[of] p1a: Kingambit
+|faint|p1a: Kingambit
+|
+|-heal|p2a: Annihilape|124/217|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798178609
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798178611
+|move|p2b: Arcanine|Protect||[still]
+|-fail|p2b: Arcanine
+|move|p1a: Sneasler|Fake Out|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-crit|p2b: Arcanine
+|-damage|p2b: Arcanine|149/171
+|-status|p2b: Arcanine|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p1b: Salamence|Hyper Voice|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Annihilape|4/217
+|-damage|p2b: Arcanine|110/171 psn
+|move|p2a: Annihilape|Rage Fist|p1a: Sneasler
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|
+|-heal|p1a: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|120/171 psn|[from] Grassy Terrain
+|-heal|p2a: Annihilape|17/217|[from] Grassy Terrain
+|-damage|p2b: Arcanine|99/171 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798178614
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Arcanine|Extreme Speed|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Arcanine|55/171 psn
+|faint|p2a: Annihilape
+|
+|-damage|p2b: Arcanine|34/171 psn|[from] psn
+|upkeep
+|
+|t:|1798178614
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Salamence|atk|1
+|turn|7
+|
+|t:|1798178617
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p1b: Salamence|Draco Meteor|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2a: Salamence
+|move|p2b: Arcanine|Head Smash|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|-damage|p2b: Arcanine|13/171 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798178619
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Arcanine|Extreme Speed|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-damage|p2b: Arcanine|0 fnt|[from] psn
+|faint|p2b: Arcanine
+|
+|win|Opponent

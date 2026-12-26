@@ -1,0 +1,150 @@
+|t:|1798158113
+|gametype|doubles
+|player|p1|Opponent|2|1574
+|player|p2|Stockvishy|266|1626
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798158121
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|1
+|
+|t:|1798158127
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Heat Wave|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|108/172
+|-damage|p2b: Sneasler|13/155
+|move|p2a: Salamence|Hyper Voice|p1b: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-crit|p1a: Whimsicott
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Charizard|55/100
+|move|p2b: Sneasler|Rock Tomb|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798158129
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798158135
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|107/207
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798158141
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|29/207
+|-unboost|p2a: Kingambit|spa|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798158147
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|move|p2b: Basculegion|Aqua Jet|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798158148
+|switch|p1a: Regidrago|Regidrago, L50|90/100
+|turn|5
+|
+|t:|1798158155
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2a: Kingambit|4/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|-damage|p2a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2a: Kingambit
+|
+|-weather|none
+|upkeep
+|
+|t:|1798158157
+|switch|p2a: Sneasler|Sneasler, L50, F|13/155
+|turn|6
+|
+|t:|1798158163
+|move|p2a: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|11/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1a: Regidrago|Draco Meteor|p2b: Basculegion|[miss]
+|-miss|p1a: Regidrago|p2b: Basculegion
+|move|p2b: Basculegion|Liquidation|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvishy

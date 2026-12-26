@@ -1,0 +1,126 @@
+|t:|1798123923
+|gametype|doubles
+|player|p1|Opponent|102|1544
+|player|p2|StockvishSalamence|1|1667
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798123931
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798123934
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Excadrill|[spread] 
+|-activate|p2a: Tyranitar|move: Protect
+|-activate|p2b: Excadrill|move: Protect
+|move|p1b: Garchomp|Earthquake|p2b: Excadrill|[spread] p1a
+|-activate|p2a: Tyranitar|move: Protect
+|-activate|p2b: Excadrill|move: Protect
+|-damage|p1a: Regidrago|55/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|49/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798123937
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Regidrago|Dragon Energy|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Tyranitar|137/177
+|-damage|p2b: Rillaboom|155/207
+|move|p1b: Garchomp|Earthquake|p2b: Rillaboom|[spread] p1a,p2a,p2b
+|-supereffective|p2a: Tyranitar|1
+|-resisted|p2b: Rillaboom|1
+|-damage|p1a: Regidrago|29/100
+|-damage|p2a: Tyranitar|87/177
+|-damage|p2b: Rillaboom|134/207
+|move|p2a: Tyranitar|Knock Off|p1b: Garchomp
+|-damage|p1b: Garchomp|45/100
+|-damage|p2a: Tyranitar|65/177|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-enditem|p1b: Garchomp|Assault Vest|[from] move: Knock Off|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|22/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|122/207|[from] Sandstorm
+|-heal|p1a: Regidrago|29/100|[from] Grassy Terrain
+|-heal|p1b: Garchomp|51/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|76/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|134/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798123939
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|move|p2b: Rillaboom|Fake Out|p1b: Garchomp
+|-damage|p1b: Garchomp|36/100
+|-damage|p2b: Rillaboom|109/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|cant|p1b: Garchomp|flinch
+|move|p2a: Tyranitar|Knock Off|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2a: Tyranitar|54/177|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Charizard|94/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|97/207|[from] Sandstorm
+|-heal|p2a: Tyranitar|65/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|109/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798123941
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798123943
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Charizard|Scorching Sands|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Tyranitar|76/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|121/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|player|p1|
+|-message|Opponent lost due to inactivity.
+|
+|win|StockvishSalamence

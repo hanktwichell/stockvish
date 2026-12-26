@@ -1,0 +1,133 @@
+|t:|1798118348
+|gametype|doubles
+|player|p1|Opponent|1|1799
+|player|p2|Stockvish Bot|266|1932
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Talonflame, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798118356
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1b: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p2b: Sneasler
+|turn|1
+|
+|t:|1798118367
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Dire Claw|p1b: Indeedee
+|-damage|p1b: Indeedee|55/100
+|-status|p1b: Indeedee|psn
+|-damage|p2b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Garchomp|Dragon Claw|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|86/168
+|-damage|p1a: Garchomp|90/100|[from] item: Life Orb
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvish Bot|move: Tailwind
+|
+|-damage|p1b: Indeedee|43/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798118376
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|-ability|p1b: Gardevoir|Unburden|Trace|[from] ability: Trace|[of] p2b: Sneasler
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Gardevoir
+|-immune|p1b: Gardevoir
+|
+|upkeep
+|turn|3
+|
+|t:|1798118384
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|upkeep
+|
+|t:|1798118403
+|switch|p1a: Indeedee|Indeedee-F, L50, F|43/100 psn
+|turn|4
+|
+|t:|1798118415
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p1b: Gardevoir|Expanding Force|p2a: Dragonite|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-sideend|p2: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798118433
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798118437
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p1b: Gardevoir|Expanding Force|p2b: Sneasler|[spread] p2b
+|-immune|p2a: Kingambit
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Iron Head|p1b: Gardevoir
+|-supereffective|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798118438
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798118440
+|move|p2b: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Stockvish Bot

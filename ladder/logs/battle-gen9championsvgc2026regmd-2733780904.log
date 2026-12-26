@@ -1,0 +1,196 @@
+|t:|1798113473
+|gametype|doubles
+|player|p1|Opponent|170|1621
+|player|p2|StockvishTyranitar|170|1868
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Lycanroc-Dusk, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Meganium, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798113493
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Latias|Latias, L50, F|100/100
+|switch|p1b: Meganium|Meganium, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Latias|atk|1
+|-unboost|p1b: Meganium|atk|1
+|turn|1
+|
+|t:|1798113518
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|detailschange|p1b: Meganium|Meganium-Mega, L50, M
+|-mega|p1b: Meganium|Meganium|Meganiumite
+|move|p1a: Latias|Tailwind|p1a: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Meganium|Weather Ball|p2b: Ceruledge
+|-start|p2b: Ceruledge|ability: Flash Fire
+|move|p2a: Milotic|Hypnosis|p1a: Latias|[miss]
+|-miss|p2a: Milotic|p1a: Latias
+|
+|upkeep
+|turn|2
+|
+|t:|1798113536
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Latias|Mist Ball|p2a: Ceruledge
+|-damage|p2a: Ceruledge|107/182
+|-unboost|p2a: Ceruledge|spa|1
+|move|p1b: Meganium|Solar Beam||[still]
+|-prepare|p1b: Meganium|Solar Beam
+|-activate|p1b: Meganium|ability: Mega Sol
+|-anim|p1b: Meganium|Solar Beam|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|45/182
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|90/182|[from] item: Sitrus Berry
+|move|p2b: Milotic|Hypnosis|p1b: Meganium|[miss]
+|-miss|p2b: Milotic|p1b: Meganium
+|
+|upkeep
+|turn|3
+|
+|t:|1798113558
+|switch|p2a: Kingambit|Kingambit, L50, M|203/203
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Latias|Mist Ball|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1b: Meganium|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798113559
+|switch|p2a: Ceruledge|Ceruledge, L50, M|90/182
+|turn|4
+|
+|t:|1798113568
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Meganium|Earth Power|p2a: Milotic
+|-damage|p2a: Milotic|141/200
+|-unboost|p2a: Milotic|spd|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|move|p2a: Milotic|Hypnosis|p1a: Latias
+|-activate|p1a: Latias|move: Protect
+|
+|-heal|p2a: Milotic|153/200|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798113577
+|move|p1b: Meganium|Protect|p1b: Meganium
+|-singleturn|p1b: Meganium|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Latias|Tailwind|p1a: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Milotic|Hypnosis|p1a: Latias|[miss]
+|-miss|p2a: Milotic|p1a: Latias
+|
+|-heal|p2a: Milotic|165/200|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798113584
+|move|p1a: Latias|Protect|p1a: Latias
+|-singleturn|p1a: Latias|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Meganium|Solar Beam||[still]
+|-prepare|p1b: Meganium|Solar Beam
+|-activate|p1b: Meganium|ability: Mega Sol
+|-anim|p1b: Meganium|Solar Beam|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|30/182
+|move|p2b: Milotic|Hypnosis|p1a: Latias
+|-activate|p1a: Latias|move: Protect
+|
+|-heal|p2b: Milotic|177/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798113588
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Latias|Mist Ball|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1b: Meganium|Solar Beam||[still]
+|-prepare|p1b: Meganium|Solar Beam
+|-activate|p1b: Meganium|ability: Mega Sol
+|-anim|p1b: Meganium|Solar Beam|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-crit|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|upkeep
+|
+|t:|1798113588
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Latias|atk|1
+|-unboost|p1b: Meganium|atk|1
+|turn|8
+|
+|t:|1798113592
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p1a: Latias|Mist Ball|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|51/189
+|move|p1b: Meganium|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798113594
+|move|p1b: Meganium|Protect|p1b: Meganium
+|-singleturn|p1b: Meganium|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Latias
+|-resisted|p1a: Latias|1
+|-damage|p1a: Latias|69/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Latias|Mist Ball|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

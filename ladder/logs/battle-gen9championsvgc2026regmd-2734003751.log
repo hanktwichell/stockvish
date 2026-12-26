@@ -1,0 +1,144 @@
+|t:|1798151269
+|gametype|doubles
+|player|p1|StockvishDragonite|170|1427
+|player|p2|Opponent|265|1377
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798151280
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798151298
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|25/207
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1a: Kingambit|Low Kick|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|158/168|[from] Sandstorm
+|upkeep
+|
+|t:|1798151298
+|switch|p2a: Milotic|Milotic, L50, F|100/100
+|turn|2
+|
+|t:|1798151316
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Milotic|Ice Beam|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|148/168|[from] Sandstorm
+|-damage|p2a: Milotic|94/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798151331
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|move|p1b: Dragonite|Heat Wave|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Milotic|84/100
+|-damage|p2b: Gholdengo|49/100
+|-status|p2b: Gholdengo|brn
+|move|p1a: Kingambit|Low Kick|p2b: Gholdengo
+|-immune|p2b: Gholdengo
+|move|p2a: Milotic|Ice Beam|p1b: Dragonite
+|-supereffective|p1b: Dragonite|2
+|-damage|p1b: Dragonite|28/168
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|18/168|[from] Sandstorm
+|-damage|p2a: Milotic|78/100|[from] Sandstorm
+|-damage|p2b: Gholdengo|43/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798151348
+|move|p1b: Dragonite|Heat Wave|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Milotic|68/100
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Milotic
+|-damage|p2a: Milotic|17/100
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|42/100|[from] item: Sitrus Berry
+|move|p2a: Milotic|Scald|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Milotic|36/100|[from] Sandstorm
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798151350
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|turn|5
+|
+|t:|1798151365
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|41/100
+|move|p2b: Excadrill|High Horsepower|p1b: Basculegion
+|-damage|p1b: Basculegion|68/210
+|move|p1b: Basculegion|Last Respects|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798151376
+|move|p1a: Kingambit|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1b: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|win|StockvishDragonite

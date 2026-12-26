@@ -1,0 +1,168 @@
+|t:|1798132273
+|gametype|doubles
+|player|p1|Stockvishy|266|1616
+|player|p2|Opponent|169|1725
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798132282
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|147/147
+|switch|p1b: Regieleki|Regieleki, L50|157/157
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798132285
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Regieleki
+|-activate|p1b: Regieleki|move: Protect
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Kingambit|75/100
+|-status|p2b: Kingambit|frz
+|faint|p2a: Rillaboom
+|cant|p2b: Kingambit|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|81/100 frz|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798132286
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798132289
+|cant|p2b: Kingambit|frz
+|move|p2a: Sneasler|Rock Slide|p1a: Froslass|[spread] p1b
+|-miss|p2a: Sneasler|p1a: Froslass
+|-damage|p1b: Regieleki|94/157
+|move|p1b: Regieleki|Thunderbolt|p2a: Sneasler
+|-damage|p2a: Sneasler|31/100
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Kingambit|54/100 frz
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regieleki|103/157|[from] Grassy Terrain
+|-heal|p2b: Kingambit|61/100 frz|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798132289
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1798132292
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-curestatus|p2b: Kingambit|frz|[msg]
+|move|p2b: Kingambit|Sucker Punch|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|move|p2a: Froslass|Shadow Ball|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|67/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798132294
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|turn|4
+|
+|t:|1798132296
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Froslass|[spread] 
+|-activate|p2a: Froslass|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kingambit|73/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798132299
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|33/100
+|move|p2b: Kingambit|Assurance|p1a: Heatran
+|-damage|p1a: Heatran|125/198
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Froslass|36/100
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|none
+|-heal|p2a: Froslass|42/100|[from] Grassy Terrain
+|-heal|p1a: Heatran|137/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798132301
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1a: Heatran|Flash Cannon|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798132304
+|move|p2a: Froslass|Blizzard|p1a: Heatran|[spread] p1b
+|-miss|p2a: Froslass|p1a: Heatran
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|69/207
+|-status|p1b: Rillaboom|frz
+|cant|p1b: Rillaboom|frz
+|move|p1a: Heatran|Flash Cannon|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Stockvishy

@@ -1,0 +1,141 @@
+|t:|1798141129
+|gametype|doubles
+|player|p1|Opponent|169|1798
+|player|p2|Stockvishy|266|1733
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798141160
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|167/167
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Ninetales|atk|1
+|turn|1
+|
+|t:|1798141175
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|75/100
+|-status|p1a: Rillaboom|par
+|move|p1b: Ninetales|Aurora Veil|p1b: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Incineroar|Flare Blitz|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|1/100 par
+|-damage|p2b: Incineroar|152/202|[from] Recoil
+|move|p1a: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|32/167
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Raichu|42/167|[from] Grassy Terrain
+|-heal|p2b: Incineroar|164/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798141190
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798141205
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|85/207
+|-damage|p1a: Basculegion|79/100|[from] Recoil
+|move|p1b: Ninetales|Blizzard|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|59/207
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Basculegion|85/100|[from] Grassy Terrain
+|-heal|p2a: Raichu|52/167|[from] Grassy Terrain
+|-heal|p2b: Kingambit|71/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798141219
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2b: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Kingambit|51/207|[from] item: Life Orb
+|move|p2a: Raichu|Zap Cannon|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Raichu|62/167|[from] Grassy Terrain
+|-heal|p2b: Kingambit|63/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798141230
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100
+|turn|4
+|
+|t:|1798141241
+|switch|p2b: Incineroar|Incineroar, L50, F|164/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|149/202
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Raichu|72/167|[from] Grassy Terrain
+|-heal|p2b: Incineroar|161/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798141251
+|move|p2a: Raichu|Zap Cannon|p1a: Ninetales
+|-damage|p1a: Ninetales|57/100
+|-status|p1a: Ninetales|par
+|move|p1a: Ninetales|Encore||[still]
+|-fail|p1a: Ninetales
+|move|p2b: Incineroar|Flare Blitz|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|-damage|p2b: Incineroar|127/202|[from] Recoil
+|
+|win|Stockvishy

@@ -1,0 +1,161 @@
+|t:|1798121174
+|gametype|doubles
+|player|p1|Opponent|265|1598
+|player|p2|StockvishTyranitar|170|1793
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798121216
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|1
+|
+|t:|1798121232
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Dazzling Gleam|p2a: Milotic|[spread] p2a,p2b
+|-damage|p2a: Milotic|128/200
+|-damage|p2b: Ninetales|68/152
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Ninetales
+|-damage|p2b: Ninetales|8/152
+|move|p2a: Milotic|Hypnosis|p1a: Floette
+|-status|p1a: Floette|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|140/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798121251
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Ninetales|Blizzard|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|82/100
+|-damage|p1b: Sneasler|51/100
+|move|p2a: Milotic|Muddy Water|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Kingambit|61/100
+|-damage|p1b: Sneasler|17/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|152/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798121267
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|move|p1b: Sneasler|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|55/200
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Milotic|Hypnosis|p1a: Kingambit
+|-status|p1a: Kingambit|slp|[from] move: Hypnosis
+|cant|p1a: Kingambit|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|67/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798121287
+|switch|p1a: Floette|Floette-Mega, L50, F|100/100 slp
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Sneasler|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Milotic
+|move|p2b: Ceruledge|Bitter Blade|p1a: Floette
+|-damage|p1a: Floette|38/100 slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798121290
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|5
+|
+|t:|1798121308
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|-weather|none
+|upkeep
+|
+|t:|1798121309
+|switch|p1b: Kingambit|Kingambit, L50, M|61/100 slp
+|turn|6
+|
+|t:|1798121324
+|cant|p1b: Kingambit|slp
+|move|p2a: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|45/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|166/189|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2b: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|20/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|65/182|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798121325
+|switch|p1b: Floette|Floette-Mega, L50, F|38/100 slp
+|-ability|p1b: Floette|Fairy Aura
+|turn|7
+|
+|t:|1798121334
+|cant|p1b: Floette|slp
+|move|p2a: Staraptor|Brave Bird|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Staraptor|143/189|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|-damage|p2a: Staraptor|114/189|[from] Recoil
+|move|p2b: Ceruledge|Bitter Blade|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|-heal|p2b: Ceruledge|94/182|[from] drain|[of] p1b: Floette
+|faint|p1b: Floette
+|
+|win|StockvishTyranitar

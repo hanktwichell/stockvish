@@ -1,0 +1,149 @@
+|t:|1798178133
+|gametype|doubles
+|player|p1|Opponent|1|1720
+|player|p2|Stockvishy|266|1838
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798178141
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798178144
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|125/224
+|-status|p2a: Farigiraf|par
+|move|p2b: Dragonite|Heat Wave|p1a: Indeedee|[spread] p1b
+|-miss|p2b: Dragonite|p1a: Indeedee
+|-damage|p1b: Raichu|61/100
+|-status|p1b: Raichu|brn
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-damage|p1b: Raichu|55/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798178146
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Indeedee|Psyshock|p2b: Dragonite
+|-damage|p2b: Dragonite|141/168
+|move|p2b: Dragonite|Heat Wave|p1b: Raichu|[spread] p1a,p1b
+|-damage|p1a: Indeedee|58/100
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798178148
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798178151
+|move|p2a: Farigiraf|Psychic|p1a: Indeedee
+|-resisted|p1a: Indeedee|1
+|-damage|p1a: Indeedee|36/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Dragonite
+|-damage|p2b: Dragonite|41/168
+|move|p1a: Indeedee|Psyshock|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|
+|upkeep
+|
+|t:|1798178153
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798178155
+|move|p1a: Indeedee|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Farigiraf|Psychic|p1a: Indeedee
+|-resisted|p1a: Indeedee|1
+|-damage|p1a: Indeedee|15/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798178156
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|5
+|
+|t:|1798178158
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2b: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|move|p2a: Basculegion|Last Respects|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798178160
+|move|p1b: Sneasler|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|159/210
+|-damage|p2b: Kingambit|157/207
+|cant|p2a: Basculegion|flinch
+|move|p2b: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|23/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798178162
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

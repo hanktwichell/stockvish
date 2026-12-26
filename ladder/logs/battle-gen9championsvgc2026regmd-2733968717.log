@@ -1,0 +1,201 @@
+|t:|1798145418
+|gametype|doubles
+|player|p1|Opponent|169|1746
+|player|p2|Stockvishy|266|1703
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798145427
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|157/157
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798145430
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p2a: Sneasler|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|83/100
+|move|p1b: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|108/172
+|cant|p1a: Rillaboom|flinch
+|
+|-heal|p1a: Rillaboom|89/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798145433
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1a: Rillaboom|Grassy Glide|p2b: Salamence
+|-resisted|p2b: Salamence|2
+|-damage|p2b: Salamence|95/172
+|-damage|p1a: Rillaboom|80/100|[from] item: Life Orb
+|move|p1b: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|52/172
+|move|p2b: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Sneasler|1/100
+|faint|p1a: Rillaboom
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Sneasler
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798145433
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|turn|3
+|
+|t:|1798145436
+|switch|p2a: Primarina|Primarina, L50, F|187/187
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Dondozo|Protect||[still]
+|-fail|p1b: Dondozo
+|
+|upkeep
+|turn|4
+|
+|t:|1798145439
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Dondozo|Order Up|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|-boost|p1b: Dondozo|atk|1
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|upkeep
+|
+|t:|1798145441
+|switch|p2b: Sneasler|Sneasler, L50, M|157/157
+|turn|5
+|
+|t:|1798145443
+|move|p2b: Sneasler|Fake Out|p1b: Dondozo
+|-damage|p1b: Dondozo|95/100
+|cant|p1b: Dondozo|flinch
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p1b: Dondozo|100/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798145445
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Dondozo|Earthquake|p2a: Primarina|[spread] 
+|-activate|p2a: Primarina|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798145448
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|move|p1b: Dondozo|Earthquake|p2b: Heatran|[spread] p2a,p2b
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Primarina|62/187
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Primarina|Moonblast|p1b: Dondozo
+|-damage|p1b: Dondozo|71/100
+|
+|-heal|p1b: Dondozo|77/100|[from] item: Leftovers
+|-heal|p2a: Primarina|73/187|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798145448
+|switch|p2b: Sneasler|Sneasler, L50, M|157/157
+|turn|8
+|
+|t:|1798145451
+|move|p2b: Sneasler|Fake Out|p1b: Dondozo
+|-damage|p1b: Dondozo|73/100
+|cant|p1b: Dondozo|flinch
+|move|p2a: Primarina|Moonblast|p1b: Dondozo
+|-damage|p1b: Dondozo|42/100
+|
+|-heal|p1b: Dondozo|48/100|[from] item: Leftovers
+|-heal|p2a: Primarina|84/187|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798145454
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Dondozo|Earthquake|p2b: Sneasler|[spread] 
+|-activate|p2a: Primarina|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p1b: Dondozo|55/100|[from] item: Leftovers
+|-heal|p2a: Primarina|95/187|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798145456
+|move|p2b: Sneasler|Dire Claw|p1b: Dondozo
+|-damage|p1b: Dondozo|41/100
+|move|p1b: Dondozo|Earthquake|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2a: Primarina|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Primarina
+|faint|p2b: Sneasler
+|
+|win|Opponent

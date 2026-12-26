@@ -1,0 +1,275 @@
+|t:|1798122404
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1899
+|player|p2|Opponent|169|1735
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798122412
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p1b: Milotic|Milotic, L50, F|200/200
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798122415
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Iron Head|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit
+|-status|p2b: Kingambit|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798122419
+|switch|p1a: Kingambit|Kingambit, L50, F|203/203
+|turn|2
+|
+|t:|1798122422
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|cant|p2b: Kingambit|slp
+|move|p1b: Milotic|Hypnosis|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|73/100 slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798122425
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|cant|p2b: Kingambit|slp
+|move|p1b: Milotic|Hypnosis|p2a: Tyranitar|[miss]
+|-miss|p1b: Milotic|p2a: Tyranitar
+|move|p1a: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|53/100 slp
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Milotic|188/200|[from] Sandstorm
+|-heal|p1b: Milotic|200/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798122427
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Tyranitar|Rock Slide|p1b: Milotic|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|81/189
+|-damage|p1b: Milotic|167/200
+|-curestatus|p2b: Kingambit|slp|[msg]
+|move|p2b: Kingambit|Low Kick|p1a: Staraptor
+|-damage|p1a: Staraptor|27/189
+|cant|p1b: Milotic|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|16/189|[from] Sandstorm
+|-damage|p1b: Milotic|155/200|[from] Sandstorm
+|-heal|p1b: Milotic|167/200|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798122430
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Kingambit
+|move|p1b: Milotic|Hypnosis|p2a: Whimsicott
+|-status|p2a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|5/189|[from] Sandstorm
+|-damage|p2a: Whimsicott|94/100 slp|[from] Sandstorm
+|-damage|p1b: Milotic|155/200|[from] Sandstorm
+|-heal|p1b: Milotic|167/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798122430
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798122432
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|cant|p2a: Whimsicott|slp
+|move|p1b: Milotic|Hypnosis|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|0 fnt|[from] Sandstorm
+|-damage|p2a: Whimsicott|88/100 slp|[from] Sandstorm
+|-damage|p1b: Milotic|155/200|[from] Sandstorm
+|-damage|p2b: Regidrago|93/100|[from] Sandstorm
+|faint|p1a: Staraptor
+|-heal|p1b: Milotic|167/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798122433
+|switch|p1a: Kingambit|Kingambit, L50, F|203/203
+|turn|7
+|
+|t:|1798122435
+|-curestatus|p2a: Whimsicott|slp|[msg]
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|46/100
+|move|p2b: Regidrago|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|83/203
+|-unboost|p1a: Kingambit|spd|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|move|p1b: Milotic|Hypnosis|p2b: Regidrago|[miss]
+|-miss|p1b: Milotic|p2b: Regidrago
+|
+|-weather|none
+|-heal|p1b: Milotic|179/200|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798122437
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Regidrago|Earth Power|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Whimsicott|[miss]
+|-miss|p1b: Milotic|p2a: Whimsicott
+|
+|-heal|p1b: Milotic|191/200|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798122439
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Regidrago|Earth Power|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Whimsicott
+|-status|p2a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|200/200|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798122442
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|cant|p2a: Whimsicott|slp
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798122442
+|switch|p2b: Tyranitar|Tyranitar-Mega, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|11
+|
+|t:|1798122444
+|cant|p2a: Whimsicott|slp
+|move|p2b: Tyranitar|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Milotic|Hypnosis|p2b: Tyranitar|[miss]
+|-miss|p1b: Milotic|p2b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Whimsicott|82/100 slp|[from] Sandstorm
+|-damage|p1b: Milotic|188/200|[from] Sandstorm
+|-heal|p1b: Milotic|200/200|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798122447
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|-curestatus|p2a: Whimsicott|slp|[msg]
+|move|p2a: Whimsicott|Moonblast|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2b: Tyranitar|Knock Off|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Whimsicott|76/100|[from] Sandstorm
+|-damage|p1b: Milotic|188/200|[from] Sandstorm
+|-heal|p1b: Milotic|200/200|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798122449
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2a: Whimsicott|Moonblast|p1b: Milotic
+|-damage|p1b: Milotic|146/200
+|move|p2b: Tyranitar|Knock Off|p1b: Milotic
+|-damage|p1b: Milotic|82/200
+|-enditem|p1b: Milotic|Leftovers|[from] move: Knock Off|[of] p2b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Whimsicott|70/100|[from] Sandstorm
+|-damage|p1b: Milotic|70/200|[from] Sandstorm
+|upkeep
+|turn|14
+|
+|t:|1798122451
+|move|p2a: Whimsicott|Moonblast|p1b: Milotic
+|-damage|p1b: Milotic|21/200
+|move|p2b: Tyranitar|High Horsepower|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Opponent

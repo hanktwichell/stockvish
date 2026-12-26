@@ -1,0 +1,234 @@
+|t:|1798115338
+|gametype|doubles
+|player|p1|Opponent|170|1757
+|player|p2|StockvishTyranitar|170|1802
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798115357
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|switch|p1b: Dragonite|Dragonite, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p2b: Milotic|Milotic, L50, F|200/200
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798115372
+|switch|p2a: Kingambit|Kingambit, L50, F|203/203
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p1a: Gengar|Sludge Bomb|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p2b: Milotic|Hypnosis|p1a: Gengar|[miss]
+|-miss|p2b: Milotic|p1a: Gengar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798115378
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Rillaboom|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Rillaboom|90/100|[from] item: Life Orb
+|move|p2b: Milotic|Hypnosis|p1b: Rillaboom|[miss]
+|-miss|p2b: Milotic|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798115380
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|turn|3
+|
+|t:|1798115397
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Gengar|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|93/189
+|move|p2a: Staraptor|Brave Bird|p1b: Incineroar
+|-damage|p1b: Incineroar|65/100
+|-damage|p2a: Staraptor|70/189|[from] Recoil
+|move|p2b: Milotic|Hypnosis|p1b: Incineroar|[miss]
+|-miss|p2b: Milotic|p1b: Incineroar
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Incineroar|71/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798115414
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Incineroar|Fake Out|p2b: Milotic
+|-damage|p2b: Milotic|185/200
+|move|p1a: Gengar|Sludge Bomb|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|cant|p2b: Milotic|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|197/200|[from] Grassy Terrain
+|-heal|p2b: Milotic|200/200|[from] item: Leftovers
+|-heal|p1b: Incineroar|77/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798115425
+|switch|p1b: Dragonite|Dragonite, L50, F|100/100
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Gengar|Sludge Bomb|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Milotic|Hypnosis|p1a: Gengar|[miss]
+|-miss|p2b: Milotic|p1a: Gengar
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798115425
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|6
+|
+|t:|1798115442
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Gengar|Sludge Bomb|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p1b: Dragonite|Rock Slide|p2a: Ninetales|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-damage|p2b: Milotic|165/200
+|move|p2b: Milotic|Hypnosis|p1a: Gengar
+|-status|p1a: Gengar|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|177/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798115445
+|cant|p1a: Gengar|slp
+|move|p2a: Ninetales|Blizzard|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Gengar|56/100 slp
+|-damage|p1b: Dragonite|46/100
+|-status|p1b: Dragonite|frz
+|cant|p1b: Dragonite|frz
+|move|p2b: Milotic|Hypnosis||[still]
+|-fail|p2b: Milotic
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|189/200|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798115457
+|cant|p1a: Gengar|slp
+|move|p2a: Ninetales|Freeze-Dry|p1a: Gengar
+|-damage|p1a: Gengar|24/100 slp
+|cant|p1b: Dragonite|frz
+|move|p2b: Milotic|Muddy Water|p1a: Gengar|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Gengar|0 fnt
+|-damage|p1b: Dragonite|29/100 frz
+|-unboost|p1b: Dragonite|accuracy|1
+|faint|p1a: Gengar
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|200/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798115462
+|switch|p1a: Rillaboom|Rillaboom, L50, M|96/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|9
+|
+|t:|1798115470
+|-curestatus|p1b: Dragonite|frz|[msg]
+|move|p1b: Dragonite|Extreme Speed|p2a: Ninetales
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|83/152
+|move|p2a: Ninetales|Blizzard|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Rillaboom|15/100
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Rillaboom|Wood Hammer|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|92/152|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798115483
+|switch|p1b: Incineroar|Incineroar, L50, F|77/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|turn|10
+|
+|t:|1798115485
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|none
+|-heal|p2a: Ninetales|101/152|[from] Grassy Terrain
+|-heal|p1b: Incineroar|83/100|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798115487
+|move|p2a: Ninetales|Protect||[still]
+|-fail|p2a: Ninetales
+|move|p1b: Incineroar|Flare Blitz|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1b: Incineroar|67/100|[from] Recoil
+|
+|win|Opponent

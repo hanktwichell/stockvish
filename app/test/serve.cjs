@@ -27,9 +27,9 @@ function serveStatic(dir) {
   return { kill: () => server.close() };
 }
 
-/** Starts it; the answer has kill(). Call ready() before the first page. */
-const start = () => (SITE ? serveStatic(SITE)
-  : spawn(process.execPath, ['--import', 'tsx', 'src/server.ts'], { cwd: root, env: { ...process.env, PORT: String(PORT), NO_OPEN: '1' }, stdio: 'ignore' }));
+/** Starts it; the answer has kill(). Call ready() before the first page. `replays`: the server gets Showdown's replays from stub-replays.mjs. */
+const start = ({ replays } = {}) => (SITE ? serveStatic(SITE)
+  : spawn(process.execPath, ['--import', 'tsx', ...(replays ? ['--import', './test/stub-replays.mjs'] : []), 'src/server.ts'], { cwd: root, env: { ...process.env, ...(replays ? { STUB_REPLAYS: '1' } : {}), PORT: String(PORT), NO_OPEN: '1' }, stdio: 'ignore' }));
 
 async function ready() {
   if (SITE) return;
@@ -40,4 +40,7 @@ async function ready() {
   throw new Error('server did not start');
 }
 
-module.exports = { base, PORT, SITE, start, ready };
+/** Move the thinking-time slider to one of its stops, in seconds. */
+const think = (page, seconds) => page.evaluate(s => { const t = document.querySelector('#think'); t.value = THINK.indexOf(s); t.dispatchEvent(new Event('input')); }, seconds);
+
+module.exports = { base, PORT, SITE, start, ready, think };

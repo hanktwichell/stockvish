@@ -1,0 +1,83 @@
+{
+ "args": {
+  "seed": "/tmp/claude-0/s/329895211844/scratchpad/wxf/weather-charizard-sun.txt",
+  "name": "weather-charizard-sun",
+  "out": "/tmp/claude-0/s/329895211844/scratchpad/wxf/out-charizard-sun",
+  "budget": "9000",
+  "rounds": "1",
+  "rungs": "72,144",
+  "combo-rungs": "144",
+  "confirm-games": "480",
+  "guard-games": "200",
+  "seed-base": "940",
+  "records": "/tmp/claude-0/s/329895211844/scratchpad/wxf/ratings.json",
+  "lists": "/tmp/claude-0/s/329895211844/scratchpad/wxf/lists.json",
+  "final-games": "400",
+  "final-strong": "200",
+  "holdout-games": "200",
+  "holdout-strong": "holdout-official",
+  "holdout-strong-games": "160",
+  "lock": "Charizard",
+  "threads": "4"
+ },
+ "budget": 9000,
+ "fit": [
+  "ladder-field"
+ ],
+ "weights": "meta/ladder-field/weights.json,meta/tour-field/weights.json",
+ "guard": [
+  "tour-field"
+ ],
+ "guardGames": 200,
+ "holdout": [
+  "holdout-dec",
+  "holdout-official"
+ ],
+ "holdoutStrong": [
+  "holdout-official"
+ ],
+ "fast": "search:20:hp=0.9:max:p=48:te=5",
+ "strong": "search:200:hp=0.9:max:p=480:te=5",
+ "strongEnv": {
+  "VGC_EVAL_WEIGHTS": "data/candidates/vnet_v13.json",
+  "VGC_HUMAN": "data/candidates/human_policy_v13f.json"
+ },
+ "rungs": [
+  72,
+  144
+ ],
+ "comboRungs": [
+  144
+ ],
+ "keep": 0.3333333333333333,
+ "slack": 0.5,
+ "listMembers": 8,
+ "confirm": 480,
+ "finalists": 3,
+ "comboTop": 6,
+ "minZ": 1.5,
+ "rounds": 1,
+ "finalGames": 400,
+ "finalStrong": 200,
+ "holdoutGames": 200,
+ "holdoutStrongGames": 160,
+ "lock": [
+  "Charizard"
+ ],
+ "threads": 4,
+ "seedBase": 940,
+ "compare": [],
+ "pool": [
+  "meta/gauntlet",
+  "meta/holdout",
+  "meta/holdout-official",
+  "meta/holdout-extra",
+  "meta/sets-extra.txt",
+  "teams",
+  "../engine/teams/real/lasvegas-regional-2026-12.txt"
+ ],
+ "spreadopt": true,
+ "records": "/tmp/claude-0/s/329895211844/scratchpad/wxf/ratings.json",
+ "lists": "/tmp/claude-0/s/329895211844/scratchpad/wxf/lists.json",
+ "strongCost": 2.5
+}

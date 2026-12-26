@@ -1,0 +1,196 @@
+|t:|1798125618
+|gametype|doubles
+|player|p1|Opponent|169|1611
+|player|p2|Stockvishy|266|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798125626
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798125630
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|82/168
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Dragonite|Heat Wave|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|88/100
+|-status|p1a: Dondozo|brn
+|move|p2a: Farigiraf|Thunderbolt|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|61/100 brn
+|
+|-heal|p1a: Dondozo|67/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|74/100 brn|[from] item: Leftovers
+|-damage|p1a: Dondozo|67/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798125634
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Dondozo|Order Up|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|184/207
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Farigiraf|Thunderbolt|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|44/100 brn
+|
+|-heal|p1a: Dondozo|50/100g brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|56/100 brn|[from] item: Leftovers
+|-heal|p2b: Kingambit|196/207|[from] Grassy Terrain
+|-damage|p1a: Dondozo|50/100g brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798125637
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Farigiraf|Thunderbolt|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|56/100 brn|[from] Grassy Terrain
+|-heal|p1a: Dondozo|62/100 brn|[from] item: Leftovers
+|-heal|p2b: Kingambit|207/207|[from] Grassy Terrain
+|-damage|p1a: Dondozo|56/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798125641
+|move|p1a: Dondozo|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|77/207
+|-damage|p1a: Dondozo|37/100 brn|[from] Recoil
+|move|p2a: Farigiraf|Thunderbolt|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|11/100 brn
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-heal|p2b: Kingambit|89/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798125641
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798125644
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Kingambit|Assurance|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|68/226
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|124/226|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Psychic|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Protect
+|
+|-heal|p2a: Farigiraf|138/226|[from] Grassy Terrain
+|-heal|p2b: Kingambit|101/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798125646
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Kingambit|Assurance|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798125649
+|switch|p2a: Dragonite|Dragonite-Mega, L50, M|82/168
+|turn|7
+|
+|t:|1798125651
+|move|p1a: Kingambit|Sucker Punch|p2a: Dragonite
+|-crit|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p2b: Kingambit|Sucker Punch|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|39/100
+|move|p1b: Tatsugiri|Muddy Water|p2b: Kingambit
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798125652
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|8
+|
+|t:|1798125654
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Tatsugiri|Draco Meteor|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798125656
+|move|p2a: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|74/100
+|move|p1b: Tatsugiri|Draco Meteor|p2a: Basculegion
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|-unboost|p1b: Tatsugiri|spa|2
+|move|p1a: Kingambit|Assurance|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

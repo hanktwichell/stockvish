@@ -1,0 +1,168 @@
+|t:|1798139068
+|gametype|doubles
+|player|p1|Opponent|265|1488
+|player|p2|Stockvishy|266|1679
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798139111
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798139133
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Gholdengo|[spread] p1a,p1b
+|-crit|p1a: Milotic
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Milotic|10/100
+|-damage|p1b: Gholdengo|54/100
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|35/100|[from] item: Sitrus Berry
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|move|p1b: Gholdengo|Make It Rain|p2a: Whimsicott|[spread] p2b
+|-activate|p2a: Whimsicott|move: Protect
+|-damage|p2b: Regidrago|86/277
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|44/100|[from] item: Life Orb
+|move|p1a: Milotic|Ice Beam|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|
+|t:|1798139135
+|switch|p2b: Charizard|Charizard, L50, F|155/155
+|turn|2
+|
+|t:|1798139150
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Charizard|Heat Wave|p1b: Gholdengo|[spread] 
+|-activate|p1b: Gholdengo|move: Protect
+|-miss|p2b: Charizard|p1a: Milotic
+|move|p1a: Milotic|Icy Wind|p2b: Charizard|[spread] p2b
+|-miss|p1a: Milotic|p2a: Whimsicott
+|-damage|p2b: Charizard|138/155
+|-unboost|p2b: Charizard|spe|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798139163
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2a: Whimsicott|Moonblast|p1a: Milotic
+|-damage|p1a: Milotic|13/100
+|move|p2b: Charizard|Heat Wave|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-resisted|p1b: Tyranitar|1
+|-damage|p1a: Milotic|0 fnt
+|-damage|p1b: Tyranitar|84/100
+|-status|p1b: Tyranitar|brn
+|faint|p1a: Milotic
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Whimsicott|129/137|[from] Sandstorm
+|-damage|p2b: Charizard|129/155|[from] Sandstorm
+|-damage|p1b: Tyranitar|78/100 brn|[from] brn
+|upkeep
+|
+|t:|1798139164
+|switch|p1a: Gholdengo|Gholdengo, L50|44/100
+|turn|4
+|
+|t:|1798139179
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|40/100 brn
+|move|p2b: Charizard|Heat Wave|p1b: Tyranitar|[spread] p1b
+|-activate|p1a: Gholdengo|move: Protect
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|29/100 brn
+|move|p1b: Tyranitar|Rock Slide|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2b: Charizard|2
+|-damage|p2a: Whimsicott|97/137
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Whimsicott|89/137|[from] Sandstorm
+|-damage|p1b: Tyranitar|23/100 brn|[from] brn
+|upkeep
+|
+|t:|1798139180
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|5
+|
+|t:|1798139191
+|move|p2a: Whimsicott|Moonblast|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|28/100
+|move|p2b: Sneasler|Rock Tomb|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|17/100
+|-unboost|p1a: Gholdengo|spe|1
+|move|p1b: Tyranitar|Rock Slide|p2a: Whimsicott|[spread] p2a
+|-miss|p1b: Tyranitar|p2b: Sneasler
+|-damage|p2a: Whimsicott|59/137
+|move|p1a: Gholdengo|Make It Rain|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Sneasler|46/155
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Whimsicott
+|-damage|p1a: Gholdengo|7/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|37/155|[from] Sandstorm
+|-damage|p1b: Tyranitar|17/100 brn|[from] brn
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798139198
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1a: Gholdengo|32/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p2b: Sneasler|Close Combat|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|move|p1a: Gholdengo|Shadow Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Gholdengo|23/100|[from] item: Life Orb
+|
+|win|Opponent

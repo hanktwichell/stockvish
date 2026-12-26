@@ -1,0 +1,145 @@
+|t:|1798155043
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1780
+|player|p2|Opponent|102|1781
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798155050
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Gengar|Gengar, L50, F|135/135
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|1
+|
+|t:|1798155053
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Gengar|Sludge Bomb|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|16/100
+|move|p2b: Primarina|Moonblast|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798155056
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Gengar|Sludge Bomb|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Primarina|move: Protect
+|-damage|p2a: Farigiraf|26/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|51/100|[from] item: Sitrus Berry
+|-damage|p1a: Regidrago|248/275|[from] item: Life Orb
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798155058
+|switch|p1b: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p1b: Gardevoir|Liquid Voice|Trace|[from] ability: Trace|[of] p2b: Primarina
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Primarina|Moonblast|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Farigiraf|Psyshock|p1b: Gardevoir
+|-resisted|p1b: Gardevoir|1
+|-damage|p1b: Gardevoir|145/171
+|
+|upkeep
+|turn|4
+|
+|t:|1798155060
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Farigiraf|Helping Hand|p2b: Primarina
+|-singleturn|p2b: Primarina|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Primarina|Moonblast|p1b: Gardevoir
+|-damage|p1b: Gardevoir|12/171
+|-damage|p2b: Primarina|6/100|[from] item: Life Orb
+|move|p1a: Regidrago|Earth Power|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|-damage|p1a: Regidrago|221/275|[from] item: Life Orb
+|move|p1b: Gardevoir|Hyper Voice|p2a: Farigiraf
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798155061
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Gardevoir|atk|1
+|turn|5
+|
+|t:|1798155064
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2a: Incineroar|Darkest Lariat|p1b: Gardevoir
+|-activate|p1b: Gardevoir|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798155066
+|move|p2a: Incineroar|Darkest Lariat|p1b: Gardevoir
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|move|p1a: Regidrago|Dragon Energy|p2a: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Incineroar|18/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Regidrago|194/275|[from] item: Life Orb
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798155067
+|switch|p1b: Gengar|Gengar, L50, F|135/135
+|turn|7
+|
+|t:|1798155069
+|move|p1b: Gengar|Sludge Bomb|p1a: Regidrago
+|-damage|p1a: Regidrago|95/275
+|move|p1a: Regidrago|Dragon Energy|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1a: Regidrago|68/275|[from] item: Life Orb
+|
+|win|StockvishSalamence

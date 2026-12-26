@@ -1,0 +1,165 @@
+|t:|1798171865
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1820
+|player|p2|Opponent|102|1787
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798171872
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|178/178
+|switch|p1b: Raichu|Raichu, L50, M|151/151
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798171875
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|84/100
+|move|p2a: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|10/151
+|-unboost|p2a: Regidrago|spa|2
+|cant|p2b: Sneasler|flinch
+|move|p1a: Ninetales|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|9/100
+|-damage|p2b: Sneasler|31/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798171877
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798171879
+|switch|p1b: Glimmora|Glimmora, L50, F|184/184
+|turn|3
+|
+|t:|1798171881
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Regidrago|Draco Meteor|p1b: Glimmora
+|-damage|p1b: Glimmora|123/184
+|-unboost|p2a: Regidrago|spa|2
+|move|p1a: Ninetales|Blizzard|p2b: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Farigiraf|70/100
+|faint|p2a: Regidrago
+|move|p1b: Glimmora|Sludge Bomb|p2b: Farigiraf
+|-damage|p2b: Farigiraf|28/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|53/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798171882
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1798171885
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Farigiraf|[spread] p2b
+|-activate|p2a: Primarina|move: Protect
+|-damage|p2b: Farigiraf|22/100
+|move|p1b: Glimmora|Sludge Bomb|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798171886
+|switch|p2b: Sneasler|Sneasler, L50, M|31/100
+|turn|5
+|
+|t:|1798171889
+|move|p2b: Sneasler|Close Combat|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Ninetales|Blizzard|p2a: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|81/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-weather|none
+|upkeep
+|
+|t:|1798171889
+|switch|p1b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|6
+|
+|t:|1798171891
+|move|p1a: Ninetales|Encore|p2a: Primarina
+|-start|p2a: Primarina|Encore
+|move|p1b: Ceruledge|Bitter Blade|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|49/100
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|upkeep
+|turn|7
+|
+|t:|1798171893
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Primarina
+|-damage|p2a: Primarina|20/100y
+|move|p1a: Ninetales|Encore||[still]
+|-fail|p1a: Ninetales
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798171895
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|win|StockvishTyranitar

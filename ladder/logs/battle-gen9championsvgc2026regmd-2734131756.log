@@ -1,0 +1,93 @@
+|t:|1798175797
+|gametype|doubles
+|player|p1|Opponent|169|1841
+|player|p2|StockvishDragonite|170|1881
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798175805
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|1
+|
+|t:|1798175807
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|87/160
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1b: Indeedee|Expanding Force|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Glimmora|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2a: Glimmora
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798175810
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|2
+|
+|t:|1798175812
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|100/100
+|-status|p1b: Arcanine|psn
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Arcanine|87/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798175814
+|switch|p1a: Metagross|Metagross, L50|100/100
+|move|p2b: Ninetales|Freeze-Dry|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|68/100 psn
+|move|p1b: Arcanine|Flare Blitz|p2b: Ninetales
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|win|Opponent

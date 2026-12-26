@@ -245,6 +245,25 @@ pub fn replacement(b: &Battle, cx: &mut Ctx) -> [Choice; 2] {
     if c0.len() == 1 && c1.len() == 1 {
         return [c0[0], c1[0]];
     }
+    // six a side: up to a dozen choices each, so each side answers the other's in turn instead of trying every pair
+    if b.sides.iter().any(|s| s.n > 4) && c0.len() > 1 && c1.len() > 1 {
+        let mut at = [0usize; 2];
+        for side in [0, 1, 0] {
+            let own = if side == 0 { &c0 } else { &c1 };
+            let mut best = (f32::MIN, 0);
+            for i in 0..own.len() {
+                let mut t = *b;
+                t.choose(cx, if side == 0 { [c0[i], c1[at[1]]] } else { [c0[at[0]], c1[i]] });
+                let v = eval::evaluate(&t);
+                let v = if side == 0 { v } else { 1.0 - v };
+                if v > best.0 {
+                    best = (v, i);
+                }
+            }
+            at[side] = best.1;
+        }
+        return [c0[at[0]], c1[at[1]]];
+    }
     let mut v = vec![0f32; c0.len() * c1.len()];
     for i in 0..c0.len() {
         for j in 0..c1.len() {
@@ -635,6 +654,78 @@ pub fn search_multi(dets: &[Battle], side: usize, p: &SearchParams) -> SearchRes
     search_multi_with(dets, side, p, &[])
 }
 
+/// The most choices a side keeps in the matrix of a six-a-side position (each guess at theirs has its own), and the fewest
+/// when the time is short.
+const WIDE_ROWS: (usize, usize) = (40, 12);
+const WIDE_COLS: (usize, usize) = (28, 7);
+/// The share of the search's time the first pass over that matrix may take.
+const WIDE_FIRST: f64 = 0.3;
+
+/// How many choices of ours and of each of `guesses` of theirs to keep, so that the first pass (two games a pair) fits in
+/// `games`: fewer of both sides alike.
+fn wide_size(games: f64, guesses: usize) -> (usize, usize) {
+    let full = (2 * WIDE_ROWS.0 * WIDE_COLS.0 * guesses) as f64;
+    let k = (games / full).min(1.0).sqrt();
+    let at = |(most, least): (usize, usize)| ((most as f64 * k) as usize).max(least);
+    (at(WIDE_ROWS), at(WIDE_COLS))
+}
+
+/// Keeps their `most` likeliest choices of each guess, by the human policy `q` (shares made whole again).
+fn keep_likely(theirs: &mut [Vec<Choice>], q: &mut Vec<f32>, most: usize) {
+    let mut out = vec![];
+    let mut at = 0;
+    for t in theirs.iter_mut() {
+        let own = &q[at..at + t.len()];
+        at += t.len();
+        let mut idx: Vec<usize> = (0..t.len()).collect();
+        idx.sort_by(|&a, &b| own[b].total_cmp(&own[a]));
+        idx.truncate(most);
+        idx.sort_unstable();
+        let z: f32 = idx.iter().map(|&i| own[i]).sum();
+        out.extend(idx.iter().map(|&i| if z > 0.0 { own[i] / z } else { 1.0 / idx.len() as f32 }));
+        *t = idx.iter().map(|&i| t[i]).collect();
+    }
+    *q = out;
+}
+
+/// Our choices by a quick look: one turn against the same few of their likely choices (drawn from `q` over the
+/// guesses) and the same dice for each of ours. Best first (`extra` before all), with the number of games it took.
+fn rank_ours(dets: &[Battle], side: usize, mine: &[Choice], extra: &[Choice], theirs: &[Vec<Choice>], q: &[f32], seed: u64) -> (Vec<usize>, usize) {
+    // the better half goes on to each next round
+    const ROUNDS: [usize; 3] = [6, 6, 8];
+    let mut rng = Xoshiro::new(seed ^ 0x51DE_0F51);
+    let mut starts = vec![0];
+    for t in theirs {
+        starts.push(starts.last().unwrap() + t.len());
+    }
+    let looks: Vec<(usize, Choice, u64)> = (0..ROUNDS.iter().sum())
+        .map(|l| {
+            let k = l % dets.len();
+            let own = &q[starts[k]..starts[k + 1]];
+            let mut u = rng.next_f64() as f32 * own.iter().sum::<f32>();
+            let j = own.iter().position(|x| { u -= x; u < 0.0 }).unwrap_or(own.len() - 1);
+            (k, theirs[k][j], rng.next_u64())
+        })
+        .collect();
+    let mut score: Vec<f32> = mine.iter().map(|c| if extra.contains(c) { f32::INFINITY } else { 0.0 }).collect();
+    let mut order: Vec<usize> = (0..mine.len()).collect();
+    let (mut left, mut from, mut games) = (mine.len(), 0, 0);
+    for n in ROUNDS {
+        for &i in &order[..left] {
+            for &(k, t, s) in &looks[from..from + n] {
+                let (a, b) = if side == 0 { (mine[i], t) } else { (t, mine[i]) };
+                let v = sample_pair_r(&dets[k], a, b, &mut Xoshiro::new(s), false, 0).0;
+                score[i] += if side == 0 { v } else { 1.0 - v };
+            }
+        }
+        games += n * left;
+        from += n;
+        order[..left].sort_by(|&a, &b| score[b].total_cmp(&score[a]));
+        left = (left / 2).max(extra.len()).max(1);
+    }
+    (order, games)
+}
+
 /// `search_multi` with `extra` choices of ours added to the candidates (a choice the candidates prune, such as one a
 /// player made in a game under review, still gets a value).
 pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: &[Choice]) -> SearchResult {
@@ -650,8 +741,8 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     // the move race takes its share from the end
     let whole = p;
     let race = move_race().filter(|_| b.request == RequestKind::Move && human::model().is_some());
-    let cutp;
-    let p = match race {
+    let (cutp, widep);
+    let mut p = match race {
         Some(r) => {
             let left = 1.0 - r.share;
             cutp = SearchParams { time_ms: (p.time_ms as f32 * left) as u64, max_sims: (p.max_sims as f32 * left).ceil() as u64, ..p.clone() };
@@ -676,8 +767,6 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         }
         theirs_k.push(t);
     }
-    let theirs = theirs_k[0].clone();
-    let (rows, cols) = (mine.len(), col_of.len());
     // the human policy's play, per guess (block); or, with OPP_PRIOR set, that given play
     let lam = if p.human > 0.0 { p.human.min(1.0) } else { 0.0 };
     let prior = OPP_PRIOR.with(|o| o.borrow().clone());
@@ -694,6 +783,36 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         _ => vec![],
     };
     let lam = if q_human.is_empty() { 0.0 } else { lam };
+    // six a side: some ninety choices each, nearly all of them switches
+    if dets.iter().any(|d| d.sides.iter().any(|s| s.n > 4)) && !q_human.is_empty() {
+        keep_likely(&mut theirs_k, &mut q_human, WIDE_COLS.0);
+        // (a second turn solved whole costs too much here: a dozen games of it in a second, where the move race plays hundreds)
+        widep = SearchParams { deep: 0.0, ..p.clone() };
+        p = &widep;
+        let from = Instant::now();
+        let (best, games) = rank_ours(dets, side, &mine, extra, &theirs_k, &q_human, p.seed);
+        let games = WIDE_FIRST * if p.max_sims > 0 {
+            p.max_sims as f64
+        } else {
+            p.time_ms as f64 * p.threads.max(1) as f64 * games as f64 / (from.elapsed().as_secs_f64() * 1000.0).max(1e-3)
+        };
+        let (most, cols) = wide_size(games, dets.len());
+        if std::env::var_os("VGC_PHASE_DEBUG").is_some() {
+            eprintln!("wide: {} of ours ranked from {} to {} ms, {} games fit, {most} by {cols}", mine.len(), t0.elapsed().as_millis() - from.elapsed().as_millis(), t0.elapsed().as_millis(), games as u64);
+        }
+        let mut keep = best[..best.len().min(most.max(extra.len()))].to_vec();
+        keep.sort_unstable();
+        mine = keep.into_iter().map(|i| mine[i]).collect();
+        keep_likely(&mut theirs_k, &mut q_human, cols);
+        blocks.clear();
+        col_of.clear();
+        for (k, t) in theirs_k.iter().enumerate() {
+            blocks.push((col_of.len(), t.len(), 1.0));
+            col_of.extend((0..t.len()).map(|j| (k as u16, j as u16)));
+        }
+    }
+    let theirs = theirs_k[0].clone();
+    let (rows, cols) = (mine.len(), col_of.len());
     let n = rows * cols;
     // the same choice of theirs in every guess, when the first pass is shared (`FIRST_PASS`)
     let shared = if dets.len() > 1 { first_pass() } else { 0 };
@@ -916,15 +1035,17 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         if let (true, Some(hm)) = (tap || reply::model().is_some(), human::model()) {
             let pool = pooled(&sum, &cnt);
             for (k, &(start, len, _)) in blocks.iter().enumerate() {
-                let ours = hm.joint_probs(&dets[k], side, &mine);
+                // (it was fitted on choices that were seen: the unseen ones come in after it)
+                let ours = hm.as_recorded(&dets[k], side, &mine, &hm.joint_probs(&dets[k], side, &mine));
+                let q = hm.as_recorded(&dets[k], 1 - side, &theirs_k[k], &q_human[start..start + len]);
                 let at = |i: usize, j: usize| {
                     let x = i * cols + start + j;
                     let v = if groups > 0 { pool[x] } else { (sum[x] / cnt[x].max(1) as f64) as f32 };
                     if side == 0 { v } else { 1.0 - v }
                 };
-                let f = reply::features(hm, &dets[k], side, &theirs_k[k], &q_human[start..start + len], &ours, at);
+                let f = reply::features(hm, &dets[k], side, &theirs_k[k], &q, &ours, at);
                 if let Some(r) = reply::model() {
-                    q_human[start..start + len].copy_from_slice(&r.probs(&f));
+                    q_human[start..start + len].copy_from_slice(&hm.with_unseen(&dets[k], 1 - side, &theirs_k[k], &r.probs(&f)));
                 }
                 if k == 0 && tap {
                     reply::TAP.with(|t| *t.borrow_mut() = Some(f));

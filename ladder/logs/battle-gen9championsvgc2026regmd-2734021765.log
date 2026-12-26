@@ -1,0 +1,208 @@
+|t:|1798154423
+|gametype|doubles
+|player|p1|Stockvishy|266|1593
+|player|p2|Opponent|169|1613
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798154431
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p1b: Excadrill|Excadrill, L50, F|187/187
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798154433
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Regidrago|Earth Power|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p1a: Tyranitar|Rock Slide|p2a: Regidrago|[spread] p2a,p2b
+|-damage|p2a: Regidrago|58/100
+|-damage|p2b: Golisopod|74/100
+|move|p2b: Golisopod|Leech Life|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|7/177
+|-heal|p2b: Golisopod|100/100|[from] drain|[of] p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Regidrago|52/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798154436
+|switch|p1a: Gholdengo|Gholdengo, L50|183/183
+|move|p1b: Excadrill|High Horsepower|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Golisopod|Swords Dance|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|2
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798154437
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798154439
+|move|p1b: Excadrill|High Horsepower|p2b: Golisopod
+|-damage|p2b: Golisopod|56/100
+|move|p1a: Gholdengo|Shadow Ball|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Farigiraf|93/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798154440
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1798154442
+|switch|p1b: Tyranitar|Tyranitar-Mega, L50, M|7/177
+|move|p2b: Primarina|Hyper Voice|p1b: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1a: Gholdengo|110/183
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|move|p2a: Farigiraf|Psychic|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|78/183
+|move|p1a: Gholdengo|Shadow Ball|p2b: Primarina
+|-damage|p2b: Primarina|35/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Primarina|29/100|[from] Sandstorm
+|-damage|p2a: Farigiraf|87/100|[from] Sandstorm
+|-heal|p2b: Primarina|35/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798154444
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|turn|5
+|
+|t:|1798154446
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Primarina|Hyper Voice|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Gholdengo|12/183
+|move|p2a: Farigiraf|Psychic|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|-weather|none
+|-heal|p2b: Primarina|41/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798154447
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|turn|6
+|
+|t:|1798154449
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Excadrill|Iron Head|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-heal|p2b: Primarina|47/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798154452
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2b: Primarina|Hyper Voice|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|move|p2a: Farigiraf|Psychic|p1a: Excadrill
+|-activate|p1a: Excadrill|move: Protect
+|
+|-heal|p2b: Primarina|53/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798154454
+|move|p1a: Excadrill|High Horsepower|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|9
+|
+|t:|1798154457
+|move|p2a: Farigiraf|Psychic|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|145/187
+|move|p1a: Excadrill|Iron Head|p2a: Farigiraf
+|-damage|p2a: Farigiraf|40/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|64/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|10
+|
+|t:|1798154459
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Excadrill|Iron Head|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798154461
+|move|p2a: Farigiraf|Psychic|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|103/187
+|move|p1a: Excadrill|Iron Head|p2a: Farigiraf
+|-damage|p2a: Farigiraf|15/100
+|
+|upkeep
+|turn|12
+|
+|t:|1798154463
+|move|p2a: Farigiraf|Psychic|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|63/187
+|move|p1a: Excadrill|Iron Head|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Stockvishy

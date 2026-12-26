@@ -244,3 +244,16 @@ test('allot: every list gets its share of the games in pairs, and exactly its sh
 	w.forEach((x, i) => assert.ok(Math.abs(tot[i] / 2000 / 24 - x) < 0.003, `${i}: ${tot[i] / 2000 / 24}`));
 	assert.deepEqual(F.allot(w, 24, 7), F.allot(w, 24, 7));
 });
+
+test('Focus Sash attackers do not get a half-bulky spread meant for another item', { skip: !hasUsage }, () => {
+	const own = { species: 'Basculegion', item: 'Focus Sash', ability: 'Adaptability', nature: 'Adamant', moves: ['Aqua Jet', 'Liquidation', 'Last Respects', 'Protect'], level: 50 };
+	const [set] = F.listedTeam(usage, [own]), [scarf] = F.listedTeam(usage, [{ ...own, item: 'Choice Scarf' }]);
+	assert.equal(F.spreadKey(set), 'Adamant:2/32/0/0/0/32');
+	assert.equal(F.spreadKey(scarf), 'Adamant:15/32/3/0/2/14');
+	// no Speed at all is left alone (Trick Room), and so is a supporter
+	assert.ok(!F.sashMisfit(own, 'Adamant:32/32/0/0/2/0'));
+	assert.ok(!F.sashMisfit({ ...own, item: 'Focus Sash' }, 'Modest:31/0/1/5/18/11'));
+	// the search offers the suited spread to a member with the other one
+	const t = F.parseTeam(fs.readFileSync(path.join(ROOT, 'results/forge/team-a/best.txt'), 'utf8'));
+	assert.ok(F.neighborhood(t, usage, pool).some(c => c.kind === 'spread' && c.to === 'Adamant:2/32/0/0/0/32'));
+});

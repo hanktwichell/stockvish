@@ -1,0 +1,160 @@
+|t:|1798227512
+|gametype|doubles
+|player|p1|Opponent|101|1747
+|player|p2|StockvishDragonite|170|1954
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798227521
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|159/159
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1a: Kangaskhan
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798227525
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p1a: Kangaskhan|Fake Out|p2b: Ceruledge
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|117/178
+|move|p2a: Glimmora|Sludge Bomb|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|46/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798227529
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|move|p1b: Farigiraf|Psychic Noise|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|33/159
+|-start|p2a: Glimmora|move: Heal Block
+|move|p2a: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|48/100
+|-status|p1b: Farigiraf|psn
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|73/100 psn|[from] item: Sitrus Berry
+|
+|-damage|p1b: Farigiraf|60/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798227533
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p2a: Glimmora|move: Heal Block
+|upkeep
+|turn|4
+|
+|t:|1798227538
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, F|117/178
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Torkoal|Eruption|p2b: Kingambit|[spread] 
+|-activate|p2b: Kingambit|move: Protect
+|-start|p2a: Ceruledge|ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798227542
+|move|p2b: Kingambit|Sucker Punch|p1b: Torkoal
+|-damage|p1b: Torkoal|60/100
+|move|p1b: Torkoal|Eruption|p2a: Ceruledge|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Sylveon|Hyper Voice|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|72/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|116/178|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|-heal|p2a: Ceruledge|178/178|[from] drain|[of] p1a: Sylveon
+|faint|p1a: Sylveon
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798227544
+|switch|p2b: Glimmora|Glimmora, L50, M|33/159
+|switch|p1a: Kangaskhan|Kangaskhan-Mega, L50, F|46/100
+|turn|6
+|
+|t:|1798227548
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1a: Kangaskhan|Sucker Punch|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|66/178
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|40/178
+|-hitcount|p2a: Ceruledge|2
+|move|p2a: Ceruledge|Bitter Blade|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|-heal|p2a: Ceruledge|89/178|[from] drain|[of] p1a: Kangaskhan
+|faint|p1a: Kangaskhan
+|move|p1b: Torkoal|Eruption|p2b: Glimmora|[spread] 
+|-activate|p2b: Glimmora|move: Protect
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798227549
+|switch|p1a: Farigiraf|Farigiraf, L50, M|60/100 psn
+|turn|7
+|
+|t:|1798227551
+|move|p2b: Glimmora|Power Gem|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|move|p2a: Ceruledge|Bitter Blade|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-heal|p2a: Ceruledge|158/178|[from] drain|[of] p1a: Farigiraf
+|faint|p1a: Farigiraf
+|
+|win|StockvishDragonite

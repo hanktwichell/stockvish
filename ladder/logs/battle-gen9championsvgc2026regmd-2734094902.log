@@ -1,0 +1,132 @@
+|t:|1798168123
+|gametype|doubles
+|player|p1|Stockvishy|266|1797
+|player|p2|Opponent|2|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798168132
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|1
+|
+|t:|1798168138
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Charizard|Heat Wave|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|107/172
+|-damage|p1b: Sneasler|10/155
+|move|p1a: Salamence|Hyper Voice|p2b: Charizard|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|-damage|p2b: Charizard|57/100
+|move|p1b: Sneasler|Close Combat|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Whimsicott
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798168140
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798168147
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|28/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1a: Salamence
+|faint|p1b: Sneasler
+|-damage|p2a: Regidrago|18/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798168149
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|3
+|
+|t:|1798168155
+|move|p2b: Charizard|Solar Beam||[still]
+|-prepare|p2b: Charizard|Solar Beam
+|-anim|p2b: Charizard|Solar Beam|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/195
+|move|p2a: Regidrago|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|108/202
+|-damage|p2a: Regidrago|9/100|[from] item: Life Orb
+|move|p1a: Basculegion|Last Respects|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p1b: Incineroar|Flare Blitz|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1b: Incineroar|100/202|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798168162
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|turn|4
+|
+|t:|1798168167
+|move|p2a: Garchomp|Earthquake|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1a: Basculegion
+|faint|p1b: Incineroar
+|
+|win|Opponent

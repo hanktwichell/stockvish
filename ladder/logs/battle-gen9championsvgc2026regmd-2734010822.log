@@ -1,0 +1,125 @@
+|t:|1798152483
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1787
+|player|p2|Opponent|102|1800
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798152492
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Gengar|Gengar, L50, F|135/135
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|1
+|
+|t:|1798152495
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Gengar|Sludge Bomb|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|6/100
+|move|p2b: Primarina|Moonblast|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798152497
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Gengar|Icy Wind|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Primarina|move: Protect
+|-damage|p2a: Farigiraf|86/100
+|-unboost|p2a: Farigiraf|spe|1
+|move|p1a: Regidrago|Draco Meteor|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Farigiraf
+|-damage|p1a: Regidrago|248/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798152498
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Gengar|atk|1
+|turn|3
+|
+|t:|1798152502
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Primarina|atk|1
+|move|p1b: Gengar|Sludge Bomb|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Incineroar|Darkest Lariat|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|7/135
+|
+|upkeep
+|
+|t:|1798152503
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798152506
+|move|p1a: Incineroar|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|76/100
+|move|p1b: Gengar|Sludge Bomb|p2a: Incineroar
+|-damage|p2a: Incineroar|47/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Incineroar|Darkest Lariat|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|
+|upkeep
+|
+|t:|1798152507
+|switch|p1b: Regidrago|Regidrago, L50|248/275
+|turn|5
+|
+|t:|1798152509
+|move|p2b: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Incineroar
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Incineroar
+|faint|p2b: Sneasler
+|-damage|p1b: Regidrago|221/275|[from] item: Life Orb
+|
+|win|StockvishSalamence

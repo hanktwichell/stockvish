@@ -1,0 +1,149 @@
+|t:|1798169207
+|gametype|doubles
+|player|p1|Opponent|102|1624
+|player|p2|StockvishDragonite|170|1865
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798169216
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798169220
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Kingambit|140/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|45/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798169223
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798169223
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798169228
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Rillaboom|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Rillaboom
+|move|p1a: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|104/224
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|160/224|[from] item: Sitrus Berry
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|23/100
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|134/155|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|28/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|174/224|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798169230
+|move|p1a: Staraptor|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|59/155
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Sneasler|44/155|[from] item: Life Orb
+|move|p2a: Farigiraf|Psychic|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|65/100
+|
+|-heal|p2b: Sneasler|53/155|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|188/224|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798169232
+|move|p1a: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|73/224
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|51/100
+|-status|p1a: Staraptor|psn
+|-damage|p2b: Sneasler|38/155|[from] item: Life Orb
+|move|p2a: Farigiraf|Psychic|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|25/100 psn
+|
+|-heal|p2b: Sneasler|47/155|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|87/224|[from] Grassy Terrain
+|-damage|p1a: Staraptor|13/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798169234
+|move|p1a: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Farigiraf
+|move|p2b: Sneasler|Close Combat|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Staraptor
+|-damage|p2b: Sneasler|32/155|[from] item: Life Orb
+|
+|win|StockvishDragonite

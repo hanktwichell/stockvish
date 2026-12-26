@@ -1,0 +1,305 @@
+|t:|1798110776
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1911
+|player|p2|Opponent|1|1792
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798110784
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, F|200/200
+|switch|p1b: Raichu|Raichu, L50, M|167/167
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|turn|1
+|
+|t:|1798110786
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-status|p2b: Basculegion|par
+|move|p1a: Milotic|Hypnosis|p2a: Golisopod
+|-status|p2a: Golisopod|slp|[from] move: Hypnosis
+|move|p2b: Basculegion|Muddy Water|p1b: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|177/200
+|-damage|p1b: Raichu|98/167
+|cant|p2a: Golisopod|slp
+|
+|-heal|p1a: Milotic|189/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798110788
+|move|p1b: Raichu|Zap Cannon|p2a: Golisopod
+|-damage|p2a: Golisopod|52/100 slp
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|cant|p2b: Basculegion|par
+|-curestatus|p2a: Golisopod|slp|[msg]
+|move|p2a: Golisopod|Leech Life|p1a: Milotic
+|-damage|p1a: Milotic|117/200
+|-heal|p2a: Golisopod|71/100|[from] drain|[of] p1a: Milotic
+|
+|-heal|p1a: Milotic|129/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798110791
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|move|p1a: Milotic|Hypnosis|p2a: Golisopod
+|-status|p2a: Golisopod|slp|[from] move: Hypnosis
+|move|p2b: Basculegion|Muddy Water|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Ceruledge|1
+|-crit|p1b: Ceruledge
+|-damage|p1a: Milotic|107/200
+|-damage|p1b: Ceruledge|2/182
+|-unboost|p1a: Milotic|accuracy|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|47/182|[from] item: Sitrus Berry
+|cant|p2a: Golisopod|slp
+|
+|-heal|p1a: Milotic|119/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798110793
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p1a: Milotic|Muddy Water|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Archaludon|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Archaludon|81/100
+|-damage|p2b: Basculegion|0 fnt
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|faint|p2b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Milotic|131/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798110793
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|5
+|
+|t:|1798110795
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p1b: Ninetales|Freeze-Dry|p2b: Pelipper
+|-supereffective|p2b: Pelipper|2
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Milotic|143/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798110795
+|switch|p2b: Golisopod|Golisopod-Mega, L50, M|71/100 slp
+|turn|6
+|
+|t:|1798110797
+|move|p1a: Milotic|Protect||[still]
+|-fail|p1a: Milotic
+|move|p1b: Ninetales|Blizzard|p2a: Archaludon|[spread] p2a,p2b
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Archaludon|52/100
+|-damage|p2b: Golisopod|56/100 slp
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Milotic
+|-supereffective|p1a: Milotic|1
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-curestatus|p2b: Golisopod|slp|[msg]
+|move|p2b: Golisopod|Leech Life|p1b: Ninetales
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|72/152
+|-heal|p2b: Golisopod|78/100|[from] drain|[of] p1b: Ninetales
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798110799
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|98/167
+|turn|7
+|
+|t:|1798110801
+|switch|p1b: Ceruledge|Ceruledge, L50, F|47/182
+|move|p1a: Raichu|Focus Blast|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Golisopod|Iron Head|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798110802
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|72/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|8
+|
+|t:|1798110804
+|move|p2b: Golisopod|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Ninetales|Encore|p2b: Golisopod
+|-start|p2b: Golisopod|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798110806
+|move|p2b: Golisopod|Sucker Punch|p1b: Ninetales
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|42/152
+|move|p1b: Ninetales|Blizzard|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|56/100
+|-status|p2b: Golisopod|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798110808
+|cant|p2b: Golisopod|frz
+|move|p1b: Ninetales|Blizzard|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-crit|p2b: Golisopod
+|-damage|p2b: Golisopod|26/100 frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798110810
+|cant|p2b: Golisopod|frz
+|move|p1b: Ninetales|Blizzard|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|6/100 frz
+|
+|-weather|Snowscape|[upkeep]
+|-end|p2b: Golisopod|Encore
+|upkeep
+|turn|12
+|
+|t:|1798110812
+|-curestatus|p2b: Golisopod|frz|[msg]
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Ninetales|Freeze-Dry|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|13
+|
+|t:|1798110815
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Ninetales|Encore|p2b: Golisopod
+|-start|p2b: Golisopod|Encore
+|
+|upkeep
+|turn|14
+|
+|t:|1798110817
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Ninetales|Encore||[still]
+|-fail|p1b: Ninetales
+|
+|upkeep
+|turn|15
+|
+|t:|1798110819
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Ninetales|Encore||[still]
+|-fail|p1b: Ninetales
+|
+|upkeep
+|turn|16
+|
+|t:|1798110821
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Ninetales|Encore||[still]
+|-fail|p1b: Ninetales
+|
+|-end|p2b: Golisopod|Encore
+|upkeep
+|turn|17
+|
+|t:|1798110823
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Ninetales|Encore|p2b: Golisopod
+|-start|p2b: Golisopod|Encore
+|
+|upkeep
+|turn|18
+|
+|t:|1798110825
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Ninetales|Encore||[still]
+|-fail|p1b: Ninetales
+|
+|-end|p2b: Golisopod|Encore
+|upkeep
+|turn|19
+|
+|t:|1798110828
+|move|p1b: Ninetales|Freeze-Dry|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|win|StockvishTyranitar

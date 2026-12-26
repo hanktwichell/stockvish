@@ -1,0 +1,214 @@
+|t:|1798220269
+|gametype|doubles
+|player|p1|Opponent|266|1885
+|player|p2|StockvishTyranitar|170|2031
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798220277
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798220280
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Kingambit|86/100
+|-damage|p1b: Froslass|83/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Ninetales
+|-resisted|p2b: Ninetales|1
+|-damage|p2b: Ninetales|141/178
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798220282
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Froslass|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Ninetales|1
+|-damage|p2a: Kingambit|165/207
+|-damage|p2b: Ninetales|101/178
+|move|p2b: Ninetales|Blizzard|p1b: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Kingambit|73/100
+|-damage|p1b: Froslass|69/100
+|-status|p1a: Kingambit|frz
+|cant|p1a: Kingambit|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798220284
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Ninetales|Blizzard|p1b: Froslass|[spread] p1a
+|-activate|p1b: Froslass|move: Protect
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|93/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|59/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798220286
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Froslass|Blizzard|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|148/182
+|move|p1a: Heatran|Heat Wave|p2a: Kingambit|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-start|p2b: Ceruledge|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798220289
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|101/178
+|move|p1b: Froslass|Shadow Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p1a: Heatran|Earth Power|p2a: Ninetales
+|-damage|p2a: Ninetales|40/178
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798220292
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Froslass|atk|1
+|turn|6
+|
+|t:|1798220294
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Froslass|Blizzard|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|6/178
+|move|p2a: Ninetales|Blizzard|p1b: Froslass|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-resisted|p1b: Froslass|1
+|-damage|p1b: Froslass|47/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798220296
+|switch|p2a: Kingambit|Kingambit, L50, M|165/207
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p1b: Froslass|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|105/207
+|-damage|p2b: Staraptor|24/182
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Heatran
+|
+|upkeep
+|
+|t:|1798220297
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|8
+|
+|t:|1798220300
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Froslass|Shadow Ball|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798220302
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Froslass|Aurora Veil||[still]
+|-fail|p1b: Froslass
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798220304
+|switch|p1a: Kingambit|Kingambit, L50, M|73/100 frz
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|6/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|10
+|
+|t:|1798220306
+|move|p1b: Froslass|Shadow Ball|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent

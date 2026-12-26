@@ -1,0 +1,230 @@
+|t:|1798131612
+|gametype|doubles
+|player|p1|Stockvishy|266|1615
+|player|p2|Opponent|169|1587
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798131641
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|switch|p2b: Regieleki|Regieleki, L50|100/100
+|turn|1
+|
+|t:|1798131654
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2a: Golisopod
+|-damage|p2a: Golisopod|76/100
+|move|p2b: Regieleki|Volt Switch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|9/195
+|
+|t:|1798131668
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100|[from] Volt Switch
+|move|p1a: Basculegion|Wave Crash|p2a: Golisopod
+|-crit|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|-damage|p1a: Basculegion|0 fnt|[from] Recoil
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798131682
+|switch|p1a: Archaludon|Archaludon, L50, M|196/196
+|switch|p2a: Regieleki|Regieleki, L50|100/100
+|turn|2
+|
+|t:|1798131706
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1a: Archaludon|Snarl|p2a: Regieleki|[spread] p2b
+|-activate|p2a: Regieleki|move: Protect
+|-damage|p2b: Archaludon|89/100
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Archaludon|182/196
+|-damage|p1b: Golisopod|167/182
+|-unboost|p1a: Archaludon|spa|1
+|-unboost|p1b: Golisopod|spa|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Leech Life|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798131727
+|move|p2a: Regieleki|Volt Switch|p1b: Golisopod
+|-damage|p1b: Golisopod|107/182
+|
+|t:|1798131727
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100|[from] Volt Switch
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|move|p1a: Archaludon|Snarl|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|80/100
+|-damage|p2b: Archaludon|82/100
+|-unboost|p2a: Basculegion|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|35/100
+|-heal|p1b: Golisopod|151/182|[from] drain|[of] p2a: Basculegion
+|
+|upkeep
+|turn|4
+|
+|t:|1798131744
+|switch|p2a: Regieleki|Regieleki, L50|100/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Archaludon|Snarl|p2a: Regieleki|[spread] p2a,p2b
+|-damage|p2a: Regieleki|82/100
+|-damage|p2b: Archaludon|75/100
+|-unboost|p2a: Regieleki|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot|p1b: Golisopod|[from] lockedmove
+|-damage|p1b: Golisopod|115/182
+|
+|upkeep
+|turn|5
+|
+|t:|1798131760
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1a: Archaludon|Aura Sphere|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|50/100g
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Archaludon|173/196
+|-damage|p1b: Golisopod|103/182
+|-unboost|p1a: Archaludon|spa|1
+|-unboost|p1b: Golisopod|spa|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Leech Life|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798131774
+|move|p2a: Regieleki|Volt Switch|p1b: Golisopod
+|-damage|p1b: Golisopod|63/182
+|
+|t:|1798131775
+|switch|p2a: Basculegion|Basculegion, L50, M|35/100|[from] Volt Switch
+|move|p1a: Archaludon|Aura Sphere|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|32/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Snarl|p1a: Archaludon|[spread] p1a,p1b
+|-damage|p1a: Archaludon|162/196
+|-damage|p1b: Golisopod|51/182
+|-unboost|p1a: Archaludon|spa|1
+|-unboost|p1b: Golisopod|spa|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Leech Life|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-heal|p1b: Golisopod|86/182|[from] drain|[of] p2a: Basculegion
+|faint|p2a: Basculegion
+|
+|upkeep
+|
+|t:|1798131776
+|switch|p2a: Regieleki|Regieleki, L50|82/100
+|turn|7
+|
+|t:|1798131788
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p2b: Archaludon|Snarl|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Archaludon|153/196
+|-damage|p1b: Golisopod|74/182
+|-unboost|p1a: Archaludon|spa|1
+|-unboost|p1b: Golisopod|spa|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Aura Sphere|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|19/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Golisopod|Leech Life|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798131800
+|move|p2a: Regieleki|Protect||[still]
+|-fail|p2a: Regieleki
+|move|p2b: Archaludon|Snarl|p1b: Golisopod|[spread] p1b
+|-miss|p2b: Archaludon|p1a: Archaludon
+|-damage|p1b: Golisopod|61/182
+|-unboost|p1b: Golisopod|spa|1
+|move|p1a: Archaludon|Snarl|p2a: Regieleki|[spread] p2a,p2b
+|-damage|p2a: Regieleki|74/100
+|-damage|p2b: Archaludon|15/100
+|-unboost|p2a: Regieleki|spa|1
+|-unboost|p2b: Archaludon|spa|1
+|move|p1b: Golisopod|Leech Life|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|-heal|p1b: Golisopod|119/182|[from] drain|[of] p2a: Regieleki
+|faint|p2a: Regieleki
+|
+|upkeep
+|turn|9
+|
+|t:|1798131806
+|move|p1a: Archaludon|Aura Sphere|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|1/100
+|move|p2b: Archaludon|Flash Cannon|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|107/182
+|move|p1b: Golisopod|Iron Head|p2b: Archaludon
+|-resisted|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|win|Stockvishy

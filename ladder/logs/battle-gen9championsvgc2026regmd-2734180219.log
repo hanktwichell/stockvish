@@ -1,0 +1,220 @@
+|t:|1798188277
+|gametype|doubles
+|player|p1|Stockvishy|266|1794
+|player|p2|Opponent|102|1691
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798188285
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|160/160
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798188289
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|switch|p2b: Milotic|Milotic, L50, M|100/100
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1a: Delphox|Psyshock|p2b: Milotic
+|-damage|p2b: Milotic|59/100
+|move|p2a: Excadrill|Rock Slide|p1a: Delphox|[spread] p1a,p1b
+|-supereffective|p1a: Delphox|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Delphox|98/160
+|-damage|p1b: Staraptor|119/189
+|
+|upkeep
+|turn|2
+|
+|t:|1798188292
+|move|p1a: Delphox|Psyshock|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|65/100
+|move|p1b: Staraptor|Close Combat|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|-unboost|p1b: Staraptor|def|1
+|-unboost|p1b: Staraptor|spd|1
+|faint|p2a: Excadrill
+|move|p2b: Milotic|Scald|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|12/160
+|
+|upkeep
+|
+|t:|1798188292
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|turn|3
+|
+|t:|1798188294
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Delphox|Psyshock|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|16/100
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Milotic|Scald|p1b: Staraptor
+|-damage|p1b: Staraptor|16/189
+|move|p1b: Staraptor|Brave Bird|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Staraptor|6/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798188296
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Milotic|84/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|turn|4
+|
+|t:|1798188299
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2b: Milotic|Scald|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Delphox|[spread] 
+|-activate|p1a: Delphox|move: Protect
+|-miss|p2a: Sinistcha|p1b: Staraptor
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|5
+|
+|t:|1798188301
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1a: Delphox|Heat Wave|p2a: Sinistcha|[spread] p2b
+|-activate|p2a: Sinistcha|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|71/100
+|move|p1b: Staraptor|Brave Bird|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|move|p2b: Milotic|Scald|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|
+|upkeep
+|
+|t:|1798188303
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798188306
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|move|p2b: Milotic|Scald|p1a: Kingambit
+|-damage|p1a: Kingambit|141/207
+|-status|p1a: Kingambit|brn
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-damage|p1a: Kingambit|129/207 brn|[from] brn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798188308
+|move|p2a: Sinistcha|Protect||[still]
+|-fail|p2a: Sinistcha
+|move|p1b: Staraptor|Brave Bird|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|45/100
+|-damage|p1b: Staraptor|0 fnt|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|faint|p1b: Staraptor
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|-damage|p1a: Kingambit|95/207 brn|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|faint|p2a: Sinistcha
+|-damage|p1a: Kingambit|75/207 brn|[from] item: Life Orb
+|move|p2b: Milotic|Scald|p1a: Kingambit
+|-damage|p1a: Kingambit|11/207 brn
+|
+|-damage|p1a: Kingambit|0 fnt|[from] brn
+|faint|p1a: Kingambit
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798188310
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|8
+|
+|t:|1798188312
+|move|p1a: Sneasler|Fake Out|p2b: Milotic
+|-damage|p2b: Milotic|58/100
+|-status|p2b: Milotic|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|cant|p2b: Milotic|flinch
+|
+|-damage|p2b: Milotic|46/100 psn|[from] psn
+|upkeep
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|70/100 psn|[from] item: Sitrus Berry
+|turn|9
+|
+|t:|1798188314
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Milotic|Scald|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-damage|p2b: Milotic|58/100 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798188316
+|move|p1a: Sneasler|Poison Jab|p2b: Milotic
+|-damage|p2b: Milotic|17/100 psn
+|move|p2b: Milotic|Scald|p1a: Sneasler
+|-damage|p1a: Sneasler|97/155
+|
+|-damage|p2b: Milotic|5/100 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798188318
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Milotic|Scald|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-damage|p2b: Milotic|0 fnt|[from] psn
+|faint|p2b: Milotic
+|
+|win|Stockvishy

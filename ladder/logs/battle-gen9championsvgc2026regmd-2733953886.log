@@ -1,0 +1,235 @@
+|t:|1798142985
+|gametype|doubles
+|player|p1|Stockvishy|266|1652
+|player|p2|Opponent|102|1745
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798142994
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p1b: Golisopod|Golisopod, L50, M|182/182
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798142997
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|55/100
+|move|p2b: Regidrago|Dragon Energy|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Farigiraf|157/224
+|-damage|p1b: Golisopod|155/182
+|move|p2a: Charizard|Heat Wave|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Golisopod|2
+|-crit|p1b: Golisopod
+|-damage|p1a: Farigiraf|102/224
+|-damage|p1b: Golisopod|0 fnt
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|158/224|[from] item: Sitrus Berry
+|faint|p1b: Golisopod
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798142999
+|switch|p1b: Archaludon|Archaludon, L50, M|196/196
+|turn|2
+|
+|t:|1798143001
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Incineroar
+|-immune|p2b: Incineroar
+|move|p1b: Archaludon|Snarl|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|94/100
+|-unboost|p2b: Incineroar|spa|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798143003
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Farigiraf|Psychic|p2a: Farigiraf
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|87/100
+|move|p2b: Incineroar|Parting Shot|p1b: Archaludon
+|-unboost|p1b: Archaludon|atk|1
+|-unboost|p1b: Archaludon|spa|1
+|
+|t:|1798143004
+|switch|p2b: Regidrago|Regidrago, L50|55/100|[from] Parting Shot
+|move|p1b: Archaludon|Snarl|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Farigiraf|1
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|59/100
+|-damage|p2b: Regidrago|45/100
+|-unboost|p2a: Farigiraf|spa|1
+|-unboost|p2b: Regidrago|spa|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798143007
+|switch|p1a: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|switch|p2b: Incineroar|Incineroar, L50, F|94/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|move|p2a: Farigiraf|Psyshock|p1a: Pelipper
+|-damage|p1a: Pelipper|135/166
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Incineroar
+|-damage|p2b: Incineroar|58/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798143010
+|switch|p2a: Regidrago|Regidrago, L50|45/100
+|move|p2b: Incineroar|Parting Shot|p1b: Archaludon
+|-unboost|p1b: Archaludon|atk|1
+|-unboost|p1b: Archaludon|spa|1
+|
+|t:|1798143011
+|switch|p2b: Farigiraf|Farigiraf, L50, M|59/100|[from] Parting Shot
+|move|p1a: Pelipper|Weather Ball|p2b: Farigiraf
+|-damage|p2b: Farigiraf|18/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|43/100|[from] item: Sitrus Berry
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Farigiraf
+|-damage|p2b: Farigiraf|14/100
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798143013
+|switch|p1a: Farigiraf|Farigiraf, L50, F|158/224
+|move|p2b: Farigiraf|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Regidrago|Draco Meteor|p1b: Archaludon|[miss]
+|-miss|p2a: Regidrago|p1b: Archaludon
+|move|p1b: Archaludon|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798143014
+|switch|p2a: Incineroar|Incineroar, L50, F|58/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|turn|7
+|
+|t:|1798143017
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|move|p1a: Farigiraf|Helping Hand|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798143018
+|switch|p2a: Farigiraf|Farigiraf, L50, M|14/100
+|turn|8
+|
+|t:|1798143021
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p2a: Farigiraf|Helping Hand|p2b: Charizard
+|-singleturn|p2b: Charizard|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Charizard|Weather Ball|p1b: Archaludon
+|-damage|p1b: Archaludon|46/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Snarl|p2a: Farigiraf|[spread] p2b
+|-miss|p1b: Archaludon|p2a: Farigiraf
+|-damage|p2b: Charizard|84/100
+|-unboost|p2b: Charizard|spa|1
+|move|p1a: Farigiraf|Psychic|p2b: Charizard
+|-damage|p2b: Charizard|54/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798143023
+|switch|p1a: Pelipper|Pelipper, L50, F|135/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p2b: Charizard|Weather Ball|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|22/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Charizard
+|-supereffective|p2b: Charizard|1
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|move|p2a: Farigiraf|Psyshock|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|11/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798143025
+|move|p1a: Pelipper|Wide Guard|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Wide Guard
+|move|p1b: Archaludon|Dragon Pulse|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Stockvishy

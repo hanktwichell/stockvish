@@ -1,0 +1,138 @@
+|t:|1798148906
+|gametype|doubles
+|player|p1|Opponent|169|1734
+|player|p2|Stockvishy|266|1784
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798148915
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798148921
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|44/100
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Kingambit|Low Kick|p2a: Gholdengo
+|-immune|p2a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Salamence|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798148928
+|move|p1b: Salamence|Hyper Voice|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Gholdengo|144/183
+|-damage|p2b: Excadrill|135/187
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2a: Gholdengo|Make It Rain|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|-unboost|p2a: Gholdengo|spa|2
+|faint|p1b: Salamence
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798148929
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798148936
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|100/177
+|move|p1a: Sneasler|Close Combat|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Basculegion|93/100|[from] Sandstorm
+|-damage|p1a: Sneasler|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798148938
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|turn|4
+|
+|t:|1798148945
+|switch|p2b: Gholdengo|Gholdengo, L50|144/183
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Sneasler|Rock Slide|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-damage|p1b: Basculegion|65/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Basculegion|59/100|[from] Sandstorm
+|-damage|p1a: Sneasler|88/100|[from] Sandstorm
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798148945
+|switch|p2b: Excadrill|Excadrill, L50, F|135/187
+|turn|5
+|
+|t:|1798148952
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2b: Excadrill|High Horsepower|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Sneasler
+|
+|win|Stockvishy

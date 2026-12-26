@@ -1,0 +1,155 @@
+|t:|1798206724
+|gametype|doubles
+|player|p1|Opponent|169|1732
+|player|p2|Stockvishy|266|1856
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798206733
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798206735
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|29/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Regidrago|Dragon Energy|p2b: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Kingambit|162/207
+|-damage|p2b: Salamence|82/172
+|move|p2b: Salamence|Hyper Voice|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Golisopod|66/100
+|faint|p1a: Regidrago
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|
+|t:|1798206736
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|2
+|
+|t:|1798206739
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Primarina|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Primarina|67/100
+|move|p1a: Primarina|Hyper Voice|p2b: Salamence|[spread] p2a,p2b
+|-resisted|p2b: Salamence|1
+|-crit|p2b: Salamence
+|-damage|p2a: Kingambit|93/207
+|-damage|p2b: Salamence|25/172
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-heal|p1a: Primarina|73/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798206741
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|32/100
+|-damage|p2a: Kingambit|73/207|[from] item: Life Orb
+|move|p1a: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Salamence|1
+|-damage|p2a: Kingambit|4/207
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-heal|p1a: Primarina|37/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798206743
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|4
+|
+|t:|1798206745
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Incineroar|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2b: Incineroar|169/202|[from] Recoil
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|move|p1a: Primarina|Hyper Voice|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2b: Incineroar|1
+|-crit|p2b: Incineroar
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Incineroar|7/202
+|faint|p2a: Kingambit
+|
+|-heal|p1a: Primarina|43/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798206746
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|5
+|
+|t:|1798206748
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2b: Incineroar|Throat Chop|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798206750
+|move|p2a: Basculegion|Liquidation|p1b: Farigiraf
+|-damage|p1b: Farigiraf|42/100
+|-unboost|p1b: Farigiraf|def|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|67/100|[from] item: Sitrus Berry
+|move|p2b: Incineroar|Throat Chop|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|Stockvishy

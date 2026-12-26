@@ -1,0 +1,168 @@
+|t:|1798211704
+|gametype|doubles
+|player|p1|Opponent|169|1740
+|player|p2|Stockvishy|266|1678
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798211712
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Pelipper|Pelipper, L50, M|166/166
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798211715
+|switch|p2b: Archaludon|Archaludon, L50, M|196/196
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Indeedee|Expanding Force|p2b: Archaludon|[spread] p2a,p2b
+|-resisted|p2a: Farigiraf|1
+|-resisted|p2b: Archaludon|1
+|-crit|p2b: Archaludon
+|-damage|p2a: Farigiraf|178/224
+|-damage|p2b: Archaludon|144/196
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Metagross|Steel Roller|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-fieldend|move: Psychic Terrain
+|faint|p2a: Farigiraf
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798211717
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798211720
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Archaludon|atk|1
+|move|p2a: Basculegion|Flip Turn|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|70/100
+|
+|t:|1798211720
+|switch|p2a: Pelipper|Pelipper, L50, M|166/166|[from] Flip Turn
+|move|p1b: Metagross|Body Press|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|80/196
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Metagross
+|-damage|p1b: Metagross|44/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798211722
+|move|p1a: Salamence|Hyper Voice|p2a: Pelipper|[spread] p2a,p2b
+|-resisted|p2b: Archaludon|1
+|-damage|p2a: Pelipper|130/166
+|-damage|p2b: Archaludon|68/196
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Metagross|Psychic Fangs|p2a: Pelipper
+|-damage|p2a: Pelipper|19/166
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2a: Pelipper|Weather Ball|p1b: Metagross
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798211723
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|4
+|
+|t:|1798211725
+|move|p2a: Pelipper|Helping Hand|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Helping Hand|[of] p2a: Pelipper
+|move|p1a: Indeedee|Trick|p2b: Archaludon
+|-activate|p1a: Indeedee|move: Trick|[of] p2b: Archaludon
+|-item|p2b: Archaludon|Choice Scarf|[from] move: Trick
+|-item|p1a: Indeedee|Assault Vest|[from] move: Trick
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p1b: Arcanine|Head Smash|p2a: Pelipper
+|-supereffective|p2a: Pelipper|1
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798211726
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|5
+|
+|t:|1798211728
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Basculegion|Wave Crash|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798211730
+|move|p2a: Basculegion|Wave Crash|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/100
+|-damage|p2a: Basculegion|139/195|[from] Recoil
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|Stockvishy

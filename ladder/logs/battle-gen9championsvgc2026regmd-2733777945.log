@@ -1,0 +1,144 @@
+|t:|1798112771
+|gametype|doubles
+|player|p1|Opponent|169|1769
+|player|p2|Stockvishy|266|1740
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798112779
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Rhyperior|Rhyperior, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798112781
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Regidrago|Earth Power|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1b: Rhyperior|High Horsepower|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|93/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798112783
+|move|p2b: Excadrill|Iron Head|p1b: Rhyperior
+|-supereffective|p1b: Rhyperior|1
+|-crit|p1b: Rhyperior
+|-damage|p1b: Rhyperior|16/100
+|move|p1a: Regidrago|Earth Power|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|29/187
+|move|p2a: Tyranitar|Knock Off|p1a: Regidrago
+|-damage|p1a: Regidrago|28/100
+|-enditem|p1a: Regidrago|Choice Scarf|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p1b: Rhyperior|High Horsepower|p2a: Tyranitar|[miss]
+|-miss|p1b: Rhyperior|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|22/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798112786
+|move|p2b: Excadrill|Rock Slide|p1b: Rhyperior|[spread] p1a,p1b
+|-resisted|p1b: Rhyperior|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Rhyperior|9/100
+|faint|p1a: Regidrago
+|move|p2a: Tyranitar|Rock Slide|p1b: Rhyperior
+|-resisted|p1b: Rhyperior|1
+|-crit|p1b: Rhyperior
+|-damage|p1b: Rhyperior|0 fnt
+|faint|p1b: Rhyperior
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798112786
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|4
+|
+|t:|1798112789
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Tyranitar|Rock Slide|p1b: Charizard|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-damage|p1a: Indeedee|69/100
+|move|p1a: Indeedee|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|156/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Charizard|94/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|144/207|[from] Sandstorm
+|-damage|p1a: Indeedee|63/100|[from] Sandstorm
+|-heal|p1a: Indeedee|69/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|156/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798112791
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Indeedee|Helping Hand|p1b: Charizard
+|-singleturn|p1b: Charizard|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Rillaboom|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|73/100
+|cant|p1b: Charizard|flinch
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Indeedee|75/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|168/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798112793
+|switch|p2b: Excadrill|Excadrill, L50, M|29/187
+|move|p1a: Indeedee|Helping Hand|p1b: Charizard
+|-singleturn|p1b: Charizard|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Tyranitar|Rock Slide|p1b: Charizard|[spread] p1a,p1b
+|-crit|p1a: Indeedee
+|-supereffective|p1b: Charizard|2
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Charizard|0 fnt
+|faint|p1a: Indeedee
+|faint|p1b: Charizard
+|
+|win|Stockvishy

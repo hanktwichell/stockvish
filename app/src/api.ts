@@ -13,11 +13,13 @@ import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { quickPreview } from './engine/quick-preview.ts';
 import { boardReport } from './engine/report.ts';
-import { parseReplay, loadReplaySource } from './data/replay.ts';
+import { battleLines, loadReplaySource, logOf, MATCH_LINK, parseReplay } from './data/replay.ts';
+import { findMatch, firstGame, gameHead, NOT_PUBLIC, splitSources } from './data/match.ts';
 import { inferReplaySets } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
 import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
+import { checkFairPlay, fairStudy, measured } from './engine/fairplay.ts';
 import { bestMove } from './engine/search.ts';
 import { previewPosition, positionLog, priorFromPolicy } from './engine/position-log.ts';
 import { PRIOR_WEIGHTS, type SearchOptions } from './engine/search.ts';
@@ -32,8 +34,8 @@ export { loadUsage, listVgcFormats };
  */
 let rustProvider: (() => Promise<RustEngine | null>) | null = null;
 export function provideRust(fn: () => Promise<RustEngine | null>) { rustProvider = fn; }
-/** Team preview: how many quick games, as a multiple of quick-preview.ts's rounds (2,350). */
-const QUICK_SCALE: Record<string, number> = { fast: 1, normal: 2, deep: 6 };
+/** Team preview: how many quick games for this thinking time, as a multiple of quick-preview.ts's rounds (2,350). */
+const previewScale = (ms: any) => Math.max(0.5, (Number(ms) || 1800) / 1800);
 const RUST_MS: Record<string, number> = { fast: 1500, normal: 4000, deep: 10000 };
 /** The review's Rust engine when the request asks for it (body.engine === 'rust'), else undefined. */
 async function rustFor(body: any, formatId: string): Promise<RustReview | undefined> {
@@ -73,13 +75,27 @@ function startJob(kind: string, fn: (progress: (msg: string, frac: number) => vo
   return job;
 }
 
+/** Logs by source, so the games of a match that were looked at to find it aren't fetched again to load them. */
+const logs = new Map<string, ReturnType<typeof loadReplaySource>>();
+function loadLog(source: string) {
+  const key = source.trim().replace(/^https?:\/\/replay\.pokemonshowdown\.com\//, '');
+  let p = logs.get(key);
+  if (!p) {
+    logs.set(key, p = loadReplaySource(key));
+    p.catch(() => logs.delete(key));
+    if (logs.size > 20) logs.delete(logs.keys().next().value!);
+  }
+  return p;
+}
+
 /** Parsed replays by source text, so loading and reviewing the same game doesn't fetch it twice. */
 const replays = new Map<string, Promise<{ replay: ReturnType<typeof parseReplay>; formatId: string; factory: SetFactory }>>();
 function loadReplay(source: string) {
   const key = source.trim();
   if (!replays.has(key)) {
     const p = (async () => {
-      const src = await loadReplaySource(key);
+      const src = MATCH_LINK.test(key) ? await firstGame(key, loadLog) : await loadLog(key);
+      if (!src) throw new Error(NOT_PUBLIC);
       const replay = parseReplay(src.log, src);
       let format;
       try { format = getFormat(replay.formatId); } catch {
@@ -96,6 +112,14 @@ function loadReplay(source: string) {
     if (replays.size > 20) replays.delete(replays.keys().next().value!);
   }
   return replays.get(key)!;
+}
+
+/** A replay as the page wants it. */
+async function importReplay(source: string) {
+  const { replay, formatId, factory } = await loadReplay(source);
+  const log = logOf(replay), { match, no, of } = gameHead(log);
+  // `log`: what the stat points are read from, without the chat. It stays with the page, for the games of a best-of-three.
+  return { ...replay, formatId, source, pastes: inferReplaySets(replay, factory).map(exportTeam), inferred: [!replay.sets[0], !replay.sets[1]], log: battleLines(log), match: match && { id: match, no, of } };
 }
 
 const replayLists = new Map<string, { at: number; list: unknown[] }>();
@@ -115,7 +139,7 @@ function setSummary(s: PokemonSet, dex: any) {
   const item = s.item ? dex.items.get(s.item) : null;
   const megaForme = item?.megaStone ? (item.megaStone[sp.name] || Object.values(item.megaStone)[0]) : null;
   return {
-    species: sp.name, item: s.item, ability: s.ability, moves: s.moves, teraType: s.teraType, nature: s.nature, evs: s.evs,
+    species: sp.name, item: s.item, ability: s.ability, moves: s.moves, attacks: s.moves.filter(m => dex.moves.get(m).category !== 'Status'), teraType: s.teraType, nature: s.nature, evs: s.evs,
     types: sp.types, megaForme, canMega: !!megaForme, spriteId: sp.spriteid,
   };
 }
@@ -214,6 +238,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     });
     return send(200, { team: sets, summaries: sets.map(s => setSummary(s, f.dex)), paste: exportTeam(sets) });
   }
+  if (method === 'POST' && p === '/api/match-points') {
+    // Best of three on open sheets: what the games so far (logs, or hits and orders told by hand) say about the opponent's stat points.
+    const { matchPoints } = await import('./engine/match-points.ts');
+    return send(200, matchPoints(await factoryFor(body.format), body.mine || [], body.opp || [], body.games || []));
+  }
   if (method === 'POST' && p === '/api/speed-tiers') {
     // Speed tiers: both teams and the metagame's most-used Pokémon (calcs only, quick).
     const format = getFormat(String(body.format || ''));
@@ -224,11 +253,11 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/jobs/test-team') {
     // Test the user's own team against the metagame.
     const team: PokemonSet[] = body.team || [];
-    const job = startJob('test-team', prog => testTeam(body.format, team, body.quality, prog));
+    const job = startJob('test-team', prog => testTeam(body.format, team, body.quality, prog, body.against));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && p === '/api/jobs/teams') {
-        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, keep: body.keep, exclude: body.exclude, target: body.target }, prog));
+        const job = startJob('teams', prog => findTeams(body.format, { quality: body.quality, include: body.include, keep: body.keep, exclude: body.exclude, target: body.target, against: body.against }, prog));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && (p === '/api/jobs/preview' || p === '/api/engine-preview')) {
@@ -255,7 +284,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/quick-preview') {
     // Your picks ranked by quick games. body.policy: how people bring their team (the Engine's `policy` answer from their chair).
     // body.seen: your logged games against them (opp-history.ts), which count too; body.last: your last pick, to judge beside the new ones. Null when those games can't play one of the teams.
-    return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: QUICK_SCALE[body.quality], seen: body.seen, last: body.last }));
+    return send(200, await quickPreview(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.policy, { scale: previewScale(body.ms), seen: body.seen, last: body.last }));
   }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;
@@ -285,10 +314,15 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     replayLists.set(format, { at: Date.now(), list });
     return send(200, list);
   }
-  if (method === 'POST' && p === '/api/import-replay') {
-        const { replay, formatId, factory } = await loadReplay(String(body.source || ''));
-    const pastes = inferReplaySets(replay, factory).map(exportTeam);
-    return send(200, { ...replay, formatId, pastes, inferred: [!replay.sets[0], !replay.sets[1]] });
+  // Several links are the games of a match: the first is the one to open.
+  if (method === 'POST' && p === '/api/import-replay') return send(200, await importReplay(splitSources(String(body.source || ''))[0]));
+  if (method === 'POST' && p === '/api/import-match') {
+    // All the games of the best-of-three that a link, or several, belong to. Not a job: it waits on Showdown, not on the engines.
+    const { games, ...match } = await findMatch(splitSources(String(body.source || '')), loadLog);
+    return send(200, { ...match, games: await Promise.all(games.map(async g => {
+      // One left before its first turn counts for the score, and there's nothing to load.
+      try { return { ...await importReplay(g.source), no: g.no }; } catch (e) { return { no: g.no, id: g.id, winner: g.winner, players: g.players, error: (e as Error).message }; }
+    })) });
   }
   if (method === 'POST' && p === '/api/jobs/review') {
         const { replay, factory } = await loadReplay(String(body.source || ''));
@@ -315,6 +349,37 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     });
     return send(200, { id: job.id });
   }
+  // What the fair play check was measured on.
+  if (method === 'GET' && p === '/api/fair-play') return send(200, fairStudy);
+  if (method === 'POST' && p === '/api/jobs/fair-play') {
+    // Do these games look like an engine's or a strong person's? body.sources: replay links or logs; or body.player, whose latest best-of-three games (open sheets) are looked up.
+    const sources: string[] = (Array.isArray(body.sources) ? body.sources : []).map(String).slice(0, 60), player = String(body.player || '').trim();
+    const format = getFormat(String(body.format || '')).id, count = Math.min(60, Math.max(1, Number(body.count) || 30));
+    const user = player.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!sources.length && !user) throw new Error('Paste replay links, or type a Showdown username.');
+    if (!sources.length && !measured(format)) throw new Error(`The check was only measured on Champions Reg M-C and M-D, not on ${getFormat(format).name}. Pick one of those at the top.`);
+    const job = startJob('fair-play', async prog => {
+      // A match's own link stands for all its games.
+      let list: string[] = [];
+      for (const x of sources) list.push(...(MATCH_LINK.test(x) ? (await findMatch([x], loadLog)).games.map(g => g.source) : [x]));
+      if (!list.length) {
+        prog('Finding their games', 0);
+        const found: any[] = [];
+        for (let page = 1; page <= 4 && found.length < count; page++) {
+          const r = await fetch(`https://replay.pokemonshowdown.com/search.json?user=${encodeURIComponent(user)}&format=${format}bo3&page=${page}`);
+          if (!r.ok) throw new Error(`Showdown replay search failed (HTTP ${r.status}).`);
+          const more: any[] = await r.json();
+          found.push(...more.slice(0, 50).filter(x => !x.password && !x.private));
+          if (more.length < 51) break;
+        }
+        list = found.slice(0, count).map(x => x.id);
+        if (!list.length) throw new Error(`No public best-of-three ${getFormat(format).name} replays found for ${player}.`);
+      }
+      const { engine } = (await rustFor({ engine: 'rust' }, format))!;
+      return checkFairPlay(engine, list.map((x, i) => ({ id: /^https?:|^[a-z0-9]+-\d+/.test(x) ? x.replace(/^.*\//, '') : `game ${i + 1}`, load: async () => { const l = await loadReplay(x); if (!getFormat(l.formatId).champions) throw new Error('Stockvish Dragonite covers Pokémon Champions regulations only'); return l; } })), user || undefined, prog);
+    });
+    return send(200, { id: job.id });
+  }
   if (method === 'POST' && p === '/api/engine-position') {
     // The board as a Showdown log + request, for the Engine project's WebAssembly simulator.
     const board: Board = body.board;
@@ -322,7 +387,7 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     return send(200, { ...positionLog(board, f), guesses: closedGuesses(board, f) });
   }
   // The engine's answers for each guess at a closed team, as one.
-  if (method === 'POST' && p === '/api/engine-merge') return send(200, mergeAnswers(body.answers || []));
+  if (method === 'POST' && p === '/api/engine-merge') return send(200, mergeAnswers(body.answers || [], body.weights));
   if (method === 'POST' && p === '/api/turn-options') {
     // Every legal play for both sides (analysis board).
     const board: Board = body.board;

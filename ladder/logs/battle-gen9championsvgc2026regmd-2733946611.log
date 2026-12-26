@@ -1,0 +1,128 @@
+|t:|1798141812
+|gametype|doubles
+|player|p1|Stockvishy|266|1690
+|player|p2|Opponent|1|1662
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798141821
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798141823
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798141825
+|move|p1b: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Basculegion|Last Respects|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|upkeep
+|
+|t:|1798141828
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798141831
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Kingambit|Brick Break|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798141833
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|21/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p2a: Archaludon|Sitrus Berry|[eat]
+|-heal|p2a: Archaludon|46/100|[from] item: Sitrus Berry
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-damage|p2a: Archaludon|12/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|turn|5
+|
+|t:|1798141835
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|-damage|p1a: Kingambit|167/207|[from] item: Life Orb
+|move|p1b: Raichu|Zap Cannon|p2b: Kingambit
+|-damage|p2b: Kingambit|30/100
+|-status|p2b: Kingambit|par
+|
+|upkeep
+|
+|t:|1798141835
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798141837
+|move|p1b: Raichu|Zap Cannon|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Basculegion|Wave Crash|p1a: Kingambit
+|-damage|p1a: Kingambit|43/207
+|-damage|p2a: Basculegion|79/100|[from] Recoil
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Kingambit|23/207|[from] item: Life Orb
+|
+|win|Stockvishy

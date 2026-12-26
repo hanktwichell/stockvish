@@ -1,0 +1,189 @@
+|t:|1798200237
+|gametype|doubles
+|player|p1|Opponent|1|1735
+|player|p2|Stockvishy|266|1899
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798200245
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798200247
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|133/155
+|move|p1a: Dragapult|Draco Meteor|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|63/168
+|-unboost|p1a: Dragapult|spa|2
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|cant|p2b: Sneasler|flinch
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798200250
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Rillaboom
+|-damage|p1a: Rillaboom|34/100
+|
+|-heal|p2b: Sneasler|142/155|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|40/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798200252
+|switch|p1b: Dragapult|Dragapult, L50, M|90/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Dragonite
+|-crit|p2a: Dragonite
+|-damage|p2a: Dragonite|26/168
+|cant|p2a: Dragonite|flinch
+|
+|-heal|p2b: Sneasler|151/155|[from] Grassy Terrain
+|-heal|p1b: Dragapult|96/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|46/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798200255
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|88/155
+|move|p2b: Sneasler|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Rillaboom
+|-damage|p2b: Sneasler|73/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|
+|-heal|p2b: Sneasler|82/155|[from] Grassy Terrain
+|-heal|p1b: Dragapult|100/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798200256
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|100/100
+|turn|5
+|
+|t:|1798200258
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Dragapult|Shadow Ball|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-heal|p2b: Sneasler|91/155|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798200260
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798200262
+|move|p1b: Dragapult|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|15/210
+|-damage|p1b: Dragapult|90/100|[from] item: Life Orb
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Last Respects|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|-heal|p2a: Basculegion|28/210|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798200263
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1b: Farigiraf|Grassy Seed
+|-boost|p1b: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|7
+|
+|t:|1798200266
+|move|p1a: Raichu|Zap Cannon|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|130/207
+|-status|p2b: Rillaboom|par
+|move|p2a: Basculegion|Liquidation|p1b: Farigiraf
+|-damage|p1b: Farigiraf|70/100
+|move|p1b: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|37/207 par
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|16/100
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|-heal|p2a: Basculegion|41/210|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|22/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798200268
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Farigiraf|Thunderbolt|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p2a: Basculegion|54/210|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|28/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798200270
+|move|p2a: Basculegion|Aqua Jet||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Aqua Jet|[of] p2a: Basculegion
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

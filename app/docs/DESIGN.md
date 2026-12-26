@@ -45,6 +45,8 @@ Principles:
   - Green is for actions, blue is you (player 1), red is the opponent or a loss, buff marks the engine's answer. Use the tokens, not new hex values.
   - Headings are Besley, everything else Source Sans 3. Both are self-hosted in `web/fonts/` (SIL Open Font License), so the app still works offline.
   - Headings, buttons, labels and placeholders take no full stop.
+- **Licence**: the project's, GNU AGPL 3 (the owner's choice, Dec 25). Packages bundled into the web build keep theirs: `build:web` writes their notices to
+  `site/LICENSES.txt` and stops if one has none.
 
 To regenerate the icons after changing the design, run `node scripts/render-icons.cjs` (it needs Playwright and Chromium, not the server).
 
@@ -55,7 +57,7 @@ To regenerate the icons after changing the design, run `node scripts/render-icon
 - **Elements:** `#format`, `#my-paste`, `#my-saved`, `#opp-paste`, `#opp-team details pre`, `input[name=sheets]`, `[data-tab=battle]`, `#import-card`, `#replay-source`, `#replay-load`, `#turn`, `#board-card`, `#share-position`, `#share-status`.
 - **localStorage:** `vgc.savedTeams`, `vgc.oppNotes`, `vgc.format`. **Links:** `#pos=`, `#game=`.
 - **Engine replies** may carry `engine` (`native` or `wasm`), `threads` and `ms`; the line under a result names what answered. The browser's replies have none of them.
-- **`share`** on a `best` question (0.25) says it is one of several that make up one search, so `ms` is that share of the usual time.
+- **Thinking time.** `ms` on a `best` question is the time the user chose, or a part of it, in any whole number of ms: a Best move is several questions of about 2,000 ms, each with its own `seed`, whose answers the page averages. Nothing about it is one of three fixed depths any more. On closed sheets the questions take turns at the four guesses. The old `share` field is gone.
 - **`VGC_THREADS`** (1 to 64) sets the worker threads of Stockvish's own search. The default is one fewer than the cores, at most 16.
 - **Data files** the server reads live under `src/` or `web/`, the folders its packager copies.
 - **Offline:** Smogon's file lists are refreshed daily. With no network the saved ones are used however old, months never saved are skipped, and the network isn't tried again for a minute.
@@ -69,7 +71,14 @@ These came out of a screenshot review at 1400 px and on a phone (iPhone 13, 390 
   - The source line is short ("Usage 2026-11 · 1760+"), with the full sentence on hover.
   - On a phone the tabs are a full-width segmented control under the brand.
   - It is sticky except on a phone, so `app.js` keeps its height in `--bar` and `scroll-padding-top` uses it: a jump to a card lands below the bar, whatever height it has wrapped to.
-- **Engine names.** People see "Stockvish Dragonite" (the Engine project's Rust simulator; the owner names the models) and "built-in search" (this app's TypeScript search). "Dragonite" alone only appears where it can't be the Pokémon: the Engine menu, the progress bar, the review header. Ids and stored values stay `rust` and `ts`, which the desktop app relies on; these docs and the code say Rust and TS.
+- **Engine names.** People see "Stockvish Dragonite" (the Engine project's Rust simulator), "Stockvish Salamence" (the owner names the models) and "built-in search" (this app's TypeScript search). "Dragonite" or "Salamence" alone only appears where it can't be the Pokémon: the Engine menu, the progress bar, the review header, the tags in Compare engines. Ids and stored values are `rust` (Dragonite), `salamence` and `ts`; the desktop app relies on the first and the last. These docs and the code say Rust and TS.
+- **Who finds the best move.** Dragonite, unless somebody picks Salamence in the Engine menu.
+  - Salamence wins their matches on open sheets, so the first plan was to have it answer there by itself. But the app's users play people, and against people's real replies its plays are worse than Dragonite's ([BENCHMARKS.md](BENCHMARKS.md#salamence-in-the-browser)). An engine match alone can't pick the engine that advises a player.
+  - Only Best move and Compare engines ask Salamence. The marks, the fair play check and the eval bar are fitted to Dragonite's win chances, and team preview's quick games did better than an engine's own preview.
+  - Salamence runs in a copy of the Engine's worker with one function swapped (`salamence-worker.ts`), so it takes the same questions and the page treats both alike. `salamence/` is the few lines around it.
+  - `npm run build:salamence` works on a copy of `../salamence` (`salamence/vendor/`, not committed) and changes what WebAssembly needs: the clock, the network inside the module, no `mul_add` (a slow library call there; without it Salamence simulates about 1.5 times as much), and plays to value on request. It stops if one of those places has changed.
+  - It loads with its first question (2 MB) and isn't in the offline list. If it can't load, Dragonite answers and the card says so.
+  - The desktop app has its own Dragonite, native and on several threads, so there the server doesn't offer Salamence (`VGC_ENGINE_DIST`).
 - **Lead with the answer.** A result card opens with a **callout**: the recommendation, its number, and the actions that follow from it.
   - Team preview: the four to bring as sprite chips (lead, then back), the win chance, **Start with this** and **Game plan**. The plan opens at the foot of the card and scrolls into view.
   - Best move: the play, the "why" lines, and the win chance as a large number.
@@ -107,6 +116,15 @@ The Team Finder shows the Teams project's work next to the engine's own (`src/da
 - **"Use as opponent" on an event team** sets closed sheets with those six species and passes each Mega's stone (the Mega forme's `requiredItem`) to set inference as a known item. Without it, a two-Mega team such as Tyranitar + Staraptor would get whatever item usage favours.
 - **Read-only, and optional.** The app reads `../teambuilder` (or `VGC_TEAMBUILDER_DIR`) when it exists and shows nothing otherwise. The web build bakes the data into `site/data/curated/` at build time, so rebuild the site when the Teams project adds events.
 
+## The meta forecast
+
+What it is, how it was tested and how to run it: [META.md](META.md). What was decided for the app:
+
+- **Worked out beforehand, shown as one file.** Python scripts read the raw tournaments (kept out of the repository: they hold names) and `scripts/build-meta.ts` writes `web/meta.json`, which the tab fetches when it is first opened. No server code, the same on the site and the laptop.
+- **Every number next to what it's worth.** The forecast comes with ranges as wide as the blind test needed. The teams to bring show their real record, not the model's rating: that rating has seen those very results, and would say 67% where such picks won 54%.
+- **History as a table of shares**, one shade, rather than twenty lines crossing. Picking an event tells who won, what did clearly well or badly, what moved since the last large major of an earlier weekend, and what the forecast had said.
+- **The finder plays the forecast field.** Its test games are against real teams from `src/data/field`, drawn so that the first 30 or 64 already have the forecast's usage. Before, half were drawn from usage stats. "Test against" switches back. The tournament records behind "expected" didn't change.
+
 ## Guessing closed teams
 
 A closed opponent's sets come from whole teams people played (`src/data/teams/<format>.json`, `src/data/teams.ts`), not from each Pokémon's usage:
@@ -140,7 +158,7 @@ Its card ranks a replay's actual play the same way the TS card does. The benchma
 - A pick's rate is pulled toward what its leads and backs did in the other picks, so a plan isn't chosen for eight lucky games.
 - On closed sheets, 16 teams drawn from the teams most like theirs take turns.
 - The win chance shown is scaled down to match real battles (`realChance()`), because quick games overstate an edge.
-- Quality sets the number of games: about 2,350 on Fast, twice that on Normal, six times on Deep.
+- The thinking time sets the number of games, about 1,300 a second of it. On 4 cores that takes half the time.
 
 It replaced the engine's own preview search, which it beat 58.1% to 41.9% in 480 Showdown games ([measurements](BENCHMARKS.md#team-preview-which-four-to-bring)). That search still answers when the quick games lack something in a team, when a team isn't six Pokémon, or when the engine build has no `policy` op: its answer, e.g. `team 3426`, means lead #3 + #4 with #2 and #6 in the back. The matchup heat table is ours (calcs only, instant).
 
@@ -151,7 +169,19 @@ It replaced the engine's own preview search, which it beat 58.1% to 41.9% in 480
 **Game and player review** use it too (`body.engine: 'rust'` on the review jobs). The review loop runs inside the API, so the API gets the simulator through `provideRust()`: the local server hands it a child process (`RustHost`, started on first use), and the web build's API worker a nested Worker on `engine/worker.js` (`web-src/rust-web.ts`). `rustRanking()` (`src/engine/rust-search.ts`, no Node imports) turns the worker's `best` answer into labelled, ranked choices, for the reviews and the benchmark alike. Each turn's ranking comes from `positionLog()` of the replay board, and the played choice is found among the ranked ones by label.
 - **Any play can be asked about.** Dragonite's own search leaves out plays it thinks can't be right: not Mega Evolving when somebody could, a second Protect in a row, a status move that must fail. `best` takes them by name (`plays`, choice strings) and gives each a value beside its own. The review, the coach, puzzles, a replay's "what was played" and the Watch tab all do. The list of what a build can do (`engine/features.json`) says whether it can be asked; with an older one those plays stay unmarked.
 - Its values are win chances, not position points, but over top players' plays the two regret scales match (mean 4.0 vs 4.3 on the shared closed-sheet set; median 0.1 vs 0.5). The review still uses each engine's own limits (see Game review).
-- Values are stable across search time (a 1.5 s and a 5 s search give the same played value to within 0.5), so a verdict doesn't change on rerun.
+- With one seed, values are stable across search time (a 1.5 s and a 5 s search give the same played value to within 0.5), so a verdict doesn't change on rerun. Other seeds move them more ([BENCHMARKS.md](BENCHMARKS.md#thinking-time)).
+
+## Thinking time
+
+A slider from **Speed** to **Depth** in the top bar, as on chess sites, instead of Fast / Normal / Deep. Eleven stops from 1 to 30 s, 4 s to start with, remembered in `vgc.think` (somebody who had picked Fast or Deep starts at 1.5 or 10 s).
+
+- **Only where it means something.** It shows in the Battle Assistant. The Team Finder counts games, not seconds, so it has its own Fast / Normal / Deep in its form (`#quality`). The Meta tab has nothing to set. Watch keeps its own rising looks, since the match sets the pace there.
+- **An answer early, then steadier ones.** The engine can't be read in the middle of a search and starts every question from nothing. So Best move asks a quick first look, then looks of about 2 s, and shows the average so far after each, weighted by time (`looksAt()`). Every look has its own seed.
+- **The least it can take.** The engine does a fixed amount of work first, 0.5 to 1.4 s a question here, however little time it's given. So the slider starts at 1 s. On closed sheets the looks take turns at the four guesses at their team, each shown as it comes in, and all four are asked even past the time: at 1 s that takes about 3.
+- **Averaging costs nothing.** It is what makes more time worth having: one long search is as uncertain about the win chance as a short one, while the average gets steadier ([measured](BENCHMARKS.md#thinking-time)). Puzzles, Grade my play and Compare engines average the same way, and show one answer at the end.
+- **It ends** when the time is up, on **Stop**, when the board changes (the answer was for the old one) or when another question needs the engine. The answer so far stays, with how long it thought. The slider can be moved meanwhile.
+- **Elsewhere:** team preview plays more quick games, and reviews take this long a turn, 10 s at most, because they ask about every turn. The built-in search has three depths, not a clock, so with it the slider shows Fast, Normal or Deep.
+- **Wording.** The page doesn't promise that more time plays better. Our tests don't show it.
 
 ## Static web build (`/app/`)
 
@@ -320,6 +350,15 @@ Under the recommended play, one line per action, built in the browser from the d
 
 - **Browsing.** `GET /api/replays?format=` asks Showdown's replay search for the format's public games, sorted by rating, and returns the top 30. The list is cached for 10 minutes so reopening it is instant and Showdown isn't hammered. Clicking a game loads it like a pasted link.
 
+- **A whole best-of-three from one link** (`src/data/match.ts`, `POST /api/import-match`, `web/match.js`).
+  - Showdown has a replay of each game and none of the match. Each game's log names its match room and says which game it is, so a found game is always checked against its own log, never guessed from who played.
+  - Game 1's number is the match room's plus one (756 of 763 matches; plus two or three in 5 more), so it's asked for directly. The room's own link works the same way.
+  - The other games come from the replay search by format and time. A replay is uploaded as its game ends and the next game starts right after, so there is little to look through: a match takes 2 to 5 requests, and never more than 12 searches.
+  - **No player's name is sent.** A search by name would be shorter, and it would tell Showdown whom you're looking at.
+  - It stops when somebody has won the match, so a 2–0 doesn't go looking for a game 3.
+  - The game in the link opens at once; the others are looked for meanwhile, outside the job queue, so a review isn't held up.
+  - Private games have a password in each link and the search doesn't list them. The page says which game is missing and takes several links together. Several links of single battles between the same two players count as a set too.
+  - Checked on 8 public matches of two regulations, from every one of their games and from the room's link: all games found each time.
 - **The log is replayed, not simulated.**
   - We walk the protocol lines (`|switch|`, `|-damage|`, `|-start|`, `|-sidestart|`...) and keep a light per-Pokémon state.
   - At each `|turn|N` we take a snapshot. Simulating would need the hidden sets and RNG, which we don't have.
@@ -328,7 +367,7 @@ Under the recommended play, one line per action, built in the browser from the d
   - This couples the parser to the UI model. We accepted that because the board shape is the app's lingua franca.
 - **Turns left are counted.**
   - Conditions start at their normal duration and tick at each `|upkeep|`.
-  - If one is still up when its count runs out, it was extended (Heat Rock, Light Clay, Terrain Extender), so it gets 3 more.
+  - With an open sheet we know whether the setter held the item that extends it, so the count starts at 8. Without one, a condition still up when its count runs out was extended, so it gets 3 more.
 - **Team species vs battle formes.**
   - `-*` wildcards in team preview (Urshifu-*, Zamazenta-*) and battle-only formes (Megas, Crowned, Hero) map back to the team species through `battleOnly`.
   - Set inference uses the battle forme when usage stats list it separately (Zamazenta-Crowned uses the Rusted Shield set).
@@ -341,6 +380,13 @@ Under the recommended play, one line per action, built in the browser from the d
   - Each turn records what each side clicked: the move and target, Mega or Tera, or a switch.
   - A `|switch|` counts as a switch action only when it comes before any move that turn. Later ones are pivots (U-turn, Eject Button) or replacements after a faint.
   - This is what the replay comparison and the benchmark use.
+  - A move that Encore changed before its user acted is marked `forced`: the player asked for something else, so it isn't graded.
+- **Dragonite gets the real log, not one rebuilt from the board** (`boardFromReplay()` attaches it as `Board.log`, `positionLog()` passes it on).
+  - The board can't say everything: turns slept, Protects in a row, hazards, who holds the rock behind the rain, an item handed over by Trick. Dragonite's own log reader keeps track of all of it.
+  - The lines are fitted to the player asked about: they are always player 1, their Pokémon go by the request's names instead of nicknames, and their HP is in points. Players' names, chat and sheets are left out.
+  - The request (which plays are legal) still comes from the battle built from the board.
+  - An audit of 33,356 positions from 2,124 games, comparing both ways of reading a log, found why this matters: the rebuilt log was one turn late in every position, named Struggle as the last move in most, and forgot a side's used Mega once that Pokémon had fainted. Now the two readings agree but for a few dozen cases (Aegislash's forme, Illusion).
+  - Boards set by hand have no log, so theirs is still written from the board, with the first and third of those mistakes fixed.
 
 ## Board effects
 
@@ -402,6 +448,30 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 - **Lookahead noise.** When the opponent's likely replies are fewer than `laCols` (a near-certain double Protect, for example), the lookahead spends the unused column budget on extra seeds per cell, up to 4. The cost stays the same and the remaining cells are less noisy. A review grade once hinged on a single two-turn sample.
 - **Brought Pokémon.** For the reviewed (or benchmarked) side, "brought" comes from the whole game, since a player knows their own 4. Before this fix, a switch to a Pokémon that hadn't appeared yet was impossible for the engine.
 
+## Fair play
+
+`src/engine/fairplay.ts`, `decisions.ts` and `spread-evidence.ts`, the page in `web/fair.js`, the study in `scripts/fairplay/`. What it found and how often it's wrong: [BENCHMARKS.md](BENCHMARKS.md#fair-play).
+
+The question is whether somebody had an engine's help in a match. The method follows Ken Regan's for chess.
+
+- **Playing well isn't evidence.** Some positions play themselves, and strong people find strong moves. So the check has two models of how likely each legal play is in a position: one fitted to people in tournaments and at the top of the ladder, one to engines. A play counts for an engine only as far as engines make it more often than people do there. One that everybody finds counts for nothing.
+  - Both models weigh the same facts about each legal play: what it gives up, whether it's the engine's pick, how much the engine mixes it in, how likely a person is to play it (Dragonite's model of human play), and what kind of play it is (switch, Protect, Mega Evolution, leaving a Choice lock).
+- **What the engine model learns from.** Four sources of equal weight each: Dragonite, Tyranitar, Salamence, and simulated matches of somebody following Stockvish. A fifth, as heavy as one engine, is all outside bots with open sheets together. Followers are in because copying advice is the case the check is for. The outside bots count as one because most play like average people, and at full weight they blur the picture ([the comparison](BENCHMARKS.md#bots-we-didnt-write)).
+- **It looks for part-time help.** Somebody with an engine at hand needn't ask it every turn. So the evidence of a play isn't "engine or person?" but "a person, or a person who asks an engine on a quarter of their turns?". A human play then says little against help, and an engine's play much for it. A turn also counts more (0.4 to 1.6 times) where people typically give up more, since that's where help pays. This goes by the position alone, never by what was played ([what it gains](BENCHMARKS.md#who-asks-only-on-the-big-decisions)).
+- **How unusual, not how guilty.** The human model also says what evidence a person would give by luck in the same positions, and how much people differ from each other in style. The score is how many standard deviations a player is away from that. "One strong player in N" is never put rarer than the number of people it was checked on. How much people differ in style is set at the cautious end of what fits, so that a long honest record doesn't add up to a flag.
+- **It never says "cheated".** The page says how unusual the play is, how likely it would have noticed somebody following Stockvish (or another engine) with that many turns, and how many more matches would tell. While it would miss more than 1 in 10 people who follow Stockvish on every turn, it says "too few turns to tell", unless the score is over 2.33. Under eight turns it says so whatever the score.
+  - Checks on named people stay on the device. Nothing is saved or sent.
+- **What the player could know.** Open sheets show all but the stat points, and those come out over a match: from how much a hit took, and who moved first.
+  - `spread-evidence.ts` reads the same facts. For each Pokémon it weighs the spreads people run by how well they explain every hit and every order seen so far, both teams at once, since a big hit may mean a strong attacker or a frail target.
+  - Each decision is judged with what had been seen by then, earlier games of the match included. The player's own points come from the whole match: they knew them all along.
+  - The engine looks twice, once with the likeliest points and once with drawn ones. A play that is only good against one spread isn't "the engine's move".
+- **Choice items.** Taking a Pokémon out to choose its move again is a normal human plan, so leaving a lock is one of the facts both models weigh, and the page marks it.
+- **Only clear turns count.** If a Pokémon never got to act, or several choices fit the log (Follow Me drew the move, Encore changed it), the turn is left out. Adding up the chances of several plays would count against the player.
+- **A cap.** No turn counts for more than 8 to 1 either way, since a rebuilt position can be wrong.
+- **Every legal play gets a value,** not only those the search would look at and the one played. Otherwise having a value gives away which one it was, and the check would find "engines" everywhere.
+- **Time isn't used.** A log shows only when both players were done, so it's the slower one's time, and anyone with help can wait.
+- **Champions Reg M-C and M-D with open sheets only.** That's what was measured. The list is in the model file (`formats`), and the Fair Play service in `fairplay/` follows the same one. With closed sheets honest people are flagged too often.
+
 ## Player review
 
 `src/engine/profile.ts` and `POST /api/jobs/player-review`.
@@ -434,6 +504,7 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
 - **Opponent:** closed sheets: what the log revealed, plus usage stats.
 - **Team preview:** the app's bring-4 analysis (the pick with the largest mix), sent as `team <leads><back>` in request order.
 - **Forced switches:** each assignment of healthy benched Pokémon is scored with the static evaluation and the best is sent. That takes milliseconds, not a full search.
+- **Revival Blessing:** the same evaluation picks which fallen teammate comes back at half HP.
 - **Switch numbers.** The search's own team order differs from Showdown's, so a `switch N` is remapped through the play's label ("switch to X") to X's index in the request. Move slots and targets carry over unchanged, because the sets and positions come from the same request and log.
 - **Think time:** `ms` picks the preset: under 2.5 s fast, under 8 s normal, otherwise deep. The search isn't time-bounded.
 - **Self-test:** `npm run choose-selftest -- --games 2` plays full games in Showdown's simulator against its random player, and fails on any rejected choice.
@@ -454,8 +525,12 @@ On **Next turn**, the UI counts these down. Perish at 0 faints the Pokémon, dro
   - `test/finder-web.cjs` (part of `npm run test:web`): the finder on the built site with default settings, as a visitor finds it, failing on any error shown. On 23 December a data refresh made the pool 1 over a multiple of 20, the damage table's last block had one Pokémon, and doubles can't start with one. The other tests only used the quickest setting. `calcBattle()` now stands a plain partner beside a lone Pokémon.
   - `test/replay.ts`: the replay parser, against an anonymized fixture log.
   - `test/team-image.ts`: teams from pictures, on the text the reader really gave for ten screenshots in eight languages, against what a person sees in them.
+  - `test/meta.ts`: the forecast's file agrees with the blind test's own output, holds no player names, and every team to test against is whole and legal. `test/meta.cjs` (in `test:ui` and `test:web`) clicks through the tab and tests a pick.
   - `test/profile.ts`: play-label parsing and mistake classification for the player review.
   - `test/effects.ts`: effects are applied and enforced, Perish Song faints, Yawn puts to sleep.
+  - `test/think.cjs` (browser): the slider, the early answer and its updates, Stop, a board that changes meanwhile.
+  - `test/fairplay.ts`: the fair play check gives the same numbers as the study's Python, counts only clear turns, and is told of Choice locks. `test/spread-evidence.ts`: in random games with known points, every hit and order read from the log is possible with the true ones. It checks what is typed in by hand the same way, first turns and Mega Evolutions included. `test/points.cjs` (browser) goes through a set of two made-up games. `test/fair.cjs` (browser) checks a made-up game with the real engine.
+  - `test/revive.ts`: Revival Blessing on the board, in real games (also with nobody left on the bench) and in the replay reader, and that it works once. `test/revive.cjs` does it in the browser.
   - `test/smoke.ts`: stats, sets, preview, and open and closed move search.
 - `npm run test:ui` (`test/ui.cjs`) drives the real UI in Chromium against its own server on a spare port, using fixtures (`test/fixtures/`), so it needs no network once stats are cached. It covers:
   - open sheets → preview → board → damage panel → Encore → best move
@@ -568,6 +643,20 @@ A game's last turn has no screen of choice after it, so nothing is read there bu
 - **Compare engines.** The Rust worker (slot 0) and the TS move job run at once, after the quick human-policy call the TS search uses as a prior. Plays are matched by their labels, so "both #3" means the other engine ranks the same play third. The two scales differ (win chance vs position score), so the card compares orderings, not numbers.
 - **Opponent notes.** Keyed by regulation plus the opponent's six base species, sorted. A team with a different Mega or set still matches, which is the point for closed sheets. Notes open by themselves when the team has some.
 
+## Their stat points
+
+Best-of-three on open sheets: what the games so far give away about the opponent's points. `web/points.js`, `POST /api/match-points`, `src/engine/match-points.ts`, on top of `spread-evidence.ts` (the fair play check's reader, [above](#fair-play)).
+
+- **Two sources, one method.** A saved replay brings its whole log. For games on a console or cartridge there is no log, so hits and turn orders are typed in, each with the board as it was right before (`Sight`). Both become the same facts and are weighed together.
+- **Your own points count.** They're known if your team has them, which makes every hit tell more about theirs. Points equal to the usual ones for the set count as unknown: the app fills those in itself when a sheet has none.
+- **On the first turn** the board leaves Intimidate and weather to the engine. The reader lets the leads set them off, then puts what was entered on top.
+- **What can't be is left out, out loud.** If no usual spread comes near a hit, something on the board is likely wrong (a Mega not ticked, old weather), and a wrong fact does more harm than ten right ones do good. The page says what to check.
+- **Ranges, not one answer.** The page shows where 90% of the weight lies, two points wider on both sides, since real spreads are often a little off the usual ones. Only stats that the match has narrowed by a fifth or more of the scale are listed. How often the ranges are right is written under the table ([measured](BENCHMARKS.md#stat-points-in-the-battle-assistant)).
+- **One spread for the engines:** the usual one with the fewest points between it and all that's likely. It was a little nearer the truth than the likeliest one. A Pokémon without a single fact keeps the usual points.
+- **One sitting.** Only games within three hours of each other count, as for the score. Another player may bring the same six with other points.
+- **Open sheets only.** On closed ones the item and nature are guesses too, and a wrong Choice Scarf would be read as Speed.
+- **Storage:** `vgc.oppSeen` holds the last 12 games over all opponents (logs without the chat, or what was typed in), beside the notes and not in them, so `vgc.oppNotes` stays small. Deleting a game from the notes deletes it here. `vgc.usePoints` is the tick box.
+
 ## Who really wins
 
 The Tournament teams card starts with the ten Pokémon whose teams did best and worst in the regulation, from the same ratings the finder uses. Usage says what's popular; this says what wins. Each has its worth in points per match, the share of matches its teams won, and how many teams that rests on. It says that good players' favourites look a little better than they are.
@@ -596,6 +685,7 @@ The Tournament teams card starts with the ten Pokémon whose teams did best and 
 
 - **What it does.** `src/engine/play.ts`. `turnOptions()` lists both sides' legal plays (the search's `jointActions` + `describeAction` on world 0). `playTurn()` builds the same battle as the search (world 0: on closed sheets their likeliest sets, with what they've revealed), makes both choices, and reads the battle back onto a copy of the board. That covers HP, status, boosts, slots, Mega / Tera, items used up, choice lock, the board's effects (Encore, Substitute, Perish Song, Taunt, Disable, Yawn, Leech Seed, Salt Cure, Throat Chop, recharge, charging), weather / terrain (ids, as the selects use them), Trick Room, Gravity and screens, with turns left as Showdown counts them. On closed sheets it also records the moves, items and abilities their Pokémon showed.
 - **Switch decisions are the user's.** U-turn, Parting Shot or Eject Button mid-turn, and KO replacements at the end, stop the turn with the options for whoever must pick (`pending`, with `endOfTurn`). The page asks, then plays the same turn again with the same seed and one more entry in `switches`. The switches then happen inside that battle, so Intimidate and other switch-in effects trigger in order, as in a game. The first version rebuilt the board with the replacement already in, and lost its Intimidate.
+- **Revival Blessing is a switch request that isn't one.** Showdown asks its user for a "switch" to a *fainted* teammate, on the bench or beside it, even with nobody left standing on the bench. `forcedSwitchChoices()` reads the slot condition (`isReviving`) and offers the fallen instead of the bench. The heuristic player judges each at the half HP it will have, the page asks "You bring back", and `choose.ts` answers the same request in real games (the request marks the user `reviving`). The move works once a game, so the board remembers it (`revivalUsed`, a box on the Pokémon that has the move): set by a played turn, a replay or Watch, and given to the engine as 0 PP. Before, the app offered to switch in a healthy Pokémon, which Showdown refuses, so its lookahead broke on these turns. The heuristic now also ranks the move highly when someone is down; it sat at the bottom, so the search could drop it unseen.
 - **Reading slots.** Showdown clears `isActive` when a Pokémon faints, so the slot comes from `side.active.indexOf(p)`. Otherwise KO'd slots read as empty and nothing asks for a replacement.
 - **Luck.** "Play this turn" uses seed 1, so the same plays give the same turn. "Same plays, other luck" undoes and replays with the next seed.
 - **Practice mode.** "Engine picks (hidden until played)" draws their reply at random from a model of their play. That's the Rust build's model of how people play (op `policy`, merged onto our labels like the Best move card) when it's there; otherwise Stockvish's fast search and its mix of replies. Drawing from the distribution rather than taking the top play keeps the opponent human-like and not predictable. The pick holds through the turn's switch stages and "other luck" rerolls; the next turn draws again. Their switch-ins are the heuristic player's (`policyChoice()`: the least threatened, most threatening replacement), returned as `pending.suggested` and also preselected for both sides in normal mode.

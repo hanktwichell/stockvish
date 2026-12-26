@@ -1,0 +1,131 @@
+|t:|1798162697
+|gametype|doubles
+|player|p1|Stockvishy|266|1749
+|player|p2|Opponent|265|1625
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798162706
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|switch|p2a: Milotic|Milotic, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798162709
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Dragapult|Draco Meteor|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|-damage|p2b: Gholdengo|90/100|[from] item: Life Orb
+|
+|-heal|p2b: Gholdengo|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798162711
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|2
+|
+|t:|1798162714
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Grassy Glide|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|82/100
+|move|p1a: Sneasler|Rock Slide|p2b: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Staraptor|48/100
+|-damage|p2b: Gholdengo|89/100
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-heal|p2b: Gholdengo|95/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798162719
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|16/100
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-damage|p1b: Garchomp|81/183
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|4/100|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2b: Gholdengo|Shadow Ball|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|-damage|p2b: Gholdengo|86/100|[from] item: Life Orb
+|
+|-heal|p2b: Gholdengo|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798162719
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|4
+|
+|t:|1798162721
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Gholdengo|100/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1a: Sneasler|Rock Slide|p2a: Sinistcha|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Sinistcha|89/100
+|-damage|p2b: Gholdengo|93/100
+|move|p2b: Gholdengo|Make It Rain|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Rillaboom|39/204
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Sneasler
+|-damage|p2b: Gholdengo|84/100|[from] item: Life Orb
+|move|p1b: Rillaboom|High Horsepower|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|25/100
+|
+|-heal|p2b: Gholdengo|31/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|51/204|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|94/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798162725
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Gholdengo|Shadow Ball|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Gholdengo|22/100|[from] item: Life Orb
+|
+|win|Opponent

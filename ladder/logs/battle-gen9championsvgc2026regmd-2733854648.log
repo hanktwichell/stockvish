@@ -1,0 +1,162 @@
+|t:|1798127183
+|gametype|doubles
+|player|p1|Opponent|101|1550
+|player|p2|StockvishSalamence|1|1624
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798127196
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|1
+|
+|t:|1798127227
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798127258
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Basculegion|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|131/207
+|-damage|p1a: Basculegion|87/100|[from] Recoil
+|move|p1b: Sneasler|Close Combat|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p1a: Basculegion|93/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|11/172|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|143/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798127289
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798127321
+|move|p1a: Basculegion|Wave Crash|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|-damage|p1a: Basculegion|91/100|[from] Recoil
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Rillaboom|84/207|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p2a: Rillaboom|96/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798127322
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798127353
+|move|p1b: Farigiraf|Helping Hand|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|6/100
+|
+|-heal|p1a: Kingambit|12/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|108/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798127353
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|5
+|
+|t:|1798127384
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Kingambit|2/100|[from] item: Life Orb
+|move|p1b: Farigiraf|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|59/137
+|move|p2b: Raichu|Zap Cannon|p1b: Farigiraf
+|-damage|p1b: Farigiraf|37/100
+|-status|p1b: Farigiraf|par
+|
+|-heal|p1b: Farigiraf|43/100 par|[from] Grassy Terrain
+|-heal|p1a: Kingambit|8/100|[from] Grassy Terrain
+|-heal|p2b: Raichu|67/137|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798127415
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Kingambit|Iron Head|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-heal|p1b: Farigiraf|49/100 par|[from] Grassy Terrain
+|-heal|p1a: Kingambit|14/100|[from] Grassy Terrain
+|-heal|p2b: Raichu|75/137|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798127446
+|move|p1b: Farigiraf|Helping Hand|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|move|p1a: Kingambit|Low Kick|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1a: Kingambit|4/100|[from] item: Life Orb
+|
+|win|Opponent

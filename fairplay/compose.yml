@@ -1,0 +1,11 @@
+services:
+  fairplay:
+    build: { context: .., dockerfile: fairplay/Dockerfile }
+    restart: unless-stopped
+    # This computer only. Put a web server with HTTPS in front for anyone else: docs/SETUP.md.
+    ports: ["127.0.0.1:4010:4010"]
+    environment:
+      FAIRPLAY_URL: ${FAIRPLAY_URL:-http://localhost:4010}
+    volumes: ["data:/data"]
+volumes:
+  data:

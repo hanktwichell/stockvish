@@ -1,0 +1,137 @@
+|t:|1798173695
+|gametype|doubles
+|player|p1|Opponent|102|1732
+|player|p2|Stockvishy|266|1775
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798173704
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798173709
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Annihilape|Drain Punch|p1b: Raichu
+|-damage|p1b: Raichu|45/100
+|
+|-heal|p1b: Raichu|51/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798173711
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|2
+|
+|t:|1798173713
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Raichu|Zap Cannon|p2b: Salamence
+|-damage|p2b: Salamence|58/172
+|-status|p2b: Salamence|par
+|move|p1a: Rillaboom|Wood Hammer|p2a: Annihilape
+|-crit|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-damage|p1a: Rillaboom|70/100|[from] Recoil
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-heal|p1b: Raichu|57/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|75/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798173714
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|3
+|
+|t:|1798173718
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Salamence|atk|1
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|cant|p2b: Salamence|par
+|
+|-heal|p1b: Raichu|63/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798173720
+|switch|p1b: Rillaboom|Rillaboom, L50, F|75/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|64/100
+|move|p2b: Salamence|Draco Meteor|p1a: Staraptor
+|-damage|p1a: Staraptor|15/100
+|-unboost|p2b: Salamence|spa|2
+|move|p1a: Staraptor|Brave Bird|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|-damage|p1a: Staraptor|5/100|[from] Recoil
+|
+|-heal|p1b: Rillaboom|70/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798173722
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|180/204
+|cant|p2a: Rillaboom|flinch
+|move|p1a: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|114/204
+|-unboost|p1a: Staraptor|def|1
+|-unboost|p1a: Staraptor|spd|1
+|
+|-heal|p2a: Rillaboom|126/204|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|75/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798173725
+|move|p1a: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|
+|win|Opponent

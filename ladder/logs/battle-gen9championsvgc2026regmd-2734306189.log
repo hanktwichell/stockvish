@@ -1,0 +1,227 @@
+|t:|1798217978
+|gametype|doubles
+|player|p1|Opponent|1|1898
+|player|p2|StockvishTyranitar|170|2110
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gengar, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798217985
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Gengar|Gengar, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Gengar|atk|1
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798217991
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Incineroar|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|201/207
+|move|p1b: Gengar|Perish Song|p1b: Gengar
+|-start|p1a: Incineroar|perish3|[silent]
+|-start|p1b: Gengar|perish3|[silent]
+|-start|p2a: Kingambit|perish3|[silent]
+|-start|p2b: Staraptor|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|34/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|59/100|[from] item: Sitrus Berry
+|cant|p2a: Kingambit|flinch
+|
+|-start|p1b: Gengar|perish3
+|-start|p2b: Staraptor|perish3
+|-start|p1a: Incineroar|perish3
+|-start|p2a: Kingambit|perish3
+|upkeep
+|turn|2
+|
+|t:|1798217994
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Incineroar|Protect|p1a: Incineroar
+|-singleturn|p1a: Incineroar|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-activate|p1a: Incineroar|move: Protect
+|move|p2a: Kingambit|Iron Head|p1a: Incineroar
+|-activate|p1a: Incineroar|move: Protect
+|
+|-start|p1b: Gengar|perish2
+|-start|p2b: Staraptor|perish2
+|-start|p1a: Incineroar|perish2
+|-start|p2a: Kingambit|perish2
+|upkeep
+|turn|3
+|
+|t:|1798217997
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Incineroar
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|15/100
+|
+|-heal|p1b: Rillaboom|21/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|-start|p2b: Staraptor|perish1
+|-start|p2a: Kingambit|perish1
+|upkeep
+|
+|t:|1798217998
+|switch|p1a: Gengar|Gengar-Mega, L50, M|100/100
+|turn|4
+|
+|t:|1798218001
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|170/182
+|cant|p2b: Staraptor|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|
+|-heal|p1b: Rillaboom|28/100|[from] Grassy Terrain
+|-start|p2b: Staraptor|perish0
+|-start|p2a: Kingambit|perish0
+|faint|p2b: Staraptor
+|faint|p2a: Kingambit
+|upkeep
+|
+|t:|1798218003
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|5
+|
+|t:|1798218005
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Gengar|Perish Song|p1a: Gengar
+|-start|p1a: Gengar|perish3|[silent]
+|-start|p1b: Primarina|perish3|[silent]
+|-start|p2a: Ninetales|perish3|[silent]
+|-start|p2b: Ceruledge|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p2b: Ceruledge|Bitter Blade|p1a: Gengar
+|-damage|p1a: Gengar|39/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Gengar|45/100|[from] Grassy Terrain
+|-start|p1a: Gengar|perish3
+|-start|p2a: Ninetales|perish3
+|-start|p2b: Ceruledge|perish3
+|-start|p1b: Primarina|perish3
+|upkeep
+|turn|6
+|
+|t:|1798218007
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Gengar|51/100|[from] Grassy Terrain
+|-start|p1a: Gengar|perish2
+|-start|p2a: Ninetales|perish2
+|-start|p2b: Ceruledge|perish2
+|-start|p1b: Primarina|perish2
+|upkeep
+|turn|7
+|
+|t:|1798218010
+|switch|p1a: Rillaboom|Rillaboom, L50, F|28/100
+|move|p2a: Ninetales|Freeze-Dry|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Ceruledge|Bitter Blade|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|76/100
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|121/178
+|-damage|p2b: Ceruledge|66/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|111/182|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|132/178|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|122/182|[from] Grassy Terrain
+|-heal|p1b: Primarina|82/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|89/100|[from] item: Leftovers
+|-start|p2a: Ninetales|perish1
+|-start|p2b: Ceruledge|perish1
+|-start|p1b: Primarina|perish1
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798218011
+|switch|p1a: Gengar|Gengar-Mega, L50, M|51/100
+|turn|8
+|
+|t:|1798218013
+|move|p1a: Gengar|Protect|p1a: Gengar
+|-singleturn|p1a: Gengar|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Gengar
+|-activate|p1a: Gengar|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|77/178
+|-damage|p2b: Ceruledge|12/182
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|95/100|[from] item: Leftovers
+|-start|p2a: Ninetales|perish0
+|-start|p2b: Ceruledge|perish0
+|-start|p1b: Primarina|perish0
+|faint|p2a: Ninetales
+|faint|p2b: Ceruledge
+|faint|p1b: Primarina
+|
+|win|Opponent

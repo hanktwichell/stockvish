@@ -8,7 +8,7 @@ const {WebSocketServer} = require('ws');
 const {SD_DIR, FORMAT, Teams} = require('../lib/sd');
 const {BattleStream, getPlayerStreams} = require(path.join(SD_DIR, 'dist', 'sim'));
 const {LadderClient, liveGuard, isLocal} = require('../ladder');
-const {randomChoice} = require('../lib/choices');
+const {randomChoice, hiddenRejection} = require('../lib/choices');
 const {loadTeams} = require('../lib/teams');
 const {rng} = require('../lib/stats');
 const P = require('../players');
@@ -94,7 +94,8 @@ class FakeServer {
   }
   nextGame(m) { m.games++; this.startBattle(m.c, m); }
   startBattle(c, match = null) {
-    const id = `battle-${match ? this.format : FORMAT}-${++this.n}`;
+    const formatid = match || /random/.test(this.format) ? this.format : FORMAT;
+    const id = `battle-${formatid}-${++this.n}`;
     const clientSide = match ? match.side : this.n % 2 ? 'p1' : 'p2';
     const botSide = clientSide === 'p1' ? 'p2' : 'p1';
     const stream = new BattleStream();
@@ -108,10 +109,11 @@ class FakeServer {
       if (c.ws.readyState === 1) c.ws.send(`>${id}\n` + [...head, ...lines].join('\n'));
     };
     this.rooms.set(id, r);
-    const botTeam = Teams.pack(this.opts.botTeam || teams[5].sets);
+    if (c.team === 'null') c.team = null;
+    const botTeam = /random/.test(formatid) ? null : Teams.pack(this.opts.botTeam || teams[5].sets);
     const names = {[clientSide]: c.name, [botSide]: 'Bot'};
     const seed = [this.n, 2, 3, 4];
-    ps.omniscient.write(`>start ${JSON.stringify({formatid: match ? this.format : FORMAT, seed})}\n` +
+    ps.omniscient.write(`>start ${JSON.stringify({formatid, seed})}\n` +
       `>player p1 ${JSON.stringify({name: names.p1, team: clientSide === 'p1' ? c.team : botTeam})}\n` +
       `>player p2 ${JSON.stringify({name: names.p2, team: clientSide === 'p2' ? c.team : botTeam})}`);
     (async () => {
@@ -309,6 +311,20 @@ test('a rejoined game keeps the team, arm and spec it was dealt, and leaves the 
   fs.rmSync(dir, {recursive: true});
 });
 
+test('an answer the server already has is not sent again; a refused one is', async () => {
+  const kicked = [];
+  const c = Object.assign(Object.create(LadderClient.prototype), {log() {}, kick(g) { kicked.push(g.room); }});
+  const game = room => ({room, errors: [], attempts: 0, timers: {}, pending: null, busy: false, ended: false, last: {req: {rqid: 5}}});
+  const refuse = async msg => { const g = game(msg); c.onError(g, msg); await new Promise(r => setTimeout(r, 400)); return g; };
+  for (const msg of ["[Invalid choice] There's nothing to choose", '[Invalid choice] Sorry, too late to make a different move; the next turn has already started']) {
+    const g = await refuse(msg);
+    assert.strictEqual(g.pending, null); assert.strictEqual(g.attempts, 0); assert.deepStrictEqual(g.errors, [msg]);
+  }
+  assert.deepStrictEqual(kicked, []);
+  const bad = "[Invalid choice] Can't move: Kingambit's Protect is disabled";
+  assert.strictEqual((await refuse(bad)).pending.rqid, 5); assert.deepStrictEqual(kicked, [bad]);
+});
+
 test('best of three: whole matches, sheets always open, one deal a match, other formats left alone', async () => {
   const fs = require('fs');
   const format = FORMAT + 'bo3';
@@ -342,6 +358,42 @@ test('best of three: whole matches, sheets always open, one deal a match, other 
     } finally {
       await srv.stop();
       fs.rmSync(dir, {recursive: true, force: true});
+    }
+  }
+});
+
+test('random format: no team, no preview, the engine\'s state from what the request and the log show', async () => {
+  for (const requestFirst of [false, true]) {
+    const srv = new FakeServer({requestFirst});
+    const url = await srv.start();
+    try {
+      const states = [];
+      const {StateBuilder} = require('../state');
+      // random choices: a player that loses Pokemon, so that switches are asked for
+      const r = rng(7);
+      let switches = 0;
+      const player = {name: 'spy', choose(req, ctx) {
+        if (req.forceSwitch) switches++;
+        ctx.memo.spy ||= new StateBuilder(ctx, 'cts');
+        states.push(ctx.memo.spy.build(req));
+        return randomChoice(req, r);
+      }};
+      const c = client(url, {player, team: [], games: 2, settle: 2000, format: 'gen9championsrandomdoublesbattle'});
+      const res = await c.run();
+      assert.strictEqual(res.length, 2);
+      assert.deepStrictEqual(res.flatMap(r => r.errors).filter(e => !hiddenRejection(e)), []);
+      assert.ok(srv.received.some(m => m.endsWith('/utm null')));
+      assert.ok(states.length > 5);
+      // a forced switch is answered on its log, not on the settle timer (without a preview the first turn tells the order)
+      assert.ok(switches > 0);
+      assert.deepStrictEqual(c.logs.filter(x => /answering without the log/.test(x)), []);
+      for (const s of states) {
+        assert.strictEqual(s.teamSize, 6);
+        assert.strictEqual(s.sides[s.side].pokemon.length, 6);
+        assert.strictEqual(s.sides[1 - s.side].pokemon.length + (s.sides[1 - s.side].unseen || [[]])[0].length, 6);
+      }
+    } finally {
+      await srv.stop();
     }
   }
 });

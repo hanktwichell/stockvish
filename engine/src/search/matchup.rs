@@ -11,16 +11,19 @@ use crate::ids::ids;
 use crate::sim::damage::{resist_berry, type_boost_item};
 use crate::state::*;
 
+/// Pokémon on a side at most: four in VGC, all six in the random formats.
+pub const SIDE: usize = 6;
+
 /// What `estimate` gives, by side and Pokémon.
 #[derive(Clone, Copy, Default)]
 pub struct Matchup {
     /// `hit[s][i][j]`: the best attack of side s's Pokémon i on the other side's j, as a share of the target's
     /// current HP (mid roll, at most 1; just under 1 where Focus Sash or Sturdy saves it).
-    pub hit: [[[f32; 4]; 4]; 2],
+    pub hit: [[[f32; SIDE]; SIDE]; 2],
     /// The best attack with priority, the same way.
-    pub prio: [[[f32; 4]; 4]; 2],
+    pub prio: [[[f32; SIDE]; SIDE]; 2],
     /// Speed as the turn order reads it (negative in Trick Room).
-    pub speed: [[f32; 4]; 2],
+    pub speed: [[f32; SIDE]; 2],
 }
 
 fn stage(b: i8) -> f32 {
@@ -37,7 +40,7 @@ fn to_come(m: &Mon, mega_used: bool) -> Mon {
     if let (Some(forme), false) = (m.can_mega, mega_used) {
         let d = dex();
         let sp = d.sp(forme);
-        let st = crate::team::calc_stats(sp, &m.sp, &d.natures[m.nature as usize]);
+        let st = crate::team::calc_stats_at(sp, &m.sp, &d.natures[m.nature as usize], m.level);
         m.species = forme;
         m.types = sp.types;
         m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
@@ -116,7 +119,7 @@ struct Attack {
     physical: bool,
     /// The target's stat it is measured against.
     vs_def: bool,
-    /// Power with the attacker's own modifiers, times 22 / 50 and the attacking stat.
+    /// Power with the attacker's own modifiers, times 2 / 5 of its level plus 2 (22 at 50), / 50 and the attacking stat.
     power: f32,
     /// STAB, weather, Life Orb and the rest of the final modifiers.
     fin: f32,
@@ -431,7 +434,7 @@ fn attacks(b: &Battle, s: usize, m: &Mon, weather: Weather, terrain: Terrain, au
             typ,
             physical,
             vs_def,
-            power: 22.0 * bp * mult * atk / 50.0,
+            power: (2 * m.level as u32 / 5 + 2) as f32 * bp * mult * atk / 50.0,
             fin,
             flags: mv.flags,
             spread,
@@ -643,14 +646,14 @@ fn damage(b: &Battle, a: &Attack, m: &Mon, mab: AbilityId, breaks: bool, t: &Mon
 pub fn estimate(b: &Battle) -> Matchup {
     let k = ids();
     let mut out = Matchup::default();
-    let mut mons = [[None::<Mon>; 4]; 2];
-    let mut guards = [[None::<Guard>; 4]; 2];
+    let mut mons = [[None::<Mon>; SIDE]; 2];
+    let mut guards = [[None::<Guard>; SIDE]; 2];
     let mut alive = [0usize; 2];
     // no priority move gets through: Psychic Terrain (per target), Armor Tail and its like (the whole side)
     let mut wall = [false; 2];
     for s in 0..2 {
         let side = &b.sides[s];
-        for i in 0..(side.n as usize).min(4) {
+        for i in 0..side.n as usize {
             if !side.mons[i].alive() {
                 continue;
             }
@@ -667,7 +670,7 @@ pub fn estimate(b: &Battle) -> Matchup {
     let auras = (on(k.a_fairyaura), on(k.a_darkaura));
     for s in 0..2 {
         let o = 1 - s;
-        for i in 0..4 {
+        for i in 0..b.sides[s].n as usize {
             let Some(m) = &mons[s][i] else { continue };
             let ab = ability(m);
             let arrives = !m.active || m.species != b.sides[s].mons[i].species;
@@ -691,12 +694,12 @@ pub fn estimate(b: &Battle) -> Matchup {
             let blade = (ab == k.a_stancechange && m.species == k.s_aegislash && m.transformed.is_none()).then(|| {
                 let mut x = *m;
                 let d = dex();
-                x.stats = crate::team::calc_stats(d.sp(k.s_aegislashblade), &m.sp, &d.natures[m.nature as usize]);
+                x.stats = crate::team::calc_stats_at(d.sp(k.s_aegislashblade), &m.sp, &d.natures[m.nature as usize], m.level);
                 x
             });
             let n = attacks(b, s, blade.as_ref().unwrap_or(m), w, t, auras, &mut at);
             let breaks = ab == k.a_moldbreaker || ab == k.a_teravolt || ab == k.a_turboblaze;
-            for j in 0..4 {
+            for j in 0..b.sides[o].n as usize {
                 let (Some(f), Some(g)) = (&mons[o][j], &guards[o][j]) else { continue };
                 let (mut best, mut prio) = (0f32, 0f32);
                 for a in &at[..n] {

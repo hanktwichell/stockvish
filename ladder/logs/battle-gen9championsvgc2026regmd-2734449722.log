@@ -1,0 +1,195 @@
+|t:|1798242635
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1680
+|player|p2|Opponent|170|1864
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Swampert, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798242643
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Swampert|Swampert, L50, F|100/100
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798242663
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Swampert|Swampert-Mega, L50, F
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1b: Sneasler|Fake Out|p2b: Pelipper
+|-damage|p2b: Pelipper|85/100
+|move|p2a: Swampert|Earthquake|p1b: Sneasler|[spread] p1b
+|-immune|p2b: Pelipper
+|-immune|p1a: Dragonite
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|cant|p2b: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798242664
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798242685
+|move|p2b: Pelipper|Protect|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Pelipper
+|-activate|p2b: Pelipper|move: Protect
+|move|p1b: Basculegion|Liquidation|p2a: Swampert
+|-damage|p2a: Swampert|28/100
+|move|p2a: Swampert|Ice Punch|p1a: Dragonite
+|-supereffective|p1a: Dragonite|2
+|-damage|p1a: Dragonite|66/168
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798242702
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Pelipper
+|-damage|p2b: Pelipper|13/100
+|-enditem|p2b: Pelipper|Sitrus Berry|[eat]
+|-heal|p2b: Pelipper|37/100|[from] item: Sitrus Berry
+|move|p1b: Basculegion|Liquidation|p2a: Swampert
+|-activate|p2a: Swampert|move: Protect
+|move|p2b: Pelipper|Tailwind|p2b: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798242707
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Pelipper|Protect|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|84/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1a: Dragonite|Dragon Pulse|p2b: Pelipper
+|-activate|p2b: Pelipper|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798242714
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|move|p2b: Pelipper|Hurricane|p1b: Basculegion
+|-damage|p1b: Basculegion|126/210
+|-start|p1b: Basculegion|confusion
+|-activate|p1b: Basculegion|confusion
+|move|p1b: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|52/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798242722
+|switch|p2b: Swampert|Swampert-Mega, L50, F|28/100
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Archaludon|Flash Cannon|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|154/207
+|-unboost|p1a: Kingambit|spd|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-activate|p1b: Basculegion|confusion
+|-damage|p1b: Basculegion|89/210|[from] confusion
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798242727
+|switch|p2b: Pelipper|Pelipper, L50, F|37/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|-end|p1b: Basculegion|confusion
+|move|p1b: Basculegion|Liquidation|p2b: Pelipper
+|-resisted|p2b: Pelipper|1
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798242728
+|switch|p2b: Swampert|Swampert-Mega, L50, F|28/100
+|switch|p1a: Dragonite|Dragonite-Mega, L50, M|66/168
+|turn|8
+|
+|t:|1798242729
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2b: Swampert|Wave Crash|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Archaludon
+|-damage|p2a: Archaludon|19/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798242731
+|move|p2b: Swampert|Ice Punch|p1a: Dragonite
+|-supereffective|p1a: Dragonite|2
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|win|Opponent

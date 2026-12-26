@@ -1,0 +1,238 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733816788",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T14:00:52.000Z",
+ "version": "salamence-1.0",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733816788",
+ "us": {
+  "name": "StockvishSalamence",
+  "side": "p2",
+  "team": "Mega Tyranitar Sand",
+  "ratingBefore": 1243,
+  "ratingAfter": 1260,
+  "preview": [
+   "Tyranitar",
+   "Salamence",
+   "Excadrill",
+   "Gholdengo",
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Tyranitar",
+   "Excadrill"
+  ],
+  "leads": [
+   "Tyranitar",
+   "Excadrill"
+  ],
+  "revealed": [
+   {
+    "species": "Tyranitar",
+    "moves": [
+     "Dragon Dance",
+     "Rock Slide",
+     "Knock Off"
+    ],
+    "item": "Tyranitarite",
+    "ability": null,
+    "mega": "Tyranitar-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Excadrill",
+    "moves": [
+     "Protect",
+     "High Horsepower",
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1134,
+  "preview": [
+   "Glimmora",
+   "Kingambit",
+   "Pelipper",
+   "Froslass",
+   "Heatran",
+   "Archaludon"
+  ],
+  "brought": [
+   "Glimmora",
+   "Heatran",
+   "Pelipper"
+  ],
+  "leads": [
+   "Glimmora",
+   "Heatran"
+  ],
+  "revealed": [
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": "Glimmoranite",
+    "ability": null,
+    "mega": "Glimmora-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Pelipper",
+    "moves": [
+     "Wide Guard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7400:ad:tp=teams_md.json:path=salamence-v1.0/salamence-engine",
+  "decisions": 4,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1356",
+   "engine": true,
+   "info": [
+    "worlds 4 searches 107 value 0.797"
+   ],
+   "policy": [
+    {
+     "choice": "team 1356",
+     "p": 0.848
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.152
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 mega, move 4",
+   "engine": true,
+   "info": [
+    "sims 43460 steps 1596 worlds 6 depth 1.6 value 0.886"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 4",
+     "p": 0.933,
+     "v": 0.886
+    },
+    {
+     "choice": "move 3 mega, move 1 2",
+     "p": 0.067,
+     "v": 0.886
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 31138 steps 1272 worlds 6 depth 1.7 value 0.972"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.981,
+     "v": 0.972
+    },
+    {
+     "choice": "move 1, move 4",
+     "p": 0.014,
+     "v": 0.972
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 17361 steps 768 worlds 6 depth 1.3 value 0.989"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 0.583,
+     "v": 0.989
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.125,
+     "v": 0.989
+    },
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.096,
+     "v": 0.989
+    },
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.077,
+     "v": 0.989
+    },
+    {
+     "choice": "move 2 2, move 4",
+     "p": 0.067,
+     "v": 0.989
+    },
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.034,
+     "v": 0.989
+    },
+    {
+     "choice": "move 2 2, switch 3",
+     "p": 0.016,
+     "v": 0.989
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

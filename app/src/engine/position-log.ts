@@ -16,6 +16,7 @@ import { buildWorlds } from './worlds.ts';
 import { createBattle, type ConcreteMon } from './state.ts';
 import { jointActions, describeAction } from './choices.ts';
 import type { Board, MonBoard } from './types.ts';
+import { samePokemon } from './replay-board.ts';
 
 /** What the engine is asked: `best`'s and `policy`'s message without the op. */
 export type EngineQuestion = Pick<EnginePosition, 'log' | 'request' | 'teams' | 'sheets'>;
@@ -81,6 +82,22 @@ export function canonicalChoice(choice: string, withTargets = true): string {
 const WEATHER_TURNS = 5, TERRAIN_TURNS = 5, ROOM_TURNS = 5, TAILWIND_TURNS = 4, SCREEN_TURNS = 5;
 
 interface Timed { elapsed: number; lines: string[] }
+
+/**
+ * A logged game's own lines, fitted to the request: your Pokémon under the names it uses (not their nicknames), and your
+ * HP in points where the log of a game that was watched has percentages. It knows what a board leaves out: the turns
+ * slept, Protects in a row, hazards, who holds the rock behind the weather.
+ */
+function ownLog(log: string, battle: PSBattle): string {
+  const mine = battle.sides[0].pokemon as PSPokemon[], by = new Map<string, PSPokemon>();
+  for (const [, nick, species] of log.matchAll(/^\|(?:switch|drag|replace)\|p1[ab]: ([^|\n]+)\|([^,|\n]+)/gm)) {
+    const p = mine.find(x => samePokemon(x.set.species, species));
+    if (p && !by.has(nick)) by.set(nick, p);
+  }
+  return log
+    .replace(/^(\|(?:switch|drag|replace)\|p1[ab]: ([^|\n]+)\|[^|\n]*\||\|(?:-damage|-heal|-sethp)\|p1[ab]: ([^|\n]+)\|)(\d+)\/100\b/gm, (all, head, a, b, hp) => { const p = by.get(a || b); return p ? `${head}${Math.max(1, Math.round(hp * p.maxhp / 100))}/${p.maxhp}` : all; })
+    .replace(/(p1[ab]?: )([^|\n]+)/g, (all, id, nick) => { const p = by.get(nick); return p ? id + p.name : all; });
+}
 
 export function positionLog(board: Board, factory: SetFactory): EnginePosition {
   const [world] = buildWorlds(board, factory, 1, (board.turn || 1) * 31 + 7);
@@ -164,6 +181,8 @@ export function positionLog(board: Board, factory: SetFactory): EnginePosition {
   }
   for (const [si, slot, p] of actives) {
     L.push(`|switch|${ident(si, slot, p)}|${baseDetails(p)}|${p.fainted ? '0 fnt' : hpText(si, p)}`);
+    // A fallen Mega has used up its side's Mega Evolution all the same.
+    if (p.fainted && boardOf(si, p)?.mega) L.push(`|-mega|${ident(si, slot, p)}|${p.baseSpecies.name}|${p.set.item ? dex.items.get(p.set.item).name : ''}`);
     if (p.fainted) L.push(`|faint|${ident(si, slot, p)}`);
   }
 
@@ -200,8 +219,10 @@ export function positionLog(board: Board, factory: SetFactory): EnginePosition {
   }
 
   const maxElapsed = Math.max(lastTurnLines.length ? 1 : 0, ...timed.map(t => t.elapsed));
-  const target = Math.max(1, board.turn || 1);
-  let turn = Math.max(1, target - maxElapsed);
+  // A board set up by hand can still say turn 1 with the game well under way.
+  const started = [...board.mine.mons, ...board.opp.mons].some(m => m.fainted || m.notFirstTurn || m.hp < 100);
+  const target = Math.max(started ? 2 : 1, board.turn || 1);
+  let turn = Math.max(0, target - 1 - maxElapsed);
   L.push(`|turn|${turn}`);
   for (let k = maxElapsed; k >= 1; k--) {
     for (const t of timed) if (t.elapsed === k) L.push(...t.lines);
@@ -231,7 +252,8 @@ export function positionLog(board: Board, factory: SetFactory): EnginePosition {
     // Locked into a move (Choice item), or simply not its first turn out (Fake Out fails): one move
     // action. Struggle reveals nothing; a locked move is shown as used.
     if (m.lockedMove) L.push(`|move|${id}|${dex.moves.get(m.lockedMove).name}|`);
-    else if (m.notFirstTurn && !m.protectedLastTurn && !m.encore) L.push(`|move|${id}|Struggle|`);
+    // After a charging turn's |-prepare|, another move would end the charge.
+    else if (m.notFirstTurn && !m.protectedLastTurn && !m.encore && !m.charging) L.push(`|move|${id}|${m.lastMove ? dex.moves.get(m.lastMove).name : 'Struggle'}|`);
   }
   L.push('|', `|turn|${Math.max(target, turn + 1)}`);
 
@@ -260,7 +282,7 @@ export function positionLog(board: Board, factory: SetFactory): EnginePosition {
     labels: labelsFor(0),
     labelsOpp: labelsFor(1),
     wordsOpp,
-    log: L.join('\n'),
+    log: board.log ? ownLog(board.log, battle) : L.join('\n'),
     request,
     teams: [exportTeam(teamSets[0]), closed ? '' : exportTeam(teamSets[1])],
     sheets: board.sheets,

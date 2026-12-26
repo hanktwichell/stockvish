@@ -1,0 +1,218 @@
+|t:|1798121666
+|gametype|doubles
+|player|p1|Opponent|2|1532
+|player|p2|StockvishSalamence|1|1485
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798121673
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798121683
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Garchomp
+|-damage|p1b: Garchomp|85/100
+|-damage|p2b: Rillaboom|182/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2a: Sneasler|Dire Claw|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|61/100
+|-damage|p2a: Sneasler|164/187|[from] ability: Rough Skin|[of] p1b: Garchomp
+|cant|p1b: Garchomp|flinch
+|
+|-heal|p2a: Sneasler|175/187|[from] Grassy Terrain
+|-heal|p1b: Garchomp|67/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|194/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798121692
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Garchomp|57/100|[from] item: Life Orb
+|
+|-heal|p1b: Garchomp|63/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798121693
+|switch|p2a: Rillaboom|Rillaboom, L50, M|194/207
+|turn|3
+|
+|t:|1798121703
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Rillaboom|Fake Out|p1a: Whimsicott
+|-damage|p1a: Whimsicott|77/100
+|cant|p1a: Whimsicott|flinch
+|move|p2b: Salamence|Hyper Voice|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Kingambit|86/100
+|faint|p1a: Whimsicott
+|
+|-heal|p1b: Kingambit|92/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|206/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798121704
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1798121714
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|77/100
+|move|p1a: Charizard|Heat Wave|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Kingambit|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798121715
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|turn|5
+|
+|t:|1798121726
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Charizard|Heat Wave|p2b: Salamence|[spread] p2b
+|-activate|p2a: Excadrill|move: Protect
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|100/172
+|move|p2b: Salamence|Hyper Voice|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Charizard|66/100
+|-damage|p1b: Kingambit|69/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Kingambit|75/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798121736
+|move|p1b: Kingambit|Sucker Punch|p2a: Excadrill
+|-damage|p2a: Excadrill|67/187
+|move|p2b: Salamence|Hyper Voice|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Charizard|28/100
+|-damage|p1b: Kingambit|62/100
+|move|p2a: Excadrill|Rock Slide|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|2
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Kingambit|54/100
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798121736
+|switch|p1a: Garchomp|Garchomp, L50, M|63/100
+|turn|7
+|
+|t:|1798121746
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Garchomp|Dragon Claw|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798121755
+|move|p2a: Excadrill|Protect||[still]
+|-fail|p2a: Excadrill
+|move|p2b: Salamence|Draco Meteor|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1a: Garchomp
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798121757
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798121759
+|move|p2b: Salamence|Protect||[still]
+|-fail|p2b: Salamence
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-damage|p2b: Salamence|25/172
+|
+|upkeep
+|turn|11
+|
+|t:|1798121762
+|move|p1b: Kingambit|Sucker Punch|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|Opponent

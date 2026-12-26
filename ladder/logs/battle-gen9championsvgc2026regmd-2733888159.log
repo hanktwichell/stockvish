@@ -1,0 +1,181 @@
+|t:|1798132520
+|gametype|doubles
+|player|p1|Opponent|169|1741
+|player|p2|StockvishTyranitar|170|1815
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798132528
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p2b: Milotic|Milotic, L50, M|200/200
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798132531
+|move|p1a: Sneasler|Fake Out|p2b: Milotic
+|-damage|p2b: Milotic|179/200
+|move|p2a: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Sneasler|48/100
+|-damage|p1b: Kingambit|77/100
+|cant|p2b: Milotic|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Milotic
+|-damage|p2b: Milotic|95/200
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|107/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798132534
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Sneasler
+|-status|p1a: Sneasler|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|119/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798132537
+|cant|p1a: Sneasler|slp
+|move|p2a: Ninetales|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|131/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798132539
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|cant|p1a: Sneasler|slp
+|move|p2a: Ninetales|Blizzard|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Kingambit|54/100
+|faint|p1a: Sneasler
+|move|p2b: Milotic|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|143/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132540
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798132543
+|cant|p1b: Kingambit|slp
+|move|p2a: Ninetales|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Basculegion|79/100
+|-damage|p1b: Kingambit|33/100 slp
+|move|p1a: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|77/200
+|move|p2b: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|
+|-weather|none
+|-heal|p2b: Milotic|89/200|[from] item: Leftovers
+|-end|p1b: Kingambit|Encore
+|upkeep
+|turn|6
+|
+|t:|1798132545
+|move|p2a: Ninetales|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Basculegion|57/100 slp
+|-damage|p1b: Kingambit|13/100 slp
+|cant|p1a: Basculegion|slp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|cant|p1b: Kingambit|slp
+|
+|-heal|p2b: Milotic|101/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798132547
+|move|p2a: Ninetales|Freeze-Dry|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Milotic|Muddy Water|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p2b: Milotic|113/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798132548
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Milotic|atk|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|turn|8
+|
+|t:|1798132550
+|switch|p2b: Kingambit|Kingambit, L50, F|203/203
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798132552
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Ninetales|Freeze-Dry|p1a: Salamence
+|-supereffective|p1a: Salamence|2
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|StockvishTyranitar

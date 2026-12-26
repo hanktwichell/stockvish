@@ -1,0 +1,215 @@
+|t:|1798126383
+|gametype|doubles
+|player|p1|Opponent|169|1742
+|player|p2|StockvishTyranitar|170|1994
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798126391
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798126395
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|84/100
+|move|p1b: Froslass|Blizzard|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|168/200
+|-damage|p2b: Raichu|67/167
+|-status|p2a: Milotic|frz
+|cant|p1a: Sneasler|flinch
+|-curestatus|p2a: Milotic|frz|[msg]
+|move|p2a: Milotic|Hypnosis|p1a: Sneasler
+|-status|p1a: Sneasler|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|180/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798126399
+|move|p2b: Raichu|Zap Cannon|p1b: Froslass
+|-damage|p1b: Froslass|24/100
+|-status|p1b: Froslass|par
+|cant|p1a: Sneasler|slp
+|move|p2a: Milotic|Muddy Water|p1a: Sneasler|[spread] p1a
+|-miss|p2a: Milotic|p1b: Froslass
+|-damage|p1a: Sneasler|49/100 slp
+|-unboost|p1a: Sneasler|accuracy|1
+|move|p1b: Froslass|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|145/200
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|157/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798126401
+|switch|p2b: Kingambit|Kingambit, L50, M|203/203
+|turn|3
+|
+|t:|1798126405
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|cant|p1a: Sneasler|slp
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p2b: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|169/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798126405
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|turn|4
+|
+|t:|1798126409
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p1a: Dondozo|Earthquake|p2a: Milotic|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Milotic|92/200
+|-damage|p2b: Kingambit|53/203
+|move|p2a: Milotic|Hypnosis|p1a: Dondozo
+|-status|p1a: Dondozo|slp|[from] move: Hypnosis
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|77/100 slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|83/100 slp|[from] item: Leftovers
+|-heal|p2a: Milotic|104/200|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798126412
+|cant|p1a: Dondozo|slp
+|move|p2a: Milotic|Muddy Water|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|75/100 slp
+|-unboost|p1a: Dondozo|accuracy|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|54/100 slp
+|
+|-weather|none
+|-heal|p1a: Dondozo|60/100 slp|[from] item: Leftovers
+|-heal|p2a: Milotic|116/200|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798126415
+|cant|p1a: Dondozo|slp
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|38/100 slp
+|
+|-heal|p1a: Dondozo|44/100 slp|[from] item: Leftovers
+|-heal|p2a: Milotic|128/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798126419
+|move|p2b: Kingambit|Sucker Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|27/100 slp
+|-curestatus|p1a: Dondozo|slp|[msg]
+|move|p1a: Dondozo|Earthquake|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Milotic|49/200
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Milotic|Hypnosis|p1a: Dondozo
+|-status|p1a: Dondozo|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Dondozo|33/100 slp|[from] item: Leftovers
+|-heal|p2a: Milotic|61/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798126419
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|8
+|
+|t:|1798126422
+|cant|p1a: Dondozo|slp
+|move|p2b: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|move|p2a: Milotic|Hypnosis|p1b: Tatsugiri
+|-status|p1b: Tatsugiri|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|73/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798126423
+|switch|p1a: Froslass|Froslass-Mega, L50, F|24/100 par
+|turn|9
+|
+|t:|1798126425
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Ninetales|Freeze-Dry|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|2
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|move|p2a: Milotic|Muddy Water|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|85/200|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798126427
+|move|p2b: Ninetales|Freeze-Dry|p1a: Froslass
+|-resisted|p1a: Froslass|1
+|-damage|p1a: Froslass|6/100 par
+|move|p2a: Milotic|Muddy Water|p1a: Froslass
+|-crit|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|win|StockvishTyranitar

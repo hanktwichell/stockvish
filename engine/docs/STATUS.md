@@ -10,6 +10,7 @@ regularly (`docs/agent2/STATUS.md`).
 | Simulator | `src/sim/` | Matches Showdown's Champions mod game for game in differential tests (`docs/SIM_FIDELITY.md`), Commander included (`teams/test/commander.txt`). ~9,000 self-play games a second. |
 | Open team sheets: best action | `engine` (`go`), `src/search/` | Simultaneous-move matrix game per turn (Nash by regret matching, opponent leaning on the human-habits model), two-turn lookahead on the pairs that matter, value network evaluation (`src/search/vnet.rs`). |
 | Closed team sheets | `src/position.rs`, `nash::solve_blocks` | Unknown sets drawn from usage priors (Reg M-C ladder stats blended with the 103 real Reg M-D tournament teams and 9,349 Reg M-D ladder teams from open-sheet Bo3 replays (`tools/logs/refresh_meta.sh`), natures from all of them: +33 and +25 Elo on closed sheets, `docs/ENGINE.md` Dec 20), narrowed by what was revealed; one strategy against several determinizations. |
+| Random Doubles | `ditto/`; `harness/random_sets.js`, `data/random_doubles.json` | Showdown's `gen9championsrandomdoublesbattle`, played by Stockvish Ditto (for Stockvish Bot): six a side, sets read off the generator's own table. In testing (`ditto/README.md`). |
 | Team preview | `src/search/preview.rs` | 90 x 90 matrix game over (leads, back) scored by 3-turn playouts. |
 | Human players' habits | `src/search/human.rs`, `data/human_policy.json` | A model of how ladder players choose (moves, targets, switches, pairs, team preview), fitted on ~70,000 logged Champions games; the search assumes the opponent plays it 90% of the time and its best otherwise. |
 | Teams | `teambuild`, `teameval`, `teamplan` | Recommended teams in `docs/TEAMS.md`: team S (a Snow team the engine found among the ladder teams: 82-86% against held-out ladder teams, 84% against the tournament teams, 84% head to head with the engine's best build) for the ladder; game plans in `docs/plans/`. |
@@ -46,6 +47,18 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
+## 1.9-candidate (Dec 24; not a version yet)
+
+- v1.8 plus the Revival Blessing fix. The new opponent model with 8 guesses at hidden sets was meant to be its main gain; on 5,232 fresh ladder turns it was worth -0.07 ±0.26 points a move, so it was
+  dropped by the rule set beforehand. v1.8 stays the version to play.
+
+## Dragonite's own spreads (Dec 24; not on the ladder yet, the owner decides)
+
+- `data/teams_dragonite_spreads.txt`: ten teams whose stat points and natures the engine tuned itself. Against fast players, with the real search, the tuned version won 2.6 to 7.8
+  points more by team (combined estimate, each ±2.3 to ±3.6); against an opponent that searches as deeply as we do, +4.4 ± 1.6 over the ten, all ten up. The other eight
+  teams keep their original spreads. No games yet against people.
+  Tool: `src/bin/spreadtune.rs`; numbers by team: docs/ENGINE.md, Dec 24.
+
 ## Dragonite v1.8 (finished Dec 24; for the best-of-three ladder, where team sheets are open)
 
 - Beat v1.7 **216-114 in sets (65.5% [60.3, 70.6]) and 59.5% [56.1, 62.9] of 812 games**, no errors or fallbacks. Part of that comes from v1.7 repeating its leads far
@@ -60,7 +73,7 @@ regularly (`docs/agent2/STATUS.md`).
   a second Protect in a row is among their options (`ag=1`); a guessed item or ability the regulation lacks no longer stops the engine.
 - **Beat Tyranitar v1.4 1,209-1,041 (53.7% ±2.0)** over Versus's 2,250 games under ladder conditions; v1.6 lost to it 1,050-1,200 (46.7% ±2.2), so v1.7 is
   7.1 ±2.8 points better by the same pairings. No fallbacks or errors. Versus's Elo: v1.7 1819 ±23, v1.6 1772 ±20, v1.5 1721 ±13.
-- Still running at Versus (Dec 24): against Tyranitar v1.5, and against Salamence. Spec and measurements: docs/ENGINE.md, Dec 23.
+- Against Tyranitar v1.5 1,172-1,078 (52.1% ±2.3), level play just inside the range. Still running at Versus (Dec 24): against Salamence. Spec and measurements: docs/ENGINE.md, Dec 23.
 
 ## Dragonite v1.6 (finished Dec 23; on the ladder that day until v1.7, 170-81 with Team A greedy by the integrator's count)
 

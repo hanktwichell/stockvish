@@ -1,0 +1,156 @@
+|t:|1798146045
+|gametype|doubles
+|player|p1|Opponent|169|1520
+|player|p2|Stockvishy|266|1695
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798146053
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798146055
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Pelipper|Helping Hand|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Helping Hand|[of] p1a: Pelipper
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Basculegion|Muddy Water|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|107/207
+|-damage|p1b: Basculegion|90/100|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Basculegion|96/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|119/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798146058
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|12/100
+|move|p1b: Basculegion|Muddy Water|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-supereffective|p2b: Arcanine|2
+|-damage|p2a: Rillaboom|54/207
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|-damage|p1b: Basculegion|2/100|[from] item: Life Orb
+|move|p2b: Arcanine|Head Smash|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Pelipper|Hurricane|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Arcanine|11/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798146060
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1798146062
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|77/100
+|-status|p1a: Archaludon|par
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Raichu|65/137
+|-damage|p2b: Gholdengo|135/164
+|-status|p2a: Raichu|brn
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Raichu|73/137 brn|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|145/164|[from] Grassy Terrain
+|-heal|p1a: Archaludon|83/100 par|[from] Grassy Terrain
+|-damage|p2a: Raichu|65/137 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798146064
+|move|p2a: Raichu|Focus Blast|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|24/100 par
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Gholdengo|Shadow Ball|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|-damage|p2b: Gholdengo|129/164|[from] item: Life Orb
+|cant|p1a: Archaludon|par
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Raichu|73/137 brn|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|139/164|[from] Grassy Terrain
+|-heal|p1a: Archaludon|30/100 par|[from] Grassy Terrain
+|-damage|p2a: Raichu|65/137 brn|[from] brn
+|upkeep
+|
+|t:|1798146064
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|turn|5
+|
+|t:|1798146066
+|move|p1b: Pelipper|Protect|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Pelipper
+|-activate|p1b: Pelipper|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|-damage|p2b: Gholdengo|123/164|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Raichu|73/137 brn|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|133/164|[from] Grassy Terrain
+|-damage|p2a: Raichu|65/137 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798146068
+|move|p2a: Raichu|Zap Cannon|p1b: Pelipper
+|-supereffective|p1b: Pelipper|2
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|win|Stockvishy

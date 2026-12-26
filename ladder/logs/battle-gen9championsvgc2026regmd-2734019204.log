@@ -1,0 +1,172 @@
+|t:|1798153972
+|gametype|doubles
+|player|p1|Opponent|169|1738
+|player|p2|StockvishSalamence|1|1788
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798153980
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|275/275
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798153987
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Incineroar|Fake Out|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Pelipper|Weather Ball|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Regidrago|Dragon Energy|p1a: Pelipper|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2a: Regidrago|248/275|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798153989
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|2
+|
+|t:|1798153997
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Golisopod|Leech Life|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798154003
+|move|p2b: Indeedee|Protect||[still]
+|-fail|p2b: Indeedee
+|move|p1a: Basculegion|Wave Crash|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|46/275
+|-damage|p1a: Basculegion|65/100|[from] Recoil
+|move|p2a: Regidrago|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Basculegion
+|-damage|p2a: Regidrago|19/275|[from] item: Life Orb
+|move|p1b: Golisopod|Leech Life|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798154004
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1798154011
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Golisopod|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|99/187
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798154018
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|5/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Golisopod|Leech Life|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798154025
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Indeedee|Protect||[still]
+|-fail|p2b: Indeedee
+|move|p2a: Sneasler|Dire Claw|p1b: Golisopod
+|-immune|p1b: Golisopod
+|move|p1b: Golisopod|Leech Life|p2b: Indeedee
+|-supereffective|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1b: Golisopod|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|7
+|
+|t:|1798154032
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p1b: Golisopod|Iron Head|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798154039
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p1a: Heatran|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

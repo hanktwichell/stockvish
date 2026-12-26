@@ -1,0 +1,165 @@
+|t:|1798180285
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1736
+|player|p2|Opponent|265|1629
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798180292
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798180298
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Fake Out|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|95/100
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|cant|p2a: Excadrill|flinch
+|
+|upkeep
+|
+|t:|1798180299
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|2
+|
+|t:|1798180302
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Arcanine|Flare Blitz|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798180309
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Staraptor|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Excadrill|High Horsepower|p1b: Arcanine|[miss]
+|-miss|p2a: Excadrill|p1b: Arcanine
+|move|p1b: Arcanine|Flare Blitz|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|-heal|p1b: Arcanine|13/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798180315
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|turn|4
+|
+|t:|1798180319
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Arcanine|Extreme Speed|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|177/204
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p1a: Rillaboom|189/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798180319
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|5
+|
+|t:|1798180321
+|move|p1b: Raichu|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|95/100
+|cant|p2b: Staraptor|flinch
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|166/204
+|-damage|p1b: Raichu|68/137
+|move|p1a: Rillaboom|High Horsepower|p2b: Staraptor
+|-immune|p2b: Staraptor
+|
+|-heal|p1b: Raichu|76/137|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|178/204|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798180324
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1b: Raichu|Zap Cannon|p2a: Sinistcha
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|63/100
+|-status|p2a: Sinistcha|par
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Staraptor|64/100|[from] Recoil
+|
+|-heal|p1b: Raichu|84/137|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|69/100 par|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798180327
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1b: Raichu|Zap Cannon|p2a: Sinistcha
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|33/100 par
+|move|p2b: Staraptor|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Raichu
+|
+|win|Opponent

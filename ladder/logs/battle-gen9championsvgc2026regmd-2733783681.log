@@ -1,0 +1,203 @@
+|t:|1798114132
+|gametype|doubles
+|player|p1|Opponent|1|1720
+|player|p2|StockvishTyranitar|170|1820
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798114140
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798114142
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/100
+|-status|p1b: Basculegion|par
+|move|p2a: Milotic|Hypnosis|p1a: Golisopod|[miss]
+|-miss|p2a: Milotic|p1a: Golisopod
+|move|p1b: Basculegion|Muddy Water|p2b: Raichu|[spread] p2b
+|-miss|p1b: Basculegion|p2a: Milotic
+|-damage|p2b: Raichu|95/167
+|move|p1a: Golisopod|Leech Life|p2a: Milotic
+|-damage|p2a: Milotic|91/200
+|
+|-heal|p2a: Milotic|103/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798114144
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|move|p2a: Milotic|Hypnosis|p1a: Golisopod|[miss]
+|-miss|p2a: Milotic|p1a: Golisopod
+|move|p1b: Basculegion|Muddy Water|p2a: Milotic|[spread] p2b
+|-miss|p1b: Basculegion|p2a: Milotic
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|72/182
+|-unboost|p2b: Ceruledge|accuracy|1
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|117/182|[from] item: Sitrus Berry
+|move|p1a: Golisopod|Leech Life|p2a: Milotic
+|-damage|p2a: Milotic|6/200
+|
+|-heal|p2a: Milotic|18/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798114147
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p1b: Basculegion|Shadow Ball|p2b: Ninetales
+|-damage|p2b: Ninetales|80/152
+|move|p2a: Milotic|Hypnosis||[still]
+|-fail|p2a: Milotic
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Milotic|30/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798114151
+|move|p2b: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Pelipper|Hurricane|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p2a: Milotic|Hypnosis|p1a: Pelipper|[miss]
+|-miss|p2a: Milotic|p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Milotic|42/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798114153
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|95/167
+|switch|p1b: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|5
+|
+|t:|1798114155
+|move|p2b: Raichu|Fake Out|p1a: Pelipper
+|-damage|p1a: Pelipper|88/100
+|cant|p1a: Pelipper|flinch
+|move|p2a: Milotic|Hypnosis|p1b: Golisopod
+|-status|p1b: Golisopod|slp|[from] move: Hypnosis
+|cant|p1b: Golisopod|slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Milotic|54/200|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798114158
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Raichu|Zap Cannon|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|75/100
+|-status|p1a: Archaludon|par
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Milotic|Muddy Water|p1a: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|59/100 par
+|-damage|p1b: Golisopod|70/100 slp
+|-unboost|p1a: Archaludon|accuracy|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-curestatus|p1b: Golisopod|slp|[msg]
+|move|p1b: Golisopod|Leech Life|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-heal|p1b: Golisopod|96/100|[from] drain|[of] p2b: Raichu
+|faint|p2b: Raichu
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Milotic|66/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798114158
+|switch|p2b: Ceruledge|Ceruledge, L50, F|117/182
+|turn|7
+|
+|t:|1798114161
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|83/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Milotic|78/200|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798114163
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Milotic|Hypnosis|p1b: Golisopod|[miss]
+|-miss|p2a: Milotic|p1b: Golisopod
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798114165
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Archaludon
+|-damage|p1a: Archaludon|51/100 par
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

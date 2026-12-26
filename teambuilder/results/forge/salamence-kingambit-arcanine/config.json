@@ -1,0 +1,87 @@
+{
+ "args": {
+  "seed": "results/forge/salamence-kingambit-arcanine/seed.txt",
+  "name": "salamence-kingambit-arcanine",
+  "out": "results/forge/salamence-kingambit-arcanine/out",
+  "fit": "tour-field",
+  "guard": "tour-field",
+  "budget": "16000",
+  "rounds": "2",
+  "rungs": "72,144",
+  "combo-rungs": "144",
+  "confirm-games": "480",
+  "guard-games": "300",
+  "seed-base": "1100",
+  "records": "results/forge/salamence-kingambit-arcanine/ratings.json",
+  "lists": "results/forge/salamence-kingambit-arcanine/lists.json",
+  "final-games": "400",
+  "final-strong": "300",
+  "holdout-games": "200",
+  "holdout-strong-games": "200",
+  "lock": "Salamence,Kingambit,Arcanine-Hisui",
+  "threads": "4"
+ },
+ "budget": 16000,
+ "fit": [
+  "tour-field"
+ ],
+ "weights": "meta/ladder-field/weights.json,meta/tour-field/weights.json",
+ "guard": [
+  "tour-field"
+ ],
+ "guardGames": 300,
+ "holdout": [
+  "holdout-dec",
+  "holdout-official"
+ ],
+ "holdoutStrong": [
+  "holdout-dec",
+  "holdout-official"
+ ],
+ "fast": "search:20:hp=0.9:max:p=48:te=5",
+ "strong": "search:200:hp=0.9:max:p=480:te=5",
+ "strongEnv": {
+  "VGC_EVAL_WEIGHTS": "data/candidates/vnet_v13.json",
+  "VGC_HUMAN": "data/candidates/human_policy_v13f.json"
+ },
+ "rungs": [
+  72,
+  144
+ ],
+ "comboRungs": [
+  144
+ ],
+ "keep": 0.3333333333333333,
+ "slack": 0.5,
+ "listMembers": 8,
+ "confirm": 480,
+ "finalists": 3,
+ "comboTop": 6,
+ "minZ": 1.5,
+ "rounds": 2,
+ "finalGames": 400,
+ "finalStrong": 300,
+ "holdoutGames": 200,
+ "holdoutStrongGames": 200,
+ "lock": [
+  "Salamence",
+  "Kingambit",
+  "Arcanine-Hisui"
+ ],
+ "threads": 4,
+ "seedBase": 1100,
+ "compare": [],
+ "pool": [
+  "meta/gauntlet",
+  "meta/holdout",
+  "meta/holdout-official",
+  "meta/holdout-extra",
+  "meta/sets-extra.txt",
+  "teams",
+  "../engine/teams/real/lasvegas-regional-2026-12.txt"
+ ],
+ "spreadopt": true,
+ "records": "results/forge/salamence-kingambit-arcanine/ratings.json",
+ "lists": "results/forge/salamence-kingambit-arcanine/lists.json",
+ "strongCost": 2.5
+}

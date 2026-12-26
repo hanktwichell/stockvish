@@ -1,0 +1,164 @@
+|t:|1798122373
+|gametype|doubles
+|player|p1|Opponent|265|1546
+|player|p2|StockvishSalamence|1|1684
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798122393
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798122422
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Floette|Moonblast|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|81/187
+|move|p2a: Tyranitar|Rock Slide|p1a: Floette
+|-damage|p1a: Floette|34/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Floette|28/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798122423
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|turn|2
+|
+|t:|1798122439
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Excadrill|Rock Slide|p1a: Floette|[spread] 
+|-activate|p1a: Floette|move: Protect
+|-miss|p2b: Excadrill|p1b: Garchomp
+|move|p1b: Garchomp|Earthquake|p2b: Excadrill|[spread] p2a,p2b
+|-activate|p1a: Floette|move: Protect
+|-resisted|p2a: Rillaboom|1
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Rillaboom|189/207
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Floette|22/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|177/207|[from] Sandstorm
+|-heal|p1a: Floette|28/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|189/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798122440
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798122456
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|47/187
+|move|p2a: Rillaboom|Wood Hammer|p1b: Garchomp
+|-damage|p1b: Garchomp|17/100
+|-damage|p2a: Rillaboom|164/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-damage|p2a: Rillaboom|110/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|36/187|[from] Sandstorm
+|-damage|p2a: Rillaboom|98/207|[from] Sandstorm
+|-heal|p2b: Sneasler|47/187|[from] Grassy Terrain
+|-heal|p1b: Garchomp|23/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|110/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798122478
+|move|p2a: Rillaboom|Grassy Glide|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2a: Rillaboom|85/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|1/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1a: Kingambit|Iron Head|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|36/187|[from] Sandstorm
+|-heal|p2b: Sneasler|47/187|[from] Grassy Terrain
+|-heal|p1a: Kingambit|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798122480
+|switch|p1b: Floette|Floette-Mega, L50, F|28/100
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, F|177/177
+|-ability|p1b: Floette|Fairy Aura
+|turn|5
+|
+|t:|1798122490
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Floette|Light of Ruin|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1b: Floette|0 fnt|[from] Recoil
+|faint|p1b: Floette
+|
+|-weather|none
+|-heal|p2b: Sneasler|58/187|[from] Grassy Terrain
+|-heal|p1a: Kingambit|12/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798122494
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|win|StockvishSalamence

@@ -1,0 +1,144 @@
+|t:|1798161491
+|gametype|doubles
+|player|p1|Opponent|169|1684
+|player|p2|Stockvishy|266|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798161500
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798161503
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Dragonite|Heat Wave|p1b: Golisopod|[spread] p1b
+|-activate|p1a: Dondozo|move: Protect
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p2a: Indeedee|Psychic|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|upkeep
+|
+|t:|1798161503
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|turn|2
+|
+|t:|1798161506
+|move|p1a: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|85/168
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Dragonite|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|69/100
+|move|p2a: Indeedee|Psychic|p1a: Dondozo
+|-damage|p1a: Dondozo|47/100
+|-unboost|p1a: Dondozo|spd|1
+|
+|-heal|p1a: Dondozo|53/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798161508
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Dondozo|Order Up|p2a: Indeedee
+|-damage|p2a: Indeedee|72/177
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Dragonite|Dragon Pulse|p1a: Dondozo
+|-damage|p1a: Dondozo|14/100
+|
+|-heal|p1a: Dondozo|21/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798161510
+|move|p1a: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-boost|p1a: Dondozo|atk|1
+|move|p2a: Indeedee|Psychic|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798161512
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Cobalion|Cobalion, L50|100/100
+|turn|5
+|
+|t:|1798161514
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p1a: Cobalion|Iron Defense|p1a: Cobalion
+|-boost|p1a: Cobalion|def|2
+|move|p2b: Basculegion|Last Respects|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Protect
+|move|p2a: Indeedee|Psychic|p1a: Cobalion
+|-damage|p1a: Cobalion|53/100
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798161517
+|move|p1b: Tatsugiri|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|132/210
+|move|p1a: Cobalion|Iron Defense|p1a: Cobalion
+|-boost|p1a: Cobalion|def|2
+|move|p2b: Basculegion|Last Respects|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|move|p2a: Indeedee|Psychic|p1a: Cobalion
+|-damage|p1a: Cobalion|15/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798161520
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Cobalion|Iron Head|p2a: Indeedee
+|-damage|p2a: Indeedee|27/177
+|-damage|p1a: Cobalion|0 fnt|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p1a: Cobalion
+|
+|win|Stockvishy

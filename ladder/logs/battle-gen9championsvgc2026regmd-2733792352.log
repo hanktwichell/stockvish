@@ -1,0 +1,183 @@
+|t:|1798116067
+|gametype|doubles
+|player|p1|Opponent|169|1783
+|player|p2|StockvishTyranitar|170|1775
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798116075
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|152/152
+|switch|p2b: Milotic|Milotic, L50, F|200/200
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798116078
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Iron Head|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|129/182
+|move|p2b: Milotic|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798116081
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|cant|p1b: Kingambit|slp
+|move|p2b: Milotic|Hypnosis|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|11/100 slp
+|-heal|p2a: Ceruledge|182/182|[from] drain|[of] p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798116083
+|move|p1a: Whimsicott|Encore|p2b: Milotic
+|-start|p2b: Milotic|Encore
+|cant|p1b: Kingambit|slp
+|move|p2b: Milotic|Hypnosis|p1a: Whimsicott
+|-status|p1a: Whimsicott|slp|[from] move: Hypnosis
+|move|p2a: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798116084
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|4
+|
+|t:|1798116086
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Tyranitar|atk|1
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|cant|p1a: Whimsicott|slp
+|move|p1b: Tyranitar|Knock Off|p2a: Staraptor
+|-damage|p2a: Staraptor|120/189
+|move|p2b: Milotic|Hypnosis|p1b: Tyranitar|[miss]
+|-miss|p2b: Milotic|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|94/100 slp|[from] Sandstorm
+|-damage|p2a: Staraptor|109/189|[from] Sandstorm
+|-damage|p2b: Milotic|188/200|[from] Sandstorm
+|-heal|p2b: Milotic|200/200|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798116089
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Brave Bird|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Staraptor|57/189|[from] Recoil
+|move|p2b: Milotic|Hypnosis|p1b: Regidrago|[miss]
+|-miss|p2b: Milotic|p1b: Regidrago
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|46/189|[from] Sandstorm
+|-damage|p2b: Milotic|188/200|[from] Sandstorm
+|-damage|p1b: Regidrago|93/100|[from] Sandstorm
+|-heal|p2b: Milotic|200/200|[from] item: Leftovers
+|-end|p2b: Milotic|Encore
+|upkeep
+|
+|t:|1798116089
+|switch|p1a: Tyranitar|Tyranitar-Mega, L50, F|100/100
+|turn|6
+|
+|t:|1798116092
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Tyranitar
+|move|p2b: Milotic|Hypnosis|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|35/189|[from] Sandstorm
+|-damage|p2b: Milotic|188/200|[from] Sandstorm
+|-damage|p1b: Regidrago|87/100|[from] Sandstorm
+|-heal|p2b: Milotic|200/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798116094
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|152/152
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|12/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Regidrago|Earth Power|p2b: Ninetales
+|-damage|p2b: Ninetales|104/152
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798116096
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798116098
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|104/152
+|move|p2b: Ceruledge|Bitter Blade|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|StockvishTyranitar

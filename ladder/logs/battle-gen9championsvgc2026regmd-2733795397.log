@@ -1,0 +1,194 @@
+|t:|1798116707
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1807
+|player|p2|Opponent|1|1734
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798116715
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|152/152
+|switch|p1b: Milotic|Milotic, L50, F|200/200
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798116721
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Ninetales|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Floette|67/100
+|-damage|p2b: Sneasler|51/100
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|92/200
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Floette|Dazzling Gleam|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Ninetales|62/152
+|-damage|p1b: Milotic|10/200
+|move|p1b: Milotic|Hypnosis|p2b: Sneasler
+|-status|p2b: Sneasler|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|22/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798116735
+|switch|p1a: Kingambit|Kingambit, L50, M|203/203
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|cant|p2b: Sneasler|slp
+|move|p1b: Milotic|Hypnosis|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|34/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798116739
+|cant|p2b: Sneasler|slp
+|move|p2a: Floette|Dazzling Gleam|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Kingambit|103/203
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p1a: Kingambit|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798116750
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798116754
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|-curestatus|p2b: Sneasler|slp|[msg]
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|57/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|115/203|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798116756
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|none
+|-heal|p2b: Sneasler|63/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|127/203|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798116759
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|68/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|139/203|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798116762
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|turn|7
+|
+|t:|1798116766
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2b: Sneasler|74/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|151/203|[from] Grassy Terrain
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798116768
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|35/100
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|137/189
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|119/189|[from] Recoil
+|move|p2a: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|46/189
+|-damage|p2a: Rillaboom|88/100|[from] Recoil
+|
+|-heal|p2a: Rillaboom|94/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|163/203|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798116771
+|move|p1a: Kingambit|Sucker Punch|p2a: Rillaboom
+|-damage|p2a: Rillaboom|44/100
+|move|p1b: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Rillaboom
+|
+|win|StockvishTyranitar

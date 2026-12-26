@@ -1,0 +1,148 @@
+|t:|1798162683
+|gametype|doubles
+|player|p1|Opponent|169|1702
+|player|p2|StockvishSalamence|1|1611
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|teampreview|4
+|
+|t:|1798162691
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Gardevoir|Gardevoir, L50, F|171/171
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-ability|p2a: Gardevoir|Poison Touch|Trace|[from] ability: Trace|[of] p1a: Sneasler
+|turn|1
+|
+|t:|1798162693
+|switch|p2b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Regidrago|Dragon Energy|p2b: Indeedee|[spread] p2b
+|-immune|p2a: Gardevoir
+|-damage|p2b: Indeedee|57/154
+|move|p1a: Sneasler|Dire Claw|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|57/171
+|-status|p2a: Gardevoir|par
+|move|p2a: Gardevoir|Expanding Force|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|2
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|-damage|p1b: Regidrago|23/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798162696
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Dire Claw|p2b: Indeedee
+|-damage|p2b: Indeedee|9/154
+|-status|p2b: Indeedee|psn
+|-damage|p1a: Sneasler|0 fnt|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p1a: Sneasler
+|cant|p2a: Gardevoir|par
+|
+|-damage|p2b: Indeedee|0 fnt|[from] psn
+|faint|p2b: Indeedee
+|upkeep
+|
+|t:|1798162698
+|switch|p1a: Regidrago|Regidrago, L50|23/100
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|3
+|
+|t:|1798162701
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Regidrago|Draco Meteor|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Gardevoir|Hyper Voice|p1b: Farigiraf|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798162701
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1798162704
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798162705
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|5
+|
+|t:|1798162707
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|61/100
+|-damage|p2b: Incineroar|148/172|[from] Recoil
+|move|p1b: Farigiraf|Thunderbolt|p2a: Gardevoir
+|-activate|p2a: Gardevoir|move: Protect
+|move|p1a: Primarina|Hyper Voice|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Gardevoir|move: Protect
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-heal|p1a: Primarina|67/100|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798162709
+|move|p1b: Farigiraf|Thunderbolt|p2a: Gardevoir
+|-damage|p2a: Gardevoir|24/171 par
+|move|p1a: Primarina|Hyper Voice|p2a: Gardevoir
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|
+|win|Opponent

@@ -1,0 +1,215 @@
+|t:|1798139694
+|gametype|doubles
+|player|p1|Opponent|169|1773
+|player|p2|StockvishSalamence|1|1772
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798139702
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798139705
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|71/100
+|cant|p1b: Sneasler|flinch
+|move|p1a: Indeedee|Expanding Force|p2a: Milotic
+|-damage|p2a: Milotic|160/202
+|move|p2a: Milotic|Muddy Water|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Indeedee|70/100
+|-damage|p1b: Sneasler|50/100g
+|-unboost|p1a: Indeedee|accuracy|1
+|-unboost|p1b: Sneasler|accuracy|1
+|
+|-heal|p1b: Sneasler|56/100|[from] Grassy Terrain
+|-heal|p1a: Indeedee|76/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|172/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|184/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798139708
+|switch|p1a: Metagross|Metagross, L50|100/100
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Sneasler|Rock Slide|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-damage|p2b: Rillaboom|165/207
+|move|p2b: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2b: Rillaboom|177/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|196/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139708
+|switch|p1b: Indeedee|Indeedee, L50, M|76/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|3
+|
+|t:|1798139711
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Indeedee|Expanding Force|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Milotic|142/202
+|-damage|p2b: Gholdengo|105/164
+|move|p1a: Metagross|Psychic Fangs|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|22/164
+|move|p2a: Milotic|Muddy Water|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Metagross|77/100
+|-damage|p1b: Indeedee|47/100
+|
+|-heal|p2a: Milotic|154/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798139714
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Indeedee|Expanding Force|p2b: Gholdengo|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1a: Metagross|Psychic Fangs|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p2a: Milotic|166/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139715
+|switch|p2b: Rillaboom|Rillaboom, L50, M|177/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1798139717
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p1b: Indeedee|Expanding Force|p2a: Milotic
+|-damage|p2a: Milotic|117/202
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p1b: Indeedee|53/100|[from] Grassy Terrain
+|-heal|p1a: Metagross|82/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|189/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|129/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|141/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798139719
+|move|p2b: Rillaboom|Grassy Glide|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Metagross|Steel Roller|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|69/202
+|-fieldend|move: Grassy Terrain
+|move|p2a: Milotic|Hypnosis|p1a: Metagross
+|-status|p1a: Metagross|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|81/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139720
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|7
+|
+|t:|1798139722
+|switch|p2b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Metagross|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|cant|p1a: Metagross|slp
+|move|p1b: Arcanine|Head Smash|p2a: Milotic
+|-damage|p2a: Milotic|9/202
+|move|p2a: Milotic|Muddy Water|p1a: Metagross|[spread] p1a,p1b
+|-supereffective|p1b: Arcanine|2
+|-damage|p1a: Metagross|59/100 slp
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/100
+|-unboost|p1b: Arcanine|accuracy|1
+|
+|-heal|p2a: Milotic|21/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798139724
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p2b: Staraptor|Close Combat|p1a: Metagross
+|-damage|p1a: Metagross|9/100 slp
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|cant|p1a: Metagross|slp
+|
+|-heal|p2a: Milotic|33/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798139726
+|-curestatus|p1a: Metagross|slp|[msg]
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Milotic|Muddy Water|p1b: Arcanine|[spread] p1b
+|-activate|p1a: Metagross|move: Protect
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p2a: Milotic|45/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798139728
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|move|p2a: Milotic|Muddy Water|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|win|StockvishSalamence

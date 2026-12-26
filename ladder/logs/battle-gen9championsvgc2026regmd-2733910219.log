@@ -1,0 +1,155 @@
+|t:|1798136023
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1887
+|player|p2|Opponent|169|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798136031
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798136033
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Gholdengo|Make It Rain|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|71/100
+|-damage|p2b: Primarina|41/100
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|148/164|[from] item: Life Orb
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|move|p2a: Golisopod|Swords Dance|p2a: Golisopod
+|-boost|p2a: Golisopod|atk|2
+|
+|-heal|p2b: Primarina|47/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798136037
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p1a: Gholdengo|Make It Rain|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|56/100
+|-damage|p2b: Primarina|17/100
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|132/164|[from] item: Life Orb
+|move|p2b: Primarina|Moonblast|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|79/164
+|move|p2a: Golisopod|Leech Life|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p2b: Primarina|23/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798136040
+|move|p1a: Gholdengo|Make It Rain|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|46/100
+|-damage|p2b: Primarina|2/100
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|63/164|[from] item: Life Orb
+|move|p1b: Milotic|Hypnosis|p2a: Golisopod|[miss]
+|-miss|p1b: Milotic|p2a: Golisopod
+|move|p2b: Primarina|Hyper Voice|p1a: Gholdengo|[spread] p1a,p1b
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Gholdengo|0 fnt
+|-damage|p1b: Milotic|181/202
+|faint|p1a: Gholdengo
+|move|p2a: Golisopod|Leech Life|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|-heal|p2a: Golisopod|100/100|[from] drain|[of] p1b: Milotic
+|faint|p1b: Milotic
+|
+|-heal|p2b: Primarina|8/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798136041
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Primarina|atk|1
+|turn|4
+|
+|t:|1798136043
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Golisopod|Sucker Punch|p1b: Arcanine
+|-damage|p1b: Arcanine|39/172
+|move|p1a: Staraptor|Close Combat|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Primarina
+|move|p1b: Arcanine|Flare Blitz|p2a: Golisopod
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|upkeep
+|
+|t:|1798136044
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798136046
+|move|p2a: Regidrago|Draco Meteor|p1a: Staraptor
+|-damage|p1a: Staraptor|50/162
+|-unboost|p2a: Regidrago|spa|2
+|move|p1a: Staraptor|Close Combat|p2b: Farigiraf
+|-damage|p2b: Farigiraf|35/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|59/100|[from] item: Sitrus Berry
+|move|p1b: Arcanine|Head Smash|p2b: Farigiraf|[miss]
+|-miss|p1b: Arcanine|p2b: Farigiraf
+|move|p2b: Farigiraf|Psychic|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|turn|6
+|
+|t:|1798136048
+|move|p2a: Regidrago|Draco Meteor|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Arcanine
+|
+|win|Opponent

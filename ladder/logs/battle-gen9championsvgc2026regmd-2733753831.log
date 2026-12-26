@@ -1,0 +1,152 @@
+|t:|1798107028
+|gametype|doubles
+|player|p1|Opponent|169|1710
+|player|p2|Stockvishy|266|1658
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, M|
+|teampreview|4
+|
+|t:|1798107036
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Golisopod|Golisopod, L50, M|182/182
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798107039
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Indeedee|Expanding Force|p2b: Golisopod|[spread] p2a,p2b
+|-resisted|p2a: Farigiraf|1
+|-resisted|p2b: Golisopod|1
+|-damage|p2a: Farigiraf|170/224
+|-damage|p2b: Golisopod|140/182
+|move|p1b: Metagross|Steel Roller|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-fieldend|move: Psychic Terrain
+|faint|p2a: Farigiraf
+|move|p2b: Golisopod|Leech Life|p1b: Metagross
+|-damage|p1b: Metagross|49/100
+|-heal|p2b: Golisopod|180/182|[from] drain|[of] p1b: Metagross
+|
+|upkeep
+|
+|t:|1798107041
+|switch|p2a: Garchomp|Garchomp, L50, M|185/185
+|turn|2
+|
+|t:|1798107044
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|move|p2b: Golisopod|Sucker Punch|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-damage|p1b: Milotic|55/100
+|
+|-heal|p1b: Milotic|61/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798107044
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|turn|3
+|
+|t:|1798107046
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p1a: Arcanine|Flare Blitz|p2b: Archaludon
+|-damage|p2b: Archaludon|116/197
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/100
+|
+|-heal|p2b: Archaludon|128/197|[from] item: Leftovers
+|-heal|p1b: Milotic|67/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798107049
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Garchomp|Rock Slide|p1a: Arcanine|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-damage|p1b: Milotic|42/100
+|move|p2b: Archaludon|Dragon Pulse|p1b: Milotic
+|-damage|p1b: Milotic|21/100
+|move|p1b: Milotic|Ice Beam|p2a: Garchomp
+|-supereffective|p2a: Garchomp|2
+|-damage|p2a: Garchomp|1/185
+|
+|-heal|p2b: Archaludon|140/197|[from] item: Leftovers
+|-heal|p1b: Milotic|27/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798107051
+|switch|p1a: Metagross|Metagross-Mega, L50|49/100
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|
+|-heal|p2b: Archaludon|152/197|[from] item: Leftovers
+|-heal|p1b: Milotic|33/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798107051
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|1/100
+|turn|6
+|
+|t:|1798107053
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p2b: Archaludon|Electro Shot|p1a: Arcanine|[from] lockedmove
+|-activate|p1a: Arcanine|move: Protect
+|
+|-heal|p2b: Archaludon|164/197|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798107055
+|move|p1a: Arcanine|Protect||[still]
+|-fail|p1a: Arcanine
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|win|Stockvishy

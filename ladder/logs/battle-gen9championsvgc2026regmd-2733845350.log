@@ -1,0 +1,169 @@
+|t:|1798125663
+|gametype|doubles
+|player|p1|Opponent|2|1582
+|player|p2|StockvishSalamence|1|1694
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Zangoose, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798125689
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798125709
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798125723
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Gholdengo|[spread] p1b
+|-activate|p1a: Gholdengo|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|86/100
+|move|p2b: Excadrill|High Horsepower|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798125738
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|move|p2a: Salamence|Hyper Voice|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|81/100
+|-damage|p1b: Staraptor|48/100
+|move|p2b: Excadrill|High Horsepower|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|14/100
+|move|p1a: Gholdengo|Make It Rain|p2a: Salamence|[spread] p2a,p2b
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Excadrill|40/187
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Salamence
+|-damage|p1a: Gholdengo|5/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798125738
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1798125767
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Sneasler|Rock Slide|p1a: Gholdengo|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798125785
+|switch|p1a: Zangoose|Zangoose, L50, M|100/100
+|turn|5
+|
+|t:|1798125797
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Zangoose|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|177/207
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Sneasler|Rock Slide|p1a: Zangoose|[spread] p1a,p1b
+|-damage|p1a: Zangoose|68/100
+|-damage|p1b: Staraptor|29/100
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|0 fnt|[from] Recoil
+|faint|p1b: Staraptor
+|
+|-heal|p1a: Zangoose|74/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|189/207|[from] Grassy Terrain
+|-status|p1a: Zangoose|tox|[from] item: Toxic Orb
+|upkeep
+|
+|t:|1798125814
+|switch|p1b: Kingambit|Kingambit, L50, M|86/100
+|switch|p2a: Excadrill|Excadrill, L50, M|40/187
+|turn|6
+|
+|t:|1798125822
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Zangoose
+|-damage|p1a: Zangoose|5/100 tox
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Zangoose|Facade|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Zangoose|11/100 tox|[from] Grassy Terrain
+|-heal|p2a: Excadrill|51/187|[from] Grassy Terrain
+|-heal|p1b: Kingambit|92/100|[from] Grassy Terrain
+|-damage|p1a: Zangoose|5/100 tox|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798125839
+|move|p2a: Excadrill|Protect||[still]
+|-fail|p2a: Excadrill
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Zangoose|Facade|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|win|Opponent

@@ -1,0 +1,225 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734051095",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-25T00:49:53.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734051095",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff (Kingambit)",
+  "ratingBefore": 1837,
+  "ratingAfter": 1847,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Basculegion"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Basculegion"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Dazzling Gleam",
+     "Moonblast"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Wave Crash"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1648,
+  "preview": [
+   "Charizard",
+   "Farigiraf",
+   "Incineroar",
+   "Primarina",
+   "Regidrago",
+   "Sneasler"
+  ],
+  "brought": [
+   "Charizard",
+   "Incineroar",
+   "Farigiraf",
+   "Sneasler"
+  ],
+  "leads": [
+   "Charizard",
+   "Incineroar"
+  ],
+  "revealed": [
+   {
+    "species": "Charizard",
+    "moves": [
+     "Heat Wave"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Parting Shot"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Psyshock"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1534",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.684",
+    "oppbring {\"mons\":[{\"name\":\"Charizard\",\"lead\":0.480,\"bring\":0.888},{\"name\":\"Farigiraf\",\"lead\":0.363,\"bring\":0.637},{\"name\":\"Incineroar\",\"lead\":0.164,\"bring\":0.426},{\"name\":\"Primarina\",\"lead\":0.204,\"bring\":0.698},{\"name\":\"Regidrago\",\"lead\":0.423,\"bring\":0.696},{\"name\":\"Sneasler\",\"lead\":0.365,\"bring\":0.655}],\"leads\":[{\"lead\":[\"Charizard\",\"Regidrago\"],\"p\":0.185},{\"lead\":[\"Charizard\",\"Sneasler\"],\"p\":0.109},{\"lead\":[\"Charizard\",\"Farigiraf\"],\"p\":0.107},{\"lead\":[\"Farigiraf\",\"Sneasler\"],\"p\":0.090},{\"lead\":[\"Regidrago\",\"Sneasler\"],\"p\":0.089}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1534",
+     "p": 0.999
+    }
+   ],
+   "memory": 194
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 44383 rows 68 cols 68 dets 4 value 0.536 time 2036 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 2 1",
+     "p": 0.47
+    },
+    {
+     "choice": "move 4 mega, move 2 1",
+     "p": 0.428
+    },
+    {
+     "choice": "move 4 mega, move 2 2",
+     "p": 0.102
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.813",
+    "sims 68132 rows 26 cols 47 dets 4 value 0.667 time 2011 human 0.732"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.813",
+    "sims 87547 rows 26 cols 35 dets 4 value 0.972 time 2008 human 0.732"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.813",
+    "sims 184171 rows 16 cols 7 dets 4 value 1.000 time 2001 human 0.732"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 1",
+     "p": 0.99
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

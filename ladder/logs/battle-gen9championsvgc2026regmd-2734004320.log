@@ -1,0 +1,178 @@
+|t:|1798151368
+|gametype|doubles
+|player|p1|Opponent|102|1328
+|player|p2|StockvishDragonite|170|1426
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798151377
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798151379
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Sneasler|Gunk Shot|p2a: Farigiraf
+|-damage|p2a: Farigiraf|79/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|135/224|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798151380
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|2
+|
+|t:|1798151382
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Froslass|Blizzard|p2a: Farigiraf|[spread] p2b
+|-activate|p2a: Farigiraf|move: Protect
+|-damage|p2b: Sneasler|58/155
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|-damage|p2b: Sneasler|43/155|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798151382
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798151385
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-crit|p2a: Farigiraf
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Farigiraf|18/224
+|-damage|p2b: Kingambit|140/207
+|move|p1b: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Rillaboom|96/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|152/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798151387
+|switch|p2a: Sneasler|Sneasler, L50, M|43/155
+|turn|4
+|
+|t:|1798151391
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|38/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Sneasler|52/155|[from] Grassy Terrain
+|-heal|p2b: Kingambit|50/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798151393
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p2b: Kingambit|Sucker Punch|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|42/100
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|159/210
+|-damage|p2b: Kingambit|4/207
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|none
+|-heal|p1a: Froslass|48/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|172/210|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798151394
+|switch|p2b: Sneasler|Sneasler, L50, M|52/155
+|turn|6
+|
+|t:|1798151396
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Sneasler|37/155|[from] item: Life Orb
+|
+|-heal|p1a: Froslass|55/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|46/155|[from] Grassy Terrain
+|-heal|p2a: Basculegion|185/210|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798151399
+|move|p2a: Basculegion|Aqua Jet|p1a: Froslass
+|-damage|p1a: Froslass|6/100
+|move|p1a: Froslass|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Dire Claw|p1a: Froslass
+|-resisted|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2b: Sneasler|31/155|[from] item: Life Orb
+|
+|win|StockvishDragonite

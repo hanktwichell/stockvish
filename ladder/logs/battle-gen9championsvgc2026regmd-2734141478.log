@@ -1,0 +1,114 @@
+|t:|1798178024
+|gametype|doubles
+|player|p1|Opponent|102|1834
+|player|p2|StockvishDragonite|170|1939
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Pikachu, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798178032
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-ability|p1a: Gardevoir|Defiant|Trace|[from] ability: Trace|[of] p2a: Kingambit
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798178035
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Gardevoir|Calm Mind|p1a: Gardevoir
+|-boost|p1a: Gardevoir|spa|1
+|-boost|p1a: Gardevoir|spd|1
+|move|p2b: Ceruledge|Bitter Blade|p1b: Indeedee
+|-crit|p1b: Indeedee
+|-damage|p1b: Indeedee|33/100
+|-damage|p2b: Ceruledge|125/150|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|upkeep
+|
+|t:|1798178036
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|turn|2
+|
+|t:|1798178039
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p1b: Talonflame|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Talonflame|63/100|[from] Recoil
+|move|p2b: Ceruledge|Bitter Blade|p1a: Gardevoir
+|-activate|p1a: Gardevoir|move: Protect
+|
+|upkeep
+|
+|t:|1798178041
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Talonflame|atk|1
+|turn|3
+|
+|t:|1798178043
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Talonflame|Tailwind|p1b: Talonflame
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Gardevoir|Expanding Force|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798178044
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|4
+|
+|t:|1798178046
+|move|p1b: Talonflame|Brave Bird|p2b: Ceruledge
+|-damage|p2b: Ceruledge|43/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|80/150|[from] item: Sitrus Berry
+|-damage|p1b: Talonflame|45/100|[from] Recoil
+|move|p1a: Gardevoir|Expanding Force|p2a: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2a: Ninetales
+|faint|p2b: Ceruledge
+|
+|win|Opponent

@@ -1,0 +1,146 @@
+|t:|1798110017
+|gametype|doubles
+|player|p1|Opponent|1|1736
+|player|p2|Stockvishy|266|1701
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798110030
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798110037
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Heatran|Heat Wave|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|141/226
+|-damage|p2b: Kingambit|51/207
+|
+|upkeep
+|turn|2
+|
+|t:|1798110043
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798110050
+|move|p2a: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|1/100
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Basculegion|165/210
+|-damage|p2b: Kingambit|0 fnt
+|-status|p2a: Basculegion|brn
+|faint|p2b: Kingambit
+|move|p1b: Primarina|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|20/210 brn
+|
+|-damage|p2a: Basculegion|7/210 brn|[from] brn
+|upkeep
+|
+|t:|1798110052
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798110056
+|switch|p2a: Farigiraf|Farigiraf, L50, F|141/226
+|move|p2b: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Heatran|Heat Wave|p2a: Farigiraf|[spread] p2a
+|-miss|p1a: Heatran|p2b: Sneasler
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|18/226
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|74/226|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798110057
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|turn|5
+|
+|t:|1798110060
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Sneasler|67/155
+|faint|p2a: Farigiraf
+|move|p2b: Sneasler|Rock Slide|p1b: Froslass|[spread] p1a,p1b
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Heatran|0 fnt
+|-damage|p1b: Froslass|53/100
+|faint|p1a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798110061
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|7/210 brn
+|turn|6
+|
+|t:|1798110065
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Dragapult|Phantom Force||[still]
+|-prepare|p1a: Dragapult|Phantom Force
+|move|p2a: Basculegion|Last Respects|p1a: Dragapult|[miss]
+|-miss|p2a: Basculegion|p1a: Dragapult
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Basculegion|0 fnt|[from] brn
+|faint|p2a: Basculegion
+|upkeep
+|turn|7
+|
+|t:|1798110069
+|move|p1a: Dragapult|Phantom Force|p2b: Sneasler|[from] lockedmove
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent

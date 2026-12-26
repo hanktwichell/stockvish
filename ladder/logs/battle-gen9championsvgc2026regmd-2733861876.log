@@ -1,0 +1,218 @@
+|t:|1798128367
+|gametype|doubles
+|player|p1|Opponent|169|1718
+|player|p2|StockvishTyranitar|170|2014
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Cobalion, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798128375
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|152/152
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Tatsugiri|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798128379
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|133/152
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|137/189|[from] Recoil
+|cant|p2a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798128379
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798128382
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|81/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Dondozo|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1b: Dondozo|61/100|[from] Recoil
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|26/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|32/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798128383
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|3
+|
+|t:|1798128386
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|38/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798128388
+|move|p1b: Dondozo|Wave Crash|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1b: Dondozo|19/100|[from] Recoil
+|move|p2b: Ceruledge|Bitter Blade|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|10/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|16/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798128388
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|turn|5
+|
+|t:|1798128390
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Milotic|Hypnosis|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|none
+|-heal|p1b: Dondozo|22/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798128393
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Dondozo|Earthquake|p2a: Milotic|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-damage|p2a: Milotic|131/200
+|move|p2a: Milotic|Hypnosis|p1b: Dondozo
+|-status|p1b: Dondozo|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Dondozo|28/100 slp|[from] item: Leftovers
+|-heal|p2a: Milotic|143/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798128395
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Dondozo
+|-damage|p1b: Dondozo|21/100 slp
+|cant|p1b: Dondozo|slp
+|move|p2a: Milotic|Muddy Water|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|12/100 slp
+|
+|-heal|p1b: Dondozo|18/100 slp|[from] item: Leftovers
+|-heal|p2a: Milotic|155/200|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798128397
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Dondozo
+|-damage|p1b: Dondozo|10/100 slp
+|-curestatus|p1b: Dondozo|slp|[msg]
+|move|p1b: Dondozo|Earthquake|p2a: Milotic|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Milotic|85/200
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p1b: Dondozo|16/100|[from] item: Leftovers
+|-heal|p2a: Milotic|97/200|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798128399
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Dondozo|Wave Crash|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p1b: Dondozo|22/100|[from] item: Leftovers
+|-heal|p2a: Milotic|109/200|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798128401
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Dondozo|Order Up|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p1b: Dondozo|29/100|[from] item: Leftovers
+|-heal|p2a: Milotic|121/200|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798128403
+|move|p2a: Milotic|Protect||[still]
+|-fail|p2a: Milotic
+|move|p1b: Dondozo|Earthquake|p2a: Milotic
+|-damage|p2a: Milotic|23/200
+|
+|-heal|p1b: Dondozo|35/100|[from] item: Leftovers
+|-heal|p2a: Milotic|35/200|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798128405
+|move|p1b: Dondozo|Wave Crash|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1b: Dondozo|29/100|[from] Recoil
+|
+|win|Opponent

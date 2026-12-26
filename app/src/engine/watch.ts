@@ -613,7 +613,7 @@ export function sideBoard(factory: SetFactory, state: WatchState, side: 0 | 1, t
   const mons: MonBoard[] = s.mons.map((m, i) => ({
     species: team[i].species, set: team[i], hp: m.hp, status: m.status, fainted: m.fainted, slot: m.slot, mega: m.mega && isStoneOf(factory, team[i]),
     brought: m.seen ? true : seen >= 4 ? false : undefined, notFirstTurn: m.slot !== null && m.out > 0,
-    ...(m.gone ? { itemConsumed: true } : {}), ...(m.slot === null ? {} : lasting(m, team[i])),
+    ...(m.gone ? { itemConsumed: true } : {}), ...(m.known.moves.includes('revivalblessing') ? { revivalUsed: true } : {}), ...(m.slot === null ? {} : lasting(m, team[i])),
   }));
   return { mons, tailwind: timer('tailwind'), reflect: timer('reflect'), lightScreen: timer('lightScreen'), auroraVeil: timer('auroraVeil') };
 }

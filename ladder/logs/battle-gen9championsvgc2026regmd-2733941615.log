@@ -1,0 +1,118 @@
+|t:|1798141006
+|gametype|doubles
+|player|p1|Stockvishy|266|1730
+|player|p2|Opponent|265|1536
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798141015
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|182/182
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798141031
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Charizard|Weather Ball|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|move|p2b: Floette|Moonblast|p1b: Pelipper
+|-damage|p1b: Pelipper|57/166
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798141033
+|switch|p1a: Garchomp|Garchomp, L50, F|185/185
+|turn|2
+|
+|t:|1798141051
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|move|p1a: Garchomp|Rock Slide|p2a: Garchomp|[spread] p2a,p2b
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|88/100
+|-damage|p2b: Floette|64/100
+|move|p1b: Pelipper|Weather Ball|p2b: Floette
+|-damage|p2b: Floette|29/100
+|move|p2b: Floette|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798141051
+|switch|p1a: Archaludon|Archaludon, L50, F|197/197
+|turn|3
+|
+|t:|1798141065
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, M|100/100
+|move|p1a: Archaludon|Dragon Pulse|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|36/100
+|move|p1b: Pelipper|Weather Ball|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-crit|p2b: Charizard
+|-damage|p2b: Charizard|69/100
+|move|p2a: Garchomp|Dragon Claw|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798141075
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p2b: Charizard|Weather Ball|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798141082
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|81/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Charizard|Weather Ball|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|win|Opponent

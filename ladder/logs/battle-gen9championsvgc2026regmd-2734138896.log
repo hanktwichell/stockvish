@@ -1,0 +1,150 @@
+|t:|1798177420
+|gametype|doubles
+|player|p1|Opponent|169|1812
+|player|p2|StockvishTyranitar|170|1932
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798177427
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Annihilape|Annihilape, L50, F|217/217
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798177430
+|switch|p2a: Rillaboom|Rillaboom, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Sneasler|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|176/195
+|move|p1b: Regidrago|Draco Meteor|p2b: Annihilape
+|-damage|p2b: Annihilape|99/217
+|-unboost|p1b: Regidrago|spa|2
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|153/217|[from] item: Sitrus Berry
+|move|p2b: Annihilape|Drain Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|62/100
+|-heal|p2b: Annihilape|205/217|[from] drain|[of] p1b: Regidrago
+|
+|-heal|p1b: Regidrago|68/100|[from] Grassy Terrain
+|-heal|p2b: Annihilape|217/217|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|188/195|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798177433
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|74/195
+|-status|p2a: Rillaboom|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|
+|-heal|p1a: Sneasler|6/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|86/195 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|62/195 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798177436
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-heal|p2a: Rillaboom|74/195 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|50/195 psn|[from] psn
+|upkeep
+|
+|t:|1798177436
+|switch|p1a: Regidrago|Regidrago, L50|68/100
+|turn|4
+|
+|t:|1798177438
+|move|p2a: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|45/100
+|move|p1b: Golisopod|Sucker Punch|p2b: Annihilape
+|-damage|p2b: Annihilape|131/217
+|move|p1a: Regidrago|Draco Meteor|p2b: Annihilape
+|-damage|p2b: Annihilape|4/217
+|-unboost|p1a: Regidrago|spa|2
+|move|p2b: Annihilape|Drain Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-heal|p2b: Annihilape|67/217|[from] drain|[of] p1a: Regidrago
+|faint|p1a: Regidrago
+|
+|-heal|p2b: Annihilape|80/217|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|62/195 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|38/195 psn|[from] psn
+|upkeep
+|
+|t:|1798177439
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|5
+|
+|t:|1798177442
+|move|p2b: Annihilape|Drain Punch|p1a: Farigiraf
+|-damage|p1a: Farigiraf|41/100
+|-heal|p2b: Annihilape|147/217|[from] drain|[of] p1a: Farigiraf
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|66/100|[from] item: Sitrus Berry
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-heal|p2b: Annihilape|160/217|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798177445
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|171/171
+|turn|6
+|
+|t:|1798177447
+|move|p2a: Arcanine|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|StockvishTyranitar

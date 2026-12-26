@@ -1,0 +1,126 @@
+|t:|1798179632
+|gametype|doubles
+|player|p1|Opponent|169|1864
+|player|p2|StockvishDragonite|170|1916
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798179641
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1798179643
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Regidrago|Dragon Energy|p2b: Ceruledge|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Ceruledge|30/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|67/150|[from] item: Sitrus Berry
+|move|p1b: Gardevoir|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|63/150
+|-damage|p2b: Ceruledge|26/150
+|move|p2b: Ceruledge|Bitter Blade|p1b: Gardevoir
+|-damage|p1b: Gardevoir|14/100
+|-heal|p2b: Ceruledge|88/150|[from] drain|[of] p1b: Gardevoir
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798179646
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p2a: Ninetales|Blizzard|p1b: Gardevoir|[spread] p1a,p1b
+|-damage|p1a: Indeedee|65/100
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1b: Gardevoir
+|move|p2b: Ceruledge|Bitter Blade|p1a: Indeedee
+|-damage|p1a: Indeedee|17/100
+|-heal|p2b: Ceruledge|131/150|[from] drain|[of] p1a: Indeedee
+|-damage|p2b: Ceruledge|106/150|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798179646
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798179649
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|19/100
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798179651
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1a: Regidrago|Dragon Energy|p2b: Ninetales|[spread] p2a
+|-immune|p2b: Ninetales
+|-damage|p2a: Ceruledge|36/150
+|move|p2b: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|19/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798179651
+|switch|p1b: Indeedee|Indeedee-F, L50, F|17/100
+|turn|5
+|
+|t:|1798179653
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Ceruledge|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-immune|p2b: Ninetales
+|move|p2b: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1a: Regidrago
+|faint|p1b: Indeedee
+|
+|win|StockvishDragonite

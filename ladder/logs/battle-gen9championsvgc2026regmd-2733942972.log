@@ -1,0 +1,164 @@
+|t:|1798141221
+|gametype|doubles
+|player|p1|Opponent|169|1782
+|player|p2|StockvishSalamence|1|1753
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Rhyperior, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798141228
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798141231
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p1b: Charizard|Weather Ball|p2b: Milotic
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|150/202
+|move|p2a: Arcanine|Flare Blitz|p1a: Indeedee
+|-crit|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Arcanine|144/172|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|162/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798141231
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798141234
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Arcanine|Extreme Speed|p1b: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1b: Charizard|62/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Arcanine|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p1b: Charizard|Heat Wave|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|174/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798141235
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|3
+|
+|t:|1798141237
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Milotic|77/202
+|faint|p2a: Staraptor
+|move|p2b: Milotic|Hypnosis|p1a: Regidrago|[miss]
+|-miss|p2b: Milotic|p1a: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|89/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798141238
+|switch|p2a: Gholdengo|Gholdengo, L50|164/164
+|turn|4
+|
+|t:|1798141240
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Gholdengo|[spread] 
+|-activate|p2a: Gholdengo|move: Protect
+|-activate|p2b: Milotic|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Milotic|101/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798141242
+|move|p1b: Sneasler|Acrobatics|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-crit|p2a: Gholdengo
+|-damage|p2a: Gholdengo|101/164
+|move|p1a: Regidrago|Dragon Energy|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|26/164
+|-damage|p2b: Milotic|17/202
+|move|p2a: Gholdengo|Shadow Ball|p1a: Regidrago
+|-damage|p1a: Regidrago|37/100
+|-damage|p2a: Gholdengo|10/164|[from] item: Life Orb
+|move|p2b: Milotic|Muddy Water|p1a: Regidrago|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|31/100
+|-damage|p1b: Sneasler|90/100
+|-unboost|p1a: Regidrago|accuracy|1
+|
+|-weather|none
+|-heal|p2b: Milotic|29/202|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798141244
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Sneasler|Acrobatics|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p1a: Regidrago|Dragon Energy|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|41/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798141247
+|move|p1b: Sneasler|Dire Claw|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Opponent

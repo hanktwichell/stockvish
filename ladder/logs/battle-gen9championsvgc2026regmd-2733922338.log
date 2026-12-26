@@ -1,0 +1,240 @@
+|t:|1798137961
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1821
+|player|p2|Opponent|169|1714
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Cobalion, L50|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798137989
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798138002
+|switch|p2b: Dondozo|Dondozo, L50, F|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Dondozo
+|-resisted|p2b: Dondozo|1
+|-damage|p2b: Dondozo|76/100
+|
+|-heal|p2b: Dondozo|82/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798138017
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Dondozo|Wave Crash|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-heal|p2b: Dondozo|88/100|[from] Grassy Terrain
+|-heal|p2b: Dondozo|95/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798138034
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|move|p1b: Rillaboom|Fake Out|p2b: Dondozo
+|-damage|p2b: Dondozo|89/100
+|cant|p2b: Dondozo|flinch
+|
+|-heal|p2b: Dondozo|95/100|[from] Grassy Terrain
+|-heal|p2b: Dondozo|100/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798138050
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1a: Milotic|Hypnosis|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798138065
+|move|p2b: Dondozo|Order Up|p1b: Rillaboom
+|-damage|p1b: Rillaboom|106/207
+|-boost|p2b: Dondozo|atk|1
+|move|p1b: Rillaboom|Wood Hammer|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-crit|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|-damage|p1b: Rillaboom|32/207|[from] Recoil
+|move|p1a: Milotic|Hypnosis|p2a: Tatsugiri|[miss]
+|-miss|p1a: Milotic|p2a: Tatsugiri
+|
+|-heal|p1b: Rillaboom|44/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798138080
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|6
+|
+|t:|1798138095
+|detailschange|p2a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2a: Tatsugiri|Special Order|boost
+|-boost|p2a: Tatsugiri|spa|1
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|18/207
+|cant|p1b: Rillaboom|flinch
+|move|p2a: Tatsugiri|Dragon Pulse|p1a: Milotic
+|-damage|p1a: Milotic|124/202
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-heal|p1b: Rillaboom|30/207|[from] Grassy Terrain
+|-heal|p1a: Milotic|136/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|148/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798138110
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Tatsugiri|Dragon Pulse|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-heal|p1a: Milotic|160/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798138111
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|8
+|
+|t:|1798138126
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Milotic|Hypnosis|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|
+|-heal|p1a: Milotic|172/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798138141
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2a: Tatsugiri|Dragon Pulse|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Milotic|Hypnosis|p2a: Tatsugiri
+|-status|p2a: Tatsugiri|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Milotic|184/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798138156
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|162/162
+|move|p2b: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/172
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|cant|p2a: Tatsugiri|slp
+|move|p1b: Arcanine|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798138156
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|turn|11
+|
+|t:|1798138169
+|-curestatus|p2a: Tatsugiri|slp|[msg]
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|move|p1a: Staraptor|Close Combat|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|move|p2b: Golisopod|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|113/162
+|
+|upkeep
+|turn|12
+|
+|t:|1798138180
+|move|p1b: Arcanine|Extreme Speed|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|58/100
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p1a: Staraptor|Close Combat|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Tatsugiri
+|
+|upkeep
+|turn|13
+|
+|t:|1798138188
+|switch|p1b: Milotic|Milotic, L50, F|184/202
+|move|p1a: Staraptor|Brave Bird|p2b: Golisopod
+|-supereffective|p2b: Golisopod|1
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|-damage|p1a: Staraptor|55/162|[from] Recoil
+|
+|win|StockvishSalamence

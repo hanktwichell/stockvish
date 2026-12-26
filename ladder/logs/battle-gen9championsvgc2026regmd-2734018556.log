@@ -1,0 +1,102 @@
+|t:|1798153859
+|gametype|doubles
+|player|p1|Stockvishy|266|1572
+|player|p2|Opponent|169|1615
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Baxcalibur, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798153890
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Salamence|atk|1
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1798153897
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Garchomp|Dragon Claw|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|68/172
+|-damage|p2b: Garchomp|90/100|[from] item: Life Orb
+|move|p1b: Salamence|Draco Meteor|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2a: Salamence
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1a: Kingambit|182/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|-damage|p1a: Kingambit|162/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798153922
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Baxcalibur|Baxcalibur, L50, F|100/100
+|turn|2
+|
+|t:|1798153927
+|move|p1a: Kingambit|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1a: Kingambit|142/207|[from] item: Life Orb
+|move|p2b: Baxcalibur|Glaive Rush|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|-singlemove|p2b: Baxcalibur|Glaive Rush|[silent]
+|faint|p1b: Salamence
+|
+|upkeep
+|
+|t:|1798153929
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798153933
+|move|p2b: Baxcalibur|Earthquake|p1b: Basculegion|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|48/207
+|-damage|p1b: Basculegion|111/195
+|move|p1b: Basculegion|Last Respects|p2b: Baxcalibur
+|-damage|p2b: Baxcalibur|47/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Baxcalibur
+|-damage|p2b: Baxcalibur|0 fnt
+|faint|p2b: Baxcalibur
+|-damage|p1a: Kingambit|28/207|[from] item: Life Orb
+|
+|win|Stockvishy

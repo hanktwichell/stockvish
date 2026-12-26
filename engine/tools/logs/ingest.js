@@ -59,6 +59,16 @@ function sheetOk(team) {
   return null;
 }
 
+/** Both players' names. From the first line that has one: a player who leaves gets a line without, and its rating comes after. */
+function playerNames(lines) {
+  const names = {p1: '', p2: ''};
+  for (const l of lines) {
+    const m = /^\|player\|(p[12])\|([^|]+)/.exec(l);
+    if (m && !names[m[1]]) names[m[1]] = m[2];
+  }
+  return names;
+}
+
 function ratings(lines, names) {
   // "|raw|NAME's rating: 1234 &rarr; <strong>1250</strong>..."
   const r = {p1: null, p2: null};
@@ -165,7 +175,7 @@ function ingest(rec, out, opts = {}) {
   const all = new Tracker({perspective: null});
   for (const l of lines) all.feed(l);
   if ((!all.ended || !all.winner) && !opts.unfinished) return 'no winner';
-  const names = {p1: all.sides.p1.name, p2: all.sides.p2.name};
+  const names = playerNames(lines);
   const winner = all.winner === names.p1 ? 0 : all.winner === names.p2 ? 1 : null;
   if (winner === null && !opts.unfinished) return 'winner name';
   const brought = {};
@@ -233,5 +243,5 @@ async function main() {
   process.stderr.write(`${inp}: ${games} battles, ${ok} used, ${rows} turns; skipped ${JSON.stringify(why)}\n`);
 }
 
-module.exports = {ingest};
+module.exports = {playerNames, ingest, actions, ratings, speciesId};
 if (require.main === module) main();

@@ -1,0 +1,182 @@
+|t:|1798177503
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1787
+|player|p2|Opponent|102|1837
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798177511
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|turn|1
+|
+|t:|1798177513
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Basculegion|77/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798177514
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798177516
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|85/100
+|move|p2b: Floette|Dazzling Gleam|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Rillaboom|120/204
+|-damage|p1b: Arcanine|146/202
+|move|p1b: Arcanine|Flare Blitz|p2b: Floette
+|-damage|p2b: Floette|21/100
+|
+|-heal|p2b: Floette|27/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|158/202|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|132/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|91/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798177518
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p2b: Floette|33/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|170/202|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|144/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|97/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798177521
+|move|p2b: Floette|Protect||[still]
+|-fail|p2b: Floette
+|move|p1a: Rillaboom|Grassy Glide|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|1/100
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-heal|p1b: Arcanine|182/202|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|156/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|7/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798177522
+|switch|p2b: Basculegion|Basculegion, L50, M|77/100
+|turn|5
+|
+|t:|1798177525
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Arcanine|194/202|[from] Grassy Terrain
+|-heal|p2a: Kingambit|13/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798177526
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798177529
+|move|p2b: Sneasler|Fake Out|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|179/202
+|cant|p1b: Arcanine|flinch
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|45/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p2b: Sneasler|50/100g|[from] Grassy Terrain
+|-heal|p2a: Kingambit|18/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|199/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798177531
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1798177533
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|4/100
+|-damage|p1a: Kingambit|179/207|[from] item: Life Orb
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|win|Opponent

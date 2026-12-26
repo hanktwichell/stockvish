@@ -1,0 +1,260 @@
+|t:|1798145158
+|gametype|doubles
+|player|p1|Opponent|170|1769
+|player|p2|StockvishTyranitar|170|1923
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Absol, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798145166
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Dragapult|Dragapult, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|turn|1
+|
+|t:|1798145175
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Dragapult|Shadow Ball|p2a: Glimmora
+|-damage|p2a: Glimmora|70/184
+|-damage|p1b: Dragapult|90/100|[from] item: Life Orb
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Glimmora|Sludge Bomb|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|15/100
+|-status|p1a: Floette|psn
+|move|p1a: Floette|Dazzling Gleam|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Glimmora|22/184
+|-damage|p2b: Staraptor|12/182
+|
+|-damage|p1a: Floette|3/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798145205
+|move|p2b: Staraptor|Close Combat|p1a: Floette
+|-resisted|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Floette
+|move|p2a: Glimmora|Sludge Bomb|p1b: Dragapult
+|-resisted|p1b: Dragapult|1
+|-damage|p1b: Dragapult|53/100
+|-status|p1b: Dragapult|psn
+|move|p1b: Dragapult|Shadow Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1b: Dragapult|44/100 psn|[from] item: Life Orb
+|
+|-damage|p1b: Dragapult|32/100 psn|[from] psn
+|upkeep
+|
+|t:|1798145260
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798145272
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Dragapult|Shadow Ball|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|153/207
+|-damage|p1a: Rillaboom|91/100|[from] Recoil
+|
+|-heal|p1b: Dragapult|38/100 psn|[from] Grassy Terrain
+|-heal|p2a: Kingambit|165/207|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|97/100|[from] Grassy Terrain
+|-damage|p1b: Dragapult|26/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798145275
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|1/100
+|move|p2a: Kingambit|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Kingambit|177/207|[from] Grassy Terrain
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798145278
+|switch|p1a: Dragapult|Dragapult, L50, M|26/100 psn
+|turn|5
+|
+|t:|1798145282
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|
+|-heal|p1a: Dragapult|32/100 psn|[from] Grassy Terrain
+|-heal|p2b: Kingambit|189/207|[from] Grassy Terrain
+|-damage|p1a: Dragapult|20/100r psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798145284
+|move|p1a: Dragapult|Protect||[still]
+|-fail|p1a: Dragapult
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|
+|-heal|p1a: Dragapult|26/100 psn|[from] Grassy Terrain
+|-heal|p2a: Kingambit|201/207|[from] Grassy Terrain
+|-damage|p1a: Dragapult|13/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798145286
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p2b: Ceruledge|Ally Switch||[still]
+|-fail|p2b: Ceruledge
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|-heal|p1a: Dragapult|20/100r psn|[from] Grassy Terrain
+|-damage|p1a: Dragapult|7/100 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798145287
+|switch|p2a: Glimmora|Glimmora, L50, F|22/184
+|turn|8
+|
+|t:|1798145289
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Glimmora|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1a: Dragapult|Thunderbolt|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|-damage|p1a: Dragapult|0 fnt|[from] psn
+|faint|p1a: Dragapult
+|upkeep
+|turn|9
+|
+|t:|1798145292
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Glimmora|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798145294
+|move|p2a: Glimmora|Spiky Shield||[still]
+|-fail|p2a: Glimmora
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Glimmora|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|upkeep
+|turn|11
+|
+|t:|1798145296
+|move|p2b: Ceruledge|Protect||[still]
+|-fail|p2b: Ceruledge
+|move|p1b: Sneasler|Rock Slide|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|74/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|119/182|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|12
+|
+|t:|1798145299
+|move|p1b: Sneasler|Rock Slide|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|3/182
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|21/100
+|-heal|p2b: Ceruledge|71/182|[from] drain|[of] p1b: Sneasler
+|
+|upkeep
+|turn|13
+|
+|t:|1798145302
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1798145304
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|StockvishTyranitar

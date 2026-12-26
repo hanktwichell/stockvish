@@ -12,9 +12,11 @@
 //
 // Fields beyond the ARCHITECTURE schema (all optional; engines may ignore them):
 //   "forceSwitch": [bool, bool]   on "switch" requests, which active slots must be replaced
+//   "reviving": [bool, bool]      only when true for a slot: its Pokémon used Revival Blessing and picks who comes back
 //   "options": [[...], [...]]     per active slot, every legal choice string (harness/lib/choices.js)
 //   "midTurn": true, "lastChoice": "..."  on switch requests in the middle of a turn (U-turn, Parting Shot, Eject
 //                                 Button): the rest of the turn still runs; active pokemon get "acted": bool
+//   "transform": {species, baseSpecies, side, moves + pp | ppUsed}   on a transformed Pokémon: whom it copied, and which side's
 //   opponent pokemon "brought": P(brought to this game), "hpPercent" instead of hp/maxhp, and with CTS inference
 //   (harness/infer.js): "sets": [{w, species, ability, item, moves, nature, sp}] (top-k, weights sum to 1),
 //   "moveProbs" / "itemProbs" / "abilityProbs": {id: P} marginals.
@@ -22,8 +24,9 @@
 // CLI: node harness/state.js GAME.json [--side p1] [--mode ots|cts] [--turn N] [--infer]
 //   GAME.json is a game log from `battle.js --logs DIR`; prints one state JSON line per decision of that side.
 const {dex, toID, FORMAT} = require('./lib/sd');
-const {Tracker} = require('./tracker');
-const {perSlot} = require('./lib/choices');
+const {Tracker, parseDetails} = require('./tracker');
+const {isRandom} = require('./random_sets');
+const {perSlot, revivingSlot} = require('./lib/choices');
 
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 
@@ -63,19 +66,53 @@ function conditions(side) {
   return out;
 }
 
+/** Weather, terrain and screens whose setter may hold the item for 8 turns: known to, 3 turns more; unknown, the setter
+ * (`setters` in the state: {effect: [side, index in its list]}), for the engine to add them where its guess holds it. */
+function longEffects(tracker, state, foe) {
+  const at = tracker.sides[foe];
+  const roster = tracker.sideRoster(foe);
+  const setters = {};
+  const look = (key, name, o, field) => {
+    const s = o[field] > 0 && tracker.mayLast(key);
+    if (!s) return;
+    if (s.more) { o[field] += s.more; return; }
+    const i = s.mon.side === foe ? roster.findIndex(r => r.mon === s.mon) : -1;
+    if (i >= 0) setters[name] = [foe === 'p1' ? 0 : 1, i];
+  };
+  look('weather', 'weather', state.field, 'weatherTurns');
+  look('terrain', 'terrain', state.field, 'terrainTurns');
+  const c = state.sides[foe === 'p1' ? 0 : 1].conditions;
+  for (const k of ['reflect', 'lightscreen', 'auroraveil']) if (at.conditions[k]) look(`${foe}:${k}`, k, c, k);
+  if (Object.keys(setters).length) state.setters = setters;
+}
+
 function identName(ident) { return ident.slice(ident.indexOf(': ') + 2); }
 
+/** What a transformed Pokémon (Ditto) became: whose looks it has, on which side; its copied moves and their PP where we
+ * see them (our own active one). */
+function transformOf(mon, act) {
+  const t = mon && mon.slot !== null && mon.volatiles.transform;
+  if (!t || mon.fainted) return null;
+  const out = {species: toID(t.species), baseSpecies: toID(t.baseSpecies), side: t.side === 'p1' ? 0 : 1};
+  // (a request with a forced move, Struggle or a locked Outrage, lists only that one)
+  if (act && act.moves.length > 1) { out.moves = act.moves.map(m => m.id); out.pp = act.moves.map(m => m.pp ?? 5); } else out.ppUsed = {...t.ppUsed};
+  return out;
+}
+
 /** Our own side, from the request (order = Showdown's side.pokemon order) + team sets + tracker dynamics. */
-function ownSide(request, tracker, sideId, team) {
+function ownSide(request, tracker, sideId, team, points) {
   const trSide = tracker.sides[sideId];
   const nActive = request.teamPreview ? 0 : 2;
   const pokemon = request.side.pokemon.map((p, idx) => {
     const name = identName(p.ident);
-    const species = p.details.split(', ')[0];
+    const tm = trSide.mons.find(m => m.name === name);
+    let species = p.details.split(', ')[0];
+    // a forme it takes only in battle (Aegislash's Blade) isn't in the request's details; the log has it
+    if (tm && tm.slot !== null && toID(tm.species) !== toID(species) && !dex.species.get(tm.species).isMega &&
+      dex.species.get(tm.species).battleOnly && baseSpeciesOf(tm.species) === baseSpeciesOf(species)) species = tm.species;
     const set = team.find(s => (s.name || s.species) === name) ||
       team.find(s => baseSpeciesOf(s.species) === baseSpeciesOf(species)) || {};
     const c = parseCondition(p.condition);
-    const tm = trSide.mons.find(m => m.name === name);
     const moves = p.moves.map(m => toID(m));
     let pp = moves.map(m => Math.max(0, maxPP(m) - ((tm && tm.ppUsed[m]) || 0)));
     const act = request.active && idx < nActive ? request.active[idx] : null;
@@ -94,15 +131,63 @@ function ownSide(request, tracker, sideId, team) {
       volatiles: tm ? tracker.volatileStrings(tm) : [],
       revealed: true,
     };
+    const tf = transformOf(tm, act);
+    if (tf) out.transform = tf;
     if (tracker.midTurn && tm && tm.slot !== null) out.acted = !!tm.actedThisTurn;
     if (c.fainted && out.maxhp === null) {
       const sp = dex.species.get(species);
       out.maxhp = sp.baseStats.hp + ((set.evs && set.evs.hp) || 0) + 75;
     }
     if (request.teamPreview) out.active = null;
+    if (points) {
+      out.level = parseDetails(p.details).level;
+      out.sp = points(name, p, c);
+      hiddenForme(out, require('./random_sets').setSpecies);
+      if (out.maxhp === null) out.maxhp = tm && tm.maxhp > 100 ? tm.maxhp : 1;
+    }
     return out;
   });
   return {conditions: conditions(trSide), megaUsed: trSide.megaUsed, pokemon};
+}
+
+/** Random formats: each of our Pokémon's stat points, worked out once from the first request that shows it (a forme change
+ * later on changes the stats shown). */
+function pointsReader() {
+  const {ownPoints, setSpecies} = require('./random_sets');
+  const known = new Map();
+  return (name, p, c) => {
+    if (!known.has(name)) {
+      const d = parseDetails(p.details);
+      known.set(name, ownPoints(setSpecies(d.species), d.level, p.stats, c.maxhp));
+    }
+    return known.get(name);
+  };
+}
+
+/** Greninja-Bond is written as Greninja, in the log and in our own requests: the forme the generator deals. */
+function hiddenForme(p, setSpecies) {
+  const id = setSpecies(p.baseSpecies);
+  if (id === p.baseSpecies) return;
+  if (p.species === p.baseSpecies) p.species = id;
+  p.baseSpecies = id;
+}
+
+/** Random formats: the opponent's side as far as the generator tells. Each one seen gets the sets it can still have, and
+ * `unseen` the guesses at the rest of the team (kept while nobody new appears). */
+function randomFoe(foe, trSide, memo, size, guesses) {
+  const {setsFor, unseen, setSpecies} = require('./random_sets');
+  const mons = foe.pokemon.map(p => trSide.mons.find(m => toID(m.species) === p.species));
+  foe.pokemon.forEach((p, i) => {
+    const m = mons[i];
+    hiddenForme(p, setSpecies);
+    p.level = m.level;
+    p.brought = 1;
+    p.sets = setsFor(m.species, m.level, {item: m.firstItem, ability: m.megaEvolved ? '' : m.baseAbility || m.ability, moves: m.moves});
+  });
+  const seen = foe.pokemon.map((p, i) => ({species: p.species, level: mons[i].level}));
+  const key = seen.map(x => x.species).join();
+  if (memo.key !== key) { memo.key = key; memo.unseen = unseen(seen, size, guesses); }
+  if (memo.unseen.length) foe.unseen = memo.unseen;
 }
 
 /** The opponent, from the tracker (and the open team sheet in OTS mode). */
@@ -144,6 +229,8 @@ function oppSide(tracker, sideId, mode, sheet, inference, pickedSize) {
     };
     if (sh && sh.nature) out.nature = toID(sh.nature);
     if (tracker.midTurn && mon && mon.slot !== null) out.acted = !!mon.actedThisTurn;
+    const tf = transformOf(mon);
+    if (tf) out.transform = tf;
     if (mon && mon.ppUsed && Object.keys(mon.ppUsed).length) out.ppUsed = {...mon.ppUsed};
     const inf = inference && inference[idx];
     if (inf) {
@@ -170,8 +257,11 @@ function buildState(opts) {
   const pickedSize = request.maxChosenTeamSize || tracker.sides[foe].teamSize || 4;
   const sides = [];
   tracker.applyRequest(request);   // our locks (Outrage, charge turn, recharge) are exact in the request
-  sides[sideIndex] = ownSide(request, tracker, side, team);
+  const random = isRandom(opts.format);
+  const memo = opts.memo || {};
+  sides[sideIndex] = ownSide(request, tracker, side, random ? [] : team, random ? (memo.points ||= pointsReader()) : null);
   sides[1 - sideIndex] = oppSide(tracker, foe, mode, mode === 'ots' ? oppSheet : null, inference, pickedSize);
+  if (random) randomFoe(sides[1 - sideIndex], tracker.sides[foe], memo, request.side.pokemon.length);
   const state = {
     format: opts.format || FORMAT,
     request: kind,
@@ -184,9 +274,13 @@ function buildState(opts) {
     sides,
     cts: mode === 'cts',
   };
+  longEffects(tracker, state, foe);
+  if (random) state.teamSize = request.side.pokemon.length;
   for (const k of ['magicroom', 'wonderroom']) if (f.pseudo[k]) state.field[k] = f.pseudo[k];
   if (kind === 'switch') {
     state.forceSwitch = request.forceSwitch.slice();
+    const reviving = request.forceSwitch.map((_, slot) => revivingSlot(request, slot));
+    if (reviving.some(Boolean)) state.reviving = reviving;
     if (tracker.midTurn) {
       // mid-turn switch (U-turn, Volt Switch, Parting Shot, Eject Button/Pack ...): the rest of the turn still runs.
       // "acted" marks active pokemon that already moved this turn; lastChoice is our choice for this turn.
@@ -217,7 +311,9 @@ function makeTracker(side, opts = {}) {
 class StateBuilder {
   constructor(ctx, mode = 'ots') {
     this.ctx = ctx;
-    this.mode = mode;
+    this.mode = isRandom(ctx.format) ? 'cts' : mode;
+    mode = this.mode;
+    this.memo = {};
     this.tracker = makeTracker(ctx.side, {team: ctx.team, oppSheet: ctx.oppSheet, mode});
     this.fed = 0;
   }
@@ -229,7 +325,7 @@ class StateBuilder {
   build(request, inference) {
     this.update();
     return buildState({request, tracker: this.tracker, side: this.ctx.side, mode: this.mode, team: this.ctx.team,
-      oppSheet: this.ctx.oppSheet, inference, format: this.ctx.format, lastChoice: this.lastChoice});
+      oppSheet: this.ctx.oppSheet, inference, format: this.ctx.format, memo: this.memo, lastChoice: this.lastChoice});
   }
   /** Call with every choice made, so mid-turn states can carry this turn's choice. */
   chose(request, choice) {
@@ -278,4 +374,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {buildState, makeTracker, StateBuilder, maxPP, baseSpeciesOf, singleAbility};
+module.exports = {oppSide, randomFoe, buildState, makeTracker, StateBuilder, maxPP, baseSpeciesOf, singleAbility};

@@ -1,0 +1,170 @@
+|t:|1798158928
+|gametype|doubles
+|player|p1|Opponent|102|1728
+|player|p2|StockvishDragonite|170|1854
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798158936
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798158940
+|move|p2b: Farigiraf|Helping Hand|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|27/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|187/207
+|-damage|p2b: Farigiraf|193/224
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|97/207
+|
+|-heal|p1a: Regidrago|33/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|207/224|[from] Grassy Terrain
+|-heal|p2a: Kingambit|109/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798158943
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|7/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|53/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p2a: Kingambit|19/207|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|221/224|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|58/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798158946
+|switch|p1b: Regidrago|Regidrago, L50|33/100
+|move|p2a: Kingambit|Iron Head|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2b: Farigiraf|Psychic|p1a: Primarina
+|-damage|p1a: Primarina|70/100
+|move|p1a: Primarina|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Farigiraf|166/224
+|faint|p2a: Kingambit
+|
+|-heal|p2b: Farigiraf|180/224|[from] Grassy Terrain
+|-heal|p1a: Primarina|76/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|82/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798158948
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p1b: Rillaboom|Rillaboom, L50, F|58/100
+|turn|4
+|
+|t:|1798158952
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Primarina|Hyper Voice|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Farigiraf|123/224
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-heal|p1b: Rillaboom|64/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|89/100|[from] Grassy Terrain
+|-heal|p1a: Primarina|95/100|[from] item: Leftovers
+|-heal|p2b: Farigiraf|137/224|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798158956
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|move|p2a: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|47/100
+|-status|p1b: Staraptor|slp
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Primarina|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|76/155
+|-damage|p2b: Farigiraf|80/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|136/224|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psychic|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-heal|p2a: Sneasler|85/155|[from] Grassy Terrain
+|-heal|p1a: Primarina|100/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|150/224|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798158956
+|switch|p1b: Rillaboom|Rillaboom, L50, F|64/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1798158959
+|move|p2b: Farigiraf|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Sneasler|70/155|[from] item: Life Orb
+|move|p1a: Primarina|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Sneasler|7/155
+|-damage|p2b: Farigiraf|99/224
+|
+|-heal|p2a: Sneasler|16/155|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|113/224|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798158961
+|move|p2a: Sneasler|Dire Claw|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|18/100
+|-damage|p2a: Sneasler|1/155|[from] item: Life Orb
+|move|p1a: Primarina|Hyper Voice|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Farigiraf|55/224
+|faint|p2a: Sneasler
+|move|p2b: Farigiraf|Psychic|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|StockvishDragonite

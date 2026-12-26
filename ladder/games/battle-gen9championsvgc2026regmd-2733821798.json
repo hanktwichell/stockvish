@@ -1,0 +1,179 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2733821798",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-24T14:15:51.000Z",
+ "version": "salamence-1.0",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 1,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2733821798",
+ "us": {
+  "name": "StockvishSalamence",
+  "side": "p2",
+  "team": "Mega Tyranitar Sand",
+  "ratingBefore": 1576,
+  "ratingAfter": 1594,
+  "preview": [
+   "Tyranitar",
+   "Salamence",
+   "Excadrill",
+   "Gholdengo",
+   "Sneasler",
+   "Rillaboom"
+  ],
+  "brought": [
+   "Salamence",
+   "Gholdengo"
+  ],
+  "leads": [
+   "Salamence",
+   "Gholdengo"
+  ],
+  "revealed": [
+   {
+    "species": "Salamence",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Gholdengo",
+    "moves": [
+     "Shadow Ball"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1548,
+  "preview": [
+   "Grimmsnarl",
+   "Archaludon",
+   "Pelipper",
+   "Scovillain",
+   "Metagross",
+   "Garchomp"
+  ],
+  "brought": [
+   "Scovillain",
+   "Garchomp",
+   "Archaludon"
+  ],
+  "leads": [
+   "Scovillain",
+   "Garchomp"
+  ],
+  "revealed": [
+   {
+    "species": "Scovillain",
+    "moves": [],
+    "item": "Scovillainite",
+    "ability": null,
+    "mega": "Scovillain-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Garchomp",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Archaludon",
+    "moves": [],
+    "item": null,
+    "ability": "Stamina",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7400:ad:tp=teams_md.json:path=salamence-v1.0/salamence-engine",
+  "decisions": 2,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2436",
+   "engine": true,
+   "info": [
+    "worlds 4 searches 83 value 0.662"
+   ],
+   "policy": [
+    {
+     "choice": "team 2436",
+     "p": 0.293
+    },
+    {
+     "choice": "team 4615",
+     "p": 0.251
+    },
+    {
+     "choice": "team 4625",
+     "p": 0.218
+    },
+    {
+     "choice": "team 4613",
+     "p": 0.143
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.095
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 18910 steps 752 worlds 6 depth 1.5 value 0.795"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 2 2",
+     "p": 0.662,
+     "v": 0.795
+    },
+    {
+     "choice": "move 1 mega, move 1",
+     "p": 0.187,
+     "v": 0.795
+    },
+    {
+     "choice": "move 3 mega, move 1",
+     "p": 0.139,
+     "v": 0.795
+    },
+    {
+     "choice": "move 1 mega, move 4 2",
+     "p": 0.012,
+     "v": 0.795
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

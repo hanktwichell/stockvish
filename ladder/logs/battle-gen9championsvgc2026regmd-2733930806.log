@@ -1,0 +1,198 @@
+|t:|1798139305
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1777
+|player|p2|Opponent|169|1871
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Indeedee, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798139314
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Milotic|Milotic, L50, F|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798139317
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Metagross|Steel Roller|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|-fieldend|move: Grassy Terrain
+|faint|p1b: Rillaboom
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1798139318
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|turn|2
+|
+|t:|1798139321
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Metagross|Psychic Fangs|p1a: Milotic
+|-damage|p1a: Milotic|103/202
+|move|p2a: Milotic|Scald|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-heal|p1a: Milotic|115/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798139324
+|move|p2b: Metagross|Psychic Fangs|p1a: Milotic
+|-damage|p1a: Milotic|43/202
+|move|p1b: Gholdengo|Shadow Ball|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|move|p1a: Milotic|Hypnosis|p2a: Milotic
+|-status|p2a: Milotic|slp|[from] move: Hypnosis
+|cant|p2a: Milotic|slp
+|
+|-heal|p1a: Milotic|55/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139325
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798139327
+|move|p2b: Sneasler|Throat Chop|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|24/164
+|-start|p1b: Gholdengo|Throat Chop|[silent]
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|cant|p2a: Milotic|slp
+|move|p1a: Milotic|Hypnosis|p2b: Sneasler
+|-status|p2b: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Milotic|67/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798139330
+|cant|p2b: Sneasler|slp
+|move|p1b: Gholdengo|Shadow Ball|p2a: Milotic
+|-damage|p2a: Milotic|32/100 slp
+|-damage|p1b: Gholdengo|8/164|[from] item: Life Orb
+|move|p1a: Milotic|Muddy Water|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|26/100 slp
+|-damage|p2b: Sneasler|70/100 slp
+|-unboost|p2a: Milotic|accuracy|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-curestatus|p2a: Milotic|slp|[msg]
+|move|p2a: Milotic|Scald|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|-heal|p1a: Milotic|79/202|[from] item: Leftovers
+|-heal|p2a: Milotic|32/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139331
+|switch|p1b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Sneasler|atk|1
+|turn|6
+|
+|t:|1798139334
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p1a: Milotic|Hypnosis|p2a: Milotic
+|-status|p2a: Milotic|slp|[from] move: Hypnosis
+|cant|p2b: Sneasler|slp
+|cant|p2a: Milotic|slp
+|
+|-heal|p1a: Milotic|91/202|[from] item: Leftovers
+|-heal|p2a: Milotic|38/100 slp|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798139336
+|-curestatus|p2b: Sneasler|slp|[msg]
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|cant|p2a: Milotic|slp
+|move|p1b: Staraptor|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Milotic
+|move|p1a: Milotic|Muddy Water|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p1a: Milotic|103/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798139336
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|turn|8
+|
+|t:|1798139339
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|125/162|[from] Recoil
+|move|p1a: Milotic|Hypnosis|p2a: Arcanine
+|-status|p2a: Arcanine|slp|[from] move: Hypnosis
+|cant|p2a: Arcanine|slp
+|
+|-heal|p1a: Milotic|115/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798139341
+|cant|p2a: Arcanine|slp
+|move|p1b: Staraptor|Brave Bird|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|61/100 slp
+|-damage|p1b: Staraptor|103/162|[from] Recoil
+|move|p1a: Milotic|Muddy Water|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|StockvishSalamence

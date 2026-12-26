@@ -1,0 +1,154 @@
+|t:|1798188543
+|gametype|doubles
+|player|p1|Opponent|169|1825
+|player|p2|StockvishSalamence|1|1875
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798188550
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Dondozo|Dondozo, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798188553
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|move|p1b: Dondozo|Order Up|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-boost|p1b: Dondozo|atk|1
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|83/100
+|
+|-heal|p1b: Dondozo|89/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|96/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798188554
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798188556
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-heal|p1b: Dondozo|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798188559
+|move|p1b: Dondozo|Earthquake|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Kingambit|121/207
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-damage|p1b: Dondozo|82/100
+|
+|-heal|p1b: Dondozo|88/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|95/100|[from] item: Leftovers
+|-heal|p2a: Kingambit|133/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798188559
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798188561
+|move|p1b: Dondozo|Earthquake|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|39/207
+|-damage|p2b: Basculegion|143/210
+|move|p2b: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|54/100
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-crit|p1b: Dondozo
+|-damage|p1b: Dondozo|2/100
+|
+|-heal|p1b: Dondozo|8/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|14/100|[from] item: Leftovers
+|-heal|p2b: Basculegion|156/210|[from] Grassy Terrain
+|-heal|p2a: Kingambit|51/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798188564
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Liquidation|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|21/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|27/100|[from] item: Leftovers
+|-heal|p2b: Basculegion|169/210|[from] Grassy Terrain
+|-heal|p2a: Kingambit|63/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798188566
+|move|p2a: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|11/100
+|move|p1b: Dondozo|Earthquake|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Basculegion|28/210
+|faint|p2a: Kingambit
+|move|p2b: Basculegion|Liquidation|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|1/100
+|-unboost|p1b: Dondozo|def|1
+|
+|-heal|p1b: Dondozo|7/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798188568
+|move|p2b: Basculegion|Aqua Jet|p1b: Dondozo
+|-resisted|p1b: Dondozo|1
+|-damage|p1b: Dondozo|1/100
+|move|p1b: Dondozo|Wave Crash|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Dondozo|0 fnt|[from] Recoil
+|faint|p1b: Dondozo
+|
+|win|Opponent

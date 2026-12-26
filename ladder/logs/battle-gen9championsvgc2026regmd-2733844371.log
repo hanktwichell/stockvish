@@ -1,0 +1,223 @@
+|t:|1798125501
+|gametype|doubles
+|player|p1|Opponent|1|1823
+|player|p2|StockvishSalamence|1|1714
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Absol, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798125509
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|turn|1
+|
+|t:|1798125517
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Incineroar|Fake Out|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|170/177
+|move|p2b: Excadrill|Rock Slide|p1a: Dragapult|[spread] p1a,p1b
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Dragapult|79/100
+|-damage|p1b: Incineroar|73/100
+|move|p1a: Dragapult|Shadow Ball|p2b: Excadrill
+|-damage|p2b: Excadrill|58/187
+|-damage|p1a: Dragapult|69/100|[from] item: Life Orb
+|cant|p2a: Tyranitar|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|63/100|[from] Sandstorm
+|-damage|p1b: Incineroar|67/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798125522
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Excadrill|High Horsepower|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|81/100
+|move|p1a: Dragapult|Shadow Ball|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|-damage|p1a: Dragapult|53/100|[from] item: Life Orb
+|move|p2a: Tyranitar|Rock Slide|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Dragapult|24/100
+|-damage|p1b: Rillaboom|60/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Dragapult|18/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|55/100|[from] Sandstorm
+|-heal|p1a: Dragapult|24/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|177/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|60/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798125523
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798125528
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|169/177
+|cant|p2a: Tyranitar|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|-damage|p1a: Dragapult|18/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|55/100|[from] Sandstorm
+|-heal|p2b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1a: Dragapult|24/100|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|177/177|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|60/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798125534
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|switch|p1b: Incineroar|Incineroar, L50, M|67/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2b: Sneasler|Rock Slide|p1a: Dragapult|[spread] p1a,p1b
+|-crit|p1a: Dragapult
+|-supereffective|p1b: Incineroar|1
+|-damage|p1a: Dragapult|0 fnt
+|-damage|p1b: Incineroar|40/100
+|faint|p1a: Dragapult
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|176/187|[from] Sandstorm
+|-damage|p1b: Incineroar|34/100|[from] Sandstorm
+|-heal|p2b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Incineroar|40/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798125537
+|switch|p1a: Rillaboom|Rillaboom, L50, M|60/100
+|turn|5
+|
+|t:|1798125541
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Gholdengo|Make It Rain|p1a: Rillaboom|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Rillaboom|15/100
+|-damage|p1b: Incineroar|10/100
+|-unboost|p2a: Gholdengo|spa|2
+|move|p1a: Rillaboom|High Horsepower|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|81/183
+|move|p1b: Incineroar|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1b: Incineroar|0 fnt|[from] Recoil
+|faint|p1b: Incineroar
+|
+|-weather|none
+|-heal|p1a: Rillaboom|21/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798125547
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, M|177/177
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|6
+|
+|t:|1798125551
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|156/187
+|move|p2b: Sneasler|Dire Claw|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|33/100
+|move|p1b: Floette|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|11/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|0 fnt|[from] Sandstorm
+|-damage|p1b: Floette|27/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|15/100|[from] Sandstorm
+|faint|p2b: Sneasler
+|-heal|p1b: Floette|33/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|21/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798125553
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Tyranitar|Rock Slide|p1b: Floette|[spread] 
+|-activate|p1b: Floette|move: Protect
+|-miss|p2a: Tyranitar|p1a: Rillaboom
+|move|p1a: Rillaboom|High Horsepower|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|105/177
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Floette|27/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|15/100|[from] Sandstorm
+|upkeep
+|turn|8
+|
+|t:|1798125556
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1b: Floette|Moonblast|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Tyranitar
+|-activate|p2a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Floette|21/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|9/100|[from] Sandstorm
+|upkeep
+|turn|9
+|
+|t:|1798125558
+|move|p1b: Floette|Dazzling Gleam|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|win|Opponent

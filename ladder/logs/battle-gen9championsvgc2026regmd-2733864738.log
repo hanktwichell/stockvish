@@ -1,0 +1,140 @@
+|t:|1798128834
+|gametype|doubles
+|player|p1|Opponent|1|1634
+|player|p2|Stockvishy|266|1654
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798128843
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798128845
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Incineroar|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Incineroar|120/172|[from] Recoil
+|move|p1a: Indeedee|Psyshock|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|
+|t:|1798128845
+|switch|p1b: Armarouge|Armarouge, L50, M|100/100
+|turn|2
+|
+|t:|1798128847
+|move|p1b: Armarouge|Armor Cannon|p2a: Floette
+|-damage|p2a: Floette|91/173
+|-unboost|p1b: Armarouge|def|1
+|-unboost|p1b: Armarouge|spd|1
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p2b: Incineroar|Parting Shot|p1a: Indeedee
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1a: Indeedee|spa|1
+|
+|t:|1798128849
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205|[from] Parting Shot
+|move|p1a: Indeedee|Psyshock|p2a: Floette
+|-damage|p2a: Floette|52/173
+|
+|upkeep
+|turn|3
+|
+|t:|1798128853
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Basculegion|Flip Turn|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-enditem|p1b: Armarouge|Focus Sash
+|-damage|p1b: Armarouge|1/100
+|-ability|p1b: Armarouge|Weak Armor|boost
+|-unboost|p1b: Armarouge|def|1
+|-boost|p1b: Armarouge|spe|2
+|
+|t:|1798128855
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Armarouge|Expanding Force|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Indeedee|Psyshock|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p1b: Armarouge|6/100|[from] Grassy Terrain
+|-heal|p2a: Floette|62/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798128857
+|move|p1b: Armarouge|Protect|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|move|p2a: Floette|Moonblast|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|-heal|p1b: Armarouge|12/100|[from] Grassy Terrain
+|-heal|p2a: Floette|72/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798128857
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|5
+|
+|t:|1798128859
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Rillaboom|Grassy Glide|p1b: Armarouge
+|-resisted|p1b: Armarouge|1
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Floette|Moonblast|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|win|Stockvishy

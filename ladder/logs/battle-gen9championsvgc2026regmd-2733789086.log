@@ -1,0 +1,216 @@
+|t:|1798115359
+|gametype|doubles
+|player|p1|Opponent|169|1786
+|player|p2|Stockvishy|266|1855
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798115366
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798115369
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Tyranitar|[spread] p2b
+|-activate|p2a: Tyranitar|move: Protect
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|93/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798115370
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|turn|2
+|
+|t:|1798115372
+|move|p2b: Excadrill|Rock Slide|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Regidrago|66/100
+|-damage|p1b: Golisopod|83/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Tyranitar|[spread] p2a,p2b
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|117/177
+|-damage|p2b: Excadrill|118/187
+|move|p2a: Tyranitar|Rock Slide|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Regidrago|32/100
+|-damage|p1b: Golisopod|62/100
+|move|p1b: Golisopod|Leech Life|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|-heal|p1b: Golisopod|100/100|[from] drain|[of] p2a: Tyranitar
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|25/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798115373
+|switch|p2a: Gholdengo|Gholdengo, L50|183/183
+|turn|3
+|
+|t:|1798115375
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Excadrill|Iron Head|p1a: Primarina
+|-damage|p1a: Primarina|39/100
+|move|p2a: Gholdengo|Trick|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Primarina|33/100|[from] Sandstorm
+|-heal|p1a: Primarina|39/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798115377
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Gholdengo|Trick|p1a: Primarina
+|-activate|p2a: Gholdengo|move: Trick|[of] p1a: Primarina
+|-item|p1a: Primarina|Choice Specs|[from] move: Trick
+|-item|p2a: Gholdengo|Leftovers|[from] move: Trick
+|move|p1a: Primarina|Hyper Voice|p2b: Excadrill|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-damage|p2a: Gholdengo|78/183
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Primarina|33/100|[from] Sandstorm
+|-heal|p2a: Gholdengo|89/183|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798115380
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Excadrill|Iron Head|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2a: Gholdengo|Trick||[still]
+|-fail|p2a: Gholdengo
+|
+|-weather|none
+|-heal|p2a: Gholdengo|100/183|[from] item: Leftovers
+|upkeep
+|
+|t:|1798115380
+|switch|p1a: Regidrago|Regidrago, L50|25/100
+|turn|6
+|
+|t:|1798115382
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Regidrago|Earth Power|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p2a: Gholdengo|Trick|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|
+|-heal|p2a: Gholdengo|111/183|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798115385
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Regidrago|Earth Power|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|5/183
+|move|p2a: Gholdengo|Power Gem|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-heal|p2a: Gholdengo|16/183|[from] item: Leftovers
+|upkeep
+|
+|t:|1798115385
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|8
+|
+|t:|1798115387
+|move|p2b: Excadrill|Rock Slide|p1b: Golisopod|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|78/100
+|-damage|p1b: Golisopod|84/100
+|move|p2a: Gholdengo|Shadow Ball|p1b: Golisopod
+|-damage|p1b: Golisopod|48/100
+|cant|p1a: Farigiraf|flinch
+|move|p1b: Golisopod|Leech Life|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|-heal|p1b: Golisopod|88/100|[from] drain|[of] p2b: Excadrill
+|faint|p2b: Excadrill
+|
+|-heal|p2a: Gholdengo|27/183|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798115391
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Gholdengo|Trick|p1a: Farigiraf
+|-activate|p2a: Gholdengo|move: Trick|[of] p1a: Farigiraf
+|-item|p1a: Farigiraf|Leftovers|[from] move: Trick
+|-item|p2a: Gholdengo|Sitrus Berry|[from] move: Trick
+|-enditem|p2a: Gholdengo|Sitrus Berry|[eat]
+|-heal|p2a: Gholdengo|72/183|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Psychic|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|39/183
+|
+|-heal|p1a: Farigiraf|84/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798115393
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Gholdengo|Trick|p1a: Farigiraf
+|-activate|p2a: Gholdengo|move: Trick|[of] p1a: Farigiraf
+|-enditem|p1a: Farigiraf|Leftovers|[silent]|[from] move: Trick
+|-item|p2a: Gholdengo|Leftovers|[from] move: Trick
+|move|p1a: Farigiraf|Thunderbolt|p2a: Gholdengo
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|Opponent

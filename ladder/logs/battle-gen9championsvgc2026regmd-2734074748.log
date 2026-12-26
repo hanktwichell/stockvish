@@ -1,0 +1,157 @@
+|t:|1798164291
+|gametype|doubles
+|player|p1|Stockvishy|266|1739
+|player|p2|Opponent|1|1681
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798164300
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p1b: Torkoal|Torkoal, L50, M|177/177
+|switch|p2a: Annihilape|Annihilape, L50, F|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|1
+|
+|t:|1798164302
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Dragapult|Dragon Darts|p1a: Staraptor
+|-damage|p1a: Staraptor|143/189
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Torkoal
+|-damage|p1b: Torkoal|140/177
+|move|p1a: Staraptor|Brave Bird|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p1b: Torkoal|Eruption|p2b: Dragapult|[spread] p2b
+|-activate|p2a: Annihilape|move: Protect
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|50/100g
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798164304
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Dragapult|Dragon Darts|p1a: Staraptor
+|-damage|p1a: Staraptor|91/189
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Torkoal
+|-damage|p1b: Torkoal|104/177
+|move|p1a: Staraptor|Brave Bird|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p1b: Torkoal|Eruption|p2b: Dragapult|[spread] p2b
+|-activate|p2a: Annihilape|move: Protect
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|15/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798164307
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p2b: Dragapult|Dragon Darts|p1a: Staraptor
+|-damage|p1a: Staraptor|42/189
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Torkoal
+|-damage|p1b: Torkoal|68/177
+|move|p1a: Staraptor|Brave Bird|p2a: Politoed
+|-damage|p2a: Politoed|24/100
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|move|p1b: Torkoal|Earth Power|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798164309
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|4
+|
+|t:|1798164311
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Fake Out|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|96/100
+|move|p2b: Dragapult|Dragon Darts|p1a: Sneasler
+|-damage|p1a: Sneasler|86/155
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Torkoal
+|-damage|p1b: Torkoal|29/177
+|cant|p2a: Golisopod|flinch
+|move|p1b: Torkoal|Weather Ball|p2a: Golisopod
+|-damage|p2a: Golisopod|57/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798164313
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Dragapult|Dragon Darts|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|186/207
+|faint|p1a: Sneasler
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|89/207
+|-heal|p2a: Golisopod|84/100|[from] drain|[of] p1b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798164314
+|switch|p1a: Torkoal|Torkoal, L50, M|29/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|6
+|
+|t:|1798164316
+|move|p2b: Dragapult|Dragon Darts|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|68/207
+|faint|p1a: Torkoal
+|move|p1b: Kingambit|Iron Head|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|64/100
+|-damage|p1b: Kingambit|48/207|[from] item: Life Orb
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|-heal|p2a: Golisopod|78/100|[from] drain|[of] p1b: Kingambit
+|faint|p1b: Kingambit
+|
+|win|Opponent

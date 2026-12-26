@@ -1,0 +1,265 @@
+|t:|1798112001
+|gametype|doubles
+|player|p1|Opponent|1|1746
+|player|p2|StockvishTyranitar|170|1894
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798112009
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Raichu|Raichu, L50, M|167/167
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798112012
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2a: Milotic|Hypnosis|p1a: Pelipper
+|-status|p1a: Pelipper|slp|[from] move: Hypnosis
+|cant|p1a: Pelipper|slp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798112014
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p1b: Basculegion|Wave Crash|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Basculegion|72/100|[from] Recoil
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798112017
+|switch|p2b: Kingambit|Kingambit, L50, F|203/203
+|turn|3
+|
+|t:|1798112019
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Milotic|Hypnosis|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798112021
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|30/200
+|move|p2a: Milotic|Hypnosis|p1a: Archaludon
+|-status|p1a: Archaludon|slp|[from] move: Hypnosis
+|move|p1b: Golisopod|Leech Life|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|2
+|-damage|p2b: Ceruledge|147/182
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Milotic|42/200|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798112023
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|86/100
+|cant|p1a: Archaludon|slp
+|move|p2a: Milotic|Hypnosis|p1b: Golisopod
+|-status|p1b: Golisopod|slp|[from] move: Hypnosis
+|cant|p1b: Golisopod|slp
+|
+|-weather|none
+|-heal|p2a: Milotic|54/200|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798112026
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100 slp
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|-curestatus|p1a: Archaludon|slp|[msg]
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Ceruledge
+|-damage|p2b: Ceruledge|26/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|71/182|[from] item: Sitrus Berry
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p2b: Ceruledge|Bitter Blade|p1a: Archaludon
+|-damage|p1a: Archaludon|82/100
+|-heal|p2b: Ceruledge|88/182|[from] drain|[of] p1a: Archaludon
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|88/100|[from] item: Leftovers
+|-heal|p2a: Milotic|66/200|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798112028
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Milotic|Hypnosis|p1a: Archaludon
+|-status|p1a: Archaludon|slp|[from] move: Hypnosis
+|cant|p1b: Pelipper|slp
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|94/100 slp|[from] item: Leftovers
+|-heal|p2b: Milotic|78/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798112029
+|switch|p2a: Kingambit|Kingambit, L50, F|203/203
+|turn|8
+|
+|t:|1798112031
+|cant|p1a: Archaludon|slp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|-curestatus|p1b: Pelipper|slp|[msg]
+|move|p1b: Pelipper|Muddy Water|p2b: Milotic|[spread] p2a,p2b
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Kingambit|131/203
+|-damage|p2b: Milotic|53/200
+|-unboost|p2b: Milotic|accuracy|1
+|-ability|p2b: Milotic|Competitive|boost
+|-boost|p2b: Milotic|spa|2
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|39/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|100/100 slp|[from] item: Leftovers
+|-heal|p2b: Milotic|65/200|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798112033
+|move|p2a: Kingambit|Sucker Punch|p1a: Archaludon
+|-damage|p1a: Archaludon|79/100 slp
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|cant|p1a: Archaludon|slp
+|move|p2b: Milotic|Muddy Water|p1b: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-resisted|p1b: Pelipper|1
+|-damage|p1a: Archaludon|42/100 slp
+|-damage|p1b: Pelipper|6/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Pelipper|Hurricane|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|95/203
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|48/100 slp|[from] item: Leftovers
+|-heal|p2b: Milotic|77/200|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798112036
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|-curestatus|p1a: Archaludon|slp|[msg]
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-damage|p1a: Archaludon|31/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|-weather|none
+|-heal|p1a: Archaludon|37/100|[from] item: Leftovers
+|-heal|p2b: Milotic|89/200|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798112038
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Milotic|Muddy Water|p1a: Archaludon|[spread] p1b
+|-activate|p1a: Archaludon|move: Protect
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-heal|p1a: Archaludon|43/100|[from] item: Leftovers
+|-heal|p2b: Milotic|101/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798112038
+|switch|p1b: Golisopod|Golisopod-Mega, L50, F|86/100 slp
+|turn|12
+|
+|t:|1798112040
+|move|p2a: Kingambit|Sucker Punch|p1a: Archaludon
+|-damage|p1a: Archaludon|32/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|-curestatus|p1b: Golisopod|slp|[msg]
+|move|p1b: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1b: Golisopod|100/100|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|
+|win|Opponent

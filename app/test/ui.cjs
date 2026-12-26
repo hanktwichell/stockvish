@@ -11,7 +11,7 @@ let chromium;
 try { ({ chromium } = require('playwright')); } catch { console.log('UI test skipped: Playwright is not installed.'); process.exit(0); }
 
 const fixture = f => fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8');
-const { base, SITE, start, ready } = require('./serve.cjs');
+const { base, SITE, start, ready, think } = require('./serve.cjs');
 
 (async () => {
   const server = start();
@@ -29,6 +29,7 @@ const { base, SITE, start, ready } = require('./serve.cjs');
     await page.waitForFunction(() => document.querySelectorAll('#format option').length > 0, null, { timeout: 60000 });
     await page.selectOption('#format', 'gen9championsvgc2026regmc');
     await page.selectOption('#quality', 'fast');
+    await think(page, 1.5);
 
     // 1. Open sheets: teams → preview → board → damage panel → effects → best move.
     await page.click('text=Battle Assistant');
@@ -81,7 +82,7 @@ const { base, SITE, start, ready } = require('./serve.cjs');
     await page.waitForFunction(() => { const y = document.querySelector('#move-results').getBoundingClientRect().top, bar = document.querySelector('.topbar').getBoundingClientRect().bottom; return y >= bar && y < bar + 60; }, null, { timeout: 5000 });
     const rec = (await page.locator('#move-results .recommend').innerText()).split('\n');
     const mine = rec.find(l => l.startsWith(who.split('-')[0]));
-    const engineName = async () => /Dragonite/.test(await page.locator('#move-results h2').first().innerText()) ? 'Rust' : 'TS';
+    const engineName = async () => /Dragonite|Salamence/.exec(await page.locator('#move-results h2 .tag').first().innerText().catch(() => ''))?.[0] || 'built-in';
     console.log(`  open sheets [${await engineName()}]: ${rec.join(' / ')} (${who} Encored into ${encored})`);
     assert.ok(mine && (mine.includes(encored) || mine.includes('switch')), `Encore restricts ${who}: ${mine}`);
 
@@ -290,7 +291,7 @@ const { base, SITE, start, ready } = require('./serve.cjs');
 
     // 5. Two engines (web build): Rust answers Best move by default, Stockvish's TS search on request.
     if (await page.locator('#engine-field:not(.hidden)').count()) {
-      assert.equal(await page.locator('#engine').inputValue(), 'rust', 'Rust is the default engine');
+      assert.equal(await page.locator('#engine').inputValue(), 'rust', 'Dragonite is the default engine');
       await page.click('text=Battle Assistant');
       await page.click('#best-move');
       await page.waitForSelector('#move-results h2 .tag:has-text("Dragonite")', { timeout: 120000 });
@@ -336,7 +337,7 @@ const { base, SITE, start, ready } = require('./serve.cjs');
     if (await page.locator('#compare-engines:not(.hidden)').count()) {
       await page.click('#compare-engines');
       await page.waitForSelector('#move-results h2:has-text("Engines compared")', { timeout: 240000 });
-      assert.equal(await page.locator('#move-results .result-grid table').count(), 2, 'both engines listed');
+      assert.equal(await page.locator('#move-results .result-grid table').count(), 3, 'all three engines listed');
       console.log(`  compare engines: ${(await page.locator('#move-results .recommend').innerText()).trim()}`);
     }
 
@@ -398,6 +399,8 @@ const { base, SITE, start, ready } = require('./serve.cjs');
     await page.click('#preview-results [data-lead-best]');
     await page.click('#best-move');
     await page.waitForSelector('#move-results .recommend', { timeout: 240000 });
+    // The first answer is from one guess; the others join it as they come in.
+    await page.waitForFunction(() => { const s = document.querySelector('#move-results .thinking [role=status]'); return !s || s.textContent; }, null, { timeout: 60000 });
     const how = await page.locator('#move-results').innerText();
     if (/Dragonite/.test(await page.locator('#move-results h2').first().innerText())) assert.match(how, /average over 4 guesses/, 'the engine answers several guesses');
     else assert.match(how, /guessed from [\d,.]+ teams/, 'the search says so too');

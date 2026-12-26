@@ -1,0 +1,289 @@
+|t:|1798147653
+|gametype|doubles
+|player|p1|Opponent|169|1887
+|player|p2|StockvishTyranitar|170|2023
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798147682
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Dragonite|Dragonite, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|151/151
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|1
+|
+|t:|1798147697
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|29/100
+|-status|p1a: Dondozo|par
+|move|p1b: Dragonite|Heat Wave|p2a: Raichu|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-damage|p2a: Raichu|100/151
+|move|p1a: Dondozo|Earthquake|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-immune|p1b: Dragonite
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798147700
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|2
+|
+|t:|1798147714
+|switch|p1b: Tatsugiri|Tatsugiri-Stretchy, L50, M|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2a: Ninetales|Blizzard|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|20/100y par
+|move|p2b: Ceruledge|Bitter Blade|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|12/100 par
+|cant|p1a: Dondozo|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798147731
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Dondozo|Order Up|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798147746
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Ninetales|Encore|p1a: Dondozo
+|-start|p1a: Dondozo|Encore
+|move|p1a: Dondozo|Order Up|p2a: Ninetales
+|-immune|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798147760
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|move|p2b: Kingambit|Iron Head|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|5/100 par
+|cant|p1a: Dondozo|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798147775
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|178/178
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Dondozo|Order Up|p2b: Ninetales
+|-immune|p2b: Ninetales
+|
+|-weather|none
+|-end|p1a: Dondozo|Encore
+|upkeep
+|turn|7
+|
+|t:|1798147790
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p2b: Ninetales|Encore|p1a: Dondozo
+|-start|p1a: Dondozo|Encore
+|move|p1a: Dondozo|Order Up|p2a: Ceruledge
+|-damage|p2a: Ceruledge|73/182
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|118/182|[from] item: Sitrus Berry
+|-boost|p1a: Dondozo|spe|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798147805
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Ninetales|Encore||[still]
+|-fail|p2a: Ninetales
+|move|p1a: Dondozo|Order Up|p2a: Ninetales
+|-immune|p2a: Ninetales
+|
+|upkeep
+|turn|9
+|
+|t:|1798147820
+|move|p2b: Ceruledge|Ally Switch||[still]
+|-fail|p2b: Ceruledge
+|move|p2a: Ninetales|Encore||[still]
+|-fail|p2a: Ninetales
+|move|p1a: Dondozo|Order Up|p2b: Ceruledge
+|-damage|p2b: Ceruledge|8/182
+|-boost|p1a: Dondozo|spe|1
+|
+|-end|p1a: Dondozo|Encore
+|upkeep
+|turn|10
+|
+|t:|1798147835
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Ninetales|Encore|p1a: Dondozo
+|-start|p1a: Dondozo|Encore
+|move|p1a: Dondozo|Order Up|p2a: Ninetales
+|-immune|p2a: Ninetales
+|
+|upkeep
+|turn|11
+|
+|t:|1798147849
+|move|p2b: Ceruledge|Protect||[still]
+|-fail|p2b: Ceruledge
+|move|p2a: Ninetales|Encore||[still]
+|-fail|p2a: Ninetales
+|move|p1a: Dondozo|Order Up|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|-boost|p1a: Dondozo|spe|1
+|
+|upkeep
+|
+|t:|1798147849
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|12
+|
+|t:|1798147861
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Ninetales|Encore||[still]
+|-fail|p2a: Ninetales
+|move|p1a: Dondozo|Order Up|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-end|p1a: Dondozo|Encore
+|upkeep
+|turn|13
+|
+|t:|1798147873
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Ninetales|Encore|p1a: Dondozo
+|-start|p1a: Dondozo|Encore
+|move|p1a: Dondozo|Order Up|p2a: Ninetales
+|-immune|p2a: Ninetales
+|
+|upkeep
+|turn|14
+|
+|t:|1798147885
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Dondozo|Order Up|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|15
+|
+|t:|1798147898
+|move|p2a: Ninetales|Protect||[still]
+|-fail|p2a: Ninetales
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Dondozo|Order Up|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-end|p1a: Dondozo|Encore
+|upkeep
+|turn|16
+|
+|t:|1798147910
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Dondozo|Wave Crash|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1798147922
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Dondozo|Wave Crash|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|upkeep
+|turn|18
+|
+|t:|1798147934
+|move|p2a: Ninetales|Protect||[still]
+|-fail|p2a: Ninetales
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Dondozo|Wave Crash|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1a: Dondozo|0 fnt|[from] Recoil
+|faint|p1a: Dondozo
+|
+|upkeep
+|
+|t:|1798147941
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|19
+|
+|t:|1798147948
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|win|Opponent

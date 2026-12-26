@@ -5,6 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
+const os = require('os');
 const {runMatch, runBattle} = require('../battle');
 const {randomChoice, hiddenRejection} = require('../lib/choices');
 const {makePlayer} = require('../players');
@@ -146,20 +147,26 @@ test('the memory of earlier games reaches the engine with open and closed sheets
 });
 
 test('engine faults fall back to the heuristic and the engine is restarted', async () => {
+  // each is counted as what it is, with and without ENGINE_DUMP
+  const dump = fs.mkdtempSync(path.join(os.tmpdir(), 'dump-'));
   const cases = [
-    ['crash', st => st.crashes > 0 && st.restarts > 0],
-    ['hang', st => st.timeouts > 0 && st.restarts > 0],
+    ['crash', st => st.crashes > 0 && st.timeouts === 0 && st.restarts > 0],
+    ['hang', st => st.timeouts > 0 && st.crashes === 0 && st.restarts > 0],
+    ['crash', st => st.crashes > 0 && st.timeouts === 0 && fs.readdirSync(dump).length > 0, dump],
     ['illegal', st => st.illegal > 0],
     ['garbage', st => st.illegal > 0],
     ['slow', st => st.timeouts > 0],
   ];
-  for (const [fault, ok] of cases) {
+  for (const [fault, ok, dir] of cases) {
+    if (dir) process.env.ENGINE_DUMP = dir; else delete process.env.ENGINE_DUMP;
     const s = await match(`stub:50:slack=400:fault=${fault}@4`, 'random', 2, 'fault-' + fault);
     const st = s.statsA;
     assert.strictEqual(s.games, 2, fault);
     assert.strictEqual(s.errors, s.trapped || 0, `${fault}: Showdown rejected a choice (other than a hidden trap)`);
     assert.ok(st.fallbacks > 0 && st.engine > 0 && ok(st), `${fault}: ${JSON.stringify(st)}`);
   }
+  delete process.env.ENGINE_DUMP;
+  fs.rmSync(dump, {recursive: true});
 });
 
 test('a move Imprison seals is asked of the engine again, not left to the fallback', async () => {

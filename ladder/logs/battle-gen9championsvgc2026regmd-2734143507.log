@@ -1,0 +1,255 @@
+|t:|1798178504
+|gametype|doubles
+|player|p1|Opponent|1|1735
+|player|p2|StockvishSalamence|1|1775
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798178512
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798178515
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Annihilape|Rage Fist|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798178518
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Golisopod
+|-damage|p1a: Golisopod|87/100
+|move|p2b: Annihilape|Rage Fist|p1a: Golisopod
+|-damage|p1a: Golisopod|68/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Golisopod|74/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798178521
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|move|p1a: Golisopod|Leech Life|p2a: Salamence
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|127/172
+|-heal|p1a: Golisopod|86/100|[from] drain|[of] p2a: Salamence
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Golisopod|92/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798178524
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p1b: Archaludon|Dragon Pulse|p2a: Rillaboom
+|-damage|p2a: Rillaboom|117/204
+|move|p1a: Golisopod|Leech Life|p2b: Annihilape
+|-resisted|p2b: Annihilape|2
+|-damage|p2b: Annihilape|165/187
+|-heal|p1a: Golisopod|98/100|[from] drain|[of] p2b: Annihilape
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Golisopod|100/100|[from] Grassy Terrain
+|-heal|p2b: Annihilape|176/187|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|129/204|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798178528
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|move|p2b: Annihilape|Drain Punch|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|13/100
+|-heal|p2b: Annihilape|187/187|[from] drain|[of] p1b: Archaludon
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-enditem|p1b: Archaludon|Sitrus Berry|[eat]
+|-heal|p1b: Archaludon|38/100|[from] item: Sitrus Berry
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Annihilape
+|-damage|p2b: Annihilape|67/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|113/187|[from] item: Sitrus Berry
+|move|p2a: Rillaboom|Wood Hammer|p1b: Archaludon
+|-resisted|p1b: Archaludon|2
+|-damage|p1b: Archaludon|27/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Rillaboom|122/204|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Annihilape|124/187|[from] Grassy Terrain
+|-heal|p1b: Archaludon|33/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|134/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798178531
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Rillaboom|High Horsepower|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798178534
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Annihilape|Protect||[still]
+|-fail|p2b: Annihilape
+|move|p1a: Pelipper|Hurricane|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|move|p1b: Archaludon|Dragon Pulse|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|136/207
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798178534
+|switch|p2b: Rillaboom|Rillaboom, L50, F|134/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|8
+|
+|t:|1798178537
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Pelipper
+|-damage|p1a: Pelipper|80/100
+|cant|p1a: Pelipper|flinch
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|none
+|-heal|p1b: Archaludon|39/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|146/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|148/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798178539
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Archaludon
+|-damage|p1b: Archaludon|19/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Kingambit|128/207|[from] item: Life Orb
+|move|p1b: Archaludon|Aura Sphere|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Rillaboom|High Horsepower|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|1/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-heal|p1b: Archaludon|6/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|158/204|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798178539
+|switch|p2a: Salamence|Salamence, L50, F|127/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|turn|10
+|
+|t:|1798178542
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1b: Archaludon|[spread] p1a,p1b
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Golisopod|69/100
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p2b: Rillaboom|High Horsepower|p1a: Golisopod
+|-damage|p1a: Golisopod|47/100
+|move|p1a: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|-heal|p1a: Golisopod|91/100|[from] drain|[of] p2b: Rillaboom
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Golisopod|97/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798178543
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|turn|11
+|
+|t:|1798178545
+|switch|p1a: Pelipper|Pelipper, L50, F|80/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p1b: Basculegion|Ice Beam|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|Opponent

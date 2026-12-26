@@ -3,7 +3,31 @@
 A third engine beside Dragonite and Tyranitar. Its network, training, search, team preview and opponent model are its own; the
 simulator, the reading of Showdown's state and the harness are `engine/`'s.
 
-Results: the final match is still being played (see the end of `docs/LOG.md`).
+## Results
+In real Showdown: closed sheets, 2 s a move, 8 s of preview, 600 paired games against each on 79 teams it was never trained or tuned
+on, not prepared for the opponent. Intervals are 95%, over pairs.
+
+| Opponent | v1.0 won-lost | Score | Interval | v1.2 won-lost | Score | Interval |
+|---|---|---|---|---|---|---|
+| Dragonite v1.5 | 393-207 | **65.5%** | 61.9-69.1 | | | |
+| Dragonite v1.6 | 370-230 | **61.7%** | 57.9-65.4 | | | |
+| Dragonite v1.7 | 329-271 | **54.8%** | 51.1-58.5 | 359-241 | **59.8%** | 56.4-63.3 |
+| Tyranitar v1.2 | 361-239 | **60.2%** | 56.8-63.5 | | | |
+| Tyranitar v1.3 | 366-234 | **61.0%** | 57.5-64.5 | | | |
+| Tyranitar v1.6 | 324-276 | **54.0%** | 50.2-57.8 | 360-240 | **60.0%** | 56.4-63.6 |
+
+It beat all it played, but **the target isn't met**: 65% against each of Dragonite v1.5 and v1.6 and Tyranitar v1.2 and v1.3, with the
+interval above 60%, over 2,000 games. Only Dragonite v1.5 reaches 65%, and over 600 games; v1.2 hasn't played those four. Preparing for
+the opponent didn't help v1.0 (736 of 1,200 against 738 of the same games without). Dragonite v1.7 and Tyranitar v1.6 played their
+ladder settings, with their memory of earlier games.
+
+**v1.2** remembers its opponents too: sets, leads and picks, first turns, and how its own plans did. It also mends the harness's guesses of
+hidden sets, shares what a preview search teaches between similar plans, and corrects more damage estimates. On the same 1,200 games it
+won 719 and v1.1 660: +4.9 [+1.3, +8.5] points. v1.1 played those without memory; on the development games memory made about half of the gain, so
+expect less of it against someone met for the first time. Where the same two teams met 60 times, v1.2 won 153 of 240 games and v1.1 112.
+
+**v1.1** corrected how long sleep lasts and four damage estimates: 331-269 against Dragonite v1.7 and 329-271 against Tyranitar v1.6,
+660 of the 1,200 against v1.0's 653, no gain that shows.
 
 ## How it plays
 - **What it sees** (`src/facts.rs`, `src/enc.rs`): up to eight Pokémon, with what each can do to each worked out beforehand: damage,
@@ -15,15 +39,21 @@ Results: the final match is still being played (see the end of `docs/LOG.md`).
   regret matching. The tree grows where the current strategies go, with a share for the alternatives. The opponent's hidden sets and
   back Pokémon are several worlds: one strategy of ours across all of them, one of theirs in each.
 - **Team preview** (`src/preview.rs`): the 90 x 90 game on the network's win chance after the leads come in, then the likeliest pairs
-  again by search until the time is up. What it makes of their options is kept, to guess who they have in the back.
+  again by search until the time is up; with `learn=1`, what a search changes also moves the plans like it. What it makes of their
+  options is kept, to guess who they have in the back.
+- **Earlier games** (`src/past.rs`): what this opponent led and brought before counts beside the game's own answer, more with every game
+  and never more than three quarters; plans of ours that did well or badly against them gain or lose a little; on turn 1 it leans
+  toward what they opened with. It also reweighs the guessed sets until they agree with how common each item and move is.
 - **Opponent model** (off): how likely the opponent plays like a person, like an engine that expects people, or like our own policy,
   from what it does (`people=NET` turns it on). A network fitted to one opponent goes in the same place.
 
 ## Running it
 Build with the machine's own instructions, or it is several times slower: `RUSTFLAGS="-C target-cpu=native" cargo build --release`.
 `target/release/salamence-engine` speaks the command protocol of `engine/docs/ARCHITECTURE.md`, so the harness plays it with
-`eng:2000:cts:pv=8000:ad:tp=TEAMS:path=.../salamence-engine`. `$SAL_NET`: another network than `nets/salamence.bin`; `$SAL_SET`:
+`eng:2000:cts:pv=8000:ad:mem=FILE:mw=0.9/4:own:op:bk:tp=TEAMS:path=.../salamence-engine` and `SAL_SET=floor=1:pfloor=1:learn=1`. `$SAL_NET`: another network than `nets/salamence.bin`; `$SAL_SET`:
 settings as `key=value:key=value` (`src/player.rs`; also `worlds=`, `pworlds=`). It uses one core.
+`mem=FILE:mw=0.9/4:own:op:bk` is the memory of opponents, one file for all of them, kept by the harness; `past=0` and `mend=0` in `$SAL_SET`
+turn off the engine's use of it and the mending of guesses. On the ladder the file holds names: never in the repository.
 
 ## Training it (`train/`)
 1. `bin/human` turns games between people into records; `train.py` fits the first network on them.
@@ -37,6 +67,7 @@ Dragonite and Tyranitar never play in training: they are the test.
   `same`: both games start from the same random fours. `panel/`: the same with Tyranitar as a player.
 - `match/sal.sh`: matches in Showdown under ladder conditions against either version of each engine. `match/score.py`: the score, with
   its interval over pairs.
+- `match/compare.py A B`: two results on the same games, pair by pair.
 - `bin/regret`: what settings give away against a long search. `bin/types`: how well the opponent types say what someone chose.
 - `train/check.py` with `bin/netcheck`: this program's numbers against PyTorch's. `bin/dmgcheck`: damage estimates against the simulator.
 - `teams/dev.txt`: 100 tournament teams to develop on. `teams/final.txt`: 79 more, kept for the final match.

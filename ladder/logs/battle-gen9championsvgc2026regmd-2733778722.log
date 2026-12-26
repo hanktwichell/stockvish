@@ -1,0 +1,176 @@
+|t:|1798112958
+|gametype|doubles
+|player|p1|Opponent|170|1657
+|player|p2|Stockvishy|266|1776
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798112977
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798113001
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Excadrill|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|53/100
+|move|p1a: Rillaboom|High Horsepower|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p1b: Whimsicott|94/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|47/100|[from] Sandstorm
+|-heal|p2b: Excadrill|12/187|[from] Grassy Terrain
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1b: Whimsicott|100/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|53/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798113020
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Rillaboom|Grassy Glide|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|167/207
+|move|p2a: Sneasler|Dire Claw|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|-status|p1b: Whimsicott|par
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p1a: Rillaboom|47/100|[from] Sandstorm
+|-damage|p1b: Whimsicott|0 fnt|[from] Sandstorm
+|-damage|p2b: Rillaboom|155/207|[from] Sandstorm
+|faint|p1b: Whimsicott
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|53/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|167/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798113021
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1798113031
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|75/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|-damage|p1a: Basculegion|69/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|155/207|[from] Sandstorm
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1a: Basculegion|75/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|167/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798113037
+|detailschange|p1b: Heatran|Heatran-Mega, L50, F
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p1a: Basculegion|Aqua Jet|p2a: Sneasler
+|-damage|p2a: Sneasler|109/187
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Heatran
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|98/187|[from] Sandstorm
+|-damage|p2b: Rillaboom|155/207|[from] Sandstorm
+|-heal|p2a: Sneasler|109/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|167/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798113037
+|switch|p1a: Rillaboom|Rillaboom, L50, M|53/100
+|turn|5
+|
+|t:|1798113040
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Rillaboom|Grassy Glide|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|none
+|-heal|p2a: Sneasler|120/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|59/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|179/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798113042
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1a: Rillaboom|High Horsepower|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|51/177
+|move|p2b: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|29/100
+|-damage|p2b: Rillaboom|159/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|23/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|147/207|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1798113044
+|switch|p2b: Sneasler|Sneasler, L50, F|120/187
+|move|p2a: Tyranitar|Rock Slide|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

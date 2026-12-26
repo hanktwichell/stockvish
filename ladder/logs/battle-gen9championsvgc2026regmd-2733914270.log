@@ -1,0 +1,178 @@
+|t:|1798136669
+|gametype|doubles
+|player|p1|Opponent|169|1782
+|player|p2|Stockvishy|266|1712
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798136677
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798136680
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Indeedee|Psychic|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798136683
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Rock Tomb|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|73/100
+|-unboost|p1b: Salamence|spe|1
+|move|p1a: Basculegion|Wave Crash|p2b: Indeedee
+|-damage|p2b: Indeedee|33/177
+|-damage|p1a: Basculegion|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1a: Basculegion|59/100|[from] Recoil
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|3
+|
+|t:|1798136685
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Indeedee|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798136688
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Dire Claw|p1b: Salamence
+|-damage|p1b: Salamence|45/100
+|-status|p1b: Salamence|par
+|move|p1a: Basculegion|Wave Crash|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Basculegion|43/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-enditem|p1a: Basculegion|Sitrus Berry|[eat]
+|-heal|p1a: Basculegion|68/100|[from] item: Sitrus Berry
+|faint|p2b: Indeedee
+|-damage|p1a: Basculegion|62/100|[from] Recoil
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798136690
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|5
+|
+|t:|1798136693
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|175/277
+|move|p2b: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Sneasler|22/100
+|faint|p1a: Basculegion
+|-damage|p2b: Regidrago|148/277|[from] item: Life Orb
+|
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798136693
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|6
+|
+|t:|1798136696
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p2a: Metagross|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Heatran|Heat Wave|p2b: Regidrago|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|23/155
+|
+|upkeep
+|
+|t:|1798136697
+|switch|p1b: Salamence|Salamence-Mega, L50, M|45/100 par
+|turn|7
+|
+|t:|1798136699
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Metagross|Stomping Tantrum|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-enditem|p1a: Heatran|Shuca Berry|[eat]
+|-enditem|p1a: Heatran|Shuca Berry|[weaken]
+|-damage|p1a: Heatran|20/100y
+|move|p2b: Regidrago|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Regidrago|121/277|[from] item: Life Orb
+|
+|upkeep
+|turn|8
+|
+|t:|1798136701
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|-damage|p2b: Regidrago|94/277|[from] item: Life Orb
+|
+|win|Stockvishy

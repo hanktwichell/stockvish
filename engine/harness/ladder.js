@@ -28,6 +28,7 @@ const fs = require('fs');
 const path = require('path');
 const WebSocket = require('ws');
 const {Teams, FORMAT, toID} = require('./lib/sd');
+const {isRandom} = require('./random_sets');
 const {randomChoice, jointChoices} = require('./lib/choices');
 const {rng, hashSeed, wilson} = require('./lib/stats');
 
@@ -285,6 +286,9 @@ class LadderClient {
     try { fs.writeFileSync(f, String(process.pid), {flag: 'wx'}); return true; } catch { try { return fs.readFileSync(f, 'utf8') === String(process.pid); } catch { return false; } }
   }
 
+  /** Our team for /utm; the random formats deal one, and take none (as Showdown's own client sends it). */
+  packedTeam() { return isRandom(this.opts.format) ? 'null' : Teams.pack(this.opts.team); }
+
   /** Starts the next game: a ladder search or a challenge; in accept mode waits for a challenge. */
   next() {
     if (this.closed) return;
@@ -330,7 +334,7 @@ class LadderClient {
         this.searchSpec = this.searchTeam.spec || null;
         this.opts.team = this.searchTeam.sets;
       }
-      this.send(`|/utm ${Teams.pack(this.opts.team)}`);
+      this.send(`|/utm ${this.packedTeam()}`);
       this.send(`|/search ${format}`);
       this.searching = true;
       this.searchAt = Date.now();
@@ -347,7 +351,7 @@ class LadderClient {
       clearInterval(this.searchWatch);
       this.searchWatch = setInterval(() => {
         if (!this.searching) { clearInterval(this.searchWatch); return; }
-        if (!this.yielding && !this.open) { this.send(`|/utm ${Teams.pack(this.opts.team)}`); this.send(`|/search ${format}`); }
+        if (!this.yielding && !this.open) { this.send(`|/utm ${this.packedTeam()}`); this.send(`|/search ${format}`); }
       }, 60000);
       this.log(`searching for a ${format} ${this.bestOf ? 'match' : 'game'} (${played + busy + 1}/${this.opts.games}, ${busy} in progress)`);
     } else if (mode === 'challenge') {
@@ -359,7 +363,7 @@ class LadderClient {
         return;
       }
       this.lastChallenge = Date.now();
-      this.send(`|/utm ${Teams.pack(this.opts.team)}`);
+      this.send(`|/utm ${this.packedTeam()}`);
       this.send(`|/challenge ${this.opts.opponent}, ${format}`);
       this.log(`challenged ${this.opts.opponent} (${this.results.length + 1}/${this.opts.games})`);
     } else {
@@ -375,7 +379,7 @@ class LadderClient {
       return;
     }
     if (this.games.size) return;
-    this.send(`|/utm ${Teams.pack(this.opts.team)}`);
+    this.send(`|/utm ${this.packedTeam()}`);
     this.send(`|/accept ${from}`);
     this.log(`accepted a challenge from ${from}`);
   }
@@ -562,6 +566,8 @@ class LadderClient {
       } else if (cmd === 'turn') {
         g.turn = +parts[2];
         g.turnLines++;
+        // (without a team preview the first turn tells the order)
+        if (!g.order) g.order = g.pending ? 'request-first' : 'log-first';
       } else if (cmd === 'teampreview') {
         g.sawPreview = true;
         // Showdown's servers send a request before the log lines it belongs to; a local BattleStream after them
@@ -635,6 +641,8 @@ class LadderClient {
       return;
     }
     if (!/^\[(Invalid|Unavailable) choice\]/.test(msg)) return;
+    // the server already has our answer to this request (sent just before the connection dropped): nothing to do until the next one
+    if (/nothing to choose|too late to make a different move/i.test(msg)) { g.errors.push(msg); clearTimeout(g.timers.retry); return; }
     g.error = msg;
     g.attempts++;
     g.errors.push(msg);
@@ -825,7 +833,7 @@ function parseArgs(argv) {
   return a;
 }
 
-const USAGE = `usage: node harness/ladder.js --player SPEC --team FILE [--team-index N]
+const USAGE = `usage: node harness/ladder.js --player SPEC --team FILE [--team-index N]   (no --team in the random formats)
          (--search | --challenge USER | --accept [USER]) [--games N] [--server URL | --main] [--format ID]
          [--ots accept|reject|ignore] [--ots-wait SEC] [--logs DIR] [--settle MS] [--timer] [--name NAME] [--live] [-v]
   credentials: SHOWDOWN_USER, SHOWDOWN_PASS (environment only)
@@ -836,7 +844,7 @@ async function main() {
   let a;
   try { a = parseArgs(process.argv.slice(2));
     if (a.combosFile) { a.combos = JSON.parse(fs.readFileSync(a.combosFile, 'utf8')); a.team ||= a.combos[0].file; a.pilots = a.combos.map(c => ({name: c.arm, spec: c.spec, weight: 1})); } } catch (e) { console.error(e.message + '\n' + USAGE); process.exit(2); }
-  if (a.help || (!a.player && !a.pilots) || !a.team || !a.mode) { console.error(USAGE); process.exit(a.help ? 0 : 2); }
+  if (a.help || (!a.player && !a.pilots) || !a.team && !isRandom(a.format) || !a.mode) { console.error(USAGE); process.exit(a.help ? 0 : 2); }
   const guard = liveGuard(a.server, a);
   if (guard) { console.error(guard); process.exit(3); }
   const name = process.env.SHOWDOWN_USER || a.name;
@@ -846,15 +854,16 @@ async function main() {
     console.error('use SHOWDOWN_USER / SHOWDOWN_PASS for a non-local server'); process.exit(2);
   }
   const {loadTeams, validate} = require('./lib/teams');
-  const teams = loadTeams(path.resolve(a.team));
-  const t = teams[a.teamIndex];
+  // the random formats deal the teams: none of ours to load, check or rotate
+  const teams = isRandom(a.format) ? [{name: 'random', sets: []}] : loadTeams(path.resolve(a.team));
+  const t = teams[isRandom(a.format) ? 0 : a.teamIndex];
   if (!t) { console.error(`no team ${a.teamIndex} in ${a.team} (${teams.length} teams)`); process.exit(2); }
-  const problems = validate(t.sets);
+  const problems = isRandom(a.format) ? [] : validate(t.sets);
   if (problems.length) { console.error(`team ${t.name} is not legal:\n  ${problems.join('\n  ')}`); process.exit(2); }
   if (a.combos) a.combos = a.combos.map(c => { const x = loadTeams(path.resolve(c.file))[0], p = validate(x.sets); if (p.length) { console.error(`team ${x.name} is not legal: ${p.join('; ')}`); process.exit(2); }
     return {...x, arm: c.arm, spec: c.spec, left: c.left}; });
   let rotate = null;
-  if (a.teamRotate) {
+  if (a.teamRotate && !isRandom(a.format)) {
     rotate = teams.filter(x => { const p = validate(x.sets); if (p.length) console.error(`skipping ${x.name}: ${p.join('; ')}`); return !p.length; });
     console.log(`rotating ${rotate.length} teams: ${rotate.map(x => x.name).join(', ')}`);
   }

@@ -1,0 +1,166 @@
+|t:|1798129913
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1811
+|player|p2|Opponent|102|1678
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Latios, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798129920
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798129923
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Raichu|Fake Out|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Froslass|Blizzard|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Raichu|61/137
+|-damage|p1b: Arcanine|133/172
+|move|p1b: Arcanine|Flare Blitz|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798129923
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798129927
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Sneasler|Close Combat|p1b: Gholdengo
+|-immune|p1b: Gholdengo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798129928
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798129931
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|133/172
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Kingambit
+|move|p2a: Sneasler|Dire Claw|p1a: Staraptor
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|29/162
+|-status|p1a: Staraptor|psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Staraptor|9/162 psn|[from] psn
+|upkeep
+|
+|t:|1798129931
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798129934
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|131/164
+|move|p2a: Sneasler|Close Combat|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Arcanine|143/172|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|141/164|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798129938
+|switch|p1b: Staraptor|Staraptor-Mega, L50, F|9/162 psn
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Staraptor
+|move|p2b: Rillaboom|High Horsepower|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|-weather|none
+|-heal|p1a: Gholdengo|151/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798129939
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|143/172
+|turn|6
+|
+|t:|1798129941
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Gholdengo|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Gholdengo|135/164|[from] item: Life Orb
+|move|p2b: Rillaboom|High Horsepower|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|25/164
+|
+|-heal|p1b: Arcanine|153/172|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|35/164|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798129943
+|move|p1b: Arcanine|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|StockvishSalamence

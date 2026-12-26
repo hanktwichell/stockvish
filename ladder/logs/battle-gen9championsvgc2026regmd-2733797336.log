@@ -1,0 +1,126 @@
+|t:|1798117113
+|gametype|doubles
+|player|p1|Opponent|1|1736
+|player|p2|Stockvishy|266|1847
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798117120
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Talonflame|Talonflame, L50, M|100/100
+|switch|p1b: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-ability|p1b: Gardevoir|Grassy Surge|Trace|[from] ability: Trace|[of] p2b: Rillaboom
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Gardevoir
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798117126
+|detailschange|p1b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1b: Gardevoir|Gardevoir|Gardevoirite
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Gardevoir|Protect|p1b: Gardevoir
+|-singleturn|p1b: Gardevoir|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Talonflame
+|-damage|p1a: Talonflame|78/100
+|cant|p1a: Talonflame|flinch
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Talonflame|72/100|[from] Sandstorm
+|-damage|p1b: Gardevoir|93/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p1b: Gardevoir|100/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798117129
+|move|p2b: Rillaboom|Grassy Glide|p1b: Gardevoir
+|-damage|p1b: Gardevoir|33/100
+|move|p2a: Tyranitar|Rock Slide|p1b: Gardevoir|[spread] p1a,p1b
+|-supereffective|p1a: Talonflame|2
+|-damage|p1a: Talonflame|0 fnt
+|-damage|p1b: Gardevoir|0 fnt
+|faint|p1a: Talonflame
+|faint|p1b: Gardevoir
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798117132
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798117135
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|move|p2a: Tyranitar|Rock Slide|p1b: Regidrago|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-damage|p1b: Regidrago|93/100|[from] Sandstorm
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|-heal|p1b: Regidrago|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798117138
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Tyranitar|Knock Off|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-damage|p1b: Regidrago|93/100|[from] Sandstorm
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|-heal|p1b: Regidrago|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798117140
+|move|p2b: Rillaboom|Grassy Glide|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|78/100
+|move|p2a: Tyranitar|Knock Off|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-enditem|p1b: Regidrago|Dragon Fang|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1b: Regidrago
+|
+|win|Stockvishy

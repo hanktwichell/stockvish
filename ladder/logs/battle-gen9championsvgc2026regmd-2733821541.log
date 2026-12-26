@@ -1,0 +1,179 @@
+|t:|1798121706
+|gametype|doubles
+|player|p1|Opponent|101|1366
+|player|p2|StockvishSalamence|1|1523
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Aerodactyl, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798121718
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Aerodactyl|Aerodactyl, L50, F|100/100
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p1a: Aerodactyl|Unnerve
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Aerodactyl|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798121720
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Rillaboom|Fake Out|p1a: Aerodactyl
+|-resisted|p1a: Aerodactyl|1
+|-damage|p1a: Aerodactyl|87/100
+|cant|p1a: Aerodactyl|flinch
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p1b: Annihilape|Ice Punch|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-crit|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|upkeep
+|
+|t:|1798121722
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798121725
+|move|p2a: Sneasler|Dire Claw|p1b: Annihilape
+|-resisted|p1b: Annihilape|1
+|-damage|p1b: Annihilape|76/100
+|-status|p1b: Annihilape|psn
+|move|p2b: Rillaboom|Wood Hammer|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2b: Rillaboom|158/207|[from] Recoil
+|move|p1a: Aerodactyl|Tailwind|p1a: Aerodactyl
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-heal|p2b: Rillaboom|170/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798121726
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798121728
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Rillaboom|Grassy Glide|p1a: Aerodactyl
+|-damage|p1a: Aerodactyl|24/100
+|move|p2a: Sneasler|Dire Claw|p1a: Aerodactyl
+|-resisted|p1a: Aerodactyl|1
+|-damage|p1a: Aerodactyl|0 fnt
+|faint|p1a: Aerodactyl
+|move|p1b: Charizard|Heat Wave|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|55/187
+|-damage|p2b: Rillaboom|0 fnt
+|-status|p2a: Sneasler|brn
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Sneasler|66/187 brn|[from] Grassy Terrain
+|-damage|p2a: Sneasler|55/187 brn|[from] brn
+|upkeep
+|
+|t:|1798121730
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|4
+|
+|t:|1798121733
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|27/177
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|53/100
+|move|p2b: Tyranitar|Rock Slide|p1b: Charizard|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-damage|p1a: Rillaboom|22/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|44/187 brn|[from] Sandstorm
+|-damage|p1b: Charizard|94/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|16/100|[from] Sandstorm
+|-heal|p2a: Sneasler|55/187 brn|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|38/177|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|22/100|[from] Grassy Terrain
+|-damage|p2a: Sneasler|44/187 brn|[from] brn
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798121736
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|move|p1b: Charizard|Heat Wave|p2a: Sneasler|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sneasler|33/187 brn|[from] Sandstorm
+|-damage|p1b: Charizard|88/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|16/100|[from] Sandstorm
+|-heal|p2a: Sneasler|44/187 brn|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|22/100|[from] Grassy Terrain
+|-heal|p2b: Tyranitar|49/177|[from] Grassy Terrain
+|-damage|p2a: Sneasler|33/187 brn|[from] brn
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798121739
+|move|p2a: Sneasler|Rock Slide|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Charizard|2
+|-damage|p1a: Rillaboom|11/100
+|-damage|p1b: Charizard|36/100
+|move|p1b: Charizard|Heat Wave|p2b: Tyranitar|[spread] p2a,p2b
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Tyranitar|22/177
+|-status|p2b: Tyranitar|brn
+|faint|p2a: Sneasler
+|move|p2b: Tyranitar|Rock Slide|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Charizard|2
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Charizard|0 fnt
+|faint|p1a: Rillaboom
+|faint|p1b: Charizard
+|
+|win|StockvishSalamence

@@ -1,0 +1,134 @@
+|t:|1798226248
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1876
+|player|p2|Opponent|1|1790
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798226256
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798226259
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p2b: Basculegion|Muddy Water|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-damage|p1a: Kingambit|117/207
+|-unboost|p1a: Kingambit|accuracy|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798226263
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p2b: Basculegion|Muddy Water|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|48/207
+|-damage|p1b: Ninetales|93/150
+|-unboost|p1a: Kingambit|accuracy|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|move|p2a: Pelipper|Hurricane|p1b: Ninetales|[miss]
+|-miss|p2a: Pelipper|p1b: Ninetales
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798226264
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|turn|3
+|
+|t:|1798226266
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Ninetales|Blizzard|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Golisopod|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Golisopod|85/100
+|-damage|p2b: Basculegion|0 fnt
+|-status|p2a: Golisopod|frz
+|faint|p2b: Basculegion
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798226266
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|turn|4
+|
+|t:|1798226269
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1b: Ninetales|Blizzard|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798226271
+|move|p1b: Ninetales|Encore|p2a: Archaludon
+|-start|p2a: Archaludon|Encore
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798226273
+|move|p2a: Archaludon|Protect||[still]
+|-fail|p2a: Archaludon
+|move|p1b: Ninetales|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|win|StockvishSalamence

@@ -1,0 +1,171 @@
+|t:|1798142651
+|gametype|doubles
+|player|p1|Opponent|169|1817
+|player|p2|Stockvishy|266|1653
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798142683
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|1
+|
+|t:|1798142700
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Excadrill|Iron Head|p2a: Dragonite
+|-damage|p2a: Dragonite|132/168
+|cant|p2a: Dragonite|flinch
+|move|p1b: Tyranitar|Rock Slide|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|46/168
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|146/155|[from] Sandstorm
+|-damage|p2a: Dragonite|36/168|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798142716
+|move|p1a: Excadrill|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Tyranitar|Rock Slide|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798142718
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798142731
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|move|p1a: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|45/207
+|move|p2b: Basculegion|Liquidation|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-enditem|p1a: Excadrill|Focus Sash
+|-damage|p1a: Excadrill|1/100
+|-unboost|p1a: Excadrill|def|1
+|move|p2a: Kingambit|Low Kick|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|87/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Basculegion|197/210|[from] Sandstorm
+|-damage|p1b: Primarina|81/100|[from] Sandstorm
+|-heal|p1b: Primarina|87/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798142743
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p2b: Basculegion|Last Respects|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Basculegion|184/210|[from] Sandstorm
+|-damage|p1b: Primarina|81/100|[from] Sandstorm
+|-heal|p1b: Primarina|87/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798142754
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798142765
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|13/100
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-crit|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|none
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798142765
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|6
+|
+|t:|1798142771
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Tyranitar|Knock Off|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|94/100|[from] Sandstorm
+|-damage|p2b: Basculegion|171/210|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1798142776
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|35/210
+|-damage|p1a: Staraptor|70/100|[from] Recoil
+|move|p1b: Tyranitar|Knock Off|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|-enditem|p2b: Basculegion|Focus Sash|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2b: Basculegion
+|
+|win|Opponent

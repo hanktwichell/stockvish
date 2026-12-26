@@ -1,0 +1,366 @@
+|t:|1798127425
+|gametype|doubles
+|player|p1|Opponent|169|1589
+|player|p2|StockvishSalamence|1|1693
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798127432
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798127442
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Garchomp|Rock Slide|p2a: Milotic|[spread] p2a,p2b
+|-damage|p2a: Milotic|160/202
+|-damage|p2b: Rillaboom|169/207
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|move|p2b: Rillaboom|Wood Hammer|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Rillaboom|144/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|-damage|p2b: Rillaboom|90/207|[from] Recoil
+|
+|-heal|p2b: Rillaboom|102/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|172/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|184/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798127443
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|2
+|
+|t:|1798127452
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Heat Wave|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Milotic|146/202
+|-damage|p2b: Arcanine|137/172
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Arcanine|147/172|[from] Grassy Terrain
+|-heal|p2a: Milotic|158/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|170/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798127462
+|move|p1a: Whimsicott|Encore|p2a: Milotic
+|-start|p2a: Milotic|Encore
+|move|p1b: Charizard|Scorching Sands|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Milotic|182/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|194/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798127463
+|switch|p2b: Rillaboom|Rillaboom, L50, M|102/207
+|turn|4
+|
+|t:|1798127472
+|move|p2b: Rillaboom|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|85/100
+|move|p1a: Whimsicott|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|152/202
+|cant|p1b: Charizard|flinch
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Rillaboom|114/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|164/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|176/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798127482
+|move|p2b: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|61/100
+|move|p1a: Whimsicott|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|134/202
+|move|p1b: Charizard|Heat Wave|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Milotic|98/202
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Whimsicott|67/100|[from] Grassy Terrain
+|-heal|p2a: Milotic|110/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|122/202|[from] item: Leftovers
+|-end|p2a: Milotic|Encore
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798127482
+|switch|p2b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|6
+|
+|t:|1798127492
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Whimsicott|Encore|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|move|p1b: Charizard|Weather Ball|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|none
+|-heal|p2a: Milotic|134/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798127502
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|18/162
+|move|p1b: Charizard|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Milotic|Hypnosis|p1a: Whimsicott
+|-status|p1a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|146/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798127506
+|cant|p1a: Whimsicott|slp
+|move|p1b: Charizard|Scorching Sands|p2a: Milotic
+|-damage|p2a: Milotic|110/202
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-status|p1b: Charizard|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|122/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798127510
+|cant|p1a: Whimsicott|slp
+|cant|p1b: Charizard|slp
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-fail|p1b: Charizard|slp
+|
+|-heal|p2a: Milotic|134/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798127514
+|-curestatus|p1a: Whimsicott|slp|[msg]
+|move|p1a: Whimsicott|Encore|p2a: Milotic
+|-start|p2a: Milotic|Encore
+|cant|p1b: Charizard|slp
+|move|p2a: Milotic|Hypnosis|p1a: Whimsicott
+|-status|p1a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|146/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798127516
+|cant|p1a: Whimsicott|slp
+|-curestatus|p1b: Charizard|slp|[msg]
+|move|p1b: Charizard|Scorching Sands|p2a: Milotic
+|-damage|p2a: Milotic|112/202
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-status|p1b: Charizard|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|124/202|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798127520
+|cant|p1a: Whimsicott|slp
+|cant|p1b: Charizard|slp
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-fail|p1b: Charizard|slp
+|
+|-heal|p2a: Milotic|136/202|[from] item: Leftovers
+|-end|p2a: Milotic|Encore
+|upkeep
+|turn|13
+|
+|t:|1798127524
+|-curestatus|p1a: Whimsicott|slp|[msg]
+|move|p1a: Whimsicott|Encore|p2a: Milotic
+|-start|p2a: Milotic|Encore
+|cant|p1b: Charizard|slp
+|move|p2a: Milotic|Hypnosis|p1a: Whimsicott
+|-status|p1a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|148/202|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798127526
+|cant|p1a: Whimsicott|slp
+|-curestatus|p1b: Charizard|slp|[msg]
+|move|p1b: Charizard|Scorching Sands|p2a: Milotic
+|-damage|p2a: Milotic|114/202
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-status|p1b: Charizard|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|126/202|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798127528
+|cant|p1a: Whimsicott|slp
+|cant|p1b: Charizard|slp
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-fail|p1b: Charizard|slp
+|
+|-heal|p2a: Milotic|138/202|[from] item: Leftovers
+|-end|p2a: Milotic|Encore
+|upkeep
+|turn|16
+|
+|t:|1798127532
+|-curestatus|p1a: Whimsicott|slp|[msg]
+|move|p1a: Whimsicott|Encore|p2a: Milotic
+|-start|p2a: Milotic|Encore
+|cant|p1b: Charizard|slp
+|move|p2a: Milotic|Hypnosis|p1a: Whimsicott
+|-status|p1a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|150/202|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1798127534
+|cant|p1a: Whimsicott|slp
+|-curestatus|p1b: Charizard|slp|[msg]
+|move|p1b: Charizard|Scorching Sands|p2a: Milotic
+|-damage|p2a: Milotic|115/202
+|-status|p2a: Milotic|brn
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-status|p1b: Charizard|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|127/202 brn|[from] item: Leftovers
+|-damage|p2a: Milotic|115/202 brn|[from] brn
+|upkeep
+|turn|18
+|
+|t:|1798127537
+|cant|p1a: Whimsicott|slp
+|cant|p1b: Charizard|slp
+|move|p2a: Milotic|Hypnosis|p1a: Whimsicott
+|-fail|p1a: Whimsicott|slp
+|
+|-heal|p2a: Milotic|127/202 brn|[from] item: Leftovers
+|-damage|p2a: Milotic|115/202 brn|[from] brn
+|-end|p2a: Milotic|Encore
+|upkeep
+|turn|19
+|
+|t:|1798127541
+|-curestatus|p1a: Whimsicott|slp|[msg]
+|move|p1a: Whimsicott|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|79/202 brn
+|cant|p1b: Charizard|slp
+|move|p2a: Milotic|Hypnosis|p1a: Whimsicott
+|-status|p1a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|91/202 brn|[from] item: Leftovers
+|-damage|p2a: Milotic|79/202 brn|[from] brn
+|upkeep
+|turn|20
+|
+|t:|1798127545
+|cant|p1a: Whimsicott|slp
+|-curestatus|p1b: Charizard|slp|[msg]
+|move|p1b: Charizard|Scorching Sands|p2a: Milotic
+|-damage|p2a: Milotic|47/202 brn
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-status|p1b: Charizard|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|59/202 brn|[from] item: Leftovers
+|-damage|p2a: Milotic|47/202 brn|[from] brn
+|upkeep
+|turn|21
+|
+|t:|1798127549
+|cant|p1a: Whimsicott|slp
+|cant|p1b: Charizard|slp
+|move|p2a: Milotic|Hypnosis|p1b: Charizard
+|-fail|p1b: Charizard|slp
+|
+|-heal|p2a: Milotic|59/202 brn|[from] item: Leftovers
+|-damage|p2a: Milotic|47/202 brn|[from] brn
+|upkeep
+|turn|22
+|
+|t:|1798127553
+|-curestatus|p1a: Whimsicott|slp|[msg]
+|move|p1a: Whimsicott|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|8/202 brn
+|-curestatus|p1b: Charizard|slp|[msg]
+|move|p1b: Charizard|Scorching Sands|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|win|Opponent

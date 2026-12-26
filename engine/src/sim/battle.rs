@@ -79,7 +79,9 @@ impl Battle {
             move_breaker: None,
             last_breaker: None,
             run_switch_next: false,
+            not_started: 0,
             called_move: false,
+            sleep_clause: false,
             called_ok: None,
             sub_blocked_all: false,
             future_displaced: None,
@@ -106,18 +108,7 @@ impl Battle {
 
     /// Team preview: each side brings `picks` (team indices, first two lead) and the battle starts.
     pub fn team_preview(&mut self, cx: &mut Ctx, picks: [TeamChoice; 2]) {
-        // Showdown's Pokemon constructor: set gender, else the species', else sample(['M', 'F'])
-        for s in 0..2 {
-            for i in 0..self.sides[s].n as usize {
-                if !matches!(self.sides[s].mons[i].gender, 'M' | 'F' | 'N') {
-                    let g = dex().sp(self.sides[s].mons[i].species).gender.chars().next();
-                    self.sides[s].mons[i].gender = match g {
-                        Some(c @ ('M' | 'F' | 'N')) => c,
-                        _ => if cx.random(2) == 1 { 'F' } else { 'M' },
-                    };
-                }
-            }
-        }
+        self.draw_genders(cx);
         for s in 0..2 {
             let side = &mut self.sides[s];
             let old = side.mons;
@@ -130,6 +121,28 @@ impl Battle {
             side.order = [0, 1, 2, 3, 4, 5];
         }
         self.start(cx);
+    }
+
+    /// No team preview, as in the random formats: whole teams play, the first two of each lead.
+    pub fn start_whole(&mut self, cx: &mut Ctx) {
+        self.draw_genders(cx);
+        self.sleep_clause = true;
+        self.start(cx);
+    }
+
+    fn draw_genders(&mut self, cx: &mut Ctx) {
+        // Showdown's Pokemon constructor: set gender, else the species', else sample(['M', 'F'])
+        for s in 0..2 {
+            for i in 0..self.sides[s].n as usize {
+                if !matches!(self.sides[s].mons[i].gender, 'M' | 'F' | 'N') {
+                    let g = dex().sp(self.sides[s].mons[i].species).gender.chars().next();
+                    self.sides[s].mons[i].gender = match g {
+                        Some(c @ ('M' | 'F' | 'N')) => c,
+                        _ => if cx.random(2) == 1 { 'F' } else { 'M' },
+                    };
+                }
+            }
+        }
     }
 
     /// Starts the battle with the first two of each side's team on the field (the team is already picked).
@@ -305,7 +318,30 @@ impl Battle {
         Some(a)
     }
 
+    /// A battle stopped in the middle of a turn for a self-switch (U-turn, Eject Button), rebuilt from what the players
+    /// see: `choices` are the moves still to come this turn (Pass for those who have acted), which the turn goes on with
+    /// after the switch, then the end of the turn.
+    pub fn resume_turn(&mut self, cx: &mut Ctx, choices: [Choice; 2]) {
+        self.queue_choices(cx, choices);
+        // (Mega Evolutions and charging messages came before any move)
+        let q: Vec<Action> = self.queue[..self.qlen as usize].iter().filter(|a| matches!(a.kind, ActionKind::Move | ActionKind::Residual)).copied().collect();
+        self.qlen = q.len() as u8;
+        self.queue[..q.len()].copy_from_slice(&q);
+    }
+
     fn start_turn(&mut self, cx: &mut Ctx, choices: [Choice; 2]) {
+        self.queue_choices(cx, choices);
+        self.update_queue_speeds();
+        self.sort_queue(cx);
+        // Showdown's 'beforeTurn' action runs first; the gen 8+ re-sort follows it when a move is next
+        if self.qlen > 0 && self.queue[0].kind == ActionKind::Move {
+            self.update_queue_speeds();
+            self.sort_queue(cx);
+        }
+        self.run(cx);
+    }
+
+    fn queue_choices(&mut self, cx: &mut Ctx, choices: [Choice; 2]) {
         self.qlen = 0;
         // the 'gem' volatiles (duration 1) ended with the last turn's residuals
         for s in 0..2 {
@@ -462,14 +498,6 @@ impl Battle {
                 self.queue[i].frac_priority = frac;
             }
         }
-        self.update_queue_speeds();
-        self.sort_queue(cx);
-        // Showdown's 'beforeTurn' action runs first; the gen 8+ re-sort follows it when a move is next
-        if self.qlen > 0 && self.queue[0].kind == ActionKind::Move {
-            self.update_queue_speeds();
-            self.sort_queue(cx);
-        }
-        self.run(cx);
     }
 
     /// The priority part of Showdown's getActionSpeed (ModifyPriority: Prankster, Gale Wings, Triage, Grassy
@@ -671,6 +699,9 @@ impl Battle {
             let s = p.side as usize;
             self.mm(p).switch_flag = false;
             self.sides[s].revival[p.slot as usize] = false;
+            // its fainting took its action out of the queue
+            let me = self.sides[s].mons[t as usize].team_index;
+            self.cancel_actions_of(s as u8, me);
             {
                 let m = &mut self.sides[s].mons[t as usize];
                 m.fainted = false;
@@ -708,10 +739,18 @@ impl Battle {
             all.extend_from_slice(&ins);
             ins = all;
         }
+        // the queued runSwitch actions run in speed order; only the first one's Pokémon can Emergency Exit on hazards
+        let k = ids();
+        if ins.len() > 1 && ins.iter().any(|&p| { let a = self.ability(p); a == k.a_emergencyexit || a == k.a_wimpout }) {
+            if let Some(j) = (0..ins.len()).rev().max_by_key(|&j| self.action_speed(ins[j])) {
+                let first = ins.remove(j);
+                ins.insert(0, first);
+            }
+        }
         let hp0 = ins.first().map(|&p| self.m(p).hp as u32);
         if !ins.is_empty() {
             // the last instaswitch's Update, before the queued runSwitch
-            self.update_before_run_switch(cx);
+            self.update_before_run_switch(cx, &ins);
         }
         self.run_switch_effects(cx, &ins);
         self.resolve_faints(cx);
@@ -818,7 +857,7 @@ impl Battle {
                 let hp0 = self.m(p).hp as u32;
                 // runAction's Update after the switch action, before its queued runSwitch (a Sitrus Berry is
                 // eaten before Spikes hits)
-                self.update_before_run_switch(cx);
+                self.update_before_run_switch(cx, &[p]);
                 self.run_switch_effects(cx, &[p]);
                 // runAction's tail for the runSwitch action: faints, then Emergency Exit for the switcher (hazards)
                 self.resolve_faints(cx);
@@ -891,10 +930,12 @@ impl Battle {
     }
 
     /// runAction's Update when a runSwitch is next in the queue (Commander waits for the switch-in).
-    fn update_before_run_switch(&mut self, cx: &mut Ctx) {
+    fn update_before_run_switch(&mut self, cx: &mut Ctx, ins: &[Pos]) {
         self.run_switch_next = true;
+        self.not_started = ins.iter().fold(0, |b, p| b | 1 << (p.side * 2 + p.slot));
         self.update_all(cx);
         self.run_switch_next = false;
+        self.not_started = 0;
     }
 
     /// The end of runAction: Pokémon flagged by Roar, Dragon Tail or Red Card are dragged out.
@@ -1638,7 +1679,7 @@ impl Battle {
         m.types = sp.types;
         m.added_type = Type::Typeless;
         let nature = &d.natures[m.nature as usize];
-        let st = crate::team::calc_stats(sp, &m.sp, nature);
+        let st = crate::team::calc_stats_at(sp, &m.sp, nature, m.level);
         m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
         m.weight_hg = sp.weight_hg;
     }
@@ -1715,7 +1756,7 @@ impl Battle {
             m.types = sp.types;
             m.added_type = Type::Typeless;
             let nature = &d.natures[m.nature as usize];
-            let st = crate::team::calc_stats(sp, &m.sp, nature);
+            let st = crate::team::calc_stats_at(sp, &m.sp, nature, m.level);
             // HP stays (Mega formes share their base HP)
             m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
             let ab = sp.abilities.first().copied().unwrap_or(m.ability);

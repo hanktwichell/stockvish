@@ -3,14 +3,15 @@
 //! state into full positions with the hidden sets drawn from what is known; Salamence decides.
 //!
 //! $SAL_NET: the network (default: `nets/salamence.bin` by the binary's crate). $SAL_SET: `key=value:...` as in `player.rs`.
-use salamence::{player::Sal, preview, search::*};
+use salamence::{past::{self, Past}, player::Sal, preview, search::*};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::io::{BufRead, Write};
 use std::time::{Duration, Instant};
+use vgc::dex::{dex, Status};
 use vgc::position::{determinizations, team_choice_string, Position};
 use vgc::rng::Xoshiro;
-use vgc::search::player::slot_keys;
+use vgc::search::{human::Openings, player::slot_keys};
 use vgc::sim::choice::Choice;
 use vgc::state::*;
 
@@ -18,12 +19,15 @@ use vgc::state::*;
 struct Game { belief: Belief, last: Option<(usize, Vec<(f32, Battle)>, Vec<Vec<(Choice, [f32; 4])>>)>, leads: Option<Vec<usize>> }
 /// A preview kept until its battle: their six, and how likely each (leads, back) is.
 struct Theirs { six: Vec<String>, guess: Vec<([u8; 4], f32)> }
-struct Table { s: Sal, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, games: HashMap<String, Game>, theirs: Vec<Theirs> }
+struct Table { s: Sal, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, past: bool, mend: bool, games: HashMap<String, Game>, theirs: Vec<Theirs> }
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 
 fn list(v: &Value, side: usize) -> &[Value] { v["sides"][side]["pokemon"].as_array().map_or(&[], |x| x) }
 fn name(p: &Value) -> String { p["baseSpecies"].as_str().or(p["species"].as_str()).unwrap_or("").to_string() }
 fn shown(p: &Value) -> bool { p["revealed"].as_bool().unwrap_or(true) || !p["active"].is_null() || p["fainted"].as_bool().unwrap_or(false) }
+
+/// Every third world, starting at `at`.
+fn short(w: usize, at: usize) -> bool { w % 3 == at }
 
 impl Table {
     /// Which two they have in the back, from what the preview made of their options, given the leads and who has shown up.
@@ -62,22 +66,43 @@ impl Table {
         }
         g.belief.odds[0]
     }
+    /// How long a sleeper still sleeps isn't known: Champions draws 2, 3 or 3 turns. Whatever `vgc::position` took, a third
+    /// of the worlds take 2 here, spread evenly, so that both cases are searched. After two turns it wakes for certain. Rest is
+    /// always 3 turns, so one that knows it is left alone.
+    fn naps(&mut self, v: &mut [Position]) {
+        for s in 0..2 {
+            let l = list(&self.state, s).iter().map(|p| (p["status"] == "slp").then(|| p["statusTurns"].as_i64().unwrap_or(0).max(0) as u8).filter(|t| *t <= 1)).collect::<Vec<_>>();
+            for (i, _) in l.iter().enumerate().filter(|x| x.1.is_some()) {
+                let at = self.r.next_u64() as usize % 3;
+                for (w, p) in v.iter_mut().enumerate() {
+                    let Some(k) = p.source_index[s].iter().position(|x| *x as usize == i) else { continue };
+                    let m = &mut p.battle.sides[s].mons[k];
+                    if m.status == Status::Slp && !m.moves[..m.nmoves as usize].iter().any(|x| dex().mv(*x).id == "rest") { m.status_turns = 3 - l[i].unwrap_or(0) - short(w, at) as u8; }
+                }
+            }
+        }
+    }
     /// Positions with the hidden sets filled in, equal ones merged.
     fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> {
-        let v = determinizations(&self.state, n, self.r.next_u64())?;
+        if self.mend { let foe = 1 - self.state["side"].as_i64().unwrap_or(0).clamp(0, 1) as usize; for p in self.state["sides"][foe]["pokemon"].as_array_mut().into_iter().flatten() { past::mend(p) } }
+        let mut v = determinizations(&self.state, n, self.r.next_u64())?;
+        self.naps(&mut v);
         let k = v[0].battle.request;
         let mut out: Vec<(f32, Position)> = vec![];
-        let same = |a: &Battle, b: &Battle| (0..2).all(|s| a.sides[s].n == b.sides[s].n && (0..a.sides[s].n as usize).all(|i| salamence::facts::key(&a.sides[s].mons[i]) == salamence::facts::key(&b.sides[s].mons[i])));
+        let same = |a: &Battle, b: &Battle| (0..2).all(|s| a.sides[s].n == b.sides[s].n && (0..a.sides[s].n as usize).all(|i| salamence::facts::key(&a.sides[s].mons[i]) == salamence::facts::key(&b.sides[s].mons[i]) && a.sides[s].mons[i].status_turns == b.sides[s].mons[i].status_turns));
         for p in v { if p.battle.request != k { continue; } match out.iter_mut().find(|q| same(&q.1.battle, &p.battle)) { Some(q) => q.0 += 1.0, None => out.push((1.0, p)) } }
         Ok(out)
     }
+    /// The memory of this opponent, for a preview. The state's own order is the battle's there.
+    fn earlier(&self) -> Past { Past::read(&self.state) }
     fn preview(&mut self, ms: u64) -> Result<String, String> {
         let t0 = Instant::now();
+        let past = if self.past { Some(self.earlier()) } else { None };
         let v = self.guesses(self.pworlds)?; let me = v[0].1.side;
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12;
         let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
-        let f = preview::preview(self.s.net, &mut self.s.st, &w, me, left, &p, 0, self.r.next_u64());
+        let f = preview::preview(self.s.net, &mut self.s.st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref());
         let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
         let ix = &v[0].1.source_index[1 - me]; let six = list(&self.state, 1 - me).iter().map(name).collect();
         if self.theirs.len() > 40 { self.theirs.remove(0); }
@@ -111,6 +136,7 @@ impl Table {
         let g = self.games.entry(game.into()).or_insert(new); p.types = g.belief.types();
         let mut z = Search::new(self.s.net, &mut self.s.st, p, self.r.next_u64());
         if let Some((n, st)) = self.s.people.as_mut() { z.people = Some((*n, st)) }
+        let past = self.state.get("oppOpenings").filter(|_| self.past).map(Openings::from_json); z.past = past.as_ref();
         let f = z.run(&w, me, Some(&ok));
         // only a turn's own choice is reported back
         g.last = if b.request == RequestKind::Move && !f.types.is_empty() { Some((1 - me, w.clone(), f.types.clone())) } else { None };
@@ -126,8 +152,8 @@ fn main() {
     let seed = std::env::var("SAL_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let num = |k: &str, d: usize| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(d, |x| x.parse().unwrap());
     let (worlds, pworlds) = (num("worlds=", 6), num("pworlds=", 4));
-    let rest: String = set.split(':').filter(|x| !x.is_empty() && !x.starts_with("worlds=") && !x.starts_with("pworlds=")).map(|x| format!(":{x}")).collect();
-    let mut t = Table { s: Sal::new(&format!("sal:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, games: HashMap::new(), theirs: vec![] };
+    let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "past=", "mend="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
+    let mut t = Table { s: Sal::new(&format!("sal:{path}{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, past: num("past=", 1) > 0, mend: num("mend=", 1) > 0, games: HashMap::new(), theirs: vec![] };
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {
         let Ok(line) = line else { break };
@@ -146,5 +172,26 @@ fn main() {
         };
         if say.contains(" odd") || say.contains("info error") { eprintln!("{say}"); }
         writeln!(out, "{say}").ok(); out.flush().ok();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    /// The worlds' share with one turn of sleep less is a third, whether or not `vgc::position` draws the length too.
+    #[test]
+    fn a_third_of_the_worlds_wake_a_turn_early() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/salamence.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 6, pworlds: 4, past: true, mend: true, games: HashMap::new(), theirs: vec![] };
+        for (slept, moves, left, share) in [(0, ["Protect", "Fake Out"], 3, 1.0 / 3.0), (1, ["Protect", "Fake Out"], 2, 1.0 / 3.0), (2, ["Protect", "Fake Out"], 1, 0.0), (1, ["Rest", "Fake Out"], 2, 0.0)] {
+            let mon = |sp: &str, st: &str| serde_json::json!({"species": sp, "active": true, "hpPercent": 100, "status": st, "statusTurns": slept, "moves": moves});
+            t.state = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+                {"pokemon": [mon("Incineroar", "slp"), mon("Garchomp", "")]}, {"pokemon": [mon("Sneasler", "slp"), mon("Kingambit", "")]}]});
+            let (mut all, mut early) = (0.0, [0.0; 2]);
+            for _ in 0..500 { for (w, p) in t.guesses(6).unwrap() {
+                all += w;
+                for s in 0..2 { let m = p.battle.sides[s].mons.iter().find(|m| m.status == Status::Slp).unwrap(); if m.status_turns + 1 == left { early[s] += w } else { assert_eq!(m.status_turns, left) } }
+            } }
+            for e in early { assert!((e / all - share).abs() < 0.03, "{slept} turns asleep, {moves:?}: {} of the worlds, not {share}", e / all) }
+        }
     }
 }

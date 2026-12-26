@@ -341,6 +341,9 @@ function natureGivenItem(v) {
   };
 }
 
+// what is kept of a set between games with the same opponent and team (`Belief.evidence`): regulars hardly ever change one
+const CARRY = {sets: 32, floor: -40, keep: 0.9, changed: 0.05};
+
 class Belief {
   /** real: the sets of real teams like this one (TeamBook.sets), if any */
   constructor(previewSpecies, foeSide, real = null) {
@@ -452,8 +455,50 @@ class Belief {
         if (cache.has(k)) l = cache.get(k);
         else { l = f(p); cache.set(k, l); }
       } else l = f(p);
-      p.logw += l > 0 ? Math.log(l) : MIN_LOGW;
+      const ll = l > 0 ? Math.log(l) : MIN_LOGW;
+      p.logw += ll;
+      if (this.counting) p.ll = (p.ll || 0) + ll;
     }
+    this.normalize();
+  }
+
+  setKey(p) {
+    const s = this.spread(p);
+    return `${this.variants[p.v].id}|${p.item}|${s.nature}|${STATS.map(k => s.sp[k]).join('/')}`;
+  }
+
+  /**
+   * What the damage, turn orders and silent items of this game and the ones before said of its set, for the next game
+   * with it: {s: {setKey: log likelihood}} of the `most` likeliest sets, 0 for the best, and `lo`, all others' average.
+   */
+  evidence(most = CARRY.sets) {
+    const sets = new Map();
+    for (const p of this.particles) {
+      const k = this.setKey(p), w = Math.exp(p.logw);
+      const o = sets.get(k) || {w: 0, prior: 0};
+      o.w += w;
+      o.prior += Math.exp(p.logw - (p.ll || 0));
+      sets.set(k, o);
+    }
+    const all = [...sets].sort((a, b) => b[1].w - a[1].w);
+    const best = all.slice(0, most).map(([k, o]) => [k, Math.log(o.w / o.prior)]);
+    const top = Math.max(...best.map(x => x[1]));
+    const rest = all.slice(most).reduce((a, [, o]) => [a[0] + o.w, a[1] + o.prior], [0, 0]);
+    const low = l => +Math.max(CARRY.floor, l - top).toFixed(2);
+    return {lo: rest[1] > 0 ? low(Math.log(rest[0] / rest[1])) : CARRY.floor, s: Object.fromEntries(best.map(([k, l]) => [k, low(l)]))};
+  }
+
+  /** Starts from that: the sets as likely as it says, but for the chance (CARRY.changed) that this one is another. */
+  carry(ev) {
+    const top = Math.max(...Object.values(ev.s));
+    let total = 0;
+    for (const p of this.particles) {
+      const l = ev.s[this.setKey(p)];
+      p.ll = CARRY.keep * ((l === undefined ? ev.lo : l) - top);
+      total += Math.exp(p.logw + p.ll);
+    }
+    if (!(total > 0)) return;
+    for (const p of this.particles) p.logw += Math.log((1 - CARRY.changed) * Math.exp(p.ll) / total + CARRY.changed);
     this.normalize();
   }
 
@@ -490,6 +535,23 @@ class Belief {
       this.particles.push(...add);
     }
     this.keepOnly(p => p.item === item);
+  }
+
+  /** An item seen in an earlier game: `share` of the belief goes to it, so that a changed set can still be told. */
+  expectItem(item, share = 0.98) {
+    if (this.item) return;
+    const others = this.particles.slice();
+    this.forceItem(item);
+    this.item = null;
+    const has = new Set(this.particles);
+    const rest = others.filter(p => !has.has(p));
+    if (!rest.length) return;
+    const total = ps => { const top = Math.max(...ps.map(p => p.logw)); return top + Math.log(ps.reduce((a, p) => a + Math.exp(p.logw - top), 0)); };
+    const [a, b] = [total(this.particles), total(rest)];
+    for (const p of this.particles) p.logw += Math.log(share) - a;
+    for (const p of rest) p.logw += Math.log(1 - share) - b;
+    this.particles = [...this.particles, ...rest];
+    this.normalize();
   }
 
   forceAbility(ab) {
@@ -838,16 +900,33 @@ class Inference {
       const s = (entry.sets || {})[id];
       if (s && b) {
         try {
-          if (s.item && dex.items.get(s.item).exists) b.forceItem(s.item);
+          if (s.item && dex.items.get(s.item).exists) b.expectItem(s.item);
           if (s.mega) b.forceVariant(s.mega);
           if (s.ability) b.forceAbility(s.ability);
           for (const mv of (s.moves || []).slice(0, 4)) b.addMove(mv);
+          if (s.ev) b.carry(s.ev);
         } catch { /* an unknown name in the memory: skip it */ }
       }
       // brought in k of n games: (k + 0.5) / (n + 1), shrunk toward the 4-of-6 base rate
       const n = entry.n || 0, k = (entry.brought || {})[id] || 0;
       if (n) this.bringPrior.set(i, (k + 2 * 4 / 6) / (n + 2));
     });
+  }
+
+  /** Runs `f`, whose reweighting is evidence to keep for later games (what a move or an item reveals is kept as facts). */
+  counted(f) {
+    for (const b of this.beliefs) b.counting = true;
+    try { f(); } finally { for (const b of this.beliefs) b.counting = false; }
+  }
+
+  /** What this game (and the ones it started from) said of the sets of those that came in: {baseId: Belief.evidence}. */
+  evidence() {
+    const out = {};
+    for (const b of this.beliefs || []) {
+      if (!b.mon || !b.mon.revealed || !b.particles.some(p => p.ll)) continue;
+      out[toID(String(b.preview).replace(/-Mega(-[XYZ])?$/i, '').replace(/-\*$/, ''))] = b.evidence();
+    }
+    return out;
   }
 
   beliefFor(monName) {
@@ -871,7 +950,7 @@ class Inference {
       if (!b) continue;
       for (const m of mon.moves) if (!b.moves.has(m)) b.addMove(m);
       if (mon.megaEvolved) b.forceVariant(toID(mon.species));
-      const orig = mon.itemKnown && !b.tainted ? (mon.item || mon.lostItem) : null;
+      const orig = mon.firstItem || (mon.itemKnown && !b.tainted ? (mon.item || mon.lostItem) : null);
       if (orig && !b.item) { b.forceItem(orig); this.applyItemClause(); }
       if (mon.baseAbility && !b.ability) b.forceAbility(mon.baseAbility);
     }
@@ -947,8 +1026,15 @@ class Inference {
         if (ev.side === this.foe) { const b = this.beliefFor(ev.mon); if (b) b.tainted = true; }
       }
       return;
+    case 'noitem': {
+      // its weather or screen ended after 5 turns, not 8
+      const b = ev.side === this.foe ? this.beliefFor(ev.mon) : null;
+      const m = t.sides[ev.side].mons.find(x => x.name === ev.mon);
+      if (b && m && !m.itemKnown) b.excludeItem(ev.item);
+      return;
+    }
     case 'damage':
-      if (ev.move) this.onMoveDamage(ev);
+      if (ev.move) this.counted(() => this.onMoveDamage(ev));
       return;
     }
   }
@@ -1155,8 +1241,8 @@ class Inference {
   // --- speed / end-of-turn evidence ---------------------------------------------------------------------------
 
   endTurn() {
-    this.speedEvidence();
-    this.turnEvidence();
+    this.counted(() => this.speedEvidence());
+    this.counted(() => this.turnEvidence());
     this.turnMoves = [];
     this.preResidual = null;
     this.upkeepSeen = false;
@@ -1494,4 +1580,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {Inference, Belief, variantsFor, spreadsFor, itemsFor, abilitiesFor, runOnGame, score};
+module.exports = {CARRY, Inference, Belief, variantsFor, spreadsFor, itemsFor, abilitiesFor, runOnGame, score};

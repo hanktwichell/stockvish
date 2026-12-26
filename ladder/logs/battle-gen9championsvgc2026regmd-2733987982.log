@@ -1,0 +1,227 @@
+|t:|1798148640
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1650
+|player|p2|Opponent|169|1703
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798148648
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|switch|p1b: Gengar|Gengar, L50, F|135/135
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|1
+|
+|t:|1798148650
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p2b: Heatran|Earth Power|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798148653
+|move|p1b: Gengar|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|57/100
+|move|p2a: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|150/187
+|move|p1a: Sneasler|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Heatran
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798148653
+|switch|p2b: Dondozo|Dondozo, L50, M|100/100
+|turn|3
+|
+|t:|1798148656
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|69/100
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|92/187
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|upkeep
+|turn|4
+|
+|t:|1798148658
+|switch|p1a: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Dondozo|atk|1
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|34/172
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|77/172|[from] item: Sitrus Berry
+|move|p1b: Gengar|Sludge Bomb|p2b: Dondozo
+|-damage|p2b: Dondozo|41/100
+|move|p2b: Dondozo|Wave Crash|p1b: Gengar
+|-damage|p1b: Gengar|59/135
+|-damage|p2b: Dondozo|30/100|[from] Recoil
+|
+|-heal|p2b: Dondozo|36/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798148661
+|switch|p1a: Sneasler|Sneasler, L50, F|92/187
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|59/187
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1b: Gengar|Sludge Bomb|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p2b: Dondozo|42/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798148664
+|move|p2b: Dondozo|Protect||[still]
+|-fail|p2b: Dondozo
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Sneasler
+|move|p1b: Gengar|Shadow Ball|p2b: Dondozo
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|
+|upkeep
+|
+|t:|1798148664
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|turn|7
+|
+|t:|1798148667
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Tatsugiri|Dragon Pulse|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798148669
+|move|p2a: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|166/275
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1b: Gengar|Shadow Ball|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Tatsugiri|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798148669
+|switch|p1a: Incineroar|Incineroar, L50, M|77/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2b: Tatsugiri|atk|1
+|turn|9
+|
+|t:|1798148672
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p1b: Gengar|Sludge Bomb|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798148674
+|move|p1b: Gengar|Icy Wind|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|79/100
+|-unboost|p2b: Tatsugiri|spe|1
+|move|p1a: Incineroar|Throat Chop|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|33/100
+|-start|p2b: Tatsugiri|Throat Chop|[silent]
+|move|p2b: Tatsugiri|Dragon Pulse|p1b: Gengar
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|
+|upkeep
+|turn|11
+|
+|t:|1798148677
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1a: Incineroar|Throat Chop|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|
+|-end|p2b: Tatsugiri|Throat Chop|[silent]
+|upkeep
+|turn|12
+|
+|t:|1798148680
+|move|p1a: Incineroar|Throat Chop|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|win|StockvishSalamence

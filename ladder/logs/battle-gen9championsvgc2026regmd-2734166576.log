@@ -1,0 +1,190 @@
+|t:|1798184268
+|gametype|doubles
+|player|p1|Stockvishy|266|1602
+|player|p2|Opponent|102|1604
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798184277
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798184280
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|39/207
+|move|p1b: Dragonite|Heat Wave|p2b: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|91/100
+|-damage|p2b: Excadrill|22/100
+|move|p2a: Tyranitar|Rock Slide|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Kingambit|18/207
+|-damage|p1b: Dragonite|125/168
+|move|p1a: Kingambit|Low Kick|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|115/168|[from] Sandstorm
+|upkeep
+|
+|t:|1798184280
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Dragonite|atk|1
+|turn|2
+|
+|t:|1798184283
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|105/168|[from] Sandstorm
+|-damage|p2a: Staraptor|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798184285
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|turn|3
+|
+|t:|1798184287
+|move|p1b: Dragonite|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Excadrill|1
+|-damage|p2a: Staraptor|74/100
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|113/224
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|41/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|95/168|[from] Sandstorm
+|-damage|p2a: Staraptor|35/100|[from] Sandstorm
+|-damage|p1a: Farigiraf|99/224|[from] Sandstorm
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|155/224|[from] item: Sitrus Berry
+|upkeep
+|
+|t:|1798184287
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Staraptor|60/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|turn|4
+|
+|t:|1798184290
+|move|p1b: Dragonite|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|35/100
+|move|p2a: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|38/224
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|6/100
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|2
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Dragonite|86/168
+|-status|p1b: Dragonite|brn
+|faint|p1a: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|76/168 brn|[from] Sandstorm
+|-damage|p2a: Staraptor|1/100|[from] Sandstorm
+|-damage|p2b: Sinistcha|94/100|[from] Sandstorm
+|-damage|p1b: Dragonite|66/168 brn|[from] brn
+|upkeep
+|
+|t:|1798184290
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798184293
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Sinistcha|Protect|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Staraptor|[spread] 
+|-activate|p2a: Staraptor|move: Protect
+|-activate|p2b: Sinistcha|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Sinistcha
+|-activate|p2b: Sinistcha|move: Protect
+|
+|-weather|none
+|-damage|p1b: Dragonite|56/168 brn|[from] brn
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798184295
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1a: Basculegion|1
+|-resisted|p1b: Dragonite|2
+|-damage|p1a: Basculegion|94/210
+|-heal|p2b: Sinistcha|100/100|[from] drain|[of] p1a: Basculegion
+|-damage|p1b: Dragonite|46/168 brn
+|move|p1b: Dragonite|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-crit|p2a: Staraptor
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Sinistcha|45/100
+|faint|p2a: Staraptor
+|move|p1a: Basculegion|Last Respects|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-crit|p2b: Sinistcha
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|
+|win|Stockvishy

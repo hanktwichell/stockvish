@@ -1,0 +1,221 @@
+|t:|1798145762
+|gametype|doubles
+|player|p1|Opponent|1|1712
+|player|p2|StockvishSalamence|1|1828
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798145769
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|1
+|
+|t:|1798145772
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Raichu|Fake Out|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Archaludon|Aura Sphere|p2a: Raichu
+|-damage|p2a: Raichu|88/137
+|move|p2b: Milotic|Hypnosis|p1b: Archaludon|[miss]
+|-miss|p2b: Milotic|p1b: Archaludon
+|
+|upkeep
+|turn|2
+|
+|t:|1798145774
+|move|p2a: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Archaludon|Dragon Pulse|p2a: Raichu
+|-damage|p2a: Raichu|10/137
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1798145775
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798145777
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798145779
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Arcanine|Flare Blitz|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Archaludon|Electro Shot|p2a: Arcanine|[from] lockedmove
+|-damage|p2a: Arcanine|50/172
+|move|p2b: Milotic|Hypnosis|p1b: Archaludon
+|-status|p1b: Archaludon|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|5
+|
+|t:|1798145782
+|move|p2a: Arcanine|Extreme Speed|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|88/100
+|cant|p1b: Archaludon|slp
+|move|p2b: Milotic|Hypnosis|p1a: Kingambit
+|-status|p1a: Kingambit|slp|[from] move: Hypnosis
+|cant|p1a: Kingambit|slp
+|
+|upkeep
+|turn|6
+|
+|t:|1798145784
+|cant|p1a: Kingambit|slp
+|move|p2a: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|cant|p1b: Archaludon|slp
+|move|p2b: Milotic|Hypnosis|p1b: Archaludon
+|-fail|p1b: Archaludon|slp
+|
+|upkeep
+|
+|t:|1798145784
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798145787
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|-curestatus|p1b: Archaludon|slp|[msg]
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2b: Milotic|Hypnosis|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798145789
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Arcanine|Head Smash|p1a: Basculegion
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|move|p1a: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1b: Archaludon|Electro Shot|p2b: Milotic|[from] lockedmove
+|-activate|p2b: Milotic|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798145792
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2b: Milotic|Hypnosis|p1b: Archaludon
+|-status|p1b: Archaludon|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|10
+|
+|t:|1798145794
+|move|p1a: Basculegion|Aqua Jet|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|cant|p1b: Archaludon|slp
+|move|p2b: Milotic|Muddy Water|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Archaludon|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Archaludon|89/100 slp
+|-unboost|p1b: Archaludon|accuracy|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798145795
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|10/137
+|turn|11
+|
+|t:|1798145797
+|cant|p1b: Archaludon|slp
+|move|p2a: Raichu|Focus Blast|p2b: Milotic
+|-damage|p2b: Milotic|149/202
+|move|p2b: Milotic|Muddy Water|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|75/100 slp
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-heal|p2b: Milotic|161/202|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798145799
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|-curestatus|p1b: Archaludon|slp|[msg]
+|move|p1b: Archaludon|Aura Sphere|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Milotic|Hypnosis|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-heal|p2b: Milotic|173/202|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798145801
+|move|p2a: Raichu|Focus Blast|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|
+|win|StockvishSalamence

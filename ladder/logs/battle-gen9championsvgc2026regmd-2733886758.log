@@ -1,0 +1,122 @@
+|t:|1798132305
+|gametype|doubles
+|player|p1|Stockvish Bot|266|2054
+|player|p2|Opponent|102|1871
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798132313
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798132316
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Fake Out|p2a: Floette
+|-damage|p2a: Floette|78/100
+|move|p2b: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|197/207
+|cant|p2a: Floette|flinch
+|cant|p1a: Kingambit|flinch
+|
+|-heal|p2a: Floette|84/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798132319
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|61/100
+|move|p1b: Sneasler|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Rillaboom
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798132320
+|switch|p2b: Floette|Floette-Mega, L50, F|84/100
+|-ability|p2b: Floette|Fairy Aura
+|turn|3
+|
+|t:|1798132323
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|switch|p1a: Farigiraf|Farigiraf, L50, F|224/224
+|move|p1b: Sneasler|Dire Claw|p2b: Kingambit
+|-immune|p2b: Kingambit
+|move|p2a: Sneasler|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|91/224
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|147/224|[from] item: Sitrus Berry
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|-heal|p1a: Farigiraf|161/224|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798132326
+|move|p2a: Sneasler|Dire Claw|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|89/155
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Kingambit
+|move|p1a: Farigiraf|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1b: Sneasler|98/155|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|175/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798132327
+|switch|p2a: Floette|Floette-Mega, L50, F|84/100
+|-ability|p2a: Floette|Fairy Aura
+|turn|5
+|
+|t:|1798132330
+|move|p1a: Farigiraf|Helping Hand|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Stockvish Bot

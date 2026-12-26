@@ -1,0 +1,163 @@
+|t:|1798136762
+|gametype|doubles
+|player|p1|Opponent|1|1676
+|player|p2|Stockvishy|266|1689
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798136771
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|167/167
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|turn|1
+|
+|t:|1798136773
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Dragapult|Dragon Darts|p2a: Raichu
+|-damage|p2a: Raichu|104/167
+|-anim|p1b: Dragapult|Dragon Darts|p2b: Incineroar
+|-damage|p2b: Incineroar|153/202
+|move|p2a: Raichu|Zap Cannon|p1a: Annihilape
+|-damage|p1a: Annihilape|58/100
+|-status|p1a: Annihilape|par
+|move|p2b: Incineroar|Flare Blitz|p1a: Annihilape
+|-damage|p1a: Annihilape|1/100 par
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|25/100 par|[from] item: Sitrus Berry
+|-damage|p2b: Incineroar|111/202|[from] Recoil
+|move|p1a: Annihilape|Drain Punch|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|-heal|p1a: Annihilape|51/100 par|[from] drain|[of] p2b: Incineroar
+|faint|p2b: Incineroar
+|
+|upkeep
+|
+|t:|1798136776
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798136780
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|upkeep
+|
+|t:|1798136782
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798136785
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/195
+|move|p1b: Dragapult|Dragon Darts|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|-anim|p1b: Dragapult|Dragon Darts|p2a: Raichu
+|-damage|p2a: Raichu|31/167
+|faint|p2b: Basculegion
+|move|p2a: Raichu|Zap Cannon|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|63/100
+|-status|p1a: Rillaboom|par
+|
+|-heal|p2a: Raichu|41/167|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|69/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798136786
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798136788
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Dragapult|Dragon Darts|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|176/207
+|-anim|p1b: Dragapult|Dragon Darts|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|155/207
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|-heal|p2a: Raichu|51/167|[from] Grassy Terrain
+|-heal|p2b: Kingambit|167/207|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|74/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798136790
+|move|p2b: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Kingambit|147/207|[from] item: Life Orb
+|move|p1b: Dragapult|Dragon Darts|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|127/207
+|-anim|p1b: Dragapult|Dragon Darts|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-heal|p2b: Kingambit|139/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798136790
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|6
+|
+|t:|1798136793
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Dragapult|Curse|p2b: Kingambit
+|-damage|p1b: Dragapult|50/100g
+|-start|p2b: Kingambit|Curse|[of] p1b: Dragapult
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|34/207
+|
+|-heal|p1b: Dragapult|56/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|46/207|[from] Grassy Terrain
+|-damage|p2b: Kingambit|0 fnt|[from] Curse
+|faint|p2b: Kingambit
+|
+|win|Opponent

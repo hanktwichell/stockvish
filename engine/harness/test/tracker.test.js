@@ -57,11 +57,18 @@ function compare(battle, tracker, sideId) {
       eq(`${who} protect_count`, Math.min(6, m.protectCount + (m.protectedThisTurn ? 1 : 0)),
         stall ? Math.round(Math.log(stall.counter) / Math.log(3)) : 0);
       if (p.status === 'slp') eq(`${who} sleep turns`, m.statusTurns, p.statusState.startTime - p.statusState.time);
+      if (p.status === 'frz' && p.statusState.time !== undefined) eq(`${who} freeze turns`, m.statusTurns, 3 - p.statusState.time);
+      eq(`${who} times attacked`, m.timesAttacked, p.timesAttacked);
+      const as = p.volatiles.allyswitch;
+      eq(`${who} allyswitch_count`, Math.min(6, m.allySwitchCount + (m.allySwitchedThisTurn ? 1 : 0)),
+        as ? Math.round(Math.log(as.counter) / Math.log(3)) : 0);
       if (p.status === 'tox') eq(`${who} toxic stage`, m.statusTurns, p.statusState.stage || 0);
       for (const v of ['taunt', 'encore', 'yawn']) {
         eq(`${who} ${v}`, m.volatiles[v] ? m.volatiles[v].turns : 0, p.volatiles[v] ? p.volatiles[v].duration : 0);
       }
-      if (p.volatiles.choicelock && side.id === sideId) eq(`${who} choicelock`, m.choiceLock, p.volatiles.choicelock.move);
+      // (Showdown drops the lock of an item given away only at the next turn's start)
+      if (p.volatiles.choicelock && side.id === sideId && /^choice/.test(p.item)) eq(`${who} choicelock`, m.choiceLock, p.volatiles.choicelock.move);
+      if (/^choice/.test(p.item) && !p.volatiles.choicelock && m.lastMove && m.itemKnown) eq(`${who} new item`, m.itemIsNew, true);
       if (p.volatiles.perishsong) {
         eq(`${who} perish`, m.volatiles.perishsong ? m.volatiles.perishsong.turns : 0, p.volatiles.perishsong.duration);
       }
@@ -85,6 +92,7 @@ function compare(battle, tracker, sideId) {
       if (!p) { errs.push(`${side.id} ${m.name}: unknown mon`); continue; }
       const real = p.baseMoveSlots.map(s => s.id);
       for (const mv of m.moves) if (!real.includes(mv)) errs.push(`${side.id} ${m.name}: move ${mv} not in set`);
+      if (m.firstItem) eq(`${side.id} ${m.name} first item`, m.firstItem, toID(p.set.item));
       if (m.itemKnown) eq(`${side.id} ${m.name} item`, m.item, p.item);
       if (m.baseAbility) eq(`${side.id} ${m.name} ability`, m.baseAbility, toID(p.set.ability));
     }
@@ -281,4 +289,63 @@ test('tracker swaps abilities on Skill Swap and Wandering Spirit lines', () => {
   const ind = t.sides.p2.mons.find(m => m.name === 'Indeedee');
   assert.strictEqual(ind.ability, 'intimidate');
   assert.strictEqual(rune.ability, null);
+});
+
+// Counters and lengths a decision depends on and the log only implies: Ally Switch repeats, freeze turns, hits taken (Rage
+// Fist), items swapped by Trick, and weather and screens that last 8 turns with an item closed sheets hide.
+const set = (name, item, ability, moves) => `${name} @ ${item}\nAbility: ${ability}\nEVs: 32 HP / 2 Def / 32 SpD\nCalm Nature\n${moves.map(m => `- ${m}`).join('\n')}`;
+const HIDDEN_TEAMS = [[
+  set('Pelipper', 'Damp Rock', 'Drizzle', ['Ice Beam', 'Protect', 'Roost', 'Weather Ball']),
+  set('Grimmsnarl', 'Light Clay', 'Prankster', ['Reflect', 'Light Screen', 'Trick', 'Spirit Break']),
+  set('Farigiraf', 'Sitrus Berry', 'Armor Tail', ['Ally Switch', 'Trick Room', 'Protect', 'Psychic']),
+  set('Annihilape', 'Leftovers', 'Defiant', ['Rage Fist', 'Protect', 'Bulk Up', 'Drain Punch']),
+], [
+  set('Ninetales-Alola', 'Icy Rock', 'Snow Warning', ['Aurora Veil', 'Blizzard', 'Protect', 'Freeze-Dry']),
+  set('Indeedee-F', 'Choice Scarf', 'Psychic Surge', ['Ally Switch', 'Trick', 'Follow Me', 'Psychic']),
+  set('Pelipper', 'Focus Sash', 'Drizzle', ['Ice Beam', 'Protect', 'Roost', 'Hurricane']),
+  set('Dragapult', 'Mental Herb', 'Clear Body', ['Dragon Darts', 'Light Screen', 'Reflect', 'Protect']),
+]].map(t => SDTeams.import(t.join('\n\n')));
+
+test('tracker counts Ally Switch repeats, freeze turns, hits taken and swapped items', async () => {
+  const errs = await check(40, randomPlayer, randomPlayer, 7100, () => HIDDEN_TEAMS);
+  assert.deepStrictEqual(errs.slice(0, 20), []);
+});
+
+test('closed sheets: a hidden rock or Light Clay adds its 3 turns where a guess holds it, and shows after five', async () => {
+  const {parseInputLog} = require('../lib/replay');
+  const {buildState} = require('../state');
+  const seen = {maybe: 0, long: 0, short: 0};
+  for (let g = 0; g < 40; g++) {
+    const res = await runBattle({seed: 7300 + g, p1: {name: 'a', team: HIDDEN_TEAMS[0], player: randomPlayer()},
+      p2: {name: 'b', team: HIDDEN_TEAMS[1], player: randomPlayer()}});
+    const {players} = parseInputLog(res.inputLog);
+    for (const [us, foe] of [['p1', 'p2'], ['p2', 'p1']]) {
+      const team = SDTeams.unpack(players[us].team);
+      const tracker = makeTracker(us, {team, mode: 'cts'});
+      let fed = 0;
+      replay(res.inputLog, (battle, side, request, logs) => {
+        for (const lines = logs.get(us); fed < lines.length; fed++) tracker.feed(lines[fed]);
+        if (side !== us || request.teamPreview || request.forceSwitch) return;
+        const st = buildState({request, tracker, side: us, mode: 'cts', team, format: 'gen9championsvgc2026regmd'});
+        if (!st) return;
+        const fi = foe === 'p1' ? 0 : 1;
+        const foeSide = battle.sides[fi];
+        const look = (name, shown, real) => {
+          const by = st.setters && st.setters[name];
+          if (!shown && !real) return;
+          if (!by) { assert.equal(shown, real, `${name}, game ${g} turn ${battle.turn}`); if (real > 0) seen.long++; return; }
+          assert.equal(by[0], fi);
+          const p = foeSide.pokemon.find(x => toID(x.set.species) === toID(st.sides[fi].pokemon[by[1]].baseSpecies));
+          const item = {weather: {raindance: 'damprock', snowscape: 'icyrock'}[battle.field.weather === 'snow' ? 'snowscape' : battle.field.weather], terrain: 'terrainextender'}[name] || 'lightclay';
+          const held = toID(p.set.item) === item;
+          seen[held ? 'maybe' : 'short']++;
+          assert.equal(shown + (held ? 3 : 0), real, `${name} by ${p.name}, game ${g} turn ${battle.turn}`);
+        };
+        look('weather', battle.field.weather ? st.field.weatherTurns : 0, battle.field.weather ? battle.field.weatherState.duration : 0);
+        look('terrain', battle.field.terrain ? st.field.terrainTurns : 0, battle.field.terrain ? battle.field.terrainState.duration : 0);
+        for (const k of ['reflect', 'lightscreen', 'auroraveil']) look(k, st.sides[fi].conditions[k], foeSide.sideConditions[k] ? foeSide.sideConditions[k].duration : 0);
+      });
+    }
+  }
+  assert.ok(seen.maybe > 20 && seen.long > 20 && seen.short > 20, JSON.stringify(seen));
 });

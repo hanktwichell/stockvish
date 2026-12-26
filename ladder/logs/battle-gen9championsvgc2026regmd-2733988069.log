@@ -1,0 +1,127 @@
+|t:|1798148655
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1650
+|player|p2|Opponent|1|1628
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Delphox, L50, F|
+|teampreview|4
+|
+|t:|1798148662
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|275/275
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798148665
+|switch|p1b: Indeedee|Indeedee-F, L50, F|154/154
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Psychic Terrain
+|move|p1a: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Kingambit|47/100
+|faint|p2a: Farigiraf
+|-damage|p1a: Regidrago|248/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798148666
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|2
+|
+|t:|1798148668
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Staraptor|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|61/154
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Staraptor|25/100
+|-damage|p1a: Regidrago|221/275|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798148670
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Kingambit|30/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2b: Kingambit|21/100|[from] item: Life Orb
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Staraptor
+|faint|p2b: Kingambit
+|-damage|p1a: Regidrago|194/275|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798148671
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Torkoal|atk|1
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|4
+|
+|t:|1798148673
+|switch|p1b: Gardevoir|Gardevoir, L50, M|171/171
+|-ability|p1b: Gardevoir|Drought|Trace|[from] ability: Trace|[of] p2a: Torkoal
+|move|p2a: Torkoal|Protect|p2a: Torkoal
+|-singleturn|p2a: Torkoal|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Torkoal
+|-activate|p2a: Torkoal|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798148675
+|move|p1b: Gardevoir|Expanding Force|p2a: Torkoal
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|win|StockvishSalamence

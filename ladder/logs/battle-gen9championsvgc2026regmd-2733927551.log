@@ -1,0 +1,184 @@
+|t:|1798138788
+|gametype|doubles
+|player|p1|Stockvishy|266|1683
+|player|p2|Opponent|169|1593
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Armarouge, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798138815
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|switch|p2a: Armarouge|Armarouge, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Heatran|atk|1
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Armarouge|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798138825
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Salamence|Hyper Voice|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Armarouge|42/100
+|-damage|p2b: Staraptor|25/100
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Heatran
+|move|p2a: Armarouge|Expanding Force|p1a: Salamence
+|-damage|p1a: Salamence|63/172
+|-damage|p2a: Armarouge|32/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798138828
+|switch|p1b: Primarina|Primarina, L50, F|187/187
+|turn|2
+|
+|t:|1798138838
+|move|p2a: Armarouge|Wide Guard|p2a: Armarouge
+|-singleturn|p2a: Armarouge|Wide Guard
+|move|p1a: Salamence|Hyper Voice|p2b: Staraptor|[spread] 
+|-activate|p2a: Armarouge|move: Wide Guard
+|-activate|p2b: Staraptor|move: Wide Guard
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798138848
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Armarouge|Expanding Force|p1a: Salamence|[spread] 
+|-activate|p1a: Salamence|move: Protect
+|-activate|p1b: Primarina|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798138858
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Armarouge|Expanding Force|p1b: Primarina
+|-damage|p1b: Primarina|125/187
+|-damage|p2a: Armarouge|22/100|[from] item: Life Orb
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-heal|p2a: Armarouge|29/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|136/187|[from] Grassy Terrain
+|-heal|p1b: Primarina|147/187|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798138869
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|25/100
+|move|p2a: Armarouge|Protect|p2a: Armarouge
+|-singleturn|p2a: Armarouge|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Armarouge
+|-activate|p2a: Armarouge|move: Protect
+|move|p1b: Primarina|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-heal|p2a: Armarouge|35/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|158/187|[from] Grassy Terrain
+|-heal|p1b: Primarina|169/187|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798138869
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|6
+|
+|t:|1798138880
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p2a: Armarouge|Armor Cannon|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2a: Armarouge|def|1
+|-unboost|p2a: Armarouge|spd|1
+|faint|p1a: Rillaboom
+|-damage|p2a: Armarouge|25/100|[from] item: Life Orb
+|move|p1b: Primarina|Hyper Voice|p2b: Indeedee|[spread] p2a
+|-activate|p2b: Indeedee|move: Protect
+|-supereffective|p2a: Armarouge|1
+|-damage|p2a: Armarouge|0 fnt
+|faint|p2a: Armarouge
+|
+|-heal|p1b: Primarina|180/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798138880
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1a: Salamence|Salamence-Mega, L50, M|63/172
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|7
+|
+|t:|1798138891
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Indeedee|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Indeedee|60/100
+|move|p2b: Indeedee|Psychic|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-heal|p1b: Primarina|187/187|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798138893
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|Opponent

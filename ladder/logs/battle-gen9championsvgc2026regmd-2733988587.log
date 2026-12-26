@@ -1,0 +1,175 @@
+|t:|1798148743
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1733
+|player|p2|Opponent|1|1628
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Gengar, L50, F|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798148750
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171
+|switch|p1b: Regidrago|Regidrago, L50|275/275
+|switch|p2a: Armarouge|Armarouge, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p1a: Gardevoir|Defiant|Trace|[from] ability: Trace|[of] p2b: Kingambit
+|turn|1
+|
+|t:|1798148753
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Armarouge|Wide Guard||[still]
+|-fail|p2a: Armarouge
+|
+|upkeep
+|turn|2
+|
+|t:|1798148755
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Armarouge|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Armarouge|Expanding Force|p1b: Regidrago
+|-damage|p1b: Regidrago|184/275
+|move|p1b: Regidrago|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|28/100
+|-damage|p1b: Regidrago|157/275|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798148758
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Armarouge|Expanding Force|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Incineroar|Parting Shot|p2a: Armarouge
+|-unboost|p2a: Armarouge|atk|1
+|-unboost|p2a: Armarouge|spa|1
+|
+|t:|1798148759
+|switch|p1a: Gardevoir|Gardevoir, L50, M|171/171|[from] Parting Shot
+|-ability|p1a: Gardevoir|Weak Armor|Trace|[from] ability: Trace|[of] p2a: Armarouge
+|
+|upkeep
+|turn|4
+|
+|t:|1798148762
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Armarouge|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|detailschange|p1a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p1a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1a: Gardevoir|Protect|p1a: Gardevoir
+|-singleturn|p1a: Gardevoir|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Armarouge|Expanding Force|p1b: Incineroar
+|-immune|p1b: Incineroar
+|
+|upkeep
+|turn|5
+|
+|t:|1798148764
+|move|p2a: Armarouge|Wide Guard|p2a: Armarouge
+|-singleturn|p2a: Armarouge|Wide Guard
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|153/172|[from] Recoil
+|move|p1a: Gardevoir|Trick Room|p1a: Gardevoir
+|-fieldstart|move: Trick Room|[of] p1a: Gardevoir
+|
+|upkeep
+|
+|t:|1798148765
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Gardevoir|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|6
+|
+|t:|1798148767
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Gardevoir|Expanding Force|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Incineroar|Parting Shot|p2a: Armarouge
+|-unboost|p2a: Armarouge|atk|1
+|-unboost|p2a: Armarouge|spa|1
+|
+|t:|1798148768
+|switch|p1b: Regidrago|Regidrago, L50|157/275|[from] Parting Shot
+|move|p2a: Armarouge|Armor Cannon|p1a: Gardevoir
+|-damage|p1a: Gardevoir|120/171
+|-unboost|p2a: Armarouge|def|1
+|-unboost|p2a: Armarouge|spd|1
+|
+|upkeep
+|turn|7
+|
+|t:|1798148770
+|move|p2a: Armarouge|Wide Guard|p2a: Armarouge
+|-singleturn|p2a: Armarouge|Wide Guard
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Staraptor
+|-damage|p1b: Regidrago|130/275|[from] item: Life Orb
+|move|p1a: Gardevoir|Expanding Force|p2a: Armarouge
+|-resisted|p2a: Armarouge|1
+|-damage|p2a: Armarouge|51/100
+|
+|upkeep
+|
+|t:|1798148770
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|8
+|
+|t:|1798148773
+|move|p1b: Regidrago|Earth Power|p2a: Armarouge
+|-supereffective|p2a: Armarouge|1
+|-damage|p2a: Armarouge|0 fnt
+|faint|p2a: Armarouge
+|-damage|p1b: Regidrago|103/275|[from] item: Life Orb
+|move|p1a: Gardevoir|Expanding Force|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|StockvishSalamence

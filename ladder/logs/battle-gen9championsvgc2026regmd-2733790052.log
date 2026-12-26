@@ -1,0 +1,228 @@
+|t:|1798115573
+|gametype|doubles
+|player|p1|Opponent|ghetsis|1548
+|player|p2|StockvishTyranitar|170|1797
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regice, L50|
+|poke|p1|Regieleki, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Scrafty, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798115624
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|200/200
+|switch|p2b: Kingambit|Kingambit, L50, M|203/203
+|turn|1
+|
+|t:|1798115647
+|switch|p1a: Regice|Regice, L50|100/100
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Milotic|Hypnosis|p1a: Regice|[miss]
+|-miss|p2a: Milotic|p1a: Regice
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|22/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798115674
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Regice
+|-damage|p1a: Regice|79/100
+|move|p2a: Milotic|Hypnosis|p1a: Regice|[miss]
+|-miss|p2a: Milotic|p1a: Regice
+|move|p1a: Regice|Thunderbolt|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|110/200
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|85/100|[from] ability: Ice Body
+|-heal|p2a: Milotic|122/200|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798115685
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Regice
+|-damage|p1a: Regice|64/100
+|move|p2a: Milotic|Hypnosis|p1b: Regieleki|[miss]
+|-miss|p2a: Milotic|p1b: Regieleki
+|move|p1a: Regice|Thunderbolt|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|32/200
+|-status|p2a: Milotic|par
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|70/100|[from] ability: Ice Body
+|-heal|p2a: Milotic|44/200 par|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798115698
+|switch|p2a: Ceruledge|Ceruledge, L50, M|182/182
+|move|p1b: Regieleki|Volt Switch|p2a: Ceruledge
+|-damage|p2a: Ceruledge|106/182
+|
+|t:|1798115703
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100|[from] Volt Switch
+|move|p1a: Regice|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Ceruledge|73/182
+|-damage|p2b: Kingambit|161/203
+|-status|p2b: Kingambit|frz
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|118/182|[from] item: Sitrus Berry
+|cant|p2b: Kingambit|frz
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|75/100|[from] ability: Ice Body
+|upkeep
+|turn|5
+|
+|t:|1798115708
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Basculegion|Flip Turn|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1a: Regice|Blizzard|p2a: Ceruledge|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|125/203 frz
+|cant|p2b: Kingambit|frz
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798115713
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|43/100
+|move|p1b: Basculegion|Flip Turn|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|t:|1798115718
+|switch|p1b: Froslass|Froslass-Mega, L50, F|22/100|[from] Flip Turn
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Regice|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|72/203 frz
+|-curestatus|p2b: Kingambit|frz|[msg]
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|81/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1798115728
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regice|atk|1
+|-unboost|p1b: Regieleki|atk|1
+|turn|7
+|
+|t:|1798115734
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Regieleki|Electroweb|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|103/189
+|-boost|p2a: Staraptor|spe|1
+|move|p2a: Staraptor|Close Combat|p1b: Regieleki
+|-enditem|p1b: Regieleki|Focus Sash
+|-damage|p1b: Regieleki|1/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Regice|Blizzard|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|87/100|[from] ability: Ice Body
+|upkeep
+|
+|t:|1798115734
+|switch|p2a: Milotic|Milotic, L50, M|44/200 par
+|turn|8
+|
+|t:|1798115751
+|move|p2b: Kingambit|Sucker Punch|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|move|p1a: Regice|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|20/203
+|move|p2a: Milotic|Hypnosis|p1a: Regice|[miss]
+|-miss|p2a: Milotic|p1a: Regice
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|93/100|[from] ability: Ice Body
+|-heal|p2a: Milotic|56/200 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798115756
+|switch|p1b: Basculegion|Basculegion, L50, M|43/100
+|turn|9
+|
+|t:|1798115761
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Regice|Thunderbolt|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Regice|99/100|[from] ability: Ice Body
+|-heal|p2a: Milotic|68/200 par|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798115768
+|move|p1b: Basculegion|Aqua Jet|p2a: Milotic
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|48/200 par
+|move|p1a: Regice|Thunderbolt|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-crit|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|
+|win|Opponent

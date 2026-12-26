@@ -1,6 +1,6 @@
-# Teams from real matches between people (Dec 24)
+# Teams from real matches between people (Dec 25)
 
-The simulators play our teams with programs, and nearly all our ladder opponents are programs too. This is the evidence that involves only people: 18,609 matches between 3,498 players at 146 Limitless Reg M-D events, with both players' full teams (`meta/matches`, collected by `scripts/collect-matches.mjs`).
+The simulators play our teams with programs, and nearly all our ladder opponents are programs too. This is the evidence that involves only people: 20,003 matches between 3,643 players at 150 Limitless Reg M-D events, with both players' full teams (`meta/matches`, collected by `scripts/collect-matches.mjs`).
 
 ## The model
 
@@ -18,7 +18,9 @@ So the team adds about half as much as the players do, and most of a match stays
 
 ### Tested on new tournaments
 
-After all of this was built, six more events were played (Dec 22 and 23, 872 matches). `match-model.py --unseen` predicts them from the first 140 events alone. Nothing in the model was chosen with them. It was right in 60.0% of the matches, with a log loss of 0.6577 against 0.6707 for the players only. With both players treated as unknown, the better team by the model won about as often as it should:
+**A second time on Dec 25.** Four more events, 1,394 matches, most of them from Shaymin's Xmas Showdown (422 players, the largest Reg M-D event so far). Predicted from the other 146 events, the model was right in 61.3%, with a log loss of 0.6539 against 0.6727 for the players only. Each part of it (Pokémon, who beats whom, items and teammates) helped again. The better team by the model won a little more often than it should: 58.6 ± 2.3% where it gives 50 to 54%, 56.0 ± 2.6% (54 to 57%), 64.1 ± 2.7% (57 to 62%) and 65.6 ± 3.0% (62% or more, expected 66.0%). Both checks are in [`results/matches/unseen.md`](../results/matches/unseen.md).
+
+**The first time, on Dec 24.** After the model was built, six more events were played (Dec 22 and 23, 872 matches). `match-model.py --unseen` predicts them from the first 140 events alone. Nothing in the model was chosen with them. It was right in 60.0% of the matches, with a log loss of 0.6577 against 0.6707 for the players only. With both players treated as unknown, the better team by the model won about as often as it should:
 
 | The model gives the better team | Matches | Should win | Won |
 |---|---|---|---|
@@ -27,7 +29,7 @@ After all of this was built, six more events were played (Dec 22 and 23, 872 mat
 | 57 to 62% | 203 | 59.6% | 59.6 ± 3.4% |
 | 62% or more | 155 | 66.5% | 69.0 ± 3.7% |
 
-The ratings below use all 146 events. None moved by more than 1.8 points. The tables of the model's parts above and of the search below are from the first 140.
+The ratings below use all 150 events. The last four moved none by more than 2.5 points. The tables of the model's parts above and of the search below are from the first 140.
 
 ## Rating a team
 
@@ -35,17 +37,17 @@ The ratings below use all 146 events. None moved by more than 1.8 points. The ta
 
 | Our team | People | |
 |---|---|---|
-| Salamence / Kingambit | 62.1 ± 2.5 | |
-| Floette / Kingambit | 58.5 ± 1.8 | |
-| Gardevoir | 53.9 ± 2.7 | |
-| Team S (Snow) | 49.6 ± 2.7 | |
-| Garchomp-Z / Floette | 49.0 ± 2.4 | |
-| Team A | 48.7 ± 2.5 | our best on the ladder |
-| Froslass / Staraptor | 43.5 ± 2.6 | near the top in the simulator |
+| Salamence / Kingambit | 61.3 ± 2.8 | |
+| Floette / Kingambit | 59.0 ± 1.7 | |
+| Gardevoir | 53.9 ± 1.6 | |
+| Team S (Snow) | 50.2 ± 2.9 | |
+| Garchomp-Z / Floette | 49.3 ± 2.0 | |
+| Team A | 48.9 ± 2.3 | our best on the ladder |
+| Froslass / Staraptor | 43.1 ± 2.5 | near the top in the simulator |
 
 An average tournament team scores about 44, because the field is made of top-8 lists.
 
-Could one strong player be behind a rating? Nobody in the data has brought our Salamence / Kingambit six, and one player has 89 of the 122 wins by teams that share five of its Pokémon. Leaving that player out only moves it to 60.9, because the model had already put those wins down to the player. The table has this figure for every team.
+Could one strong player be behind a rating? Nobody in the data has brought our Salamence / Kingambit six, and one player has 93 of the 148 wins by teams that share five of its Pokémon. Leaving that player out only moves it to 60.2, because the model had already put those wins down to the player. The table has this figure for every team.
 
 ## Building a team
 
@@ -63,7 +65,7 @@ Building with the events up to Dec 12 and rating with the later ones gives 43, 5
 
 The eight results are in `meta/match-teams` (`scripts/match-teams.mjs` adds the sets people used most; the stat points are guesses). Nobody has brought any of them. They agree on a core: **Basculegion, Sneasler, Incineroar and Kingambit** with two of Mega Salamence, Mega Raichu Y and Mega Floette, or Mega Charizard Y and Mega Metagross with Regidrago or Venusaur.
 
-Run again with the six new events ([`search-dec24.txt`](../results/matches/search-dec24.txt)), 8 of 12 starting teams end at the same two sixes as before: Mega Salamence, Basculegion, Incineroar, Kingambit and Sneasler with Mega Floette (6) or Mega Raichu Y (2). So the eight teams stay as they are. People are arriving at much the same core: Salamence, Kingambit, Basculegion and Sneasler were together on the winning team at three of the six bigger tournaments of Dec 20 to 23.
+Run again with the six new events ([`search-dec24.txt`](../results/matches/search-dec24.txt)), 8 of 12 starting teams end at the same two sixes as before: Mega Salamence, Basculegion, Incineroar, Kingambit and Sneasler with Mega Floette (6) or Mega Raichu Y (2). With the four events of Dec 25 ([`search-dec25.txt`](../results/matches/search-dec25.txt)) it is 8 of 12 again: with Mega Floette 5 times and with Mega Raichu Y 3 times. So the eight teams stay as they are. People are arriving at much the same core: Salamence, Kingambit, Basculegion and Sneasler were together on the winning team at three of the six bigger tournaments of Dec 20 to 23.
 
 ## Moves and natures
 
@@ -84,18 +86,18 @@ About half of the simulator's matchup differences are luck in 10 games, so the l
 
 ## Matchups of the best teams
 
-`scripts/match-prep.py` combines the two for six teams, after about 590 simulated games each against the tournament field: [`results/matches/prep.md`](../results/matches/prep.md). Mega Raichu Y + Mega Salamence with the core is the best new team by both: 59% by the matches after the search's correction (63% before) and 66.5 ± 1.8% in the simulator. Our Salamence / Kingambit / Arcanine-Hisui team is level with it at 62% and 64%. Mega Charizard Y + Mega Metagross + Regidrago is the one they disagree on: 58% corrected against 42%.
+`scripts/match-prep.py` combines the two for six teams, after about 590 simulated games each against the tournament field: [`results/matches/prep.md`](../results/matches/prep.md). Mega Raichu Y + Mega Salamence with the core is the best new team by both: 60% by the matches after the search's correction (64% before) and 66.5 ± 1.8% in the simulator. Our Salamence / Kingambit / Arcanine-Hisui team is level with it at 61% and 64%. Mega Charizard Y + Mega Metagross + Regidrago is the one they disagree on: 58% corrected against 42%.
 
 Most of the six have trouble with Kingambit and Indeedee-F, and with rain or Archaludon teams. All do well against Rillaboom, Primarina and Heatran, which are most of the Froslass teams.
 
 ## The core that is taking over, and what beats it
 
-Mega Salamence, Kingambit, Basculegion and Sneasler together went from 2 of 1,884 teams on Dec 2 to 5 to 14 of 520 on Dec 22 and 23 (2.7%). Teams with the four won 240 of 408 matches against the rest (58.8%), partly because good players bring them: at equal skill the model gives an average one 54.4% against recent top-8 teams. `scripts/match-core.py` looks for what stops it ([`results/matches/core.md`](../results/matches/core.md)):
+Mega Salamence, Kingambit, Basculegion and Sneasler together went from 2 of 1,884 teams on Dec 2 to 5 to 55 of 2,086 on Dec 18 to 21 (2.6%), and 2.4% since. Teams with the four won 336 of 551 matches against the rest (61.0%), partly because good players bring them: at equal skill the model gives an average one 54.9% against recent top-8 teams. **At the largest event so far (Dec 21, 422 players) the 20 teams with them went 87-45 against the rest and came 1st and 4th.** `scripts/match-core.py` looks for what stops it ([`results/matches/core.md`](../results/matches/core.md)):
 
-- Nothing common beats it. Mega Metagross (20-21), Farigiraf (25-27) and Life Orb Regidrago (23-26) come closest. Rillaboom, Primarina and Heatran do worst.
-- Of our own teams, Mega Salamence / Kingambit / Arcanine-Hisui does best against it (58%), and it is at 61.5% against the 48 top-8 lists of Dec 20 to 23. The match-built teams are at 53 to 57% and 56 to 62%, before taking off the 5 to 8 points the search flatters them by. Froslass, Sand and the other Raichu teams are at 45% or less against both.
-- So **Mega Salamence / Kingambit / Arcanine-Hisui is our pick for a tournament now**.
-- The model's best single change to it is Basculegion for Rillaboom (62.1 to between 63.7 and 64.8 against `meta/tour-field`, depending on its item; such swaps have held a bit over half of their gain on unseen events). The model can't separate the items, so four versions wait for a simulator test in `results/candidates/salamence-basculegion/`.
+- Nothing common beats it. Mega Metagross (25-28), Life Orb Regidrago (29-34) and Indeedee-F (23-28) come closest.
+- Of the teams we have built by hand, Mega Salamence / Kingambit / Arcanine-Hisui does best against it (57%), and it is at 60% against the 64 top-8 lists since Dec 20. The match-built teams are at 52 to 58% and 57 to 63%, before taking off the 5 to 8 points the search flatters them by. Froslass, Sand and the other Raichu teams are at 45% or less against both.
+- So **Mega Salamence / Kingambit / Arcanine-Hisui is our pick for a tournament now**, with the stat spreads of `teams/salamence-kingambit-arcanine-spreads.txt` since Dec 25.
+- The model's best single change to it is Basculegion for Rillaboom (62.1 to between 63.7 and 64.8 against `meta/tour-field`, depending on its item; such swaps have held a bit over half of their gain on unseen events). The model can't separate the items, so we tested four versions in the simulator (`results/candidates/salamence-basculegion/`, `results/engine/salamence-basculegion.md`: 506 full-strength games each against `meta/tour-field`, seed 8821, Dec 25). **None beat the current team**, at 66.1 ± 2.0: Choice Scarf 64.3, Mystic Water 62.4, Assault Vest 61.1 and Choice Band 60.3, all ± 2.0. The model expected a gain of only 2 to 3 points and the two disagree on its direction, so Rillaboom stays.
 
 ## What this cannot tell
 

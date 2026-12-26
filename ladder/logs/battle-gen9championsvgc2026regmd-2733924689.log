@@ -1,0 +1,202 @@
+|t:|1798138338
+|gametype|doubles
+|player|p1|Opponent|169|1738
+|player|p2|StockvishTyranitar|170|1820
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798138346
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, F|200/200
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798138349
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|84/100
+|move|p1b: Froslass|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-damage|p2a: Milotic|164/200
+|-damage|p2b: Raichu|74/167
+|cant|p1a: Sneasler|flinch
+|move|p2a: Milotic|Hypnosis|p1a: Sneasler|[miss]
+|-miss|p2a: Milotic|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|176/200|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798138352
+|move|p2b: Raichu|Zap Cannon|p1b: Froslass
+|-damage|p1b: Froslass|26/100
+|-status|p1b: Froslass|par
+|move|p1a: Sneasler|Close Combat|p2a: Milotic
+|-damage|p2a: Milotic|68/200
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Milotic|Hypnosis|p1a: Sneasler
+|-status|p1a: Sneasler|slp|[from] move: Hypnosis
+|move|p1b: Froslass|Shadow Ball|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|80/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798138354
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|152/152
+|turn|3
+|
+|t:|1798138359
+|move|p2b: Ninetales|Blizzard|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Sneasler|1/100 slp
+|-damage|p1b: Froslass|4/100 par
+|cant|p1a: Sneasler|slp
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p1b: Froslass|Shadow Ball|p2a: Milotic
+|-damage|p2a: Milotic|13/200
+|-unboost|p2a: Milotic|spd|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|25/200|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798138362
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Ninetales|Blizzard|p1b: Froslass|[spread] p1a
+|-activate|p1b: Froslass|move: Protect
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Milotic|Hypnosis|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Milotic|37/200|[from] item: Leftovers
+|upkeep
+|
+|t:|1798138363
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|5
+|
+|t:|1798138366
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p1a: Dondozo|Order Up|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-boost|p1a: Dondozo|atk|1
+|move|p2b: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|60/100
+|
+|-weather|none
+|-heal|p1a: Dondozo|66/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798138366
+|switch|p2a: Kingambit|Kingambit, L50, M|203/203
+|turn|6
+|
+|t:|1798138368
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Ninetales|Encore|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|72/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798138370
+|move|p1a: Dondozo|Earthquake|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|29/203
+|-damage|p2b: Ninetales|9/152
+|move|p2b: Ninetales|Encore|p1a: Dondozo
+|-start|p1a: Dondozo|Encore
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|52/100
+|
+|-heal|p1a: Dondozo|58/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798138372
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Dondozo|Earthquake|p2b: Ninetales|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Ninetales|move: Protect
+|
+|-heal|p1a: Dondozo|64/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798138374
+|move|p2b: Ninetales|Protect||[still]
+|-fail|p2b: Ninetales
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Dondozo|Earthquake|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-heal|p1a: Dondozo|70/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798138376
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Dondozo|Earthquake|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

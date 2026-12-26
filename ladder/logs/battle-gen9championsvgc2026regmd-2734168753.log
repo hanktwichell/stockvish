@@ -1,0 +1,174 @@
+|t:|1798184883
+|gametype|doubles
+|player|p1|Opponent|102|1652
+|player|p2|Stockvishy|266|1723
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, M|
+|teampreview|4
+|
+|t:|1798184892
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Golisopod|Golisopod, L50, M|182/182
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798184895
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|109/224
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|165/224|[from] item: Sitrus Berry
+|move|p2b: Golisopod|Leech Life|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|88/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798184899
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|51/100
+|move|p1b: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|44/224
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798184901
+|switch|p2b: Garchomp|Garchomp, L50, M|185/185
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p2a: Farigiraf|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|14/100
+|move|p1b: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798184903
+|switch|p2a: Golisopod|Golisopod-Mega, L50, M|182/182
+|turn|4
+|
+|t:|1798184907
+|move|p2a: Golisopod|Iron Head|p1a: Primarina
+|-damage|p1a: Primarina|31/100
+|move|p1a: Primarina|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|move|p1b: Staraptor|Close Combat|p2a: Golisopod
+|-damage|p2a: Golisopod|124/182
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|-heal|p1a: Primarina|38/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798184907
+|switch|p2b: Archaludon|Archaludon, L50, F|197/197
+|turn|5
+|
+|t:|1798184910
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Golisopod|Iron Head|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|
+|-heal|p1a: Primarina|44/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798184913
+|move|p1b: Staraptor|Close Combat|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|23/197
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot|p1a: Primarina|[from] lockedmove
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2a: Golisopod|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-heal|p2b: Archaludon|35/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798184914
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Heatran|Heatran, L50, F|88/100
+|turn|7
+|
+|t:|1798184917
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1b: Regidrago|Earth Power|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Golisopod|[spread] p2a
+|-activate|p2b: Archaludon|move: Protect
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|-damage|p1a: Heatran|78/100|[from] item: Life Orb
+|
+|-heal|p2b: Archaludon|47/197|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798184919
+|move|p1b: Regidrago|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|win|Opponent

@@ -1,0 +1,108 @@
+|t:|1798132634
+|gametype|doubles
+|player|p1|Stockvishy|266|1627
+|player|p2|Opponent|265|1474
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798132677
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798132692
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Whimsicott|[spread] p2a
+|-activate|p2b: Whimsicott|move: Protect
+|-supereffective|p2a: Garchomp|2
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p1b: Glimmora|Earth Power|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798132693
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1798132708
+|move|p2b: Whimsicott|Protect||[still]
+|-fail|p2b: Whimsicott
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Kingambit|81/100
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|move|p1b: Glimmora|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|14/100
+|move|p2a: Kingambit|Iron Head|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798132725
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|move|p1a: Ninetales|Blizzard|p2b: Charizard|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2b: Charizard
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Charizard|27/100
+|faint|p2a: Kingambit
+|move|p1b: Glimmora|Power Gem|p2b: Charizard
+|-supereffective|p2b: Charizard|2
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798132725
+|switch|p2a: Whimsicott|Whimsicott, L50, F|1/100
+|-status|p2a: Whimsicott|psn
+|turn|4
+|
+|t:|1798132732
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|move|p2a: Whimsicott|Protect||[still]
+|-fail|p2a: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Whimsicott|0 fnt|[from] psn
+|faint|p2a: Whimsicott
+|
+|win|Stockvishy

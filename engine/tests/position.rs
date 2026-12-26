@@ -358,3 +358,70 @@ fn asked_plays_get_a_value() {
     assert!(few.contains(&odd) && few.len() <= 3, "{few:?}");
     assert_eq!(ask(&state, 1000).len(), all.len() + 1);
 }
+
+/// Revival Blessing: the "switch" its user is asked for picks a fainted Pokémon, one still in its slot included.
+#[test]
+fn a_revival_picks_a_fainted_one() {
+    let mon = |sp: &str, moves: [&str; 4], active: Option<u8>, hp: u32| {
+        serde_json::json!({"species": sp, "baseSpecies": sp, "ability": "", "item": "", "itemKnown": true, "moves": moves, "hpPercent": hp,
+            "active": active, "fainted": hp == 0, "volatiles": [], "revealed": true, "brought": 1})
+    };
+    let side = |ally: u32, back: u32| serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": [
+        mon("pawmot", ["doubleshock", "revivalblessing", "fakeout", "closecombat"], Some(0), 60),
+        mon("garchomp", ["earthquake", "dragonclaw", "rockslide", "protect"], Some(1), ally),
+        mon("whimsicott", ["encore", "moonblast", "tailwind", "protect"], None, back),
+        mon("salamence", ["hypervoice", "tailwind", "dracometeor", "protect"], None, 0)]});
+    let read = |ally, back, reviving: bool| {
+        let mut v = serde_json::json!({"format": "gen9championsvgc2026regmd", "request": "switch", "side": 0, "turn": 5, "midTurn": true,
+            "forceSwitch": [true, false], "field": {}, "sides": [side(ally, back), side(100, 100)]});
+        if reviving {
+            v["reviving"] = serde_json::json!([true, false]);
+        }
+        let b = from_json(&v).unwrap().battle;
+        let mut c: Vec<String> = b.legal_choices(0, false).iter().map(|c| b.choice_string(0, c)).collect();
+        c.sort();
+        c
+    };
+    assert_eq!(read(0, 100, true), ["switch 2, pass", "switch 4, pass"]);
+    assert_eq!(read(100, 0, true), ["switch 3, pass", "switch 4, pass"]); // nobody on the bench, still a choice
+    assert_eq!(read(100, 100, false), ["switch 3, pass"]); // U-turn: only the ones who can fight
+}
+
+/// Random formats: levels, whole teams of six, guesses at the Pokémon not seen yet, Sleep Clause, and a transformed Ditto
+/// (the copied Pokémon's stats and moves, its own HP).
+#[test]
+fn random_format_states() {
+    let mon = |sp: &str, level: u8, ability: &str, item: &str, moves: &[&str], active: Option<u8>| {
+        let p = 11;
+        serde_json::json!({"species": sp, "baseSpecies": sp, "level": level, "ability": ability, "item": item, "moves": moves, "nature": "serious",
+            "sp": {"hp": p, "atk": p, "def": p, "spa": p, "spd": p, "spe": p}, "hpPercent": 100, "active": active, "fainted": false,
+            "volatiles": [], "revealed": active.is_some(), "brought": 1})
+    };
+    let garchomp = ["earthquake", "dragonclaw", "rockslide", "protect"];
+    let mut ditto = mon("ditto", 56, "roughskin", "choicescarf", &["transform"], Some(0));
+    ditto["transform"] = serde_json::json!({"species": "garchomp", "baseSpecies": "garchomp", "side": 1, "moves": garchomp, "pp": [5, 4, 5, 5]});
+    let bench = ["milotic", "torkoal", "whimsicott", "kingambit"].map(|s| mon(s, 50, "", "leftovers", &["protect"], None));
+    let mut ours = vec![ditto, mon("incineroar", 49, "intimidate", "sitrusberry", &["fakeout", "flareblitz"], Some(1))];
+    ours.extend(bench.clone());
+    let theirs = vec![mon("garchomp", 46, "roughskin", "lifeorb", &garchomp, Some(0)), mon("farigiraf", 50, "armortail", "sitrusberry", &["trickroom"], Some(1))];
+    let guess = |last: &str| { let mut g = bench[..3].to_vec(); g.push(mon(last, 50, "", "leftovers", &["protect"], None)); g };
+    let v = serde_json::json!({"request": "move", "side": 0, "turn": 2, "teamSize": 6, "cts": true, "field": {}, "sides": [
+        {"conditions": {}, "megaUsed": false, "pokemon": ours},
+        {"conditions": {}, "megaUsed": false, "pokemon": theirs, "unseen": [guess("kingambit"), guess("sinistcha")]}]});
+    let d = vgc::dex::dex();
+    let b = from_json(&v).unwrap().battle;
+    assert!(b.sleep_clause);
+    assert_eq!((b.sides[0].n, b.sides[1].n), (6, 6));
+    let (copy, real) = (&b.sides[0].mons[0], &b.sides[1].mons[0]);
+    assert_eq!((copy.species, copy.stats[1..].to_vec(), copy.moves, copy.ability), (real.species, real.stats[1..].to_vec(), real.moves, real.ability));
+    assert_eq!((copy.pp, copy.level, real.level), ([5, 4, 5, 5], 56, 46));
+    // Ditto's own HP at level 56: floor((2*48 + 31 + 21) * 56 / 100) + 66
+    assert_eq!(copy.maxhp, 148 * 56 / 100 + 66);
+    // it goes back to a Ditto when it leaves
+    assert_eq!(copy.transformed.unwrap().species, d.species_id("ditto").unwrap());
+    let seen: std::collections::HashSet<u16> = determinizations(&v, 24, 5).unwrap().iter().map(|x| x.battle.sides[1].mons[5].species as u16).collect();
+    assert_eq!(seen.len(), 2, "both guesses at their last Pokémon come up");
+    // and a turn can be searched
+    let r = vgc::search::search_multi(&[b], 0, &vgc::search::SearchParams { time_ms: 200, ..Default::default() });
+    assert!(!r.choices.is_empty());
+}

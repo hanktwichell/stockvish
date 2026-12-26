@@ -1,0 +1,138 @@
+|t:|1798128645
+|gametype|doubles
+|player|p1|Stockvishy|266|1643
+|player|p2|Opponent|169|1461
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Latios, L50, M|
+|teampreview|4
+|
+|t:|1798128671
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Latios|Latios, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798128681
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Latios
+|-damage|p2b: Latios|89/100
+|move|p2a: Rillaboom|Fake Out|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|159/172
+|cant|p2b: Latios|flinch
+|cant|p1b: Arcanine|flinch
+|
+|-heal|p1b: Arcanine|169/172|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798128692
+|move|p2a: Rillaboom|Grassy Glide|p1b: Arcanine
+|-damage|p1b: Arcanine|85/172
+|move|p1a: Raichu|Zap Cannon|p2b: Latios
+|-resisted|p2b: Latios|1
+|-damage|p2b: Latios|50/100g
+|-status|p2b: Latios|par
+|move|p1b: Arcanine|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Latios|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Latios|spa|2
+|faint|p1a: Raichu
+|
+|-heal|p1b: Arcanine|95/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798128694
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|turn|3
+|
+|t:|1798128704
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|89/100
+|cant|p2a: Staraptor|flinch
+|move|p1b: Arcanine|Head Smash|p2a: Staraptor
+|-damage|p2a: Staraptor|35/100
+|
+|-heal|p1b: Arcanine|105/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798128714
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Heatran|Earth Power|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-damage|p2b: Heatran|90/100|[from] item: Life Orb
+|move|p1a: Rillaboom|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-damage|p2b: Heatran|5/100
+|
+|-heal|p2b: Heatran|11/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798128715
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|turn|5
+|
+|t:|1798128725
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Heatran|Heat Wave|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|-heal|p2b: Heatran|17/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798128725
+|switch|p2a: Latios|Latios, L50, M|50/100g par
+|turn|6
+|
+|t:|1798128734
+|move|p2b: Heatran|Earth Power|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Heatran|8/100|[from] item: Life Orb
+|
+|win|Opponent

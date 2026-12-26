@@ -1,0 +1,192 @@
+|t:|1798125592
+|gametype|doubles
+|player|p1|Opponent|1|1904
+|player|p2|Stockvish Bot|266|1851
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798125601
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798125611
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|82/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|32/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|182/207
+|-damage|p2b: Sneasler|100/155
+|cant|p1b: Staraptor|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798125621
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|71/100
+|-status|p1a: Basculegion|psn
+|move|p1b: Staraptor|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|
+|-damage|p1a: Basculegion|59/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798125631
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Basculegion|Liquidation|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Liquidation|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|21/100 psn
+|-unboost|p1a: Basculegion|def|1
+|
+|-damage|p1a: Basculegion|9/100 psn|[from] psn
+|upkeep
+|
+|t:|1798125633
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|4
+|
+|t:|1798125641
+|move|p1b: Staraptor|Close Combat|p2b: Farigiraf
+|-damage|p2b: Farigiraf|91/224
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|147/224|[from] item: Sitrus Berry
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|50/210
+|move|p2a: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|31/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-damage|p1a: Basculegion|0 fnt|[from] psn
+|faint|p1a: Basculegion
+|upkeep
+|
+|t:|1798125642
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798125657
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Farigiraf|Psychic|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-heal|p2b: Farigiraf|161/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798125657
+|switch|p2a: Kingambit|Kingambit, L50, F|182/207
+|turn|6
+|
+|t:|1798125671
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Kingambit|Iron Head|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-heal|p2a: Kingambit|194/207|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|175/224|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798125685
+|switch|p1b: Regidrago|Regidrago, L50|32/100
+|move|p2a: Kingambit|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|56/100
+|move|p2b: Farigiraf|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|4/224
+|-damage|p1a: Rillaboom|28/100|[from] Recoil
+|
+|-heal|p2a: Kingambit|206/207|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|18/224|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|34/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798125686
+|switch|p1b: Staraptor|Staraptor-Mega, L50, M|31/100
+|turn|8
+|
+|t:|1798125694
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Farigiraf|Psychic|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|32/224|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|9
+|
+|t:|1798125698
+|move|p1b: Staraptor|Close Combat|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Farigiraf
+|move|p2a: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|win|Stockvish Bot

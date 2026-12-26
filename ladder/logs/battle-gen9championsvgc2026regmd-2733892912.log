@@ -1,0 +1,191 @@
+|t:|1798133276
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1914
+|player|p2|Opponent|266|1772
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798133295
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Volcarona|Volcarona, L50, M|100/100
+|turn|1
+|
+|t:|1798133315
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Raichu|Fake Out|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Volcarona|Quiver Dance|p2b: Volcarona
+|-boost|p2b: Volcarona|spa|1
+|-boost|p2b: Volcarona|spd|1
+|-boost|p2b: Volcarona|spe|1
+|move|p1b: Gholdengo|Shadow Ball|p2a: Raichu
+|-damage|p2a: Raichu|16/100
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798133331
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p1a: Arcanine|Extreme Speed|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Volcarona|Heat Wave|p1a: Arcanine|[spread] p1a
+|-activate|p1b: Gholdengo|move: Protect
+|-resisted|p1a: Arcanine|2
+|-damage|p1a: Arcanine|145/172
+|
+|upkeep
+|
+|t:|1798133332
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798133341
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Basculegion|Flip Turn|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Volcarona|Heat Wave|p1b: Gholdengo|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|upkeep
+|
+|t:|1798133341
+|switch|p1b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Volcarona|atk|1
+|turn|4
+|
+|t:|1798133346
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Arcanine|Protect||[still]
+|-fail|p1a: Arcanine
+|move|p2a: Basculegion|Flip Turn|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|t:|1798133346
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Volcarona|Heat Wave|p1b: Staraptor
+|-damage|p1b: Staraptor|17/162
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|
+|upkeep
+|
+|t:|1798133347
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|turn|5
+|
+|t:|1798133350
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Volcarona
+|-damage|p2b: Volcarona|82/100
+|cant|p2b: Volcarona|flinch
+|
+|-heal|p2b: Volcarona|89/100|[from] Grassy Terrain
+|-heal|p2b: Volcarona|95/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798133353
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p2b: Volcarona|Protect|p2b: Volcarona
+|-singleturn|p2b: Volcarona|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|74/100
+|move|p1b: Staraptor|Brave Bird|p2b: Volcarona
+|-activate|p2b: Volcarona|move: Protect
+|
+|-heal|p2b: Volcarona|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|80/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798133356
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Volcarona
+|-resisted|p2b: Volcarona|2
+|-damage|p2b: Volcarona|85/100
+|move|p2b: Volcarona|Struggle Bug|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|33/207
+|-unboost|p1a: Rillaboom|spa|1
+|
+|-heal|p1a: Rillaboom|45/207|[from] Grassy Terrain
+|-heal|p2b: Volcarona|92/100|[from] Grassy Terrain
+|-heal|p2b: Volcarona|98/100|[from] item: Leftovers
+|-heal|p2a: Rillaboom|86/100|[from] Grassy Terrain
+|-sideend|p1: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798133358
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|65/100
+|move|p2b: Volcarona|Struggle Bug|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Volcarona|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|71/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798133360
+|move|p2b: Volcarona|Struggle Bug|p1b: Staraptor
+|-resisted|p1b: Staraptor|2
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|win|Opponent

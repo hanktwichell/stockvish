@@ -1,0 +1,151 @@
+|t:|1798184188
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1852
+|player|p2|Opponent|169|1906
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798184198
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Dondozo|Dondozo, L50, F|100/100
+|turn|1
+|
+|t:|1798184202
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Dondozo|Protect||[still]
+|-fail|p2b: Dondozo
+|
+|upkeep
+|turn|2
+|
+|t:|1798184205
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2a: Tatsugiri|ability: Commander|[of] p2b: Dondozo
+|-boost|p2b: Dondozo|atk|2
+|-boost|p2b: Dondozo|spa|2
+|-boost|p2b: Dondozo|spe|2
+|-boost|p2b: Dondozo|def|2
+|-boost|p2b: Dondozo|spd|2
+|move|p1a: Raichu|Zap Cannon|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|12/100
+|-status|p2b: Dondozo|par
+|move|p1b: Arcanine|Flare Blitz|p2b: Dondozo
+|-resisted|p2b: Dondozo|1
+|-damage|p2b: Dondozo|2/100 par
+|move|p2b: Dondozo|Earthquake|p1a: Raichu|[spread] p1a,p1b
+|-supereffective|p1a: Raichu|1
+|-supereffective|p1b: Arcanine|2
+|-damage|p1a: Raichu|0 fnt
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|faint|p1a: Raichu
+|
+|-heal|p2b: Dondozo|8/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798184205
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798184207
+|move|p2b: Dondozo|Protect|p2b: Dondozo
+|-singleturn|p2b: Dondozo|Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Dondozo
+|-activate|p2b: Dondozo|move: Protect
+|
+|-heal|p1b: Arcanine|13/202|[from] Grassy Terrain
+|-heal|p2b: Dondozo|14/100 par|[from] Grassy Terrain
+|-heal|p2b: Dondozo|20/100y par|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798184209
+|move|p2b: Dondozo|Protect||[still]
+|-fail|p2b: Dondozo
+|move|p1a: Rillaboom|Grassy Glide|p2b: Dondozo
+|-supereffective|p2b: Dondozo|1
+|-damage|p2b: Dondozo|0 fnt
+|faint|p2b: Dondozo
+|move|p1b: Arcanine|Head Smash|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|
+|-heal|p1b: Arcanine|25/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798184210
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|5
+|
+|t:|1798184212
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|42/204
+|-status|p1a: Rillaboom|psn
+|move|p2b: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Rillaboom|92/100|[from] Recoil
+|-damage|p2b: Rillaboom|82/100|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|88/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|37/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798184213
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|turn|6
+|
+|t:|1798184215
+|move|p2a: Sneasler|Rock Slide|p1a: Annihilape|[spread] p1a,p1b
+|-resisted|p1a: Annihilape|1
+|-supereffective|p1b: Arcanine|1
+|-damage|p1a: Annihilape|166/187
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p2b: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2b: Rillaboom|57/100|[from] Recoil
+|-damage|p2b: Rillaboom|48/100|[from] item: Life Orb
+|
+|win|Opponent

@@ -74,9 +74,19 @@ function benchIndices(request) {
   return res;
 }
 
+/** Whether the slot's Pokémon used Revival Blessing: its "switch" picks who comes back, one of our fainted Pokémon. */
+function revivingSlot(request, slot) {
+  const p = request.side.pokemon[slot];
+  return !!(request.forceSwitch && request.forceSwitch[slot] && p && p.reviving);
+}
+
 /** Per-slot options for a forced switch request. */
 function switchSlotOptions(request, slot) {
   if (!request.forceSwitch[slot]) return [{choice: 'pass', kind: 'pass'}];
+  if (revivingSlot(request, slot)) {
+    return request.side.pokemon.map((p, k) => ({choice: `switch ${k + 1}`, kind: 'switch', switchTo: k}))
+      .filter(o => isFainted(request.side.pokemon[o.switchTo]));
+  }
   const bench = benchIndices(request);
   if (!bench.length) return [{choice: 'pass', kind: 'pass'}];
   const out = bench.map(k => ({choice: `switch ${k + 1}`, kind: 'switch', switchTo: k}));
@@ -103,7 +113,9 @@ function combinable(a, b) {
 function jointOk(request, slots) {
   if (slots.length === 2 && !combinable(slots[0], slots[1])) return false;
   if (request.forceSwitch) {
-    const need = Math.min(benchIndices(request).length, forcedCount(request));
+    // a revival takes one of these switches, and is made even when nobody is left to switch in
+    const reviving = request.forceSwitch.filter((_, slot) => revivingSlot(request, slot)).length;
+    const need = Math.max(reviving, Math.min(benchIndices(request).length, forcedCount(request)));
     if (slots.filter(o => o.kind === 'switch').length !== need) return false;
   }
   return true;
@@ -182,6 +194,6 @@ function hiddenRejection(error) {
 }
 
 module.exports = {
-  NEEDS_TARGET, isFainted, moveTargets, slotOptions, switchSlotOptions, benchIndices, perSlot, jointChoices,
+  NEEDS_TARGET, isFainted, moveTargets, slotOptions, switchSlotOptions, revivingSlot, benchIndices, perSlot, jointChoices,
   teamPreviewChoices, randomChoice, combinable, jointOk, hiddenRejection,
 };

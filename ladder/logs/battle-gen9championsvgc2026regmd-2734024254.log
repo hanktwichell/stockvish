@@ -1,0 +1,123 @@
+|t:|1798154857
+|gametype|doubles
+|player|p1|Stockvishy|266|1566
+|player|p2|Opponent|169|1580
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798154887
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Ceruledge|Ceruledge, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798154896
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|87/100
+|cant|p2b: Salamence|flinch
+|move|p1a: Dragonite|Dragon Pulse|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-crit|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p2a: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Ceruledge|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798154921
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798154947
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Basculegion|Liquidation|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Primarina|Ice Beam|p1a: Dragonite
+|-supereffective|p1a: Dragonite|2
+|-damage|p1a: Dragonite|72/168
+|
+|upkeep
+|
+|t:|1798154947
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|3
+|
+|t:|1798154974
+|move|p1a: Dragonite|Dragon Pulse|p2a: Incineroar
+|-damage|p2a: Incineroar|65/100
+|move|p1b: Basculegion|Liquidation|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p2b: Primarina|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|93/210
+|
+|upkeep
+|turn|4
+|
+|t:|1798155001
+|move|p1a: Dragonite|Heat Wave|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|83/100
+|-status|p2b: Primarina|brn
+|move|p1b: Basculegion|Last Respects|p2b: Primarina
+|-damage|p2b: Primarina|21/100 brn
+|move|p2b: Primarina|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-heal|p2b: Primarina|27/100 brn|[from] item: Leftovers
+|-damage|p2b: Primarina|21/100 brn|[from] brn
+|upkeep
+|
+|t:|1798155002
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798155006
+|move|p1b: Kingambit|Sucker Punch|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|Stockvishy

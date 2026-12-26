@@ -63,6 +63,15 @@ function spreadFits(set, key) {
 	if (st === 'special') return (sps.spa || 0) >= (sps.atk || 0) && n?.plus !== 'atk';
 	return true;
 }
+// A Focus Sash keeps an attacker alive from full HP, so points in bulk beside points in Speed do little for it. Usage
+// counts spreads per species, not per item: such a spread usually belongs to another item (Basculegion's 15 HP / 14 Spe
+// is for a Choice Scarf). No Speed at all is a choice (Trick Room), and a supporter keeps what it has.
+export function sashMisfit(set, key) {
+	if (toID(set.item) !== 'focussash') return false;
+	const { hp = 0, def = 0, spd = 0, spe = 0, atk = 0, spa = 0 } = parseSpread(key).sps;
+	return Math.max(atk, spa) >= 28 && spe > 0 && hp + def + spd > 4;
+}
+const usedSpreads = (u, set) => { const ks = (u?.spreads ?? []).map(([k]) => k).filter(k => spreadFits(set, k)); return [...ks.filter(k => !sashMisfit(set, k)), ...ks.filter(k => sashMisfit(set, k))]; };
 const hasStatus = set => set.moves.some(m => Dex.move(m)?.category === 'Status');
 
 // ---------- legality ----------
@@ -122,9 +131,9 @@ export function synthSet(usage, species, stone, taken = new Set()) {
 		if (set.moves.length === 4) break;
 		if (moveFits(set, m)) set.moves.push(m);
 	}
-	const spreads = (u.play.spreads ?? []).map(([k]) => k).filter(k => spreadFits(set, k));
-	if (spreads[0]) Object.assign(set, parseSpread(spreads[0]));
 	if (!stone) set.item = (u.base?.items ?? []).map(([i]) => Dex.item(i)).find(it => it && !it.megaStone && !taken.has(it.name))?.name ?? '';
+	const spreads = usedSpreads(u.play, set);
+	if (spreads[0]) Object.assign(set, parseSpread(spreads[0]));
 	return set;
 }
 
@@ -149,7 +158,7 @@ export function loadListSets(file, { min = 3 } = {}) {
 function withSpread(usage, species, x, own = null) {
 	const set = { species, item: x.item, ability: x.ability, nature: x.nature, sps: {}, moves: [...x.moves], level: 50 };
 	if (own && attackStyle(own) === attackStyle(set)) return { ...set, nature: own.nature, sps: clone(own.sps) };
-	const keys = (usageOf(usage, set).play?.spreads ?? []).map(([k]) => k).filter(k => spreadFits(set, k));
+	const keys = usedSpreads(usageOf(usage, set).play, set);
 	const key = keys.find(k => parseSpread(k).nature === x.nature) ?? keys[0];
 	return key ? Object.assign(set, parseSpread(key)) : null;
 }
@@ -288,7 +297,10 @@ export function neighborhood(team, usage, pool, opt = {}) {
 		}
 		// spreads: the most used ones of the set's attack style, and proposals from outside (spreadopt)
 		const own = spreadKey(s);
-		const sps = [...(extraSpreads[who] ?? []).map(k => [k, 0.05]), ...(u.play.spreads ?? []).filter(([k, w]) => w >= minShare * 2.5 && spreadFits(s, k)).slice(0, nSpreads)];
+		const common = (u.play.spreads ?? []).filter(([k, w]) => w >= minShare * 2.5 && spreadFits(s, k));
+		// a Focus Sash holder whose own spread doesn't suit it also gets the most used one that does with its own nature
+		const suited = sashMisfit(s, own) ? common.filter(([k]) => !sashMisfit(s, k) && parseSpread(k).nature === s.nature).slice(0, 1).map(([k, w]) => [k, Math.max(w, 0.2)]) : [];
+		const sps = [...(extraSpreads[who] ?? []).map(k => [k, 0.05]), ...suited, ...common.filter(([k]) => !sashMisfit(s, k)).slice(0, nSpreads)];
 		const seenSp = new Set([own]);
 		for (const [k, w] of sps) {
 			if (seenSp.has(k)) continue;

@@ -1,0 +1,104 @@
+|t:|1798171836
+|gametype|doubles
+|player|p1|Stockvishy|266|1752
+|player|p2|Opponent|101|1621
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|teampreview|4
+|
+|t:|1798171846
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798171879
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Indeedee|Helping Hand|p1a: Metagross
+|-singleturn|p1a: Metagross|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Basculegion|Wave Crash|p1a: Metagross
+|-damage|p1a: Metagross|69/155
+|-damage|p2a: Basculegion|85/100|[from] Recoil
+|move|p2b: Charizard|Heat Wave|p1b: Indeedee|[spread] p1b
+|-miss|p2b: Charizard|p1a: Metagross
+|-damage|p1b: Indeedee|125/177
+|move|p1a: Metagross|Psychic Fangs|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|upkeep
+|
+|t:|1798171912
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|2
+|
+|t:|1798171945
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Basculegion|Wave Crash|p1b: Indeedee
+|-damage|p1b: Indeedee|1/177
+|-damage|p2a: Basculegion|69/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|-damage|p2a: Basculegion|48/100|[from] Recoil
+|move|p1a: Metagross|Psychic Fangs|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Primarina|Hyper Voice|p1a: Metagross|[spread] p1a,p1b
+|-damage|p1a: Metagross|6/155
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|upkeep
+|
+|t:|1798171947
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|turn|3
+|
+|t:|1798171980
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Metagross|Psychic Fangs|p2a: Farigiraf
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|62/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Primarina|[spread] p2a
+|-activate|p2b: Primarina|move: Protect
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798172014
+|move|p2b: Primarina|Protect||[still]
+|-fail|p2b: Primarina
+|move|p1a: Metagross|Psychic Fangs|p2b: Primarina
+|-damage|p2b: Primarina|9/100
+|move|p1b: Regidrago|Earth Power|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|-damage|p1b: Regidrago|223/277|[from] item: Life Orb
+|
+|win|Stockvishy

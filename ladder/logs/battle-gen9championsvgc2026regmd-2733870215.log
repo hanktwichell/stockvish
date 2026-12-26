@@ -1,0 +1,148 @@
+|t:|1798129699
+|gametype|doubles
+|player|p1|Opponent|169|1811
+|player|p2|StockvishSalamence|1|1758
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798129707
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798129710
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|90/100
+|cant|p1a: Rillaboom|flinch
+|move|p1b: Kingambit|Sucker Punch|p2b: Arcanine
+|-crit|p2b: Arcanine
+|-damage|p2b: Arcanine|10/172
+|move|p2b: Arcanine|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p2b: Arcanine|20/172|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|97/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798129710
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|2
+|
+|t:|1798129712
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|move|p1a: Rillaboom|Grassy Glide|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Rillaboom|87/100|[from] item: Life Orb
+|move|p1b: Sneasler|Rock Slide|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|139/164
+|
+|-heal|p1a: Rillaboom|93/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|149/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798129713
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|turn|3
+|
+|t:|1798129715
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|76/100
+|cant|p1a: Rillaboom|flinch
+|move|p2b: Gholdengo|Make It Rain|p1b: Sneasler|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Rillaboom
+|-damage|p2b: Gholdengo|133/164|[from] item: Life Orb
+|
+|-heal|p2b: Gholdengo|143/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798129716
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|4
+|
+|t:|1798129718
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|25/207
+|move|p2b: Gholdengo|Make It Rain|p1a: Froslass|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-damage|p1b: Sneasler|52/100
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|127/164|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2b: Gholdengo|137/164|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|37/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798129720
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Froslass
+|-damage|p1a: Froslass|42/100
+|move|p1a: Froslass|Shadow Ball|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|48/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|147/164|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|49/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798129722
+|move|p1a: Froslass|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p2a: Rillaboom|Wood Hammer|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Rillaboom|25/207|[from] Recoil
+|
+|win|StockvishSalamence

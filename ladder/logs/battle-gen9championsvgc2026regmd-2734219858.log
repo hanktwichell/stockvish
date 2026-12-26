@@ -1,0 +1,206 @@
+|t:|1798199556
+|gametype|doubles
+|player|p1|Opponent|169|1838
+|player|p2|Stockvishy|266|1845
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798199568
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Golisopod|Golisopod, L50, F|182/182
+|turn|1
+|
+|t:|1798199576
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Froslass|Shadow Ball|p2a: Farigiraf
+|-immune|p2a: Farigiraf
+|move|p1b: Annihilape|Rage Fist|p2a: Farigiraf
+|-immune|p2a: Farigiraf
+|move|p2b: Golisopod|Iron Head|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798199577
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|2
+|
+|t:|1798199583
+|switch|p2b: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|move|p1a: Heatran|Heat Wave|p2a: Farigiraf|[spread] p2a
+|-miss|p1a: Heatran|p2b: Pelipper
+|-damage|p2a: Farigiraf|191/224
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798199590
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p2b: Pelipper|Weather Ball|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|11/100
+|move|p1a: Heatran|Heat Wave|p2b: Pelipper|[spread] p2b
+|-miss|p1a: Heatran|p2a: Farigiraf
+|-resisted|p2b: Pelipper|1
+|-damage|p2b: Pelipper|147/166
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798199595
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|50/100y
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|75/100|[from] item: Sitrus Berry
+|move|p2b: Pelipper|Hurricane|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|25/100
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798199599
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p2b: Pelipper|Hurricane|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798199599
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798199603
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p2b: Pelipper|Hurricane|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|22/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|78/224|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|71/100|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Farigiraf|92/224|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|77/100|[from] Grassy Terrain
+|-heal|p1b: Annihilape|31/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798199606
+|move|p1b: Annihilape|Rage Fist|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Rillaboom|62/100|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Annihilape|37/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|68/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798199608
+|switch|p2b: Golisopod|Golisopod-Mega, L50, F|182/182
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|8
+|
+|t:|1798199612
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Basculegion|Wave Crash|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Rillaboom|36/100|[from] Recoil
+|move|p2b: Golisopod|Leech Life|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Annihilape|43/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798199616
+|move|p1b: Annihilape|Rage Fist|p2b: Golisopod
+|-damage|p2b: Golisopod|44/182
+|move|p2b: Golisopod|Iron Head|p1b: Annihilape
+|-damage|p1b: Annihilape|14/100
+|
+|-weather|none
+|-heal|p1b: Annihilape|21/100|[from] Grassy Terrain
+|-heal|p2b: Golisopod|55/182|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798199620
+|move|p1b: Annihilape|Drain Punch|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|-heal|p1b: Annihilape|34/100|[from] drain|[of] p2b: Golisopod
+|faint|p2b: Golisopod
+|
+|win|Opponent

@@ -97,6 +97,8 @@ const $=i=>document.getElementById(i),q=(e,s)=>e.querySelector(s),el=(t,c,x)=>{c
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches,fill=(e,v)=>e.style.transform=`scaleX(${v})`;
 let M,base='',tiles=[],P=[],order=[],played=[],boards=[],on=true,ended=false,clock=0,last=0,view='home';
 const T=i=>M.teams[i],rec=(p,n)=>{let w=0,l=0;for(const g of P[p].games.slice(0,n))g.w===1?w++:g.w===0&&l++;return[w,l]};
+/* best of three: the sets already decided for one side (two games of g 0-2, 3-5, ...) */
+const setsWon=w=>P.reduce((t,x)=>{const c={};for(const g of x.games)if(g.w===w){const s=Math.floor(g.g/3);c[s]=(c[s]||0)+1}return t+Object.values(c).filter(n=>n>1).length},0);
 const spr=(n,side)=>M.sprites[n]?.[side]||M.sprites[n]?.front||M.sprites[n]?.back;
 
 /* ---------- the wall ---------- */
@@ -112,7 +114,7 @@ function step(o){const g=P[o.p].games[o.k];
   if(o.s===g.e.length){o.s++;look(o,g.w===1?1:g.w===0?0:.5,g.w>=0);played[o.p]++;label(o);o.at=clock+1000;return}
   o.k++;o.s=0;if(P[o.p].games[o.k])look(o,.5);o.at=clock+250}
 function head(){let w=0,l=0,n=0;played.forEach((k,p)=>{const[a,b]=rec(p,k);w+=a;l+=b;n+=k});const live=boards.filter(b=>b.p>=0),v=ended||!live.length?(w+l?w/(w+l):.5):live.reduce((s,b)=>s+b.v,0)/live.length;
-  q($('score'),'b').textContent=`${w}–${l}`;q($('score'),'span').textContent=ended?`${n?(100*w/(w+l)).toFixed(1):0}% to {{A}}`:`${n} of ${P.reduce((s,x)=>s+x.games.length,0)} games shown`;fill(q($('hero'),'.fill'),v);
+  q($('score'),'b').textContent=`${w}–${l}`;q($('score'),'span').textContent=ended?(n?`${(100*w/(w+l)).toFixed(1)}% to {{A}}`:'No games yet'):`${n} of ${P.reduce((s,x)=>s+x.games.length,0)} games shown`;fill(q($('hero'),'.fill'),v);
   $('what').textContent=ended?'Bars show the share of games {{A}} won with each pair of teams. Select one to watch its games.':`{{COLOUR}} is {{A}}'s own estimate of its winning chance; the big bar averages the battles on screen. Select one to watch it.`;$('run').hidden=$('end').hidden=ended}
 function rest(o){const[w,l]=rec(o.p,played[o.p]);look(o,w+l?w/(w+l):.5);o.k=0;o.idle=true}
 function finish(){ended=true;played=P.map(x=>x.games.length);boards=[];tiles=[];$('wall').textContent='';lay()}
@@ -156,8 +158,8 @@ const slot=l=>{const m=/^\|[^|]*\|p([12])([ab])/.exec(l);return m?[m[1]-1,m[2]==
 const copy=s=>({turn:s.turn,field:[...s.field],sides:s.sides.map(x=>({up:[...x.up],active:[...x.active],mons:x.mons.map(m=>[...m])}))});
 
 async function open(i,j,g){const p=P.find(x=>x.i===i&&x.j===j),game=p?.games.find(x=>x.g===g);if(!game){location.hash='';return}
-  view='play';$('home').hidden=true;$('play').hidden=false;clearTimeout(R?.timer);R=null;$('title').textContent=`Game ${g+1}`;$('ti').value=i;$('tj').value=j;$('mons').textContent='';$('log').textContent='';$('say').textContent='Loading the battle';
-  $('nums').replaceChildren(...p.games.map(x=>{const b=el('button',x.w===1?'w':x.w===0?'':'x',x.g+1);b.title=x.w===1?'{{A}} won':x.w===0?'{{B}} won':'No winner';b.setAttribute('aria-label',`Game ${x.g+1}, ${b.title}`);b.setAttribute('aria-current',x.g===g);b.onclick=()=>location.hash=`g-${i}-${j}-${x.g}`;return b}));
+  view='play';$('home').hidden=true;$('play').hidden=false;clearTimeout(R?.timer);R=null;$('title').textContent=M.sets?`Set ${Math.floor(g/3)+1}, game ${g%3+1}`:`Game ${g+1}`;$('ti').value=i;$('tj').value=j;$('mons').textContent='';$('log').textContent='';$('say').textContent='Loading the battle';
+  $('nums').replaceChildren(...p.games.map(x=>{const b=el('button',x.w===1?'w':x.w===0?'':'x',M.sets?x.g%3+1:x.g+1);if(M.sets&&x.g%3===0&&x.g)b.style.marginLeft='14px';b.title=x.w===1?'{{A}} won':x.w===0?'{{B}} won':'No winner';b.setAttribute('aria-label',`${M.sets?`Set ${Math.floor(x.g/3)+1}, game ${x.g%3+1}`:`Game ${x.g+1}`}, ${b.title}`);b.setAttribute('aria-current',x.g===g);b.onclick=()=>location.hash=`g-${i}-${j}-${x.g}`;return b}));
   const key=location.hash,all=await load(game.b??i);if(location.hash!==key||view!=='play')return;const r=all.find(x=>x.i===i&&x.j===j&&x.game===g);if(!r){$('say').textContent='This battle has no replay';return}
   const near=game.p,ev=[];r.steps.forEach((s,n)=>{s.log.forEach(l=>ev.push({n,l}));ev.push({n,sync:1})});
   R={r,near,ev,game,at:0,V:null,timer:0,go:!still};
@@ -219,7 +221,7 @@ async function get(){let m=await json('match.json'),g;if(m.live)try{const l=awai
   // a fixed shuffle, so the first boards show a mix of teams
   let z=7;order=[...order,...fresh.map(p=>[z=(z*48271)%2147483647,p]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])];
   $('note').hidden=!M.note;$('note').textContent=M.note||'';const n=g.length;
-  $('state').textContent=`${n.toLocaleString('en')} of ${M.planned.toLocaleString('en')} games played, as of ${new Date(M.updated*1000).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${n<M.planned&&base?'. New games every 5 minutes':''}`;
+  $('state').textContent=`${n.toLocaleString('en')} of ${M.planned.toLocaleString('en')} games played, as of ${new Date(M.updated*1000).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}${n<M.planned&&base?'. New games every 5 minutes':''}${M.sets?`. Sets won: {{A}} ${setsWon(1)}, {{B}} ${setsWon(0)}`:''}`;
   const ti=$('ti').value,tj=$('tj').value;
   for(const id of['ti','tj'])$(id).replaceChildren(...Object.entries(M.teams).map(([i,t])=>{const o=el('option','',t.name);o.value=i;return o}));if(ti){$('ti').value=ti;$('tj').value=tj}
   return true}

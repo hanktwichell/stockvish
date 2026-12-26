@@ -11,12 +11,13 @@
     "postinstall": "node scripts/build-showdown.mjs",
     "start": "tsx src/server.ts",
     "typecheck": "tsc --noEmit && tsc --noEmit -p web-src",
-    "test": "tsx test/lists.ts && tsx test/closed.ts && tsx test/preview.ts && tsx test/offline.ts && tsx test/replay.ts && tsx test/team-image.ts && tsx test/watch.ts && tsx test/watch-text.ts && tsx test/watch-fix.ts && tsx test/watch-end.ts && tsx test/profile.ts && tsx test/effects.ts && tsx test/ps-fast.ts && tsx test/finder.ts && tsx test/smoke.ts",
+    "test": "tsx test/lists.ts && tsx test/closed.ts && tsx test/spread-evidence.ts && tsx test/fairplay.ts && tsx test/preview.ts && tsx test/offline.ts && tsx test/replay.ts && tsx test/match.ts && tsx test/team-image.ts && tsx test/watch.ts && tsx test/watch-text.ts && tsx test/watch-fix.ts && tsx test/watch-end.ts && tsx test/profile.ts && tsx test/effects.ts && tsx test/revive.ts && tsx test/ps-fast.ts && tsx test/salamence.ts && tsx test/meta.ts && tsx test/finder.ts && tsx test/smoke.ts",
     "benchmark": "tsx scripts/benchmark.ts",
-    "test:ui": "node test/picture.cjs && node test/watch.cjs && node test/ui.cjs",
+    "test:ui": "node test/meta.cjs && node test/salamence.cjs && node test/revive.cjs && node test/points.cjs && node test/match.cjs && node test/think.cjs && node test/fair.cjs && node test/picture.cjs && node test/watch.cjs && node test/ui.cjs",
     "choose-selftest": "tsx scripts/choose-selftest.ts",
+    "build:salamence": "tsx scripts/build-salamence.ts",
     "build:web": "tsx scripts/build-web.ts",
-    "test:web": "tsx scripts/build-web.ts --out scratch/site-test && node test/finder-web.cjs scratch/site-test && node test/picture.cjs --site scratch/site-test && node test/watch.cjs --site scratch/site-test && node test/ui.cjs --site scratch/site-test"
+    "test:web": "tsx scripts/build-web.ts --out scratch/site-test && node test/finder-web.cjs scratch/site-test && node test/meta.cjs --site scratch/site-test && node test/revive.cjs --site scratch/site-test && node test/points.cjs --site scratch/site-test && node test/match.cjs --site scratch/site-test && node test/think.cjs --site scratch/site-test && node test/salamence.cjs --site scratch/site-test && node test/fair.cjs --site scratch/site-test && node test/picture.cjs --site scratch/site-test && node test/watch.cjs --site scratch/site-test && node test/ui.cjs --site scratch/site-test"
   },
   "dependencies": {
     "pokemon-showdown": "git+https://github.com/smogon/pokemon-showdown.git#5788de5991785334e710b4e5e1b0373329d5494a",

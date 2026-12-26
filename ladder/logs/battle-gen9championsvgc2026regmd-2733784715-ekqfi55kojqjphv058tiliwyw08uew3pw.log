@@ -1,0 +1,305 @@
+|t:|1798114373
+|gametype|doubles
+|player|p1|Opponent|pokemonbreederf-gen4|1649
+|player|p2|Stockvishy|266|1843
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Altaria, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798114419
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, F|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798114433
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Volcarona|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Volcarona|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798114454
+|move|p2a: Sneasler|Rock Slide|p1b: Volcarona|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Volcarona|2
+|-damage|p1a: Kingambit|92/100
+|-enditem|p1b: Volcarona|Focus Sash
+|-damage|p1b: Volcarona|1/100
+|move|p1b: Volcarona|Overheat|p2a: Sneasler
+|-damage|p2a: Sneasler|67/187
+|-unboost|p1b: Volcarona|spa|2
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|38/100
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-heal|p2a: Sneasler|78/187|[from] Grassy Terrain
+|-heal|p1b: Volcarona|6/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|44/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798114483
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Volcarona
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2a: Sneasler|89/187|[from] Grassy Terrain
+|-heal|p1a: Kingambit|50/100g|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798114497
+|switch|p1b: Altaria|Altaria, L50, F|100/100
+|-ability|p1b: Altaria|Cloud Nine
+|turn|4
+|
+|t:|1798114505
+|detailschange|p1b: Altaria|Altaria-Mega, L50, F
+|-mega|p1b: Altaria|Altaria|Altarianite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|35/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Altaria|Hyper Voice|p2a: Sneasler|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Rillaboom|153/207
+|
+|-heal|p2a: Sneasler|100/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|165/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|41/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798114526
+|move|p2b: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|26/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|9/187
+|-damage|p1a: Kingambit|16/100|[from] item: Life Orb
+|move|p2a: Sneasler|Dire Claw|p1b: Altaria
+|-supereffective|p1b: Altaria|1
+|-damage|p1b: Altaria|33/100
+|-status|p1b: Altaria|slp
+|cant|p1b: Altaria|slp
+|
+|-heal|p2a: Sneasler|20/187|[from] Grassy Terrain
+|-heal|p1b: Altaria|39/100 slp|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|177/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|22/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798114539
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|move|p1a: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Kingambit|12/100|[from] item: Life Orb
+|-curestatus|p1b: Altaria|slp|[msg]
+|move|p1b: Altaria|Tailwind|p1b: Altaria
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|
+|t:|1798114539
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Altaria|atk|1
+|turn|7
+|
+|t:|1798114566
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Altaria|Hyper Voice|p2a: Salamence|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|56/172
+|move|p2a: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Altaria|1/100
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798114572
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798114582
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Excadrill|Protect||[still]
+|-fail|p2b: Excadrill
+|move|p1a: Basculegion|Last Respects|p2b: Excadrill
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|move|p1b: Altaria|Hyper Voice|p2b: Excadrill|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|upkeep
+|
+|t:|1798114583
+|switch|p2b: Rillaboom|Rillaboom, L50, M|177/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|9
+|
+|t:|1798114591
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Altaria|Hyper Voice|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Rillaboom|131/207
+|faint|p2a: Salamence
+|
+|-heal|p1b: Altaria|7/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|143/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798114595
+|move|p1b: Altaria|Protect|p1b: Altaria
+|-singleturn|p1b: Altaria|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Altaria
+|-activate|p1b: Altaria|move: Protect
+|
+|-heal|p1b: Altaria|13/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|155/207|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798114605
+|move|p1b: Altaria|Protect|p1b: Altaria
+|-singleturn|p1b: Altaria|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Altaria
+|-activate|p1b: Altaria|move: Protect
+|
+|-heal|p1b: Altaria|19/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|167/207|[from] Grassy Terrain
+|upkeep
+|turn|12
+|
+|t:|1798114607
+|move|p1b: Altaria|Roost|p1b: Altaria
+|-heal|p1b: Altaria|69/100
+|-singleturn|p1b: Altaria|move: Roost
+|move|p2b: Rillaboom|Wood Hammer|p1b: Altaria
+|-resisted|p1b: Altaria|1
+|-damage|p1b: Altaria|37/100
+|-damage|p2b: Rillaboom|148/207|[from] Recoil
+|
+|-heal|p1b: Altaria|43/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|160/207|[from] Grassy Terrain
+|upkeep
+|turn|13
+|
+|t:|1798114609
+|move|p1b: Altaria|Roost|p1b: Altaria
+|-heal|p1b: Altaria|93/100
+|-singleturn|p1b: Altaria|move: Roost
+|move|p2b: Rillaboom|High Horsepower|p1b: Altaria
+|-damage|p1b: Altaria|67/100
+|
+|-heal|p1b: Altaria|73/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|172/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|14
+|
+|t:|1798114613
+|move|p1b: Altaria|Hyper Voice|p2b: Rillaboom
+|-damage|p2b: Rillaboom|102/207
+|move|p2b: Rillaboom|Wood Hammer|p1b: Altaria
+|-resisted|p1b: Altaria|1
+|-damage|p1b: Altaria|50/100y
+|-damage|p2b: Rillaboom|88/207|[from] Recoil
+|
+|upkeep
+|turn|15
+|
+|t:|1798114615
+|move|p1b: Altaria|Roost|p1b: Altaria
+|-heal|p1b: Altaria|100/100
+|-singleturn|p1b: Altaria|move: Roost
+|move|p2b: Rillaboom|Grassy Glide|p1b: Altaria
+|-resisted|p1b: Altaria|1
+|-damage|p1b: Altaria|87/100
+|
+|upkeep
+|turn|16
+|
+|t:|1798114617
+|move|p1b: Altaria|Hyper Voice|p2b: Rillaboom
+|-damage|p2b: Rillaboom|19/207
+|move|p2b: Rillaboom|Grassy Glide|p1b: Altaria
+|-resisted|p1b: Altaria|1
+|-damage|p1b: Altaria|76/100
+|
+|upkeep
+|turn|17
+|
+|t:|1798114620
+|move|p1b: Altaria|Hyper Voice|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

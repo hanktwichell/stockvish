@@ -1,0 +1,134 @@
+|t:|1798154555
+|gametype|doubles
+|player|p1|StockvishDragonite|170|1831
+|player|p2|Opponent|102|1749
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1798154563
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798154566
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Dragonite|Dragon Pulse|p2b: Indeedee
+|-damage|p2b: Indeedee|48/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Dragonite|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|17/168
+|
+|upkeep
+|turn|2
+|
+|t:|1798154568
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798154569
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798154572
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Regidrago|Dragon Energy|p1a: Dragonite|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-crit|p1b: Sneasler
+|-damage|p1a: Dragonite|0 fnt
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1a: Dragonite
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798154574
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798154576
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Salamence|Double-Edge|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|117/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|49/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798154579
+|move|p2b: Salamence|Double-Edge|p1a: Basculegion
+|-damage|p1a: Basculegion|12/210
+|-damage|p2b: Salamence|61/100|[from] Recoil
+|move|p2a: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Kingambit|69/207
+|faint|p1a: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798154580
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|turn|6
+|
+|t:|1798154583
+|move|p2b: Salamence|Tailwind||[still]
+|-fail|p2b: Salamence
+|move|p2a: Primarina|Hydro Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|-mustrecharge|p2a: Primarina
+|faint|p1b: Kingambit
+|
+|win|Opponent

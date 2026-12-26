@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dragonite v1.7 against Salamence (no version number yet; c25e1e54): every ordered pairing of the 15 teams, 10 games each, all of them played, with
+# Dragonite v1.7 against Salamence v1.0 (c25e1e54): every ordered pairing of the 15 teams, 10 games each, all of them played, with
 # hidden teams in Showdown's simulator and each side playing through its own harness.
 # run.sh W, where W holds v17/ and s1/ (worktrees of the two versions, v17 at 6a9105eb and s1 at c25e1e54, its engine built with
 # RUSTFLAGS="-C target-cpu=native" from salamence/, `npm ci` in engine/harness), sd/pokemon-showdown (6b6a5c7b, built) and book/book.json (as in ../v15/run.sh).

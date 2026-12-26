@@ -1,0 +1,189 @@
+|t:|1798132893
+|gametype|doubles
+|player|p1|Opponent|102|1746
+|player|p2|StockvishSalamence|1|1872
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798132901
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798132904
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Sneasler|Throat Chop|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798132906
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|86/100
+|cant|p1a: Sneasler|flinch
+|move|p1b: Salamence|Earthquake|p2a: Rillaboom|[spread] p1a,p2a,p2b
+|-supereffective|p1a: Sneasler|1
+|-resisted|p2a: Rillaboom|1
+|-supereffective|p2b: Gholdengo|1
+|-damage|p1a: Sneasler|50/100g
+|-damage|p2a: Rillaboom|192/207
+|-damage|p2b: Gholdengo|110/164
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-heal|p1a: Sneasler|56/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|120/164|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798132908
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Salamence|atk|1
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Sneasler|Throat Chop|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-heal|p1a: Sneasler|62/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|130/164|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798132910
+|move|p1a: Sneasler|Throat Chop|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|74/164
+|-start|p2b: Gholdengo|Throat Chop|[silent]
+|move|p1b: Salamence|Double-Edge|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|18/164
+|-damage|p1b: Salamence|89/100|[from] Recoil
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Gholdengo|Make It Rain|p1b: Salamence|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Salamence|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Sneasler
+|faint|p1b: Salamence
+|-damage|p2b: Gholdengo|2/164|[from] item: Life Orb
+|
+|-heal|p2b: Gholdengo|12/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798132911
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|5
+|
+|t:|1798132914
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|36/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Regidrago|Dragon Energy|p2a: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Staraptor|119/162
+|-damage|p2b: Milotic|162/202
+|
+|-heal|p2b: Milotic|174/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798132916
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Indeedee
+|-damage|p1a: Indeedee|33/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|92/162|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p1a: Indeedee|Psyshock|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|32/162
+|move|p2b: Milotic|Muddy Water|p1b: Regidrago|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-damage|p1a: Indeedee|11/100
+|
+|-heal|p2b: Milotic|186/202|[from] item: Leftovers
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798132918
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Regidrago
+|move|p2b: Milotic|Hypnosis|p1a: Indeedee|[miss]
+|-miss|p2b: Milotic|p1a: Indeedee
+|move|p1a: Indeedee|Psyshock|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-heal|p2b: Milotic|198/202|[from] item: Leftovers
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798132920
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|8
+|
+|t:|1798132922
+|move|p2a: Rillaboom|Grassy Glide|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Rillaboom|170/207|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|
+|win|StockvishSalamence

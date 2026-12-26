@@ -198,6 +198,56 @@ Open questions for the next round:
   Both point at the one-turn horizon. v4 addressed this with the second-turn lookahead. In the lookahead runs, support plays (Follow Me, Helping Hand) started to match.
 - Setup and support moves (Calm Mind, Coil, Psych Up, Helping Hand, Follow Me) are underrated. That fits a one-turn horizon: their payoff comes later.
 
+## Thinking time
+
+What does more time buy? `npx tsx scripts/think-time.ts` asked Dragonite about 12 positions from Reg M-C replays (open sheets, one thread, turns 1 to 5) again and again with different seeds.
+
+| Way | Win chance varies by | Same play twice | Value given up |
+|---|---|---|---|
+| One search of 0.5 s | ±2.7 points | 60% | 0.78 |
+| One search of 1.5 s | ±2.6 | 67% | 0.71 |
+| One search of 4 s | ±2.8 | 66% | 0.55 |
+| One search of 10 s | ±2.7 | 72% | 0.66 |
+| One search of 30 s | ±3.2 | 83% | 0.30 |
+| Two of 2 s, averaged | ±2.0 | 72% | 0.56 |
+| **Five of 2 s, averaged** | **±1.2** | 72% | 0.49 |
+
+"Varies by" is the standard deviation of the shown win chance between repeats. "Value given up" is how far the recommended play is below the best one, by the mean of the 10 s and 30 s searches (which flatters those two rows).
+
+- **A longer search doesn't make the win chance steadier. Averaging short ones does.** So Best move averages looks of 2 s, which also lets it show an answer from the start.
+- The engine does a fixed amount of work before it looks at the clock, 0.5 to 1.4 s here, so the 0.5 s row really took about 0.7 s.
+- The recommended play changes little with time: even the shortest search gives up less than a point. With 12 positions the differences in the last two columns are within chance, except perhaps from the shortest to the longest.
+- In real play the Engine project found no gain from more time either (6 s against 2 s: -0.5 ±0.8 points a move).
+
+## Salamence in the browser
+
+Salamence beats Dragonite on open sheets natively. Does it still, as WebAssembly on one thread, and should the app ask it for the best move? Its network is written for processor instructions a browser doesn't offer, so it loses more speed there than Dragonite does.
+
+500 games with both engines as WebAssembly in one simulator, 0.5 s a move each, 100 tournament teams, December 25, 2026. Each pair of games has the same teams, fours and leads with the sides swapped. Dragonite had the app's settings, Salamence v1.2 its own.
+
+| | Score | 95% margin | Time a turn |
+|---|---|---|---|
+| **Salamence against Dragonite** | **63.8%** | ±3.5 | 0.57 s and 0.59 s |
+
+- **It beats Dragonite in the browser too.** Both engines saw both teams whole here, stat points and the back two included, which a player doesn't. In Showdown matches with real open sheets, on native builds, Salamence v1.1 scored 55.8% ± 2.5 against Dragonite v1.8 ([versus/](../../versus/README.md)): expect an edge of that size, not of 14 points. On closed sheets the two are level there.
+- **But not against people, so Dragonite stays the default.** From the Engine project's log (`engine/docs/ENGINE.md`, December 25):
+  - On 1,064 turns of people's open-sheet games, each choice played on from what the other side really did, Salamence's gave up 1.9 ± 0.8 points of win chance a move against Dragonite's by one judge and 1.5 ± 1.0 by the other, which is Salamence's own policy.
+  - In best-of-three sets on Showdown's ladder with open sheets, Dragonite v1.8 won 65.6% ± 4.7 of its games and Salamence v1.0 59.1% ± 4.9, against opponents rated about alike.
+  - Dragonite plays to people's habits. Another engine doesn't have them.
+- **One slow instruction.** `mul_add` in the network's attention step is a library call in WebAssembly. Plain arithmetic instead gave 1.54 times the simulations in the same time (6 replay positions, 2 s each).
+- **Averaging looks of 2 s suits it too** (`think-time.ts`, 10 positions): five averaged give up 0.68 points and vary by ±1.5, one search of 10 s gives up 0.77 and varies by ±3.4. Only the 0.5 s look the page starts with is much worse (2.5), and it counts for little in the average.
+- A first look at a position takes Salamence 0.2 to 0.7 s, about 2,000 simulations. Its simulations count for more than Dragonite's: each ends in its network's judgement.
+
+## The meta forecast, blind
+
+Built on 28 Scarlet/Violet majors, frozen in a public commit, run once on the 16 Champions majors ([META.md](META.md)).
+
+| Average over 16 majors | Forecast | Three weeks online | Last major | Last three | Best possible |
+|---|---|---|---|---|---|
+| Team slots right | **88.6%** | 87.0% | 80.4% | 79.8% | 94.8% |
+
+The fifth of the field rated best before each event won 55.6% of its matches, the worst 42.2%. Players near its ten best teams won 53.7%, near the last top 8 52.9%: no clear difference.
+
 ## What predicts real results?
 
 **The question.** The finder ranks teams, so its score should agree with how teams really do. The Teams project's event files hold every player's six and record for 11 online Reg M-D tournaments (1,641 entries, 9,042 match results) and 22 Reg M-C ones (4,043 entries, 23,726). Sets aren't in them, so each Pokémon got its common set, as in the finder. Every distinct team played a field of 60 of them, or 24 in Reg M-C (`scripts/finder-vs-tournaments.ts` and `.py`; the default field is 30).
@@ -696,3 +746,224 @@ Of the 587 plays fully seen in those 60 games, 166 had no value. Asking Dragonit
 - Costs do go with losing, but by less than their size, and here only just beyond luck. A short search adds noise to them, which makes the link look weaker than it is. The Engine project found about 56% of the size over 983 games.
 - With them, the marks over all 586 plays: Brilliant 1.7%, Great 7.0%, Best 35.3%, Good 13.3%, Book 3.6%, none 10.4%, Miss 4.6%, Mistake 11.9%, Blunder 12.1%.
 - Usually not Mega Evolving costs next to nothing: half of these plays were within 0.2 points of the same play with it.
+
+## Fair play
+
+How strong are the best people, how do engines differ from them, and how often is the check on the Fair Play tab wrong? December 2026; the method is in [DESIGN.md](DESIGN.md#fair-play). It follows Ken Regan's for chess ([ChessBase](https://en.chessbase.com/post/prof-regan-s-statistical-system), [his 2022 talk](https://cse.buffalo.edu/faculty/regan/Talks/CrossLabsOct2022.pdf)).
+
+**In short:** somebody who plays Stockvish's own move every turn stands out after one to three matches. Help on only the big decisions takes longer: noticed about 1 time in 4 after three matches, 6 in 10 after eight. Another engine is harder to see. Most bots written by others play about as well as people do and go unnoticed. One match proves nothing, and most flags would still be on honest players.
+
+```bash
+npx tsx scripts/fairplay/extract.ts tour 0/1 --regs regmd,regmc --games 400   # also: bots, ladder, external, closed
+npx tsx scripts/fairplay/play.ts --matches 60 --share 1                       # somebody following Stockvish, whole matches; also --share .5
+npx tsx scripts/fairplay/extract.ts sim 0/1
+python3 scripts/fairplay/people.py && npx tsx scripts/fairplay/advice.ts 0/1 --games 230 --ms 1500
+python3 scripts/fairplay/study.py            # --write makes the file the app reads
+```
+
+**Data:** 700 best-of-three games with open sheets. 400 are from tournaments (the best finishers' games first), 80 from the top of the ladder, and 220 are our three engines' ladder games. To those come games of nine bots we didn't write, best-rated people's games with closed sheets, and simulated matches of somebody following Stockvish. Together 13,079 clear turns. The judge is Dragonite, with two looks at every position and a value for every legal play. The raw logs hold names, so they stay out of the repository.
+
+### How good is the best human play?
+
+Points of win chance given up a turn against the judge's best, while the game was open (5% to 97%). ± is a 95% interval, drawing whole people.
+
+| Who | Turns | Given up a turn | Engine's pick | In its top 3 | Gave up 15+ |
+|---|---|---|---|---|---|
+| Finished 1st to 4th | 793 | 8.7 ±1.0 | 23% | 40% | 22% |
+| Finished 5th to 16th | 1,158 | 8.2 ±0.7 | 22% | 38% | 19% |
+| Finished 17th to 48th | 936 | 9.3 ±0.7 | 18% | 38% | 23% |
+| Finished below 48th | 677 | 9.5 ±0.9 | 19% | 33% | 24% |
+| Top of the ladder | 615 | 8.1 ±0.9 | 22% | 38% | 20% |
+| Dragonite | 269 | 4.5 ±0.8 | 34% | 57% | 9% |
+| Tyranitar | 265 | 6.8 ±1.1 | 26% | 48% | 17% |
+| Salamence | 389 | 7.6 ±0.9 | 23% | 40% | 18% |
+| Bots we didn't write, open sheets | 1,761 | 8.1 ±0.6 | 24% | 43% | 19% |
+| The best of them (closed sheets) | 202 | 5.5 ±1.2 | 31% | 46% | 10% |
+| Following Stockvish every turn (simulated) | 346 | 0.7 ±0.3 | 64% | 86% | 0% |
+
+- **The cutting edge is about 8 points a turn.** Between the players with 25 or more open turns the true spread is about ±0.6 points once luck is taken out, so 1 in 100 would truly give up about 7.4.
+- Finishing higher goes with giving up less, but only by about a point, within the error.
+- Winners gave up 8.0 and losers 9.7. The third game is played worse (10.2 against 8.6 in the first two); that could be nerves, or closer games.
+- **These numbers favour engines.** The judge is a Dragonite build, so Dragonite's own row is a best case. Even it "gives up" 4.5, because a doubles turn is a guessing game: a good player mixes several plays, and one turn's click is only one of them. So 8 isn't 8 points of mistakes.
+
+### False alarms
+
+Every score here comes from a model and thresholds made without that person.
+
+| Group | n | Over 1.64 (should be 5%) | Over 2.33 (should be 1%) |
+|---|---|---|---|
+| People, all their games | 249 | 6.0% (3.7–9.7) | 2.4% (1.1–5.2) |
+| Single matches | 418 | 5.3% (3.5–7.8) | 1.7% (0.8–3.4) |
+| ... finished in the top 16 | 185 | 6.5% (3.7–11.0) | 0.5% (0.1–3.0) |
+| ... mostly won | 226 | 6.6% (4.1–10.7) | 1.8% (0.7–4.5) |
+| ... top of the ladder | 78 | 7.7% (3.6–15.8) | 5.1% (2.0–12.5) |
+
+- Winning, or finishing high, doesn't set it off by more than luck explains. The top of the ladder is over the promise (4 of 78 matches), but with so few that may be luck too.
+- Over all of a person's games 6 of 249 passed 2.33, more than the 2 or 3 the curve promises. So the app never says "1 in N" with a rarer N than was seen among these people: a score of 2.33 reads "1 in about 36", not "1 in 100". The highest were 4.25, 3.88, 3.34 and 3.16: the score has a longer upper tail than the curve, since rare engine-like plays count for much and human ones for little. So the page calls nothing "very unusual" by the curve alone; it says when somebody scored over everyone tested.
+- **Looking again after every match adds up.** These rates are for one look. Whoever checks the same player after each new match has to allow for that. The Fair Play service does (`fairplay/src/looks.ts`): in its simulation of 3,000 honest accounts, looked at after each of 20 matches, 6.3% reach 2.33 at least once, and 1.0% after the correction. The simulated turns have the longer upper tail people's really have, but whole records don't quite, so this isn't a measured rate.
+- We can't know that none of them had help. If some did, the true false alarm rate is lower.
+
+### What it notices
+
+Share over 2.33 after so many matches (about 9 to 14 clear turns each). Each engine and bot was scored with an engine model that had never seen it, and each simulated match with one that hadn't seen that match.
+
+| | 1 | 2 | 3 | 5 | 8 | 12 | 20 |
+|---|---|---|---|---|---|---|---|
+| Follows Stockvish every turn (simulated) | 76% | 98% | over 99% | over 99% | over 99% | over 99% | over 99% |
+| Dragonite on its own | 0% | 7% | 13% | 28% | 47% | 66% | 86% |
+| Tyranitar on its own | 3% | 9% | 16% | 26% | 36% | 48% | 67% |
+| Salamence on its own | 3% | 6% | 6% | 7% | 8% | 10% | 14% |
+| Bots we didn't write, average of seven | 1% | 3% | 4% | 5% | 6% | 7% | 8% |
+
+- **Following Stockvish is the best case, by some way.**
+  - *Every turn:* 59 whole matches in Showdown's simulator (`play.ts`). One side plays Dragonite's advice after 1.5 seconds, knowing its own points as a real user would; the other draws from the model of human play. Only then is the match judged from its log, like anybody's. The advice was the judge's first choice 64% of the time.
+  - *Some turns:* the next section. Advice put into every turn of tournament games gives 63%, 93% and 99% after one, two and three matches, so the two methods agree.
+  - The live Dragonite bots made the judge's first choice only 34% of the time: they play six styles on purpose, some of them older versions.
+- **If 1 player in 100 had help,** a flag would be right about 1 time in 4 after one match of following Stockvish, 3 in 10 after two or three, and 1 in 7 after 12 matches with another engine. That's why the page calls a flag a reason to look at more matches, never proof. Regan too treats the score as one tier of evidence.
+- The table draws matches from different people, so it doesn't show how much one person's or one engine's matches have in common. With 29 to 31 matches an engine, the right-hand columns are rough.
+
+### Who asks only on the big decisions
+
+Nobody careful would copy every turn. So 230 tournament games (2,271 clear turns) were given Dragonite's advice, 1.5 seconds a turn, and somebody following it only now and then. When they ask goes by what the advice itself says, never by the judge's values. "Gained" is points of win chance a game, by the judge.
+
+| Asks | Turns changed | Gained | 1 | 2 | 3 | 5 | 8 | 12 | 20 |
+|---|---|---|---|---|---|---|---|---|---|
+| Every turn | 81% | 39.6 | 63% | 93% | 99% | over 99% | over 99% | over 99% | over 99% |
+| Half the turns, any | 39% | 18.9 | 15% | 29% | 42% | 64% | 84% | 95% | 99% |
+| The hardest half (where people usually lose most) | 40% | 28.2 | 34% | 63% | 81% | 96% | over 99% | over 99% | over 99% |
+| A quarter, any | 19% | 9.2 | 5% | 7% | 10% | 15% | 21% | 29% | 41% |
+| **The hardest quarter** | 19% | 16.1 | **11%** | **18%** | **26%** | **42%** | **61%** | **78%** | **94%** |
+| The hardest tenth | 7% | 6.5 | 3% | 5% | 7% | 10% | 13% | 16% | 20% |
+| While the game is close (35–65%) | 27% | 15.6 | 10% | 20% | 28% | 42% | 60% | 76% | 92% |
+| Always looks, follows only to stop slips of 5+ | 48% | 36.9 | 45% | 77% | 93% | over 99% | over 99% | over 99% | over 99% |
+| ... slips of 10+ | 33% | 31.6 | 24% | 50% | 71% | 93% | 99% | over 99% | over 99% |
+| ... slips of 15+ | 21% | 24.7 | 12% | 21% | 33% | 56% | 80% | 93% | 99% |
+| ... slips of 25+ | 8% | 12.4 | 3% | 5% | 7% | 9% | 13% | 17% | 24% |
+| Only the biggest slip of each game | 18% | 17.5 | 5% | 11% | 16% | 27% | 43% | 59% | 80% |
+
+- **Asking well is worth more and shows more.** The hardest quarter gains nearly twice as much as any quarter, and is noticed about three times as often after eight matches.
+- **What stays out of reach:** stopping only the worst blunders. That changes 1 turn in 12, brings about 30% of the full gain, and rarely shows even after 20 matches.
+- Gains are the judge's, and the advice comes from the same engine, so they flatter the help.
+
+**A score for part-time help.** The score used to ask "engine or person?" for every turn, so each human move spoke against help. Now it asks "a person, or a person who asks an engine on a quarter of their turns?": an engine's play counts for much, a human one against for little. And a turn counts more (0.4 to 1.6 times) where people typically give up more by the judge's values, whatever was played.
+
+| Over 2.33 after | Old score: 3 / 8 / 12 | New score: 3 / 8 / 12 | New score, 90 games not used to choose it (old) |
+|---|---|---|---|
+| The hardest quarter | 15 / 36 / 49% | 26 / 61 / 78% | 23 / 51 / 66% (13 / 26 / 35%) |
+| Slips of 15+ | 27 / 73 / 89% | 33 / 80 / 93% | 23 / 58 / 75% (17 / 45 / 61%) |
+| The biggest slip of each game | 12 / 32 / 45% | 16 / 43 / 59% | 6 / 15 / 22% (5 / 11 / 16%) |
+| Every turn | over 99% | over 99% | 98% and over 99% (97% and over 99%) |
+| Single matches of honest people | 1.2% | 1.7% | |
+| People, all their games | 2.0% | 2.4% | |
+
+- Twelve versions were compared (asking on every turn, half, a quarter or a tenth; turns weighed equally, by the square root of what's at stake, or in proportion), all at the same false alarm rate. This one gained the most without losing much elsewhere. Tyranitar on its own is the exception: 58% to 48% after 12 matches.
+- **How far people differ in style is set with caution.** Few of them have a long record here, so the best guess (none at all) could flag honest people who play a lot. The study takes the largest spread that fits nearly as well (one standard error up). That costs some detection after 12 matches or more.
+
+### Bots we didn't write
+
+Public ladder games of nine bots, named here only by letter, by points given up a turn. None was scored by a model that had seen it. A and F play single games with closed sheets, so their columns count games and they were never trained on.
+
+| Bot | Rated about | Given up a turn | After 1 | 5 | 12 | 20 |
+|---|---|---|---|---|---|---|
+| A (closed sheets) | 1755 | 5.5 ±1.2 | 20% | 56% | 85% | 96% |
+| B | 1388 | 6.9 ±1.3 | 5% | 16% | 24% | 31% |
+| C | 1154 | 6.9 ±1.2 | 0% | 0% | 0% | 0% |
+| D | 1218 | 7.1 ±1.8 | 0% | 5% | 6% | 6% |
+| E | 1306 | 7.2 ±1.4 | 0% | 0% | 0% | 0% |
+| F (closed sheets) | 1672 | 7.3 ±2.8 | 0% | 6% | 8% | 10% |
+| G | 1234 | 8.3 ±1.2 | 0% | 5% | 6% | 7% |
+| I | 1580 | 8.9 ±1.4 | 4% | 7% | 10% | 12% |
+| J | 1187 | 10.5 ±1.4 | 0% | 0% | 0% | 0% |
+
+- **Only the strongest stands out.** The others give up as much as strong people do, so the check has little to go on. An eighth open-sheet bot, H, had too few turns to score by itself.
+- The figure for A flatters the check: with closed sheets honest people are flagged too often as well (below).
+
+**What the engine model learns from.** Five mixes, each judged on engines, bots and matches it hadn't seen. Share over 2.33, measured before the score for part-time help, so compare the rows with each other and not with the tables above:
+
+| Learns from | Following, after 1 / 2 | Dragonite, 12 | Tyranitar, 12 | A, 12 | False, one match |
+|---|---|---|---|---|---|
+| Our three engines (the first version) | 19% / 63% | 49% | 34% | 64% | 0.5% |
+| Followers only | 95% / 100% | 10% | 24% | 33% | 2.4% |
+| Our engines and followers | 75% / 98% | 51% | 65% | 52% | 1.2% |
+| ... and every outside bot, each as an engine | 55% / 90% | 85% | 23% | 71% | 0.5% |
+| **... and the outside bots together as one engine** | **74% / 98%** | **56%** | **54%** | **56%** | **1.2%** |
+
+- **The gain comes from the followers, not from the outside bots.** Counted as one engine they change little, up or down. Counted one by one they help with the strongest engines, but a quarter of the followers noticed in one match are lost, and somebody copying an engine's advice is the case the check is for. Hence the last row.
+- **What it cost:** Salamence went from 13% to 2% after 12 matches, F from 21% to 12%, B from 20% to 11%, A from 64% to 56%. Single matches of honest people pass 2.33 1.2% of the time instead of 0.5%, about what the threshold promises. The score for part-time help brings Salamence back to 10%.
+- Learning from outside bots didn't help to notice other weak ones it hadn't seen. They have no style in common.
+- A model for each known bot, to notice it under a new name, worked for some (Dragonite 90%, one outside bot 67% after 12) and failed for most. Not built in.
+
+**Closed sheets stay unchecked.** Of 46 best-rated people 15% pass 1.64 and 6.5% pass 2.33: the judge has to guess the sets, and the error looks like engine play.
+
+### What didn't help
+
+| Try | Result |
+|---|---|
+| Leaving out what kind of play it is (switch, Protect, Mega Evolution, leaving a Choice lock) | Fewer Dragonite and more Salamence noticed (after 12 matches 14%, 37% and 24%), so no better on the whole. Some of what those facts catch may be the engines' own teams, not engines as such. |
+| Letting the weights change late in a game, or with a near-certain play | The human model is too sure of itself there: plays it gives 78% happen 55% of the time. Ten ways to allow for that raised its fit to unseen people by 0.03 bits a turn at most, and changed detection by no more than chance. Left out. |
+| Turn times | Not used. A log shows only the slower player's time, and a cheat can wait. |
+
+People's extra spread over the model is 1.3 times a turn and 1.8 times a match: a player's plan and team pull all their turns the same way. More games of one player average luck out, but not that.
+
+### The positions, checked
+
+The first draft of the study looked much better: some of the evidence was rebuilt positions that were wrong. An audit of 33,356 positions from replays found the state one turn late, the last move wrong, and sleep counts, hazards, Commander, swapped items and fallen Megas lost. The app now hands the engine the game's own log. On 29,672 positions, plays that couldn't be matched fell from 584 to 353 (255 of those are Ditto), and turns with one legal choice from 376 to 173 (real locks). Best move, reviews and Watch use the same code and gain from it.
+
+### What people do that engines don't
+
+From the tournament logs, against our three engines' ladder games. Each engine plays with about one team, so read these as leads.
+
+- **Resetting a Choice item is real.** Locked in, players switch out 25% (top 4) to 43% of the time (5th to 16th), against about 16% for the same Pokémon without a lock. In 43% of those switches the Pokémon came back and used another move. The judge puts the best switch 6.7 points below the best play that stays in, on average. Both models know the play, so it isn't held against anyone.
+- **Protect twice in a row:** people 5–7% of the time, Tyranitar 25%, Salamence 24%, Dragonite never.
+- **Mega Evolution on turn 1 when it leads:** people 62%, our engines 68–97%.
+- **After a loss** people bring the same four 34–47% of the time, engines 68–76%.
+- The winner of game 1 wins the match 83% of the time.
+
+### What a match gives away about stat points
+
+Open sheets hide the points. `spread-evidence.ts` works them out from how much hits took and who moved first. On 240 matches of bots whose real spreads we know, the error in stat points, against guessing by usage:
+
+| After | Speed | HP | Attacking stat | Defense | Sp. Def |
+|---|---|---|---|---|---|
+| 1 game | 7.5 → 6.6 | 8.4 → 6.7 | 5.9 → 4.0 | 3.2 → 2.5 | 2.8 → 2.2 |
+| 2 games | 7.4 → 5.8 | 8.3 → 6.0 | 5.9 → 3.2 | 3.3 → 2.2 | 2.9 → 2.1 |
+| 3 games | 7.6 → 5.8 | 8.3 → 6.1 | 6.0 → 2.5 | 3.3 → 2.2 | 3.2 → 2.0 |
+
+Those bots play only four teams. On 149 other matches with unknown spreads, earlier games also predicted later hits and turn orders better than usage did.
+
+People don't give up less as a match goes on, though (8.6, 8.6, 10.2), so whatever they learn doesn't show here.
+
+### Stat points in the Battle Assistant
+
+The same reader shows the opponent's points over a best-of-three. On 282 matches of bots whose points we know, seen from the other chair, for each Pokémon that had taken part in a hit or an order:
+
+| | Points off, the spread the engine gets | Ranges that hold the real number |
+|---|---|---|
+| Before the match (the usual spread) | 21.0 | 96% |
+| After 1 game | 19.0 | 92% |
+| After 2 games | 17.7 | 90% |
+| After 3 games | 16.7 | 88% |
+
+Points off are added up over HP, the attacking stat, both defences and Speed, out of 66 a Pokémon has. By stat, the ranges hold for HP and Speed 80 to 85% of the time, for the others 94 to 98%. The player's own points weren't known here. With them, as in the app, hits should tell more; that isn't measured, and neither is how much better the engine's moves get.
+
+### Scarlet and Violet
+
+Dragonite can't play them, so the built-in search was the judge (`scripts/fairplay/older.ts`), and Reg M-D games were measured the same way to compare. This judge sees fewer plays and another scale, so don't compare these with the table above.
+
+| Who | Open turns | Given up a turn | Engine's pick |
+|---|---|---|---|
+| People, Scarlet/Violet Reg I | 344 | 4.5 ±0.9 | 26% |
+| People, Champions Reg M-D | 94 | 2.7 ±0.9 | 20% |
+| Engines, Champions Reg M-D | 237 | 2.4 ±0.6 | 32% |
+
+- These are the best rated open-sheet games: 40 matches of Reg I, 11 of Reg M-D, and 49 engine games.
+- Reg I players give up more by this judge. That needn't mean they played worse: one turn can decide more in a format with restricted Pokémon, and the search may understand it less well. No engine's games in Reg I were there to compare with.
+- This judge hardly tells people from engines even in Reg M-D (2.7 against 2.4), so it couldn't carry a check. The tab doesn't cover these regulations.
+- All 40 of the Reg G replays had closed sheets.
+
+### Limits
+
+- Most bots we didn't write go unnoticed, and so would somebody getting help from one of them. A strong engine we haven't seen may look different again.
+- Nobody known to have had help is in the data. "A person following Stockvish" is simulated, whether they ask on every turn or a few.
+- Reg M-C and M-D only. Of M-B there were 27 people's ladder games and no engine's.
+- Only 75 turns are from after the human model was trained (23 December), too few to say whether it knows the older games better than it should. It predicts them about as well (0.63 ±0.34 bits a turn over an even guess, against 0.65 before).

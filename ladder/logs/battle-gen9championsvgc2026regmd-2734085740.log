@@ -1,0 +1,157 @@
+|t:|1798166326
+|gametype|doubles
+|player|p1|Stockvishy|266|1694
+|player|p2|Opponent|169|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Cobalion, L50|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798166335
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798166338
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Incineroar|120/172|[from] Recoil
+|move|p2b: Golisopod|Leech Life|p1b: Incineroar
+|-damage|p1b: Incineroar|62/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|105/172|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798166338
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1798166341
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p2a: Dondozo|Wave Crash|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2a: Dondozo|74/100|[from] Recoil
+|move|p1b: Incineroar|Flare Blitz|p2a: Dondozo
+|-resisted|p2a: Dondozo|1
+|-damage|p2a: Dondozo|64/100
+|-damage|p1b: Incineroar|97/172|[from] Recoil
+|
+|-heal|p2a: Dondozo|70/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798166343
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|3
+|
+|t:|1798166345
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Basculegion|Flip Turn|p2a: Dondozo
+|-resisted|p2a: Dondozo|1
+|-damage|p2a: Dondozo|63/100
+|
+|t:|1798166345
+|switch|p1a: Incineroar|Incineroar, L50, F|97/172|[from] Flip Turn
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Dondozo|atk|1
+|-unboost|p2b: Tatsugiri|atk|1
+|move|p2a: Dondozo|Earthquake|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Incineroar|1
+|-supereffective|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1a: Incineroar|0 fnt
+|-damage|p1b: Kingambit|45/207
+|faint|p1a: Incineroar
+|
+|-heal|p2a: Dondozo|69/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798166346
+|switch|p1a: Basculegion|Basculegion, L50, M|205/205
+|turn|4
+|
+|t:|1798166348
+|move|p1b: Kingambit|Sucker Punch|p2a: Dondozo
+|-damage|p2a: Dondozo|48/100
+|-damage|p1b: Kingambit|25/207|[from] item: Life Orb
+|move|p1a: Basculegion|Last Respects|p2a: Dondozo
+|-damage|p2a: Dondozo|17/100
+|move|p2a: Dondozo|Wave Crash|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|106/205
+|-damage|p2a: Dondozo|2/100|[from] Recoil
+|
+|-heal|p2a: Dondozo|8/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798166351
+|move|p1a: Basculegion|Last Respects|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|move|p1b: Kingambit|Iron Head|p2b: Tatsugiri
+|-resisted|p2b: Tatsugiri|1
+|-damage|p2b: Tatsugiri|50/100g
+|-damage|p1b: Kingambit|5/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798166352
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|6
+|
+|t:|1798166354
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Golisopod
+|-damage|p2a: Golisopod|66/100
+|-damage|p1b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1b: Kingambit
+|move|p2a: Golisopod|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

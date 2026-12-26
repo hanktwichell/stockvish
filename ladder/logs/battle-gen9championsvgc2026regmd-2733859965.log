@@ -1,0 +1,241 @@
+|t:|1798128049
+|gametype|doubles
+|player|p1|Stockvish Bot|266|1946
+|player|p2|Opponent|1|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Absol, L50, F|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798128058
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Absol|Absol, L50, F|100/100
+|-ability|p2b: Absol|Pressure
+|turn|1
+|
+|t:|1798128064
+|detailschange|p2b: Absol|Absol-Mega-Z, L50, F
+|-mega|p2b: Absol|Absol|Absolite Z
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2b: Absol|Shadow Claw|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798128066
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2a: Sneasler|Rock Slide|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|137/168
+|-damage|p1b: Farigiraf|180/224
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvish Bot|move: Tailwind
+|
+|upkeep
+|turn|3
+|
+|t:|1798128068
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Floette|Dazzling Gleam|p1a: Dragonite|[spread] p1b
+|-activate|p1a: Dragonite|move: Protect
+|-damage|p1b: Sneasler|89/155
+|
+|upkeep
+|turn|4
+|
+|t:|1798128071
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|64/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Sneasler|Dire Claw|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|35/155
+|move|p1a: Dragonite|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|1/100
+|
+|-heal|p1b: Sneasler|44/155|[from] Grassy Terrain
+|-heal|p2a: Sneasler|7/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798128073
+|switch|p1a: Farigiraf|Farigiraf, L50, M|180/224
+|move|p1b: Sneasler|Dire Claw|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Rillaboom|92/100|[from] Recoil
+|
+|-heal|p1a: Farigiraf|194/224|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|98/100|[from] Grassy Terrain
+|-sideend|p1: Stockvish Bot|move: Tailwind
+|upkeep
+|
+|t:|1798128082
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|turn|6
+|
+|t:|1798128087
+|move|p2a: Floette|Light of Ruin|p1b: Kingambit
+|-damage|p1b: Kingambit|75/207
+|-damage|p2a: Floette|60/100|[from] Recoil
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1a: Farigiraf|208/224|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2a: Floette|66/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798128087
+|switch|p1b: Dragonite|Dragonite-Mega, L50, F|137/168
+|turn|7
+|
+|t:|1798128090
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|49/224
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|105/224|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|74/100|[from] Recoil
+|
+|-heal|p1a: Farigiraf|119/224|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|80/100|[from] Grassy Terrain
+|-heal|p2a: Floette|72/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798128092
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p2a: Floette|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|5/168
+|move|p1b: Dragonite|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|44/100
+|-damage|p2b: Rillaboom|45/100
+|
+|-heal|p1a: Farigiraf|133/224|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|51/100|[from] Grassy Terrain
+|-heal|p2a: Floette|50/100g|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798128095
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798128097
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Dragonite
+|-resisted|p1b: Dragonite|2
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|-damage|p2b: Rillaboom|50/100g|[from] Recoil
+|move|p2a: Floette|Light of Ruin|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|11
+|
+|t:|1798128099
+|move|p2a: Floette|Dazzling Gleam|p1a: Farigiraf
+|-damage|p1a: Farigiraf|67/224
+|move|p2b: Rillaboom|High Horsepower|p1a: Farigiraf
+|-damage|p1a: Farigiraf|9/224
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|12
+|
+|t:|1798128102
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Rillaboom|High Horsepower|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798128104
+|move|p1a: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|23/100
+|-unboost|p2a: Floette|spd|1
+|move|p2b: Rillaboom|High Horsepower|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|Opponent
