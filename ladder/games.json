@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T20:28:54.154Z",
+ "updated": "2026-12-26T20:29:27.627Z",
  "versions": [
   {
    "version": "1.0",
@@ -1223,6 +1223,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734801593",
+   "date": "2026-12-26T20:28:07.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1722,
+   "ratingAfter": null,
+   "oppRating": 1832,
+   "opp": "a9e53fc053",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Staraptor",
+    "Glimmora",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Staraptor",
+    "Heatran",
+    "Rillaboom",
+    "Primarina",
+    "Regidrago",
+    "Farigiraf"
+   ],
+   "oppBrought": [
+    "Staraptor",
+    "Primarina",
+    "Heatran",
+    "Regidrago"
+   ],
+   "archetype": "Mega Staraptor / Mega Raichu Y / Farigiraf / Heatran",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2734801593.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734801593.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734801499",
    "date": "2026-12-26T20:27:50.000Z",
