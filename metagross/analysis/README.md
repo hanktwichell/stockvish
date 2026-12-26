@@ -99,7 +99,9 @@ SEED=cts1, dev teams. `cts/cts.sh` is the queue; records in `cts/`, tables `tabl
 | A sees the sheets (items, moves, abilities, natures) against B closed with `belief=1:blind=0.3` | 1,200 | **58.0% [55.4, 60.6]** |
 | A sees the sheets against B closed without beliefs | 1,200 | **56.3% [53.7, 58.9]** |
 | beliefs against no beliefs, both closed (later on Dec 26, build with the Commander fix, `cts/fixed/belief_plain`; the 54 games of the stopped run are not counted) | 1,200 | **51.1% [48.4, 53.7]**, no trouble |
-| beliefs plus one unknown told (items, moves, abilities, back two, stat points) against beliefs | **not played** | |
+| beliefs plus their items told against beliefs (`cts/fixed/items_belief`) | 1,200 | **54.3% [51.7, 57.0]** |
+| beliefs plus their moves told against beliefs (`cts/fixed/moves_belief`) | 1,200 | **53.8% [51.2, 56.3]** |
+| the same with abilities, back two, stat points | running | |
 
 - Knowing the sets is worth 6 to 8 points against a closed-sheet copy. The side with beliefs did no better against it
   than the side without (58.0 against 56.3 for the knowing side; the difference is -1.7 ± 3.7 for beliefs): in this
