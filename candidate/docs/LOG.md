@@ -506,3 +506,13 @@ The choice games already running count, and its score may be opened when all 600
 
 ### Before any score of the kill test exists (19:02 UTC)
 The manager counted the choice again from the raw pairs (49.17 +- 3.57) and reads "a draw" the same way: `J0.5` stays in. **If `J0.5` fails, lever 2 has failed.** `J0` gets no kill test of its own as a second try, since that would be the better of two looks. `CEILING.md` may name it as not tested in play against Salamence.
+
+### Lever 2 has FAILED its kill test: 51.1% +- 2.0 [49.0, 53.1] (21:52 UTC)
+`J0.5` (Salamence with a judge taught half by results) against Salamence as it is: **919 to 881 over 1,800 games**, 900 pairs, seeds 761 to 772, one second a move, own previews, open sheets with the back two hidden. The rule was: on only if the lower end is above 50%. It is 49.0. **Dropped.** One look, over all 900 pairs at once; no score was seen before.
+- Command: `bash lab/judge_play.sh kill W cl J0.5` (19:00 to 21:52 UTC). Files: `results/phase1/judge_sal/kill/` (score of every pair, what each side reached on every turn).
+- Expected: one chance in five to pass. Happened: a small lead that luck alone could have made. **Not shown** is not "no effect": the true gain lies anywhere between -1 and +3. A true +1 fits best, and this test shows a true +1 only 17 times in 100. The rule doesn't ask what it might be.
+- Both sides had the same time and depth: 1,003.2 ms a turn with the second network, 1,003.3 without. Typical steps with the new judge / without: 1,368 / 1,376 with all 8 standing, 1,888 / 1,900 with 6 or 7, 4,816 / 4,872 with 4 or 5, 39,508 / 39,696 with 2 or 3. One turn of 16,342 took 2.2 s, on the side without. No crash, nothing played twice.
+- What was learned: the judge got clearly better at saying how quick games end (error 10.45 down to 9.17 points for this version), and that was worth about a point at most plausibly, not the three that Tyranitar's log had promised (+3.1 +- 2.4 there). At full depth the search corrects much of what a worse judge gets wrong. That fits lever 1, which also shrank with depth.
+- `J0` was never tested in play against Salamence and gets no second try, as written before.
+
+**This is the second failed lever in a row. As the brief says, I stop building and testing here and write what I think the ceiling is: `CEILING.md`.**
