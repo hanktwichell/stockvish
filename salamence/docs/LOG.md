@@ -484,3 +484,8 @@ ours. But 14,371 of them were against accounts with the bot rank: "ladder oppone
 | `a128` (first half only) | 0.3640 / 0.3718 | |
 
 A correction to the first half: on these games, which neither had seen, `a128` is 0.007 to 0.010 better than r8 and `a64` 0.0045 to 0.005, so 1.5 to 2 times, not four.
+
+**The wider network at team preview** (`pvnet`, the whole preview on `a128`, the battle on `b64`) against `b64` for both: **51.5% ± 1.5** (3,600 games, own picks, `pv=1500:learn=1`, 48 steps). Just clear of 50, and free: the
+preview's 8 seconds are plenty for the slower one. Into v1.5, with a wider network trained on all games.
+
+One more round before v1.5 is frozen: 300,000 games by `b64` (from 23:53 UTC), then both sizes on the last 600,000.
