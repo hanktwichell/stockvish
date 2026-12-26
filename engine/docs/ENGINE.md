@@ -1782,3 +1782,19 @@ See the log at the end of this file.
   fours as seen in the game makes that 1.6: games won quickly show fewer of our Pokémon. The check above uses the leads only.) So `own` stays as it is.
 - Dec 26, **not tried again: a model of each regular's choices on every turn.** The network that was told who the opponent is (Dec 24) predicted regulars much better and played no better, and habits after turn 2 were worth +0.1
   [-0.4, +0.6]. Predicting people better isn't where the next points are.
+- Dec 26, **best of three with both on the full build: v1.9 beats v1.8, 54.4% ±3.9 of 480 sets** (games 52.0% ±2.6 of 1,148; first games 49.8%, second 51.0%, third 60.1% ±7.0 of 188). Open sheets, 500 ms a move, 2 s at preview, each side
+  with its own memory that starts empty; no illegal choices. The earlier 47.9% ±3.8 had v1.9 on the slow build. The lead is just past the error, and all of it in the third games. Proposed for the best-of-three ladder.
+- Dec 26, **the last cloud teams, with the fast player only** (fresh dice, field B). 10,000 games a team, points against Team S with Dragonite's spreads (76.5%), each ±1.0 to 1.1: list 9261 +4.3, 1239 +4.3, 4035 +3.9, 1519 +3.8, 3495 +1.7.
+  On the other machine 8,000 games a team, each ±1.2: list 6424 +3.0, 10 +2.6, 188 +2.3, 9300 +2.0, 1810 +1.4. Tuned against its own original: 10 +3.5, 6424 +2.0, 9300 +1.5 (±1.1 to 1.2); 188 and 1810 no clear gain. The fast player
+  has put teams above Team S that lost to the new Team S with the real search, so 9261 and 10 (`data/teams_dragonite_round3.txt`) now play that.
+- Dec 26, **third round of teams, finished: the new Team S stays the best** (real search, 16 new seeds, 3,008 games a team, two machines). Points against it, field B / tournament lists / both (about ±3.3 / ±3.5 / ±2.4): ladder list 9261 with
+  Dragonite's members (Mega Charizard Y, Whimsicott, Kingambit, Primarina, Basculegion, Garchomp) -2.3 / -2.0 / **-2.1**; list 10 with the same six and other sets -7.1 / -6.9 / **-7.0**. So 9261 can't be told from it and joins 1239 as a
+  second team, with a different Mega. The fast player had both well above Team S (+4.3 and +2.6): it finds candidates, it does not rank them. The search for teams on cloud machines ends here: twelve
+  ladder lists tuned.
+- Dec 26, **the new Team S against the Teams agent's 50 tournament lists** (`tour-field`), because that agent's check (506 games a team, an older Dragonite) had Team A Fake Out first, 64.4% to 59.5% (±2.0). With today's search, 600 games a team:
+  The Martyrs + Staraptor + Regidrago 61.5%, new Team S 61.2%, Team S with Dragonite's spreads 60.7%, Team A Fake Out **52.7%** (±3.9 each; the new Team S is +8.5 ±5.6 on it and +0.5 ±5.4 on the old Team S). So Team A's lead doesn't repeat,
+  and on this field the new Team S's gain over the old one doesn't show either; it does on the others (+7.8 and +7.1, ±2.0 and ±2.4).
+- Dec 26, **a flaw in the team tests: our side previewed like a person.** Every real-search ranking of tuned teams (`tools/swarm/confirm.sh`, three rounds, and the 50 tournament lists above) had `pv=h` on both sides, so our own lead and four were
+  a draw from the human preview model; on the ladder Dragonite picks them itself. The fast player `spreadtune` uses (`lite`) previews that way too. A team whose strength is in choosing the right four is undervalued, and one people preview
+  well is favoured. The Teams agent found it as well, after its own runs (our own preview, an older Dragonite) put Team A Fake Out at 70.1% against 62.3% for the new Team S on 50 lists of ladder regulars (±2.0). `confirm.sh` now gives us the ladder
+  bot's kind of preview (`p=600:rc=6:rh=…`) and the opponents theirs. Six teams are being ranked again this way; until then "the new Team S is best" is open. Matches between versions are not affected: both sides previewed themselves there.
