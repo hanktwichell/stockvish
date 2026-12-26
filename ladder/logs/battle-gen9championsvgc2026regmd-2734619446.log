@@ -1,0 +1,158 @@
+|t:|1798280769
+|gametype|doubles
+|player|p1|Opponent|102|1696
+|player|p2|Stockvishy|266|1787
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798280778
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|1
+|
+|t:|1798280781
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798280783
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sneasler|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Raichu
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2b: Arcanine|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798280787
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798280789
+|move|p2a: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|91/100
+|move|p1b: Whimsicott|Moonblast|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|166/202
+|cant|p1a: Kingambit|flinch
+|move|p2b: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|1/100
+|
+|-heal|p1a: Kingambit|6/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|178/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798280791
+|move|p1b: Whimsicott|Encore|p2a: Rillaboom
+|-start|p2a: Rillaboom|Encore
+|move|p2a: Rillaboom|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2a: Rillaboom
+|move|p1a: Kingambit|Low Kick|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|26/202
+|move|p2b: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2b: Arcanine|38/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798280793
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|5
+|
+|t:|1798280795
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Whimsicott|Moonblast|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2b: Arcanine|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|19/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|65/187|[from] item: Sitrus Berry
+|
+|-heal|p2b: Arcanine|50/202|[from] Grassy Terrain
+|-heal|p2a: Annihilape|76/187|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798280797
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Floette|Dazzling Gleam|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2a: Annihilape
+|faint|p2b: Arcanine
+|
+|upkeep
+|
+|t:|1798280800
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|7
+|
+|t:|1798280803
+|move|p1b: Whimsicott|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|128/204
+|move|p1a: Floette|Moonblast|p2a: Rillaboom
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

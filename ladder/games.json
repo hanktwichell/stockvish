@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T10:26:08.843Z",
+ "updated": "2026-12-26T10:27:07.238Z",
  "versions": [
   {
    "version": "1.0",
@@ -1206,6 +1206,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734619446",
+   "date": "2026-12-26T10:26:09.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1787,
+   "ratingAfter": 1761,
+   "oppRating": 1696,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Arcanine-Hisui",
+    "Rillaboom",
+    "Annihilape"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Whimsicott",
+    "Kingambit",
+    "Floette-Eternal"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734619446",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734619446.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734619446.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734619319",
+   "date": "2026-12-26T10:25:36.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+   "teamId": null,
+   "rating": 1769,
+   "ratingAfter": 1787,
+   "oppRating": 1734,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Sneasler",
+    "Indeedee-F",
+    "Charizard",
+    "Whimsicott"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Garchomp",
+    "Sneasler",
+    "Whimsicott"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734619319",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734619319.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734619319.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734619132",
    "date": "2026-12-26T10:24:45.000Z",
