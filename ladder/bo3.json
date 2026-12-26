@@ -1,7 +1,70 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T03:23:22.014Z",
+ "updated": "2026-12-26T03:24:46.335Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734516429",
+   "date": "2026-12-26T03:21:08.000Z",
+   "result": "loss",
+   "wins": 0,
+   "losses": 2,
+   "version": "1.8",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1561,
+   "ratingAfter": 1531,
+   "oppRating": 1362,
+   "opp": "c117b69211",
+   "oppBot": null,
+   "oppTeam": [
+    "Grimmsnarl",
+    "Archaludon",
+    "Politoed",
+    "Charizard",
+    "Golisopod",
+    "Garchomp"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 6,
+     "ourBrought": [
+      "Dragonite",
+      "Sneasler",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Politoed",
+      "Grimmsnarl",
+      "Archaludon",
+      "Golisopod"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734516430"
+    },
+    {
+     "result": "loss",
+     "turns": 6,
+     "ourBrought": [
+      "Kingambit",
+      "Sneasler",
+      "Dragonite",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Politoed",
+      "Grimmsnarl",
+      "Golisopod"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734516844"
+    }
+   ],
+   "archetype": "Mega Golisopod / Mega Salamence / Archaludon / Charizard"
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734516240",
    "date": "2026-12-26T03:20:32.000Z",
