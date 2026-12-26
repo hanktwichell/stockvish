@@ -77,3 +77,5 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
 - **`b1` at equal time**, 0.3 s a move, against round 1's small network: 54.0% ±5.1 (322 games; `b0` 49.1% ±4.9): ahead, not clearly. At 100 lines it is level with the small one at 400 (50.7% ±2.8, 1,056 games) for three times the
   time, so the small one goes on playing the training games.
 - **Teaching the small network** (`label NET IN OUT SHARE`): 60% of the win chance and policy in rounds 1 and 2's records from `b1`, the rest the search's. The small network is trained on both kinds of records, `r2` without and `r2d` with, then played.
+- **Teaching does not help, round 2 does.** Small networks trained two passes over rounds 1 and 2, 1,000 lines each: without teaching (`r2`) against round 1's **56.7% ±2.8** (972 games), with it (`r2d`) 55.2% ±2.9 (824); `r2d` against `r2`
+  48.6% ±2.5 (1,204). Dropped. Round 2's games gave more than round 1's had (55.0%). **Round 3**: 36,000 games of `r2` at 400 lines.
