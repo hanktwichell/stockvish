@@ -2,6 +2,8 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
+- [Dragonite v1.9, Tyranitar v1.10 and Salamence v1.2](#dragonite-v19-tyranitar-v110-and-salamence-v12), all three pairs, with open sheets (`tyranitar11`, `salamence15`,
+  `salamence16`) and closed ones (`tyranitar12`, `salamence17`, `salamence18`), each in `results/` and with a page of the same name
 - [Salamence v1.2 against Dragonite v1.8 and Tyranitar v1.9](#salamence-v12-against-dragonite-v18-and-tyranitar-v19), with open sheets (`salamence11`, `salamence12`) and closed ones
   (`salamence13`, `salamence14`), each in `results/` and with a page of the same name
 - [Dragonite v1.8, Tyranitar v1.9 and Salamence v1.1](#dragonite-v18-tyranitar-v19-and-salamence-v11), all three pairs, with open sheets (`salamence7`, `tyranitar9`,
@@ -40,6 +42,15 @@ Commit messages from before that day use other numbers for some versions; the li
 `python3 elo.py ../ladder/games.json elo/elo.json` works out one Elo for every engine version, from the ladder games and the matches
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
+
+## Dragonite v1.9, Tyranitar v1.10 and Salamence v1.2
+
+Running since December 26, 2026: the newest version of each engine, Dragonite `1d1c9eba`, Tyranitar `c1970a17` and Salamence `97528904`, played exactly like the
+rounds below. Open sheets: 675 sets of three, 2,025 games a match. Closed sheets: 10 games of every pairing, 2,250 games a match.
+
+Dragonite v1.9 mends what the engine is told of the battle and remembers what a game showed of an opponent's stat points; its own test against v1.8 was level (50.9% ± 2.3).
+What it learns from the other bots' games on the ladder is left out here: every memory starts empty. Tyranitar v1.10 judges positions with a network taught by the results of quick
+games; it beat v1.9 849-751 in its own test.
 
 ## Salamence v1.2 against Dragonite v1.8 and Tyranitar v1.9
 
