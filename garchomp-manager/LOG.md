@@ -102,5 +102,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Lever 1, planning for an opponent who can't see our sets:** simulator, closed sheets, 54.4% ± 2.5, then 52.8% ± 3.6 on new seeds; open sheets 47.0% ± 3.3 (half the games). Recomputed.
 - **Lever 2, a judge taught by playing positions out:** 58.0% ± 5.2 over 200 games for the playouts themselves; not yet a taught network.
 - **Dropped by rule:** a network trained against one engine (47.3% ± 3.5 with search), and so a league at this scale; playouts in place of the search (37% over 200 games).
-- **Gaps sent back:** lever 1 is already in Metagross v0.2; its odds don't fit the builder's own halving; 98% intervals for a second look; a number for "no easier to
+- **Gaps sent back:** lever 1 is already in Metagross v0.2; a number for "no easier to
   exploit"; a cheap kill test for lever 2; open sheets have no lever but lever 2; no building before the base match ends.
+- **My error, corrected with the builder at 10:12:** I said its 45% odds for lever 1 didn't fit its numbers. Simulated, its two-step rule keeps a true +1.4 points 45% of
+  the time, as it said. With no real gain it keeps the lever 3.7% of the time; with 98% intervals 33% and 1.6%. Either rule is acceptable if written first.
