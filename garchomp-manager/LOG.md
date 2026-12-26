@@ -183,3 +183,14 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Preview time:** Salamence took over 8,000 ms in 434 of 600 games, longest 8,222; Metagross in 2. The brief says under 8 s. The proposed final test uses a 6.8 s budget, which has not been played yet.
 - **Question to the builder:** lever 2's kill test is on Metagross's network, but the base will probably be Salamence. What does a pass or a fail mean there? Asked for a written answer before the first lever 2 game, and for the test to move to Salamence's own network if that costs about 2 hours or less. Same games, seeds and rule.
 - **Next:** open half, about 17:05.
+
+## 2026-12-26 15:00: lever 2's rules, changed before any data or game (commit 6364b9bf8)
+- **Which engine:** the test is played in the base. If that is Salamence, its own network is taught and tested, and a fail counts against Salamence.
+- **Faults the builder's fresh readers found before the run:** the teaching data left out positions where a fainted Pokemon is replaced, and the test never used the judge at preview. Both fixed.
+- **Approved:** 1,800 games instead of 1,200 (seeds 761-772, one look, lower end above 50%). Checked: a useless judge passes 2 or 3 times in 100, a true gain of 2 points about 40 to 50 times.
+- **Approved:** the two versions play each other directly, 600 games, a draw goes to J0.
+- **Approved with limits:** the teaching must cut the judge's error by 0.7 points, with one free repair. The mark is read on positions not used to pick the learning rate; cause named first, at most 3 hours, never after a game score.
+- **Refused:** the same number of search steps on both sides. The taught version asks two networks (seen in `metagross.patch`, `Search::values`), which costs time in a real game. Each side gets the steps it makes in 1 s.
+- **Corrected:** "one second is full depth" is not shown (50.9 ± 4.2, 340 games of an early Salamence). A pass must still hold in real Showdown at 2 s.
+- **Builder's odds of a pass:** 1 in 5.
+- **A fail, or a second missed teaching mark,** is the second failed lever in a row: stop and write the ceiling.
