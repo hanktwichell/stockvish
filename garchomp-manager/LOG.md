@@ -137,3 +137,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Not approved:** the final test. Only the owner can accept it, and nothing is built before he does.
 - **Changed:** lever 1 is tested on v1.2's settings, so no frozen version is used in development; a drop at an early test counts as a failed lever.
 - **Closed:** longer move lists; trusting a weak guess at their plan.
+
+## 2026-12-26 11:12: Salamence v1.4 replaces v1.3
+- **Fact, checked in its log and `ladder/versions.json`:** v1.4 (`a2f16218e`) is released, level with v1.3 on the same 1,200 games (-0.2 [-3.8, +3.3]), same main network.
+- **Decision, before the base match starts:** v1.4 plays Metagross v0.2, is the possible base, the ladder partner and the proposed final opponent.
+  Lever 1's on-against-off match moves to v1.3's settings, now an older version.
+- **Memory on the ladder:** a file each for candidate and partner. Our bots' shared memory needs the owner's yes.
+- **Open with the owner:** accepting the final test. His brief freezes it before any candidate exists, so a ladder build waits for it unless he says otherwise.
