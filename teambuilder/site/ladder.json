@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 1677,
+    "games": 1678,
     "weak": [
      {
       "mon": "Dondozo",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 2505,
+    "games": 2507,
     "weak": [
      {
       "mon": "Armarouge",
@@ -361,15 +361,15 @@
       "pts": 10
      },
      {
+      "mon": "Garchomp",
+      "w": 178,
+      "l": 80,
+      "pts": 10
+     },
+     {
       "mon": "Incineroar",
       "w": 188,
       "l": 71,
-      "pts": 9
-     },
-     {
-      "mon": "Garchomp",
-      "w": 177,
-      "l": 80,
       "pts": 9
      }
     ]
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 2505,
+    "games": 2507,
     "weak": [
      {
       "mon": "Armarouge",
@@ -553,15 +553,15 @@
       "pts": 10
      },
      {
+      "mon": "Garchomp",
+      "w": 178,
+      "l": 80,
+      "pts": 10
+     },
+     {
       "mon": "Incineroar",
       "w": 188,
       "l": 71,
-      "pts": 9
-     },
-     {
-      "mon": "Garchomp",
-      "w": 177,
-      "l": 80,
       "pts": 9
      }
     ]
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 2505,
+    "games": 2507,
     "weak": [
      {
       "mon": "Armarouge",
@@ -935,15 +935,15 @@
       "pts": 10
      },
      {
+      "mon": "Garchomp",
+      "w": 178,
+      "l": 80,
+      "pts": 10
+     },
+     {
       "mon": "Incineroar",
       "w": 188,
       "l": 71,
-      "pts": 9
-     },
-     {
-      "mon": "Garchomp",
-      "w": 177,
-      "l": 80,
       "pts": 9
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 2505,
+    "games": 2507,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1314,15 +1314,15 @@
       "pts": 10
      },
      {
+      "mon": "Garchomp",
+      "w": 178,
+      "l": 80,
+      "pts": 10
+     },
+     {
       "mon": "Incineroar",
       "w": 188,
       "l": 71,
-      "pts": 9
-     },
-     {
-      "mon": "Garchomp",
-      "w": 177,
-      "l": 80,
       "pts": 9
      }
     ]
@@ -1464,12 +1464,6 @@
       "pts": -8
      },
      {
-      "mon": "Torkoal",
-      "w": 10,
-      "l": 16,
-      "pts": -7
-     },
-     {
       "mon": "Excadrill",
       "w": 26,
       "l": 22,
@@ -1479,6 +1473,12 @@
       "mon": "Gholdengo",
       "w": 38,
       "l": 32,
+      "pts": -7
+     },
+     {
+      "mon": "Torkoal",
+      "w": 10,
+      "l": 16,
       "pts": -7
      }
     ],
@@ -2300,18 +2300,18 @@
     }
    ],
    "foes": {
-    "games": 856,
+    "games": 859,
     "weak": [
      {
       "mon": "Charizard",
       "w": 72,
-      "l": 86,
-      "pts": -11
+      "l": 88,
+      "pts": -12
      },
      {
       "mon": "Regidrago",
       "w": 100,
-      "l": 143,
+      "l": 144,
       "pts": -10
      },
      {
@@ -2321,9 +2321,9 @@
       "pts": -10
      },
      {
-      "mon": "Pelipper",
-      "w": 34,
-      "l": 46,
+      "mon": "Whimsicott",
+      "w": 59,
+      "l": 62,
       "pts": -9
      }
     ],
@@ -2336,19 +2336,19 @@
      },
      {
       "mon": "Milotic",
-      "w": 100,
+      "w": 101,
       "l": 29,
       "pts": 9
      },
      {
       "mon": "Excadrill",
-      "w": 85,
+      "w": 86,
       "l": 22,
       "pts": 9
      },
      {
       "mon": "Tyranitar",
-      "w": 92,
+      "w": 93,
       "l": 26,
       "pts": 9
      }
@@ -2997,7 +2997,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T04:44:29.000Z",
+ "trialsTo": "2026-12-26T04:47:08.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Tyranitar’s spreads",
@@ -3009,7 +3009,7 @@
    "w": 176,
    "l": 75,
    "now": {
-    "rating": 1977,
+    "rating": 1978,
     "se": 31,
     "w": 176,
     "l": 75
@@ -3861,7 +3861,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1677,
+    "games": 1678,
     "weak": [
      {
       "mon": "Dondozo",
@@ -4038,7 +4038,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2505,
+    "games": 2507,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4079,15 +4079,15 @@
       "pts": 10
      },
      {
+      "mon": "Garchomp",
+      "w": 178,
+      "l": 80,
+      "pts": 10
+     },
+     {
       "mon": "Incineroar",
       "w": 188,
       "l": 71,
-      "pts": 9
-     },
-     {
-      "mon": "Garchomp",
-      "w": 177,
-      "l": 80,
       "pts": 9
      }
     ]
@@ -4214,7 +4214,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1677,
+    "games": 1678,
     "weak": [
      {
       "mon": "Dondozo",
@@ -4414,6 +4414,12 @@
     ],
     "good": [
      {
+      "mon": "Charizard",
+      "w": 22,
+      "l": 7,
+      "pts": 7
+     },
+     {
       "mon": "Staraptor",
       "w": 27,
       "l": 6,
@@ -4423,12 +4429,6 @@
       "mon": "Tyranitar",
       "w": 21,
       "l": 5,
-      "pts": 7
-     },
-     {
-      "mon": "Charizard",
-      "w": 22,
-      "l": 7,
       "pts": 7
      },
      {
@@ -4567,7 +4567,7 @@
       "mon": "Floette-Eternal",
       "w": 21,
       "l": 31,
-      "pts": -17
+      "pts": -16
      },
      {
       "mon": "Garchomp",
@@ -5021,7 +5021,7 @@
    "w": 59,
    "l": 75,
    "now": {
-    "rating": 1632,
+    "rating": 1633,
     "se": 33,
     "w": 59,
     "l": 75
