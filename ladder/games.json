@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T18:43:03.160Z",
+ "updated": "2026-12-26T18:44:25.056Z",
  "versions": [
   {
    "version": "1.0",
@@ -1244,6 +1244,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734764858",
+   "date": "2026-12-26T18:41:32.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Floette Goodstuff (Kingambit)",
+   "teamId": null,
+   "rating": 1737,
+   "ratingAfter": 1714,
+   "oppRating": 1716,
+   "opp": "1c3ef013bd",
+   "oppBot": true,
+   "ourBrought": [
+    "Floette-Eternal",
+    "Rillaboom",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Sneasler",
+    "Salamence",
+    "Kingambit",
+    "Primarina",
+    "Archaludon"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Salamence",
+    "Kingambit",
+    "Archaludon"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734764858",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734764858.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734764858.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734764830",
    "date": "2026-12-26T18:41:28.000Z",
