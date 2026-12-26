@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 7,
+  "up": 13,
   "at": "2026-12-26T18"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 3000,
+    "games": 3003,
     "weak": [
      {
       "mon": "Armarouge",
@@ -367,9 +367,9 @@
       "pts": 8
      },
      {
-      "mon": "Garchomp",
-      "w": 202,
-      "l": 103,
+      "mon": "Volcarona",
+      "w": 32,
+      "l": 7,
       "pts": 8
      }
     ]
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 3000,
+    "games": 3003,
     "weak": [
      {
       "mon": "Armarouge",
@@ -559,9 +559,9 @@
       "pts": 8
      },
      {
-      "mon": "Garchomp",
-      "w": 202,
-      "l": 103,
+      "mon": "Volcarona",
+      "w": 32,
+      "l": 7,
       "pts": 8
      }
     ]
@@ -711,21 +711,21 @@
       "pts": -13
      },
      {
-      "mon": "Tyranitar",
-      "w": 43,
-      "l": 48,
-      "pts": -12
-     },
-     {
       "mon": "Gholdengo",
       "w": 56,
       "l": 58,
       "pts": -12
      },
      {
-      "mon": "Milotic",
-      "w": 46,
-      "l": 46,
+      "mon": "Tyranitar",
+      "w": 43,
+      "l": 48,
+      "pts": -12
+     },
+     {
+      "mon": "Sinistcha",
+      "w": 47,
+      "l": 49,
       "pts": -11
      }
     ],
@@ -743,15 +743,15 @@
       "pts": 7
      },
      {
-      "mon": "Charizard",
-      "w": 62,
-      "l": 42,
-      "pts": 6
-     },
-     {
       "mon": "Golisopod",
       "w": 62,
       "l": 43,
+      "pts": 6
+     },
+     {
+      "mon": "Primarina",
+      "w": 57,
+      "l": 32,
       "pts": 6
      }
     ]
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 3000,
+    "games": 3003,
     "weak": [
      {
       "mon": "Armarouge",
@@ -941,9 +941,9 @@
       "pts": 8
      },
      {
-      "mon": "Garchomp",
-      "w": 202,
-      "l": 103,
+      "mon": "Volcarona",
+      "w": 32,
+      "l": 7,
       "pts": 8
      }
     ]
@@ -1133,9 +1133,9 @@
       "pts": 11
      },
      {
-      "mon": "Froslass",
-      "w": 71,
-      "l": 35,
+      "mon": "Rillaboom",
+      "w": 188,
+      "l": 86,
       "pts": 10
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 3000,
+    "games": 3003,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1320,9 +1320,9 @@
       "pts": 8
      },
      {
-      "mon": "Garchomp",
-      "w": 202,
-      "l": 103,
+      "mon": "Volcarona",
+      "w": 32,
+      "l": 7,
       "pts": 8
      }
     ]
@@ -1455,7 +1455,7 @@
     }
    ],
    "foes": {
-    "games": 569,
+    "games": 570,
     "weak": [
      {
       "mon": "Sinistcha",
@@ -1464,15 +1464,15 @@
       "pts": -9
      },
      {
-      "mon": "Excadrill",
-      "w": 32,
-      "l": 28,
+      "mon": "Torkoal",
+      "w": 11,
+      "l": 17,
       "pts": -7
      },
      {
-      "mon": "Gholdengo",
-      "w": 50,
-      "l": 42,
+      "mon": "Excadrill",
+      "w": 32,
+      "l": 28,
       "pts": -7
      },
      {
@@ -1484,15 +1484,15 @@
     ],
     "good": [
      {
-      "mon": "Gardevoir",
-      "w": 18,
-      "l": 6,
-      "pts": 11
-     },
-     {
       "mon": "Incineroar",
       "w": 56,
       "l": 19,
+      "pts": 11
+     },
+     {
+      "mon": "Gardevoir",
+      "w": 18,
+      "l": 6,
       "pts": 11
      },
      {
@@ -1627,7 +1627,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 363,
+    "games": 364,
     "weak": [
      {
       "mon": "Farigiraf",
@@ -1650,7 +1650,7 @@
      {
       "mon": "Sinistcha",
       "w": 27,
-      "l": 25,
+      "l": 26,
       "pts": -7
      }
     ],
@@ -1813,15 +1813,15 @@
       "pts": -12
      },
      {
-      "mon": "Garchomp",
-      "w": 15,
-      "l": 28,
-      "pts": -9
-     },
-     {
       "mon": "Whimsicott",
       "w": 11,
       "l": 24,
+      "pts": -9
+     },
+     {
+      "mon": "Garchomp",
+      "w": 15,
+      "l": 28,
       "pts": -9
      },
      {
@@ -2008,21 +2008,21 @@
     ],
     "good": [
      {
-      "mon": "Indeedee-F",
-      "w": 32,
-      "l": 18,
-      "pts": 12
-     },
-     {
       "mon": "Milotic",
       "w": 43,
       "l": 12,
       "pts": 12
      },
      {
-      "mon": "Staraptor",
-      "w": 58,
-      "l": 21,
+      "mon": "Indeedee-F",
+      "w": 32,
+      "l": 18,
+      "pts": 12
+     },
+     {
+      "mon": "Excadrill",
+      "w": 27,
+      "l": 5,
       "pts": 10
      },
      {
@@ -2327,15 +2327,15 @@
       "pts": -13
      },
      {
-      "mon": "Pelipper",
-      "w": 45,
-      "l": 63,
-      "pts": -10
-     },
-     {
       "mon": "Charizard",
       "w": 94,
       "l": 116,
+      "pts": -10
+     },
+     {
+      "mon": "Pelipper",
+      "w": 45,
+      "l": 63,
       "pts": -10
      }
     ],
@@ -2493,7 +2493,7 @@
     }
    ],
    "foes": {
-    "games": 367,
+    "games": 368,
     "weak": [
      {
       "mon": "Froslass",
@@ -2656,7 +2656,7 @@
     }
    ],
    "foes": {
-    "games": 338,
+    "games": 339,
     "weak": [
      {
       "mon": "Dragapult",
@@ -2665,15 +2665,15 @@
       "pts": -8
      },
      {
-      "mon": "Rillaboom",
-      "w": 67,
-      "l": 72,
-      "pts": -6
-     },
-     {
       "mon": "Froslass",
       "w": 22,
       "l": 29,
+      "pts": -6
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 67,
+      "l": 72,
       "pts": -6
      }
     ],
@@ -2681,7 +2681,7 @@
      {
       "mon": "Regidrago",
       "w": 46,
-      "l": 34,
+      "l": 35,
       "pts": 10
      },
      {
@@ -2697,9 +2697,9 @@
       "pts": 8
      },
      {
-      "mon": "Garchomp",
-      "w": 36,
-      "l": 21,
+      "mon": "Incineroar",
+      "w": 24,
+      "l": 14,
       "pts": 6
      }
     ]
@@ -2982,7 +2982,7 @@
     }
    ],
    "foes": {
-    "games": 296,
+    "games": 297,
     "weak": [
      {
       "mon": "Basculegion",
@@ -3009,7 +3009,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-26T18:28:53.000Z",
+ "trialsTo": "2026-12-26T18:33:11.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3021,7 +3021,7 @@
    "w": 91,
    "l": 50,
    "now": {
-    "rating": 2163,
+    "rating": 2164,
     "se": 36,
     "w": 91,
     "l": 50
@@ -3816,7 +3816,7 @@
    "w": 162,
    "l": 90,
    "now": {
-    "rating": 1906,
+    "rating": 1907,
     "se": 28,
     "w": 162,
     "l": 90
@@ -3832,15 +3832,15 @@
       "pts": -11
      },
      {
-      "mon": "Tyranitar",
-      "w": 7,
-      "l": 13,
-      "pts": -9
-     },
-     {
       "mon": "Indeedee-F",
       "w": 12,
       "l": 18,
+      "pts": -9
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 7,
+      "l": 13,
       "pts": -9
      },
      {
@@ -3992,7 +3992,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 3000,
+    "games": 3003,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4039,9 +4039,9 @@
       "pts": 8
      },
      {
-      "mon": "Garchomp",
-      "w": 202,
-      "l": 103,
+      "mon": "Volcarona",
+      "w": 32,
+      "l": 7,
       "pts": 8
      }
     ]
@@ -4338,7 +4338,7 @@
    "w": 178,
    "l": 73,
    "now": {
-    "rating": 1849,
+    "rating": 1850,
     "se": 27,
     "w": 178,
     "l": 73
@@ -4512,23 +4512,23 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 145,
+   "w": 146,
    "l": 86,
    "now": {
-    "rating": 1783,
+    "rating": 1785,
     "se": 26,
-    "w": 145,
+    "w": 146,
     "l": 86
    },
    "sim": null,
    "foes": {
-    "games": 231,
+    "games": 232,
     "weak": [
      {
       "mon": "Froslass",
       "w": 11,
       "l": 17,
-      "pts": -10
+      "pts": -11
      }
     ],
     "good": [
@@ -4677,14 +4677,14 @@
       "pts": -14
      },
      {
-      "mon": "Farigiraf",
-      "w": 40,
+      "mon": "Whimsicott",
+      "w": 45,
       "l": 62,
       "pts": -12
      },
      {
-      "mon": "Whimsicott",
-      "w": 45,
+      "mon": "Farigiraf",
+      "w": 40,
       "l": 62,
       "pts": -12
      }
@@ -4709,9 +4709,9 @@
       "pts": 11
      },
      {
-      "mon": "Gholdengo",
-      "w": 84,
-      "l": 28,
+      "mon": "Milotic",
+      "w": 75,
+      "l": 25,
       "pts": 9
      }
     ]
@@ -4828,29 +4828,29 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 101,
+   "w": 102,
    "l": 104,
    "now": {
-    "rating": 1683,
+    "rating": 1684,
     "se": 27,
-    "w": 101,
+    "w": 102,
     "l": 104
    },
    "sim": null,
    "foes": {
-    "games": 205,
+    "games": 206,
     "weak": [
+     {
+      "mon": "Raichu",
+      "w": 14,
+      "l": 23,
+      "pts": -7
+     },
      {
       "mon": "Salamence",
       "w": 11,
       "l": 22,
       "pts": -7
-     },
-     {
-      "mon": "Raichu",
-      "w": 14,
-      "l": 23,
-      "pts": -6
      },
      {
       "mon": "Rillaboom",
