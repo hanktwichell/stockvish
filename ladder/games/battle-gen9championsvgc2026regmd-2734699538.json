@@ -1,0 +1,243 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734699538",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T15:33:54.000Z",
+ "version": "1.5",
+ "arm": "erratic",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734699538",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1850,
+  "ratingAfter": 1862,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Staraptor"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Brave Bird",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1703,
+  "preview": [
+   "Metagross",
+   "Staraptor",
+   "Incineroar",
+   "Rillaboom",
+   "Primarina",
+   "Basculegion"
+  ],
+  "brought": [
+   "Metagross",
+   "Primarina",
+   "Incineroar",
+   "Basculegion"
+  ],
+  "leads": [
+   "Metagross",
+   "Primarina"
+  ],
+  "revealed": [
+   {
+    "species": "Metagross",
+    "moves": [
+     "Stomping Tantrum"
+    ],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Primarina",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Fake Out",
+     "Flare Blitz"
+    ],
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=erratic:te=5:op:hb:tp",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3426",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.679",
+    "oppbring {\"mons\":[{\"name\":\"Metagross\",\"lead\":0.382,\"bring\":0.580},{\"name\":\"Staraptor\",\"lead\":0.294,\"bring\":0.425},{\"name\":\"Incineroar\",\"lead\":0.402,\"bring\":0.727},{\"name\":\"Rillaboom\",\"lead\":0.381,\"bring\":0.703},{\"name\":\"Primarina\",\"lead\":0.286,\"bring\":0.773},{\"name\":\"Basculegion\",\"lead\":0.255,\"bring\":0.792}],\"leads\":[{\"lead\":[\"Staraptor\",\"Incineroar\"],\"p\":0.126},{\"lead\":[\"Staraptor\",\"Rillaboom\"],\"p\":0.110},{\"lead\":[\"Metagross\",\"Basculegion\"],\"p\":0.103},{\"lead\":[\"Metagross\",\"Incineroar\"],\"p\":0.099},{\"lead\":[\"Metagross\",\"Rillaboom\"],\"p\":0.099}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3426",
+     "p": 0.839
+    },
+    {
+     "choice": "team 2645",
+     "p": 0.16
+    }
+   ],
+   "memory": 3
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2 mega, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 60285 rows 79 cols 54 dets 4 value 0.842 time 2039 human 0.863"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2 mega, move 3 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.994",
+    "sims 47756 rows 52 cols 72 dets 4 value 0.993 time 2015 human 0.894"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1 2",
+     "p": 0.861
+    },
+    {
+     "choice": "switch 4, move 3 2",
+     "p": 0.138
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.989",
+    "sims 127954 rows 61 cols 7 dets 4 value 1.000 time 2003 human 0.890"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 2",
+     "p": 0.991
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.986",
+    "sims 163977 rows 34 cols 6 dets 4 value 1.000 time 2001 human 0.887"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.556
+    },
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.444
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
