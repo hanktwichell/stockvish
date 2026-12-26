@@ -11,8 +11,9 @@ pub struct Params { pub iters: usize, pub time: Duration, pub explore: f32, pub 
     pub shared: bool, /// What a choice not tried yet is taken to be worth, over the average of those tried; none: all are tried first.
     pub fpu: Option<f32>, /// With a network: how much its policy steers.
     pub steer: f32, /// How often the foe's choice in the line's first `habit_depth` turns is drawn from people's policy (a second network) instead of its own best.
-    pub habit: f32, pub habit_depth: usize }
-impl Default for Params { fn default() -> Self { Params { iters: 2000, time: Duration::from_secs(3600), explore: 0.1, depth: 60, shared: true, fpu: Some(0.0), steer: 1.0, habit: 0.5, habit_depth: 1 } } }
+    pub habit: f32, /// Tell positions apart also by the HP (in so many parts), status and boosts of who is out; 0: not.
+    pub fine: u32, pub habit_depth: usize }
+impl Default for Params { fn default() -> Self { Params { iters: 2000, time: Duration::from_secs(3600), explore: 0.1, depth: 60, shared: true, fpu: Some(0.0), steer: 1.0, habit: 0.5, fine: 0, habit_depth: 1 } } }
 
 #[derive(Clone, Copy)]
 struct Arm { a: SlotAction, key: u32, n: u32, seen: u32, w: f32, p: f32 }
@@ -27,11 +28,13 @@ fn key(b: &Battle, s: SideId, a: SlotAction) -> u32 {
     match a { SlotAction::Move { index, gimmick, .. } => t[0].moves.get(index as usize).map_or(9999, |m| m.id.0 as u32) << 1 | gimmick.is_some() as u32, SlotAction::Switch(i) => 1 << 20 | t[i as usize].id as u32, SlotAction::Pass => 1 << 21 }
 }
 /// What a player can tell apart after a turn: who is out, who still stands, and what each side is asked.
-fn sign(b: &Battle) -> u64 {
+fn sign(b: &Battle, fine: u32) -> u64 {
     let mut h = 0u64;
     for s in SideId::BOTH {
         let d = b.state().side(s); let up: u64 = d.team.iter().filter(|p| p.hp == 0).map(|p| mix(p.set_species.0 as u64) >> 20).sum();
         h = mix(h ^ up ^ (d.active[0].map_or(9, |i| d.team[i as usize].set_species.0 as u64)) << 8 ^ (b.request(s) == Request::Move) as u64 * 4096 ^ (b.legal_actions(s).is_waiting() as u64) << 13);
+        if fine > 0 && let Some(i) = d.active[0] { let m = &d.team[i as usize]; h = mix(h ^ (m.hp as u32 * fine).div_ceil(m.stats[pikapro_data::Stat::Hp].max(1) as u32) as u64 ^ (!matches!(m.status, Status::None) as u64) << 8);
+            for (j, x) in [m.boosts.atk, m.boosts.def, m.boosts.spa, m.boosts.spd, m.boosts.spe].into_iter().enumerate() { h ^= mix((x as i64 as u64) << 8 ^ j as u64) } }
     }
     h
 }
@@ -86,7 +89,7 @@ pub fn run(worlds: &[(f32, Battle)], me: SideId, p: &Params, net: Option<&Net>, 
             }
             path.push((at, pick));
             for s in SideId::BOTH { if let Some(a) = act[s.index()] { b.submit(s, Choice::single(a)).unwrap(); } }
-            let key = mix(sign(&b) ^ ((pick[0].map_or(99, |x| x) as u64) << 8 | pick[1].map_or(99, |x| x) as u64));
+            let key = mix(sign(&b, p.fine) ^ ((pick[0].map_or(99, |x| x) as u64) << 8 | pick[1].map_or(99, |x| x) as u64));
             match nodes[at as usize].next.get(&key) {
                 Some(&n) => at = n,
                 None => { let n = nodes.len() as u32; let mut nd = Node::default(); v = if b.is_over() { eval::value(&b) } else { match net { Some(net) => meet(&mut nd, &b, net), None => eval::value(&b) } }; nodes.push(nd); nodes[at as usize].next.insert(key, n); break; }

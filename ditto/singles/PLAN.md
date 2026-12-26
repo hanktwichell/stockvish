@@ -56,3 +56,7 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
 - **Expecting people's habits in the search: no gain, left off.** `foe=NET:habit=H[:hd=TURNS]` draws the foe's choice in a line's first turns from people's policy (learnt from the other half of the games) that often. 1,000 lines, against the
   person who looks ahead: without 76.7% ±5.7, H 0.4 77.6% ±4.5, H 0.8 75.9% ±5.3, H 0.5 over three turns 76.9% ±4.9 (224 to 286 games each). Against round 0 itself: H 0.4 47.3% ±6.1, **H 0.8 39.6% ±5.8**.
   The same was found in doubles (1.2). A gain below about 5 points would not have been seen.
+- **Round 1**: 28,000 or so games of round 0's network at 400 lines (980,000 positions), trained on with round 0's games. Against round 0, 1,000 lines each: **55.0% ±3.8** (600 games: 57.5, 54.5, 53.0). Against people's plain habits
+  98.7% ±1.3, round 0 97.0% ±1.9 (400 lines, 300 games each). Held-out result loss 0.5149 before, 0.5113 after; the 400-line search's own 0.4889. (Not to be compared with round 0's figures: other games.)
+- **More lines gain little**: 4,000 against 1,000 lines 52.1% ±3.5 (670 games, round 1). Something in the search other than its length holds it back. Tried at 4,000 lines, about 100 games each, none of them settled: policy pulling at 1 46.2% ±9.3,
+  at 0.1 54.9% ±8.3 (both against 0.25), 256 worlds against 32 51.9% ±10.1. Next: `fine=N`, which tells positions in the tree apart also by HP in N parts, status and boosts of who is out (first 58.3% ±8.9 for 2, 52.8% ±8.9 for 4).
