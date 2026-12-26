@@ -95,3 +95,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
   general model: +1.2 ± 2.3, **not shown**. Salamence v1.3 already has such a model.
 - **More search in endgames:** 54.0% ± 3.2 at 1,600 against 100 steps. Our engines already search that deep at 2 s; the test at 12,800 against 1,600 decides.
 - **Plan:** now about 10:45. Accepted. Asked for the exploiter's raw files, and for the exploiter to be tuned against the Protect-mixing rule before it is called safe.
+
+## 2026-12-26 10:10: plan draft (commit fecbbe5d8), reviewed, not approved
+- **Builder's odds:** under 1 in 100 for all bars together; bar 1 about 3%.
+- **Base:** Salamence v1.3, unless Metagross v0.2 beats it over 1,200 full-time games (not started).
+- **Lever 1, planning for an opponent who can't see our sets:** simulator, closed sheets, 54.4% ± 2.5, then 52.8% ± 3.6 on new seeds; open sheets 47.0% ± 3.3 (half the games). Recomputed.
+- **Lever 2, a judge taught by playing positions out:** 58.0% ± 5.2 over 200 games for the playouts themselves; not yet a taught network.
+- **Dropped by rule:** a network trained against one engine (47.3% ± 3.5 with search), and so a league at this scale; playouts in place of the search (37% over 200 games).
+- **Gaps sent back:** lever 1 is already in Metagross v0.2; its odds don't fit the builder's own halving; 98% intervals for a second look; a number for "no easier to
+  exploit"; a cheap kill test for lever 2; open sheets have no lever but lever 2; no building before the base match ends.
