@@ -223,3 +223,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Not shown is not "no effect":** the true gain lies between about -1 and +3 points.
 - **Failed levers in a row: 2 of 2.** By the owner's brief the builder stops building and testing. No second try for J0.
 - **Next:** the builder finishes `CEILING.md`; I check it and bring it to the owner with better uses for the hours.
+
+## 2026-12-26 22:00: the owner wants the work to go on
+- **The owner, in this session, after hearing that lever 2 failed:** "you need to keep cooking. tell me as soon as the ceiling report is ready. do not give up on this engine"
+- **My reading:** the stop after two failures has served its purpose; testing goes on with a third lever. It approves no spending, machines, sessions, ladder play, pull request, merge, final test or change of goals. Quoted to the builder word for word, with my reading marked as mine.
+- **Order given:** the ceiling report first, not softened; at the same time choose lever 3 for Salamence v1.4, with its rule sent to me before the first game. Tests at one second a move from the start. J0.5 stays dropped.
