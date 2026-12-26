@@ -2,30 +2,32 @@
 """train.py OUT STEPS FILE... [--init NET.pt] [--base] [--const] [--batch 1024] [--lam 0.5] [--lr 2e-3] [--layers 3] [--d 64]
 A copy of train/train.py for the experiment with richer options. --base: the control, which is never shown the new facts (they are
 zeroed in every batch and their weights are zero in the saved network, so it plays exactly as a network of the main kind would).
---init takes a main network's .pt too (the new facts' weights start at zero). --const: a constant rate instead of one cycle.
+--init takes a main network's .pt too (the new facts' weights start at zero). --const: a constant rate instead of one cycle. --main: the main network and its records (train/model.py), for other matched pairs.
 The same --seed draws the same batches, so a --base run and a rich run differ in nothing but the new facts.
 Fits the network on self-play records (exp/src/rec.rs). OUT.bin is what the engine loads, OUT.pt what a later run starts from.
 The last 2% of every file is held out and reported at the end. lam: the value target is lam·result + (1-lam)·searched value."""
 import argparse, os, sys, time
 import numpy as np
 import torch
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from model import Net, REC, OF0, batch, losses, tables
+MAIN = '--main' in sys.argv   # the main network and its records (train/model.py) instead of this folder's
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../train') if MAIN else os.path.dirname(os.path.abspath(__file__)))
+from model import Net, REC, OF, batch, losses, tables
+OF0 = 16
 
 ap = argparse.ArgumentParser()
 ap.add_argument('out'); ap.add_argument('steps', type=int); ap.add_argument('files', nargs='+')
 ap.add_argument('--init'); ap.add_argument('--batch', type=int, default=1024); ap.add_argument('--lam', type=float, default=0.5); ap.add_argument('--lr', type=float, default=2e-3)
-ap.add_argument('--base', action='store_true'); ap.add_argument('--const', action='store_true'); ap.add_argument('--every', type=int, default=1000)
+ap.add_argument('--main', action='store_true'); ap.add_argument('--base', action='store_true'); ap.add_argument('--const', action='store_true'); ap.add_argument('--every', type=int, default=1000)
 ap.add_argument('--layers', type=int, default=3); ap.add_argument('--d', type=int, default=64); ap.add_argument('--seed', type=int, default=1)
 a = ap.parse_args()
 torch.manual_seed(a.seed); rng = np.random.default_rng(a.seed)
 torch.set_num_threads(int(os.environ.get('THREADS', 4)))
 here = os.path.dirname(os.path.abspath(__file__))
 net = Net(tables(os.path.join(here, '../../train/tables.bin')), d=a.d, heads=a.d // 16, ff=2 * a.d, layers=a.layers)
-NEW = net.p1.weight.shape[1] - (40 - OF0)   # first column of the new facts in the option head
+NEW = net.p1.weight.shape[1] - (OF - OF0)   # first column of the new facts in the option head
 if a.init:
     sd = torch.load(a.init)
-    if sd['p1.weight'].shape[1] == NEW: sd['p1.weight'] = torch.cat([sd['p1.weight'], torch.zeros(sd['p1.weight'].shape[0], 40 - OF0)], 1)
+    if OF > OF0 and sd['p1.weight'].shape[1] == NEW: sd['p1.weight'] = torch.cat([sd['p1.weight'], torch.zeros(sd['p1.weight'].shape[0], OF - OF0)], 1)
     net.load_state_dict(sd)
 
 

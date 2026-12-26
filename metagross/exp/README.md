@@ -92,3 +92,26 @@ still open is only a network that makes its own self-play with these options ove
 To resume: networks, logs and the three scripts are in `/mnt/project-files/metagross/exp/` (`ftr`/`ftb` and `scr`/`scb` .bin and .pt, the starting
 weights `n108-init.avg`, `gen.sh`, `ft.sh`, `sc.sh`). The self-play files (11.6 GB) are not in the shared folder; `gen.sh` writes them again from
 fixed seeds in about 35 minutes, and `sc.sh b --base` / `sc.sh r` run the from-nothing pair (paths inside are `/home/user/xd`).
+
+## Second question, Dec 26: self-play in which both sides play the likeliest choice
+
+The engine now plays the search's likeliest choice (floor=1), but every network learned from games where both sides drew from the
+whole strategy (`take(.., 0.0, ..)` in `src/bin/gen.rs`, plus 3% random moves). New in `src/bin/gen.rs`, off by default:
+`greedy=P` (after the first `gfrom` decisions, default 1, and the turns of `open`, each side plays the likeliest choice with
+chance P). With the option off the generator's output is unchanged, byte for byte (60 games, one thread).
+
+Matched pair: n122 generated 100,000 games each way at steps=128 (`full=0.25 td=0.8 open=3 openp=0.5 hnet=human.bin`), same seeds
+and so the same teams and previews: `m` the old way (1,027,998 positions, 9.0 turns a game), `q` with `greedy=0.9` (1,091,821
+positions, 9.5 turns). The published n122 was fine-tuned on each for 3,000 steps (batch 1,024, constant 3e-4, same seed):
+`train/train.py --main`. Held out, each on its own kind of games: value loss 0.3541 (m) and 0.3863 (q), choices 1.2296 and 1.2339.
+
+Simulator, development teams, same fours, both sides' sets open, 400 steps each, floor=1, 800 games each:
+- trained on likeliest-move games against trained on drawn games: **47.8% ± 3.0**
+- trained on likeliest-move games against n122: **50.6% ± 2.9**
+- trained on drawn games against n122: **50.2% ± 2.7**
+
+**Verdict: no gain shown from training on likeliest-move self-play; the direct match leans the other way (not shown either).**
+Neither fine-tune moved n122. Limits: one round of 100,000 games by a fixed network and 3,000 steps, not a loop in which the
+network's own likeliest-move games feed it for many rounds.
+
+Files: `fm`/`fq` (.bin, .pt, logs), `res2.txt`, `gen2.sh`, `ft2.sh`, `m2.sh` in `/mnt/project-files/metagross/exp/`.
