@@ -84,7 +84,8 @@ Bare networks, 3,000-5,000 games each. "Draws" plays at random by its own chance
 **Which engine to build from.** Salamence v1.3 (`c281c1019`) against Metagross v0.2 (`7c52c5f27`), which have never met, in real Showdown at full time (2 s a move, 8 s of preview),
 Metagross's 100 development teams, 300 pairs with closed and 300 with open sheets (600 games each), seed `base-1`, `match/base.sh`. Each side has its own release's settings. A memory lasts 50 pairs; Salamence has one, Metagross v0.2 has none.
 - Metagross becomes the base only if it is ahead over all 1,200 games with the lower end above 50%.
-- Otherwise the base is Salamence v1.3: it has beaten the newest Dragonite and Tyranitar, which Metagross has not met, and it already has memory and a model of ladder players.
+- Otherwise the base is Salamence v1.3, because it already has memory and a model of ladder players, and the version before it (v1.2) is ahead of the newest Dragonite and Tyranitar in matches still running, which Metagross has not met.
+  *Corrected 08:10 UTC, before the match started: this line first said that v1.3 itself had beaten the newest two. It has not met them; its final match was against Dragonite v1.7 and Tyranitar v1.6.*
 - 1,200 games show a true lead of about 4 points (80% power). A smaller one is not a reason to change this choice.
 
 **Showdown setup.** Salamence v1.2 against Dragonite v1.8, closed sheets, 60 pairs, seed `proof-1`. On record 60.2% +- 2.3 (2,250 games, other teams). The setup passes if there is no fallback, illegal move,
@@ -100,3 +101,7 @@ timeout or crash and the interval holds 60.2%. This only shows that the machine 
 
 Reading: kept as a lead only if it gains 3 points or more on the base match with the interval of the paired difference above 0; dropped if the upper end is under 3; anything between is "not shown" and is replayed on seed 702 before it can be ranked first.
 I expect: nothing against Salamence from its habits or our own search, 5 to 8 points against the two human-like players, 5 to 8 from the exact copy.
+
+### Results so far (08:07 UTC)
+- `menu`, their real choice always on our menu: 50.2% +- 3.2 (600 games). Closed by the rule (under +3), but its upper end is +3.4: **not shown**, not "no effect".
+- `sal_mg`, Salamence v1.1's network and search against n122, 100 steps each: 52.7% +- 3.4 (600 games). Not shown.

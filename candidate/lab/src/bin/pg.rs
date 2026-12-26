@@ -108,9 +108,12 @@ fn main() {
                     let w0 = match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 };
                     score += if game == 0 { w0 } else { 1.0 - w0 };
                 }
-                res.lock().unwrap().push(score / 2.0);
+                res.lock().unwrap().push((g, score / 2.0));
             }); });
-            let v = res.into_inner().unwrap(); let n = v.len() as f64; let m = v.iter().sum::<f64>() / n;
+            let mut v = res.into_inner().unwrap(); v.sort_by_key(|x| x.0);
+            // $PAIRS_OUT: each pair's score, for anyone who wants to work out the interval again (`score.py`)
+            if let Ok(p) = std::env::var("PAIRS_OUT") { let mut o = std::fs::File::create(p).unwrap(); writeln!(o, "# {} {} | {} {} | seed {} | {} | {}", a[2], a[3], a[4], a[5], seed, a[6], if top { "likeliest" } else { "drawn" }).unwrap(); for x in &v { writeln!(o, "{} {}", x.0, x.1).unwrap() } }
+            let v: Vec<f64> = v.into_iter().map(|x| x.1).collect(); let n = v.len() as f64; let m = v.iter().sum::<f64>() / n;
             let se = (v.iter().map(|x| (x - m).powi(2)).sum::<f64>() / (n - 1.0) / n).sqrt();
             println!("{} {} against {} {}: {:.1}% ± {:.1} ({} games, {:.0} s)", a[2], a[3], a[4], a[5], 100.0 * m, 196.0 * se, 2 * v.len(), t0.elapsed().as_secs_f64());
         }
