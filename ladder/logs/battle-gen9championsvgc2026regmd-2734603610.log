@@ -1,0 +1,139 @@
+|t:|1798276166
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|2017
+|player|p2|Opponent|102|1902
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kommo-o, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798276190
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798276204
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|34/155
+|-status|p1b: Sneasler|par
+|move|p2a: Primarina|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|166/224
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Farigiraf|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|50/100g
+|
+|upkeep
+|
+|t:|1798276205
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1798276217
+|switch|p2b: Kommo-o|Kommo-o, L50, M|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Primarina|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|108/224
+|-damage|p1b: Kingambit|146/207
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|164/224|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798276227
+|move|p2b: Kommo-o|Protect|p2b: Kommo-o
+|-singleturn|p2b: Kommo-o|Protect
+|move|p1b: Kingambit|Iron Head|p2a: Primarina
+|-damage|p2a: Primarina|48/100
+|move|p1a: Farigiraf|Psychic|p2a: Primarina
+|-damage|p2a: Primarina|18/100
+|move|p2a: Primarina|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|113/224
+|-damage|p1b: Kingambit|86/207
+|
+|upkeep
+|turn|4
+|
+|t:|1798276233
+|move|p1b: Kingambit|Low Kick|p2b: Kommo-o
+|-damage|p2b: Kommo-o|69/100
+|move|p1a: Farigiraf|Psychic|p2b: Kommo-o
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|move|p2a: Primarina|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798276234
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|50/100g
+|turn|5
+|
+|t:|1798276236
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|move|p1b: Basculegion|Liquidation|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|upkeep
+|
+|t:|1798276237
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|turn|6
+|
+|t:|1798276239
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|move|p1a: Farigiraf|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|6/100
+|move|p1b: Basculegion|Last Respects|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798276241
+|move|p2a: Gengar|Sludge Bomb|p1a: Farigiraf
+|-damage|p1a: Farigiraf|40/224
+|move|p1b: Basculegion|Last Respects|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|
+|win|StockvishTyranitar
