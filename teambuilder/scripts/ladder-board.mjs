@@ -149,6 +149,7 @@ const rows = [...by(played, g => `${g.team}|${g.arm}`)].map(([k, gs]) => {
 // too few games for a rating shows its simulator result ([file in results/engine, id] there) instead.
 const ENOUGH = 20; // no rating before this many games
 const TRIALS = [
+	{ team: 'Team S + Basculegion + Regidrago; Dragonite members', version: '1.9', name: 'Team S (Snow) with Basculegion and Regidrago', plan: 250 },
 	{ team: 'Team A Fake Out (forge)', version: '1.8', name: 'Team A with Fake Out', plan: 250 },
 	{ team: 'Team S (ladder Snow); Tyranitar spreads', version: 'tyranitar-1.9', name: 'Team S (Snow) with Tyranitar’s spreads', plan: 250 },
 	{ team: 'Team S (ladder Snow); Dragonite spreads', version: '1.8', name: 'Team S (Snow) with Dragonite’s spreads', plan: 250 },

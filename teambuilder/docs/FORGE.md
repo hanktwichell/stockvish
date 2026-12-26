@@ -523,9 +523,9 @@ So tuned spreads need a test per team before anyone takes them. Mega Floette / K
 | Team S + Basculegion + Regidrago | 59.5 ± 2.0 | 4.9 ± 2.8 |
 | Ladder list 6424 (Mega Charizard-Y, Garchomp) | 54.2 ± 2.1 | 10.2 ± 2.9 |
 
-The two tests differ in opponents and in the engine's version, so one of those carries the difference. Real matches between people rate the three teams at 51.6 (Team S version), 49.7 (Martyrs) and 43.0 (6424), our pick at 61.6. The ladder is the trials' purpose, so the same five teams go against `ladder-field` next. The pick's three results on these 50 lists are now 66.0, 65.3 and 62.3.
+The two tests differ in how our four are chosen, which explains most of it (see the end of this page). Real matches between people rate the three teams at 51.6 (Team S version), 49.7 (Martyrs) and 43.0 (6424), our pick at 61.6. The ladder is the trials' purpose, so the same five teams go against `ladder-field` next. The pick's three results on these 50 lists are now 66.0, 65.3 and 62.3.
 
-**The same check by the Dragonite session, with its v1.9 search** (600 games each against the same 50 lists, ± 3.9): The Martyrs + Staraptor + Regidrago 61.5, Team S + Basculegion + Regidrago 61.2, Team S with Dragonite's spreads 60.7, Team A with Fake Out 52.7. The two new teams score as in our run; Team A with Fake Out is 12 points lower. How good that team looks depends on the engine that plays it, so its 182-68 on Dragonite v1.8 may not carry over to v1.9.
+**The same check by the Dragonite session, with its v1.9 search** (600 games each against the same 50 lists, ± 3.9): The Martyrs + Staraptor + Regidrago 61.5, Team S + Basculegion + Regidrago 61.2, Team S with Dragonite's spreads 60.7, Team A with Fake Out 52.7. The two new teams score as in our run; Team A with Fake Out is 12 points lower. The reason is how our four are chosen, not the engine's version (see the end of this page).
 
 **Moves and items of the tournament pick (Dec 26): keep them.** The Dragonite search prefers other sets for this team. Each change alone and all together, full strength against the 44 lists of `tour-field-2` (`pick-sets.md`, seed 9106, 506 games each):
 
@@ -550,4 +550,21 @@ No single change is proven worse, but none is better, and all of them together a
 | The Martyrs + Staraptor + Regidrago | 61.6 ± 2.0 | 8.5 ± 2.8 |
 | Ladder list 6424 (Mega Charizard-Y, Garchomp) | 59.8 ± 2.1 | 10.3 ± 2.9 |
 
-The Dragonite session's newer engine puts the same teams ahead of it. So the order of teams depends on the engine's version, and a test on one version shouldn't decide what another one plays.
+The Dragonite session's test puts them ahead of it. The next section explains why.
+
+## Who chooses the four matters more than the engine's version (Dec 26)
+
+The Dragonite session's team test (`engine/tools/swarm/confirm.sh`) had our side draw its four from the human preview model (`pv=h`). Our bots on the ladder search for the best four instead, and so do the tests on this page. Both sessions found this on their own. Here are both ways on the current engine (v1.9's search and networks, `search:50`), against the 44 lists of `tour-field-2`, whose four are always drawn from the human model. 506 games per cell, same seed (`v19-check.md`, `v19-preview.md`):
+
+| Team | We search for the four | We bring what people would | Difference |
+|---|---|---|---|
+| Team S + Basculegion + Regidrago | 69.4 ± 1.9 | 59.8 ± 2.1 | 9.6 ± 3.4 |
+| Team A with Fake Out | 68.7 ± 2.0 | 51.3 ± 2.1 | **17.4 ± 3.3** |
+| **Our tournament pick** | 67.8 ± 2.0 | **63.6 ± 2.0** | **4.2 ± 2.4** |
+| Mega Floette / Kingambit, Tyranitar's spreads | 65.8 ± 2.0 | | |
+| The pick with its old spreads | 63.4 ± 2.0 | | |
+
+- **For our bots, the first three are level.** The 14 to 15 points that the new Team S led by came from the human preview: Team A with Fake Out loses most when its four aren't searched.
+- **For a person, the pick is the safest.** It loses least with an ordinary four and is first then, 3.8 ± 2.9 ahead of the new Team S and 12.3 ± 2.9 ahead of Team A with Fake Out. Real matches between people say the same: 61.6 against 51.6 and 49.3.
+- **The pick's new spreads hold up on the current engine:** 4.4 points better than the old ones (± 2.8; ± 3.7 list by list), after 5.5 ± 1.7 on the older build.
+- Team tests for the ladder should let the engine choose our four.
