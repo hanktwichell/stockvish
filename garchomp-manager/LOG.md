@@ -158,3 +158,13 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Base match:** `match/base.sh` now names v1.4 `a2f16218e`; its settings line and memory match those in v1.4's own log. Not started.
 - **Lever 2's kill test:** rule pushed at 11:44, before any data: 600,000 quick games, then 1,200 games at 1,600 steps on new seeds; goes on only if the lower end is above 50%.
 - **Waiting for the owner:** the final test.
+
+## 2026-12-26 12:30: lever 1 DROPPED (commit 31743376c)
+- **Planning for an opponent who can't see our sets, 1,600 search steps, closed sheets:** 49.3% ± 2.4 over 1,200 games. Recomputed from the raw files. Rule written beforehand: under 50% drops it.
+- **Expected by the builder:** 51 to 52. At 100 steps it had 54.2% ± 2.5; the difference between shallow and deep is 4.9 ± 3.5.
+- **Not ruled out:** a gain of up to 1.7 points. Not worth 16 hours of matches.
+- **Lesson:** gains at 100 steps are not leads until repeated at full depth, and ideas closed at 100 steps were closed for shallow search only.
+- **Failed levers in a row: 1 of 2.** If lever 2 fails its test, the builder stops and writes the ceiling.
+- **Ladder:** no build to play. Integrator told.
+- **Changed for lever 2:** choose between its two versions at 1,600 steps, not 100.
+- **Running since 12:27:** base match, Salamence v1.4 against Metagross v0.2, until about 17:15.
