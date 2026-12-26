@@ -1,0 +1,8 @@
+L_narrow|MG:steps=1000:floor=1:mine=8:theirs=8|MG:steps=1000:floor=1|91
+L_menus|MG:steps=1000:floor=1:mine=24:theirs=20|MG:steps=1000:floor=1|91
+L_menus32|MG:steps=1000:floor=1:mine=32:theirs=28|MG:steps=1000:floor=1|91
+L_halve|MG:steps=1000:floor=1:halve=1|MG:steps=1000:floor=1|91
+L_inner7|MG:steps=1000:floor=1:inner=7|MG:steps=1000:floor=1|91
+L_deep|MG:steps=1000:floor=1:widen=0.5:explore=0.2|MG:steps=1000:floor=1|91
+L_explore02|MG:steps=1000:floor=1:explore=0.2|MG:steps=1000:floor=1|91
+E3_400|ens:../data/s156.bin+../data/n110.bin:../data/n122.bin:steps=400:floor=1|MG:steps=1000:floor=1|92

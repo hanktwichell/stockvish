@@ -52,9 +52,13 @@ pub struct Params {
     pub voi: f32,
     /// At the root, after half of the steps our choice comes from our 4 likeliest only, after three quarters from our 2 likeliest (0: off).
     pub halve: usize,
+    /// After the search, share of the opponent taken to play its searched strategy sharpened (weights to the power `mpow`,
+    /// so mostly its likeliest choice) whatever we do; we answer that mixture (0: off). For opponents that play their likeliest move.
+    pub mode: f32,
+    pub mpow: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0, anchor: 0.0, base: 1, runs: 1, voi: 0.0, halve: 0 } }
+    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0, anchor: 0.0, base: 1, runs: 1, voi: 0.0, halve: 0, mode: 0.0, mpow: 2.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -454,6 +458,18 @@ impl<'a> Search<'a> {
             for r in reg.iter_mut() { *r *= 0.2 }
             for y in ws.iter_mut() { for r in y.1.reg[foe].iter_mut() { *r *= 0.2 } }
             v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust, self.p.ralt, self.p.anchor);
+        }
+        if self.p.mode > 0.0 {
+            for z in 0..ws.len() {
+                if model[z].is_some() { continue; }
+                let mut m: Vec<f32> = ws[z].1.mix[foe].iter().map(|x| x.max(0.0).powf(self.p.mpow)).collect();
+                let t: f32 = m.iter().sum::<f32>().max(1e-9);
+                for x in m.iter_mut() { *x /= t }
+                model[z] = Some(m);
+            }
+            for r in reg.iter_mut() { *r *= 0.2 }
+            for y in ws.iter_mut() { for r in y.1.reg[foe].iter_mut() { *r *= 0.2 } }
+            v = solve_worlds(&mut ws, me, &mut reg, &mut mix, 300, &model, trust.max(self.p.mode), self.p.ralt, self.p.anchor);
         }
         let cell = |nd: &Node, i: usize, j: usize| if me == 0 { nd.m[i * nd.a[1].len() + j] } else { 1.0 - nd.m[j * n + i] };
         let each = (0..n).map(|i| ws.iter().map(|(p, nd)| p * (0..nd.a[foe].len()).map(|j| nd.mix[foe][j] * cell(nd, i, j)).sum::<f32>()).sum()).collect();
