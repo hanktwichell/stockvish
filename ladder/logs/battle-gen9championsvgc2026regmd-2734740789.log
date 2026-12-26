@@ -1,0 +1,129 @@
+|t:|1798306469
+|gametype|doubles
+|player|p1|Opponent|1|1668
+|player|p2|Stockvishy|266|1722
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798306477
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798306481
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Sneasler|Rock Tomb|p1a: Glimmora
+|-damage|p1a: Glimmora|73/100
+|-unboost|p1a: Glimmora|spe|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|move|p1b: Metagross|Psychic Fangs|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Indeedee|Psychic|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798306483
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|2
+|
+|t:|1798306486
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Garchomp|Rock Slide|p2b: Indeedee|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-damage|p2b: Indeedee|142/177
+|move|p1b: Metagross|Psychic Fangs|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|76/177
+|-damage|p1b: Metagross|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|cant|p2b: Indeedee|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798306489
+|switch|p2a: Whimsicott|Whimsicott, L50, M|137/137
+|-status|p2a: Whimsicott|psn
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Garchomp|Rock Slide|p2b: Indeedee|[spread] p2a
+|-miss|p1a: Garchomp|p2b: Indeedee
+|-damage|p2a: Whimsicott|95/137 psn
+|move|p1b: Metagross|Psychic Fangs|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|9/177
+|-damage|p1b: Metagross|66/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Whimsicott|78/137 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798306491
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2b: Indeedee|Helping Hand|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Garchomp|Rock Slide|p2a: Whimsicott|[spread] p2a,p2b
+|-damage|p2a: Whimsicott|33/137 psn
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|cant|p2a: Whimsicott|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Whimsicott|16/137 psn|[from] psn
+|upkeep
+|
+|t:|1798306491
+|switch|p2b: Charizard|Charizard-Mega-Y, L50, F|155/155
+|turn|5
+|
+|t:|1798306494
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Garchomp|Rock Slide|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2b: Charizard|2
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Charizard|0 fnt
+|faint|p2a: Whimsicott
+|faint|p2b: Charizard
+|
+|win|Opponent

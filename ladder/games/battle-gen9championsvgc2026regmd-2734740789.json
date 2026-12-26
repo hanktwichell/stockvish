@@ -1,0 +1,296 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734740789",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T17:34:29.000Z",
+ "version": "1.5",
+ "arm": "lookahead",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734740789",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+  "ratingBefore": 1673,
+  "ratingAfter": 1654,
+  "preview": [
+   "Metagross",
+   "Sneasler",
+   "Charizard",
+   "Whimsicott",
+   "Indeedee-F",
+   "Regidrago"
+  ],
+  "brought": [
+   "Sneasler",
+   "Indeedee-F",
+   "Charizard",
+   "Whimsicott"
+  ],
+  "leads": [
+   "Sneasler",
+   "Indeedee-F"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Tomb"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Psychic",
+     "Follow Me",
+     "Helping Hand"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Tailwind"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1668,
+  "preview": [
+   "Whimsicott",
+   "Glimmora",
+   "Kingambit",
+   "Garchomp",
+   "Charizard",
+   "Metagross"
+  ],
+  "brought": [
+   "Glimmora",
+   "Metagross",
+   "Garchomp",
+   "Whimsicott"
+  ],
+  "leads": [
+   "Glimmora",
+   "Metagross"
+  ],
+  "revealed": [
+   {
+    "species": "Glimmora",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Metagross",
+    "moves": [
+     "Psychic Fangs"
+    ],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Garchomp",
+    "moves": [
+     "Rock Slide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Tailwind"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=lookahead:te=5:op:hb:tp",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2534",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.541",
+    "oppbring {\"mons\":[{\"name\":\"Whimsicott\",\"lead\":0.734,\"bring\":0.928},{\"name\":\"Glimmora\",\"lead\":0.337,\"bring\":0.671},{\"name\":\"Kingambit\",\"lead\":0.143,\"bring\":0.598},{\"name\":\"Garchomp\",\"lead\":0.289,\"bring\":0.788},{\"name\":\"Charizard\",\"lead\":0.170,\"bring\":0.454},{\"name\":\"Metagross\",\"lead\":0.328,\"bring\":0.562}],\"leads\":[{\"lead\":[\"Whimsicott\",\"Glimmora\"],\"p\":0.216},{\"lead\":[\"Whimsicott\",\"Metagross\"],\"p\":0.213},{\"lead\":[\"Whimsicott\",\"Garchomp\"],\"p\":0.139},{\"lead\":[\"Whimsicott\",\"Charizard\"],\"p\":0.093},{\"lead\":[\"Whimsicott\",\"Kingambit\"],\"p\":0.072}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2534",
+     "p": 1
+    }
+   ],
+   "memory": 126
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3 1, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 100770 rows 54 cols 79 dets 4 value 0.550 time 2017 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 185518 rows 2 cols 2 dets 4 value 0.493 time 2010 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 mega, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.960",
+    "sims 130152 rows 41 cols 41 dets 4 value 0.391 time 2007 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 mega, move 2 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 4, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.885",
+    "sims 75816 rows 35 cols 13 dets 4 value 0.102 time 2015 human 0.796"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1",
+     "p": 0.927
+    },
+    {
+     "choice": "switch 4, move 3",
+     "p": 0.072
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 4 -1",
+   "engine": true,
+   "info": [
+    "belief 0.835",
+    "sims 88935 rows 47 cols 15 dets 4 value 0.183 time 2003 human 0.752"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 4 -1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2, move 2",
+   "engine": true,
+   "info": [
+    "belief 0.835",
+    "sims 183151 rows 36 cols 11 dets 4 value 0.010 time 2002 human 0.752"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 2",
+     "p": 0.378
+    },
+    {
+     "choice": "move 3, move 3",
+     "p": 0.344
+    },
+    {
+     "choice": "move 2, move 3",
+     "p": 0.278
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
