@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-26T19:40:10.041Z",
+ "updated": "2026-12-26T19:41:29.579Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734784306",
@@ -13,8 +13,8 @@
    "bot": "StockvishDragonite",
    "team": "Team A (run5 built-02)",
    "rating": 1624,
-   "ratingAfter": null,
-   "oppRating": 1427,
+   "ratingAfter": 1632,
+   "oppRating": 1392,
    "opp": "c117b69211",
    "oppBot": null,
    "oppTeam": [
@@ -60,6 +60,23 @@
      ],
      "openSheets": true,
      "replay": null
+    },
+    {
+     "result": "win",
+     "turns": 4,
+     "ourBrought": [
+      "Kingambit",
+      "Sneasler",
+      "Farigiraf"
+     ],
+     "oppBrought": [
+      "Sneasler",
+      "Basculegion",
+      "Floette-Eternal",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734785253"
     }
    ],
    "archetype": "Mega Floette / Delphox / Floette-Eternal / Incineroar"
