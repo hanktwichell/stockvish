@@ -238,7 +238,7 @@ Against the network that copies people: 85.3% +- 2.7 without, 91.5% +- 2.1 with,
   32 quick games have an error of up to 8.8 points from luck alone. Salamence tried 8 a leaf: 51.0 +- 6.1.
 - It would help against every opponent, needs no information about them and does not make us easier to read.
 - **Rules, before they run.**
-  1. `roll32_731`, `_732`: replay on new seeds, 200 games. With only 200, both seeds sets together must have the lower end above 50, and the new one alone must be above 53.
+  1. `roll32_731`, `_732`: replay on new seeds, 200 games. With only 200 games, both sets of seeds together must have the lower end above 50, and the new one alone must be above 53.
   2. `rollfull`: the same played-out look against n122's **full search at 1,600 steps** (about 1.4 s a move), 400 games. The played-out look takes 0.4 to 0.7 s, so this is a fair fight at our real thinking time.
      Lower end above 50: playouts can go into an engine as they are. Upper end below 50: only a network taught from playouts can use the lead. Between: not shown. I expect 46 to 50, because a search of 1,600 steps is itself worth about 10 points over one look.
 
@@ -246,3 +246,19 @@ To make room, `late8` and the copy replays move to after the plan.
 
 ### Replay of learned habits and the general model of people, seed 702 (09:24 UTC)
 Against the model of ladder players, on the same games: habits 96.0% against 92.5%, **+3.5 +- 2.4**; the general model 95.2%, +2.7 +- 2.6. By the rule (3 points and the interval above 0) habits pass on both opponents, the general model does not on this seed alone.
+
+### Planning for an opponent who cannot see our sets (09:30 UTC): a lead by its rule
+`blind30`, closed sheets, six guesses: 30% of the opponent we answer plays without knowing our sets and our back two. **54.4% +- 2.5** over 1,200 games (I expected 51 to 52.5; rule: lead at 52 or more with the lower end at 50 or above).
+- On record 52.6% [49.8, 55.4] over 1,000 real Showdown games (Metagross, 0.5 s a move). Two independent tests now point the same way, and Salamence has nothing like it.
+- It needs no information about the opponent and attacks the fault named in the brief: guessing the hidden sets and then playing as if everyone saw everything.
+- **Next, rules first** (300 pairs each):
+  - `blind30_702`: replay on new seeds. It holds if the score is 52% or more; both together must have the lower end above 51.
+  - `blind60_702`: twice the weight on the same games. Better only if it is ahead by 3 or more; else 0.3 stays.
+  - `blindopen_701`, `_702`: open sheets, so only the back two are hidden. Lead if both together score 52% or more with the lower end at 50 or above; closed if the upper end is under 52. I expect 50 to 52: Metagross never tried it there.
+
+### A network taught to beat n122, inside the search (09:28 UTC): closed
+`x_search`: X inside the search against n122 inside the search: **47.3% +- 3.5** (600 games; upper end under 53). What it learned against n122's bare moves does not survive the search. With the twins this is the third network trained by results that is worth no more, or less, inside the search (48.7, 46.8, 47.3). A league trained this way is closed at our scale.
+
+### Selective mixing, first half (09:28 UTC)
+`mix1_sal`: against Salamence 49.7% +- 3.4, on the same games -0.8 +- 4.4 against always the likeliest move. It drew on 29.5% of the turns. The cost is within the rule; the exploiter's half is running.
+Habits on top of the general model, seed 702: +1.0 +- 1.8 (seed 701: +1.2 +- 2.3). Not shown on either.
