@@ -37,12 +37,14 @@ Simulator tests on Metagross's engine, **not yet on Salamence**, with little thi
 ## 4. The first lever
 **Lever 1:** when the engine works out the opponent's reply, 30% of the weight goes to a version of them that has to guess our sets.
 1. **Today, about 2 hours:** the same simulator test at the depth we really search, 1,200 games. **Under 50%: dropped.**
-2. **Within a day (16 hours), nothing to build:** Metagross v0.2 has the switch. On against off, real Showdown, 2 s a move, closed sheets, 4,000 games, one look. **Kept if the lower end is above 50% (about 51.5%), otherwise dropped.** A true 3 points passes nearly always, a true 1.5 half the time, a useless lever 1 time in 40.
-3. Then I build it into v1.3 and the same test decides again. It is also dropped if an exploiter with an exact copy that knows our sets gains 3 points or more from it (closed sheets, 2,000 simulator games with and without).
+2. **Within a day (16 hours):** I build it into the base as one switch. On against off, real Showdown, 2 s a move, closed sheets, 4,000 games, one look. **Kept if the lower end is above 50% (about 51.5%), otherwise dropped.** A true 3 points passes nearly always, a true 1.5 half the time, a useless lever 1 time in 40.
+3. It is also dropped if an exploiter with an exact copy that knows our sets gains 3 points or more from it (closed sheets, 2,000 simulator games with and without).
 
 **If Metagross becomes the base,** it already has lever 1. The first lever is then its own memory of opponents, finished but unreleased (+7.7 ± 5.0 and +10.2 ± 4.7 over itself without it, in fast games).
-**Lever 2 gets a kill test too,** about half a day: teach the network from 600,000 quick games, then play it against the present one inside the full search, 1,200 simulator games. It goes on only if the lower end is above 50%. I can't show that it would do better than Tyranitar's, hence 15%.
+**Lever 2 gets a kill test too,** half a day: teach the network from 600,000 quick games, then play it against the present one inside the full search, 1,200 simulator games. It goes on only if the lower end is above 50%. I can't show that it would do better than Tyranitar's, hence 15%.
 **Likeliest way all this fails:** three earlier levers like lever 1 looked better in the simulator and none was shown at full time. Step 1 is the cheapest check. If two levers in a row fail, I stop and tell you the ceiling.
+
+**First ladder build** (the manager says you want one early; the integrator plays it, not me): the base plus lever 1, if step 1 doesn't drop it. If it does, I have nothing worth playing yet. Earliest: early Dec 27 UTC, after the base match (5 hours), the build (about 4) and a health check against three older engines (600 games, 2 hours). It shares its team and hours with Salamence v1.3, 250 games each. That can show faults, how real players behave, and differences above 15 points, nothing finer. Details: `LADDER.md`.
 
 ## 5. The final test
 `FINAL_TEST.md` has the exact commits, sizes, exploiters and pass marks. One build with one settings line plays every part. Teams come from events after the freeze; their fingerprint is published before the first game.
@@ -58,6 +60,6 @@ Simulator tests on Metagross's engine, **not yet on Salamence**, with little thi
 
 ## What I need from you
 1. Accept or change `FINAL_TEST.md`; your choices are marked there. I build nothing before that.
-2. OK for lever 1's test in Showdown?
+2. Every on-against-off test plays the base against itself, and that is one of the four final opponents. You said never to tune against those. OK for keep-or-drop tests like this?
 3. The engine's name.
 4. May it carry copies of our older engines to predict them (+4.5 ± 4.7, not shown)? I'd say no: that beats ourselves, not people.
