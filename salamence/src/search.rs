@@ -45,9 +45,11 @@ pub struct Params {
     pub plean: f32,
     /// Team preview: what a search finds out also moves the plans like the one searched.
     pub learn: bool,
+    /// Team preview: how far to expect what ladder opponents pick (see `habit`), before earlier games against this one.
+    pub wont: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false } }
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
