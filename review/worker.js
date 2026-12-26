@@ -191,6 +191,7 @@ var module = {exports: {}};
         snowscape: "icyrock",
         hail: "icyrock"
       };
+      var LONG_SCREENS = /* @__PURE__ */ new Set(["reflect", "lightscreen", "auroraveil"]);
       var SIDE_DURATION = {
         tailwind: 4,
         reflect: 5,
@@ -247,6 +248,7 @@ var module = {exports: {}};
         "wideguard",
         "craftyshield",
         "matblock",
+        "flinch",
         "electrify",
         "powder",
         "instruct",
@@ -332,7 +334,9 @@ var module = {exports: {}};
           this.slot = null;
           this.item = null;
           this.itemKnown = false;
+          this.firstItem = "";
           this.lostItem = null;
+          this.itemIsNew = false;
           this.itemLostActive = false;
           this.ability = null;
           this.baseAbility = null;
@@ -343,6 +347,9 @@ var module = {exports: {}};
           this.moveActions = 0;
           this.protectCount = 0;
           this.protectedThisTurn = false;
+          this.allySwitchCount = 0;
+          this.allySwitchedThisTurn = false;
+          this.timesAttacked = 0;
           this.actedThisTurn = false;
           this.choiceLock = "";
           this.megaEvolved = false;
@@ -350,7 +357,7 @@ var module = {exports: {}};
         }
         get hpPercent() {
           if (this.fainted) return 0;
-          return this.exact ? Math.max(1, Math.floor(100 * this.hp / this.maxhp)) : this.hp;
+          return this.exact || this.maxhp !== 100 ? Math.max(1, Math.floor(100 * this.hp / this.maxhp)) : this.hp;
         }
       };
       var Tracker = class {
@@ -364,6 +371,7 @@ var module = {exports: {}};
           this.turn = 0;
           this.gameType = "doubles";
           this.field = { weather: "", weatherTurns: 0, terrain: "", terrainTurns: 0, pseudo: {} };
+          this.setters = {};
           this.sides = {};
           for (const s of ["p1", "p2"]) {
             this.sides[s] = {
@@ -468,6 +476,7 @@ var module = {exports: {}};
           for (const side of Object.values(this.sides)) {
             for (const m of side.mons) {
               m.protectedThisTurn = false;
+              m.allySwitchedThisTurn = false;
               m.actedThisTurn = false;
               m.switchedThisTurn = false;
             }
@@ -550,6 +559,8 @@ var module = {exports: {}};
               for (const v of Object.keys(m.volatiles)) if (SINGLE_TURN.has(v)) delete m.volatiles[v];
               if (m.slot !== null && !m.fainted) m.protectCount = m.protectedThisTurn ? m.protectCount + 1 : 0;
               m.protectedThisTurn = false;
+              m.allySwitchCount = m.slot !== null && !m.fainted && m.allySwitchedThisTurn ? m.allySwitchCount + 1 : 0;
+              m.allySwitchedThisTurn = false;
             }
           }
           const f = this.field;
@@ -561,6 +572,7 @@ var module = {exports: {}};
               const c = side.conditions[k];
               if (c.turns > 0) c.turns--;
             }
+            for (const k of Object.keys(side.conditions)) this.longer(`${side.id}:${k}`, side.conditions[k], "turns");
             for (const m of side.active) {
               if (!m || m.fainted) continue;
               for (const [k, v] of Object.entries(m.volatiles)) {
@@ -570,6 +582,36 @@ var module = {exports: {}};
               if (m.status === "tox") m.statusTurns++;
             }
           }
+          if (f.weather) this.longer("weather", f, "weatherTurns");
+          if (f.terrain) this.longer("terrain", f, "terrainTurns");
+        }
+        /** Notes who set a weather, terrain or screen (`key`) that `item` would make last 8 turns, not known to be held. */
+        setBy(key, mon, item, turns) {
+          delete this.setters[key];
+          if (item && turns === 5 && !(mon && mon.itemKnown)) this.setters[key] = { mon: mon || null, item, age: 0 };
+        }
+        /** End of a turn with that effect still up: after the fifth it was an 8-turn one, and its setter held the item. */
+        longer(key, at, turns) {
+          const s = this.setters[key];
+          if (!s || ++s.age < 5) return;
+          at[turns] = 3;
+          delete this.setters[key];
+          if (s.mon && !s.mon.itemKnown) this.revealItem(s.mon, s.item);
+        }
+        /** That effect is over. If it ran its 5 turns (it ends in the residual of the fifth), its setter didn't hold the item. */
+        setterDone(key) {
+          const s = this.setters[key];
+          delete this.setters[key];
+          if (s && s.mon && s.age === 4 && !this.lastMoveEvent) {
+            this.events.push({ type: "noitem", turn: this.turn, side: s.mon.side, mon: s.mon.name, item: s.item });
+          }
+        }
+        /** The effect `key` may last 3 turns more: {more: 3} if its setter is known to have held the item, {mon} if it may have. */
+        mayLast(key) {
+          const s = this.setters[key];
+          if (!s || !s.mon) return null;
+          if (s.mon.itemKnown) return (s.mon.firstItem || s.mon.item || s.mon.lostItem) === s.item ? { more: 3 } : null;
+          return { mon: s.mon };
         }
         switchIn(args, kw, isDrag) {
           const id = parseIdent(args[0]);
@@ -598,6 +640,8 @@ var module = {exports: {}};
           m.boosts = {};
           m.volatiles = {};
           m.protectCount = 0;
+          m.allySwitchCount = 0;
+          m.timesAttacked = 0;
           m.choiceLock = "";
           m.timesSwitchedIn++;
           if (m.status === "tox") m.statusTurns = 0;
@@ -626,6 +670,9 @@ var module = {exports: {}};
           m.choiceLock = "";
           m.moveActions = 0;
           m.protectCount = 0;
+          m.allySwitchCount = 0;
+          m.timesAttacked = 0;
+          m.itemIsNew = false;
           m.itemLostActive = false;
           m.lastMove = "";
           if (m.baseAbility) m.ability = m.baseAbility;
@@ -773,6 +820,8 @@ var module = {exports: {}};
             ev.spread = !!mv.spread;
             ev.hitIndex = mv.hits[`${m.side}:${m.name}`] = (mv.hits[`${m.side}:${m.name}`] || 0) + 1;
             mv.damages.push(ev);
+            if (mv.mon !== m.name || mv.side !== m.side) m.timesAttacked++;
+            if (mv.move === "fakeout" && !m.actedThisTurn && m.ability !== "innerfocus") m.volatiles.flinch = {};
           }
           this.events.push(ev);
         }
@@ -812,7 +861,7 @@ var module = {exports: {}};
             return;
           }
           const rid = effectId(reason);
-          if (rid === "slp") m.statusTurns++;
+          if (rid === "slp" || rid === "frz") m.statusTurns++;
           delete m.volatiles.twoturnmove;
           if (rid === "recharge") delete m.volatiles.mustrecharge;
           m.moveActions++;
@@ -833,12 +882,15 @@ var module = {exports: {}};
           if (own) this.revealMove(m, move, true);
           if (action) {
             m.moveActions++;
+            m.itemIsNew = false;
             m.lastMove = move;
-            if (!locked && !from) m.ppUsed[move] = (m.ppUsed[move] || 0) + 1;
+            const pp = m.volatiles.transform ? m.volatiles.transform.ppUsed : m.ppUsed;
+            if (!locked && !from) pp[move] = (pp[move] || 0) + 1;
             const item = this.itemOf(m);
             if (item && CHOICE_ITEMS.has(item) && !m.choiceLock) m.choiceLock = move;
           }
           if (from && /^ability: /i.test(from)) this.revealFrom(from, m);
+          if (move === "allyswitch") m.allySwitchedThisTurn = true;
           m.actedThisTurn = true;
           const target = args[2] ? parseIdent(args[2]) : null;
           if (m.volatiles.twoturnmove && (locked || !from)) delete m.volatiles.twoturnmove;
@@ -898,6 +950,10 @@ var module = {exports: {}};
             if (STALL_COUNTERS.has(this.lastMoveEvent.move)) {
               m.protectCount = 0;
               m.protectedThisTurn = false;
+            }
+            if (this.lastMoveEvent.move === "allyswitch" && !args[1]) {
+              m.allySwitchCount = 0;
+              m.allySwitchedThisTurn = false;
             }
           }
           if (m && kw.from) this.revealFrom(kw.from, kw.of ? this.mon(kw.of) : m);
@@ -1031,6 +1087,10 @@ var module = {exports: {}};
             m.protectedThisTurn = false;
             for (const v of STALL_MOVES) delete m.volatiles[v];
           }
+          if (m && /^(trick|switcheroo)$/.test(effectId(eff)) && kw.of) {
+            const o = this.mon(kw.of);
+            this.swapped = o ? new Map([[m, o], [o, m]].map(([to, giver]) => [to, giver.itemKnown ? null : giver])) : null;
+          }
           if (m && effectId(eff) === "commander" && kw.of) {
             const ally = this.mon(kw.of);
             m.volatiles.commanding = {};
@@ -1058,6 +1118,12 @@ var module = {exports: {}};
           const m = this.mon(args[0]);
           if (!m) return;
           const item = toID(args[1]);
+          if (!m.itemKnown && (!kw.from || /ability: Frisk/i.test(String(kw.from)))) m.firstItem = item;
+          if (/move: (Trick|Switcheroo)/i.test(String(kw.from)) && this.swapped && this.swapped.get(m)) this.swapped.get(m).firstItem = item;
+          if (m.item !== item && kw.from && !/ability: Frisk/i.test(String(kw.from))) {
+            m.choiceLock = "";
+            m.itemIsNew = true;
+          }
           m.item = item;
           m.itemKnown = true;
           if (kw.from) {
@@ -1070,6 +1136,7 @@ var module = {exports: {}};
           const m = this.mon(args[0]);
           if (!m) return;
           const item = toID(args[1]);
+          if (!m.itemKnown) m.firstItem = item;
           m.lostItem = item;
           m.item = "";
           m.itemKnown = true;
@@ -1113,6 +1180,7 @@ var module = {exports: {}};
           if (!w) {
             this.field.weather = "";
             this.field.weatherTurns = 0;
+            this.setterDone("weather");
             return;
           }
           let src = kw.of ? this.mon(kw.of) : null;
@@ -1122,6 +1190,7 @@ var module = {exports: {}};
           const item = src ? this.itemOf(src) : null;
           this.field.weather = w;
           this.field.weatherTurns = ["desolateland", "primordialsea", "deltastream"].includes(w) ? 0 : rock && item === rock ? 8 : 5;
+          this.setBy("weather", src, rock, this.field.weatherTurns);
           this.events.push({ type: "weather", turn: this.turn, weather: w, mon: src ? src.name : null });
         }
         on__fieldstart(args, kw) {
@@ -1132,6 +1201,7 @@ var module = {exports: {}};
           if (/terrain$/.test(id)) {
             this.field.terrain = id;
             this.field.terrainTurns = src && this.itemOf(src) === "terrainextender" ? 8 : 5;
+            this.setBy("terrain", src, "terrainextender", this.field.terrainTurns);
           } else {
             this.field.pseudo[id] = FIELD_DURATION[id] || 5;
           }
@@ -1142,6 +1212,7 @@ var module = {exports: {}};
             if (this.field.terrain === id) {
               this.field.terrain = "";
               this.field.terrainTurns = 0;
+              this.setterDone("terrain");
             }
           } else delete this.field.pseudo[id];
         }
@@ -1151,10 +1222,11 @@ var module = {exports: {}};
           const side = this.sides[sideId];
           let turns = SIDE_DURATION[id];
           if (turns === void 0) turns = 0;
-          if (["reflect", "lightscreen", "auroraveil"].includes(id)) {
+          if (LONG_SCREENS.has(id)) {
             const ev = this.lastMoveEvent;
             const src = ev ? this.sides[ev.side].mons.find((x) => x.name === ev.mon) : null;
             if (src && this.itemOf(src) === "lightclay") turns = 8;
+            this.setBy(`${sideId}:${id}`, src, "lightclay", turns);
           }
           if (id === "tailwind" && kw.persistent) turns = 6;
           const prev = side.conditions[id];
@@ -1163,20 +1235,26 @@ var module = {exports: {}};
         on__sideend(args) {
           const sideId = args[0].slice(0, 2);
           delete this.sides[sideId].conditions[effectId(args[1])];
+          this.setterDone(`${sideId}:${effectId(args[1])}`);
         }
         on__swapsideconditions() {
           const a = this.sides.p1.conditions;
           this.sides.p1.conditions = this.sides.p2.conditions;
           this.sides.p2.conditions = a;
+          const was = this.setters;
+          this.setters = {};
+          for (const [k, v] of Object.entries(was)) this.setters[k.replace(/^p[12]:/, (x) => x === "p1:" ? "p2:" : "p1:")] = v;
         }
         on__transform(args) {
           const m = this.mon(args[0]);
           const t = this.mon(args[1]);
-          if (m && t) m.volatiles.transform = { species: t.species };
+          if (!m || !t) return;
+          m.volatiles.transform = { species: t.species, side: t.side, baseSpecies: t.baseSpecies, ppUsed: {} };
+          m.boosts = { ...t.boosts };
         }
         // --- reveals ----------------------------------------------------------------------------------------------
         revealMove(m, move, used) {
-          if (!move || move === "struggle" || move === "recharge") return;
+          if (!move || move === "struggle" || move === "recharge" || m.volatiles.transform) return;
           if (!m.moves.includes(move)) {
             m.moves.push(move);
             this.events.push({ type: "reveal", what: "move", turn: this.turn, side: m.side, mon: m.name, value: move });
@@ -1195,6 +1273,7 @@ var module = {exports: {}};
           if (m.item !== item) {
             this.events.push({ type: "reveal", what: "item", turn: this.turn, side: m.side, mon: m.name, value: item });
           }
+          if (!m.itemKnown) m.firstItem = item;
           m.item = item;
           m.itemKnown = true;
         }
@@ -1220,8 +1299,14 @@ var module = {exports: {}};
           if (m.slot === null || m.fainted) return out;
           const pc = m.protectCount + (m.protectedThisTurn ? 1 : 0);
           if (pc > 0) out.push(`protect_count:${pc}`);
+          const as = m.allySwitchCount + (m.allySwitchedThisTurn ? 1 : 0);
+          if (as > 0) out.push(`allyswitch_count:${as}${m.allySwitchedThisTurn ? ":now" : ""}`);
+          if (m.timesAttacked > 0) out.push(`timesattacked:${m.timesAttacked}`);
           if (m.moveActions > 0) out.push("fakeoutused");
+          if (m.lastMove) out.push(`lastmove:${m.lastMove}`);
           if (m.choiceLock) out.push(`choicelock:${m.choiceLock}`);
+          else if (m.itemIsNew) out.push("newitem");
+          if (m.itemLostActive) out.push("itemlost");
           for (const [k, v] of Object.entries(m.volatiles)) {
             if (k === "encore") out.push(`encore:${v.turns ?? 3}:${v.move || ""}`);
             else if (k === "disable") out.push(`disable:${v.turns ?? 4}:${v.move || ""}`);
@@ -1300,7 +1385,10 @@ var module = {exports: {}};
         items: new Set(dexData.items.map((s) => toID(s.name))),
         abilities: new Set(dexData.abilities.map((s) => toID(s.name)))
       };
-      var baseOf = new Map(dexData.species.map((s) => [toID(s.name), toID(s.baseSpecies || s.name)]));
+      var baseOf = new Map(dexData.species.map((s) => [
+        toID(s.name),
+        toID(s.battleOnly ? Array.isArray(s.battleOnly) ? s.battleOnly[0] : s.battleOnly : s.name)
+      ]));
       function speciesId(name) {
         let id = toID(name);
         if (known.species.has(id)) return id;
@@ -1327,6 +1415,14 @@ var module = {exports: {}};
           for (const m of s.moves) if (!known.moves.has(toID(m))) return `move ${m}`;
         }
         return null;
+      }
+      function playerNames(lines) {
+        const names = { p1: "", p2: "" };
+        for (const l of lines) {
+          const m = /^\|player\|(p[12])\|([^|]+)/.exec(l);
+          if (m && !names[m[1]]) names[m[1]] = m[2];
+        }
+        return names;
       }
       function ratings(lines, names) {
         const r = { p1: null, p2: null };
@@ -1431,7 +1527,7 @@ var module = {exports: {}};
         const all = new Tracker({ perspective: null });
         for (const l of lines) all.feed(l);
         if ((!all.ended || !all.winner) && !opts.unfinished) return "no winner";
-        const names = { p1: all.sides.p1.name, p2: all.sides.p2.name };
+        const names = playerNames(lines);
         const winner = all.winner === names.p1 ? 0 : all.winner === names.p2 ? 1 : null;
         if (winner === null && !opts.unfinished) return "winner name";
         const brought = {};
@@ -1498,8 +1594,19 @@ var module = {exports: {}};
         process.stderr.write(`${inp}: ${games} battles, ${ok} used, ${rows} turns; skipped ${JSON.stringify(why)}
 `);
       }
-      module.exports = { ingest: ingest2 };
+      module.exports = { playerNames, ingest: ingest2, actions, ratings, speciesId };
       if (__require.main === module) main();
+    }
+  });
+
+  // web/src/random_sets_shim.js
+  var require_random_sets_shim = __commonJS({
+    "web/src/random_sets_shim.js"(exports, module) {
+      "use strict";
+      var no = () => {
+        throw new Error("random battles are not in the browser build");
+      };
+      module.exports = { isRandom: () => false, setsFor: no, unseen: no, ownPoints: no, setSpecies: no };
     }
   });
 
@@ -1569,8 +1676,15 @@ var module = {exports: {}};
         });
         return res;
       }
+      function revivingSlot(request, slot) {
+        const p = request.side.pokemon[slot];
+        return !!(request.forceSwitch && request.forceSwitch[slot] && p && p.reviving);
+      }
       function switchSlotOptions(request, slot) {
         if (!request.forceSwitch[slot]) return [{ choice: "pass", kind: "pass" }];
+        if (revivingSlot(request, slot)) {
+          return request.side.pokemon.map((p, k) => ({ choice: `switch ${k + 1}`, kind: "switch", switchTo: k })).filter((o) => isFainted(request.side.pokemon[o.switchTo]));
+        }
         const bench = benchIndices(request);
         if (!bench.length) return [{ choice: "pass", kind: "pass" }];
         const out = bench.map((k) => ({ choice: `switch ${k + 1}`, kind: "switch", switchTo: k }));
@@ -1588,7 +1702,8 @@ var module = {exports: {}};
       function jointOk(request, slots) {
         if (slots.length === 2 && !combinable(slots[0], slots[1])) return false;
         if (request.forceSwitch) {
-          const need = Math.min(benchIndices(request).length, forcedCount(request));
+          const reviving = request.forceSwitch.filter((_, slot) => revivingSlot(request, slot)).length;
+          const need = Math.max(reviving, Math.min(benchIndices(request).length, forcedCount(request)));
           if (slots.filter((o) => o.kind === "switch").length !== need) return false;
         }
         return true;
@@ -1651,19 +1766,24 @@ var module = {exports: {}};
         const all = jointChoices(request, opts);
         return all.length ? all[rand.int(all.length)] : "default";
       }
+      function hiddenRejection(error) {
+        return /trapped|'s [^|]+ is disabled/i.test(error || "");
+      }
       module.exports = {
         NEEDS_TARGET,
         isFainted,
         moveTargets,
         slotOptions,
         switchSlotOptions,
+        revivingSlot,
         benchIndices,
         perSlot,
         jointChoices,
         teamPreviewChoices,
         randomChoice,
         combinable,
-        jointOk
+        jointOk,
+        hiddenRejection
       };
     }
   });
@@ -1687,8 +1807,9 @@ var module = {exports: {}};
     "harness/state.js"(exports, module) {
       "use strict";
       var { dex, toID, FORMAT } = require_sd_shim();
-      var { Tracker } = require_tracker();
-      var { perSlot } = require_choices();
+      var { Tracker, parseDetails } = require_tracker();
+      var { isRandom } = require_random_sets_shim();
+      var { perSlot, revivingSlot } = require_choices();
       var STATS = ["hp", "atk", "def", "spa", "spd", "spe"];
       function maxPP(moveId) {
         const m = dex.moves.get(moveId);
@@ -1720,18 +1841,49 @@ var module = {exports: {}};
         for (const [k, v] of Object.entries(c)) out[k] = v.turns || v.layers || 1;
         return out;
       }
+      function longEffects(tracker, state, foe) {
+        const at = tracker.sides[foe];
+        const roster = tracker.sideRoster(foe);
+        const setters = {};
+        const look = (key, name, o, field) => {
+          const s = o[field] > 0 && tracker.mayLast(key);
+          if (!s) return;
+          if (s.more) {
+            o[field] += s.more;
+            return;
+          }
+          const i = s.mon.side === foe ? roster.findIndex((r) => r.mon === s.mon) : -1;
+          if (i >= 0) setters[name] = [foe === "p1" ? 0 : 1, i];
+        };
+        look("weather", "weather", state.field, "weatherTurns");
+        look("terrain", "terrain", state.field, "terrainTurns");
+        const c = state.sides[foe === "p1" ? 0 : 1].conditions;
+        for (const k of ["reflect", "lightscreen", "auroraveil"]) if (at.conditions[k]) look(`${foe}:${k}`, k, c, k);
+        if (Object.keys(setters).length) state.setters = setters;
+      }
       function identName(ident) {
         return ident.slice(ident.indexOf(": ") + 2);
       }
-      function ownSide(request, tracker, sideId, team) {
+      function transformOf(mon, act) {
+        const t = mon && mon.slot !== null && mon.volatiles.transform;
+        if (!t || mon.fainted) return null;
+        const out = { species: toID(t.species), baseSpecies: toID(t.baseSpecies), side: t.side === "p1" ? 0 : 1 };
+        if (act && act.moves.length > 1) {
+          out.moves = act.moves.map((m) => m.id);
+          out.pp = act.moves.map((m) => m.pp ?? 5);
+        } else out.ppUsed = { ...t.ppUsed };
+        return out;
+      }
+      function ownSide(request, tracker, sideId, team, points) {
         const trSide = tracker.sides[sideId];
         const nActive = request.teamPreview ? 0 : 2;
         const pokemon = request.side.pokemon.map((p, idx) => {
           const name = identName(p.ident);
-          const species = p.details.split(", ")[0];
+          const tm = trSide.mons.find((m) => m.name === name);
+          let species = p.details.split(", ")[0];
+          if (tm && tm.slot !== null && toID(tm.species) !== toID(species) && !dex.species.get(tm.species).isMega && dex.species.get(tm.species).battleOnly && baseSpeciesOf(tm.species) === baseSpeciesOf(species)) species = tm.species;
           const set = team.find((s) => (s.name || s.species) === name) || team.find((s) => baseSpeciesOf(s.species) === baseSpeciesOf(species)) || {};
           const c = parseCondition(p.condition);
-          const tm = trSide.mons.find((m) => m.name === name);
           const moves = p.moves.map((m) => toID(m));
           let pp = moves.map((m) => Math.max(0, maxPP(m) - (tm && tm.ppUsed[m] || 0)));
           const act = request.active && idx < nActive ? request.active[idx] : null;
@@ -1755,15 +1907,58 @@ var module = {exports: {}};
             volatiles: tm ? tracker.volatileStrings(tm) : [],
             revealed: true
           };
+          const tf = transformOf(tm, act);
+          if (tf) out.transform = tf;
           if (tracker.midTurn && tm && tm.slot !== null) out.acted = !!tm.actedThisTurn;
           if (c.fainted && out.maxhp === null) {
             const sp = dex.species.get(species);
             out.maxhp = sp.baseStats.hp + (set.evs && set.evs.hp || 0) + 75;
           }
           if (request.teamPreview) out.active = null;
+          if (points) {
+            out.level = parseDetails(p.details).level;
+            out.sp = points(name, p, c);
+            hiddenForme(out, require_random_sets_shim().setSpecies);
+            if (out.maxhp === null) out.maxhp = tm && tm.maxhp > 100 ? tm.maxhp : 1;
+          }
           return out;
         });
         return { conditions: conditions(trSide), megaUsed: trSide.megaUsed, pokemon };
+      }
+      function pointsReader() {
+        const { ownPoints, setSpecies } = require_random_sets_shim();
+        const known = /* @__PURE__ */ new Map();
+        return (name, p, c) => {
+          if (!known.has(name)) {
+            const d = parseDetails(p.details);
+            known.set(name, ownPoints(setSpecies(d.species), d.level, p.stats, c.maxhp));
+          }
+          return known.get(name);
+        };
+      }
+      function hiddenForme(p, setSpecies) {
+        const id = setSpecies(p.baseSpecies);
+        if (id === p.baseSpecies) return;
+        if (p.species === p.baseSpecies) p.species = id;
+        p.baseSpecies = id;
+      }
+      function randomFoe(foe, trSide, memo, size, guesses) {
+        const { setsFor, unseen, setSpecies } = require_random_sets_shim();
+        const mons = foe.pokemon.map((p) => trSide.mons.find((m) => toID(m.species) === p.species));
+        foe.pokemon.forEach((p, i) => {
+          const m = mons[i];
+          hiddenForme(p, setSpecies);
+          p.level = m.level;
+          p.brought = 1;
+          p.sets = setsFor(m.species, m.level, { item: m.firstItem, ability: m.megaEvolved ? "" : m.baseAbility || m.ability, moves: m.moves });
+        });
+        const seen = foe.pokemon.map((p, i) => ({ species: p.species, level: mons[i].level }));
+        const key = seen.map((x) => x.species).join();
+        if (memo.key !== key) {
+          memo.key = key;
+          memo.unseen = unseen(seen, size, guesses);
+        }
+        if (memo.unseen.length) foe.unseen = memo.unseen;
       }
       function oppSide(tracker, sideId, mode, sheet, inference, pickedSize) {
         const trSide = tracker.sides[sideId];
@@ -1806,7 +2001,10 @@ var module = {exports: {}};
             revealed: !!(mon && mon.revealed),
             brought: mon && mon.revealed ? 1 : nUnrevealed ? unrevealedBrought / nUnrevealed : 0
           };
+          if (sh && sh.nature) out.nature = toID(sh.nature);
           if (tracker.midTurn && mon && mon.slot !== null) out.acted = !!mon.actedThisTurn;
+          const tf = transformOf(mon);
+          if (tf) out.transform = tf;
           if (mon && mon.ppUsed && Object.keys(mon.ppUsed).length) out.ppUsed = { ...mon.ppUsed };
           const inf = inference && inference[idx];
           if (inf) {
@@ -1828,8 +2026,11 @@ var module = {exports: {}};
         const pickedSize = request.maxChosenTeamSize || tracker.sides[foe].teamSize || 4;
         const sides = [];
         tracker.applyRequest(request);
-        sides[sideIndex] = ownSide(request, tracker, side, team);
+        const random = isRandom(opts.format);
+        const memo = opts.memo || {};
+        sides[sideIndex] = ownSide(request, tracker, side, random ? [] : team, random ? memo.points || (memo.points = pointsReader()) : null);
         sides[1 - sideIndex] = oppSide(tracker, foe, mode, mode === "ots" ? oppSheet : null, inference, pickedSize);
+        if (random) randomFoe(sides[1 - sideIndex], tracker.sides[foe], memo, request.side.pokemon.length);
         const state = {
           format: opts.format || FORMAT,
           request: kind,
@@ -1846,9 +2047,13 @@ var module = {exports: {}};
           sides,
           cts: mode === "cts"
         };
+        longEffects(tracker, state, foe);
+        if (random) state.teamSize = request.side.pokemon.length;
         for (const k of ["magicroom", "wonderroom"]) if (f.pseudo[k]) state.field[k] = f.pseudo[k];
         if (kind === "switch") {
           state.forceSwitch = request.forceSwitch.slice();
+          const reviving = request.forceSwitch.map((_, slot) => revivingSlot(request, slot));
+          if (reviving.some(Boolean)) state.reviving = reviving;
           if (tracker.midTurn) {
             state.midTurn = true;
             if (opts.lastChoice) state.lastChoice = opts.lastChoice;
@@ -1872,7 +2077,9 @@ var module = {exports: {}};
       var StateBuilder = class {
         constructor(ctx, mode = "ots") {
           this.ctx = ctx;
-          this.mode = mode;
+          this.mode = isRandom(ctx.format) ? "cts" : mode;
+          mode = this.mode;
+          this.memo = {};
           this.tracker = makeTracker2(ctx.side, { team: ctx.team, oppSheet: ctx.oppSheet, mode });
           this.fed = 0;
         }
@@ -1892,6 +2099,7 @@ var module = {exports: {}};
             oppSheet: this.ctx.oppSheet,
             inference,
             format: this.ctx.format,
+            memo: this.memo,
             lastChoice: this.lastChoice
           });
         }
@@ -1926,7 +2134,8 @@ var module = {exports: {}};
           species: s.species,
           item: s.item,
           ability: s.ability,
-          moves: s.moves
+          moves: s.moves,
+          nature: s.nature
         }));
         const tracker = makeTracker2(opt.side, { team, oppSheet, mode: opt.mode });
         let fed = 0;
@@ -1946,7 +2155,7 @@ var module = {exports: {}};
         });
       }
       if (__require.main === module) main();
-      module.exports = { buildState: buildState2, makeTracker: makeTracker2, StateBuilder, maxPP, baseSpeciesOf, singleAbility };
+      module.exports = { oppSide, randomFoe, buildState: buildState2, makeTracker: makeTracker2, StateBuilder, maxPP, baseSpeciesOf, singleAbility };
     }
   });
 
@@ -2012,6 +2221,7 @@ var module = {exports: {}};
   }
   async function best(d) {
     const { state, mode } = positionOf(d);
+    if (Array.isArray(d.plays)) state.plays = d.plays;
     await engine();
     const out = JSON.parse(call(E.vgc_best, JSON.stringify(state), d.ms || 1e3, (d.seed || 1) >>> 0, d.top || 10));
     return { op: "best", id: d.id, sheets: mode === "ots" ? "open" : "closed", ...out };
