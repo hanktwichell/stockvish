@@ -175,3 +175,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Ceiling draft, a judgement and not a measurement:** 0 to 2 points over Salamence v1.4 with this design, data and one machine. A true 1-point gain needs about 17,500 games, 66 hours.
 - **To check if the note becomes final:** the source of "last retuning of Team A Fake Out +0.5 ± 0.9"; I didn't find it on main by that text.
 - **Next:** closed-sheet half of the base match, about 14:50.
+
+## 2026-12-26 14:50: base match, closed half (commit 0349c1d1b)
+- **Salamence v1.4 against Metagross v0.2, real Showdown, full time, closed sheets:** 318-282, 53.0% ± 3.7 over 300 pairs. Recomputed from the raw games: whole pairs, sides and teams swapped, right settings, no faults. **Salamence is not shown to be ahead.** Interim: the base is decided over all 1,200 games.
+- **For Metagross to become the base** it would need about 58% of the open half.
+- **The builder saw a score early** (54.3 after 247 pairs, when its clock stopped the script). It said so, and nothing was decided on it.
+- **Preview time:** Salamence took over 8,000 ms in 434 of 600 games, longest 8,222; Metagross in 2. The brief says under 8 s. The proposed final test uses a 6.8 s budget, which has not been played yet.
+- **Question to the builder:** lever 2's kill test is on Metagross's network, but the base will probably be Salamence. What does a pass or a fail mean there? Asked for a written answer before the first lever 2 game, and for the test to move to Salamence's own network if that costs about 2 hours or less. Same games, seeds and rule.
+- **Next:** open half, about 17:05.
