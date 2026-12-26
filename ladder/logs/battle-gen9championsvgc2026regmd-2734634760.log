@@ -1,0 +1,146 @@
+|t:|1798284940
+|gametype|doubles
+|player|p1|Stockvishy|266|1855
+|player|p2|Opponent|101|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798284950
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|turn|1
+|
+|t:|1798284953
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p1a: Raichu|Zap Cannon|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|41/100
+|-status|p2b: Tatsugiri|par
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|6/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|31/100|[from] item: Sitrus Berry
+|move|p2b: Tatsugiri|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Tatsugiri|spa|2
+|faint|p1a: Raichu
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798284956
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|turn|2
+|
+|t:|1798284959
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|cant|p2b: Tatsugiri|par
+|move|p1b: Kingambit|Iron Head|p2b: Tatsugiri
+|-resisted|p2b: Tatsugiri|1
+|-damage|p2b: Tatsugiri|13/100 par
+|move|p2a: Farigiraf|Psychic Noise|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798284961
+|move|p2b: Tatsugiri|Muddy Water|p1a: Glimmora|[spread] p1a,p1b
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|64/160
+|-damage|p1b: Kingambit|159/207
+|move|p1b: Kingambit|Iron Head|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p1a: Glimmora|Power Gem|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798284961
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|4
+|
+|t:|1798284964
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Torkoal|Eruption|p1a: Ceruledge|[spread] 
+|-activate|p1b: Kingambit|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|move|p2b: Sylveon|Hyper Voice|p1a: Ceruledge|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|117/150
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798284966
+|move|p1b: Kingambit|Sucker Punch|p2a: Torkoal
+|-damage|p2a: Torkoal|64/100
+|move|p2a: Torkoal|Eruption|p1a: Ceruledge|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Sylveon|Hyper Voice|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|70/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|107/150|[from] item: Sitrus Berry
+|move|p1a: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2b: Sylveon
+|faint|p2b: Sylveon
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798284967
+|switch|p1b: Glimmora|Glimmora, L50, F|64/160
+|turn|6
+|
+|t:|1798284969
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Glimmora|Power Gem|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|win|Stockvishy

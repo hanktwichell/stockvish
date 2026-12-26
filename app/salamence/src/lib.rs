@@ -12,7 +12,7 @@ const WORLDS: usize = 6;
 
 fn net() -> &'static Net {
     static N: std::sync::OnceLock<Net> = std::sync::OnceLock::new();
-    N.get_or_init(|| Net::load("embedded").expect("the network"))
+    N.get_or_init(|| Net::from_bytes(include_bytes!("../../../salamence/nets/salamence.bin")))
 }
 /// What the network made of each Pokémon, kept from one question to the next.
 static mut STORE: Option<Store> = None;
