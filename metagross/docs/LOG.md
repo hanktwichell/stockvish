@@ -197,3 +197,20 @@ Hardware: 4 Xeon vCPUs at 2.1 GHz with AMX, 16 GB, no GPU. "In the simulator": `
 - Dragonite closed with beliefs, SEED=dev2 (E, 51d6a085a): 55.0% [50.5, 59.5]; pooled with SEED=dev 56.9% over 800 games.
 - pmix=0.15 (only who protects is drawn): exploiter 54.7% ± 2.7 (1,000; floor=1 58.1% on the same games). Against Salamence pending (first run did not reach the key).
 - Started: the exploiter's frozen responder (tuned on n122 only) played against Salamence in the simulator.
+
+## Development stopped, 10:19 UTC Dec 26 (Hank: "okay let's can development then")
+
+Final state. Metagross stays a **candidate**: the final test was never run, because the bar was not in reach.
+- Engine: commit 7c52c5f27 on claude/project-thread-2b542r, network n122 as nets/metagross.bin, likeliest-move play (floor=1) by default, 2 s a move. This build is with the integrator for the ladder (Hank's yes 07:33 UTC, PR 3).
+- Standing on dev teams, real Showdown, full time, clean: Dragonite 61.1% open (800 games), 56.9% closed (800); Tyranitar 61.8% open, 60.0% closed (400 each); Salamence level: open 47.7% (1,200, old build) and 49.0, 51.7, 47.0% (tip build, 400 each), closed about 50.1% (1,200).
+- Bar 2 not met by choice: the exploiter scores 57.5% ± 1.9 against likeliest-move play (51.4% against the default draw). Half-way rules (pmix=0.15 54.7%, sure=0.6 54.3%, on the exploiter branch 9w83p1) were not yet measured against Salamence.
+- Varied panel: 87.3% ± 1.3 against Salamence's 85.3% ± 1.4.
+- No gain from: more time (5 s), wider or narrower menus, long-search options, three networks, 6-layer network (51.3% ± 2.8 at net 30, unfinished), richer inputs, deeper-search or likeliest-move self-play, tie rule (tiep +1.0 ± 3.1).
+
+Unfinished, in order of promise:
+1. Ladder memory (branch claude/project-thread-7u8udd, e635cc4bd or later; harness spec `mem=FILE:bk:own:`, MG_SET `belief=1:blind=0.3:past=1:own=1:recall=1`): +7.7 and +10.2 points at fast time against Dragonite and Tyranitar with returning teams. Full-time checks were running (memory thread: Dragonite; machine F: Tyranitar, results/f-memory-full-t18-*). Not merged into the lead branch, not sent to the integrator.
+2. Closed-sheet set knowledge (branch claude/project-thread-236kob, be667e5a4 or later, metagross/analysis): n122 knowing the true sets against n122 with beliefs read 61.6% ± 5.2 after 258 games; the per-unknown ceilings (items, moves, abilities, back two, stat points) were queued.
+3. The exploiter's frozen responder played against Salamence (asked of the azj29w machine, not started or just started).
+4. Machine check: B replaying SEED=dev3 with build 20d7d371f (C had 44.8% there, B's tip build 51.7%).
+
+To resume: read this log and metagross/docs/FINAL_TEST.md (still says MS=2000 and default settings; update it for likeliest-move play before any final test), set up matches with versus/setup.sh as in match/README, merge the branches above after review. Each swarm thread pushed its own branch with a README of its results.
