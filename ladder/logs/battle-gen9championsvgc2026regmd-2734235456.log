@@ -1,0 +1,206 @@
+|t:|1798203660
+|gametype|doubles
+|player|p1|Opponent|169|1898
+|player|p2|StockvishSalamence|1|1808
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798203669
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798203671
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1a: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|98/224
+|-damage|p2b: Kingambit|128/207
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|154/224|[from] item: Sitrus Berry
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798203674
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|61/100
+|move|p2a: Farigiraf|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|40/100
+|move|p1b: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|81/224
+|-damage|p2b: Kingambit|90/207
+|-status|p2a: Farigiraf|frz
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|24/224 frz
+|-damage|p2b: Kingambit|60/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798203676
+|-curestatus|p2a: Farigiraf|frz|[msg]
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Kingambit|Low Kick|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Kingambit|21/207
+|faint|p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798203677
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798203679
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|46/100
+|move|p2a: Basculegion|Last Respects|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798203679
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798203681
+|move|p1b: Sneasler|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|11/207
+|cant|p2b: Kingambit|flinch
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798203684
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|65/100
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798203685
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|7
+|
+|t:|1798203687
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Basculegion|Protect||[still]
+|-fail|p2a: Basculegion
+|move|p1b: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798203690
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|move|p1b: Sneasler|Dire Claw|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798203692
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798203694
+|move|p2b: Sneasler|Protect||[still]
+|-fail|p2b: Sneasler
+|move|p1a: Basculegion|Aqua Jet|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|51/155
+|move|p1b: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent

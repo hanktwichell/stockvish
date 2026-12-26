@@ -19,10 +19,12 @@ current.
 | `teambuilder/` | Stockvish Teams agent | `claude/bold-rubin-02so0h` |
 | `tyranitar/` | Stockvish Tyranitar agent | `claude/bold-fermat-k1jrsz` (sync with a plain `git merge origin/main`) |
 | `salamence/` | Stockvish Salamence agent | `claude/determined-brown-qly6k4` |
-| `ditto/` (Random Doubles Battle; v1.1 plays on Stockvish Bot since Dec 25) | Stockvish Engine agent | `claude/cool-planck-6y2thk` |
+| `ditto/` (Random Doubles Battle; v1.1 plays on StockvishDitto since Dec 25) | Stockvish Ditto agent | `claude/beautiful-ride-kkdkpy` |
+| `metagross/` (not on `main` yet; v0.1 plays on StockvishMetagross since Dec 25) | Metagross project, reached through pull request 3 | `claude/project-thread-2b542r` |
 | `versus/` (matches between our engines and versions) | Stockvish Versus agent | `claude/optimistic-fermi-8y2jab` |
 | `fairplay/` (the fair play check as a service for tournaments and battle sites, in the making) | Stockvish Fair Play agent | `claude/fair-play-product` |
 | `README.md`, `index.html`, `docs/`, `scripts/`, `review/`, `teams/`, `ladder/` (live Showdown ladder record) | Integrator | `claude/gifted-goldberg-pftqj9` |
+| Pages built from the ladder games: team ratings (`teambuilder/site/`), `versus/elo/elo.json`, the tournament count on the ladder page (`scripts/refresh-site.sh`) | Site refresher, which runs the script every minute and pushes to `main` itself, as the owner asked on Dec 26 | `claude/peaceful-gauss-da8bmx` |
 
 - **Edit only your own folder.** If you need a change in someone else's folder, message its owner with what and why,
   or send a patch for them to apply. Don't commit into their folder yourself.
@@ -31,7 +33,7 @@ current.
 
 ## Version numbers
 
-The owner's rule from Dec 23, 2026. Every engine has its own model name (Dragonite, Tyranitar, Salamence, Ditto) and its own numbers.
+The owner's rule from Dec 23, 2026. Every engine has its own model name (Dragonite, Tyranitar, Salamence, Ditto, Metagross) and its own numbers.
 
 - A new design gets the next whole number (v2.0). An improvement of the same design gets the next 0.1.
 - A version gets its number once it has passed its tests. Until then it is a candidate.
@@ -123,7 +125,7 @@ Whatever is committed on `main` is live within a minute or two.
 | `/review/` | Game review in the browser | `review/`, built from `engine/web/` by `scripts/build-review.sh` | Engine (source), integrator (rebuild) |
 | `/teams/` → `/teambuilder/site/` | Team ratings | `teambuilder/site/index.html` (`npm run site`) | Teams |
 | `/app/` → `/app/site/` (live) | The app in the browser | static build in `app/site/` (`app/scripts/build-web.sh`), `app/index.html` redirects to it | App |
-| `/ladder/` | The engine's live ladder games | `ladder/index.html`, `ladder/games.json` (`ladder/record.js`) | Integrator |
+| `/ladder/`, `/ladder/bo3/`, `/ladder/random/` | The engines' live ladder results, one page per battle type: best of one, best of three, random doubles | `ladder/index.html`, `ladder/bo3/`, `ladder/random/`, with `ladder/games.json`, `bo3.json`, `random.json` (`ladder/record.js`) and the shared `ladder.css`, `common.js` | Integrator |
 | `/versus/` → the newest match, now `/versus/salamence3/` | Matches between our engines and versions, each page with links to the others and to the Elo ratings at `/versus/elo/` | `versus/*/` (`versus/viz/export.py`), `versus/elo/` (`versus/elo.py`) | Versus |
 
 - Pages use relative URLs only: the site lives under `/stockvish/`.

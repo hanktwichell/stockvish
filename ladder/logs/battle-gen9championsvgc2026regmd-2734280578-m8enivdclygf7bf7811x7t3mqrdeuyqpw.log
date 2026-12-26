@@ -1,0 +1,181 @@
+|t:|1798213264
+|gametype|doubles
+|player|p1|Stockvishy|266|1693
+|player|p2|Opponent|1|1675
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798213272
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798213275
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Moonblast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|98/204
+|move|p1a: Arcanine|Flare Blitz|p2b: Farigiraf
+|-damage|p2b: Farigiraf|48/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|73/100|[from] item: Sitrus Berry
+|move|p1b: Rillaboom|Wood Hammer|p2a: Floette
+|-damage|p2a: Floette|14/100
+|-damage|p1b: Rillaboom|47/204|[from] Recoil
+|move|p2b: Farigiraf|Psychic|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Floette|20/100y|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|79/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798213277
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798213280
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Floette|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|77/207
+|move|p1a: Arcanine|Flare Blitz|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-heal|p2b: Farigiraf|85/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|89/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798213280
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|turn|3
+|
+|t:|1798213282
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Garchomp|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/202
+|move|p1a: Arcanine|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|31/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Garchomp
+|-damage|p2a: Garchomp|36/100
+|-damage|p1b: Kingambit|69/207|[from] item: Life Orb
+|
+|-heal|p2b: Sneasler|36/100|[from] Grassy Terrain
+|-heal|p2a: Garchomp|42/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|13/202|[from] Grassy Terrain
+|-heal|p1b: Kingambit|81/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798213284
+|switch|p2a: Farigiraf|Farigiraf, L50, F|85/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1b: Kingambit
+|move|p2b: Sneasler|Dire Claw|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|-heal|p2b: Sneasler|42/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|90/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|93/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798213285
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|5
+|
+|t:|1798213287
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-heal|p2b: Sneasler|48/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|105/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|96/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798213289
+|move|p2a: Farigiraf|Helping Hand|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Farigiraf|56/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Kingambit|85/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798213290
+|switch|p2b: Garchomp|Garchomp, L50, F|42/100
+|turn|7
+|
+|t:|1798213293
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Garchomp
+|-activate|p2b: Garchomp|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798213295
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Garchomp
+|-crit|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|-damage|p1b: Kingambit|65/207|[from] item: Life Orb
+|
+|win|Stockvishy

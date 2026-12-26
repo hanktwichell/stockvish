@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # bo3.sh ACCOUNT    the best-of-three ladder (the owner, Dec 24: "get our bots on M-D Bo3 ladder too"), next to the account's games on the normal ladder and in a process of its own.
 # Team and settings: $S/bo3/ACCOUNT.json ({version, client, trust?, per, combos: [{file, arm, spec}]}). Stop: touch $S/STOP-ACCOUNT-bo3 (it finishes its matches first). Safe to restart.
-S=/tmp/claude-0/s/101101452924/scratchpad/ladder; BOT=${1:?stockvishbot|stockvishdragonite|stockvishtyranitar|stockvishsalamence|stockvishy}; C=$S/bo3/$BOT.json; mkdir -p $S/bo3/games
-case $BOT in stockvishbot|stockvishdragonite|stockvishtyranitar|stockvishsalamence|stockvishy) ;; *) echo "unknown account $BOT"; exit 2 ;; esac
+S=/tmp/claude-0/s/101101452924/scratchpad/ladder; BOT=${1:?stockvishbot|stockvishdragonite|stockvishtyranitar|stockvishsalamence|stockvishmetagross|stockvishy}; C=$S/bo3/$BOT.json; mkdir -p $S/bo3/games
+case $BOT in stockvishbot|stockvishdragonite|stockvishtyranitar|stockvishsalamence|stockvishmetagross|stockvishy) ;; *) echo "unknown account $BOT"; exit 2 ;; esac
 set -a; . $S/credentials-$BOT.env; set +a
 export SHOWDOWN_DIR=$S/ps SHOWDOWN_LIVE=1 NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt NODE_NO_WARNINGS=1
 export TYR_TRUST=$(node -p "require('$C').trust||''"); [ -n "$TYR_TRUST" ] || unset TYR_TRUST

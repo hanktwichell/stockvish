@@ -424,3 +424,103 @@ That is +6.8 ± 2.9 on the ladder field, all of it with the fast player, and -8.
 It is a little ahead in all five sets, but within the noise, and it still wins only about half its games. The forge's own rule kept the change, because it asks only that the held-out lists agree.
 
 **All four runs together:** each found gains of about 5 to 12 points in its search, and none proved itself in the final games. Only dual weather's change kept its gain against the ladder's teams, and it lost more than that against tournament teams. One round of 9,000 games is good at throwing out bad ideas and poor at measuring small gains.
+
+## The tournament pick: Mega Salamence / Kingambit / Arcanine-Hisui (Dec 25)
+
+One finished round of 14,784 search games against 50 real top-8 lists (`tour-field`), then 1,500 fresh games per team. Salamence, Kingambit and Arcanine-Hisui were locked. Run: `results/forge/salamence-kingambit-arcanine/` (`seed.txt` is the current team, `best.txt` the new one).
+
+**The gain held on fresh games, as Team A's did and the weather teams' did not.** `best.txt` has two changes: Sneasler (White Herb; Close Combat, Dire Claw, Fake Out, Protect) for Annihilape, and Dragon Pulse for Draco Meteor on Salamence.
+
+| Team | Tournament field, fast (400) | Tournament field, full strength (300) | December lists, fast (200) | December lists, full strength (200) | Official events, fast (200) | Official events, full strength (200) | All 1,500 |
+|---|---|---|---|---|---|---|---|
+| Current | 59.0 | 60.7 | 63.0 | 71.0 | 56.0 | 54.0 | 60.4 |
+| Changed | 63.0 | 62.3 | 78.0 | 79.5 | 70.5 | 59.0 | 67.5 |
+
+It is ahead in all six sets, by 7.1 ± 1.7 points over all games. The gain is larger on the lists the search never saw (+10.8 ± 2.2) than on the field it was fitted to (+3.0 ± 2.6).
+
+**The finalist that looked best did not last.** Dragon Pulse with Black Glasses on Kingambit was 7.5 ± 2.9 ahead in 480 fast games, then 1.0 ± 3.7 behind in 300 at full strength.
+
+**People play the Sneasler version, and nobody plays ours.** In 20,003 real matches the same six with Sneasler is 132-54. One player has 93-30 of that; the other ten are 39-24. Theirs carries Grassy Seed and Acrobatics, not White Herb and Fake Out. No team with Mega Salamence, Kingambit and Annihilape appears at all, so our Annihilape rests on the simulator alone. The model of real matches can't separate the two: Sneasler is 2.5 ± 1.8 points worse, or 1.4 ± 2.5 better if the exact six gets a weight of its own. There is no support from people for Dragon Pulse: Mega Salamence is 100-103 with it and 1,995-1,723 with Draco Meteor, though those are different teams and players.
+
+**Side by side at full strength, the gain is gone against current teams.** Six versions, 506 fresh games each against the 50 lists of `tour-field` (`results/engine/salamence-sneasler.md`, seed 9101), and 270 each against nine lists with Regidrago and Charizard (`salamence-sneasler-rz.md`, seed 9102):
+
+| Version | Tournament field | Regidrago + Charizard lists |
+|---|---|---|
+| Current | 61.5 ± 2.0 | 52.6 ± 3.0 |
+| Only Dragon Pulse | 61.2 ± 2.1 | 59.3 ± 3.0 |
+| Both changes (`best.txt`) | 61.0 ± 2.0 | 55.9 ± 3.0 |
+| Only Sneasler with White Herb | 60.6 ± 2.0 | 54.1 ± 3.0 |
+| Only Sneasler with Grassy Seed | 59.6 ± 2.1 | 59.6 ± 3.0 |
+| The list people play (spreads are guesses) | 57.5 ± 2.0 | 45.9 ± 3.0 |
+
+So the +7.1 above came from the fast setting and from the older held-out lists. At full strength against recent top-8 teams the two are level over 806 fresh games. Not adopted. The deciding test is on `meta/tour-field-2`: 44 more top-8 lists from the same 22 events (`tour-field.mjs --skip`), none used in any search.
+
+**The deciding test: the spreads matter more than the improver's changes.** 904 fresh games each at full strength against the 44 lists of `tour-field-2` (`results/engine/salamence-final.md`, seed 9103):
+
+| Version | Second tournament field |
+|---|---|
+| Current six with the stat spreads Tyranitar uses on the ladder | 68.1 ± 1.4 |
+| Both changes (`best.txt`) | 65.2 ± 1.5 |
+| Both changes, with Tyranitar's spreads | 64.6 ± 1.5 |
+| Current | 62.0 ± 1.5 |
+
+Tyranitar's spreads are 6.1 ± 2.1 ahead of the current ones.
+
+**It held on the first field.** The same spreads, with the games of the side-by-side test above (`salamence-spreads.md`, seed 9101, 506 games; `salamence-spreads-rz.md`, seed 9102, 270 games):
+
+| Version | Tournament field | Second tournament field | Regidrago + Charizard lists |
+|---|---|---|---|
+| Current six, Tyranitar's spreads | 66.0 ± 2.0 | 68.1 ± 1.4 | 53.7 ± 3.0 |
+| Both changes, Tyranitar's spreads | 63.2 ± 2.0 | 64.6 ± 1.5 | 59.6 ± 3.0 |
+| Both changes (`best.txt`) | 61.0 ± 2.0 | 65.2 ± 1.5 | 55.9 ± 3.0 |
+| Current | 61.5 ± 2.0 | 62.0 ± 1.5 | 52.6 ± 3.0 |
+
+Over both tournament fields the new spreads gain 5.5 ± 1.7. They do nothing for the bad matchup with Regidrago + Charizard (+1.1 ± 4.2). On the ladder Tyranitar v1.8 went 162-90 with this exact version (1897 ± 28, after taking out the ladder's drift: TEAMS.md), but no engine has played both sets of spreads there, so that record doesn't compare them. Stat Points aren't public, so real matches can't test it either.
+
+The changes: Annihilape 32 HP / 2 Def / 32 SpD Careful (was 2 HP / 32 Atk / 4 Def / 28 SpD Adamant), Mega Raichu-Y 27 HP / 7 SpD / 32 Spe (was 2 HP / 32 SpA / 32 Spe), Arcanine-Hisui 1 HP / 31 Atk / 3 SpD / 31 Spe (was 32 HP / 32 Atk / 2 Def), Rillaboom 20 HP / 32 Atk / 14 SpD (was 29 HP / 32 Atk / 5 Def). Kingambit moves two points and Salamence none. The paste is `teams/salamence-kingambit-arcanine-spreads.txt`.
+
+**All four changes together make the gain.** With one Pokémon put back to its old spread, on the 44 lists and seed of the deciding test (`salamence-one-spread.md`, 904 games each), the new version's 68.1 becomes:
+
+| Back to the old spread | Win rate | Cost |
+|---|---|---|
+| Arcanine-Hisui | 66.9 ± 1.5 | 1.2 ± 2.1 |
+| Mega Raichu-Y | 66.5 ± 1.5 | 1.6 ± 2.1 |
+| Annihilape | 66.0 ± 1.5 | 2.1 ± 2.1 |
+| Rillaboom | 66.0 ± 1.5 | 2.1 ± 2.1 |
+| All of them (the current team) | 62.0 ± 1.5 | 6.1 ± 2.1 |
+
+No single one is proven, but none is better undone, and all four of these versions beat the current team by 4 to 5 points.
+
+**Dragonite's spreads for the same team are not as good.** On the same opponents and seeds they won 64.7 ± 1.5 on the second tournament field and 59.9 ± 2.0 on the first (`salamence-dragonite-2.md`, `salamence-dragonite-1.md`): 4.4 ± 1.7 behind Tyranitar's over both, and level with the current spreads (+1.2 ± 1.7). In the engine's own tests over nine teams the two sets of spreads were level, so this says something about this team, not about the two tuners.
+
+**Adopted (Dec 25, approved by the owner): Tyranitar's spreads, as `teams/salamence-kingambit-arcanine-spreads.txt`, are our tournament pick.** The older file is unchanged.
+
+**The same spreads on three other tournament teams: a large gain for two, a loss for one.** Full strength against the 44 lists of `tour-field-2`, 506 games each (`tour-teams-spreads.md`, seed 9104):
+
+| Team | Original spreads | Tyranitar's spreads | Difference |
+|---|---|---|---|
+| Mega Floette / Kingambit | 57.7 ± 2.0 | 65.6 ± 2.1 | +7.9 ± 2.9 |
+| Mega Raichu-Y / Mega Staraptor | 49.2 ± 2.1 | 59.3 ± 2.1 | +10.1 ± 3.0 |
+| Mega Raichu-Y / Mega Salamence | 58.5 ± 2.1 | 54.6 ± 2.1 | −3.9 ± 3.0 |
+
+So tuned spreads need a test per team before anyone takes them. Mega Floette / Kingambit comes close to our pick (68.1 ± 1.4 on the same lists, other games). So both played the same kind of fresh games against `tour-field` (`pick-vs-floette.md`, seed 9105, about 700 each):
+
+| Team | Win rate |
+|---|---|
+| **Our pick** | **65.3 ± 1.7** |
+| Mega Floette / Kingambit, Tyranitar's spreads | 58.8 ± 1.7 |
+| Mega Floette / Kingambit, original spreads | 56.6 ± 1.8 |
+
+**The pick stays, 6.5 ± 2.4 ahead**, and its 66.0 from the first test on these lists held (65.3). Floette's gain from the new spreads shrank to 2.2 ± 2.5; over both fields it is 4.6 ± 1.9.
+
+**Three teams from the Dragonite session (Dec 26): not better against tournament teams.** Dragonite's own test (1,504 games each, half against ladder teams, half against `tour-field-2`) had them 14 to 15 ± 3.4 points ahead of Team A with Fake Out. Our check, full strength against the other 50 tournament lists (`dragonite-members.md`, seed 9107, 506 games each):
+
+| Team | Win rate | Behind Team A with Fake Out |
+|---|---|---|
+| Team A with Fake Out | 64.4 ± 2.0 | |
+| The Martyrs + Staraptor + Regidrago | 62.5 ± 2.0 | 1.9 ± 2.8 |
+| Our tournament pick | 62.3 ± 2.0 | 2.1 ± 2.8 |
+| Team S + Basculegion + Regidrago | 59.5 ± 2.0 | 4.9 ± 2.8 |
+| Ladder list 6424 (Mega Charizard-Y, Garchomp) | 54.2 ± 2.1 | 10.2 ± 2.9 |
+
+The two tests differ in opponents and in the engine's version, so one of those carries the difference. Real matches between people rate the three teams at 51.6 (Team S version), 49.7 (Martyrs) and 43.0 (6424), our pick at 61.6. The ladder is the trials' purpose, so the same five teams go against `ladder-field` next. The pick's three results on these 50 lists are now 66.0, 65.3 and 62.3.

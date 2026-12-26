@@ -40,11 +40,14 @@ pub struct Params {
     pub temp: f32,
     /// How much the engine type also keeps to what our policy finds likely (a power of it).
     pub sway: f32,
+    /// Processor cores. Above one the worlds grow side by side; with fewer worlds than cores, several trees grow from the same world and
+    /// share what they find at its root.
+    pub threads: usize,
     /// Team preview: how far to expect inexact picks (0: the game's solution).
     pub plean: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0 } }
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, threads: 1, plean: 0.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -161,6 +164,9 @@ thread_local! {
     pub static HINT: std::cell::Cell<Option<Choice>> = const { std::cell::Cell::new(None) };
 }
 
+/// What one core keeps: the cards it has seen, and the tree below its worlds.
+pub struct Crew { st: Store, nodes: Vec<Node>, sims: u64, r: Xoshiro }
+
 pub struct Search<'a> {
     pub net: &'a Net,
     pub st: &'a mut Store,
@@ -172,6 +178,8 @@ pub struct Search<'a> {
     /// How people play: a policy trained on human games, with its own cache. It gives two general types of opponent,
     /// neither fitted to anyone in particular: one that plays like people, and an engine that expects us to.
     pub people: Option<(&'a Net, &'a mut Store)>,
+    /// The other cores' own (kept from turn to turn, as `st` is); filled as needed when `threads` is above one.
+    pub crew: Option<&'a mut Vec<Crew>>,
 }
 
 pub struct Found {
@@ -192,7 +200,7 @@ pub struct Found {
 }
 
 impl<'a> Search<'a> {
-    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None } }
+    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, crew: None } }
 
     fn leaf(&mut self, b: &Battle) -> f32 {
         if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
@@ -297,6 +305,33 @@ impl<'a> Search<'a> {
         d
     }
 
+    /// One growth step below a root cell; how deep it went.
+    fn root_step(&mut self, nd: &mut Node) -> usize {
+        let (i, j) = { let (m, p) = (nd.g.mix.clone(), nd.prior.clone()); self.pick(&m, &p) };
+        let q = i * nd.g.n[1] + j; let c = [nd.a[0][i], nd.a[1][j]]; let b = nd.b;
+        let mut cell = std::mem::take(&mut nd.cells[q]); let mut vis = nd.visits[q];
+        let (x, d) = self.grow_cell(&b, c, &mut cell, &mut vis, 0);
+        nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = x;
+        d
+    }
+    /// The same work on every core at once: `f` with that core's own search and its share of the worlds.
+    fn all_cores<R: Send>(net: &Net, p: &Params, crew: &mut [Crew], w: &mut [(f32, Node)], f: impl Fn(&mut Search, &mut [(f32, &mut Node)]) -> R + Sync) -> Vec<R> {
+        let t = crew.len();
+        let mut share: Vec<Vec<(f32, &mut Node)>> = (0..t).map(|_| vec![]).collect();
+        for (i, x) in w.iter_mut().enumerate() { share[i % t].push((x.0, &mut x.1)) }
+        let f = &f;
+        std::thread::scope(|s| {
+            let h: Vec<_> = crew.iter_mut().zip(share).map(|(c, mut l)| s.spawn(move || {
+                let mut z = Search::new(net, &mut c.st, p.clone(), 0);
+                z.r = c.r.clone(); z.nodes = std::mem::take(&mut c.nodes);
+                let o = f(&mut z, &mut l);
+                c.nodes = std::mem::take(&mut z.nodes); c.r = z.r.clone(); c.sims += z.sims;
+                o
+            })).collect();
+            h.into_iter().map(|x| x.join().unwrap()).collect()
+        })
+    }
+
     /// Searches for `me` over weighted worlds (its own side alike in all). `allowed`: which of our choices may be played.
     pub fn run(&mut self, worlds: &[(f32, Battle)], me: usize, allowed: Option<&dyn Fn(&Choice) -> bool>) -> Found {
         let t0 = Instant::now();
@@ -331,34 +366,70 @@ impl<'a> Search<'a> {
         let (mine, pm) = self.cut(mine, pm, self.p.mine);
         let mut ours: Vec<f32> = mine.iter().map(|c| ours[all.iter().position(|x| x == c).unwrap()]).collect(); if known { norm(&mut ours) }
         let mut w: Vec<(f32, Node)> = vec![];
-        for (z, (p, b)) in worlds.iter().enumerate() {
-            let (o, po) = std::mem::take(&mut opp[z]);
-            let (a, pr) = if me == 0 { ([mine.clone(), o], [pm.clone(), po]) } else { ([o, mine.clone()], [po, pm.clone()]) };
-            let n = self.fill(*b, a, pr, self.p.base);
-            w.push((p / tot, n));
-        }
+        let menus: Vec<([Vec<Choice>; 2], [Vec<f32>; 2])> = opp.into_iter().map(|(o, po)| if me == 0 { ([mine.clone(), o], [pm.clone(), po]) } else { ([o, mine.clone()], [po, pm.clone()]) }).collect();
         let n = mine.len();
+        // several cores, unless the turn is the kind that is counted in steps, or there is nothing to choose
+        let mut crew = if self.p.threads > 1 && self.p.steps == 0 && n > 1 && self.judge.is_none() { self.crew.take() } else { None };
+        let copies = crew.as_ref().map_or(1, |_| self.p.threads.div_ceil(worlds.len()));
+        if let Some(crew) = crew.as_mut() {
+            crew.truncate(self.p.threads);
+            while crew.len() < self.p.threads { crew.push(Crew { st: Store::new(), nodes: vec![], sims: 0, r: Xoshiro::new(0) }) }
+            for c in crew.iter_mut() { if c.st.full() { c.st = Store::new() } c.nodes.clear(); c.sims = 0; c.r = Xoshiro::new(self.r.next_u64()) }
+            let total = worlds.len() * copies; let next = std::sync::atomic::AtomicUsize::new(0); let (net, p, menus, next) = (self.net, &self.p, &menus, &next);
+            let mut got: Vec<(usize, Node)> = std::thread::scope(|s| {
+                let h: Vec<_> = crew.iter_mut().map(|c| s.spawn(move || {
+                    let mut l = vec![]; let mut z = Search::new(net, &mut c.st, p.clone(), 0); z.r = c.r.clone();
+                    loop { let i = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed); if i >= total { break; } let q = i % worlds.len(); let (a, pr) = menus[q].clone(); l.push((i, z.fill(worlds[q].1, a, pr, p.base))) }
+                    c.sims = z.sims; c.r = z.r.clone(); l
+                })).collect();
+                h.into_iter().flat_map(|x| x.join().unwrap()).collect()
+            });
+            got.sort_by_key(|x| x.0);
+            w.extend(got.into_iter().map(|(i, nd)| (worlds[i % worlds.len()].0 / tot, nd)));
+        } else {
+            for ((p, b), (a, pr)) in worlds.iter().zip(menus) { let n = self.fill(*b, a, pr, self.p.base); w.push((p / tot, n)); }
+        }
+        let k = worlds.len();
+        // a world's trees side by side share their samples of each root cell, and play its one solution
+        let join = |w: &mut [(f32, Node)]| { if copies > 1 { for q in 0..k { for c in 0..w[q].1.cells.len() { let (mut t, mut m) = (0.0, 0usize); for z in 0..copies { let l = &w[q + z * k].1.cells[c]; t += l.iter().map(|x| x.v).sum::<f32>(); m += l.len() } w[q].1.g.m[c] = t / m as f32 } } } };
+        let share = |w: &mut [(f32, Node)]| { for q in k..w.len() { let mix = w[q % k].1.g.mix.clone(); w[q].1.g.mix = mix } };
+        join(&mut w);
         let mut reg: Vec<f32> = pm.iter().map(|p| p * 0.1).collect(); let mut mix = vec![1.0 / n as f32; n];
         let (temp, sway) = (self.p.temp, self.p.sway);
         // the engine type, as the values stand: near its best answer to a person in our place
         let engine = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { w.iter().zip(&strong).map(|((_, nd), s)| { let k = nd.g.n[1 - me]; let mut q: Vec<f32> = (0..k).map(|j| (0..n).map(|i| ours[i] * if me == 0 { 1.0 - nd.g.m[i * k + j] } else { nd.g.m[j * n + i] }).sum::<f32>() / temp + sway * s[j].max(1e-4).ln()).collect(); softmax(&mut q); q }).collect() };
         let blend = |w: &[(f32, Node)]| -> Vec<Vec<f32>> { if lean <= 0.0 { return vec![]; } let e = engine(w); (0..w.len()).map(|q| (0..e[q].len()).map(|j| (ty[0] * person[q][j] + ty[1] * e[q][j] + ty[2] * strong[q][j]) / lean).collect()).collect() };
-        let mut model = blend(&w);
-        let mut v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model);
+        let mut model = blend(&w[..k]);
+        let mut v = solve_worlds(&mut w[..k], me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model);
         let (mut steps, mut deep) = (0usize, 0usize);
+        share(&mut w);
         let alone = n == 1 && self.p.steps == 0;
+        if let Some(crew) = crew.as_mut() {
+            // a slice of growth on every core, then the root is solved again
+            while t0.elapsed() < self.p.time {
+                let end = Instant::now() + Duration::from_millis(12).min(self.p.time.saturating_sub(t0.elapsed()));
+                let l = Self::all_cores(self.net, &self.p, crew, &mut w, |z, l| {
+                    let ws: Vec<f32> = l.iter().map(|x| x.0).collect(); let (mut n, mut d) = (0, 0);
+                    if !l.is_empty() { loop { let q = draw(&ws, &mut z.r); d += z.root_step(l[q].1); n += 1; if Instant::now() >= end { break; } } }
+                    (n, d)
+                });
+                for (n, d) in l { steps += n; deep += d }
+                join(&mut w);
+                for r in reg.iter_mut() { *r *= 0.5 } for y in w[..k].iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.5 } }
+                model = blend(&w[..k]);
+                v = solve_worlds(&mut w[..k], me, &mut reg, &mut mix, self.p.iters[2] / 2, lean, &model);
+                share(&mut w);
+            }
+            self.sims += crew.iter().map(|c| c.sims).sum::<u64>();
+            for c in crew.iter_mut() { c.nodes.clear() }
+            w.truncate(k);
+        }
         let ws: Vec<f32> = w.iter().map(|x| x.0).collect();
-        while !alone && (self.p.steps == 0 || steps < self.p.steps) {
+        while crew.is_none() && !alone && (self.p.steps == 0 || steps < self.p.steps) {
             if steps % 4 == 0 && t0.elapsed() >= self.p.time { break; }
             steps += 1;
             let z = draw(&ws, &mut self.r);
-            let (i, j) = { let (m, p) = (w[z].1.g.mix.clone(), w[z].1.prior.clone()); self.pick(&m, &p) };
-            let nd = &mut w[z].1;
-            let q = i * nd.g.n[1] + j; let c = [nd.a[0][i], nd.a[1][j]]; let b = nd.b;
-            let mut cell = std::mem::take(&mut nd.cells[q]); let mut vis = nd.visits[q];
-            let (x, d) = self.grow_cell(&b, c, &mut cell, &mut vis, 0);
-            deep += d;
-            nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = x;
+            deep += self.root_step(&mut w[z].1);
             if steps % 16 == 0 {
                 for r in reg.iter_mut() { *r *= 0.5 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.5 } }
                 model = blend(&w);

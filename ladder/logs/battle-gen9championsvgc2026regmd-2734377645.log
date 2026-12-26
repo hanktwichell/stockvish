@@ -1,0 +1,224 @@
+|t:|1798230308
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1657
+|player|p2|Opponent|1|1668
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Camerupt, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798230315
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Dragapult|Dragapult, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Dragapult|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798230318
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Raichu|Fake Out|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798230320
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2a: Dragapult|Draco Meteor|p1b: Staraptor
+|-damage|p1b: Staraptor|51/189
+|-unboost|p2a: Dragapult|spa|2
+|-damage|p2a: Dragapult|90/100|[from] item: Life Orb
+|move|p2b: Raichu|Focus Blast|p1a: Raichu
+|-damage|p1a: Raichu|52/137
+|move|p1b: Staraptor|Close Combat|p2b: Raichu
+|-damage|p2b: Raichu|13/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798230323
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Dragapult|Draco Meteor|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Raichu|Focus Blast|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|
+|upkeep
+|turn|4
+|
+|t:|1798230326
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Ceruledge|Shadow Sneak||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p1a: Ceruledge
+|move|p2b: Raichu|Zap Cannon|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1798230327
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798230329
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Farigiraf|Psychic|p1a: Ceruledge
+|-damage|p1a: Ceruledge|95/150
+|-unboost|p1a: Ceruledge|spd|1
+|
+|upkeep
+|
+|t:|1798230329
+|switch|p2b: Dragapult|Dragapult, L50, F|90/100
+|turn|6
+|
+|t:|1798230331
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Dragapult|Will-O-Wisp|p1b: Ceruledge
+|-start|p1b: Ceruledge|ability: Flash Fire
+|move|p2a: Farigiraf|Thunderbolt|p1b: Ceruledge
+|-damage|p1b: Ceruledge|40/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|77/150|[from] item: Sitrus Berry
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|upkeep
+|
+|t:|1798230332
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|7
+|
+|t:|1798230333
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Kingambit|Iron Head|p2a: Farigiraf
+|-damage|p2a: Farigiraf|60/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|8
+|
+|t:|1798230337
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|147/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|turn|9
+|
+|t:|1798230339
+|switch|p1a: Raichu|Raichu, L50, F|52/137
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|77/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798230340
+|switch|p1a: Ceruledge|Ceruledge, L50, F|77/150
+|turn|10
+|
+|t:|1798230343
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Kingambit|Iron Head|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|58/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798230345
+|move|p1a: Ceruledge|Protect||[still]
+|-fail|p1a: Ceruledge
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|37/100
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|12
+|
+|t:|1798230346
+|move|p2b: Kingambit|Sucker Punch|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|15/100
+|
+|upkeep
+|turn|13
+|
+|t:|1798230348
+|move|p1b: Kingambit|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishMetagross

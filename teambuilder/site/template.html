@@ -115,7 +115,8 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
 .set ul{margin:6px 0 0;padding-left:18px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 28px;font-size:15px}
 .facts h5{margin:0 0 4px;font-size:14px;color:var(--muted);font-weight:500}
-.facts ol{margin:0;padding-left:20px}
+.facts ol,.facts ul{margin:0;padding-left:20px}
+.facts+.fine{margin:6px 0 0;font-size:14px;color:var(--muted)}
 .copy{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:var(--accent);color:var(--on-accent);border-radius:4px;cursor:pointer;margin-top:12px}
 pre{background:var(--panel);border:1px solid var(--line);padding:12px;font-size:13px;max-height:260px;overflow:auto;margin:8px 0 0}
 .grid-band{background:var(--panel)}
@@ -308,12 +309,16 @@ const T = D.teams, ours = T.filter(t => t.ours), top = T[0], bestOurs = ours[0];
 const L = D.ladder, best = L.rows[0];
 // a team that finished its trial and rates above the rotation's best takes the headline, next to the best other finished trial on its version
 const done = L.trials.filter(t => t.now && t.plan && t.w + t.l >= t.plan).sort((a, b) => b.now.rating - a.now.rating);
-const lead = done[0]?.now.rating > best.now.rating ? done[0] : null, rival = lead && done.find(t => t !== lead && t.version === lead.version);
+const lead = done[0]?.now.rating > best.now.rating ? done[0] : null, rival = lead && done.find(t => t !== lead && t.engine === lead.engine && t.version === lead.version);
+// finished trials that can't be told apart from the first: closer than the error of the difference
+const level = lead ? done.filter(t => lead.now.rating - t.now.rating < Math.hypot(lead.now.se, t.now.se)) : [];
+const plain = [...new Set(level.map(t => t.team.replace(/ with \S+’s spreads$/, '')))], list = a => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : a[0]);
 const rate = r => `${r.now.rating}\u00a0±\u00a0${r.now.se}`;
-$('title').textContent = `${(lead ?? best).team} is our best team on the ladder`.replace(/-/g, '-\u2060');
-$('lede').textContent = (lead ? `It won ${lead.w} of ${lead.w + lead.l} ladder games on Dragonite v${lead.version}, a performance rating of ${rate(lead)}. ` + (rival ? `${rival.team} played as many games on the same version and is at ${rate(rival)}.` : '')
+$('title').textContent = (plain.length > 1 ? `${list(plain)} are our best teams on the ladder` : `${plain[0] ?? best.team} is our best team on the ladder`).replace(/-/g, '-\u2060');
+$('lede').textContent = (level.length > 1 ? `They are too close to separate. ${level.map((t, i) => `${t.team} won ${t.w} of ${t.w + t.l} ladder games on ${t.engine} v${t.version}${i ? '' : ', a performance rating of'} ${i ? `(${rate(t)})` : rate(t)}`).join('. ')}.`
+	: lead ? `It won ${lead.w} of ${lead.w + lead.l} ladder games on ${lead.engine} v${lead.version}, a performance rating of ${rate(lead)}. ` + (rival ? `${rival.team} played as many games on the same version and is at ${rate(rival)}.` : '')
 	: `It won ${best.now.w} of ${best.now.w + best.now.l} ladder games in our rotation of the best teams, a performance rating of ${rate(best)}. ` + (L.rows[1].now ? `The next best, ${L.rows[1].team} played ${L.rows[1].pilot}, is at ${rate(L.rows[1])}.` : '')) +
-	` The ladder is mostly bots, though. For a tournament, take a team from the top of the second table.`;
+	` The ladder is mostly bots, though. For a tournament, our pick is ${D.people.pick}, marked in the second table.`.replace(/-(?=Hisui)/, '\u2011');
 $('figs').textContent = `Pokémon Champions, VGC Regulation M-D doubles. ${L.games.toLocaleString('en-US')} ladder games in the rotation and its qualifier up to ${date(L.updated.slice(0, 10))}, and ${D.games.toLocaleString('en-US')} simulated games.`;
 $('board-note').textContent = `${T.length} teams played the same ${D.gauntlet.length} real tournament lists in a doubles battle simulator, under ${D.pilots.length} AI pilot styles. ${top.name} wins most, at ${pct(top.wr)}%. Our simulators have been a weak guide to which of our teams does best on the ladder, so trust the table above first.`;
 $('pp').textContent = D.perPair;
@@ -348,6 +353,8 @@ const copyPaste = async (c, text) => {
 	try { await navigator.clipboard.writeText(text); c.textContent = 'Copied'; } catch { c.textContent = 'Copy failed: select the text below'; }
 	setTimeout(() => c.textContent = 'Copy Showdown paste', 2000);
 };
+// the opponents' Pokemon a team does worst and best against on the ladder
+const foesOf = r => { const f = r.foes; if (!f || !(f.weak.length + f.good.length)) return ''; const li = o => `<li>${esc(o.mon)}: ${o.w}–${o.l} (${o.pts > 0 ? '+' : '−'}${Math.abs(o.pts)})</li>`, col = (h, a) => a.length ? `<div><h5>${h}</h5><ul>${a.map(li).join('')}</ul></div>` : ''; return `<div class="facts">${col('Look out for', f.weak)}${col('Good against', f.good)}</div><p class="fine">Record against teams with that Pokémon, over ${f.games.toLocaleString('en-US')} ladder games on every engine version and pilot style since Dragonite v1.4. In brackets: points of win rate better or worse than our other teams do against it. Pokémon from the same common opponent often appear together.</p>`; };
 const nameOf = id => (T.find(x => x.id === id)?.name) ?? id;
 const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.round(v)}</td>`;
 {
@@ -358,7 +365,7 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 	$('try').innerHTML = L.trials.map((r, i) => `<li class="row ours">
 		<button aria-expanded="false" aria-controls="t-${i}" data-try="${i}">
 			<span class="rk"></span>
-			<span><span class="nm">${esc(r.team)}</span><span class="tag">${r.w + r.l ? `Dragonite v${r.version}${r.styles ? ', all six pilot styles' : ''}` : 'Waiting for its first game'}</span><span class="mons">${mons(r)}</span></span>
+			<span><span class="nm">${esc(r.team)}</span><span class="tag">${r.w + r.l ? `${r.engine} v${r.version}${r.styles ? ', all six pilot styles' : ''}` : 'Waiting for its first game'}</span><span class="mons">${mons(r)}</span></span>
 			<span class="bars">${r.now ? line(`${r.w}–${r.l}`, r.now, true).replace('bar was', 'bar') : ''}<small>${[
 				r.now ? '' : r.w + r.l ? `${r.w}–${r.l} so far, too few games for a rating.` : '',
 				r.ended ?? (r.plan && r.w + r.l ? (r.w + r.l >= r.plan ? 'Finished' : r.now ? `${r.w + r.l} of ${r.plan} games` : '') : ''),
@@ -367,10 +374,11 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 			<span class="avg">${r.now ? `${r.now.rating}<small>± ${r.now.se}</small>` : '–'}</span>
 		</button>
 		<div class="detail" id="t-${i}" hidden>${setCards(r)}
+			${foesOf(r)}
 			<button class="copy" data-trycopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`).join('');
-	$('try-note').textContent = `Teams that joined after the rotation below, on newer or other versions of our engine, so compare teams on the same version only. Ladder games up to ${new Date(L.trialsTo).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })} UTC.`;
+	$('try-note').textContent = `Teams that joined after the rotation below, on newer or other versions of our engine, so compare teams on the same version only. ${L.drift?.up > 20 ? `The whole ladder’s ratings have risen by about ${L.drift.up} points since December 24, judging by the results of bots that stayed the same; the ratings here have that rise taken out. ` : ''}Ladder games up to ${new Date(L.trialsTo).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })} UTC.`;
 	$('lad').innerHTML = L.rows.map((r, i) => { const x = r.now ?? r.before; return `<li class="row ours">
 		<button aria-expanded="false" aria-controls="l-${i}" data-lad="${i}">
 			<span class="rk">${i + 1}</span>
@@ -379,6 +387,7 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 			<span class="avg">${x.rating}<small>± ${x.se}</small></span>
 		</button>
 		<div class="detail" id="l-${i}" hidden>${setCards(r)}
+			${foesOf(r)}
 			${r.hardest.length ? `<div class="facts"><div><h5>Opponents it does worst against, with every pilot style (few games each)</h5><ol>${r.hardest.map(o => `<li>${esc(o.name)}: ${o.w}–${o.l}</li>`).join('')}</ol></div></div>` : ''}
 			<button class="copy" data-ladcopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
@@ -405,11 +414,11 @@ $('lad').addEventListener('click', async e => {
 });
 {
 	const P = D.people;
-	$('ppl-note').textContent = `How each team should do between two equally good players, worked out from ${P.matches.toLocaleString('en-US')} real matches at ${P.events} online Reg M-D tournaments. The teams marked “Built from matches” are new: they start from the best teams people brought and swap in up to two Pokémon that win more. Nobody has played them yet.`;
+	$('ppl-note').textContent = `How each team should do between two equally good players, worked out from ${P.matches.toLocaleString('en-US')} real matches at ${P.events} online Reg M-D tournaments. The teams marked “Built from matches” are new: they start from the best teams people brought and swap in up to two Pokémon that win more. Nobody has played them yet. Our tournament pick is the best of the teams we have played ourselves. Its stat points come from our Tyranitar engine: in the simulator they won 5.5 ± 1.7 points more than the ones we used before, against 94 recent top-8 teams. The expected rate here doesn’t count stat points.`;
 	$('ppl').innerHTML = P.rows.map((r, i) => `<li class="row${r.built ? ' ours' : ''}">
 		<button aria-expanded="false" aria-controls="p-${i}" data-ppl="${i}">
 			<span class="rk">${i + 1}</span>
-			<span><span class="nm">${esc(r.name)}</span>${r.built ? '<span class="tag">Built from matches</span>' : ''}<span class="mons">${mons(r)}</span></span>
+			<span><span class="nm">${esc(r.name)}</span>${r.built ? '<span class="tag">Built from matches</span>' : r.pick ? '<span class="tag">Our tournament pick</span>' : ''}<span class="mons">${mons(r)}</span></span>
 			<span class="bars">${bar('Expected', { wr: r.wr, ci: [r.wr - r.se, r.wr + r.se] })}</span>
 			<span class="avg">${pct(r.wr)}<small>± ${pct(r.se)}</small></span>
 		</button>

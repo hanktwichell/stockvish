@@ -7,7 +7,7 @@
 set -euo pipefail
 S=/tmp/claude-0/s/101101452924/scratchpad/ladder
 BOT=${1:?usage: run-ladder.sh stockvish|stockvishy [GAMES]}
-case "$BOT" in stockvish) CRED=$S/credentials.env ;; stockvishy) CRED=$S/credentials-stockvishy.env ;; stockvishtyranitar) CRED=$S/credentials-stockvishtyranitar.env ;; stockvishdragonite) CRED=$S/credentials-stockvishdragonite.env ;; stockvishsalamence) CRED=$S/credentials-stockvishsalamence.env ;; stockvishbot) CRED=$S/credentials-stockvishbot.env ;; *) echo "unknown bot $BOT"; exit 2 ;; esac
+case "$BOT" in stockvish) CRED=$S/credentials.env ;; stockvishy) CRED=$S/credentials-stockvishy.env ;; stockvishtyranitar) CRED=$S/credentials-stockvishtyranitar.env ;; stockvishdragonite) CRED=$S/credentials-stockvishdragonite.env ;; stockvishsalamence) CRED=$S/credentials-stockvishsalamence.env ;; stockvishmetagross) CRED=$S/credentials-stockvishmetagross.env ;; stockvishbot) CRED=$S/credentials-stockvishbot.env ;; *) echo "unknown bot $BOT"; exit 2 ;; esac
 VERSION=${VERSION:-1.1}
 # each version plays a frozen engine: $S/vVERSION/engine (a git worktree at the version's commit, with its release binary)
 # VERSION=pilots: the pilot campaign (the teambuilder's six play styles × our 11 teams); the client is 1.1's, the engine is not used
@@ -25,14 +25,13 @@ VERSION=${VERSION:-1.1}
   const fs = require("fs"), f = "ladder/versions.json", d = JSON.parse(fs.readFileSync(f, "utf8"));
   const v = d.versions.find(x => x.version === process.argv[1]); if (!v) { console.error("no version " + process.argv[1]); process.exit(2); }
   v.start ||= new Date().toISOString().slice(0, 19) + "Z"; v.engine ||= process.argv[3];
-  if (!/^Stockvish(Tyranitar|Salamence)$/.test(process.argv[2]) && !/salamence/.test(process.env.COMBOS_FILE || "") && !v.accounts.includes(process.argv[2])) v.accounts.push(process.argv[2]);
+  if (!/^Stockvish(Tyranitar|Salamence|Metagross)$/.test(process.argv[2]) && !/salamence|metagross/.test(process.env.COMBOS_FILE || "") && !v.accounts.includes(process.argv[2])) v.accounts.push(process.argv[2]);
   if (v.notes === "Not started yet.") v.notes = "";
   fs.writeFileSync(f, JSON.stringify(d, null, 1) + "\n");' "$VERSION" "$SHOWDOWN_USER" "$([ "$VERSION" = pilots ] && git -C $S/vpilots log -1 --format=%h || git log -1 --format=%h -- engine)" )
 mkdir -p $S/games
 publish() { ( cd /home/user/vgc-engine && flock -n 9 || exit 0
     node ladder/record.js $S/games >/dev/null 2>&1 || true
-    git add ladder && git commit -q -m "Ladder: results update" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_012Cc21WUrJ4VMAR48UmsLGY" 2>/dev/null \
-      && git push -q origin HEAD:claude/gifted-goldberg-pftqj9 && git push -q origin HEAD:main || true ) 9>$S/publish.lock; }
+    git add ladder && git commit -q -m "Ladder: results update" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_012Cc21WUrJ4VMAR48UmsLGY" 2>/dev/null; bash $S/sync-main.sh >/dev/null || true ) 9>$S/publish.lock; }
 ( while sleep 600; do publish; done ) &
 PUB=$!
 # ROTATE=1: deal one of our 11 teams per game (teams/showdown-teams.txt); otherwise team S

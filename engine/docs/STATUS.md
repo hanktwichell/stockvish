@@ -47,16 +47,20 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
-## 1.9-candidate (Dec 24; not a version yet)
+## Dragonite v1.9 (finished Dec 26; on the ladder when the owner says so)
 
-- v1.8 plus the Revival Blessing fix. The new opponent model with 8 guesses at hidden sets was meant to be its main gain; on 5,232 fresh ladder turns it was worth -0.07 ±0.26 points a move, so it was
-  dropped by the rule set beforehand. v1.8 stays the version to play.
+- Level with v1.8 in games between the two (**50.9% ±2.3** of 1,200, closed sheets), though its test build searched 27% less in the same time: nothing broke. Six illegal choices, all v1.8's.
+- What it repairs is what it knows of people, which such a match doesn't test: items an opponent only got from our Trick are no longer remembered as theirs; what a game says of an opponent's stat points
+  is kept for the next (who moves first on turns 1 and 2 called right 92% instead of 79%); a switch in the middle of a turn no longer ends the turn in the search; several counters now reach the engine.
+- One memory filled by all our bots' games: +1.0 (+0.3 to +1.6) points at team preview on 808 real previews. Spec: v1.8's with `mw=0.9/8@0.8:by=dragonite` and `mem=` the shared file. Build it, and add the other bots'
+  new games every half hour, with `node harness/opp_memory.js build MEMORY.json GAMES_DIR --teams=TEAMS_DIR` (14 minutes for 17,700 games the first time, 15 seconds when nothing is new; 19 MB).
+  Versions before v1.9 must not write to that file.
 
-## Dragonite's own spreads (Dec 24; not on the ladder yet, the owner decides)
+## Dragonite's own spreads (Dec 24; on the ladder since Dec 25)
 
 - `data/teams_dragonite_spreads.txt`: ten teams whose stat points and natures the engine tuned itself. Against fast players, with the real search, the tuned version won 2.6 to 7.8
   points more by team (combined estimate, each ±2.3 to ±3.6); against an opponent that searches as deeply as we do, +4.4 ± 1.6 over the ten, all ten up. The other eight
-  teams keep their original spreads. No games yet against people.
+  teams keep their original spreads. On the ladder, v1.8 with Team S, 250 games each: tuned 164-86 (performance 2044 ±47), original 154-96 (1926 ±45).
   Tool: `src/bin/spreadtune.rs`; numbers by team: docs/ENGINE.md, Dec 24.
 
 ## Dragonite v1.8 (finished Dec 24; for the best-of-three ladder, where team sheets are open)

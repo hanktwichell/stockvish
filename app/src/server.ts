@@ -11,12 +11,16 @@ import { fileURLToPath } from 'node:url';
 import { exec } from 'node:child_process';
 import { handleApi, listVgcFormats, loadUsage, provideRust } from './api.ts';
 import { workerOps, RustHost } from './engine/rust-host.ts';
+import { salamenceWorker } from './engine/salamence-worker.ts';
+import { spreadsWorker } from './engine/spreads-worker.ts';
 import { getPool } from './engine/pool.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WEB = path.join(ROOT, 'web');
-/** The Engine project's own build if there is one, else the copy the web app ships. */
+/** The Engine project's own build if there is one, else the copy the web app ships. The desktop app gives its own (native) engine in VGC_ENGINE_DIST. */
 const ENGINE_DIST = process.env.VGC_ENGINE_DIST || [path.join(ROOT, '..', 'engine', 'web', 'dist'), path.join(ROOT, 'site', 'engine')].find(d => existsSync(path.join(d, 'worker.js'))) || path.join(ROOT, 'site', 'engine');
+/** Stockvish Salamence (scripts/build-salamence.ts), in the Engine's worker: not with another program's engine, which may be faster than this one is as WebAssembly. */
+const SALAMENCE = path.join(WEB, 'salamence.wasm'), hasSalamence = () => !process.env.VGC_ENGINE_DIST && existsSync(SALAMENCE);
 const PORT = Number(process.env.PORT || 3000);
 /** 127.0.0.1 by default (this computer only). HOST=0.0.0.0 lets a phone on the same Wi-Fi use it. */
 const HOST = process.env.HOST || '127.0.0.1';
@@ -63,13 +67,19 @@ const server = http.createServer(async (req, res) => {
       // Not built: the page's probe (features.json) gets 204 ("nothing here"), which a browser doesn't log as an error.
       if (name === 'features.json') {
         if (!built) { res.writeHead(204); return res.end(); }
-        return send(res, 200, { ops: workerOps(await readFile(path.join(ENGINE_DIST, 'worker.js'), 'utf8')) });
+        return send(res, 200, { ops: workerOps(await readFile(path.join(ENGINE_DIST, 'worker.js'), 'utf8')), salamence: hasSalamence() });
       }
       if (!built || !['worker.js', 'vgc.wasm'].includes(name)) { res.writeHead(404); return res.end(); }
       const file = path.join(ENGINE_DIST, name);
       const data = await readFile(file);
       res.writeHead(200, { 'content-type': MIME[path.extname(file)] || 'application/octet-stream' });
-      return res.end(data);
+      return res.end(name === 'worker.js' ? spreadsWorker(data.toString('utf8')) : data);
+    }
+    if (url.pathname.startsWith('/salamence/')) {
+      const name = url.pathname.slice('/salamence/'.length), script = path.join(ENGINE_DIST, 'worker.js');
+      if (!hasSalamence() || !existsSync(script) || !['worker.js', 'vgc.wasm'].includes(name)) { res.writeHead(404); return res.end(); }
+      res.writeHead(200, { 'content-type': MIME[path.extname(name)] });
+      return res.end(name === 'worker.js' ? spreadsWorker(salamenceWorker(await readFile(script, 'utf8'))) : await readFile(SALAMENCE));
     }
     const rel = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
     const file = path.join(WEB, path.normalize(rel));

@@ -11,7 +11,8 @@ for (const [f, g, i] of all) {
   const pil = String(g.player || '').startsWith('pilot:');
   const t = new Date(g.end || g.start || fs.statSync(path.join(dir, f)).mtime).toISOString();
   const ty = /tyranitar-v([\d.]+)\//.exec(String(g.player || ''));
-  const v = ty ? 'tyranitar-' + (ty[1] === '0.1' ? '1.2' : ty[1]) : pil ? 'pilots' : /reply_v17\b/.test(String(g.player || '')) ? '1.7' : /vnet_v16\b/.test(String(g.player || '')) ? '1.6' : /vnet_v(131|14)\b.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.5' : /vnet_v(131|14)\b/.test(String(g.player || '')) ? '1.4' : /vnet_v13/.test(String(g.player || '')) ? '1.3' : (V13 && t >= V13 ? '1.3' : t >= V12 ? '1.2' : null);
+  const sal = /\/((?:salamence|metagross)-)v([\d.]+)\//.exec(String(g.player || ''));
+  const v = sal ? sal[1] + sal[2] : ty ? 'tyranitar-' + (ty[1] === '0.1' ? '1.2' : ty[1]) : /\/v1\.9\/engine\//.test(String(g.player || '')) ? '1.9' : /\/v1\.8\/engine\//.test(String(g.player || '')) ? '1.8' : pil ? 'pilots' : /reply_v17\b/.test(String(g.player || '')) ? '1.7' : /vnet_v16\b/.test(String(g.player || '')) ? '1.6' : /vnet_v(131|14)\b.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.5' : /vnet_v(131|14)\b/.test(String(g.player || '')) ? '1.4' : /vnet_v13/.test(String(g.player || '')) ? '1.3' : (V13 && t >= V13 ? '1.3' : t >= V12 ? '1.2' : null);
   if (!v) continue;
   const r = L.of(i); if (!r.sure && /^1\.[45]$/.test(v)) continue;
   const k = `${v}|${g.arm}|${full.get(r.team) || g.teamName}`; n.set(k, (n.get(k) || 0) + 1); if (g.result === 'loss') lo.set(k, (lo.get(k) || 0) + 1);

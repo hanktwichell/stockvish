@@ -1,0 +1,132 @@
+|t:|1798217457
+|gametype|doubles
+|player|p1|Stockvishy|266|1903
+|player|p2|Opponent|1|1883
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798217465
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|197/197
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798217468
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Pelipper
+|-supereffective|p1b: Pelipper|2
+|-enditem|p1b: Pelipper|Focus Sash
+|-damage|p1b: Pelipper|1/166
+|-status|p1b: Pelipper|par
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p1b: Pelipper|Weather Ball|p2a: Raichu
+|-damage|p2a: Raichu|31/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798217469
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|2
+|
+|t:|1798217472
+|move|p2a: Raichu|Focus Blast|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|37/197
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Heatran|Heat Wave|p1a: Archaludon|[spread] p1a,p1b
+|-resisted|p1b: Pelipper|1
+|-damage|p1a: Archaludon|0 fnt
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1a: Archaludon
+|faint|p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798217474
+|switch|p1a: Golisopod|Golisopod, L50, M|182/182
+|switch|p1b: Garchomp|Garchomp, L50, F|185/185
+|turn|3
+|
+|t:|1798217477
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798217477
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798217480
+|move|p1a: Golisopod|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p1b: Garchomp|Rock Slide|p2b: Heatran|[spread] p2a,p2b
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Heatran|77/100
+|faint|p2a: Basculegion
+|move|p2b: Heatran|Heat Wave|p1a: Golisopod|[spread] p1a
+|-miss|p2b: Heatran|p1b: Garchomp
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|50/182
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798217482
+|move|p1a: Golisopod|Sucker Punch|p2b: Heatran
+|-crit|p2b: Heatran
+|-damage|p2b: Heatran|23/100
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|win|Stockvishy
