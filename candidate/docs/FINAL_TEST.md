@@ -15,7 +15,7 @@ It runs **once**, on one frozen commit with one settings line for every part. No
 | Metagross v0.2 | `7c52c5f27a45ffd695d1154cf33d42232298de5c` | `candidate/match/base.sh` |
 
 - **Which versions are "the latest"**: the newest release of each engine on `main` on the day this file is accepted. A later release does not replace it (**owner's choice**; Salamence v1.4 is in its final match today).
-- Nothing is trained or tuned against these versions. Said plainly: older versions share their networks (Salamence v1.1 to v1.3 one file, Dragonite v1.8 and v1.9 all four), so developing against older versions is weaker protection than it sounds.
+- Nothing is trained or tuned against these versions. Said plainly: older versions share their networks (Salamence v1.1 to v1.3 one file, Dragonite v1.8 and v1.9 all four), so developing against older versions is weaker protection than it sounds. If the candidate is built from Salamence v1.3 (or Metagross v0.2), it also descends from an engine it is tested against; a win there says it improved on its parent, not that it was never tuned to it.
 - **Showdown** `6b6a5c7b17d1d401c508083951078cb94c6a60ee`. **Seeds** `final-1-<match>-<shard>`.
 - **Teams**: a new list from events dated after the last of the five commits was frozen, so that no engine can have seen it: one team for each six not already known, made by one script that reads every store of teams in the repository, at least 100 teams, its sha256 committed before the first game.
   - `metagross/teams/final.txt` (sha256 `c0e25c40d50130577e882184e30e9a773808dc6c742f7490b03f6382b603c174`) is **not** untouched, as I first wrote. Of its 125 sixes, two have been met by Dragonite, 19 were listed at events before Dec 23, and ten were in public replays of Dec 23 that a network may have learned from. It is the fallback, without those 20 (105 teams).
@@ -29,19 +29,19 @@ Eight matches, four engines with closed and open sheets, 1,000 pairs (2,000 game
 - **Pass**: lower end above 50% in all eight. **Fail**: any upper end below 50%. Goal: 60% as the estimate.
 - 2,000 games give ±2.0 to 2.1 points. Passing all eight nine times in ten needs a true 54.2 to 54.5% against every one. At a true 53% it passes about one time in five, at 52% almost never.
 
-## 2. Hard to exploit (about 95 machine-hours)
+## 2. Hard to exploit (about 110 machine-hours)
 The candidate plays at its shipped 2 s a move; an exploiter may use 10 s on one core.
 - **E1, the copy**: holds the exact candidate, everything but its dice. The better of two, chosen on development teams, plays 1,000 pairs, open sheets, in the simulator:
   (a) asks its copy 6 times a turn and at preview, and answers that (`metagross/exploit`, at most 30 settings tried);
   (b) a network trained by results against the frozen candidate for 24 hours of a 4-core machine (at 100 search steps; at full time a day gives too few games to learn from).
-- **E2, the student**: no copy. It meets the candidate 200 games in a row, both keep their memories, and it may spend 60 s of one core after each game refitting its model of the candidate and choosing among eight ways of playing. Twenty runs, ten with closed sheets. Games 101 to 200 count (2,000 games).
-- For each: **pass** if the upper end is at most 55%, **fail** if the lower end is above 55%, else **not shown**. A true 52.5% passes about two times in three.
-- An exploiter counts only if it first scores 55% or more against Metagross v0.2, which always plays its likeliest move. (E1a has: 57.5% ± 1.9.)
+- **E2, the student**: no copy. It meets the candidate 200 games in a row, both keep their memories, and it may spend 60 s of one core after each game refitting its model of the candidate and choosing among eight ways of playing. Thirty runs, half with closed sheets. Games 101 to 200 count. The games of a run are linked, so the interval comes from the 30 run scores, not from 3,000 games.
+- For each: **pass** if the upper end is at most 55%, **fail** if the lower end is above 55%, else **not shown**. A true 52.5% passes about two times in three for E1, and one time in two to four in five for E2, depending on how much the runs differ.
+- An exploiter counts only if it first scores 55% or more against Metagross v0.2, which always plays its likeliest move. (E1a has: 57.5% ± 1.9, in the simulator.) If E1b or E2 cannot reach that, its line reads **not shown**, never pass, and so does bar 2.
 
 ## 3. Adapts (about 15 machine-hours)
 The candidate against its own twin, the same commit with memory and adaptation off, against the same opponents, teams and seeds. The difference counts.
 - **Returning opponents**: six older engines and human-like players, each met 200 times with the same six teams, 1,200 games a side. **Habits**: eight players with one fixed habit each, listed before the freeze, 100 games each, 800 a side. **Pass**: lower end above 0 in both. A true gain of 5 to 6 points is seen four times in five; 3 points usually is not.
-- **Strangers**: every memory wiped before every game, 12,000 games a side in the simulator at 100 steps. **Pass**: lower end above -2 points. A twin that loses nothing then passes nine times in ten; with 2,000 games it would pass one time in three (**owner's choice** of size and margin).
+- **Strangers**: every memory wiped before every game, 12,000 games a side in the simulator at 100 steps. **Pass**: lower end above -2 points. A twin that loses nothing then passes nine times in ten; with 2,000 games it would pass one time in three. This is the one decision taken in the simulator (**owner's choice**: his brief wants decisions from Showdown at full time). It counts only if the shipped memory and adaptation code runs there unchanged, shown by feeding 100 finished Showdown games through both and getting the same memory and the same moves. If that fails, it is played on Showdown: 3,000 games a side, margin -4, about 25 more hours.
 
 ## 4. Plays normal (about 15 machine-hours)
 The panel of `metagross/panel2` on Showdown (human-like, rule-based, older versions): 3,000 games for the candidate and the same 3,000 for the best engine of the four, named at the freeze. **Pass**: lower end of the difference above -3 points. (**Owner's choice**: "at least as good" taken word for word fails an exactly equal candidate half the time, however many games are played.)
@@ -54,7 +54,7 @@ The candidate and our best engine with the same team on two bot accounts over th
 Over every game above, on the candidate's side: no illegal choice, fallback, timeout or crash. A choice refused for something no player could see (a hidden trapping ability) is listed, not counted. Every move answered in 1 to 3 s and every preview under 8 s at the engine; the worst times are listed.
 
 ## Hours and order
-About **185 machine-hours before the ladder**: 8 days on one 4-core machine, 2 to 3 on four (extra sessions need the owner's yes). Order: a clean run of 100 games; the four closest matches of part 1; the rest; the exploiters last. A failed attempt uses up its team list: a second try needs new events, and says that it is the second.
+About **200 machine-hours before the ladder**: 8 to 9 days on one 4-core machine, 2 to 3 on four (extra sessions need the owner's yes). Order: a clean run of 100 games; the four closest matches of part 1; the rest; the exploiters last. A failed attempt uses up its team list: a second try needs new events, and says that it is the second.
 
 ## Against strong humans (needs the owner's yes)
 Ten invited players with a proven record (top cut at a regional or better, or the ladder's top 100) who know they face a bot, ten best-of-three sets each with open sheets, on two different days, after studying 20 of its games. In half the sets the player picks both teams. 100 sets give about ±10 points: a true 60% is shown only half the time, a true 65% nearly nine times in ten. It is reported by player and by day, not as a pass line.
