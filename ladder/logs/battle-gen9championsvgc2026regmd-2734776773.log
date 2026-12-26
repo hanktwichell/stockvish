@@ -1,0 +1,105 @@
+|t:|1798312528
+|gametype|doubles
+|player|p1|Opponent|102|1722
+|player|p2|Stockvishy|266|1773
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798312536
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798312546
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|16/100
+|move|p1b: Tatsugiri|Muddy Water|p2a: Kingambit|[spread] p2a
+|-miss|p1b: Tatsugiri|p2b: Dragonite
+|-damage|p2a: Kingambit|104/207
+|-unboost|p2a: Kingambit|accuracy|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p2a: Kingambit|Iron Head|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-crit|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|upkeep
+|
+|t:|1798312547
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|2
+|
+|t:|1798312553
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Tatsugiri|Muddy Water|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Kingambit|5/207
+|-damage|p2b: Dragonite|148/168
+|-unboost|p2b: Dragonite|accuracy|1
+|
+|upkeep
+|
+|t:|1798312554
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|3
+|
+|t:|1798312558
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Torkoal
+|-damage|p1a: Torkoal|33/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798312560
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Tatsugiri|Protect||[still]
+|-fail|p1b: Tatsugiri
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|win|Stockvishy
