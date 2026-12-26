@@ -566,3 +566,12 @@ Salamence's own log says a one-second search gives away 0.29 ± 0.15 points of w
 - **What it decides:** a game has about eight such turns. At **0.3 points a turn or less** in both halves a better search can't be worth more than 2 points a game, and the idea is closed. At **0.5 or more** in either half it becomes a candidate for lever 3, should the teachers fail. Between: only if a change already written gets back half of it.
 - **The change to try** (`cheap=K`, in the lab's copy of the search): a cell of the game is worth the mean of a few grown samples of the turn's dice. Growing one costs about 36 looks of the network, looking at one more throw costs a single one. So: many throws looked at once, plus what growing changed on the few that were grown. Same answer in the long run, less noise in a second. With `cheap=0` the search plays move for move as before (6 pairs of games identical).
 - I expect 0.3 to 0.5 points a turn, and `cheap` to get back a quarter.
+
+### Lever 3's check: three conditions added at the manager's word, before any number was looked at (written 22:33 UTC)
+The run goes on untouched; so far I have only counted its lines. The manager keeps the rule (a quarter less squared error than r8 with the 97.5% interval clear of zero, and at least twice what `J0.5` gains) and adds:
+1. **Metagross's search plays half of the games that make the truth, and a network may be right about its own engine's games.** So every error is also given against Salamence's games alone and Metagross's alone (`lab/truth.py`; the raw file has always kept them apart). To go on, the *same* average must also have less error than r8 on Salamence's games alone, 95% interval clear of zero, because the pupil will play in Salamence's search.
+2. **"r8's error is under 4 points" closes better judges only if the upper end of its 95% interval is under 4.**
+3. The raw score decides matches; the score without luck is printed beside it.
+
+Averaging has failed **four** times on record, not three: Dragonite's two networks scored 48.8 ± 4.9 (`engine/docs/ENGINE.md` line 1669). Report and sources are corrected.
+If the check passes I still owe, before any match: an honest comparison with Salamence's own wider network `a128` as the teacher, and what becomes of lever 3 if v1.5 passes its test and is the new base. If it doesn't pass, lever 3 as an idea is closed without a match and the next one is taken.

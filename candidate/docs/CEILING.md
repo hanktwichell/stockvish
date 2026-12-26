@@ -45,7 +45,7 @@ All six together: far below 1 in 1,000.
 
 | | Could gain | Cost | First cheap test | Keep or drop |
 |---|---|---|---|---|
-| **1. One network taught by several.** Averaging networks of *one* family gained nothing, three times. Salamence's and Metagross's learned apart: if they err in different places, their average judges better, and one network can learn it at no cost in thinking time | 0 to 3 points, closed and open, against everyone; 1 in 10 | about 15 hours | no games: is the average nearer to how strong games end? | dropped if it isn't clearly nearer; then 1,800 games or more at 1 second a move, lower end above 50 |
+| **1. One network taught by several.** Averaging networks of *one* family gained nothing, four times. Salamence's and Metagross's learned apart: if they err in different places, their average judges better, and one network can learn it at no cost in thinking time | 0 to 3 points, closed and open, against everyone; 1 in 10 | about 15 hours | no games: is the average nearer to how strong games end? | dropped if it isn't clearly nearer; then 1,800 games or more at 1 second a move, lower end above 50 |
 | **2. Ten strong players, ten sets each.** *Needs your yes* | no strength, but the only way to learn how good we are against people | a few hours, and people's time | three players first | none: it is a measurement |
 | **3. Teams and spreads with Salamence playing** (the Teams project's work) | tuned spreads gave +3.5 to +4.4 with Dragonite playing; the last retuning only +0.5 ± 0.9. Helps the ladder, not bars 1 to 5 | 20 to 40 hours | one tuned team against its original, 4,000 fast games | kept if the lower end is above 0 on fresh opponents |
 
