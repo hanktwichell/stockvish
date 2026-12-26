@@ -1,0 +1,290 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734823359",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T21:52:33.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734823359",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team A-Volcarona (run6 built-04)",
+  "ratingBefore": 1612,
+  "ratingAfter": 1622,
+  "preview": [
+   "Volcarona",
+   "Farigiraf",
+   "Kingambit",
+   "Basculegion",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Dragonite",
+   "Sneasler",
+   "Basculegion"
+  ],
+  "leads": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Heat Wave",
+     "Tailwind",
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Slide"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Liquidation",
+     "Last Respects",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1422,
+  "preview": [
+   "Whimsicott",
+   "Regidrago",
+   "Indeedee-F",
+   "Sneasler",
+   "Charizard",
+   "Metagross"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Charizard",
+   "Sneasler",
+   "Regidrago"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Charizard"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Psychic",
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Protect",
+     "Weather Ball"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Rock Tomb"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5624",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.716",
+    "oppbring {\"mons\":[{\"name\":\"Whimsicott\",\"lead\":0.431,\"bring\":0.752},{\"name\":\"Regidrago\",\"lead\":0.309,\"bring\":0.787},{\"name\":\"Indeedee-F\",\"lead\":0.311,\"bring\":0.718},{\"name\":\"Sneasler\",\"lead\":0.357,\"bring\":0.730},{\"name\":\"Charizard\",\"lead\":0.285,\"bring\":0.497},{\"name\":\"Metagross\",\"lead\":0.307,\"bring\":0.516}],\"leads\":[{\"lead\":[\"Whimsicott\",\"Metagross\"],\"p\":0.115},{\"lead\":[\"Sneasler\",\"Metagross\"],\"p\":0.105},{\"lead\":[\"Whimsicott\",\"Charizard\"],\"p\":0.099},{\"lead\":[\"Whimsicott\",\"Regidrago\"],\"p\":0.090},{\"lead\":[\"Indeedee-F\",\"Sneasler\"],\"p\":0.073}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5624",
+     "p": 0.499
+    },
+    {
+     "choice": "team 5634",
+     "p": 0.497
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 mega, move 3",
+   "engine": true,
+   "info": [
+    "sims 52481 rows 54 cols 54 dets 4 value 0.829 time 2017 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 mega, move 3",
+     "p": 0.543
+    },
+    {
+     "choice": "move 1 1 mega, move 4",
+     "p": 0.455
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 145864 rows 2 cols 1 dets 4 value 0.661 time 2000 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 108179 rows 41 cols 54 dets 4 value 0.723 time 2039 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 2 1",
+     "p": 0.617
+    },
+    {
+     "choice": "move 3, move 3 2",
+     "p": 0.257
+    },
+    {
+     "choice": "move 3, move 2 2",
+     "p": 0.126
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.977",
+    "sims 133677 rows 39 cols 41 dets 4 value 0.769 time 2006 human 0.879"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.7
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.198
+    },
+    {
+     "choice": "move 2, move 3 1",
+     "p": 0.102
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.982",
+    "sims 106803 rows 39 cols 20 dets 4 value 0.742 time 2009 human 0.884"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.982",
+    "sims 102915 rows 19 cols 5 dets 4 value 0.974 time 2002 human 0.884"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

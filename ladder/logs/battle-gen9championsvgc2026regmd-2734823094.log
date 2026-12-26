@@ -1,0 +1,116 @@
+|t:|1798321905
+|gametype|doubles
+|player|p1|Stockvishy|170|1598
+|player|p2|Opponent|265|1565
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Blaziken, L50, M|
+|poke|p2|Latios, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798321931
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Blaziken|Blaziken, L50, M|100/100
+|switch|p2b: Latios|Latios, L50, M|100/100
+|turn|1
+|
+|t:|1798321941
+|move|p2b: Latios|Luster Purge|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|13/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|59/187|[from] item: Sitrus Berry
+|move|p2a: Blaziken|Flare Blitz|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2a: Blaziken|87/100|[from] Recoil
+|move|p1b: Arcanine|Head Smash|p2a: Blaziken
+|-damage|p2a: Blaziken|0 fnt
+|faint|p2a: Blaziken
+|
+|upkeep
+|
+|t:|1798321944
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798321954
+|move|p2a: Kingambit|Sucker Punch|p1b: Arcanine
+|-damage|p1b: Arcanine|120/202
+|move|p1a: Kingambit|Sucker Punch|p2b: Latios
+|-supereffective|p2b: Latios|1
+|-damage|p2b: Latios|0 fnt
+|faint|p2b: Latios
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|3/100
+|
+|upkeep
+|
+|t:|1798321955
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|3
+|
+|t:|1798321965
+|move|p1b: Arcanine|Extreme Speed|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Primarina|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1b: Arcanine|2
+|-damage|p1a: Kingambit|84/207
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-damage|p2b: Primarina|90/100|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|52/100
+|-damage|p1a: Kingambit|64/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798321965
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798321969
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1a: Kingambit|Brick Break|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-heal|p2b: Primarina|58/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|76/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798321971
+|move|p1b: Rillaboom|Grassy Glide|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|Stockvishy
