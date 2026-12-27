@@ -3,7 +3,7 @@
  * shown was worked out beforehand (scripts/meta, scripts/build-meta.ts; docs/META.md) and comes as one file, meta.json.
  */
 const Meta = (() => {
-  let data = null, asked = null, open = null, all = false;
+  let data = null, asked = null, open = null, all = false, count = 'all', weight = 1;
   const FORMAT = 'gen9championsvgc2026regmd', MONTHS = 'January February March April May June July August September October November December'.split(' ');
   const pc = (x, d = 0) => `${(100 * x).toFixed(d)}%`, one = x => (100 * x).toFixed(1);
   const signed = (x, d = 0) => { const v = (100 * x).toFixed(d); return Number(v) === 0 ? '0' : `${x > 0 ? '+' : '−'}${v.replace('-', '')}`; };
@@ -23,25 +23,46 @@ const Meta = (() => {
 
   /** The forecast: a bar for the share of teams, a line for how far off it may be, a tick for the last major. */
   function next() {
-    const n = data.next, most = Math.max(...n.usage.map(u => Math.max(u.range[1], u.major))) * 1.02, at = x => `${(100 * x / most).toFixed(1)}%`;
-    const rows = n.usage.slice(0, all ? 48 : 20).map(u => {
-      const change = u.p - u.major, week = u.now - u.before;
+    const n = data.next, view = n.views?.find(v => v.teams === count && (count === 'off' || v.weight === weight)), about = new Map(n.usage.map(u => [u.name, u]));
+    // As the switches say; what a Pokémon had elsewhere (the last major, online) is the same in every view.
+    const usage = view ? view.usage.map(([name, p, a, b]) => ({ major: 0, now: 0, before: 0, vr: 0, day2: 0, rest: 0, ...about.get(name), name, p, range: [a, b] })) : n.usage;
+    const megas = view ? view.megas.map(([name, p, a, b]) => ({ name, p, range: [a, b] })) : n.megas;
+    const most = Math.max(...usage.map(u => Math.max(u.range[1], u.major))) * 1.02, at = x => `${(100 * x / most).toFixed(1)}%`, vr = n.vr?.length;
+    const rows = usage.slice(0, all ? 48 : 20).map(u => {
+      const change = u.p - u.major, week = u.now - u.before, there = count === 'day2' ? u.day2 : u.vr, apart = there - u.rest;
       return `<tr><td>${mon(u.name)}</td>
         <td class="fore" title="${esc(u.name)}: ${pc(u.p)} of teams, likely ${pc(u.range[0])} to ${pc(u.range[1])}${u.major ? `; ${pc(u.major)} at ${esc(n.last)}` : ''}"><span class="fore-bar" style="width:${at(u.p)}"></span><span class="fore-range" style="left:${at(u.range[0])};width:${at(u.range[1] - u.range[0])}"></span>${u.major ? `<span class="fore-last" style="left:${at(u.major)}"></span>` : ''}</td>
         <td class="num"><b>${pc(u.p)}</b></td><td class="num muted nowrap">${pc(u.range[0])}–${pc(u.range[1])}</td>
-        <td class="num">${u.major ? `<span class="${Math.abs(change) < .03 ? 'muted' : ''}">${signed(change)}</span>` : 'new'}</td><td class="num ${Math.abs(week) < .03 ? 'muted' : ''}">${signed(week)}</td></tr>`;
+        <td class="num">${u.major ? `<span class="${Math.abs(change) < .03 ? 'muted' : ''}">${signed(change)}</span>` : 'new'}</td><td class="num ${Math.abs(week) < .03 ? 'muted' : ''}">${signed(week)}</td>${vr ? `<td class="num ${Math.abs(apart) < .05 ? 'muted' : ''}" title="${esc(u.name)}: ${pc(u.vr)} of Victory Road teams, ${pc(u.day2)} on Day 2, ${pc(u.rest)} in the other online tournaments">${pc(there)}</td>` : ''}</tr>`;
     }).join('');
     $('#meta-next').innerHTML = `<h2>What people will bring to ${esc(n.title)} <span class="muted small">${day(n.date)} ${n.date.slice(0, 4)} · Reg ${esc(n.reg)}</span></h2>
-      <p>Forecast made on ${day(n.made)} from ${n.teams.toLocaleString()} teams in ${n.events} online tournaments${n.first ? `. No Regional has been played in Reg ${esc(n.reg)} yet, so expect it to be less exact than later ones` : ' and the majors so far'}.</p>
+      <p>Forecast made on ${day(n.made)} from ${n.teams.toLocaleString()} teams in ${n.events} online tournaments${n.first ? `. No Regional has been played in Reg ${esc(n.reg)} yet, so expect it to be less exact than later ones` : ' and the majors so far'}.${vr ? ` That includes the Victory Road challenges of ${n.vr.map(e => day(e.date)).join(' and ')} (${n.vr.reduce((a, e) => a + e.teams, 0)} teams, ${n.vr.reduce((a, e) => a + e.day2, 0)} of them on Day 2).` : ''}</p>
+      ${view ? switches(n, view) : ''}
       <div class="meta-cols"><div>
-        <div class="scroll-x"><table class="fore-table"><tr><th>Pokémon</th><th class="fore-head"><span class="key"><i class="fore-bar"></i>forecast</span> <span class="key"><i class="fore-range"></i>likely range</span> <span class="key"><i class="fore-last"></i>${esc(n.last)}</span></th><th class="num">Teams</th><th class="num">Range</th><th class="num" title="Points up or down since ${esc(n.last)}">vs ${esc(n.last)}</th><th class="num" title="Points up or down online, the last eight days against the eight before">Online, week</th></tr>${rows}</table></div>
-        <button class="small" id="meta-all">${all ? 'Show the top 20' : `Show ${Math.min(48, n.usage.length)}`}</button>
+        <div class="scroll-x"><table class="fore-table"><tr><th>Pokémon</th><th class="fore-head"><span class="key"><i class="fore-bar"></i>forecast</span> <span class="key"><i class="fore-range"></i>likely range</span> <span class="key"><i class="fore-last"></i>${esc(n.last)}</span></th><th class="num">Teams</th><th class="num">Range</th><th class="num" title="Points up or down since ${esc(n.last)}">vs ${esc(n.last)}</th><th class="num" title="Points up or down online, the last eight days against the eight before">Online, week</th>${vr ? `<th class="num" title="Share of the teams at the Victory Road challenges; dark: 5 points or more from the other online tournaments">Victory Road${count === 'day2' ? ' Day 2' : ''}</th>` : ''}</tr>${rows}</table></div>
+        <button class="small" id="meta-all">${all ? 'Show the top 20' : `Show ${Math.min(48, usage.length)}`}</button>
       </div><div>
-        <h3>Mega Evolutions</h3><table>${n.megas.slice(0, 10).map(m => `<tr><td>${mon(m.name)}</td><td class="num"><b>${pc(m.p)}</b></td><td class="num muted nowrap">${pc(m.range[0])}–${pc(m.range[1])}</td></tr>`).join('')}</table>
+        <h3>Mega Evolutions</h3><table>${megas.slice(0, 10).map(m => `<tr><td>${mon(m.name)}</td><td class="num"><b>${pc(m.p)}</b></td><td class="num muted nowrap">${pc(m.range[0])}–${pc(m.range[1])}</td></tr>`).join('')}</table>
         <h3>Seen together</h3><table>${n.pairs.slice(0, 8).map(p => `<tr><td>${p.names.map(mon).join(' ')}</td><td class="num"><b>${pc(p.p)}</b></td></tr>`).join('')}</table>
       </div></div>
       <p class="muted small">The ranges are as wide as it took to hold four in five Pokémon${n.first ? ' at the first majors of a regulation' : ''} in the blind test.</p>`;
     $('#meta-all').addEventListener('click', () => { all = !all; next(); });
+    $$('[data-vr-teams], [data-vr-weight]').forEach(b => b.addEventListener('click', () => {
+      const by = b.dataset.vrTeams ? 'vr-teams' : 'vr-weight', to = b.getAttribute(`data-${by}`);
+      if (by === 'vr-teams') count = to; else weight = Number(to);
+      next(); $(`[data-${by}="${to}"]`).focus();
+    }));
+  }
+
+  /** Which Victory Road teams count and for how much, and how well that way of counting did before. */
+  function switches(n, view) {
+    const pick = (attr, now, list) => list.map(([v, text, title]) => `<button type="button" class="small" ${attr}="${v}" aria-pressed="${v === now}"${title ? ` title="${title}"` : ''}${attr === 'data-vr-weight' && count === 'off' ? ' disabled' : ''}>${text}</button>`).join('');
+    const without = n.views.find(v => v.teams === 'off');
+    return `<div class="vr-switches">
+        <div class="row" role="group" aria-label="Victory Road teams that count"><span>Victory Road teams</span>${pick('data-vr-teams', count, [['all', 'All'], ['day2', 'Day 2 only', 'Those still playing after the eight rounds of Day 1'], ['off', 'None']])}</div>
+        <div class="row" role="group" aria-label="Weight of the Victory Road teams"><span>Weight</span>${pick('data-vr-weight', weight, [[1, '×1', 'Like any other online tournament'], [3, '×3', 'Like three online tournaments'], [6, '×6', 'About as much as a major']])}</div>
+      </div>
+      <p class="muted small" id="vr-record">At the ${view.of} Reg M-C majors, ${count === 'off' ? `leaving Victory Road out had ${pc(view.right, 1)} of team slots right` : `this setting would have had ${pc(view.right, 1)} of team slots right, against ${pc(without.right, 1)} without Victory Road, and been the better one at ${view.better}`}. The settings differ by less than half a point on average, so none is clearly best. They change the usage and Mega tables; the pairs, teams and test field stay with All, ×1.</p>`;
   }
 
   function bring() {

@@ -60,10 +60,11 @@ const label = (x: any) => ({ event: /Pok.mon VGC? .*(Champ|Spec|Inter|Reg)|World
 const six = (team: Mon[]) => team.map(m => { const n = name(m.s), it = dex.items.get(m.item); return it.megaStone?.[n] || n; });
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
 
-const n = raw.next;
+const n = raw.next, short = (l: any[]) => l.map(u => [name(u.id), r3(u.p), ...u.range.map(r3)]);
 const out = {
   next: {
-    ...n, last: event(n.last), usage: n.usage.map((u: any) => ({ name: name(u.id), p: r3(u.p), range: u.range.map(r3), now: r3(u.now), before: r3(u.before), major: r3(u.major) })),
+    ...n, last: event(n.last), usage: n.usage.map((u: any) => ({ name: name(u.id), p: r3(u.p), range: u.range.map(r3), now: r3(u.now), before: r3(u.before), major: r3(u.major), ...(u.vr == null ? {} : { vr: r3(u.vr), day2: r3(u.day2), rest: r3(u.rest) }) })),
+    ...(n.views ? { views: n.views.map((v: any) => ({ ...v, usage: short(v.usage), megas: short(v.megas) })) } : {}),
     megas: n.megas.map((u: any) => ({ name: name(u.id), p: r3(u.p), range: u.range.map(r3) })),
     pairs: n.pairs.map((x: any) => ({ names: x.ids.map(name), p: r3(x.p), lift: r3(x.lift) })),
     builds: Object.entries<any[]>(n.builds).flatMap(([s, b]) => b.filter(x => x.item && dex.items.get(x.item).exists && x.share >= 0.1 && Math.abs(x.worth) >= 1).map(x => ({ name: name(s), item: dex.items.get(x.item).name, share: r3(x.share), worth: Math.round(x.worth * 10) / 10 }))).sort((a, b) => b.worth - a.worth),

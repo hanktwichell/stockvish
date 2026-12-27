@@ -3,8 +3,8 @@
 The forecast for the next majors, the ranges the blind test says to put on it, teams to bring, the field as real teams,
 and what happened at every Champions major so far. `python3 publish.py "Atlanta" 2027-01-15 M-D`"""
 import os; os.environ['OPENBLAS_NUM_THREADS'] = '4'
-import collections, json, sys
-import blind, data
+import collections, json, multiprocessing, sys
+import blind, data, victoryroad
 from blind import *
 
 title, date, reg = (sys.argv[1:] + ['Atlanta', '2027-01-15', 'M-D'][len(sys.argv) - 1:])[:3]
@@ -31,14 +31,29 @@ def span(p): w = np.interp(p, [.03, .1, .25], width); return [float(expit(logit(
 p, pm = forecast(S, t), forecast(G, t); known = [e for e in S.events if e['reg'] == reg and e['kind'] == 'online' and e['day'] < t['day']]
 newest = max(e['day'] for e in known); share = lambda a, b: (lambda l: sum(e['count'] for e in l) / max(1, sum(e['n'] for e in l)))([e for e in known if a <= newest - e['day'] < b])
 now, was = share(0, 8), share(8, 16); lastm = max((e for e in S.events if e['kind'] == 'major'), key=lambda e: e['day'])
+# The Victory Road challenges among them (scripts/fetch-vr.py), and all the others, for the reader to compare.
+vr = [e for e in known if victoryroad.ours(e)]; late = Book(M, [victoryroad.day2(e) for e in O if victoryroad.ours(e) and e['reg'] == reg], species_unit); use = lambda l: sum(e['count'] for e in l) / max(1, sum(e['n'] for e in l))
+vrs, rest = use(vr), use([e for e in known if not victoryroad.ours(e)])
+late.events = [e for e in late.events if e['kind'] == 'online']; two = dict(zip(late.names, use(late.events))) if vr else {}
 teams, X, w = field(S, t, p); model = Matchup(M, {'date': date, 'reg': reg}, full, online=O)
 F = np.array([model.vector(x) for x in teams]); V = np.concatenate([model.against(F[i:i + 500], F, w) for i in range(0, len(F), 500)])
 rate = lambda i: float((w * X[:, i]) @ V / (w @ X[:, i])) if (w @ X[:, i]) > 1e-6 else None
 out['next'] = {'title': title, 'date': date, 'reg': reg, 'made': data.datetime.date.today().isoformat(), 'events': len(known), 'teams': sum(e['n'] for e in known), 'latest': max(e['date'] for e in known), 'last': lastm['title'], 'first': first,
-               'usage': [{'id': S.names[i], 'p': float(p[i]), 'range': span(p[i]), 'now': float(now[i]), 'before': float(was[i]), 'major': float(lastm['usage'][i]), 'rate': rate(i)} for i in np.argsort(-p)[:60]],
+               'vr': [{'title': e['title'], 'date': e['date'], 'teams': int(e['n']), 'day2': next(int(x['n']) for x in late.events if x['id'] == e['id'])} for e in sorted(vr, key=lambda e: e['day'])],
+               'usage': [{'id': S.names[i], 'p': float(p[i]), 'range': span(p[i]), 'now': float(now[i]), 'before': float(was[i]), 'major': float(lastm['usage'][i]), **({'vr': float(vrs[i]), 'day2': float(two.get(S.names[i], 0)), 'rest': float(rest[i])} if vr else {}), 'rate': rate(i)} for i in np.argsort(-p)[:60]],
                'megas': [{'id': G.names[i], 'p': float(pm[i]), 'range': span(pm[i])} for i in np.argsort(-pm)[:20]]}
 Q = pairs(X, w); u = np.triu_indices(len(p), 1); o = np.argsort(-Q[u])[:300]
 out['next']['pairs'] = sorted(({'ids': [S.names[u[0][k]], S.names[u[1][k]]], 'p': float(Q[u][k]), 'lift': float(Q[u][k] / (p[u[0][k]] * p[u[1][k]]))} for k in o[:40]), key=lambda x: -x['p'])[:20]
+
+# The same forecast with the Victory Road teams counted otherwise, and how each way would have done at the Reg M-C majors.
+def view(setting):
+    o = victoryroad.weighted(O, *setting); s, g = Book(M, o, species_unit), Book(M, o, mega_unit)
+    top = lambda b, k: (lambda q: [{'id': b.names[i], 'p': float(q[i]), 'range': span(q[i])} for i in np.argsort(-q)[:k]])(forecast(b, t))
+    return {'teams': setting[0], 'weight': setting[1], 'usage': top(s, 48), 'megas': top(g, 10)}
+if vr:
+    past = {(x['teams'], x['weight']): x for x in json.loads((HERE / 'results/victoryroad.json').read_text())}
+    with multiprocessing.get_context('fork').Pool(4) as pool: views = pool.map(view, victoryroad.SETTINGS, chunksize=1)
+    out['next']['views'] = [{**v, **{k: past[v['teams'], v['weight']][k] for k in ('right', 'better', 'of')}} for v in views]
 
 # Builds: the same Pokémon with different items, rated on real teams against the forecast field, its teammates being equal.
 builds = {}
