@@ -147,8 +147,14 @@ entry that overturns one names it.
 - Reservation: small rounds of our own if the three v1.6 items (preview network on honest first positions, cheaper wide network, late rounds against Tyranitar v1.10) run dry, after telling them. If their test fails, our own rounds go on.
 - Decided: Garchomp's manager; this session agreed.
 
-## D32. v1.6's first two trials, and how they are read (Dec 27, about 09:00)
+## D32. v1.6's first two trials, and how they are read (Dec 27, about 09:00). Completed by D33
 - What: after v1.5's final match, (a) the preview network trained on who won ladder games, by Dragonite's recipe (they agreed; source to be named), then (b) `d64`, the narrow network taught by `c128` (share 0.7).
 - Why: (a) the first item of D31's list; (b) the wide network judges better but its cost cancels that out (D26).
 - Rules: (a) "trained" clearly above "as it was" in who won explained, from `c128` (no other pass mark set), then not losing to v1.5 in the simulator with own previews. (b) 95% interval clear of 50% against `c64` over 4,000 games.
 - Decided: session. The owner asked (08:56) to keep going until v1.6 is built and tested.
+
+## D33. Pass marks for v1.6's trials, set before either had started (Dec 27, 09:00). Completes D32
+- Preview trial (runs first): goes on if `c128` trained explains more of who won than `c128` as it was, over the four days together and on at least three of them; then it must not lose to v1.5's preview in the simulator, own previews, with the interval's lower end above 48.5%. Games from main at `2e85ca889`.
+- `d64`: goes on if its interval against `c64` is clear of 50%.
+- v1.6 is what passes, together against v1.5: clear of 50% in the simulator, then a match in Showdown on a freshly drawn locked team set that v1.5 plays too.
+- Why: rules are set before the results (reason for these particular marks not given). Decided: session.
