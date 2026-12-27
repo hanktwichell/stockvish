@@ -1117,12 +1117,12 @@ Raw: `results/phase1/gate/`.
 | **3. Salamence's road on rented machines**, 6 million games, then 60 million only if they pay | $20 to $35, then $130 to $300 | about +3 (0 to +6): 4% less error [2, 7] a doubling, drawn on as a straight line | about 1 in 3 |
 | **4. A large network taught by results alone**, on a rented graphics card; the only road that isn't Salamence's | $70 to $200 if it works the first time, likelier two to three times that, plus the building | -8 to +6: a guess | about 1 in 12 for 4 points |
 
-The odds are my judgement. The ceiling report's "far below 1 in 1,000" was for a Garchomp of its own; that hasn't changed.
+The prices of roads 3 and 4 are estimates: none of our programs has run on such machines. The odds are my judgement (the manager's own simulation of road 1 gives 20 to 33%). The ceiling report's "far below 1 in 1,000" was for a Garchomp of its own; that hasn't changed.
 
 - **Games a day:** Salamence makes about 1.8 million. This machine could add 3.3 to 3.9 million with the narrow network, 2 to 3 million with the wide one.
 - **Needed from Salamence:** its newest networks, its 9,552 teams, three more files, two command lines, seeds of our own.
 - **Stays Garchomp's own:** the measuring tools, the final test, and a rule for sets of three that promises about 1 point a game (a lead since tonight).
-- **If neither the kind of engine nor the one machine were fixed:** road 4. With a small network it costs only this machine's time, 4 days or more for 330 million games. Tonight's free check speaks against it: half a million such games made a network play worse than its parent. For it speaks one person's bot of this kind: first place on this game's ladder in October by their own account, about $67 of computer time at today's price. It never met ours.
+- **If neither the kind of engine nor the one machine were fixed:** road 4. With a small network it costs only this machine's time, 4 days or more for 330 million games. Tonight's free check speaks against it: half a million such games made a network play worse than its parent. For it speaks one person's bot of this kind: first place in October on this game's ladder for an older set of rules (Regulation M-C, not today's M-D) by their own account, about $67 of computer time at today's price. It never met ours.
 
 **I'd take road 1**, and with money only the first step of road 3. Road 4 only if the newest Salamence has to be the opponent, and then knowing that it will most likely fail.
 
