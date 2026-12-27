@@ -1617,3 +1617,20 @@ Tool: `candidate/lab/fresh.py ROOT CACHE 2026-12-24` (tournaments of 16 players 
 Dec 24 to the morning of Dec 27: 13 events, 664 full lists, **148 new sixes** (44, 19, 75, 10 a day). Most events up to Dec 25 were already used up by Salamence's last locked set.
 What it means: about 85 came in the last day and a half, a weekend; weekdays give fewer. If a day brings 25 to 40, some 250 to 450 will be there by Jan 7, before Showdown rejects a few for typing errors. That should do for the final test (at least 100) **and** the strength test (about 150), and perhaps a second try. Not sure: new teams get rarer as the lists fill, and ladder play by our own engines uses sixes up. I count again on Dec 30 and Jan 3.
 Caution: a new six is not a new idea. Most of its Pokémon and sets are known, only the six together isn't.
+
+
+## Big run: the script is ready, draft of its numbers, 09:30 UTC. Not started; needs the two-helper result and the manager's word
+**Both helpers passed the same-play check** (09:23 and 09:25): same tables, team pools, games and match as here. The two-helper test runs.
+
+**Script:** `candidate/lab/big/run.sh K N W`, one command a machine, goes on after a stop. Tried here with two tiny machines (`big/dry.sh`): runs to the end, both end with the same three networks, also when one is killed in the middle; and a machine that comes 20 s late jumps to the newest common network and ends on the same one. Not tried: eight machines, the leader's machine dying for good (the others would wait; I'd start it again from its branch).
+- One machine leads: the others send their change and take the network it publishes, so nobody can drift apart. After seven of eight are in, the last has 10 minutes (30 in the first exchange).
+
+**Draft numbers** (the rule is final only when I say so here, before the first game):
+| Step | A machine | In all | Expected time |
+|---|---|---|---|
+| each of 3 lots | 250,000 games | 2 million | 1 h 35 |
+| narrow network after lot 1, 2, 3 | 3,000 / 4,000 / 6,000 steps, exchange every 250 | on all lots so far | 20 / 25 / 35 min |
+| new network against the last player, after lots 1 and 2 | 1,000 quick games | 8,000 (± 0.9) | 3 min |
+| wide network, from `c128`, on everything | 8,000 steps | | 65 min |
+| first match at one second, both sizes against `c64` | 1,000 games each | 8,000 each (± 0.9) | 3 h |
+About 10 hours together. After lots 1 and 2 the old player stays only if the new one is clearly worse. The first match only picks, or stops if both upper ends are under +0.5; the deciding one (16,000 games, new seeds) is started by hand after I have read and logged the first.
