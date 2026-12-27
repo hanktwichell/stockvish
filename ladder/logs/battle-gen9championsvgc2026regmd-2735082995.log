@@ -1,0 +1,160 @@
+|t:|1798379278
+|gametype|doubles
+|player|p1|Opponent|170|1519
+|player|p2|Stockvishy|170|1693
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798379286
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798379290
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|43/207
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798379292
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Annihilape|Drain Punch|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/100
+|
+|upkeep
+|
+|t:|1798379295
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|3
+|
+|t:|1798379297
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Raichu|Focus Blast|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2b: Raichu
+|-damage|p2b: Raichu|1/137
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p2a: Annihilape|Rage Fist|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-crit|p1b: Gholdengo
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|
+|upkeep
+|
+|t:|1798379297
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798379299
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Arcanine|Extreme Speed|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798379299
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Raichu|atk|1
+|turn|5
+|
+|t:|1798379302
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Arcanine|Extreme Speed|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Annihilape|Rage Fist|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|upkeep
+|
+|t:|1798379302
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|6
+|
+|t:|1798379304
+|move|p1b: Staraptor|Brave Bird|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|31/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|77/187|[from] item: Sitrus Berry
+|-damage|p1b: Staraptor|73/100|[from] Recoil
+|move|p2b: Arcanine|Flare Blitz|p1b: Staraptor
+|-damage|p1b: Staraptor|7/100
+|-status|p1b: Staraptor|brn
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-damage|p1b: Staraptor|2/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798379306
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-damage|p1b: Staraptor|0 fnt|[from] brn
+|faint|p1b: Staraptor
+|
+|win|Stockvishy

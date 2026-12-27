@@ -1,0 +1,167 @@
+|t:|1798331758
+|gametype|doubles
+|player|p1|Opponent|1|1949
+|player|p2|StockvishDragonite|102|1977
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798331767
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Dondozo|atk|1
+|turn|1
+|
+|t:|1798331774
+|switch|p1a: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Regidrago|Dragon Energy|p1b: Dondozo
+|-damage|p1b: Dondozo|52/100
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|32/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Dondozo|Order Up|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-boost|p1b: Dondozo|atk|1
+|-damage|p1b: Dondozo|22/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798331776
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|turn|2
+|
+|t:|1798331780
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Dondozo
+|-damage|p1b: Dondozo|14/100
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Dondozo
+|
+|upkeep
+|
+|t:|1798331782
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|3
+|
+|t:|1798331787
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p2b: Staraptor|Close Combat|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|40/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Tatsugiri|Muddy Water|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|95/207
+|-damage|p2b: Staraptor|152/192
+|-unboost|p2a: Kingambit|accuracy|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|4
+|
+|t:|1798331792
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|move|p1a: Tatsugiri|Protect|p1a: Tatsugiri
+|-singleturn|p1a: Tatsugiri|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Torkoal
+|-damage|p1b: Torkoal|16/100
+|move|p2b: Staraptor|Close Combat|p1a: Tatsugiri
+|-activate|p1a: Tatsugiri|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798331796
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Torkoal|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|76/192
+|move|p1a: Tatsugiri|Baton Pass|p1a: Tatsugiri
+|
+|t:|1798331797
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100|[from] Baton Pass
+|move|p2b: Staraptor|Close Combat|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798331797
+|switch|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F|40/100
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|turn|6
+|
+|t:|1798331800
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798331802
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Tatsugiri|Muddy Water|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Staraptor|60/192
+|move|p2b: Staraptor|Brave Bird|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|-damage|p2b: Staraptor|37/192|[from] Recoil
+|
+|win|StockvishDragonite

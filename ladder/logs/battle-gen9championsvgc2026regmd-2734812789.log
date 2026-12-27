@@ -1,0 +1,185 @@
+|t:|1798320178
+|gametype|doubles
+|player|p1|Stockvishy|170|1605
+|player|p2|Opponent|101|1586
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798320187
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798320190
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Raichu|Fake Out|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Ninetales|Blizzard|p2b: Whimsicott|[spread] 
+|-activate|p2a: Sneasler|move: Protect
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798320192
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Sneasler|Gunk Shot|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798320195
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|turn|3
+|
+|t:|1798320197
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Garchomp|Earthquake|p1b: Raichu|[spread] 
+|-activate|p2b: Whimsicott|move: Protect
+|-activate|p1a: Glimmora|move: Protect
+|-activate|p1b: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798320200
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Whimsicott|Encore|p1a: Glimmora
+|-start|p1a: Glimmora|Encore
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Garchomp|Earthquake|p1a: Glimmora|[spread] p2b,p1b
+|-activate|p1a: Glimmora|move: Protect
+|-resisted|p2b: Whimsicott|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p2b: Whimsicott|68/100
+|-damage|p1b: Kingambit|79/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798320203
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|137/137
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Garchomp|Earthquake|p1a: Raichu|[spread] p1a,p1b
+|-activate|p2b: Whimsicott|move: Protect
+|-supereffective|p1a: Raichu|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Raichu
+|faint|p1b: Kingambit
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798320204
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|turn|6
+|
+|t:|1798320206
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2a: Garchomp|87/100|[from] Spiky Shield|[of] p1a: Glimmora
+|
+|upkeep
+|turn|7
+|
+|t:|1798320208
+|move|p2b: Whimsicott|Encore|p1a: Glimmora
+|-start|p1a: Glimmora|Encore
+|move|p1a: Glimmora|Spiky Shield||[still]
+|-fail|p1a: Glimmora
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|upkeep
+|turn|8
+|
+|t:|1798320209
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2a: Garchomp|75/100|[from] Spiky Shield|[of] p1a: Glimmora
+|
+|upkeep
+|turn|9
+|
+|t:|1798320210
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p2a: Garchomp|63/100|[from] Spiky Shield|[of] p1a: Glimmora
+|
+|-end|p1a: Glimmora|Encore
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798320212
+|move|p2b: Whimsicott|Moonblast|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|win|Opponent

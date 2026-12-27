@@ -1,0 +1,126 @@
+|t:|1798260914
+|gametype|doubles
+|player|p1|Stockvishy|266|2015
+|player|p2|Opponent|170|2102
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Registeel, L50|
+|teampreview|4
+|
+|t:|1798260939
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Registeel|Registeel, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-fail|p2b: Registeel|unboost|[from] ability: Clear Body|[of] p2b: Registeel
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798260942
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Rillaboom|80/204
+|faint|p1a: Salamence
+|move|p1b: Rillaboom|High Horsepower|p2b: Registeel
+|-supereffective|p2b: Registeel|1
+|-damage|p2b: Registeel|63/100
+|move|p2b: Registeel|Iron Defense|p2b: Registeel
+|-boost|p2b: Registeel|def|2
+|
+|-heal|p1b: Rillaboom|92/204|[from] Grassy Terrain
+|-heal|p2b: Registeel|69/100|[from] Grassy Terrain
+|-heal|p2b: Registeel|75/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798260944
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1798260946
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|37/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Regidrago|Dragon Energy|p1b: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|159/207
+|-damage|p1b: Rillaboom|46/204
+|move|p1b: Rillaboom|High Horsepower|p2a: Regidrago
+|-damage|p2a: Regidrago|1/100
+|move|p2b: Registeel|Body Press|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2a: Regidrago|7/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|58/204|[from] Grassy Terrain
+|-heal|p2b: Registeel|81/100|[from] Grassy Terrain
+|-heal|p2b: Registeel|87/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798260947
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|turn|3
+|
+|t:|1798260949
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p1b: Rillaboom|Grassy Glide|p2a: Indeedee
+|-damage|p2a: Indeedee|72/100
+|move|p2b: Registeel|Body Press|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2b: Registeel|93/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798260951
+|switch|p2b: Metagross|Metagross, L50|100/100
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2a: Indeedee|Terrain Pulse|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|59/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|105/187|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|5
+|
+|t:|1798260953
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p2b: Metagross|Psychic Fangs|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|win|Opponent

@@ -1,0 +1,32 @@
+{
+ "id": "tyranitar-1.1",
+ "name": "Tyranitar v1.1",
+ "commit": "28d4b24f",
+ "bytes": 1629623,
+ "wasm": "engine.wasm.gz",
+ "scripts": [
+  "../shared/harness-06f70540f6.js.gz"
+ ],
+ "files": {
+  "engine/data/dex.json": "../shared/dex-2c38e639fc.json.gz",
+  "engine/data/eval_weights.json": "../shared/eval_weights-2004feb707.json.gz",
+  "engine/data/human_policy.json": "../shared/human_policy-f0efc27f23.json.gz",
+  "engine/data/synth_sets.json": "../shared/synth_sets-6b99d51a0d.json.gz",
+  "engine/data/usage.json": "../shared/usage-08abf3ab33.json.gz",
+  "engine/data/vnet_weights.json": "../shared/vnet_weights-64b76ae4d0.json.gz",
+  "tyranitar/data/dex.json": "../shared/dex-a32dac9c26.json.gz",
+  "tyranitar/data/foresee.net": "../shared/foresee-94357a1f31.net.gz",
+  "tyranitar/data/rates.json": "../shared/rates-f4c3d924c6.json.gz",
+  "tyranitar/data/value.net": "../shared/value-a3f7e6e1ea.net.gz",
+  "play/dex.json": "../shared/showdown-be113efd67.json.gz"
+ },
+ "pageOnly": [
+  "play/dex.json"
+ ],
+ "env": {},
+ "sheets": {
+  "open": {
+   "spec": "eng:2000:ots:pv=2400:ad"
+  }
+ }
+}

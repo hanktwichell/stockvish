@@ -1,0 +1,115 @@
+|t:|1798266721
+|gametype|doubles
+|player|p1|Opponent|170|2041
+|player|p2|StockvishDragonite|170|2287
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798266730
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798266734
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Kingambit|Sucker Punch|p1b: Charizard
+|-damage|p1b: Charizard|45/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Charizard|0 fnt
+|faint|p1a: Regidrago
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798266735
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|turn|2
+|
+|t:|1798266737
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Garchomp|Dragon Claw|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Garchomp
+|-damage|p1b: Garchomp|43/100
+|-damage|p2b: Kingambit|182/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798266739
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798266741
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Garchomp|Earthquake|p2a: Basculegion|[spread] p1a,p2a
+|-activate|p2b: Kingambit|move: Protect
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|79/100
+|-damage|p2a: Basculegion|87/195
+|move|p1a: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|29/195
+|move|p2a: Basculegion|Last Respects|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798266744
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Whimsicott|Encore|p1: Garchomp|[notarget]
+|-fail|p1a: Whimsicott
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|50/100g
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798266746
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p1a: Whimsicott|Encore|p1: Garchomp|[notarget]
+|-fail|p1a: Whimsicott
+|move|p2b: Kingambit|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|StockvishDragonite

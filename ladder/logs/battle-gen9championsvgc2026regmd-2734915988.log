@@ -1,0 +1,154 @@
+|t:|1798338691
+|gametype|doubles
+|player|p1|Opponent|265|1833
+|player|p2|Stockvishy|170|1991
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798338700
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regice|Regice, L50|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|1
+|
+|t:|1798338722
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1a: Regice|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798338725
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798338747
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798338767
+|switch|p1b: Regice|Regice, L50|100/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|-damage|p1a: Rillaboom|65/100|[from] Recoil
+|move|p2a: Basculegion|Last Respects|p1b: Regice
+|-damage|p1b: Regice|68/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|74/100|[from] ability: Ice Body
+|-heal|p2a: Basculegion|14/210|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|71/100|[from] Grassy Terrain
+|-heal|p1b: Regice|80/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798338788
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|move|p1b: Regice|Blizzard|p2a: Basculegion|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-activate|p2b: Farigiraf|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|86/100|[from] ability: Ice Body
+|-heal|p2a: Basculegion|27/210|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|77/100|[from] Grassy Terrain
+|-heal|p1b: Regice|91/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798338807
+|move|p2a: Basculegion|Last Respects|p1b: Regice
+|-damage|p1b: Regice|63/100
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|55/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|111/224|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|49/100|[from] Recoil
+|move|p2b: Farigiraf|Psychic|p1b: Regice
+|-damage|p1b: Regice|51/100
+|-unboost|p1b: Regice|spd|1
+|move|p1b: Regice|Blizzard|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Farigiraf|14/224
+|faint|p2a: Basculegion
+|
+|-weather|none
+|-heal|p1a: Rillaboom|55/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|28/224|[from] Grassy Terrain
+|-heal|p1b: Regice|57/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798338808
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798338826
+|move|p2a: Sneasler|Rock Slide|p1b: Regice|[spread] p1a,p1b
+|-crit|p1a: Rillaboom
+|-supereffective|p1b: Regice|1
+|-damage|p1a: Rillaboom|18/100
+|-damage|p1b: Regice|4/100
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Regice|Blizzard|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|win|Opponent

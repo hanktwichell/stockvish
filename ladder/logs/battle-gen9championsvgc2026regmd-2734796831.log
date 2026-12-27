@@ -1,0 +1,225 @@
+|t:|1798316020
+|gametype|doubles
+|player|p1|Opponent|102|1811
+|player|p2|Stockvishy|266|1731
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798316029
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798316052
+|move|p2b: Sneasler|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|5/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Rillaboom|Wood Hammer|p1a: Pelipper
+|-damage|p1a: Pelipper|22/100
+|-enditem|p1a: Pelipper|Sitrus Berry|[eat]
+|-heal|p1a: Pelipper|46/100|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|161/204|[from] Recoil
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Sneasler
+|-damage|p2b: Sneasler|26/187
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sneasler|37/187|[from] Grassy Terrain
+|-heal|p1b: Archaludon|11/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|173/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798316072
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Gholdengo
+|-immune|p1b: Gholdengo
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sneasler|48/187|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798316097
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Sneasler
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|move|p1a: Pelipper|Hurricane|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Gholdengo|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798316100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798316108
+|switch|p1b: Swampert|Swampert, L50, F|100/100
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798316114
+|detailschange|p1b: Swampert|Swampert-Mega, L50, F
+|-mega|p1b: Swampert|Swampert|Swampertite
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Swampert|Wave Crash|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Swampert
+|-damage|p1b: Swampert|44/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|-weather|none
+|-heal|p1b: Swampert|50/100g|[from] Grassy Terrain
+|-heal|p2b: Kingambit|199/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798316123
+|switch|p2b: Rillaboom|Rillaboom, L50, M|173/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Swampert|Protect|p1b: Swampert
+|-singleturn|p1b: Swampert|Protect
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2a: Floette|Dazzling Gleam|p1a: Pelipper|[spread] 
+|-activate|p1a: Pelipper|move: Protect
+|-activate|p1b: Swampert|move: Protect
+|
+|-heal|p1b: Swampert|56/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|185/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798316132
+|move|p1b: Swampert|Protect||[still]
+|-fail|p1b: Swampert
+|move|p2b: Rillaboom|Grassy Glide|p1b: Swampert
+|-supereffective|p1b: Swampert|2
+|-damage|p1b: Swampert|0 fnt
+|faint|p1b: Swampert
+|move|p1a: Pelipper|Hurricane|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|53/204
+|-start|p2b: Rillaboom|confusion
+|move|p2a: Floette|Dazzling Gleam|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|
+|-heal|p2b: Rillaboom|65/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798316132
+|switch|p1b: Gholdengo|Gholdengo, L50|96/100
+|switch|p1a: Archaludon|Archaludon, L50, F|11/100
+|turn|8
+|
+|t:|1798316136
+|switch|p2b: Kingambit|Kingambit, L50, M|199/207
+|move|p1b: Gholdengo|Make It Rain|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2a: Floette|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Floette|85/173
+|-damage|p2b: Kingambit|148/207
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|86/100|[from] item: Life Orb
+|move|p1a: Archaludon|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|29/173
+|move|p2a: Floette|Moonblast|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-heal|p1b: Gholdengo|92/100|[from] Grassy Terrain
+|-heal|p2a: Floette|39/173|[from] Grassy Terrain
+|-heal|p2b: Kingambit|160/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798316139
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|-heal|p1b: Gholdengo|98/100|[from] Grassy Terrain
+|-heal|p2a: Floette|49/173|[from] Grassy Terrain
+|-heal|p2b: Kingambit|172/207|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798316142
+|switch|p2a: Rillaboom|Rillaboom, L50, M|65/204
+|move|p1b: Gholdengo|Protect||[still]
+|-fail|p1b: Gholdengo
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|-damage|p2b: Kingambit|152/207|[from] item: Life Orb
+|
+|win|Stockvishy

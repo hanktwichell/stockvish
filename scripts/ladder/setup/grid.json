@@ -1,0 +1,67 @@
+{
+ "version": "1.5",
+ "per": 0,
+ "spec": {
+  "greedy": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=MEM:pick=max:style=greedy:te=5:op:hb:tp",
+  "lookahead": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=MEM:style=lookahead:te=5:op:hb:tp",
+  "minimax": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=MEM:style=minimax:te=5:op:hb:tp",
+  "aggressive": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=MEM:style=aggressive:te=5:op:hb:tp",
+  "cautious": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=MEM:style=cautious:te=5:op:hb:tp",
+  "erratic": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=MEM:style=erratic:te=5:op:hb:tp"
+ },
+ "combos": [
+  {
+   "file": "team-01.txt",
+   "arm": "cautious",
+   "before": 0,
+   "per": 250,
+   "weight": 4
+  },
+  {
+   "file": "team-09.txt",
+   "arm": "greedy",
+   "before": 0,
+   "per": 250,
+   "weight": 4
+  },
+  {
+   "file": "team-09.txt",
+   "arm": "cautious",
+   "before": 0,
+   "per": 250,
+   "weight": 4
+  },
+  {
+   "file": "team-09.txt",
+   "arm": "erratic",
+   "before": 0,
+   "per": 250
+  },
+  {
+   "file": "x-match-basculegion.txt",
+   "arm": "greedy",
+   "before": 0,
+   "per": 250,
+   "weight": 4
+  },
+  {
+   "file": "x-match-basculegion.txt",
+   "arm": "cautious",
+   "before": 0,
+   "per": 250,
+   "weight": 4
+  },
+  {
+   "file": "x-weather-charizard-sun.txt",
+   "arm": "greedy",
+   "before": 0,
+   "per": 250
+  },
+  {
+   "file": "x-weather-charizard-sun.txt",
+   "arm": "cautious",
+   "before": 0,
+   "per": 250
+  }
+ ]
+}

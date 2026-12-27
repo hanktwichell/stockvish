@@ -1,0 +1,189 @@
+|t:|1798376205
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1912
+|player|p2|Opponent|2|2149
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798376217
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798376220
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Basculegion|Protect||[still]
+|-fail|p1b: Basculegion
+|
+|upkeep
+|turn|2
+|
+|t:|1798376222
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Basculegion|Wave Crash|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Basculegion|175/227|[from] Recoil
+|move|p2a: Sylveon|Hyper Voice|p1a: Heatran|[spread] p1b
+|-activate|p1a: Heatran|move: Protect
+|-damage|p1b: Basculegion|79/227
+|
+|upkeep
+|
+|t:|1798376222
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798376226
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|move|p2b: Basculegion|Liquidation|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|186/277
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|49/100
+|move|p2a: Sylveon|Hyper Voice|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Regidrago
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798376228
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|switch|p1b: Kingambit|Kingambit, L50, F|193/193
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen2|[silent]
+|turn|4
+|
+|t:|1798376230
+|move|p2a: Sylveon|Protect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|94/198
+|move|p1a: Heatran|Flash Cannon|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798376233
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Sylveon|Yawn|p1b: Kingambit
+|-start|p1b: Kingambit|move: Yawn|[of] p2a: Sylveon
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798376233
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|turn|6
+|
+|t:|1798376236
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Sylveon|Protect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Heatran|61/198
+|-damage|p1b: Kingambit|161/193
+|move|p1a: Heatran|Heat Wave|p2a: Sylveon|[spread] p2b
+|-activate|p2a: Sylveon|move: Protect
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|76/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-damage|p2b: Salamence|36/100
+|
+|-end|p1b: Kingambit|move: Yawn|[silent]
+|-status|p1b: Kingambit|slp
+|upkeep
+|turn|7
+|
+|t:|1798376239
+|cant|p1b: Kingambit|slp
+|move|p2b: Salamence|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Heatran|29/198
+|-damage|p1b: Kingambit|129/193 slp
+|move|p1a: Heatran|Flash Cannon|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p2a: Sylveon|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-crit|p1b: Kingambit
+|-damage|p1a: Heatran|10/198
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-end|p1b: Kingambit|fallen2|[silent]
+|
+|upkeep
+|turn|8
+|
+|t:|1798376241
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Sylveon|Hyper Voice|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798376244
+|move|p1a: Heatran|Flash Cannon|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|33/100
+|move|p2a: Sylveon|Hyper Voice|p1a: Heatran
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Opponent

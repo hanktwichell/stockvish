@@ -6,6 +6,8 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { regulationOf } from './formats.ts';
+export { regulationOf };
 import { loadLists } from './usage.ts';
 import type { Lists } from './lists.ts';
 import { rateResults, type Results, type Standing } from './results.ts';
@@ -18,7 +20,11 @@ export interface EventTeam {
 }
 export interface EventTop { name: string; date: string; kind: string; players: number | null; source: string; teams: EventTeam[] }
 /** Real teams with their whole lists to test against (scripts/build-meta.ts): the field forecast for the next major, or the top cuts of a past regulation's majors. */
-export interface Field { regulation: string; /** The major it is a forecast for, with its first day and when the forecast was made. */ forecast?: string; date?: string; made?: string; teams: { event: string; date: string; place: number | null; species: string[]; paste: string }[] }
+export interface Field { regulation: string; /** The major it is a forecast for, with its first day and when the forecast was made. */ forecast?: string; date?: string; made?: string; teams: FieldTeam[];
+  /** The forecast can count the Victory Road teams otherwise (docs/META.md): how `teams` does, and each way's own teams, as places in `teams` followed by `more`. */
+  setting?: FieldSetting; more?: FieldTeam[]; views?: (FieldSetting & { order: number[] })[] }
+export interface FieldTeam { event: string; date: string; place: number | null; species: string[]; paste: string }
+export interface FieldSetting { teams: string; weight: number }
 export interface Curated { regulation: string; teams: CuratedTeam[]; events: EventTop[]; results?: Results | null; field?: Field | null }
 
 export const TEAMBUILDER_DIR = process.env.VGC_TEAMBUILDER_DIR ||
@@ -26,14 +32,6 @@ export const TEAMBUILDER_DIR = process.env.VGC_TEAMBUILDER_DIR ||
 
 const EVENTS = 12; // most recent events per regulation
 const TOP = 8; // placings per event
-
-/** "gen9championsvgc2026regmd" → "M-D"; "gen9vgc2025regi" → "I". */
-export function regulationOf(formatId: string): string {
-  const m = /reg([a-z]+?)(bo3)?$/.exec(formatId);
-  if (!m) return '';
-  const r = m[1].toUpperCase();
-  return r.length === 2 && r[0] === 'M' ? `M-${r[1]}` : r;
-}
 
 function speciesOf(paste: string): string[] {
   return paste.split(/\n\s*\n/).map(b => b.trim().split('\n')[0] || '')

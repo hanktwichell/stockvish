@@ -1,0 +1,191 @@
+|t:|1798365008
+|gametype|doubles
+|player|p1|Stockvishy|170|1811
+|player|p2|Opponent|101|1703
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798365017
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|167/167
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Sinistcha|atk|1
+|turn|1
+|
+|t:|1798365021
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Excadrill|[spread] p2b
+|-activate|p2a: Excadrill|move: Protect
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|86/100
+|move|p1a: Raichu|Focus Blast|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Salamence|162/172|[from] Sandstorm
+|-damage|p1a: Raichu|157/167|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798365026
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Excadrill|High Horsepower|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Tyranitar|Dragon Dance|p2b: Tyranitar
+|-boost|p2b: Tyranitar|atk|1
+|-boost|p2b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Salamence|152/172|[from] Sandstorm
+|-damage|p1a: Raichu|147/167|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798365031
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Raichu|Zap Cannon|p2b: Tyranitar
+|-damage|p2b: Tyranitar|65/100
+|-status|p2b: Tyranitar|par
+|move|p2a: Excadrill|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2b: Tyranitar|Rock Slide|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|159/207
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798365033
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798365038
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Tyranitar|90/100 par|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|1/100
+|-damage|p1b: Kingambit|125/207|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|-damage|p1b: Kingambit|105/207|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Basculegion|183/195|[from] Sandstorm
+|-damage|p2a: Sinistcha|0 fnt|[from] Sandstorm
+|faint|p2a: Sinistcha
+|upkeep
+|
+|t:|1798365038
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|turn|5
+|
+|t:|1798365043
+|move|p1a: Basculegion|Liquidation|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|16/100 par
+|move|p2a: Excadrill|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Tyranitar|Knock Off|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|-enditem|p1a: Basculegion|Focus Sash|[from] move: Knock Off|[of] p2b: Tyranitar
+|faint|p1a: Basculegion
+|
+|-weather|none
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798365045
+|switch|p1a: Salamence|Salamence-Mega, L50, F|152/172
+|turn|6
+|
+|t:|1798365048
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Excadrill|Rock Slide|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798365051
+|move|p1a: Salamence|Hyper Voice|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Excadrill|74/100
+|-damage|p2b: Gholdengo|82/100
+|move|p2a: Excadrill|Rock Slide|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|68/172
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|turn|8
+|
+|t:|1798365053
+|switch|p2a: Tyranitar|Tyranitar-Mega, L50, F|16/100 par
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|58/172|[from] Sandstorm
+|upkeep
+|turn|9
+|
+|t:|1798365055
+|move|p1a: Salamence|Hyper Voice|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Tyranitar|4/100 par
+|-damage|p2b: Gholdengo|63/100
+|move|p2b: Gholdengo|Shadow Ball|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|-damage|p2b: Gholdengo|53/100|[from] item: Life Orb
+|
+|win|Opponent

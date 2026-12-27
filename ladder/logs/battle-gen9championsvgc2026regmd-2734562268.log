@@ -1,0 +1,199 @@
+|t:|1798265005
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1862
+|player|p2|Opponent|102|1755
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798265012
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798265038
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Raichu|Fake Out|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798265066
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Raichu|Zap Cannon|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|64/100
+|-status|p2b: Regidrago|par
+|move|p2b: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1a,p1b
+|-crit|p1a: Raichu
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Kingambit|146/207
+|faint|p1a: Raichu
+|-damage|p2b: Regidrago|54/100 par|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1b: Kingambit|126/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798265067
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798265094
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Whimsicott
+|-crit|p2a: Whimsicott
+|-damage|p2a: Whimsicott|64/100
+|cant|p2a: Whimsicott|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|16/100
+|-damage|p1b: Kingambit|106/207|[from] item: Life Orb
+|
+|-heal|p2a: Whimsicott|21/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|118/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798265103
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|detailschange|p2b: Heatran|Heatran-Mega, L50, F
+|-mega|p2b: Heatran|Heatran|Heatranite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Whimsicott|Encore||[still]
+|-fail|p2a: Whimsicott
+|move|p2b: Heatran|Heat Wave|p1b: Kingambit|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-resisted|p1a: Arcanine|2
+|-damage|p1a: Arcanine|175/202
+|
+|-heal|p2a: Whimsicott|27/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|187/202|[from] Grassy Terrain
+|-heal|p1b: Kingambit|130/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798265108
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Heatran
+|-damage|p2b: Heatran|46/100
+|-damage|p1b: Kingambit|110/207|[from] item: Life Orb
+|move|p2b: Heatran|Earth Power|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|-heal|p2b: Heatran|52/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|199/202|[from] Grassy Terrain
+|-heal|p1b: Kingambit|122/207|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798265114
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|-heal|p1a: Arcanine|202/202|[from] Grassy Terrain
+|-heal|p2b: Heatran|58/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|134/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798265114
+|switch|p2a: Whimsicott|Whimsicott, L50, M|27/100
+|turn|7
+|
+|t:|1798265118
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Kingambit|Sucker Punch|p2b: Heatran
+|-damage|p2b: Heatran|9/100
+|-damage|p1b: Kingambit|114/207|[from] item: Life Orb
+|move|p2b: Heatran|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/202
+|move|p1a: Arcanine|Head Smash|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p2a: Whimsicott|33/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|13/202|[from] Grassy Terrain
+|-heal|p1b: Kingambit|126/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798265120
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798265121
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Arcanine|Protect||[still]
+|-fail|p1a: Arcanine
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798265123
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Arcanine|Extreme Speed|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|StockvishMetagross

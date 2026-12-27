@@ -1,0 +1,224 @@
+|t:|1798351812
+|gametype|doubles
+|player|p1|Stockvishy|170|1891
+|player|p2|Opponent|265|1647
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regice, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798351821
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798351846
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Sneasler|Fake Out|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|188/202
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|cant|p1b: Arcanine|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798351867
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Froslass|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|61/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|107/187|[from] item: Sitrus Berry
+|move|p2b: Sneasler|Close Combat|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Annihilape|Rage Fist|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|15/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798351887
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p2a: Froslass|Shadow Ball|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|99/204
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|21/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|118/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|111/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798351911
+|switch|p2a: Regice|Regice, L50|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Regice
+|-damage|p2a: Regice|81/100
+|move|p2b: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|93/187
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Regice|87/100|[from] ability: Ice Body
+|-heal|p1a: Annihilape|104/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|123/204|[from] Grassy Terrain
+|-heal|p2a: Regice|93/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798351937
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Sneasler|Dire Claw|p1b: Kingambit
+|-immune|p1b: Kingambit
+|move|p1a: Annihilape|Drain Punch|p2a: Regice
+|-supereffective|p2a: Regice|1
+|-damage|p2a: Regice|30/100
+|-heal|p1a: Annihilape|163/187|[from] drain|[of] p2a: Regice
+|move|p2a: Regice|Blizzard|p1a: Annihilape|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Annihilape|79/187
+|-damage|p1b: Kingambit|144/207
+|
+|-weather|none
+|-heal|p1a: Annihilape|90/187|[from] Grassy Terrain
+|-heal|p2a: Regice|36/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|156/207|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798351956
+|switch|p2a: Froslass|Froslass-Mega, L50, F|21/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Annihilape|Rage Fist|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Annihilape|101/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798351958
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|188/202
+|turn|7
+|
+|t:|1798351978
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Annihilape|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-damage|p1a: Annihilape|40/187
+|move|p1a: Annihilape|Drain Punch|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-heal|p1a: Annihilape|124/187|[from] drain|[of] p2a: Heatran
+|faint|p2a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Arcanine|200/202|[from] Grassy Terrain
+|-heal|p1a: Annihilape|135/187|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798351980
+|switch|p2a: Regice|Regice, L50|36/100
+|turn|8
+|
+|t:|1798351997
+|move|p2b: Sneasler|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Arcanine
+|move|p1a: Annihilape|Drain Punch|p2a: Regice
+|-supereffective|p2a: Regice|1
+|-damage|p2a: Regice|0 fnt
+|-heal|p1a: Annihilape|169/187|[from] drain|[of] p2a: Regice
+|faint|p2a: Regice
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798351997
+|switch|p1b: Rillaboom|Rillaboom, L50, F|123/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|9
+|
+|t:|1798352002
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Annihilape|Rage Fist|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Annihilape|180/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|135/204|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798352006
+|move|p2b: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-damage|p1a: Annihilape|162/187
+|move|p1a: Annihilape|Rage Fist|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Stockvishy

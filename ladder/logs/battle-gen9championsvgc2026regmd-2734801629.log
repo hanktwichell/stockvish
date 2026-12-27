@@ -1,0 +1,172 @@
+|t:|1798316895
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1925
+|player|p2|Opponent|102|1851
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798316903
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|172/172
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798316923
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p2a: Primarina|Hyper Voice|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Kingambit|140/207
+|-damage|p1b: Dragonite|162/172
+|move|p1a: Kingambit|Iron Head|p2a: Primarina
+|-damage|p2a: Primarina|32/100
+|
+|-heal|p2a: Primarina|39/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798316947
+|switch|p2a: Archaludon|Archaludon, L50, M|100/100
+|move|p2b: Salamence|Draco Meteor|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|-unboost|p2b: Salamence|spa|2
+|faint|p1b: Dragonite
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Salamence
+|-damage|p2b: Salamence|33/100
+|
+|upkeep
+|
+|t:|1798316948
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798316964
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|56/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798316971
+|move|p2a: Sneasler|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|101/155
+|cant|p1b: Sneasler|flinch
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798316973
+|switch|p2a: Primarina|Primarina, L50, F|39/100
+|turn|5
+|
+|t:|1798316979
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|move|p2a: Primarina|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Kingambit|80/207
+|-damage|p1b: Basculegion|170/197
+|move|p1a: Kingambit|Iron Head|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1798316980
+|switch|p2a: Salamence|Salamence-Mega, L50, M|33/100
+|turn|6
+|
+|t:|1798316983
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Archaludon|Aura Sphere|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Basculegion|Last Respects|p2b: Archaludon
+|-damage|p2b: Archaludon|21/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|upkeep
+|
+|t:|1798316983
+|switch|p1a: Sneasler|Sneasler, L50, F|101/155
+|turn|7
+|
+|t:|1798316985
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Basculegion|[spread] 
+|-activate|p1a: Sneasler|move: Protect
+|-activate|p1b: Basculegion|move: Protect
+|move|p2b: Archaludon|Draco Meteor|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798316987
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Basculegion|98/197
+|faint|p1a: Sneasler
+|move|p2b: Archaludon|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p2b: Archaludon|spa|2
+|faint|p1b: Basculegion
+|
+|win|Opponent

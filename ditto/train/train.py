@@ -5,7 +5,7 @@ import warnings; warnings.filterwarnings("ignore")
 import argparse, json, os, sys, time
 import numpy as np
 import torch
-from model import Tables, make, batch, losses
+from model import Tables, make, batch, losses, weights
 
 ap = argparse.ArgumentParser()
 ap.add_argument('tables'); ap.add_argument('out')
@@ -59,7 +59,7 @@ prob = np.array(prob) / sum(prob)
 n = sum(len(s[1]) for s in src)
 net = make(T, a.net)
 if a.init:
-    net.load_state_dict(torch.load(a.init, weights_only=True))
+    net.load_state_dict(weights(a.init), strict=False)
 params = sum(p.numel() for p in net.parameters())
 torch.manual_seed(a.seed * 100 + rank)
 if rank == 0: print(f'{n} records to train on, {sum(len(s[2]) for s in src)} held out; {params} parameters', flush=True)

@@ -1,0 +1,234 @@
+|t:|1798381613
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1901
+|player|p2|Opponent|266|1846
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798381624
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|1
+|
+|t:|1798381629
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Whimsicott
+|-damage|p1b: Whimsicott|53/137
+|move|p1b: Whimsicott|Moonblast|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Heatran|Flash Cannon|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798381633
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Whimsicott|Encore|p2a: Regidrago
+|-start|p2a: Regidrago|Encore
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Heatran|Flash Cannon|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-crit|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|upkeep
+|
+|t:|1798381634
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|3
+|
+|t:|1798381638
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|19/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798381642
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|69/100
+|-singleturn|p2b: Staraptor|move: Roost
+|move|p2a: Indeedee|Psychic|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Basculegion|183/227|[from] Recoil
+|
+|upkeep
+|
+|t:|1798381642
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798381645
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1a: Basculegion|[spread] 
+|-activate|p1a: Basculegion|move: Protect
+|-immune|p1b: Whimsicott
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798381649
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Indeedee|Psychic|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|124/198
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1798381653
+|switch|p1b: Basculegion|Basculegion, L50, M|183/227
+|move|p2a: Indeedee|Psychic|p1b: Basculegion
+|-damage|p1b: Basculegion|101/227
+|move|p2b: Regidrago|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|23/227
+|-damage|p2b: Regidrago|80/100|[from] item: Life Orb
+|move|p1a: Heatran|Flash Cannon|p2b: Regidrago
+|-damage|p2b: Regidrago|27/100
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|8
+|
+|t:|1798381656
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldend|move: Trick Room
+|
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798381659
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Regidrago|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Regidrago|17/100|[from] item: Life Orb
+|move|p1a: Heatran|Earth Power|p2a: Indeedee
+|-damage|p2a: Indeedee|69/100
+|
+|upkeep
+|
+|t:|1798381662
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|10
+|
+|t:|1798381664
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|move|p1a: Heatran|Earth Power|p2a: Indeedee
+|-damage|p2a: Indeedee|35/100
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|turn|11
+|
+|t:|1798381666
+|move|p1a: Heatran|Flash Cannon|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|move|p2b: Regidrago|Draco Meteor|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Staraptor
+|-damage|p2b: Regidrago|7/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798381667
+|switch|p1b: Whimsicott|Whimsicott, L50, F|53/137
+|turn|12
+|
+|t:|1798381669
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Whimsicott|Encore|p1a: Heatran
+|-start|p1a: Heatran|Encore
+|move|p1a: Heatran|Flash Cannon|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798381671
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Regidrago|Protect||[still]
+|-fail|p2b: Regidrago
+|move|p1a: Heatran|Flash Cannon|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|StockvishDragonite

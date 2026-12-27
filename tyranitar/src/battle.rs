@@ -81,6 +81,8 @@ pub struct Side {
 pub struct Battle {
     pub sides: [Side; 2], pub weather: Weather, pub wt: u8, pub terrain: Terrain, pub tt: u8, pub tr: u8, pub turn: u8, pub dice: Dice, pub winner: u8,
     queue: [Act; 4], done: [bool; 4], flag: [bool; 4], round: bool, last_faint: u8,
+    /// a switch in the middle of a turn is to be chosen: the turn goes on after it
+    mid: bool,
     /// speed ties settled so far (the differential test leaves those games out)
     pub ties: u16,
 }
@@ -102,7 +104,7 @@ impl Battle {
     pub fn new(a: &[Mon], b: &[Mon], dice: Dice) -> Battle {
         let mk = |t: &[Mon]| { let mut m = [t[0]; 4]; for i in 0..4 { if i < t.len() { m[i] = t[i]; } else { m[i].hp = 0; } }
             Side { mons: m, n: t.len().min(4) as u8, act: [0, if t.len() > 1 { 1 } else { NONE }], tailwind: 0, reflect: 0, lscreen: 0, veil: 0, wide: false, quick: false, fainted: 0, mega_used: false, tspikes: 0, spikes: 0, rocks: false, web: false } };
-        Battle { sides: [mk(a), mk(b)], weather: Weather::None, wt: 0, terrain: Terrain::None, tt: 0, tr: 0, turn: 0, dice, winner: NONE, queue: [Act::Pass; 4], done: [true; 4], flag: [false; 4], round: false, last_faint: 0, ties: 0 }
+        Battle { sides: [mk(a), mk(b)], weather: Weather::None, wt: 0, terrain: Terrain::None, tt: 0, tr: 0, turn: 0, dice, winner: NONE, queue: [Act::Pass; 4], done: [true; 4], flag: [false; 4], mid: false, round: false, last_faint: 0, ties: 0 }
     }
     pub fn start(&mut self, r: &mut dyn Replacer) { self.entry([true; 4]); self.after_action(r); self.turn = 1; }
 
@@ -1017,10 +1019,15 @@ impl Battle {
             if self.check_win() { return; }
         }
     }
-    /// The Pokémon named come in for slots that wait for one, and the next turn is ready to be chosen
+    /// A switch in the middle of a turn: these moves are still to come after it (`Pass`: that Pokémon has had its turn)
+    pub fn still_to_come(&mut self, acts: [Act; 4]) { self.queue = acts; self.done = acts.map(|a| a == Act::Pass); self.mid = true; }
+    /// The same, from inside a turn (what a `Replacer` is shown)
+    pub fn halfway(&mut self) { self.mid = true; }
+    /// The Pokémon named come in for slots that wait for one, the turn is played out if it was under way, and the next is ready to be chosen
     pub fn send(&mut self, picks: [u8; 4], r: &mut dyn Replacer) {
-        self.flag = [false; 4]; let mut w = [false; 4]; for p in 0..4 { if picks[p] != NONE { self.switch(p, picks[p], false); w[p] = true; } } for p in 0..4 { if self.id(p) != NONE && !self.up(p) { self.sides[p >> 1].act[p & 1] = NONE; } }
-        self.entry(w); self.after_action(r); if !self.over() { self.fill(r); }
+        self.flag = [false; 4]; let mut w = [false; 4]; for p in 0..4 { if picks[p] != NONE { self.switch(p, picks[p], false); w[p] = true; } } let mid = std::mem::take(&mut self.mid);
+        if !mid { for p in 0..4 { if self.id(p) != NONE && !self.up(p) { self.sides[p >> 1].act[p & 1] = NONE; } } }
+        self.entry(w); self.after_action(r); if self.over() { return; } if mid { self.moves(r); } else { self.fill(r); }
     }
     pub fn play_turn(&mut self, acts: [Act; 4], r: &mut dyn Replacer) {
         self.queue = acts; self.flag = [false; 4]; self.round = false;
@@ -1035,7 +1042,10 @@ impl Battle {
         let mut megas: Vec<usize> = (0..4).filter(|&p| !self.done[p] && matches!(self.queue[p], Act::Move { mega: true, .. }) && self.can_mega(p)).collect();
         megas.sort_by_key(|&p| -(self.aspeed(p) * 8 + self.roll(K::Tie, p, p, 0, 4) as i32));
         for p in megas { if self.can_mega(p) { self.mega(p); } }
-        // moves: the order is worked out again after each one
+        self.moves(r);
+    }
+    /// The moves of a turn and its end; the order is worked out again after each move
+    fn moves(&mut self, r: &mut dyn Replacer) {
         loop {
             let mut best: Option<((i32, i32), usize)> = None;
             for p in 0..4 {

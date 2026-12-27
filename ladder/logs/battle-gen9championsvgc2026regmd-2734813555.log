@@ -1,0 +1,130 @@
+|t:|1798320311
+|gametype|doubles
+|player|p1|Stockvishy|170|1587
+|player|p2|Opponent|265|1682
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Archaludon, L50, F|
+|teampreview|4
+|
+|t:|1798320332
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798320358
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Charizard|88/155
+|-damage|p1b: Indeedee|111/177
+|move|p1a: Charizard|Heat Wave|p2b: Salamence|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-miss|p1a: Charizard|p2b: Salamence
+|move|p1b: Indeedee|Psychic|p2b: Salamence
+|-damage|p2b: Salamence|54/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798320377
+|move|p1b: Indeedee|Helping Hand|p1a: Charizard
+|-singleturn|p1a: Charizard|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Basculegion|Aqua Jet|p1a: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|36/155
+|move|p2b: Salamence|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Indeedee|44/177
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798320379
+|switch|p1a: Whimsicott|Whimsicott, L50, F|137/137
+|turn|3
+|
+|t:|1798320389
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2b: Salamence|Hyper Voice|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-supereffective|p1b: Sneasler|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/137
+|-damage|p1b: Sneasler|53/155
+|move|p1a: Whimsicott|Moonblast|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p2a: Basculegion|Last Respects|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798320391
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|switch|p1a: Indeedee|Indeedee-F, L50, F|44/177
+|turn|4
+|
+|t:|1798320393
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p2a: Basculegion|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|faint|p1a: Indeedee
+|-damage|p2a: Basculegion|75/100|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798320396
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|45/100
+|move|p2a: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Opponent

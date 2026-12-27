@@ -1,0 +1,133 @@
+|t:|1798319249
+|gametype|doubles
+|player|p1|Stockvishy|170|1619
+|player|p2|Opponent|1|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798319258
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798319263
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1b: Dragonite|Dragon Pulse|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|57/100
+|move|p2a: Kangaskhan|Hammer Arm|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|91/207
+|-unboost|p2a: Kangaskhan|spe|1
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|39/207
+|-unboost|p2a: Kangaskhan|spe|1
+|-hitcount|p1a: Kingambit|2
+|move|p2b: Farigiraf|Thunderbolt|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798319266
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798319270
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|move|p1a: Sneasler|Close Combat|p2a: Sylveon
+|-resisted|p2a: Sylveon|1
+|-damage|p2a: Sylveon|56/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|140/155|[from] item: Life Orb
+|move|p1b: Dragonite|Dragon Pulse|p2b: Farigiraf
+|-damage|p2b: Farigiraf|47/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|71/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798319274
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|move|p2a: Sylveon|Hyper Voice|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Basculegion|107/210
+|-damage|p1b: Dragonite|104/168
+|move|p2b: Farigiraf|Psychic Noise|p1b: Dragonite
+|-damage|p1b: Dragonite|59/168
+|-start|p1b: Dragonite|move: Heal Block
+|move|p1b: Dragonite|Dragon Pulse|p2b: Farigiraf
+|-damage|p2b: Farigiraf|16/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798319277
+|move|p2a: Sylveon|Hyper Voice|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-crit|p1b: Dragonite
+|-damage|p1a: Basculegion|14/210
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p2b: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798319279
+|switch|p1a: Sneasler|Sneasler, L50, F|140/155
+|turn|5
+|
+|t:|1798319281
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Sylveon|Hyper Voice|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Farigiraf|Thunderbolt|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798319283
+|move|p2a: Sylveon|Hyper Voice|p1a: Sneasler
+|-damage|p1a: Sneasler|17/155
+|move|p2b: Farigiraf|Psychic Noise|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent

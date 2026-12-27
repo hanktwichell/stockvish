@@ -1,0 +1,153 @@
+|t:|1798364931
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2003
+|player|p2|Opponent|2|2021
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798364941
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798364943
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-immune|p2b: Sylveon
+|
+|upkeep
+|turn|2
+|
+|t:|1798364945
+|move|p1a: Regidrago|Draco Meteor|p2a: Basculegion
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|-unboost|p1a: Regidrago|spa|2
+|-damage|p1a: Regidrago|250/277|[from] item: Life Orb
+|move|p1b: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sylveon|Hyper Voice|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Whimsicott|28/137
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798364947
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798364949
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Heatran|Heat Wave|p2b: Sylveon|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Sylveon|69/100
+|-status|p2b: Sylveon|brn
+|move|p2b: Sylveon|Yawn|p1a: Heatran
+|-start|p1a: Heatran|move: Yawn|[of] p2b: Sylveon
+|
+|-damage|p2b: Sylveon|63/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798364951
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|move|p1b: Whimsicott|Moonblast|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|4/100
+|move|p1a: Heatran|Flash Cannon|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Sylveon|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|178/198
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-damage|p2b: Sylveon|57/100 brn|[from] brn
+|-end|p1a: Heatran|move: Yawn|[silent]
+|-status|p1a: Heatran|slp
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798364952
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|turn|5
+|
+|t:|1798364955
+|cant|p1a: Heatran|slp
+|move|p2a: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Heatran
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Basculegion|Last Respects|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|turn|6
+|
+|t:|1798364957
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798364959
+|move|p2a: Sneasler|Gunk Shot|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|138/227
+|-status|p1b: Basculegion|psn
+|move|p1b: Basculegion|Wave Crash|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Basculegion|86/227 psn|[from] Recoil
+|
+|win|StockvishDragonite

@@ -1,0 +1,139 @@
+|t:|1798261989
+|gametype|doubles
+|player|p1|Opponent|102|1729
+|player|p2|Stockvishy|266|1896
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798262000
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Heatran|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798262024
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Heatran|Heatran-Mega, L50, F
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Salamence|125/172
+|-damage|p2b: Rillaboom|42/204
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-heal|p2b: Rillaboom|54/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798262024
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|2
+|
+|t:|1798262041
+|move|p1b: Rillaboom|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|103/172
+|move|p2b: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|67/100
+|cant|p2a: Salamence|flinch
+|move|p1a: Whimsicott|Moonblast|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-heal|p1a: Whimsicott|73/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|66/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798262044
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1798262059
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Whimsicott|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|8/204
+|move|p2a: Arcanine|Flare Blitz|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|60/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Whimsicott|79/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798262059
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|4
+|
+|t:|1798262063
+|move|p1b: Rillaboom|Fake Out|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|187/202
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|137/207
+|cant|p2a: Arcanine|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|37/100
+|-damage|p2b: Kingambit|117/207|[from] item: Life Orb
+|
+|-heal|p1a: Whimsicott|85/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|199/202|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|43/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|129/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798262065
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Sucker Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Kingambit|109/207|[from] item: Life Orb
+|move|p2a: Arcanine|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Stockvishy

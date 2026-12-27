@@ -1,0 +1,37 @@
+# Dragonite: decisions
+
+Newest at the end. An overturned decision gets a new entry. Evidence and details: [ENGINE.md](ENGINE.md) under the same date. The first version of this page was written on Dec 27, 2026, from the log; it holds the choices that still bind.
+
+## From the owner
+- **Dec 16.** Build a Stockfish for VGC doubles: propose teams, play open and closed team sheets, reach Champion rank with a team of its own. It may use its own simulator.
+- **About Dec 20-22.** The engine is called Dragonite; any change to a version being tested gets a new number, an improvement 0.1. Results of different versions stay apart in the tables.
+- **About Dec 20-22.** The look-ahead goes to the end of the battle, not two turns.
+- **Time:** 1 to 3 seconds a move; 8 seconds for team preview.
+- **Dec 24-25.** Dragonite tunes its own spreads; the ten tuned-spread teams may play on the ladder.
+- **Dec 26.** v1.9 plays the normal ladder with the new Team S (250 games), best of three with Team A, then The Martyrs + Staraptor + Regidrago (250 games). Bots share one opponent memory.
+- **Dec 27.** Keep developing through v1.15. Understood as development: each new version or changed team still needs the owner's yes before it plays on the ladder.
+- **Licence:** GNU AGPL v3.
+
+## How things are judged
+- **Dec 24. Games between our own engines don't rank ladder strength.** They use the same model of people, so a better one isn't rewarded. Ladder rounds are compared with `tools/ladder_fit.py`, which allows for the opponents met.
+- **Dec 25. A retuned team is proposed only when a second run on new games, or the full ladder settings on other lists, agrees.** The best of many short tries is partly luck; several winners fell back on new dice.
+- **Dec 26-27. Preview ideas are judged by who won real ladder games between the same two teams** (`tools/look/`), then need only do no harm in simulated games. Strong bots win whatever their plan, so only games of the same matchup are compared.
+  Rejected: sets read from the game itself. A long game shows more of a team, so such data knows how it ended.
+- **A number is given only after the tests are passed**; until then a version is a candidate. An idea that fails gives its number to the next one.
+
+## Design choices in play
+- **Search:** both sides choose at once, so a turn is solved as a table of their choices and ours, with games played on by a model of people and valued by a network. A growing tree in its place (`dragonite/`) was tried and dropped on Dec 25.
+- **v1.6-1.9.** Preview plays every plan as short games against what they'd bring (`rc=6`), with an older people model playing half (`rh=`). Mixed into v1.6 because simulated judges disagreed; on real games it costs a fifth (Dec 27), so v1.12 removes it.
+- **v1.9.** The opponent memory is shared by all our bots; games against the same six of ours count eight times, as regulars answer our team. Our own results with a plan count only for the engine that played it.
+- **v1.10 (candidate). Salamence's network looks at the first position** in preview, 45%, beside the race. Session's decision, with Salamence's agreement and credit.
+- **v1.10. A book of previews worked out ahead** for the teams we keep meeting. Dec 27: a page is made with what the opponent brings against that team of ours, records it, and steps aside when they've played us otherwise (more than 0.2 of a four over the last 20 games). Before, pages used their average picks, which were wrong for the regular we meet most.
+- **v1.11 (candidate). That network trained further on our own ladder games**, 55%.
+- **v1.12 (candidate). Salamence's policy plays the race, 3 turns a game.** Explains more of who won than any mixture with the people models. Rejected: a half-and-half mixture, played to the end, sharper probabilities, replacements chosen by evaluation.
+
+## Tried and dropped
+- **Dec 25-27, for v1.9 or later:** a new people model (no gain on 5,232 ladder turns); more guesses at hidden sets; longer preview play-outs for slow teams; Salamence's policy in the move search (`pm=` for moves, no gain on 2,128 ladder turns).
+- **Dec 25. Dragonite 2.0** (`dragonite/`), the growing tree: level with v1.8 on 1,511 of our ladder turns, no gain worth a version; the code is kept.
+
+## Dec 27
+- **Teams:** the Teams session retunes The Martyrs + Staraptor + Regidrago, this session the new Team S, so the work isn't done twice.
+- **Handoff files:** this page and [STATE.md](STATE.md) are kept from today, as the documentation session asks for the owner.

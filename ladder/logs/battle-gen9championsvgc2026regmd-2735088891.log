@@ -1,0 +1,198 @@
+|t:|1798380501
+|gametype|doubles
+|player|p1|Opponent|265|1681
+|player|p2|Stockvishy|170|1820
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798380509
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798380515
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1a: Farigiraf|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Indeedee|[spread] 
+|-activate|p2a: Metagross|move: Protect
+|-activate|p2b: Indeedee|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798380517
+|switch|p2b: Whimsicott|Whimsicott, L50, F|137/137
+|move|p1a: Farigiraf|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Regidrago|Dragon Energy|p2b: Whimsicott|[spread] p2a
+|-immune|p2b: Whimsicott
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|59/155
+|move|p2a: Metagross|Psychic Fangs|p1b: Regidrago
+|-damage|p1b: Regidrago|5/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798380519
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|move|p2a: Metagross|Psychic Fangs|p1b: Incineroar
+|-immune|p1b: Incineroar
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|4
+|
+|t:|1798380522
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|move|p1b: Incineroar|Darkest Lariat|p2a: Regidrago
+|-damage|p2a: Regidrago|132/277
+|move|p1a: Farigiraf|Psyshock|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|147/177
+|move|p2b: Indeedee|Psychic|p1a: Farigiraf
+|-resisted|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|84/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798380524
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Farigiraf|Psyshock|p2a: Regidrago
+|-damage|p2a: Regidrago|6/277
+|move|p1b: Incineroar|Parting Shot|p2a: Regidrago
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2a: Regidrago|spa|1
+|
+|t:|1798380527
+|switch|p1b: Primarina|Primarina, L50, F|100/100|[from] Parting Shot
+|move|p2a: Regidrago|Draco Meteor|p1b: Primarina
+|-immune|p1b: Primarina
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798380530
+|move|p1a: Farigiraf|Helping Hand|p1b: Primarina
+|-singleturn|p1b: Primarina|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Primarina|Hyper Voice|p2b: Indeedee|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-damage|p2b: Indeedee|25/177
+|-damage|p1b: Primarina|90/100|[from] item: Life Orb
+|move|p2b: Indeedee|Psychic|p1b: Primarina
+|-damage|p1b: Primarina|65/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798380533
+|switch|p2a: Whimsicott|Whimsicott, L50, F|137/137
+|move|p1b: Primarina|Hyper Voice|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|79/137
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|-damage|p1b: Primarina|56/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psyshock|p2a: Whimsicott
+|-damage|p2a: Whimsicott|13/137
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798380536
+|switch|p2b: Regidrago|Regidrago, L50|6/277
+|turn|8
+|
+|t:|1798380540
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Regidrago|Draco Meteor|p1a: Farigiraf|[miss]
+|-miss|p2b: Regidrago|p1a: Farigiraf
+|move|p1b: Primarina|Hyper Voice|p2b: Regidrago|[spread] p2b
+|-activate|p2a: Whimsicott|move: Protect
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1b: Primarina|46/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798380540
+|switch|p2b: Metagross|Metagross-Mega, L50|59/155
+|turn|9
+|
+|t:|1798380544
+|move|p1b: Primarina|Moonblast|p2b: Metagross
+|-resisted|p2b: Metagross|1
+|-damage|p2b: Metagross|1/155
+|-damage|p1b: Primarina|36/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psyshock|p2b: Metagross
+|-resisted|p2b: Metagross|2
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|move|p2a: Whimsicott|Moonblast|p1a: Farigiraf
+|-damage|p1a: Farigiraf|54/100
+|-unboost|p1a: Farigiraf|spa|1
+|
+|upkeep
+|turn|10
+|
+|t:|1798380547
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Farigiraf|Psyshock|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798380550
+|move|p1a: Farigiraf|Psyshock|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|Opponent
