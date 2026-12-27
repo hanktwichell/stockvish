@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-27 21:35 UTC
+Updated: 2026-12-27 22:00 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -26,7 +26,7 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 1. v1.14, first piece: a preview book for the new Team S against the 38 sixes of the best-of-three field (this machine, started 21:36 UTC, about 95 minutes). Then own preview against book on new dice, page by page; best of three has no book so far. Remembering a set's leads is near its limit (ENGINE.md, Dec 24), so that isn't where v1.14 looks first.
-   Finished: v1.13 against v1.9 in best-of-three sets, open sheets, memory on, 1 s a move, the eleven ladder teams: **160-80 (66.7 ±6.3%)**, no faults; by game 157-83, 149-91, 52-38, so no growing lead from what game 1 showed. Next: ask the owner whether v1.13 plays best of three.
+   Finished: v1.13 against v1.9 in best-of-three sets, open sheets, memory on, 1 s a move, the eleven ladder teams: **160-80 (66.7 ±6.3%)**, no faults; by game 157-83, 149-91, 52-38, so no growing lead from what game 1 showed. The owner approved v1.13 for best of three (Dec 27): it takes over from v1.9, same new Team S, once v1.9 has played 150 matches with it. Spec: `eng:2000:ots:pv=8000:rc=3:pm=0,0,1@data/candidates/salamence_net.bin:lk=0.3/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/4/0.35:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=FILE:pick=max:style=greedy:te=5:op:hb:bk:tp:own:rp=data/candidates/reply_v17.json:ag=1:mv=SALAMENCE_BINARY:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5` (no `um`, `by=` or `book=`; the match ran it at 1 s and 4 s).
    Finished: which team for best of three. Against the 38 sixes our bots met there, 800 games a team, open sheets: The Martyrs + Staraptor + Regidrago +6.5 ±4.3, Team A Fake Out +5.9 ±4.2 and the new Team S +5.2 ±4.2 over Team A. The owner chose the new Team S (Dec 27).
 2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.12 with the new Team S, 250 games, started Dec 27 about 18:45 UTC, to compare with v1.9's 159-91 with the same team. The Martyrs + Staraptor + Regidrago finished with v1.9 at 130-120 (52%). Best of three: the owner approved the new Team S in Team A's place (Dec 27); v1.9 and every setting stay, switched 21:29 UTC (arm `bo3-2`). Team A's final record with v1.9: 253-171 (59.7%); v1.8's 449-274 (62.1%).
    Queued: v1.13 with the new Team S, 250 games (owner's yes, Dec 27), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
