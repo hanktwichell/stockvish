@@ -1,0 +1,182 @@
+|t:|1798377029
+|gametype|doubles
+|player|p1|Opponent|1|1623
+|player|p2|Stockvishy|170|1725
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798377100
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|167/167
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798377115
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Raichu|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|91/100
+|move|p2b: Sneasler|Gunk Shot|p1b: Regidrago
+|-damage|p1b: Regidrago|21/100
+|
+|-heal|p1b: Regidrago|27/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798377130
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|126/207
+|-unboost|p1b: Regidrago|spa|2
+|move|p1a: Dondozo|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|36/207
+|-damage|p1a: Dondozo|88/100|[from] Recoil
+|
+|-heal|p1b: Regidrago|33/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|48/207|[from] Grassy Terrain
+|-heal|p1a: Dondozo|94/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|100/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798377145
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Raichu|Zap Cannon|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p2b: Kingambit|60/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798377161
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|39/100
+|-damage|p2b: Kingambit|40/207|[from] item: Life Orb
+|move|p1a: Dondozo|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1a: Dondozo|94/100|[from] Recoil
+|
+|-heal|p1b: Rillaboom|45/100|[from] Grassy Terrain
+|-heal|p1a: Dondozo|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798377163
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798377179
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798377194
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|43/100
+|-status|p1a: Dondozo|par
+|move|p1a: Dondozo|Earthquake|p2a: Raichu|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-heal|p1a: Dondozo|49/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798377194
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|7
+|
+|t:|1798377209
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|55/100 par|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798377225
+|move|p2b: Sneasler|Close Combat|p1a: Dondozo
+|-damage|p1a: Dondozo|32/100 par
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|4/100 par
+|move|p1a: Dondozo|Earthquake|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Basculegion|85/195
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1a: Dondozo|10/100 par|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798377240
+|move|p2a: Basculegion|Liquidation|p1a: Dondozo
+|-resisted|p1a: Dondozo|1
+|-damage|p1a: Dondozo|2/100 par
+|move|p1a: Dondozo|Order Up|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

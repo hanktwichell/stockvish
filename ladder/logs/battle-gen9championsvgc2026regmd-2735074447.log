@@ -1,0 +1,129 @@
+|t:|1798377374
+|gametype|doubles
+|player|p1|Stockvishy|170|1634
+|player|p2|Opponent|170|1617
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798377382
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Glimmora|Glimmora, L50, F|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|1
+|
+|t:|1798377385
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-crit|p2a: Glimmora
+|-resisted|p2b: Garchomp|1
+|-damage|p2a: Glimmora|31/100
+|-damage|p2b: Garchomp|61/100
+|move|p2a: Glimmora|Power Gem|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798377387
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|turn|2
+|
+|t:|1798377390
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Glimmora|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|-damage|p1a: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798377391
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1798377393
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Sneasler|Close Combat|p2b: Metagross
+|-damage|p2b: Metagross|51/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p1a: Regidrago|Dragon Energy|p2b: Metagross|[spread] p2a,p2b
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Metagross|11/100
+|faint|p2a: Glimmora
+|-damage|p1a: Regidrago|223/277|[from] item: Life Orb
+|move|p2b: Metagross|Psychic Fangs|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798377394
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798377397
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|65/100
+|move|p1a: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Regidrago|196/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798377399
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Regidrago|Earth Power|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|-damage|p1a: Regidrago|169/277|[from] item: Life Orb
+|
+|win|Stockvishy
