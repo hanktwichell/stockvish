@@ -175,3 +175,18 @@ entry that overturns one names it.
 - What: `c64` stays the battle network; further gains are to come from a wider network that is cheaper to run. `e128` against `c64` at equal search size added as a diagnostic before `e128` was trained.
 - Why: the narrow network is full. `e64` 50.0% ± 1.2 against `c64` (4,000 games); held-out value loss on shard 24 -0.0003 ± 0.0016, while `c128` is -0.0064 ± 0.0038.
 - Rejected: more rounds at this size. Decided: session.
+
+## D37. v1.5 does not go on the ladder; candidates are also measured without tiles (Dec 27, about 21:00). Overtakes D35
+- What: the integrator stopped the switch. The owner's yes (20:13) was for the setting with the wide preview network and is void in practice. Every ladder candidate is from now on also measured with `SAL_NOTILES=1`.
+- Why: the ladder machine has no AMX. Its preview searches: v1.4 45-55, v1.5 0-17. v1.5 was handed over without being tried that way. Decided: integrator (stop), session (measuring).
+
+## D38. v1.5 without the wide preview network does not replace v1.4 (Dec 27, 22:43)
+- Why: rule set beforehand (interval clear of 50% against v1.4). Result 51.1% ± 1.5 over 3,600 games. Decided: session, by the rule.
+
+## D39. No more self-play rounds like round 11 (Dec 27). Widens D36
+- Why: `e64` 50.0% ± 1.2 against `c64`; `e128` held-out loss +0.0002 ± 0.0025 against `c128`. 300,000 more games taught neither size anything. Decided: session.
+
+## D40. v1.6, second plan: the wide network at preview in one world only (Dec 27, 22:50)
+- What: `pvnet=own:pvgrid=1` (`d08099d32`); three rules set beforehand (LOG.md "v1.6, the second plan").
+- Why: the ladder machine can afford it: here without tiles 48 to 62 searches against 61 to 71 with no wide network.
+- Rejected: the preview as in v1.5 (too slow there), the narrow preview (D38). Decided: session.
