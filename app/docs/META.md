@@ -149,7 +149,7 @@ For the first Reg M-D majors (Atlanta, 15 January), none of which had been playe
 - 24 December 2026, from 27 online tournaments: `scripts/meta/results/forecast-2026-12-24-atlanta.json`.
 - 27 December 2026, from 32: `scripts/meta/results/forecast-2026-12-27-atlanta.json`. New in it are the Victory Road Circuit's
   challenges of 13 and 20 December (531 teams), which aren't on Limitless. The forecaster is the frozen one; it counts them
-  like any other online tournament. They moved no Pokémon by more than about a point.
+  like any other online tournament at first, which moved no Pokémon by more than about a point; see the switches below.
 
 That Reg M-D is what they will play is an assumption from the season so far. When they have been played, this is a second
 blind test, to be reported here whatever it says, for both.
@@ -157,7 +157,9 @@ blind test, to be reported here whatever it says, for both.
 **The Victory Road switches.** The Meta tab can count all teams of the challenges, only those of Day 2 (who played on after
 the eight rounds of Day 1: 39 and 36 teams), or none, at one, three or six times the weight of an online tournament; six is
 about a major. The forecaster stays the frozen one: a weight of three is the event given to it three times, and Day 2 is
-repeated until it weighs what its whole challenge does. The page opens with all teams at one, which is the forecast on record.
+repeated until it weighs what its whole challenge does. The page opens with Day 2 only at three
+(`DEFAULT` in `victoryroad.py`; the owner's choice, 27 December), and its pairs, teams and test field are made from that. The
+forecast on record has every setting, so Atlanta will judge them all; the plain frozen forecaster is all teams at one.
 
 How each setting would have done at the 12 Reg M-C majors (`victoryroad.py`; every major in `results/victoryroad.txt`). This
 isn't blind, as the majors were known, but nothing was fitted:

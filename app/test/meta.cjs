@@ -23,12 +23,14 @@ const shot = process.env.META_SHOTS;
     await page.click('#meta-all'); assert.ok(await page.locator('#meta-next .fore-table tr').count() > 40); await page.click('#meta-all');
     // The Victory Road switches change the forecast, and back again.
     const table = () => page.textContent('#meta-next .fore-table'), plain = await table();
-    await page.click('[data-vr-teams=day2]'); await page.click('[data-vr-weight="6"]');
-    assert.notEqual(await table(), plain); assert.match(await table(), /Victory Road Day 2/);
+    const on = q => page.getAttribute(q, 'aria-pressed');
+    assert.equal(await on('[data-vr-teams=day2]'), 'true'); assert.equal(await on('[data-vr-weight="3"]'), 'true'); assert.match(plain, /Victory Road Day 2/);
+    await page.click('[data-vr-weight="6"]'); assert.notEqual(await table(), plain);
     assert.equal(await page.getAttribute('[data-vr-weight="6"]', 'aria-pressed'), 'true');
     if (shot) await page.locator('#meta-next').screenshot({ path: `${shot}-day2.png` });
     await page.click('[data-vr-teams=off]'); assert.ok(await page.isDisabled('[data-vr-weight="1"]')); assert.match(await page.textContent('#vr-record'), /leaving Victory Road out had 89\.3%/);
-    await page.click('[data-vr-teams=all]'); await page.click('[data-vr-weight="1"]'); assert.equal(await table(), plain);
+    await page.click('[data-vr-teams=all]'); assert.doesNotMatch(await table(), /Day 2/);
+    await page.click('[data-vr-teams=day2]'); await page.click('[data-vr-weight="3"]'); assert.equal(await table(), plain);
     assert.ok(await page.locator('#meta-bring .team-card').count() >= 6);
     // Every major is in the table; picking one tells its story.
     assert.equal(await page.locator('[data-event]').count(), 16);
