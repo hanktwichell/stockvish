@@ -564,3 +564,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - together against a64, 16,000 quick games, seed 7501: 51.3% ± 0.6, read in the match file. Lower end above 50: by the rule set at 13:43, round 1 may start once the thin test has decided the kind of games.
 - So most of the 1.5 points against "alone" were real gain. Not answered: whether c64 gains from its own games, because a64 learned here from a stronger player.
 - Salamence's session traced the illegal answer to its own disguised Zoroark, not Encore; v1.4 has the fault too (told by the builder, not checked). Repairs and the position go into the builder's build and fault check.
+
+## 2026-12-27 14:51: thin games dropped, round 1 started with whole games
+
+- Result (builder's commit bd1347587, read in the raw file): thin games keep -4% [-29, 15] of the gain, 75% asked, on 60,000 games not looked at before. DROPPED, no second recipe. The builder had given it 60%. Likely reason: 25 passes over few positions, learned by heart.
+- Training on whole games held its gain on the new games (loss 0.37765 to 0.37468).
+- Round 1 of ten started on helper 1 alone, whole games by c64, 600,000, about 4 hours. Alone, ten rounds take about 40 hours: deciding match from the morning of Dec 29. With the draft release about half that from the round helper 2 joins; about 0.6 GB a round, deleted on arrival.
+- To watch: 34 GB of games against 15 GB of memory may slow the training from round 2 on; the builder reports the speed before round 2.
