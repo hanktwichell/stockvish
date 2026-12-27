@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-27 17:40 UTC
+Updated: 2026-12-27 18:12 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -25,7 +25,8 @@ v1.13's: `eng:2000:cts:pv=8000:rc=3:pm=0,0,1@data/candidates/salamence_net.bin:l
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
-1. Nothing on this machine.
+1. **Which team for best of three (v1.14)** (this machine): `tools/swarm/compare.sh` with seven of our teams, open sheets, against the 38 sixes our best-of-three bots met most since Dec 25 (`tools/logs/bo3_field.py`), 800 games a team.
+   v1.13 with open sheets, 100 games each at 2 s and 8 s: 56-44 against v1.12, 50-50 against Salamence v1.4.
 2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.9 with The Martyrs + Staraptor + Regidrago for 250 games (owner's yes), 57-60 after 117 (12:12 UTC, Dec 27); its main loser is one regular's team (f14). v1.9 on best of three with Team A, to compare with v1.8's 407-238.
    Queued after The Martyrs: v1.12 with the new Team S (owner's yes, 250 games), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
 3. **The Teams session** searches changes to The Martyrs + Staraptor + Regidrago (agreed Dec 27); the new Team S is this session's.

@@ -2024,3 +2024,7 @@ Now every pair is tried once until 85% of the time, twice until 60%, and the res
 
 **v1.13's last checks (Dec 27).** The clocked first pass with Dragonite's own moves, 1 s a move, against v1.12: 94-106 (47.0 ±7), level within the error, in 1.07 s a decision against 1.28. The final spec (no second preview) against v1.12 at ladder settings: 55-45, with the earlier 65-35 **120-80** (60.0 ±6.8).
 Real Showdown rules, new Team S with book and memory against the heuristic player, lists f01-f24: 24-0, all previews from the book, all 173 moves Salamence's, no fallback, slowest reply 2.0 s. Rust and harness suites pass (81/81).
+
+**Best of three: the version has moved little, the team may matter more (Dec 27).** 3,641 matches: v1.9 with Team A 224-139 (62%), v1.8 with Team A 449-274 (62%), Tyranitar v1.9 to v1.11 with Team S 267-105 (72%). Allowing for the opponents (`ladder_fit.py` on `bo3.json`): v1.9 +56 ±66 over v1.8, Tyranitar v1.10 with Team S
++108 ±73 and v1.11 +100 ±87 over v1.9 with Team A. In Versus v1.11 beat v1.9 with the same teams too, so engine and team both count. v1.9 wins 57% of first games, 70% of second games after a win and 51% after a loss.
+v1.13 with open sheets, 100 games each at ladder times: 56-44 against v1.12, 50-50 against Salamence v1.4.
