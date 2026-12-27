@@ -31,6 +31,7 @@ before you run anything.
 | [`desktop/`](desktop) | **Stockvish for desktop** | The app for macOS, Windows and Linux, with the engine running natively and your teams, notes and replays as files. | Rust and JavaScript |
 
 How they fit together, who owns what and how changes reach `main`: [`docs/WORKING_TOGETHER.md`](docs/WORKING_TOGETHER.md).
+Where each project stands and how to continue one: [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
 ## Quick start
 
@@ -54,7 +55,7 @@ cd teambuilder && npm test && npm run validate
 GitHub Pages serves this repository from `main` as it is: [`index.html`](index.html) is the overview, `/teams/` opens the
 team ratings (`teambuilder/site/index.html`), `/app/` is the full app running in the browser (`app/site/`, built by
 `npm run build:web` in `app/` and committed), `/review/` is the engine's game review in the browser, built from
-`engine/web/` by `scripts/build-review.sh` and committed, and `/ladder/` lists the engines' Showdown ladder games: best of one there, best of three at `/ladder/bo3/`, random doubles at `/ladder/random/`.
+`engine/web/` by `scripts/build-review.sh` and committed, and `/ladder/` lists the engines' Showdown ladder games: best of one there, best of three at `/ladder/bo3/`, random doubles at `/ladder/random/`, random singles at `/ladder/random-singles/`.
 
 ## History
 

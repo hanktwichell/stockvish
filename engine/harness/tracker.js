@@ -128,6 +128,7 @@ class Mon {
     this.choiceLock = '';
     this.megaEvolved = false;
     this.timesSwitchedIn = 0;
+    this.shownAs = null;         // the teammate's name it goes by in the log (a disguised Zoroark we know of)
   }
   get hpPercent() {
     if (this.fainted) return 0;
@@ -175,9 +176,8 @@ class Tracker {
       return id.slot !== null ? side.active[id.slot] : null;
     }
     // active slot first (handles Illusion reveals and duplicate names), then by name
-    if (id.slot !== null && side.active[id.slot] && side.active[id.slot].name === id.name && !details) {
-      return side.active[id.slot];
-    }
+    const here = id.slot !== null && !details ? side.active[id.slot] : null;
+    if (here && (here.name === id.name || here.shownAs === id.name)) return here;
     let m = side.mons.find(x => x.name === id.name);
     if (!m && details) {
       const d = parseDetails(details);
@@ -218,7 +218,8 @@ class Tracker {
 
   // --- handlers ---------------------------------------------------------------------------------------------
 
-  on_player(args) { if (args[0] && args[1] !== undefined) this.sides[args[0]].name = args[1]; }
+  // (a player who leaves the room is told of again with an empty name: the name stays)
+  on_player(args) { if (args[0] && args[1]) this.sides[args[0]].name = args[1]; }
   on_gametype(args) { this.gameType = args[0]; }
   on_clearpoke() { for (const s of Object.values(this.sides)) s.preview = []; }
   on_poke(args) {
@@ -293,7 +294,13 @@ class Tracker {
    * LockMove result). Correct the tracker's guesses (Own Tempo rampages end silently) for our active Pokémon.
    */
   applyRequest(request) {
-    if (!request || !request.active || !request.side || request.side.id !== this.perspective) return;
+    if (!request || !request.side || request.side.id !== this.perspective) return;
+    const was = new Map((this.own || []).map(x => [x.name, x.maxhp]));
+    this.own = (request.side.pokemon || []).map(p => {
+      const name = parseIdent(p.ident).name;
+      return {name, details: p.details, illusion: toID(p.baseAbility || p.ability) === 'illusion', maxhp: +(/\/(\d+)/.exec(p.condition) || [])[1] || was.get(name) || 0};
+    });
+    if (!request.active) return;
     const side = this.sides[this.perspective];
     request.active.forEach((act, i) => {
       const p = request.side.pokemon[i];
@@ -385,11 +392,38 @@ class Tracker {
     return {mon: s.mon};
   }
 
+  /**
+   * Our own Pokémon that comes in as `name` with this HP: the disguised Zoroark if the HP can only be its (`own`: our last
+   * request), else null. The log names the one it is disguised as, which may be on the field too.
+   */
+  disguised(id, hp) {
+    if (id.side !== this.perspective || !this.own) return null;
+    const max = (parseHP(hp) || {}).maxhp, shown = this.own.find(x => x.name === id.name);
+    if (!max || !shown || shown.illusion || !shown.maxhp || shown.maxhp === max) return null;
+    return this.own.find(x => x.illusion && x.maxhp === max) || null;
+  }
+
+  /**
+   * The opponent sends in a Pokémon that stands beside it already, so one of the two is a Zoroark: the one that was there,
+   * as Illusion takes the look of the last Pokémon in the back.
+   */
+  unmask(m) {
+    const shown = m.name, fake = this.sides[m.side].preview.find(x => /^Zor(ua|oark)/.test(x.species));
+    if (!fake) return;
+    const at = `${m.side}${'ab'[m.slot]}`, hp = m.exact || m.maxhp !== 100 ? `${m.hp}/${m.maxhp}` : `${m.hp}/100`;
+    this.on_replace([`${at}: ${dex.species.get(fake.species).baseSpecies}`, fake.details, `${hp}${m.status ? ' ' + m.status : ''}`]);
+    this.sides[m.side].active['ab'.indexOf(at[2])].shownAs = shown;
+  }
+
   switchIn(args, kw, isDrag) {
     const id = parseIdent(args[0]);
     const side = this.sides[id.side];
+    const own = this.disguised(id, args[2]);
+    const shown = args[0];
+    if (own) args = [args[0].replace(/: .*/, `: ${own.name}`), own.details, ...args.slice(2)];
     const m = this.mon(args[0], args[1]);
     const d = parseDetails(args[1]);
+    if (!own && id.side !== this.perspective && m.slot !== null && m.slot !== id.slot && !m.fainted && side.active[m.slot] === m) this.unmask(m);
     const prev = side.active[id.slot];
     // Baton Pass hands over boosts and some volatiles; Shed Tail hands over the substitute
     const from = kw.from ? String(kw.from) : '';
@@ -418,6 +452,7 @@ class Tracker {
     m.timesSwitchedIn++;
     if (m.status === 'tox') m.statusTurns = 0;
     m.illusionStart = {hp: m.hp, maxhp: m.maxhp, exact: m.exact, movesKnown: m.moves.length};
+    m.shownAs = own ? parseIdent(shown).name : null;
     if (passed) { m.boosts = passed.boosts; Object.assign(m.volatiles, passed.volatiles); }
     this.setHP(m, args[2]);
     this.events.push({type: isDrag ? 'drag' : 'switch', turn: this.turn, side: id.side, slot: id.slot,
@@ -427,7 +462,10 @@ class Tracker {
   }
 
   switchOut(m) {
+    // Commander ends when its Dondozo leaves too (it was already switching out the turn its Tatsugiri came in)
+    if (m.volatiles.commanded) for (const x of this.sides[m.side].mons) delete x.volatiles.commanding;
     m.slot = null;
+    m.shownAs = null;
     m.boosts = {};
     m.volatiles = {};
     m.choiceLock = '';
@@ -473,6 +511,7 @@ class Tracker {
     real.species = d.species;
     real.details = args[1];
     real.revealed = true;
+    real.shownAs = null;
     real.slot = id.slot;
     real.ability = 'illusion';
     real.baseAbility = 'illusion';
@@ -832,7 +871,7 @@ class Tracker {
       this.swapped = o ? new Map([[m, o], [o, m]].map(([to, giver]) => [to, giver.itemKnown ? null : giver])) : null;
     }
     if (m && effectId(eff) === 'commander' && kw.of) {
-      // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints
+      // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints or switches out
       const ally = this.mon(kw.of);
       m.volatiles.commanding = {};
       if (ally) ally.volatiles.commanded = {};

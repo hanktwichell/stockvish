@@ -1,0 +1,107 @@
+|t:|1798374945
+|gametype|doubles
+|player|p1|Stockvishy|170|1690
+|player|p2|Opponent|265|1710
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798374954
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798374962
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Floette|Dazzling Gleam|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|25/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|71/187|[from] item: Sitrus Berry
+|move|p1b: Annihilape|Rage Fist|p2a: Floette
+|-damage|p2a: Floette|24/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798374965
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Basculegion|Flip Turn|p1b: Kingambit
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|119/207
+|
+|t:|1798374969
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100|[from] Flip Turn
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Floette|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Floette
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798374973
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798374976
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Kingambit|99/207|[from] item: Life Orb
+|move|p1a: Salamence|Hyper Voice|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|73/100
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|turn|4
+|
+|t:|1798374979
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Kingambit|Brick Break|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Kingambit|79/207|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,126 @@
+|t:|1798314536
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1916
+|player|p2|Opponent|102|1781
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798314548
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|227/227
+|switch|p1b: Dragonite|Dragonite, L50, M|172/172
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798314573
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Charizard|Heat Wave|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Farigiraf|128/227
+|-damage|p1b: Dragonite|149/172
+|-status|p1b: Dragonite|brn
+|move|p1b: Dragonite|Heat Wave|p2b: Indeedee|[spread] p2a,p2b
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|82/100
+|-damage|p2b: Indeedee|55/100
+|-status|p2b: Indeedee|brn
+|move|p2b: Indeedee|Psychic|p1b: Dragonite
+|-damage|p1b: Dragonite|86/172 brn
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Indeedee|49/100 brn|[from] brn
+|-damage|p1b: Dragonite|76/172 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798314592
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Farigiraf|Thunderbolt|p2b: Indeedee
+|-damage|p2b: Indeedee|25/100 brn
+|move|p2a: Charizard|Weather Ball|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Dragonite|Dragon Pulse|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Dragonite|66/172 brn|[from] brn
+|upkeep
+|
+|t:|1798314593
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1798314604
+|move|p1a: Basculegion|Last Respects|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-crit|p2b: Metagross
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|21/197
+|move|p1b: Dragonite|Dragon Pulse|p2a: Charizard
+|-damage|p2a: Charizard|40/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Dragonite|56/172 brn|[from] brn
+|upkeep
+|
+|t:|1798314605
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|4
+|
+|t:|1798314611
+|move|p1a: Basculegion|Liquidation|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p1b: Dragonite|Heat Wave|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-crit|p2b: Whimsicott
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|-status|p2b: Whimsicott|brn
+|move|p2b: Whimsicott|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Whimsicott|0 fnt|[from] brn
+|faint|p2b: Whimsicott
+|
+|win|StockvishTyranitar

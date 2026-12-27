@@ -1,0 +1,166 @@
+|t:|1798363500
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1995
+|player|p2|Opponent|2|2157
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798363511
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Salamence|atk|1
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798363513
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Salamence|Draco Meteor|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p2a: Basculegion|Liquidation|p1a: Staraptor
+|-damage|p1a: Staraptor|123/189
+|
+|upkeep
+|turn|2
+|
+|t:|1798363516
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Basculegion|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-immune|p2b: Sylveon
+|
+|upkeep
+|turn|3
+|
+|t:|1798363518
+|move|p1b: Regidrago|Earth Power|p2b: Sylveon
+|-damage|p2b: Sylveon|69/100
+|-unboost|p2b: Sylveon|spd|1
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|move|p1a: Basculegion|Wave Crash|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|-damage|p1a: Basculegion|185/227|[from] Recoil
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798363520
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|123/189
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798363522
+|switch|p2a: Salamence|Salamence-Mega, L50, F|100/100
+|move|p2b: Sneasler|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|202/277
+|move|p1a: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Staraptor|71/189|[from] Recoil
+|cant|p1b: Regidrago|flinch
+|
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798363522
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798363525
+|move|p2a: Salamence|Hyper Voice|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Regidrago|91/277
+|faint|p1a: Staraptor
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|27/100
+|-damage|p2b: Basculegion|66/100
+|-damage|p1b: Regidrago|64/277|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798363528
+|switch|p1a: Kingambit|Kingambit, L50, M|193/193
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen3|[silent]
+|turn|6
+|
+|t:|1798363531
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|120/193
+|
+|upkeep
+|turn|7
+|
+|t:|1798363533
+|move|p2a: Salamence|Protect||[still]
+|-fail|p2a: Salamence
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798363536
+|move|p2a: Salamence|Hyper Voice|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|46/193
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-end|p1a: Kingambit|fallen3|[silent]
+|
+|win|Opponent

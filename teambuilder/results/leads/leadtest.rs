@@ -1,6 +1,6 @@
 //! Every bring and lead of one team against a set of lists: `leadtest TEAM LISTS OUT.tsv [rounds=1] [threads=4]
-//! [player=..] [seed=1] [only=i-j-k-l,...,auto]` (auto: `player`'s own preview). Our side plays each of the 90 picks (leads, back) once per list and round,
-//! the lists choose their own preview, and `player` plays both sides. One line per game; games in OUT are not repeated.
+//! [player=..] [opp=player] [seed=1] [only=i-j-k-l,...,auto]` (auto: `player`'s own preview). Our side plays each of the 90 picks (leads, back) once per list and round,
+//! the lists choose their own preview; `player` plays our side and `opp` theirs. One line per game; games in OUT are not repeated.
 use std::collections::{HashMap, HashSet};
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -22,6 +22,7 @@ fn main() {
     let threads: usize = get("threads", "4").parse().unwrap();
     let seed: u64 = get("seed", "1").parse().unwrap();
     let player = get("player", "quick");
+    let opp = get("opp", &player);
     let only: HashSet<String> = get("only", "").split(',').filter(|x| !x.is_empty()).map(String::from).collect();
     let ours = &parse_team_file(&std::fs::read_to_string(&args[1]).unwrap()).unwrap()[0].1;
     let lists = parse_team_file(&std::fs::read_to_string(&args[2]).unwrap()).unwrap();
@@ -59,7 +60,7 @@ fn main() {
                 let sd = seed.wrapping_mul(0x9E3779B97F4A7C15) ^ ((*r as u64) << 32) ^ (*l as u64);
                 let mut b = Battle::new([ours.as_slice(), theirs.as_slice()]);
                 let mut rng = Xoshiro::new(sd);
-                let (mut pa, mut pb) = (from_spec(&player, sd ^ 0x55), from_spec(&player, sd ^ 0xAA));
+                let (mut pa, mut pb) = (from_spec(&player, sd ^ 0x55), from_spec(&opp, sd ^ 0xAA));
                 let theirs_pick = pb.team_preview(&b, 1);
                 let _ = rng.next_u64();
                 let ours_pick = match o { Some(o) => opts[*o], None => pa.team_preview(&b, 0) };

@@ -1,0 +1,138 @@
+|t:|1798294768
+|gametype|doubles
+|player|p1|Opponent|102|1822
+|player|p2|Stockvishy|266|1865
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798294777
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, F|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|-ability|p1a: Incineroar|Intimidate|boost
+|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798294801
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1a: Incineroar|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|244/277
+|move|p2a: Metagross|Psychic Fangs|p1b: Volcarona
+|-damage|p1b: Volcarona|32/100
+|cant|p2b: Regidrago|flinch
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|
+|-heal|p1b: Volcarona|38/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798294829
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1b: Volcarona|Struggle Bug|p2b: Regidrago|[spread] p2b
+|-activate|p2a: Metagross|move: Protect
+|-damage|p2b: Regidrago|166/277
+|-unboost|p2b: Regidrago|spa|1
+|move|p2b: Regidrago|Draco Meteor|p1b: Volcarona
+|-damage|p1b: Volcarona|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Volcarona
+|-damage|p2b: Regidrago|139/277|[from] item: Life Orb
+|move|p1a: Incineroar|Throat Chop|p2b: Regidrago
+|-damage|p2b: Regidrago|42/277
+|-start|p2b: Regidrago|Throat Chop|[silent]
+|
+|upkeep
+|
+|t:|1798294831
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798294853
+|move|p1b: Basculegion|Last Respects|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|15/155
+|move|p2a: Metagross|Psychic Fangs|p1b: Basculegion
+|-damage|p1b: Basculegion|32/100
+|move|p2b: Regidrago|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Basculegion
+|-damage|p2b: Regidrago|15/277|[from] item: Life Orb
+|move|p1a: Incineroar|Throat Chop|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|-end|p2b: Regidrago|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798294856
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|4
+|
+|t:|1798294862
+|switch|p2b: Whimsicott|Whimsicott, L50, F|137/137
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2a: Sneasler|Dire Claw|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|11/100
+|-status|p1b: Floette|par
+|move|p1a: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|23/155
+|-damage|p1a: Incineroar|78/100|[from] Recoil
+|move|p1b: Floette|Dazzling Gleam|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Whimsicott|34/137
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798294862
+|switch|p2a: Regidrago|Regidrago, L50|15/277
+|turn|5
+|
+|t:|1798294864
+|move|p2b: Whimsicott|Moonblast|p1a: Incineroar
+|-damage|p1a: Incineroar|44/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|68/100|[from] item: Sitrus Berry
+|move|p2a: Regidrago|Draco Meteor|p1a: Incineroar|[miss]
+|-miss|p2a: Regidrago|p1a: Incineroar
+|move|p1a: Incineroar|Throat Chop|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1b: Floette|Moonblast|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|win|Opponent

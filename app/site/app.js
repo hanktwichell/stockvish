@@ -59,7 +59,8 @@ async function api(path, body) {
 }
 
 /** Start a server job and poll it, updating a progress bar. */
-async function runJob(path, body, progressEl, button) {
+/** `gone()`: nobody waits for it any more. `what`: goes before what it says it's doing. */
+async function runJob(path, body, progressEl, button, gone, what = '') {
   const bar = $('.bar', progressEl), label = $('.label', progressEl);
   progressEl.classList.remove('hidden');
   bar.style.width = '2%';
@@ -69,9 +70,10 @@ async function runJob(path, body, progressEl, button) {
     const { id } = await api(path, body);
     for (;;) {
       await new Promise(r => setTimeout(r, 400));
+      if (gone?.()) { await api(`/api/jobs/${id}/cancel`, {}); throw new Error('Cancelled'); }
       const job = await api(`/api/jobs/${id}`);
       bar.style.width = `${Math.max(2, Math.round(job.progress * 100))}%`;
-      label.textContent = job.status === 'queued' ? 'Waiting for the previous job…' : `${job.message} (${Math.round(job.progress * 100)}%)`;
+      label.textContent = job.status === 'queued' ? 'Waiting for the previous job…' : `${what}${job.message} (${Math.round(job.progress * 100)}%)`;
       if (job.status === 'done') { progressEl.classList.add('hidden'); return job.result; }
       if (job.status === 'error') throw new Error(job.error);
     }
@@ -126,6 +128,8 @@ async function init() {
   });
   Watch.init();
   Coach.init();
+  Guide.init();
+  Play.init();
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
   $('#my-saved').addEventListener('change', loadSavedTeam);
   $('#my-save').addEventListener('click', saveTeam);
@@ -203,7 +207,8 @@ function showTab(name) {
   $('#think-field').classList.toggle('hidden', name !== 'battle');
   if (name === 'meta') Meta.show();
   if (name === 'fair') Fair.show();
-  if (name === 'coach') Coach.render();
+  if (name === 'coach') { Guide.stale(); Coach.render(); }
+  if (name === 'play') Play.show();
 }
 
 async function loadSpecies() {
@@ -727,7 +732,7 @@ function renderReplay() {
   $('#replay-turn').addEventListener('input', e => { S.replayTurn = Number(e.target.value); renderReplay(); });
   $('#replay-apply').addEventListener('click', applyReplayTurn);
   $('#replay-review').addEventListener('click', reviewReplay);
-  $('#replay-guided').addEventListener('click', guidedReview);
+  $('#replay-guided').addEventListener('click', () => guidedReview());
   $('#replay-note').addEventListener('click', recordReplayGame);
   $('#replay-share')?.addEventListener('click', async () => {
     const url = `${location.origin}${location.pathname}#game=${r.id}/${me}/${k}`;
@@ -829,17 +834,16 @@ function wireEvalGraph(box, r, onPick) {
 }
 
 /** Your pasted team, unless the box only holds what the app guessed from this game. The server checks that it's the team played. */
-const ownTeam = () => (S.replay?.inferred[S.replaySide] && $('#my-paste').value.trim() === S.replay.pastes[S.replaySide].trim() ? null : S.my.team);
-/** What a review of the loaded game asks for. */
-const reviewAsk = () => ({ myTeam: ownTeam(), source: S.replay.source, side: S.replaySide, ...reviewTime(), engine: reviewEngine(S.replay?.formatId) });
+const ownTeam = (r, side) => (r.inferred[side] && $('#my-paste').value.trim() === r.pastes[side].trim() ? null : S.my.team);
+/** What a review of a game asks for, the loaded one if none is given. */
+const reviewAsk = (r = S.replay, side = S.replaySide) => ({ myTeam: ownTeam(r, side), source: r.source, side, ...reviewTime(), engine: reviewEngine(r.formatId) });
 async function reviewReplay() {
   $('#review-box').innerHTML = '';
   let r;
   try { r = await runJob('/api/jobs/review', reviewAsk(), $('#review-progress'), $('#replay-review')); } catch { return; }
   showReview(r);
 }
-function showReview(r) {
-  const box = $('#review-box');
+function showReview(r, box = $('#review-box')) {
   S.review = r;
   const rows = r.turns.map(t => t.grade ? `<tr>
       <td class="num">${t.turn}</td>
@@ -874,56 +878,88 @@ function showReview(r) {
 
 /* ---------------- guided review ---------------- */
 
+/** Turns searched again, and asked about, in a review of several games. */
+const MATCH_KEY = 8, MATCH_STOPS = 5;
 /**
  * The turns that gave up the most (src/engine/guided.ts), one at a time: you choose first, then see what was better.
- * The verdicts stay hidden until the end. Every turn shown is kept as one of your puzzles.
+ * The verdicts stay hidden until the end. Every turn shown is kept as one of your puzzles. `games`: {replay, side, no}
+ * of a match to go through together (match.js); then its costliest turns come first, whichever game they're from.
  */
-async function guidedReview() {
-  const box = $('#review-box'), btn = $('#replay-guided'), ask = reviewAsk(), replay = S.replay;
+let guiding = 0;
+async function guidedReview(games = [{ replay: S.replay, side: S.replaySide }], btn = $('#replay-guided')) {
+  const box = $('#review-box'), progress = $('#review-progress'), many = games.length > 1, mine = ++guiding;
+  // Another game was loaded meanwhile, or another review started.
+  const gone = () => mine !== guiding || !games.some(g => g.replay === S.replay), name = g => (many ? `Game ${g.no}: ` : '');
   box.innerHTML = '';
-  let review, g;
+  let runs;
   try {
-    review = await runJob('/api/jobs/review', ask, $('#review-progress'), btn);
-    g = await runJob('/api/jobs/guided-review', { ...ask, turns: review.key }, $('#review-progress'), btn);
-  } catch { return; }
-  if (S.replay !== replay) return; // another game was loaded meanwhile
-  const answers = [];
+    // First all the games, then a longer look at the turns that count most.
+    runs = games.map(g => ({ ...g, ask: reviewAsk(g.replay, g.side) }));
+    for (const r of runs) r.review = await runJob('/api/jobs/review', r.ask, progress, btn, gone, name(r));
+    const worst = runs.flatMap(r => r.review.key.map(turn => ({ r, turn, cost: r.review.turns.find(t => t.turn === turn).regret || 0 }))).sort((a, b) => b.cost - a.cost).slice(0, many ? MATCH_KEY : Infinity);
+    for (const r of runs) {
+      const turns = worst.filter(w => w.r === r).map(w => w.turn);
+      r.guided = turns.length || !many ? await runJob('/api/jobs/guided-review', { ...r.ask, turns }, progress, btn, gone, name(r)) : { stops: [], dropped: 0 };
+    }
+  } catch { if (gone()) progress.classList.add('hidden'); return; }
+  if (gone()) return;
+  let stops = runs.flatMap(r => r.guided.stops.map(stop => ({ r, stop }))), focus = runs[0].guided.focus;
+  if (many) {
+    stops = stops.sort((a, b) => b.stop.cost - a.stop.cost).slice(0, MATCH_STOPS);
+    focus = await api('/api/focus', { stops: stops.map(({ r, stop }) => ({ turn: stop.turn, game: r.no, cost: stop.cost, themes: stop.themes })) });
+    if (gone()) return;
+  }
+  const g = { stops: stops.map(s => s.stop), dropped: runs.reduce((a, r) => a + r.guided.dropped, 0), focus }, answers = [];
   const step = async i => {
-    if (i >= g.stops.length) return finish();
-    const stop = g.stops[i];
-    S.replaySide = ask.side; S.replayTurn = stop.turn;
-    renderReplay();
+    if (i >= stops.length) return finish();
+    const { r, stop } = stops[i], { replay, side } = r;
+    S.replay = replay; S.replaySide = side; S.replayTurn = stop.turn;
+    renderReplay(); Match.render();
     await applyReplayTurn();
-    box.innerHTML = `<div class="review guided"><div class="muted small">Guided review · ${i + 1} of ${g.stops.length}</div><div id="stop"></div></div>`;
-    askStop($('#stop'), stop, { did: replay.turns[stop.turn - 1].actions[1 - ask.side].map(actionText), guessed: g.guessed, next: i + 1 < g.stops.length ? 'Next turn' : 'Finish', onAnswer: ok => {
+    if (gone()) return;
+    box.innerHTML = `<div class="review guided"><div class="muted small">Guided review${many ? ' of the match' : ''} · ${i + 1} of ${stops.length}</div><div id="stop"></div></div>`;
+    askStop($('#stop'), stop, { game: many ? r.no : 0, did: replay.turns[stop.turn - 1].actions[1 - side].map(actionText), guessed: r.guided.guessed, next: i + 1 < stops.length ? 'Next turn' : 'Finish', onAnswer: ok => {
       answers.push(ok);
-      if (replay.id) keepPuzzle({ id: replay.id, side: ask.side, stop, guessed: g.guessed, opponent: replay.players[1 - ask.side] }, ok);
+      if (replay.id) keepPuzzle({ id: replay.id, side, stop, guessed: r.guided.guessed, opponent: replay.players[1 - side] }, ok);
     }, onNext: () => step(i + 1) });
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const finish = () => {
-    const n = g.stops.length, right = answers.filter(Boolean).length, turns = g.focus?.turns || [];
     box.innerHTML = `<div class="review guided">
-      <h3>${n ? `You found a better play on ${right} of ${n} turn${n === 1 ? '' : 's'}` : 'No clear mistakes in this game'}</h3>
-      ${n ? `<p>To work on, from this game: <b>${esc(g.focus?.text || 'the turns above')}</b>${turns.length ? ` (turn${turns.length === 1 ? '' : 's'} ${turns.join(' and ')})` : ''}. One game doesn't make a habit; review a few of your games to see what repeats.</p>` : '<p>Nothing you played clearly gave up ground when the engine looked longer.</p>'}
-      ${g.dropped ? `<p class="muted small">${g.dropped} turn${g.dropped === 1 ? '' : 's'} looked like a mistake at first and didn't hold up.</p>` : ''}
-      ${n ? `<p class="muted small">${replay.id ? 'These turns are now in <b>Your puzzles</b>, and come back in a few days.' : "A pasted game can't be loaded again later, so these turns aren't kept as puzzles."}</p>` : ''}
-      <div class="row"><button class="primary" id="guided-full">Show the full review</button></div></div>`;
-    $('#guided-full').addEventListener('click', () => showReview(review));
+      ${guidedEnd(g, answers, runs.every(r => r.replay.id) ? 'These turns are now in <b>Your puzzles</b>, and come back in a few days.' : "A pasted game can't be loaded again later, so its turns aren't kept as puzzles.", many)}
+      <div class="row wrap">${runs.map((r, i) => `<button class="${many ? '' : 'primary'}" data-full="${i}" ${many ? '' : 'id="guided-full"'}>${many ? `Full review of game ${r.no}` : 'Show the full review'}</button>`).join('')}</div><div data-full-review></div></div>`;
+    $$('[data-full]', box).forEach(b => b.addEventListener('click', () => {
+      const r = runs[Number(b.dataset.full)];
+      if (S.replay !== r.replay) { S.replay = r.replay; S.replaySide = r.side; S.replayTurn = 1; renderReplay(); Match.render(); }
+      if (many) showReview(r.review, $('[data-full-review]', box)); else showReview(r.review);
+    }));
     renderMineLabel();
   };
-  Coach.log({
-    key: `${replay.id || `${replay.players.join(' v ')}, ${replay.turns.length} turns, ${replay.winner}`}:${ask.side}`, accuracy: review.accuracy, won: review.won,
-    slips: g.stops.map(s => ({ turn: s.turn, cost: s.cost, themes: s.themes.map(t => t.text) })),
+  for (const { replay, side, review, no } of runs) Coach.log({
+    key: `${replay.id || `${replay.players.join(' v ')}, ${replay.turns.length} turns, ${replay.winner}`}:${side}`, accuracy: review.accuracy, won: review.won,
+    slips: stops.filter(s => s.r.no === no).map(({ stop: s }) => ({ turn: s.turn, cost: s.cost, themes: s.themes.map(t => t.text) })),
   });
-  if (g.stops.length) step(0); else finish();
+  if (stops.length) step(0); else finish();
 }
 
-/** One turn to answer. `onAnswer(ok)` runs once; `onNext` when they move on. */
-function askStop(el, stop, { did = [], guessed = false, next, onAnswer, onNext }) {
+/** How a guided review went. `kept`: what became of its turns; `many`: it was of several games. */
+function guidedEnd(g, answers, kept, many = false) {
+  const n = g.stops.length, right = answers.filter(Boolean).length, turns = g.focus?.turns || [], what = many ? 'match' : 'game';
+  const where = many ? turns.map((t, i) => `game ${g.focus.games[i]}, turn ${t}`).join('; ') : `turn${turns.length === 1 ? '' : 's'} ${turns.join(' and ')}`;
+  return `<h3>${n ? `You found a better play on ${right} of ${n} turn${n === 1 ? '' : 's'}` : `No clear mistakes in this ${what}`}</h3>
+      ${n ? `<p>To work on, from this ${what}: <b>${esc(g.focus?.text || 'the turns above')}</b>${turns.length ? ` (${where})` : ''}. One ${what} doesn't make a habit; review a few of your games to see what repeats.</p>` : '<p>Nothing you played clearly gave up ground when the engine looked longer.</p>'}
+      ${g.dropped ? `<p class="muted small">${g.dropped} turn${g.dropped === 1 ? '' : 's'} looked like a mistake at first and didn't hold up.</p>` : ''}
+      ${n ? `<p class="muted small">${kept}</p>` : ''}`;
+}
+
+/**
+ * One turn to answer, of game `game` of a match. `onAnswer(ok)` runs once; `onNext` when they move on. `watched`, for a turn from a video: whether
+ * the opponent's sets are guesses (`foes`), and whether the video stands at the turn (`video`) or can't (`live`).
+ */
+function askStop(el, stop, { game = 0, did = [], guessed = false, watched = null, next, onAnswer, onNext }) {
   const lines = l => l.map(x => `<span class="play-line">${esc(x)}</span>`).join(''), key = l => [...l].sort().join('|');
-  el.innerHTML = `<h3>Turn ${stop.turn}: what would you play?</h3>
-    <p class="muted small">The board shows the position. More than one answer can be right.${guessed ? ' <b>Your moves were guessed from the game</b>, so an answer may use one you don\u2019t run. Paste your team above for exact answers.' : ''}</p>
+  el.innerHTML = `<h3>${game ? `Game ${game}, turn` : 'Turn'} ${stop.turn}: what would you play?</h3>
+    <p class="muted small">The ${watched?.video ? 'video stands at this turn' : watched?.live ? 'teams above show the position' : 'board shows the position'}. More than one answer can be right.${guessed ? ' <b>Your moves were guessed from the game</b>, so an answer may use one you don\u2019t run. Paste your team ' + (watched ? 'under Team sheets' : 'above') + ' for exact answers.' : ''}</p>
     <div class="puzzle-options">${stop.options.map((o, i) => `<button class="puzzle-option" data-stop="${i}">${lines(o.labels)}</button>`).join('')}</div>
     <div class="stop-reveal" aria-live="polite"></div>`;
   $$('[data-stop]', el).forEach(b => b.addEventListener('click', () => {
@@ -940,12 +976,13 @@ function askStop(el, stop, { did = [], guessed = false, next, onAnswer, onNext }
       ${[...stop.options].sort((a, c) => c.score - a.score).map(o => `<tr class="${o.ok ? 'best' : ''}"><td>${lines(o.labels)}</td><td class="num">${o.score}</td>
         <td>${o.ok ? '<span class="tag">good</span> ' : ''}${o.played ? '<span class="tag la">played</span> ' : ''}${o === pick ? '<span class="tag both">your pick</span>' : ''}</td></tr>`).join('')}</table>
       <ul class="why">
+        ${stop.unsure ? `<li>The video didn't show all of what was played. Most likely it was ${stop.played.map(esc).join(' and ')}.</li>` : ''}
         ${stop.themes.length ? `<li><b>${stop.themes.map(t => esc(t.text)).join('; ')}.</b>${small ? ` The smallest change that fixes it: ${stop.fix.map(esc).join(' and ')}.` : ''}</li>` : ''}
         ${stop.facts.map(f => `<li>${esc(f)}</li>`).join('')}
         ${stop.likely.length ? `<li>Likeliest from them: ${stop.likely.map(l => `${l.labels.map(esc).join(' and ')} (${l.share}%)`).join('; ')}.</li>` : ''}
         ${did.length ? `<li>What they did: ${did.map(esc).join(' and ')}.</li>` : ''}
       </ul>
-      <p class="muted small">Win chances are the engine's, and it overstates what one play costs. It also knows what their Pokémon showed later in the game. Damage is what the panel shows for this board.</p>
+      <p class="muted small">Win chances are the engine's, and it overstates what one play costs. ${!watched ? 'It also knows what their Pokémon showed later in the game.' : watched.foes ? 'It guesses what the opponent\u2019s Pokémon hadn\u2019t shown.' : ''} Damage is ${watched ? 'worked out for this position' : 'what the panel shows for this board'}.${watched?.video ? ' Play the video from here to see how the turn went.' : ''}</p>
       <div class="row"><button class="primary" data-next>${next}</button></div>`;
     $('[data-next]', el).addEventListener('click', onNext);
   }));
@@ -975,6 +1012,21 @@ async function practiseMine() {
   const [p] = duePuzzles(), box = $('#review-box'), btn = $('#puzzle-mine');
   if (!p) return renderMineLabel();
   btn.disabled = true;
+  const pose = did => {
+    box.innerHTML = `<div class="review guided"><div class="muted small">Your puzzles · against ${esc(p.opponent || 'an opponent')}</div><div id="stop"></div></div>`;
+    askStop($('#stop'), p.stop, { did, guessed: p.guessed, watched: p.watched ? {} : null, next: 'Next puzzle', onAnswer: ok => {
+      const step = keepPuzzle(p, ok);
+      $('#stop').insertAdjacentHTML('beforeend', `<p class="muted small">${step >= PUZZLE_DAYS.length ? 'Solved four times: done with this one.' : `Back in ${PUZZLE_DAYS[step]} day${PUZZLE_DAYS[step] === 1 ? '' : 's'}.`}</p>`);
+    }, onNext: () => { if (duePuzzles().length) practiseMine(); else box.innerHTML = '<div class="review guided"><p>No more puzzles due today.</p></div>'; } });
+    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  // A turn from a video keeps its position, as there's no replay to load.
+  if (p.position) {
+    Match.forget();
+    S.replay = null; $('#replay-view').innerHTML = '';
+    await showPosition(structuredClone(p.position), `Turn ${p.stop.turn} of a match you watched.`);
+    return pose(p.did || []);
+  }
   try {
     $('#replay-source').value = `https://replay.pokemonshowdown.com/${p.id}`;
     Match.forget();
@@ -987,12 +1039,7 @@ async function practiseMine() {
     $('#mine-drop').addEventListener('click', () => { saveMine(myPuzzles().filter(x => !(x.id === p.id && x.side === p.side && x.stop.turn === p.stop.turn))); box.innerHTML = ''; });
     return renderMineLabel();
   }
-  box.innerHTML = `<div class="review guided"><div class="muted small">Your puzzles · against ${esc(p.opponent || 'an opponent')}</div><div id="stop"></div></div>`;
-  askStop($('#stop'), p.stop, { did: S.replay.turns[p.stop.turn - 1].actions[1 - p.side].map(actionText), guessed: p.guessed, next: 'Next puzzle', onAnswer: ok => {
-    const step = keepPuzzle(p, ok);
-    $('#stop').insertAdjacentHTML('beforeend', `<p class="muted small">${step >= PUZZLE_DAYS.length ? 'Solved four times: done with this one.' : `Back in ${PUZZLE_DAYS[step]} day${PUZZLE_DAYS[step] === 1 ? '' : 's'}.`}</p>`);
-  }, onNext: () => { if (duePuzzles().length) practiseMine(); else box.innerHTML = '<div class="review guided"><p>No more puzzles due today.</p></div>'; } });
-  box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  pose(S.replay.turns[p.stop.turn - 1].actions[1 - p.side].map(actionText));
 }
 
 /** The replay's teams in the two team boxes, from the chosen side. */
@@ -1155,7 +1202,7 @@ async function findTeams(target = false) {
   out.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/teams', { format: S.format, quality: $('#quality').value, against: $('#against').value || undefined, include: picks.include, keep, exclude: picks.exclude, target: target ? S.opp.team : undefined }, $('#finder-progress'), target ? $('#beat-team') : $('#find-teams'));
+    r = await runJob('/api/jobs/teams', { format: S.format, quality: $('#quality').value, against: against(), include: picks.include, keep, exclude: picks.exclude, target: target ? S.opp.team : undefined }, $('#finder-progress'), target ? $('#beat-team') : $('#find-teams'));
   } catch { return; }
   const src = r.source;
   const vs = r.target ? 'win rate vs their team' : 'win rate vs metagame teams';
@@ -1265,16 +1312,16 @@ async function testMyTeam() {
   const saved = otherName ? savedTeams().find(x => x.name === otherName) : null;
   let r, other = null;
   try {
-    r = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, against: $('#against').value || undefined, team: S.my.team }, $('#finder-progress'), $('#test-team'));
+    r = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, against: against(), team: S.my.team }, $('#finder-progress'), $('#test-team'));
     if (saved) {
       const parsed = await api('/api/parse-team', { format: S.format, paste: saved.paste });
-      other = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, against: $('#against').value || undefined, team: parsed.team }, $('#finder-progress'), $('#test-team'));
+      other = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, against: against(), team: parsed.team }, $('#finder-progress'), $('#test-team'));
     }
   } catch { return; }
   const t = r.teams[0];
   const pctClass = w => w >= 60 ? 'good' : w <= 40 ? 'bad' : '';
   out.innerHTML = (other ? compareTeamsHtml(r, other, otherName) : '') + `<div class="card test-team">
-    <h2>Your team against ${r.field?.forecast ? `the field forecast for ${esc(r.field.forecast)}` : `the ${esc(r.format.replace(/^\[Gen 9( Champions)?\] /, ''))} metagame`}</h2>
+    <h2>Your team against ${r.field?.forecast ? `the field forecast for ${esc(r.field.forecast)}${vrText(r.field.setting)}` : `the ${esc(r.format.replace(/^\[Gen 9( Champions)?\] /, ''))} metagame`}</h2>
     <div class="row">${t.expected === undefined ? `<span class="big-num">${t.winRate}%</span><span class="muted">±${t.margin} · simulated win rate over ${t.games} games against ${t.matchups.length} metagame teams</span>` : `<div>${rateHtml(t)}</div>`}</div>
     ${r.results ? `<p class="muted small">${recordsNote(r.results)}</p>` : ''}
     <div class="team-strip">${t.species.map(sp => `<span class="mon-chip">${showdownSprite(sp)}${esc(sp)}</span>`).join('')}</div>
@@ -1326,6 +1373,16 @@ async function testMyTeam() {
   $$('[data-tweak]', out).forEach(b => b.addEventListener('click', () => { const x = r.tweaks[Number(b.dataset.tweak)]; useVersion(b, x.species, x.paste); }));
 }
 
+/** Whom the finder's games are against, for the server: the forecast's field as the Meta tab's switches have it. */
+function against() { const v = $('#against').value; return v === 'field' ? Meta.field() : v || undefined; }
+/** How the forecast counts the Victory Road teams, in words. */
+const vrText = s => (!s ? '' : s.teams === 'off' ? ', without Victory Road' : `, Victory Road ${s.teams === 'day2' ? 'Day 2 only' : 'all teams'} ×${s.weight}`);
+/** The choice of field in the finder says which one it is. */
+function sayField() {
+  const f = S.curated?.field, o = $('#against option[value=field]');
+  if (o && f) o.textContent = f.forecast ? `the field forecast for ${f.forecast}${f.views ? vrText(Meta.setting() || f.setting) : ''} (${f.teams.length} real teams)` : `the top cuts of its majors (${f.teams.length} real teams)`;
+}
+
 async function loadCurated() {
   const out = $('#curated');
   const format = S.format;
@@ -1336,8 +1393,9 @@ async function loadCurated() {
   // Who the finder's games are against: real teams that together look like the next major's field, where there is a forecast.
   const field = c?.field, was = $('#against').value || localStorage.getItem('vgc.against') || 'field';
   $('#against-row').classList.toggle('hidden', !field);
-  $('#against').innerHTML = field ? `<option value="field">${field.forecast ? `the field forecast for ${esc(field.forecast)}` : 'the top cuts of its majors'} (${field.teams.length} real teams)</option><option value="recent">recent top cuts and teams drawn from usage</option>` : '';
+  $('#against').innerHTML = field ? `<option value="field"></option><option value="recent">recent top cuts and teams drawn from usage</option>` : '';
   if (field) $('#against').value = was === 'recent' ? 'recent' : 'field';
+  sayField();
   if (!c) { out.innerHTML = ''; return; }
   const strip = (species, megas = []) => species.map(sp => {
     const mega = megas.some(f => toID(f).startsWith(toID(sp)));
@@ -1499,9 +1557,10 @@ function leadCoachHtml(r) {
       ${helps.map(x => `<li>${part(x)} is a reason: with ${esc(x.instead)} instead, you win ${x.worth} points less often in these games (±${x.margin}).</li>`).join('')}
       ${o?.clear ? (o.gain > 0 ? `<li>The same four led any other way does worse. The next best, ${pair(o.lead)}, wins ${o.gain} points less often (±${o.margin}).</li>` : `<li>The same four does better led by <b>${pair(o.lead)}</b>: ${-o.gain} points more (±${o.margin}).</li>`) : o ? `<li>Leading the same four with ${pair(o.lead)} is about as good.</li>` : ''}
       ${hurts.map(x => `<li>${part(x)} isn't helping here: with ${esc(x.instead)} instead, you win ${-x.worth} points more often (±${x.margin}).</li>`).join('')}
+      ${r.points ? `<li>These games count on the stat points your set so far has given away for ${r.points.who.map(esc).join(', ')}. ${r.points.clear ? `They make this lead ${r.points.gain > 0 ? 'better' : 'worse'}: you win ${Math.abs(r.points.gain)} points ${r.points.gain > 0 ? 'more' : 'less'} often than against the usual ones (±${r.points.margin}).` : 'Against the usual ones this lead does about as well.'}</li>` : ''}
       ${unsure.length ? `<li class="muted">No clear difference without ${unsure.map(x => `${esc(x.who)}'s ${esc(x.what)}`).join(', ')}.</li>` : ''}
     </ul>
-    <p class="muted small">From ${r.games.toLocaleString()} quick games in ${(r.ms / 1000).toFixed(1)}s, scaled to real battles. The leads shown are ${r.covered}% of what they're likely to open with. The quick games' players look one turn ahead, so they can undervalue plans that pay off later. Damage is each Pokémon's best attack at full HP${S.sheets === 'closed' ? ', against their likeliest sets' : ''}.</p>
+    <p class="muted small">From ${r.games.toLocaleString()} quick games in ${(r.ms / 1000).toFixed(1)}s, scaled to real battles. The leads shown are ${r.covered}% of what they're likely to open with. The quick games' players look one turn ahead, so they can undervalue plans that pay off later. Damage is each Pokémon's best attack at full HP${S.sheets === 'closed' ? ', against their likeliest sets' : r.points ? ', against the middle of their likely stat points' : ''}.</p>
   </div>`;
 }
 
@@ -1996,31 +2055,32 @@ async function coachGrade(ranking, mine, opening) {
     <span class="muted small">Accuracy so far: ${acc}% over ${S.coachTally.length} turn${S.coachTally.length > 1 ? 's' : ''} (${esc(ranking.engine)}).</span></p>`;
 }
 
+/** A Pokémon as an engine's board has it (`x`), as one of the page's. */
+function pageMon(old, x) {
+  const fx = { ...FX_DEFAULTS };
+  if (x.encore) { fx.encoreMove = x.encore.move; fx.encoreTurns = x.encore.turns; }
+  if (x.substituteHp) fx.subHp = x.substituteHp;
+  if (x.perishCount) fx.perish = x.perishCount;
+  if (x.taunted) fx.taunt = typeof x.taunted === 'number' ? x.taunted : 3;
+  if (x.disabled) { fx.disabledMove = x.disabled.move; fx.disabledTurns = x.disabled.turns; }
+  if (x.charging) { fx.chargingMove = x.charging.move; fx.chargingTarget = x.charging.target || 1; }
+  for (const k of ['confused', 'leechSeeded', 'saltCured', 'drowsy', 'throatChopped', 'recharging']) fx[k] = !!x[k];
+  const m = {
+    ...old, hp: x.hp, status: x.status || '', boosts: x.boosts || {}, fainted: !!x.fainted, slot: x.slot ?? null, brought: x.brought,
+    itemConsumed: !!x.itemConsumed, revivalUsed: !!x.revivalUsed, mega: !!x.mega, tera: !!x.tera, protectedLastTurn: !!x.protectedLastTurn, notFirstTurn: !!x.notFirstTurn,
+    fx, showFx: fxCount(fx) > 0,
+    known: x.known ? { moves: x.known.moves || [], item: x.known.item || '', ability: x.known.ability || '' } : old.known,
+  };
+  if (x.lockedMove) m.lockedMove = x.lockedMove; else delete m.lockedMove;
+  return m;
+}
 /** Put a board from the engine (play-turn) onto the page. */
 function applyEngineBoard(e) {
   const b = S.board;
   const side = key => {
     const s = b[key], es = e[key];
     for (const k of ['tailwind', 'reflect', 'lightScreen', 'auroraVeil']) s[k] = es[k] || 0;
-    s.mons = s.mons.map((old, i) => {
-      const x = es.mons[i];
-      const fx = { ...FX_DEFAULTS };
-      if (x.encore) { fx.encoreMove = x.encore.move; fx.encoreTurns = x.encore.turns; }
-      if (x.substituteHp) fx.subHp = x.substituteHp;
-      if (x.perishCount) fx.perish = x.perishCount;
-      if (x.taunted) fx.taunt = typeof x.taunted === 'number' ? x.taunted : 3;
-      if (x.disabled) { fx.disabledMove = x.disabled.move; fx.disabledTurns = x.disabled.turns; }
-      if (x.charging) { fx.chargingMove = x.charging.move; fx.chargingTarget = x.charging.target || 1; }
-      for (const k of ['confused', 'leechSeeded', 'saltCured', 'drowsy', 'throatChopped', 'recharging']) fx[k] = !!x[k];
-      const m = {
-        ...old, hp: x.hp, status: x.status || '', boosts: x.boosts || {}, fainted: !!x.fainted, slot: x.slot ?? null, brought: x.brought,
-        itemConsumed: !!x.itemConsumed, revivalUsed: !!x.revivalUsed, mega: !!x.mega, tera: !!x.tera, protectedLastTurn: !!x.protectedLastTurn, notFirstTurn: !!x.notFirstTurn,
-        fx, showFx: fxCount(fx) > 0,
-        known: x.known ? { moves: x.known.moves || [], item: x.known.item || '', ability: x.known.ability || '' } : old.known,
-      };
-      if (x.lockedMove) m.lockedMove = x.lockedMove; else delete m.lockedMove;
-      return m;
-    });
+    s.mons = s.mons.map((old, i) => pageMon(old, es.mons[i]));
   };
   side('mine');
   side('opp');

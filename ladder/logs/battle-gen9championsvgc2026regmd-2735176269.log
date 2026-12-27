@@ -1,0 +1,162 @@
+|t:|1798396060
+|gametype|doubles
+|player|p1|Opponent|265|1721
+|player|p2|StockvishDragonite|102|1956
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798396091
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|switch|p2b: Whimsicott|Whimsicott, L50, F|137/137
+|turn|1
+|
+|t:|1798396101
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Garchomp|Earthquake|p2b: Whimsicott|[spread] 
+|-activate|p2a: Heatran|move: Protect
+|-activate|p2b: Whimsicott|move: Protect
+|-immune|p1a: Charizard
+|move|p1a: Charizard|Heat Wave|p2b: Whimsicott|[spread] 
+|-activate|p2a: Heatran|move: Protect
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798396112
+|move|p1b: Garchomp|Earthquake|p2a: Heatran|[spread] p2a,p2b
+|-immune|p1a: Charizard
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-resisted|p2b: Whimsicott|1
+|-damage|p2a: Heatran|26/198
+|-damage|p2b: Whimsicott|94/137
+|-damage|p1b: Garchomp|90/100|[from] item: Life Orb
+|move|p2b: Whimsicott|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|13/100
+|move|p1a: Charizard|Heat Wave|p2a: Heatran|[spread] p2b
+|-start|p2a: Heatran|ability: Flash Fire
+|-supereffective|p2b: Whimsicott|1
+|-crit|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p2a: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-resisted|p1b: Garchomp|1
+|-damage|p1a: Charizard|61/100
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798396115
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|3
+|
+|t:|1798396125
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Heatran
+|move|p1a: Charizard|Weather Ball|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798396127
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|turn|4
+|
+|t:|1798396137
+|move|p1b: Sneasler|Rock Tomb|p2a: Basculegion
+|-damage|p2a: Basculegion|169/227
+|-unboost|p2a: Basculegion|spe|1
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798396138
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798396147
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|133/189|[from] Recoil
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798396151
+|move|p2a: Basculegion|Aqua Jet|p1a: Kingambit
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|69/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|win|StockvishDragonite

@@ -6,10 +6,13 @@ Dragonite v1.5 has the rating it performs at on the ladder. Needs numpy."""
 import collections, json, os, sys, time
 import numpy as np
 K = 400 / np.log(10); here = os.path.dirname(os.path.abspath(__file__)); REF = 'd15'
-NAMES = {'d19': 'Dragonite v1.9', 't110': 'Tyranitar v1.10', 'm02': 'Metagross v0.2', 'm01': 'Metagross v0.1', 's13': 'Salamence v1.3', 's12': 'Salamence v1.2', 's11': 'Salamence v1.1', 's10': 'Salamence v1.0', 't19': 'Tyranitar v1.9', 't18': 'Tyranitar v1.8', 't17': 'Tyranitar v1.7', 't16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd18': 'Dragonite v1.8', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
+NAMES = {'d112': 'Dragonite v1.12', 't112': 'Tyranitar v1.12', 'd19': 'Dragonite v1.9', 't111': 'Tyranitar v1.11', 't110': 'Tyranitar v1.10', 'm03': 'Metagross v0.3', 'm02': 'Metagross v0.2', 'm01': 'Metagross v0.1', 's14': 'Salamence v1.4', 's13': 'Salamence v1.3', 's12': 'Salamence v1.2', 's11': 'Salamence v1.1', 's10': 'Salamence v1.0', 't19': 'Tyranitar v1.9', 't18': 'Tyranitar v1.8', 't17': 'Tyranitar v1.7', 't16': 'Tyranitar v1.6', 't15': 'Tyranitar v1.5', 't14': 'Tyranitar v1.4', 't13': 'Tyranitar v1.3', 't12': 'Tyranitar v1.2', 't11': 'Tyranitar v1.1', 't10': 'Tyranitar v1.0', 'd18': 'Dragonite v1.8', 'd17': 'Dragonite v1.7', 'd16': 'Dragonite v1.6', 'd15': 'Dragonite v1.5', 'd14': 'Dragonite v1.4', 'd13': 'Dragonite v1.3', 'd12': 'Dragonite v1.2', 'd11': 'Dragonite v1.1', 'd10': 'Dragonite v1.0'}
 def score(f, first='dragonite'):   # wins of the first name in a match of ours
     w = [json.loads(l)['winner'] == first for l in open(os.path.join(here, f)) if l.endswith('}\n')]; return sum(w), len(w) - sum(w)
-MATCHES = [('d18', 's12', *score('results/salamence13/games.jsonl')), ('s12', 't19', *score('results/salamence14/games.jsonl', 'salamence')),
+MATCHES = [('d19', 't111', *score('results/tyranitar15/games.jsonl')), ('m02', 't111', *score('results/metagross8/games.jsonl', 'metagross')), ('s14', 't111', *score('results/tyranitar16/games.jsonl', 'salamence')),
+           ('d19', 's14', *score('results/salamence21/games.jsonl')), ('s14', 't110', *score('results/salamence22/games.jsonl', 'salamence')), ('d19', 'm02', *score('results/metagross4/games.jsonl')), ('s14', 'm02', *score('results/metagross5/games.jsonl', 'salamence')), ('m02', 't110', *score('results/metagross6/games.jsonl', 'metagross')),
+           ('d19', 's12', *score('results/salamence17/games.jsonl')), ('s12', 't110', *score('results/salamence18/games.jsonl', 'salamence')), ('d19', 't110', *score('results/tyranitar12/games.jsonl')),
+           ('d18', 's12', *score('results/salamence13/games.jsonl')), ('s12', 't19', *score('results/salamence14/games.jsonl', 'salamence')),
            ('d18', 's11', *score('results/salamence9/games.jsonl')), ('d18', 't19', *score('results/tyranitar10/games.jsonl')), ('s11', 't19', *score('results/salamence10/games.jsonl', 'salamence')),
            ('d18', 't18', *score('results/tyranitar8/games.jsonl')), ('s10', 't18', *score('results/salamence6/games.jsonl', 'salamence')), ('d18', 's10', *score('results/salamence5/games.jsonl')),
            ('s10', 't17', *score('results/salamence2/games.jsonl', 'salamence')), ('d17', 's10', *score('results/salamence1/games.jsonl')),
@@ -31,7 +34,7 @@ G = [g for g in json.load(open(sys.argv[1]))['games'] if g['result'] in ('win', 
 unknown = {who(g) for g in G} - set(NAMES) - {'pilots'}; assert not unknown, unknown
 shown = collections.defaultdict(list)
 for g in G: shown[g['opp']].append(g['oppRating'])
-style = lambda g: g['arm'] if who(g) in ('d12', 'd13', 'd14', 'd15', 'd16', 'd17', 'd18', 'd19') and g['arm'] else None
+style = lambda g: g['arm'] if who(g) in ('d12', 'd13', 'd14', 'd15', 'd16', 'd17', 'd18', 'd19', 'd112') and g['arm'] else None
 ix, prior, mean = {}, [], []
 def col(n):
     if n not in ix:

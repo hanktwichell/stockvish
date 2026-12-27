@@ -1,0 +1,226 @@
+|t:|1798315383
+|gametype|doubles
+|player|p1|Stockvishy|266|1727
+|player|p2|Opponent|102|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798315391
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Sneasler|Sneasler, L50, F|157/157
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798315394
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Raichu|Fake Out|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Sinistcha
+|-immune|p2a: Sinistcha
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|129/137|[from] Sandstorm
+|-damage|p1b: Sneasler|148/157|[from] Sandstorm
+|-damage|p2a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798315396
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p2b: Excadrill|High Horsepower|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|150/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|139/157|[from] Sandstorm
+|-damage|p1a: Rillaboom|138/207|[from] Sandstorm
+|-damage|p2a: Sinistcha|88/100|[from] Sandstorm
+|-heal|p1b: Sneasler|148/157|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|150/207|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|94/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798315399
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1b: Sneasler|Close Combat|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Rillaboom|1
+|-resisted|p1b: Sneasler|1
+|-damage|p1a: Rillaboom|124/207
+|-heal|p2a: Sinistcha|100/100|[from] drain|[of] p1a: Rillaboom
+|-damage|p1b: Sneasler|117/157
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|108/157|[from] Sandstorm
+|-damage|p1a: Rillaboom|112/207|[from] Sandstorm
+|-damage|p2a: Sinistcha|94/100|[from] Sandstorm
+|-heal|p1b: Sneasler|117/157|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|124/207|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798315401
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Rillaboom|High Horsepower|p2b: Staraptor
+|-immune|p2b: Staraptor
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|100/207
+|-status|p1a: Rillaboom|brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|108/157|[from] Sandstorm
+|-damage|p2b: Staraptor|94/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|88/207 brn|[from] Sandstorm
+|-damage|p2a: Sinistcha|94/100|[from] Sandstorm
+|-heal|p1b: Sneasler|117/157|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|100/207 brn|[from] Grassy Terrain
+|-heal|p2a: Sinistcha|100/100|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|88/207 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798315406
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|42/100
+|-status|p2b: Staraptor|par
+|move|p1a: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|24/100 par
+|-damage|p1a: Rillaboom|77/207 brn|[from] Recoil
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Rillaboom|[spread] p1b
+|-miss|p2a: Sinistcha|p1a: Rillaboom
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|81/157
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|10/100 par|[from] Recoil
+|
+|-weather|none
+|-heal|p1a: Rillaboom|89/207 brn|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|77/207 brn|[from] brn
+|upkeep
+|
+|t:|1798315409
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|turn|6
+|
+|t:|1798315412
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|129/137
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1b: Heatran|Heat Wave|p2a: Tyranitar|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|88/100
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|121/137|[from] Sandstorm
+|-heal|p1a: Raichu|129/137|[from] Grassy Terrain
+|-heal|p2a: Tyranitar|94/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798315412
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|7
+|
+|t:|1798315415
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Raichu|Fake Out|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|move|p1b: Heatran|Heat Wave|p2a: Tyranitar|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|83/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Raichu|121/137|[from] Sandstorm
+|upkeep
+|turn|8
+|
+|t:|1798315418
+|move|p2b: Excadrill|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|4/198
+|move|p2a: Tyranitar|Rock Slide|p1b: Heatran|[spread] p1a,p1b
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Heatran|0 fnt
+|faint|p1a: Raichu
+|faint|p1b: Heatran
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798315420
+|switch|p1a: Rillaboom|Rillaboom, L50, M|77/207 brn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|9
+|
+|t:|1798315423
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Tyranitar|100/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|move|p1a: Rillaboom|Fake Out|p2b: Sinistcha
+|-immune|p2b: Sinistcha
+|move|p2a: Tyranitar|Knock Off|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-enditem|p1a: Rillaboom|Assault Vest|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1a: Rillaboom
+|
+|win|Opponent

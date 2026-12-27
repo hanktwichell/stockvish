@@ -13,12 +13,13 @@ import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { quickPreview } from './engine/quick-preview.ts';
 import { leadCoach } from './engine/lead-coach.ts';
+import { guideFor } from './engine/guide.ts';
 import { boardReport } from './engine/report.ts';
 import { battleLines, loadReplaySource, logOf, MATCH_LINK, parseReplay } from './data/replay.ts';
 import { findMatch, firstGame, gameHead, NOT_PUBLIC, splitSources } from './data/match.ts';
 import { inferReplaySets, withOwnTeam } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
-import { guidedReview } from './engine/guided.ts';
+import { focusOf, guidedReview, guidedWatch } from './engine/guided.ts';
 import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
 import { checkFairPlay, fairStudy, measured } from './engine/fairplay.ts';
@@ -27,6 +28,10 @@ import { previewPosition, positionLog, priorFromPolicy } from './engine/position
 import { PRIOR_WEIGHTS, type SearchOptions } from './engine/search.ts';
 import { toID, type PokemonSet } from './ps.ts';
 import type { Board } from './engine/types.ts';
+import { engineView, playBattle, showdownLog, viewOf } from './play/game.ts';
+import { BOTS, botOf, engineBots } from './play/cast.ts';
+import { decide, question } from './play/brain.ts';
+import type { Bot, BotRating, PlayRecord } from './play/types.ts';
 
 export { loadUsage, listVgcFormats };
 
@@ -136,6 +141,30 @@ async function factoryFor(formatId: string): Promise<SetFactory> {
     factories.set(id, f);
   }
   return f;
+}
+
+/** What scripts/rate-bots.ts measured, if it has. */
+async function botRatings(): Promise<BotRating[]> {
+  try {
+    // @ts-ignore: it may not be there
+    const all = (await import('./data/play/ratings.json', { with: { type: 'json' } })).default as BotRating[] | { ratings: BotRating[] };
+    return Array.isArray(all) ? all : all.ratings || [];
+  } catch { return []; }
+}
+/** The engine builds that come with the site (web/engines/index.json), if there are any: beside the worker on the web, a file here. */
+async function engineIndex(): Promise<{ id: string; name?: string; family?: string; elo?: number; margin?: number }[]> {
+  try {
+    const at = (globalThis as any).location?.href;
+    const all = at ? await (await fetch(new URL('engines/index.json', at))).json() : JSON.parse((await import('node:fs')).readFileSync(new URL('../web/engines/index.json', import.meta.url), 'utf8'));
+    return Array.isArray(all) ? all : all.engines || [];
+  } catch { return []; }
+}
+const botName = (id: string) => { try { return botOf(id).name; } catch { return undefined; } };
+/** A game's record as the page sent it, with what the battle can't do without checked. */
+function playRecord(r: any): PlayRecord {
+  if (!r || !Array.isArray(r.choices) || !Array.isArray(r.teams) || r.teams.length !== 2 || r.teams.some((t: any) => !Array.isArray(t) || !t.length || t.length > 6)) throw new Error('That isn’t a game.');
+  if (!Array.isArray(r.seed) || r.seed.length !== 4 || !r.seed.every(Number.isFinite)) throw new Error('The game has no seed.');
+  return { ...r, format: getFormat(String(r.format || '')).id, sheets: r.sheets === 'closed' ? 'closed' : 'open' };
 }
 
 function setSummary(s: PokemonSet, dex: any) {
@@ -294,6 +323,10 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     // Why the preview recommends body.pick ({lead, back}), or what any other pick does: the same body as /api/quick-preview.
     return send(200, await leadCoach(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.pick, body.policy, { scale: COACH_SCALE[body.quality], seen: body.seen }));
   }
+  if (method === 'POST' && p === '/api/team-guide') {
+    // How to play body.team, and whom to test its leads against. body.matchups: what those tests have found so far.
+    return send(200, await guideFor(getFormat(body.format).id, await factoryFor(body.format), body.team, Array.isArray(body.matchups) ? body.matchups : []));
+  }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;
     // body.policy: the Engine's human-play model for both sides ({self, opp}: its `policy` answers),
@@ -346,6 +379,14 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     const turns = (Array.isArray(body.turns) ? body.turns : []).map(Number).filter((t: number) => t >= 1 && t <= replay.turns.length).slice(0, 5);
     const side = body.side === 1 ? 1 : 0;
     const job = startJob('guided-review', prog => guidedReview(withOwnTeam(replay, side, body.myTeam), side, factory, body.quality || 'fast', turns, prog, rust));
+    return send(200, { id: job.id });
+  }
+  // What to work on, from the turns of several games' guided reviews.
+  if (method === 'POST' && p === '/api/focus') return send(200, focusOf(Array.isArray(body.stops) ? body.stops : []));
+  if (method === 'POST' && p === '/api/jobs/guided-watch') {
+    // The same for a match on video (the Watch tab): {format, turns: [{turn, board, did, opening}], marks, guessed}.
+    const factory = await factoryFor(body.format), rust = await rustFor({ ...body, engine: 'rust' }, body.format);
+    const job = startJob('guided-watch', prog => guidedWatch((Array.isArray(body.turns) ? body.turns : []).slice(0, 8), body.marks || [], !!body.guessed, factory, rust!, prog));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && p === '/api/jobs/player-review') {
@@ -419,6 +460,29 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     // Fast (tens of ms): damage for every active matchup and the speed order. Not queued as a job.
         const board: Board = body.board;
     return send(200, boardReport(board, await factoryFor(board.formatId), { crit: !!body.crit }));
+  }
+  // Playing against the bots (src/play/types.ts says what's what).
+  if (method === 'GET' && p === '/api/play/cast') {
+    const index = await engineIndex(), rated = new Map<string, BotRating>();
+    // An engine nobody has measured here has its Elo from its own ladder.
+    for (const e of index) if (typeof e.elo === 'number') rated.set(e.id, { id: e.id, elo: e.elo, margin: e.margin || 0, games: 0, estimate: true });
+    for (const r of await botRatings()) rated.set(r.id, r);
+    // A measured bot stands in the group it plays like, whatever it was meant to be.
+    const level = (b: Bot, elo?: number): Bot['group'] => (b.group === 'engine' || elo === undefined ? b.group : elo < 900 ? 'beginner' : elo < 1250 ? 'intermediate' : elo < 1550 ? 'advanced' : 'expert');
+    const bots = [...BOTS, ...engineBots(index)].map(b => ({ ...b, group: level(b, rated.get(b.id)?.elo), ...(rated.has(b.id) ? { rating: rated.get(b.id) } : {}) }));
+    // Weakest first; those without a rating stay behind the one before them in the cast.
+    let last = -Infinity;
+    const order = new Map(bots.map(b => [b.id, last = b.rating?.elo ?? last]));
+    return send(200, { bots: bots.sort((a, b) => order.get(a.id)! - order.get(b.id)! || 0) });
+  }
+  if (method === 'POST' && p.startsWith('/api/play/')) {
+    const record: PlayRecord = playRecord(body.record), factory = await factoryFor(record.format);
+    if (p === '/api/play/view') return send(200, viewOf(record, factory));
+    if (p === '/api/play/log') return send(200, { log: showdownLog(record, botName(record.bot)) });
+    // A hint: the question for the app's own engine from your chair, with nothing in it that you may not see.
+    if (p === '/api/play/hint') return send(200, { op: 'best', ...engineView(playBattle(record), 0), ms: 1500, top: 3, seed: record.choices.length + 1 });
+    if (p === '/api/play/ask') return send(200, await question(botOf(record.bot), record, factory));
+    if (p === '/api/play/decide') return send(200, await decide(botOf(record.bot), record, factory, body.reply || undefined));
   }
   const m = /^\/api\/jobs\/([\w-]+)$/.exec(p);
   if (method === 'GET' && m) {

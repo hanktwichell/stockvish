@@ -1,0 +1,245 @@
+|t:|1798318722
+|gametype|doubles
+|player|p1|Stockvishy|170|1661
+|player|p2|Opponent|265|1870
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798318743
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|1
+|
+|t:|1798318765
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Raichu|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798318786
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2a: Gholdengo
+|-damage|p2a: Gholdengo|31/100
+|-status|p2a: Gholdengo|par
+|move|p2b: Rillaboom|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-heal|p2a: Gholdengo|37/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798318788
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|turn|3
+|
+|t:|1798318808
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Heatran
+|-start|p2b: Heatran|ability: Flash Fire
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-heal|p2a: Gholdengo|43/100 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798318819
+|move|p2a: Gholdengo|Protect||[still]
+|-fail|p2a: Gholdengo
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Ceruledge|Bitter Blade|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p2b: Heatran|Substitute|p2b: Heatran
+|-start|p2b: Heatran|Substitute
+|-damage|p2b: Heatran|75/100
+|
+|-heal|p2b: Heatran|81/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798318822
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|turn|5
+|
+|t:|1798318829
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Heatran|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|87/207
+|
+|-heal|p2b: Heatran|87/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|99/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798318838
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Rillaboom
+|-damage|p2a: Rillaboom|79/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Heatran|Earth Power|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|48/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|85/150|[from] item: Sitrus Berry
+|
+|-heal|p1a: Ceruledge|94/150|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|85/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|93/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|111/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798318846
+|move|p2a: Rillaboom|Grassy Glide|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|54/150
+|move|p1b: Kingambit|Sucker Punch|p2b: Heatran
+|-end|p2b: Heatran|Substitute
+|move|p1a: Ceruledge|Bitter Blade|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1a: Ceruledge|143/150|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|move|p2b: Heatran|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p1a: Ceruledge|150/150|[from] Grassy Terrain
+|-heal|p2b: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798318846
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|turn|8
+|
+|t:|1798318851
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2a: Raichu
+|-damage|p2a: Raichu|22/100
+|move|p2b: Heatran|Earth Power|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|58/150
+|
+|-heal|p2a: Raichu|28/100|[from] Grassy Terrain
+|-heal|p1a: Ceruledge|67/150|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798318854
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Glimmora|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|41/100
+|move|p2b: Heatran|Earth Power|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|
+|-heal|p2a: Raichu|34/100|[from] Grassy Terrain
+|-heal|p1b: Glimmora|11/160|[from] Grassy Terrain
+|-heal|p1a: Ceruledge|76/150|[from] Grassy Terrain
+|-heal|p2b: Heatran|47/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798318856
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Glimmora|Earth Power|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-heal|p2a: Raichu|40/100|[from] Grassy Terrain
+|-heal|p1b: Glimmora|21/160|[from] Grassy Terrain
+|-heal|p1a: Ceruledge|85/150|[from] Grassy Terrain
+|-heal|p2b: Heatran|54/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798318859
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|move|p2b: Heatran|Substitute|p2b: Heatran
+|-start|p2b: Heatran|Substitute
+|-damage|p2b: Heatran|29/100
+|
+|upkeep
+|turn|12
+|
+|t:|1798318861
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Heatran|Earth Power|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|win|Opponent

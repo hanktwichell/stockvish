@@ -1,0 +1,337 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735270764",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-27T22:41:44.000Z",
+ "version": "metagross-0.3",
+ "arm": "ace2",
+ "result": "loss",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735270764",
+ "us": {
+  "name": "StockvishMetagross",
+  "side": "p2",
+  "team": "Team A Fake Out (forge)",
+  "ratingBefore": 1959,
+  "ratingAfter": 1939,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Sneasler",
+   "Dragonite",
+   "Basculegion"
+  ],
+  "leads": [
+   "Kingambit",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave",
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1962,
+  "preview": [
+   "Charizard",
+   "Gardevoir",
+   "Sneasler",
+   "Regidrago",
+   "Indeedee-F",
+   "Rhyperior"
+  ],
+  "brought": [
+   "Indeedee-F",
+   "Regidrago",
+   "Gardevoir"
+  ],
+  "leads": [
+   "Indeedee-F",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Indeedee-F",
+    "moves": [
+     "Follow Me"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Gardevoir",
+    "moves": [
+     "Expanding Force"
+    ],
+    "item": "Gardevoirite",
+    "ability": null,
+    "mega": "Gardevoir-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:ad:mem=mem-metagross-v0.3.json:bk:own:tp=teams_md.json:path=metagross-v0.3/metagross-engine",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1635",
+   "engine": true,
+   "info": [
+    "worlds 3 searches 60 value 0.432 past 1.0 lean 0.33 left 159"
+   ],
+   "policy": [
+    {
+     "choice": "team 2513",
+     "p": 0.461
+    },
+    {
+     "choice": "team 1635",
+     "p": 0.418
+    },
+    {
+     "choice": "team 5623",
+     "p": 0.078
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.042
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2, move 4",
+   "engine": true,
+   "info": [
+    "sims 64662 steps 677 worlds 6 depth 1.5 value 0.246 left 39"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 4",
+     "p": 0.994,
+     "v": 0.246
+    },
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 0.006,
+     "v": 0.244
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 4",
+   "engine": true,
+   "info": [
+    "sims 77521 steps 731 worlds 6 depth 1.4 value 0.127 left 83"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 4",
+     "p": 0.423,
+     "v": 0.128
+    },
+    {
+     "choice": "move 2 2, move 2 2",
+     "p": 0.149,
+     "v": 0.128
+    },
+    {
+     "choice": "move 4 2, move 1 1",
+     "p": 0.121,
+     "v": 0.127
+    },
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.1,
+     "v": 0.127
+    },
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 0.066,
+     "v": 0.127
+    },
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.043,
+     "v": 0.127
+    },
+    {
+     "choice": "move 1 2, move 1 2",
+     "p": 0.032,
+     "v": 0.127
+    },
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.029,
+     "v": 0.126
+    },
+    {
+     "choice": "move 4 2, move 1 2",
+     "p": 0.018,
+     "v": 0.125
+    },
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.016,
+     "v": 0.125
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [
+    "sims 80507 steps 250 worlds 6 depth 1.8 value 0.321 left 64"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, pass",
+     "p": 1,
+     "v": 0.321
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 mega, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 101488 steps 1360 worlds 6 depth 1.6 value 0.270 left 75"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 2 1",
+     "p": 0.653,
+     "v": 0.27
+    },
+    {
+     "choice": "move 3 mega, move 4",
+     "p": 0.218,
+     "v": 0.271
+    },
+    {
+     "choice": "move 3 mega, move 1 2",
+     "p": 0.06,
+     "v": 0.267
+    },
+    {
+     "choice": "move 3 mega, move 2 1",
+     "p": 0.047,
+     "v": 0.269
+    },
+    {
+     "choice": "move 3 mega, move 2 2",
+     "p": 0.019,
+     "v": 0.256
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 120201 steps 1405 worlds 6 depth 1.2 value 0.326 left 70"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 3 1",
+     "p": 1,
+     "v": 0.326
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

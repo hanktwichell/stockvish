@@ -1,0 +1,147 @@
+|t:|1798392997
+|gametype|doubles
+|player|p1|Opponent|170|1732
+|player|p2|Stockvishy|170|1695
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Volcarona, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798393008
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Volcarona|Volcarona, L50, M|100/100
+|switch|p2a: Charizard|Charizard, L50, M|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798393019
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2a: Charizard|Heat Wave|p1a: Metagross|[spread] p1b
+|-activate|p1a: Metagross|move: Protect
+|-damage|p1b: Volcarona|38/100
+|move|p2b: Regidrago|Draco Meteor|p1b: Volcarona
+|-damage|p1b: Volcarona|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Volcarona
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798393030
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798393041
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|move|p1b: Regidrago|Dragon Energy|p2b: Whimsicott|[spread] p2a
+|-immune|p2b: Whimsicott
+|-damage|p2a: Charizard|37/155
+|move|p1a: Metagross|Iron Head|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798393044
+|switch|p2a: Regidrago|Regidrago, L50|250/277
+|turn|3
+|
+|t:|1798393054
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Regidrago|Dragon Energy|p1a: Metagross|[spread] p1a,p1b
+|-resisted|p1a: Metagross|1
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Metagross|58/100
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2a: Regidrago|223/277|[from] item: Life Orb
+|move|p1a: Metagross|Iron Head|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/137
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798393065
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|4
+|
+|t:|1798393075
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|42/100
+|move|p1a: Metagross|Psychic Fangs|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Tyranitar|Ice Punch|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|0 fnt|[from] Sandstorm
+|-damage|p2a: Regidrago|206/277|[from] Sandstorm
+|faint|p2b: Whimsicott
+|upkeep
+|
+|t:|1798393076
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|5
+|
+|t:|1798393086
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Tyranitar
+|move|p2a: Regidrago|Earth Power|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|146/155|[from] Sandstorm
+|-damage|p2a: Regidrago|189/277|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798393097
+|move|p1a: Metagross|Protect||[still]
+|-fail|p1a: Metagross
+|move|p2b: Sneasler|Close Combat|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Metagross
+|
+|win|Stockvishy

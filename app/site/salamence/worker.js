@@ -390,6 +390,7 @@ var module = {exports: {}};
           this.choiceLock = "";
           this.megaEvolved = false;
           this.timesSwitchedIn = 0;
+          this.shownAs = null;
         }
         get hpPercent() {
           if (this.fainted) return 0;
@@ -438,9 +439,8 @@ var module = {exports: {}};
           if (id.name === null || id.name === "") {
             return id.slot !== null ? side.active[id.slot] : null;
           }
-          if (id.slot !== null && side.active[id.slot] && side.active[id.slot].name === id.name && !details) {
-            return side.active[id.slot];
-          }
+          const here = id.slot !== null && !details ? side.active[id.slot] : null;
+          if (here && (here.name === id.name || here.shownAs === id.name)) return here;
           let m = side.mons.find((x) => x.name === id.name);
           if (!m && details) {
             const d = parseDetails(details);
@@ -479,8 +479,9 @@ var module = {exports: {}};
           if (h) h.call(this, args, kw, line);
         }
         // --- handlers ---------------------------------------------------------------------------------------------
+        // (a player who leaves the room is told of again with an empty name: the name stays)
         on_player(args) {
-          if (args[0] && args[1] !== void 0) this.sides[args[0]].name = args[1];
+          if (args[0] && args[1]) this.sides[args[0]].name = args[1];
         }
         on_gametype(args) {
           this.gameType = args[0];
@@ -565,7 +566,13 @@ var module = {exports: {}};
          * LockMove result). Correct the tracker's guesses (Own Tempo rampages end silently) for our active Pokémon.
          */
         applyRequest(request) {
-          if (!request || !request.active || !request.side || request.side.id !== this.perspective) return;
+          if (!request || !request.side || request.side.id !== this.perspective) return;
+          const was = new Map((this.own || []).map((x) => [x.name, x.maxhp]));
+          this.own = (request.side.pokemon || []).map((p) => {
+            const name = parseIdent(p.ident).name;
+            return { name, details: p.details, illusion: toID(p.baseAbility || p.ability) === "illusion", maxhp: +(/\/(\d+)/.exec(p.condition) || [])[1] || was.get(name) || 0 };
+          });
+          if (!request.active) return;
           const side = this.sides[this.perspective];
           request.active.forEach((act, i) => {
             const p = request.side.pokemon[i];
@@ -649,11 +656,36 @@ var module = {exports: {}};
           if (s.mon.itemKnown) return (s.mon.firstItem || s.mon.item || s.mon.lostItem) === s.item ? { more: 3 } : null;
           return { mon: s.mon };
         }
+        /**
+         * Our own Pokémon that comes in as `name` with this HP: the disguised Zoroark if the HP can only be its (`own`: our last
+         * request), else null. The log names the one it is disguised as, which may be on the field too.
+         */
+        disguised(id, hp) {
+          if (id.side !== this.perspective || !this.own) return null;
+          const max = (parseHP(hp) || {}).maxhp, shown = this.own.find((x) => x.name === id.name);
+          if (!max || !shown || shown.illusion || !shown.maxhp || shown.maxhp === max) return null;
+          return this.own.find((x) => x.illusion && x.maxhp === max) || null;
+        }
+        /**
+         * The opponent sends in a Pokémon that stands beside it already, so one of the two is a Zoroark: the one that was there,
+         * as Illusion takes the look of the last Pokémon in the back.
+         */
+        unmask(m) {
+          const shown = m.name, fake = this.sides[m.side].preview.find((x) => /^Zor(ua|oark)/.test(x.species));
+          if (!fake) return;
+          const at = `${m.side}${"ab"[m.slot]}`, hp = m.exact || m.maxhp !== 100 ? `${m.hp}/${m.maxhp}` : `${m.hp}/100`;
+          this.on_replace([`${at}: ${dex.species.get(fake.species).baseSpecies}`, fake.details, `${hp}${m.status ? " " + m.status : ""}`]);
+          this.sides[m.side].active["ab".indexOf(at[2])].shownAs = shown;
+        }
         switchIn(args, kw, isDrag) {
           const id = parseIdent(args[0]);
           const side = this.sides[id.side];
+          const own = this.disguised(id, args[2]);
+          const shown = args[0];
+          if (own) args = [args[0].replace(/: .*/, `: ${own.name}`), own.details, ...args.slice(2)];
           const m = this.mon(args[0], args[1]);
           const d = parseDetails(args[1]);
+          if (!own && id.side !== this.perspective && m.slot !== null && m.slot !== id.slot && !m.fainted && side.active[m.slot] === m) this.unmask(m);
           const prev = side.active[id.slot];
           const from = kw.from ? String(kw.from) : "";
           let passed = null;
@@ -682,6 +714,7 @@ var module = {exports: {}};
           m.timesSwitchedIn++;
           if (m.status === "tox") m.statusTurns = 0;
           m.illusionStart = { hp: m.hp, maxhp: m.maxhp, exact: m.exact, movesKnown: m.moves.length };
+          m.shownAs = own ? parseIdent(shown).name : null;
           if (passed) {
             m.boosts = passed.boosts;
             Object.assign(m.volatiles, passed.volatiles);
@@ -700,7 +733,9 @@ var module = {exports: {}};
           m.switchedThisTurn = true;
         }
         switchOut(m) {
+          if (m.volatiles.commanded) for (const x of this.sides[m.side].mons) delete x.volatiles.commanding;
           m.slot = null;
+          m.shownAs = null;
           m.boosts = {};
           m.volatiles = {};
           m.choiceLock = "";
@@ -756,6 +791,7 @@ var module = {exports: {}};
           real.species = d.species;
           real.details = args[1];
           real.revealed = true;
+          real.shownAs = null;
           real.slot = id.slot;
           real.ability = "illusion";
           real.baseAbility = "illusion";
@@ -1699,7 +1735,7 @@ var module = {exports: {}};
         }
         act.moves.forEach((m, i) => {
           if (m.disabled) return;
-          const targets = m.target ? moveTargets(m.target, slot, { ...opts, allyAlive }) : [null];
+          const targets = m.target && request.active.length > 1 ? moveTargets(m.target, slot, { ...opts, allyAlive }) : [null];
           for (const t of targets) {
             for (const mg of megaFlags) {
               const choice = `move ${i + 1}${t === null ? "" : " " + t}${mg}`;

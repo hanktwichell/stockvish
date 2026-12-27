@@ -1,0 +1,146 @@
+|t:|1798359031
+|gametype|doubles
+|player|p1|Stockvishy|170|1679
+|player|p2|Opponent|170|1583
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798359040
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Dragapult|Dragapult, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798359042
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Raichu|Fake Out|p1b: Dragonite
+|-damage|p1b: Dragonite|161/168
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Kingambit
+|-status|p1a: Kingambit|brn
+|cant|p1b: Dragonite|flinch
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|65/100
+|
+|-damage|p1a: Kingambit|195/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798359045
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Dragapult|Draco Meteor|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Kingambit
+|-damage|p1a: Kingambit|66/207 brn
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|28/100
+|
+|-damage|p1a: Kingambit|54/207 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798359048
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Dragapult|Draco Meteor|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|-unboost|p2a: Dragapult|spa|2
+|faint|p1b: Dragonite
+|-damage|p2a: Dragapult|90/100|[from] item: Life Orb
+|
+|-damage|p1a: Kingambit|42/207 brn|[from] brn
+|upkeep
+|
+|t:|1798359050
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798359052
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|57/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/210
+|move|p1a: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-damage|p1a: Kingambit|30/207 brn|[from] brn
+|upkeep
+|
+|t:|1798359052
+|switch|p2b: Dragapult|Dragapult, L50, M|90/100
+|turn|5
+|
+|t:|1798359055
+|switch|p1a: Farigiraf|Farigiraf, L50, F|226/226
+|move|p2b: Dragapult|Shadow Ball|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Dragapult|80/100|[from] item: Life Orb
+|move|p2a: Farigiraf|Thunderbolt|p1a: Farigiraf
+|-damage|p1a: Farigiraf|176/226
+|
+|upkeep
+|
+|t:|1798359055
+|switch|p1b: Kingambit|Kingambit, L50, F|30/207 brn
+|turn|6
+|
+|t:|1798359058
+|move|p2b: Dragapult|Draco Meteor|p1a: Farigiraf
+|-damage|p1a: Farigiraf|23/226
+|-unboost|p2b: Dragapult|spa|2
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|79/226|[from] item: Sitrus Berry
+|-damage|p2b: Dragapult|70/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2b: Dragapult
+|-damage|p2b: Dragapult|23/100
+|move|p2a: Farigiraf|Thunderbolt|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|turn|7
+|
+|t:|1798359060
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Dragapult|Draco Meteor|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2b: Dragapult|spa|2
+|faint|p1a: Farigiraf
+|-damage|p2b: Dragapult|13/100|[from] item: Life Orb
+|
+|win|Opponent

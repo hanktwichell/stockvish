@@ -273,6 +273,53 @@ pub fn own_bonus(mine: &[TeamChoice]) -> Option<Vec<f32>> {
 }
 
 thread_local! {
+    /// The preview book's page for these two teams (the player's `book=`, `previewBook` in the state), if it has one: the
+    /// pick is made from its plans, without a race.
+    pub static BOOK: std::cell::RefCell<Vec<BookPlan>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
+/// A plan as `src/bin/previewbook.rs` tried it with the real search: the four, leads first, how often it won and in how many games.
+#[derive(Clone, Copy, Debug)]
+pub struct BookPlan {
+    pub plan: TeamChoice,
+    pub score: f64,
+    pub games: f64,
+}
+
+/// What the book's plans are worth for us: its scores and what our own earlier games against this opponent say (`own_bonus`),
+/// so a plan that keeps losing to them makes way for the next one. None without a page (or with one for other options).
+pub fn book_pick(mine: &[TeamChoice]) -> Option<PreviewResult> {
+    let book = BOOK.with(|x| x.borrow().clone());
+    let mut at: Vec<(usize, BookPlan)> = book
+        .iter()
+        .filter_map(|p| Some((mine.iter().position(|m| m.0[..2].iter().all(|x| p.plan.0[..2].contains(x)) && m.0[2..].iter().all(|x| p.plan.0[2..].contains(x)))?, *p)))
+        .collect();
+    if at.is_empty() {
+        return None;
+    }
+    // a plan dropped early did worse than the ones kept in the same games, whatever those scored in the games after
+    at.sort_by(|a, b| b.1.games.total_cmp(&a.1.games));
+    let mut floor = f64::MAX;
+    for i in 0..at.len() {
+        if i > 0 && at[i].1.games < at[i - 1].1.games {
+            floor = at[..i].iter().map(|x| x.1.score).fold(f64::MAX, f64::min) - 0.01;
+        }
+        at[i].1.score = at[i].1.score.min(floor);
+    }
+    // a plan that never got as far as a search is below them all: only our own results with it can bring it up
+    let mut rate = vec![at.iter().map(|x| x.1.score).fold(f64::MAX, f64::min) - 0.01; mine.len()];
+    at.iter().for_each(|(i, p)| rate[*i] = p.score);
+    if let Some(own) = own_bonus(mine) {
+        rate.iter_mut().zip(own).for_each(|(r, o)| *r += o as f64);
+    }
+    let best = rate.iter().copied().fold(f64::MIN, f64::max);
+    let mut policy: Vec<f32> = rate.iter().map(|r| ((r - best) / 0.01).exp() as f32).collect();
+    let z: f32 = policy.iter().sum();
+    policy.iter_mut().for_each(|p| *p /= z);
+    Some(PreviewResult { options: mine.to_vec(), policy, value: best as f32, playouts: 0 })
+}
+
+thread_local! {
     /// The turn-1 look (`$VGC_PREVIEW_T1=W[:SHARE]`, the player's `t1=`): the last SHARE of the time (default 0.6)
     /// re-scores the pairings that matter with the turn's matrix game (`player::quick_value`), which knows Tailwind,
     /// Trick Room, Fake Out, Protect and redirection where the greedy playouts don't; a pairing's value is then W of
@@ -337,6 +384,9 @@ pub fn preview_search_over(boards: &[Battle], side: usize, time_ms: u64, threads
     let mine = preview_options(b.sides[side].n as usize);
     let theirs = preview_options(b.sides[1 - side].n as usize);
     let (rows, cols) = (mine.len(), theirs.len());
+    if let Some(r) = book_pick(&mine) {
+        return r;
+    }
     let mut q_human: Vec<f32> = match super::human::model() {
         Some(hm) if human > 0.0 => hm.preview_probs_search(b, 1 - side, &theirs),
         _ => vec![],
@@ -590,10 +640,11 @@ pub fn heuristic_preview(b: &Battle, side: usize, rng: &mut Xoshiro) -> TeamChoi
     TeamChoice(pick)
 }
 
-/// The plans Dragonite would pick between at preview for side 0 of `b`, and their shares: its race (`rc=6`) for `ms` on one thread against what
+/// The plans Dragonite would pick between at preview for side 0 of `b`, and their shares: its race (`rc=6`, or `PREVIEW_RACE`'s) for `ms` on one thread against what
 /// `hist` and the human model expect of the other side. For the tools that play many games between the same teams (`own=MS`).
 pub fn own_plans(b: &Battle, ms: u64, seed: u64, hist: Option<&PreviewHistory>, human2: Option<&'static super::human::HumanModel>) -> Vec<(TeamChoice, f32)> {
-    let race = PREVIEW_RACE.with(|c| c.replace(parse_race("6")));
+    let race = PREVIEW_RACE.with(|c| c.get());
+    PREVIEW_RACE.with(|c| c.set(race.or(parse_race("6"))));
     let two = RACE_HUMAN2.with(|c| c.replace(human2));
     let old = OPP_PREVIEW_HISTORY.with(|x| x.replace(hist.cloned()));
     let r = preview_search(b, 0, ms, 1, seed, 3, 0.9);
@@ -727,6 +778,35 @@ mod t1_tests {
     use super::*;
 
     #[test]
+    fn the_book_is_followed_until_its_plan_keeps_losing() {
+        let opts = preview_options(6);
+        assert!(book_pick(&opts).is_none());
+        let page = |p: [u8; 4], score, games| BookPlan { plan: TeamChoice(p), score, games };
+        // the best by its score alone was tried too little to lead; the options' own order of a pair doesn't matter
+        BOOK.with(|x| *x.borrow_mut() = vec![page([5, 2, 4, 3], 0.80, 240.0), page([0, 3, 1, 5], 0.78, 240.0), page([1, 2, 0, 3], 0.82, 16.0)]);
+        let best = || {
+            let r = book_pick(&opts).unwrap();
+            let i = (0..opts.len()).max_by(|&a, &b| r.policy[a].partial_cmp(&r.policy[b]).unwrap()).unwrap();
+            let mut p = r.options[i].0;
+            p[..2].sort();
+            p[2..].sort();
+            p
+        };
+        assert_eq!(best(), [2, 5, 3, 4]);
+        let games = |won: f32| (0..6).map(|_| ([2u8, 5u8], vec![2, 5, 3, 4], won)).collect::<Vec<_>>();
+        OWN_RESULTS.with(|x| *x.borrow_mut() = Some(OwnResults { games: games(1.0), hope: 0.3 }));
+        assert_eq!(best(), [2, 5, 3, 4]);
+        OWN_RESULTS.with(|x| *x.borrow_mut() = Some(OwnResults { games: games(0.0), hope: 0.3 }));
+        assert_eq!(best(), [0, 3, 1, 5]);
+        // one the book never got to, that keeps winning
+        let new = (0..8).map(|_| ([2u8, 3u8], vec![2, 3, 0, 1], 1.0)).chain((0..4).map(|_| ([2u8, 5u8], vec![2, 5, 3, 4], 0.0)));
+        OWN_RESULTS.with(|x| *x.borrow_mut() = Some(OwnResults { games: new.collect(), hope: 0.3 }));
+        assert_eq!(best(), [2, 3, 0, 1]);
+        OWN_RESULTS.with(|x| *x.borrow_mut() = None);
+        BOOK.with(|x| x.borrow_mut().clear());
+    }
+
+    #[test]
     fn looks_move_their_row_and_column() {
         assert_eq!(parse_t1("0.5/0.6"), Some((0.5, 0.6)));
         assert_eq!(parse_t1("0.8"), Some((0.8, 0.6)));
@@ -751,6 +831,27 @@ thread_local! {
     /// A second human model (`$VGC_RACE_HUMAN2=FILE`, the player's `rh=FILE`): every other set of the race's games is
     /// played by it, so the race doesn't pick what one model gets wrong. None: the environment's.
     pub static RACE_HUMAN2: std::cell::Cell<Option<&'static super::human::HumanModel>> = const { std::cell::Cell::new(None) };
+    /// The network's look (`$VGC_PREVIEW_LOOK=W/FILE`, the player's `lk=W/FILE`): in the race, share W of a game's value is what
+    /// Salamence's network (`salnet`) makes of its first position, the rest how it went. None: the environment's; weight 0: off.
+    pub static PREVIEW_LOOK: std::cell::Cell<Option<Look>> = const { std::cell::Cell::new(None) };
+}
+
+#[derive(Copy, Clone)]
+pub struct Look {
+    pub weight: f32,
+    pub net: &'static super::salnet::net::Net,
+}
+
+/// `W/FILE`, as in `0.45/data/candidates/salamence_net.bin`.
+pub fn parse_look(s: &str) -> Option<Look> {
+    let (w, f) = s.split_once('/')?;
+    let weight: f32 = w.parse().ok()?;
+    Some(Look { weight: weight.clamp(0.0, 1.0), net: super::salnet::load(f).ok()? })
+}
+
+fn preview_look() -> Option<Look> {
+    static ENV: std::sync::OnceLock<Option<Look>> = std::sync::OnceLock::new();
+    PREVIEW_LOOK.with(|c| c.get()).or_else(|| *ENV.get_or_init(|| std::env::var("VGC_PREVIEW_LOOK").ok().map(|v| parse_look(&v).expect("$VGC_PREVIEW_LOOK=W/FILE")))).filter(|l| l.weight > 0.0)
 }
 
 #[derive(Copy, Clone, Debug, PartialEq)]
@@ -784,22 +885,23 @@ fn race_human2() -> Option<&'static super::human::HumanModel> {
 
 /// One game of the race; `side`'s result (the evaluation's when it stops before the end). The dice and both players' draws come from `seed` alone.
 pub fn race_game(b: &Battle, side: usize, mine: TeamChoice, theirs: TeamChoice, seed: u64, race: Race) -> f32 {
+    race_game_look(b, side, mine, theirs, seed, race, None)
+}
+
+/// `race_game`, with the network's look at its first position mixed in.
+fn race_game_look(b: &Battle, side: usize, mine: TeamChoice, theirs: TeamChoice, seed: u64, race: Race, look: Option<Look>) -> f32 {
     let mut rng = Xoshiro::new(seed);
-    let mut p: [Box<dyn Player>; 2] = [1u64, 2].map(|k| -> Box<dyn Player> {
-        let rng = Xoshiro::new(seed ^ k << 40);
-        if race.human {
-            Box::new(super::player::HumanPlayer { rng, greedy_pick: false, old: false })
-        } else {
-            Box::new(GreedyPlayer { rng })
-        }
-    });
+    let mix = super::salnet::mix().map(|m| (m.preview, m.net));
+    let mut p = super::player::HumanPlayer::pair(seed, mix);
+    let mut g = [1u64, 2].map(|k| GreedyPlayer { rng: Xoshiro::new(seed ^ k << 40) });
     let mut cx = Ctx::new(&mut rng);
     let mut t = *b;
     t.team_preview(&mut cx, if side == 0 { [mine, theirs] } else { [theirs, mine] });
+    let seen = look.filter(|_| !t.ended && t.request == RequestKind::Move).map(|l| (l.weight, super::salnet::value(l.net, &t)));
     let mut steps = 0;
     while !t.ended && t.turn <= race.turns && steps < 200 {
         steps += 1;
-        let c = [p[0].choose(&t, 0), p[1].choose(&t, 1)];
+        let c = if race.human { super::player::HumanPlayer::both(&mut p, &t) } else { [g[0].choose(&t, 0), g[1].choose(&t, 1)] };
         t.choose(&mut cx, c);
     }
     let v = match (t.ended, t.winner) {
@@ -807,6 +909,7 @@ pub fn race_game(b: &Battle, side: usize, mine: TeamChoice, theirs: TeamChoice, 
         (true, None) => 0.5,
         _ => super::eval::evaluate(&t),
     };
+    let v = seen.map_or(v, |(w, z)| w * z + (1.0 - w) * v);
     if side == 0 { v } else { 1.0 - v }
 }
 
@@ -858,7 +961,7 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
         }
         theirs[theirs.len() - 1]
     };
-    let (first, second) = (super::human::model(), race_human2());
+    let (first, second, seen, mix) = (super::human::model(), race_human2(), preview_look(), super::salnet::mix());
     for (stage, keep) in [usize::MAX, 40, 16, 6].into_iter().enumerate() {
         if stage > 0 {
             alive.sort_by(|&x, &y| rate[y].partial_cmp(&rate[x]).unwrap());
@@ -869,8 +972,11 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
             let play = |k: u64| -> Vec<f32> {
                 let (them, sd) = (draw(k), seed ^ (k + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
                 let was = super::human::MODEL_OVERRIDE.with(|c| c.replace(if k % 2 == 1 && second.is_some() { second } else { first }));
-                let r = alive.iter().map(|&i| race_game(&boards[(k / 2) as usize % boards.len()], side, mine[i], them, sd, race)).collect();
+                // (these may be other threads)
+                let had = super::salnet::MIX.with(|c| c.replace(mix));
+                let r = alive.iter().map(|&i| race_game_look(&boards[(k / 2) as usize % boards.len()], side, mine[i], them, sd, race, seen)).collect();
                 super::human::MODEL_OVERRIDE.with(|c| c.set(was));
+                super::salnet::MIX.with(|c| c.set(had));
                 r
             };
             let res: Vec<Vec<f32>> = if threads == 1 {
@@ -945,4 +1051,25 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
     let z: f32 = policy.iter().sum();
     policy.iter_mut().for_each(|p| *p /= z);
     PreviewResult { options: mine, policy, value: best as f32, playouts: games }
+}
+
+#[cfg(test)]
+mod look_tests {
+    use super::*;
+
+    #[test]
+    fn the_look_is_mixed_into_the_race() {
+        let at = |f: &str| format!("{}/{f}", env!("CARGO_MANIFEST_DIR"));
+        let t = crate::team::parse_team_file(&std::fs::read_to_string(at("data/teams_dragonite_members.txt")).unwrap()).unwrap();
+        let b = Battle::new([&t[0].1, &t[1].1]);
+        let (p, q, race) = (TeamChoice([0, 1, 2, 3]), TeamChoice([2, 4, 5, 0]), parse_race("2").unwrap());
+        let look = |w: f32| parse_look(&format!("{w}/{}", at("data/candidates/salamence_net.bin"))).unwrap();
+        for side in 0..2 {
+            let g = |l: Option<Look>| race_game_look(&b, side, p, q, 11, race, l);
+            let (none, all, half) = (race_game(&b, side, p, q, 11, race), g(Some(look(1.0))), g(Some(look(0.5))));
+            assert_eq!(none, g(Some(look(0.0))));
+            assert!((half - 0.5 * (none + all)).abs() < 1e-5, "{none} {all} {half}");
+        }
+        assert!(parse_look("0.45").is_none() && parse_look("0.45/no-such-file").is_none());
+    }
 }

@@ -1,0 +1,39 @@
+{
+ "id": "salamence-1.4",
+ "name": "Salamence v1.4",
+ "commit": "a2f1621",
+ "bytes": 3703935,
+ "wasm": "engine.wasm.gz",
+ "scripts": [
+  "../shared/harness-0f110503a3.js.gz"
+ ],
+ "files": {
+  "engine/data/dex.json": "../shared/dex-2c38e639fc.json.gz",
+  "engine/data/eval_weights.json": "../shared/eval_weights-2004feb707.json.gz",
+  "engine/data/human_policy.json": "../shared/human_policy-f0efc27f23.json.gz",
+  "engine/data/synth_sets.json": "../shared/synth_sets-6b99d51a0d.json.gz",
+  "engine/data/teams_md.json": "../shared/teams_md-0e706593a1.json.gz",
+  "engine/data/usage.json": "../shared/usage-08abf3ab33.json.gz",
+  "engine/data/vnet_weights.json": "../shared/vnet_weights-64b76ae4d0.json.gz",
+  "salamence/nets/habit.json": "../shared/habit-71f3b2e990.json.gz",
+  "salamence/nets/ladder.bin": "../shared/ladder-8515868493.bin.gz",
+  "salamence/nets/salamence.bin": "../shared/salamence-718ef566b2.bin.gz",
+  "play/dex.json": "../shared/showdown-be113efd67.json.gz"
+ },
+ "pageOnly": [
+  "play/dex.json",
+  "engine/data/teams_md.json"
+ ],
+ "env": {
+  "SAL_NET": "/salamence/nets/salamence.bin",
+  "SAL_SET": "floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9"
+ },
+ "sheets": {
+  "open": {
+   "spec": "eng:2000:ots:pv=8000:ad"
+  },
+  "closed": {
+   "spec": "eng:2000:cts:pv=8000:ad:tp"
+  }
+ }
+}

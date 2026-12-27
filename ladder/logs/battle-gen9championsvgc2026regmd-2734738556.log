@@ -1,0 +1,131 @@
+|t:|1798306093
+|gametype|doubles
+|player|p1|Stockvishy|266|1746
+|player|p2|Opponent|102|1537
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798306102
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, F|172/172
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798306104
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Floette|Dazzling Gleam|p2b: Gholdengo|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|75/100
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Incineroar|Flare Blitz|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Incineroar|125/172|[from] Recoil
+|
+|upkeep
+|
+|t:|1798306107
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|
+|t:|1798306110
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Excadrill|High Horsepower|p1b: Basculegion
+|-damage|p1b: Basculegion|61/205
+|move|p1a: Floette|Moonblast|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798306111
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|turn|3
+|
+|t:|1798306113
+|switch|p1b: Incineroar|Incineroar, L50, F|125/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Sinistcha|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|move|p2b: Excadrill|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Floette
+|-crit|p1a: Floette
+|-damage|p1a: Floette|115/173
+|move|p1a: Floette|Dazzling Gleam|p2a: Sinistcha|[spread] p2a,p2b
+|-resisted|p2b: Excadrill|1
+|-crit|p2b: Excadrill
+|-damage|p2a: Sinistcha|46/100
+|-damage|p2b: Excadrill|45/100
+|
+|upkeep
+|
+|t:|1798306116
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798306118
+|move|p2b: Excadrill|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p2a: Sinistcha|Matcha Gotcha|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|173/207
+|-heal|p2a: Sinistcha|56/100|[from] drain|[of] p1b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|-damage|p1b: Kingambit|153/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798306119
+|switch|p1a: Basculegion|Basculegion, L50, M|61/205
+|turn|5
+|
+|t:|1798306122
+|move|p1a: Basculegion|Last Respects|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|faint|p2a: Sinistcha
+|
+|win|Stockvishy

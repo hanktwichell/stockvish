@@ -15,6 +15,7 @@ pub mod nash;
 pub mod player;
 pub mod preview;
 pub mod reply;
+pub mod salnet;
 pub mod style;
 
 use crate::dex::*;
@@ -635,15 +636,14 @@ fn move_race() -> Option<MoveRace> {
 
 /// One game of the move race: this turn's choices, then `turns` turns as people play them, then the evaluation (or the
 /// result, once it's over). Side 0's value and the turns played.
-fn played_on(b: &Battle, ch: [Choice; 2], turns: u16, seed: u64) -> (f32, u32) {
-    use player::Player;
+fn played_on(b: &Battle, ch: [Choice; 2], turns: u16, seed: u64, mix: Option<salnet::Mix>) -> (f32, u32) {
     let mut rng = Xoshiro::new(seed);
     let mut t = *b;
     advance(&mut t, &mut Ctx::new(&mut rng), ch);
-    let mut p = [1u64, 2].map(|k| player::HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false });
+    let mut p = player::HumanPlayer::pair(seed, mix.map(|m| (m.play, m.net)));
     let mut n = 1;
     while n <= turns as u32 && !t.ended && t.request == RequestKind::Move {
-        let c = [p[0].choose(&t, 0), p[1].choose(&t, 1)];
+        let c = player::HumanPlayer::both(&mut p, &t);
         advance(&mut t, &mut Ctx::new(&mut rng), c);
         n += 1;
     }
@@ -809,6 +809,19 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         for (k, t) in theirs_k.iter().enumerate() {
             blocks.push((col_of.len(), t.len(), 1.0));
             col_of.extend((0..t.len()).map(|j| (k as u16, j as u16)));
+        }
+    }
+    // Salamence's network in what we expect of them (`salnet::Mix`); the second look below reads the human model's own chances
+    let mix = salnet::mix().filter(|_| lam > 0.0 && b.request == RequestKind::Move && dets.iter().all(|d| d.sides.iter().all(|s| s.n <= 4)));
+    let mix_reply = |k: usize, q: &mut [f32]| {
+        if let Some(m) = mix.filter(|_| prior.is_none()) {
+            salnet::mix_in(m.net, m.reply, &dets[k], 1 - side, &theirs_k[k], q);
+        }
+    };
+    let q_people = q_human.clone();
+    if lam > 0.0 {
+        for (k, &(start, len, _)) in blocks.iter().enumerate() {
+            mix_reply(k, &mut q_human[start..start + len]);
         }
     }
     let theirs = theirs_k[0].clone();
@@ -1005,7 +1018,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         let iters = if n > 4000 { 400 } else { 1000 };
         (nash::solve_blocks(&m, rows, &blocks, iters), m)
     };
-    // first pass: every pair twice
+    // first pass: every pair twice, if there is time
     let all: Vec<(usize, u32)> = if groups > 0 {
         let mut cols_of: Vec<Vec<usize>> = vec![vec![]; groups];
         for (j, &g) in group.iter().enumerate() {
@@ -1023,9 +1036,29 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     } else {
         (0..n).flat_map(|i| [(i, 0), (i, 1)]).collect()
     };
-    for (idx, v) in run(&all, round, false) {
-        sum[idx] += v as f64;
-        cnt[idx] += 1;
+    if p.max_sims > 0 || groups > 0 {
+        for (idx, v) in run(&all, round, false) {
+            sum[idx] += v as f64;
+            cnt[idx] += 1;
+        }
+    } else {
+        // By the clock: a big table, or a crowded machine, would otherwise take several times the whole search's time. Every pair
+        // once, spread over the table, until 0.85 of the time; the second tries until 0.6 of it
+        let stride = (n * 5 / 8..).find(|x| gcd(*x, n) == 1).unwrap_or(1);
+        for (k, share) in [(0, 0.85), (1, 0.6)] {
+            let end = (p.time_ms as f64 * share) as u128;
+            let work: Vec<(usize, u32)> = (0..n).map(|i| (i * stride % n, k)).collect();
+            for (at, part) in work.chunks(512).enumerate() {
+                if t0.elapsed().as_millis() >= end && (k > 0 || at > 0) {
+                    break;
+                }
+                for (idx, v) in run(part, round + ((1 + at as u64 * 2 + k as u64) << 32), false) {
+                    sum[idx] += v as f64;
+                    cnt[idx] += 1;
+                }
+            }
+        }
+        fill_untried(cols, &mut sum, &mut cnt);
     }
     sims = cost.load(std::sync::atomic::Ordering::Relaxed);
     let first_ms = t0.elapsed().as_millis();
@@ -1037,7 +1070,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             for (k, &(start, len, _)) in blocks.iter().enumerate() {
                 // (it was fitted on choices that were seen: the unseen ones come in after it)
                 let ours = hm.as_recorded(&dets[k], side, &mine, &hm.joint_probs(&dets[k], side, &mine));
-                let q = hm.as_recorded(&dets[k], 1 - side, &theirs_k[k], &q_human[start..start + len]);
+                let q = hm.as_recorded(&dets[k], 1 - side, &theirs_k[k], &q_people[start..start + len]);
                 let at = |i: usize, j: usize| {
                     let x = i * cols + start + j;
                     let v = if groups > 0 { pool[x] } else { (sum[x] / cnt[x].max(1) as f64) as f32 };
@@ -1046,6 +1079,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
                 let f = reply::features(hm, &dets[k], side, &theirs_k[k], &q, &ours, at);
                 if let Some(r) = reply::model() {
                     q_human[start..start + len].copy_from_slice(&hm.with_unseen(&dets[k], 1 - side, &theirs_k[k], &r.probs(&f)));
+                    mix_reply(k, &mut q_human[start..start + len]);
                 }
                 if k == 0 && tap {
                     reply::TAP.with(|t| *t.borrow_mut() = Some(f));
@@ -1177,7 +1211,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
             loop {
                 let one = |k: u64| -> Vec<(f32, u32)> {
                     let (j, sd) = (draw(k), p.seed ^ 0x4ACE ^ (k + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
-                    alive.iter().map(|&i| { let (d, a, c) = pair(i * cols + j); played_on(d, [a, c], r.turns, sd) }).collect()
+                    alive.iter().map(|&i| { let (d, a, c) = pair(i * cols + j); played_on(d, [a, c], r.turns, sd, mix) }).collect()
                 };
                 let res: Vec<Vec<(f32, u32)>> = if threads == 1 {
                     vec![one(k)]
@@ -1267,5 +1301,48 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         row_worst,
         sims,
         ms: t0.elapsed().as_millis() as u64,
+    }
+}
+
+fn gcd(a: usize, b: usize) -> usize {
+    if b == 0 { a } else { gcd(b, a % b) }
+}
+
+/// Pairs the first pass had no time for get what their row and column say, counted as one try.
+fn fill_untried(cols: usize, sum: &mut [f64], cnt: &mut [u32]) {
+    if cnt.iter().all(|c| *c > 0) {
+        return;
+    }
+    let rows = cnt.len() / cols;
+    let (mut r, mut c, mut t) = (vec![(0f64, 0u32); rows], vec![(0f64, 0u32); cols], (0f64, 0u32));
+    for (i, (&s, &k)) in sum.iter().zip(cnt.iter()).enumerate() {
+        for x in [&mut r[i / cols], &mut c[i % cols], &mut t] {
+            x.0 += s;
+            x.1 += k;
+        }
+    }
+    let all = if t.1 == 0 { 0.5 } else { t.0 / t.1 as f64 };
+    let mean = |x: (f64, u32)| if x.1 == 0 { all } else { x.0 / x.1 as f64 };
+    for i in 0..cnt.len() {
+        if cnt[i] == 0 {
+            sum[i] = (mean(r[i / cols]) + mean(c[i % cols]) - all).clamp(0.0, 1.0);
+            cnt[i] = 1;
+        }
+    }
+}
+
+#[cfg(test)]
+mod first_pass_tests {
+    #[test]
+    fn untried_pairs_follow_their_row_and_column() {
+        // 0.6 0.4 / 0.8 ?: the second row is 0.2 better, the second column 0.2 worse
+        let (mut s, mut c) = (vec![1.2, 0.4, 0.8, 0.0], vec![2, 1, 1, 0]);
+        super::fill_untried(2, &mut s, &mut c);
+        assert_eq!(c, [2, 1, 1, 1]);
+        assert_eq!(&s[..3], [1.2, 0.4, 0.8]);
+        assert!((s[3] - (0.8 + 0.4 - 0.6)).abs() < 1e-9, "{}", s[3]);
+        let (mut s, mut c) = (vec![0.0; 4], vec![0; 4]);
+        super::fill_untried(2, &mut s, &mut c);
+        assert_eq!((s, c), (vec![0.5; 4], vec![1; 4]));
     }
 }

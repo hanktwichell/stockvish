@@ -31,6 +31,9 @@ current.
 - **Read across folders freely.** Depend on another project through its documented interface (below), not through its
   internals.
 
+**Handing over:** every project keeps `docs/STATE.md` and `docs/DECISIONS.md` in its folder, so that a new session or account can
+continue at any time. [`HANDOFF.md`](HANDOFF.md) has the list, the rules and how to take over.
+
 ## Version numbers
 
 The owner's rule from Dec 23, 2026. Every engine has its own model name (Dragonite, Tyranitar, Salamence, Ditto, Metagross) and its own numbers.
@@ -125,7 +128,7 @@ Whatever is committed on `main` is live within a minute or two.
 | `/review/` | Game review in the browser | `review/`, built from `engine/web/` by `scripts/build-review.sh` | Engine (source), integrator (rebuild) |
 | `/teams/` → `/teambuilder/site/` | Team ratings | `teambuilder/site/index.html` (`npm run site`) | Teams |
 | `/app/` → `/app/site/` (live) | The app in the browser | static build in `app/site/` (`app/scripts/build-web.sh`), `app/index.html` redirects to it | App |
-| `/ladder/`, `/ladder/bo3/`, `/ladder/random/` | The engines' live ladder results, one page per battle type: best of one, best of three, random doubles | `ladder/index.html`, `ladder/bo3/`, `ladder/random/`, with `ladder/games.json`, `bo3.json`, `random.json` (`ladder/record.js`) and the shared `ladder.css`, `common.js` | Integrator |
+| `/ladder/`, `/ladder/bo3/`, `/ladder/random/`, `/ladder/random-singles/` | The engines' live ladder results, one page per battle type: best of one, best of three, random doubles, random singles | `ladder/index.html`, `ladder/bo3/`, `ladder/random/`, `ladder/random-singles/`, with `ladder/games.json`, `bo3.json`, `random.json`, `random-singles.json` (`ladder/record.js`) and the shared `random.js`, `ladder.css`, `common.js` | Integrator |
 | `/versus/` → the newest match, now `/versus/salamence3/` | Matches between our engines and versions, each page with links to the others and to the Elo ratings at `/versus/elo/` | `versus/*/` (`versus/viz/export.py`), `versus/elo/` (`versus/elo.py`) | Versus |
 
 - Pages use relative URLs only: the site lives under `/stockvish/`.

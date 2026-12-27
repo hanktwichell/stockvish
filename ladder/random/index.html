@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="../../app/web/brand.css">
 <link rel="stylesheet" href="../ladder.css?v=1">
 </head>
-<body>
+<body data-games="../random.json">
 <header class="site-head">
   <div class="in">
     <a class="home" href="../../"><img src="../../app/web/img/dracovish.png" alt="">Stockvish</a>
@@ -23,7 +23,7 @@
 
 <main>
   <div class="opening">
-    <nav class="types" aria-label="Battle type"><a href="../">Best of one</a><a href="../bo3/">Best of three</a><a href="./" aria-current="page">Random doubles</a></nav>
+    <nav class="types" aria-label="Battle type"><a href="../">Best of one</a><a href="../bo3/">Best of three</a><a href="./" aria-current="page">Random doubles</a><a href="../random-singles/">Random singles</a></nav>
     <h1><span id="t-rec">Loading the games</span></h1>
     <p class="sub" id="sub">Stockvish Ditto on Showdown’s [Gen 9 Champions] Random Doubles Battle ladder. Showdown deals both teams, six Pokémon a side with no team preview. Ditto is a separate engine built for it, and this ladder has its own ratings.</p>
     <div class="filters">
@@ -62,44 +62,6 @@
 </main>
 
 <script src="../common.js?v=1"></script>
-<script>
-let games = [], state = {ver: '', res: '', mon: '', shown: 25};
-const view = () => games.filter(g => !state.ver || g.version === state.ver), highest = gs => Math.max(...gs.map(g => g.ratingAfter));
-
-function summary(gs) {
-  const w = wins(gs), l = losses(gs), rated = gs.filter(g => g.ratingAfter != null);
-  $('t-rec').textContent = `${count(w)} ${w === 1 ? 'win' : 'wins'} and ${count(l)} ${l === 1 ? 'loss' : 'losses'}`;
-  $('t-n').textContent = count(gs.length); $('t-pct').textContent = pct(w, w + l);
-  $('t-rating').textContent = rated.length ? rated[0].ratingAfter : '–'; $('t-peak').textContent = rated.length ? highest(rated) : '–';
-  const K = g => g.version + '|' + g.bot;
-  $('vers').innerHTML = [...new Set(gs.map(K))].map(k => { const xs = gs.filter(g => K(g) === k), r = xs.filter(g => g.ratingAfter != null);
-    return `<tr><td><b>${esc(versionName(xs[0].version))}</b><div class="small">${esc(xs[0].bot)}</div></td><td class="num">${wins(xs)}-${losses(xs)}</td><td class="num">${pct(wins(xs), xs.length)}</td>${perfCell(xs)}<td class="num">${r.length ? `${r[0].ratingAfter}<div class="small">highest ${highest(r)}</div>` : '–'}</td></tr>`; }).join('');
-  const B = [[1800, 9999, '1800 and up'], [1600, 1800, '1600 to 1799'], [1400, 1600, '1400 to 1599'], [1200, 1400, '1200 to 1399'], [0, 1200, 'Under 1200']];
-  $('bands').innerHTML = B.map(([a, b, name]) => { const xs = gs.filter(g => g.oppRating != null && g.oppRating >= a && g.oppRating < b), w = wins(xs), l = losses(xs);
-    return xs.length ? `<tr><td>${name}</td><td class="num">${xs.length}</td><td class="num">${w}-${l}</td><td class="num">${pct(w, w + l)}</td><td class="hide-m"><div class="bar"><i style="width:${Math.round(100 * w / (w + l || 1))}%"></i></div></td></tr>` : ''; }).join('');
-}
-
-function list(gs) {
-  const q = state.mon.trim().toLowerCase(), rows = gs.filter(g => (!state.res || g.result === state.res) && (!q || [...g.ourTeam, ...g.oppTeam].some(m => m.toLowerCase().includes(q)))), left = rows.length - state.shown;
-  $('count').textContent = `${count(rows.length)} of ${count(gs.length)} games, ${count(wins(rows))} won and ${count(losses(rows))} lost`;
-  $('more').hidden = left <= 0; $('more').textContent = `Show ${Math.min(100, left)} more`;
-  $('games').querySelector('tbody').innerHTML = rows.slice(0, state.shown).map(g => `<tr><td class="num">${esc(when(g.date))}</td><td class="res ${g.result}">${g.result === 'win' ? 'Win' : g.result === 'loss' ? 'Loss' : 'Tie'}</td><td class="num">${g.turns}</td>
-    <td class="num">${g.rating ?? ''}${g.ratingAfter != null ? ' → ' + g.ratingAfter : ''}</td><td class="num hide-m">${g.oppRating ?? ''}</td><td>${mons(g.ourTeam)}<div class="small">${esc(versionName(g.version))}</div></td><td>${mons(g.oppTeam)}</td>
-    <td class="links">${g.replay ? `<a href="${esc(g.replay)}" target="_blank" rel="noopener">Watch</a>` : '<span class="small">Private game</span>'}</td></tr>`).join('') || '<tr><td colspan="8">No games match these filters. Try clearing one.</td></tr>';
-}
-
-function render() { state.shown = 25; summary(view()); list(view()); }
-
-fetch('../random.json', {cache: 'no-store'}).then(r => r.json()).then(d => {
-  games = d.games;
-  $('sub').insertAdjacentHTML('beforeend', ` The Pokémon listed are the ones each side showed. Updated ${esc(when(d.updated))} UTC.`);
-  buttons('f-ver', [...new Set(games.map(g => g.version))].map(v => [v, versionName(v)]), v => { state.ver = v; render(); });
-  buttons('f-res', [['win', 'Wins'], ['loss', 'Losses']], v => { state.res = v; state.shown = 25; list(view()); });
-  $('mons').innerHTML = [...new Set(games.flatMap(g => [...g.ourTeam, ...g.oppTeam]))].sort().map(option).join('');
-  $('f-mon').oninput = e => { state.mon = e.target.value; state.shown = 25; list(view()); };
-  $('more').onclick = () => { state.shown += 100; list(view()); };
-  render();
-}).catch(loadFailed);
-</script>
+<script src="../random.js?v=1"></script>
 </body>
 </html>

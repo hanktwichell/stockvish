@@ -31,9 +31,9 @@ const NAME = args.name ?? path.basename(args.seed ?? 'archetype', '.txt');
 const OUT = path.resolve(ROOT, args.out ?? `results/forge/${NAME}`);
 const C = {
 	budget: +(args.budget ?? 20000), // search-stage games (fast player), finals not included
-	fit: (args.fit ?? 'ladder-field').split(','),
+	fit: (args.fit ?? 'ladder-field-2').split(','),
 	// each list's share of the games, for batches whose lists all have one (0 = every list the same)
-	weights: args.weights === '0' ? null : args.weights ?? 'meta/ladder-field/weights.json,meta/tour-field/weights.json',
+	weights: args.weights === '0' ? null : args.weights ?? 'meta/ladder-field-2/weights.json,meta/tour-field/weights.json',
 	// lists the strong player also plays in every confirm: tournament teams, because our ladder opponents are nearly all bots
 	guard: (args.guard ?? 'tour-field').split(',').filter(x => x && x !== '0'),
 	guardGames: +(args['guard-games'] ?? 200),
@@ -41,7 +41,10 @@ const C = {
 	holdoutStrong: (args['holdout-strong'] ?? 'holdout-dec,holdout-official').split(',').filter(Boolean),
 	fast: args.player ?? 'search:20:hp=0.9:max:p=48:te=5', // sees real matchups; plain search:20 does not (docs/FORGE.md)
 	strong: args.strong ?? 'search:200:hp=0.9:max:p=480:te=5',
-	strongEnv: { VGC_EVAL_WEIGHTS: 'data/candidates/vnet_v13.json', VGC_HUMAN: 'data/candidates/human_policy_v13f.json' },
+	// --nets VALUE,HUMAN: other weights for the players with hp= (paths from ENGINE_DIR); --opp: the other side's player, when it isn't ours
+	strongEnv: { VGC_EVAL_WEIGHTS: (args.nets ?? '').split(',')[0] || 'data/candidates/vnet_v13.json', VGC_HUMAN: (args.nets ?? '').split(',')[1] || 'data/candidates/human_policy_v13f.json' },
+	leads: args.leads ?? null, // the lists pick their four as the real teams did (Engine's leads=, a previews.json)
+	opp: args.opp ?? null, oppStrong: args['opp-strong'] ?? args.opp ?? null,
 	rungs: (args.rungs ?? '72,144,216').split(',').map(Number), // games per survivor per rung, singles race
 	comboRungs: (args['combo-rungs'] ?? '144,288').split(',').map(Number),
 	keep: +(args.keep ?? 1 / 3),
@@ -108,7 +111,8 @@ async function play(label, ids, sets, games, player, { final = false } = {}) {
 	const lists = sets.flatMap(s => setLists[s]);
 	const w = lists.map(f => WEIGHTS[path.basename(f, '.txt')]);
 	const counts = w.every(x => x > 0) ? F.allot(w, games, seed) : null;
-	const key = crypto.createHash('sha1').update(JSON.stringify([ids, lists.map(f => path.basename(f)), games, player, seed, ...(counts ? [counts] : [])])).digest('hex').slice(0, 10);
+	const opp = player === C.strong ? C.oppStrong : C.opp, extra = [...(opp ? [`opp=${opp}`] : []), ...(C.leads ? [`leads=${path.resolve(ROOT, C.leads)}`] : [])];
+	const key = crypto.createHash('sha1').update(JSON.stringify([ids, lists.map(f => path.basename(f)), games, player, seed, ...(counts ? [counts] : []), ...extra])).digest('hex').slice(0, 10);
 	const file = path.join(OUT, 'cache', `${String(batchNo).padStart(3, '0')}-${label}-${key}.tsv`);
 	if (final) finalGamesUsed += ids.length * games; else gamesUsed += ids.length * games * (player === C.strong ? C.strongCost : 1);
 	if (!fs.existsSync(file)) {
@@ -119,9 +123,9 @@ async function play(label, ids, sets, games, player, { final = false } = {}) {
 		const env = { ...process.env, ...(player === C.strong || player.includes('hp=') ? C.strongEnv : {}) };
 		const t0 = Date.now();
 		say(`batch ${batchNo} ${label}: ${ids.length} teams x ${games} games, ${player}, seed ${seed}`);
-		if (counts) await playByList(file, tmp, ids, lists, counts, player, seed, env);
+		if (counts) await playByList(file, tmp, ids, lists, counts, player, seed, env, extra);
 		else {
-			const r = spawnSync(BIN, [path.join(tmp, 'teams.txt'), path.join(tmp, 'lists.txt'), `games=${games}`, `threads=${C.threads}`, `player=${player}`, `seed=${seed}`, `matrix=${file}.part`],
+			const r = spawnSync(BIN, [path.join(tmp, 'teams.txt'), path.join(tmp, 'lists.txt'), `games=${games}`, `threads=${C.threads}`, `player=${player}`, `seed=${seed}`, `matrix=${file}.part`, ...extra],
 				{ cwd: ENGINE_DIR, encoding: 'utf8', maxBuffer: 1 << 26, env });
 			if (r.status !== 0) throw new Error(`teameval failed: ${r.stderr}`);
 		}
@@ -132,7 +136,7 @@ async function play(label, ids, sets, games, player, { final = false } = {}) {
 	return { seed, matrix: F.parseMatrix(fs.readFileSync(file, 'utf8')) };
 }
 const run = promisify(execFile);
-async function playByList(file, tmp, ids, lists, counts, player, seed, env) {
+async function playByList(file, tmp, ids, lists, counts, player, seed, env, extra) {
 	const parts = `${file}.parts`;
 	fs.mkdirSync(parts, { recursive: true });
 	const jobs = lists.map((f, i) => ({ f, i, n: counts[i], out: path.join(parts, `${i}.tsv`) })).filter(j => j.n);
@@ -141,7 +145,7 @@ async function playByList(file, tmp, ids, lists, counts, player, seed, env) {
 		for (let j; (j = queue.shift());) {
 			const list = path.join(tmp, `list-${j.i}.txt`);
 			bundle([[path.basename(j.f, '.txt'), fs.readFileSync(j.f, 'utf8')]], list);
-			await run(BIN, [path.join(tmp, 'teams.txt'), list, `games=${j.n}`, 'threads=1', `player=${player}`, `seed=${seed * 1000 + j.i}`, `matrix=${j.out}.part`], { cwd: ENGINE_DIR, maxBuffer: 1 << 26, env });
+			await run(BIN, [path.join(tmp, 'teams.txt'), list, `games=${j.n}`, 'threads=1', `player=${player}`, `seed=${seed * 1000 + j.i}`, `matrix=${j.out}.part`, ...extra], { cwd: ENGINE_DIR, maxBuffer: 1 << 26, env });
 			fs.renameSync(`${j.out}.part`, j.out);
 		}
 	};

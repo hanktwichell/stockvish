@@ -1,4 +1,4 @@
-/* What the three ladder pages share: best of one (/ladder/), best of three (/ladder/bo3/) and random doubles (/ladder/random/). */
+/* What the ladder pages share: best of one (/ladder/), best of three (/ladder/bo3/), random doubles (/ladder/random/) and random singles (/ladder/random-singles/). */
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(--body); }
 a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
