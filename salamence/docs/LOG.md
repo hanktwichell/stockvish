@@ -526,3 +526,8 @@ about as in our self-play. Three other engines' networks drop about as much, so 
 
 **`c64` on the 3,000 positions** (Garchomp's session, 04:35 UTC; no search, squared error): 16% [12, 21] less than r8, 3% [1, 6] less than `b64`, 8% [1, 15] more than `a128`. Typical error in points: r8 14.8, `a64` 14.1, `b64` 13.8,
 `c64` 13.6, `a128` 13.1.
+
+**From Dragonite's session** (04:48 UTC), about networks trained on ladder games: positions rebuilt from finished games carry what only came out later (sets, who was in the back). On those `ladder.bin` tells the winner at turn 1
+better than `salamence.bin` (log loss 0.624 against 0.646, 6,578 games, some from its training); knowing only what preview shows, on 3,722 later games, it doesn't (0.6657 against 0.6649). Training on honest first positions did
+help them: 1.70% of who won explained between games of the same two teams, against 1.19% with `salamence.bin` and 0.96% without either (9,778 games of later days). Their recipe: `engine/tools/look/` on `claude/cool-planck-6y2thk`.
+For v1.6: the same for the network at team preview.
