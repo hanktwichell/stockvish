@@ -1497,3 +1497,13 @@ five ways alike, but it is more than "only the fetching"; from now on nothing el
 
 **About the public replays:** of 13,950 replays listed, 9,671 have a bot in them.
 Whoever trains on public sets of these days trains mostly on our own mirror.
+
+## Count (b): the data are here, nothing counted yet, 05:48 UTC
+
+Fetched without a refusal in 5,297 requests: 3,979 replays of people against
+people from Dec 23, 15:16 to Dec 27, 04:59 UTC (half of them before Dec 25,
+06:26), 1,207 players; 39 dropped because the set, the winner or a name couldn't
+be read. From people against our bots 1,000 matches, Dec 25 to 27, but only 16
+players: its signs will say little. The older replays overlap by a day with the
+sets on which 0.35 for a lost game was chosen (Dec 24). The count runs by itself
+after check 2 step 2.
