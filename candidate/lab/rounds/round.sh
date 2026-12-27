@@ -5,7 +5,12 @@ W=$1; ME=$2; H=$(cd "$(dirname "$0")" && pwd); SW=$H/../swarm; ROOT=${HUBREPO:-$
 hub() { python3 $SW/hub.py $W $ROOT $ME $ME "$@"; }; rm -f $W/hub.index.lock; [ -s $W/keep/player.bin ] || hub put $W/nets/player.bin $W/rounds.txt
 into() { $PY $SW/pack.py $W unpack $1 $W/in/$2 && grep -qx "$2" $W/have.txt || echo $2 >> $W/have.txt; }      # have.txt: names in the order they came
 for p in $W/out/*.pack; do n=$(basename $p .pack); [ -e $p ] && ! grep -qx "$n" $W/have.txt || continue; if [ "$KIND" = whole ]; then into $p $n; else $PY $SW/pack.py $W rethin $p $W/got/$n > /dev/null && into $W/got/$n $n; rm -f $W/got/$n; fi; done
-[ -z "$STORE" ] || for f in $(python3 $H/store.py $STORE names); do n=${f%.*}; grep -qx "$n" $W/have.txt || { python3 $H/store.py $STORE take $f $W/got/$n && into $W/got/$n $n; rm -f $W/got/$n; }; grep -qx "$n" $W/have.txt && python3 $H/store.py $STORE drop $f; done
+# shards of other machines: only once W/store.on exists, which is made when a round ends (or by hand before round 1), so nobody joins inside a round; only the newest player's games, and at most 8 shards a round of the one before it (those that were on the way)
+now=$(sha256sum $W/nets/player.bin | cut -c1-8); old=$(grep -v ^halt $W/rounds.txt | awk -v n=$now '$4 != n {o = $4} END {print o}'); u=$(grep -v ^halt $W/rounds.txt | tail -n1 | cut -d' ' -f2)
+[ -z "$STORE" ] || [ ! -e $W/store.on ] || for f in $(python3 $H/store.py $STORE names); do n=${f%.*}; id=${f%%.*}
+  if ! grep -qx "$n" $W/have.txt; then late=$(tail -n +$((${u:-0} + 1)) $W/have.txt | grep -c "^${old:-none}\.")
+    if [ $id = $now ] || { [ $id = "$old" ] && [ $late -lt 8 ]; }; then python3 $H/store.py $STORE take $f $W/got/$n && into $W/got/$n $n; rm -f $W/got/$n; else echo "$n" >> $W/refused.txt; python3 $H/store.py $STORE drop $f; fi; fi
+  grep -qx "$n" $W/have.txt && python3 $H/store.py $STORE drop $f; done
 grep -q ^halt $W/rounds.txt && { touch $W/make.stop; exit 0; }
 k=$(($(wc -l < $W/rounds.txt) + 1)); used=$(tail -n1 $W/rounds.txt | cut -d' ' -f2); used=${used:-0}; all=$(wc -l < $W/have.txt)
 if [ ! -s $W/round.now ]; then [ $((all - used)) -ge $NEW ] || exit 0; echo $all > $W/round.now; fi; all=$(cat $W/round.now)      # a round that was begun keeps its games
@@ -17,7 +22,7 @@ Q=steps=48:mine=14:theirs=14:inner=5:floor=1
 [ -s $W/match.r$k.txt ] || { (cd $W/sal/salamence; target/release/arena sal:$W/nets/r$k.bin:$Q sal:$W/nets/parent.$k.bin:$Q ${PAIRS:-1000} 4 $((50000 + k)) teams/dev.txt same) > $W/match.tmp 2>&1 && mv $W/match.tmp $W/match.r$k.txt || { hub status "round $k: MATCH FAILED"; exit 1; }; }
 s=$(grep -o "[0-9.]*% ± [0-9.]*" $W/match.r$k.txt | head -1); v=$(python3 -c "import sys; a, b = sys.argv[1].split('% ± '); print('worse' if float(a) + float(b) < 50 else 'on')" "$s") || { hub status "round $k: MATCH NOT READABLE"; exit 1; }
 [ $v = worse ] || cp $W/nets/r$k.bin $W/nets/player.tmp && [ $v = on ] && mv $W/nets/player.tmp $W/nets/player.bin
-echo "$k $all $i $(sha256sum $W/nets/parent.$k.bin | cut -c1-8) $(sha256sum $W/nets/r$k.bin | cut -c1-8) $s $v" >> $W/rounds.txt; rm -f $W/round.now $W/x/r$k.*
+[ -s $W/store.txt ] && touch $W/store.on; echo "$k $all $i $(sha256sum $W/nets/parent.$k.bin | cut -c1-8) $(sha256sum $W/nets/r$k.bin | cut -c1-8) $s $v" >> $W/rounds.txt; rm -f $W/round.now $W/x/r$k.*
 cp $W/logs/r$k.log $W/train.r$k.log; hub put $W/nets/player.bin $W/nets/r$k.bin $W/rounds.txt $W/match.r$k.txt $W/train.r$k.log; hub status "round $k: $(tail -n1 $W/rounds.txt)"
 head -n $((all > WIN ? all - WIN : 0)) $W/have.txt | while read n; do rm -f $W/in/$n.rec $W/in/$n.rec.val; done      # out of the window for good
 halt() { echo "halt $*" >> $W/rounds.txt; hub put $W/rounds.txt; hub status "ROUNDS ENDED: $*"; touch $W/make.stop; exit 0; }      # the other machines read it in rounds.txt

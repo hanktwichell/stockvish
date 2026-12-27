@@ -1865,3 +1865,14 @@ Command `swarm/worth.sh ROLE W MYBRANCH OTHERBRANCH`, both machines done 13:35. 
 - **Learned for the rounds:** too many passes over too few games do harm. In the thin test every kept position is seen about 25 times, the winner of a game as often as in `together`. In the rounds it is 7 times a round.
 - **Belief now:** kill point passed 50%, unchanged.
 **Started:** helper 1 `thin.sh` (13:37, about an hour). Helper 2 makes games with `c64`, shards from 5001, by `rounds/make.sh`; nothing is sent before Hank's yes.
+
+
+## One check before round 1: `together` against its own parent; the manager's rule, 13:40 UTC, before it runs
+`alone` judges worse than the network it started from, so a player that learned nothing might also beat it by 1.5. On helper 2, its games paused: `swarm/duel.sh W MYBRANCH together a64 8000 7501`, 16,000 quick games.
+- Lower end above 50: round 1 starts as planned.
+- Upper end below +0.5: 320,000 games of a stronger teacher gave nothing measurable; round 1 does **not** start, the manager is asked.
+- In between: round 1 starts, the kill point decides.
+It doesn't undo the pass. Expected: +1.5 (Salamence's `b64` beat `a64` by 1.4 after 600,000 games); 80% that the lower end is above 50.
+
+**If Hank's yes takes longer** (manager): helper 1 starts alone after the thin test and this check, at half speed; round 1 waits for helper 2's games only until 14:45 and has 600,000 games either way. Helper 2 makes at most 600,000 games with `c64` and joins at the start of a round, never inside one. Games by a player more than two rounds back don't enter the window.
+**How I built that, a little stricter:** a round only counts games of the newest player, plus at most 8 shards of the one before that were on their way. `c64` games that come after round 1 has started its count are thrown away: in round 2 they would either fill the round with old games or push equally old ones out of the window.
