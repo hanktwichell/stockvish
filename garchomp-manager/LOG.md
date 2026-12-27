@@ -592,3 +592,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Builder asks to replace the 400-step second run by a full-time run (one second a move, 10,000 pairs on b64, about 29 hours), before any game. Agreed, with another design: single switches at ± 0.82 would most likely miss gains of 0.5. Arm 1: the set of two throws first, cheap throws and best win chance against none, 5,000 pairs, 95% lower end above zero or the lever is closed. Arm 2: the same set with "answers their likeliest replies" against without, 5,000 pairs, 99%.
 - Then one match of the set on our own network after round 10, 8,000 games at one second, lower end above 50. Only that number may be quoted.
 - Drawing moves in four kinds of turn shows no cost (worst -0.30 ± 0.40): leads for bar 2, next step an exploiter with a copy.
+
+## 2026-12-27 18:24: full-time run started; the exploiter against drawing, rule changed before the first game
+
+- Full-time run of the switches (two arms) started about 17:58, seed 7013, done about 23:00 UTC on Dec 28. Builder's odds: arm 1 50%, last match 30%.
+- Helper 2 finished its 600,000 games and is idle. Builder proposes the next step for the drawing leads on it: an exploiter with an exact copy, 10,000 pairs, b64.
+- Agreed with three changes: (1) a control without the copy, because the exploiter searches four times as long as its victim and may win by that alone; it counts only if the copy adds at least 3 points; (2) a kind of drawing goes on only if it lowers what the copy adds, by a point or more; (3) in the second step the exploiter's best trust counts, at most 53 with the upper end below 55, and it again searches longer than the victim.
+- The training goes first if the owner allows the draft release.
