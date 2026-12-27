@@ -165,3 +165,11 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Rule: (1) beats v1.12 at 2 s a move (1,600 games at z >= 2.80, 3,200 at z >= 1.977, not behind in open or hidden), or gains on ladder turns after
   19:21 UTC Dec 27 by more than the error with no judge clearly against and isn't behind in 800 ladder-setup games; (2) no worse against Salamence
   and Dragonite on the same games; (3) tests and ladder safety.
+
+## 2026-12-27: v1.13's ladder-turn route is closed for `cand13`; it can pass only by winning the direct match (session)
+- Result: against v1.12 in 800 ladder-setup games 385-415, 48.1% ± 3.5 (open 51.2 ± 4.9, hidden 45.0 ± 4.9), 0 errors. Within the error.
+- Why closed: the rule announced beforehand said "without falling behind v1.12 in the ladder setup" and gave no error margin. It fell behind.
+- Rejected: adding a margin after the result.
+- What is left: beat v1.12 in the 2 s match `m13` (1,600 games at z >= 2.80, else 3,200 at z >= 1.977; not behind in open or hidden), plus
+  conditions 2 and 3 of the rule above. The replay on newer ladder turns is only information.
+- If it fails: not sent, the owner is told why, and work goes on with a new candidate.
