@@ -22,6 +22,11 @@ def weighted(online, teams, weight):
         elif teams == 'day2': d = day2(e); out += [d] * (weight * round(size(e) / size(d)))
     return out
 
+def results(online, weight):
+    """The online events to rate teams by: every team's record counts, also in Day 2 only (its players all did well, so
+    alone they would flatter whatever they played), as often as the weight says."""
+    return [e for e in online if not ours(e)] + [e for e in online if ours(e)] * weight
+
 def past():
     out = []
     for f in sorted((data.APP.parent / 'teambuilder/meta/events').glob('*-vr-*.json')):

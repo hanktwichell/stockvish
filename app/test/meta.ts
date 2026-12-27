@@ -30,7 +30,7 @@ for (const [f, least] of [[D, 90], ['gen9championsvgc2026regmc', 90], ['gen9cham
 const field = (await loadCurated(D))!.field!, first = field.teams.slice(0, 30), rilla = meta.next.usage[0];
 assert.ok(Math.abs(first.filter(t => t.species.includes(rilla.name)).length / 30 - rilla.p) < 0.12);
 
-const mine = importTeam(meta.next.bring[0].paste);
+const mine = importTeam(meta.next.roster[meta.next.bring[0]].paste);
 const r = await testTeam(D, mine, 'fast');
 assert.equal(r.field?.forecast, meta.next.title);
 assert.ok(r.metaSource!.every(Boolean), 'every opponent is a real team');
