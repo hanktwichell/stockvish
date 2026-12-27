@@ -35,6 +35,9 @@ test('legalize: locked slots, forced switches, mega, team preview', () => {
     side: sideOf(['100/100', '100/100', '100/100', '100/100'])};
   let r = legalize('move 3 1, move 2 2', locked);
   assert.deepStrictEqual([r.ok, r.choice, r.corrected], [true, 'move 1, move 2 2', [0]]);
+  // the last Pokémon has to come in: any answer is that
+  r = legalize('move 9 9, move 9 9', {forceSwitch: [true, false], side: sideOf(['0 fnt', '100/100', '50/100', '0 fnt'])});
+  assert.deepStrictEqual([r.ok, r.choice, r.corrected.length > 0], [true, 'switch 3, pass', true]);
   r = legalize('move 1, move 4', locked);
   assert.deepStrictEqual([r.ok, r.choice, r.corrected], [true, 'move 1, move 4', []]);
   r = legalize('move 1, move 2', locked);   // slot 1 needs a target: a real error
@@ -231,7 +234,8 @@ test('mv=: another engine chooses the moves, this one team preview and any move 
     assert.strictEqual(seen(mine).filter(r => r === 'teampreview').length, 2);
     assert.ok(!seen(states).includes('teampreview') && st.moved > 0);
     assert.strictEqual(seen(mine).length - 2, st.moverFailed || 0);
-    assert.strictEqual(!!st.moverFailed, !!fault, fault);
+    // (a bad answer where every slot has one option is put right on the spot, and counted there: nobody else has to choose)
+    assert.strictEqual(!!st.moverFailed || (/illegal|garbage/.test(fault) && st.corrected > 0), !!fault, `${fault}: ${JSON.stringify(st)}`);
   }
   fs.rmSync(states, {force: true});
   sh(run, `STUB_STATES=${states}`);
