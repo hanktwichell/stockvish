@@ -1,0 +1,159 @@
+|t:|1798361155
+|gametype|doubles
+|player|p1|Stockvishy|170|1605
+|player|p2|Opponent|170|1753
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798361163
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Raichu|Raichu, L50, F|167/167
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798361166
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Basculegion|Muddy Water|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|104/207
+|-damage|p1b: Raichu|62/167
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-crit|p2b: Basculegion
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-status|p2b: Basculegion|par
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798361169
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Raichu|Zap Cannon|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798361171
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|75/100
+|-status|p2a: Archaludon|par
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2b: Basculegion|Muddy Water|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p2a: Archaludon|Aura Sphere|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798361173
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798361176
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-damage|p2a: Archaludon|9/100 par
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|-enditem|p2a: Archaludon|Sitrus Berry|[eat]
+|-heal|p2a: Archaludon|34/100 par|[from] item: Sitrus Berry
+|-damage|p1a: Kingambit|84/207|[from] item: Life Orb
+|move|p2a: Archaludon|Aura Sphere|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798361177
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798361179
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798361179
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|turn|6
+|
+|t:|1798361182
+|move|p1a: Salamence|Draco Meteor|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Archaludon
+|move|p1b: Basculegion|Last Respects|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798361182
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|turn|7
+|
+|t:|1798361184
+|move|p1a: Salamence|Hyper Voice|p2a: Garchomp
+|-damage|p2a: Garchomp|83/100
+|move|p1b: Basculegion|Last Respects|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|win|Stockvishy

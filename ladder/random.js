@@ -1,6 +1,6 @@
 // The two random battle pages, /ladder/random/ (doubles) and /ladder/random-singles/: the page's data file is in <body data-games>.
-/** Ditto's singles player has no version number yet. */
-const named = v => v === 'ditto-singles' ? 'Ditto singles' : versionName(v);
+/** Ditto's singles player has version numbers of its own: "ditto-singles-1.0" → "Ditto singles v1.0". */
+const named = v => /^ditto-singles-/.test(v) ? 'Ditto singles v' + v.slice(14) : versionName(v);
 let games = [], state = {ver: '', res: '', mon: '', shown: 25};
 const view = () => games.filter(g => !state.ver || g.version === state.ver), highest = gs => Math.max(...gs.map(g => g.ratingAfter));
 

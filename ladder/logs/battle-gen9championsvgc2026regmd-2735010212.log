@@ -1,0 +1,188 @@
+|t:|1798360168
+|gametype|doubles
+|player|p1|Stockvishy|170|1621
+|player|p2|Opponent|169|1513
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Dragapult, L50, M|
+|teampreview|4
+|
+|t:|1798360199
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798360224
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|43/100
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|cant|p2b: Primarina|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798360231
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|move|p2b: Primarina|Hyper Voice|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Sneasler|29/155
+|-damage|p1b: Dragonite|146/168
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798360258
+|move|p2b: Primarina|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Dragonite|Dragon Pulse|p2a: Pelipper
+|-damage|p2a: Pelipper|17/100
+|move|p2a: Pelipper|Hurricane|p1b: Dragonite
+|-damage|p1b: Dragonite|80/168
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798360261
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798360277
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798360304
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|5
+|
+|t:|1798360313
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Basculegion|Liquidation|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|41/100
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798360340
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Archaludon|Dragon Pulse|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798360367
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|117/207
+|move|p1b: Dragonite|Dragon Pulse|p2b: Archaludon
+|-damage|p2b: Archaludon|41/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|47/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798360367
+|switch|p1b: Basculegion|Basculegion, L50, M|1/210
+|turn|8
+|
+|t:|1798360374
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|none
+|-heal|p2b: Archaludon|53/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798360374
+|switch|p2a: Pelipper|Pelipper, L50, F|17/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|9
+|
+|t:|1798360378
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

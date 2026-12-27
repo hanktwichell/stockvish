@@ -1,0 +1,166 @@
+|t:|1798360216
+|gametype|doubles
+|player|p1|Opponent|170|1564
+|player|p2|Stockvishy|170|1629
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798360229
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|switch|p1b: Milotic|Milotic, L50, F|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798360237
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1a: Garchomp|Dragon Claw|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Metagross|Psychic Fangs|p1b: Milotic
+|-damage|p1b: Milotic|51/100
+|move|p1b: Milotic|Hypnosis|p2a: Metagross|[miss]
+|-miss|p1b: Milotic|p2a: Metagross
+|
+|-heal|p1b: Milotic|57/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798360240
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|turn|2
+|
+|t:|1798360248
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p2b: Whimsicott|Moonblast|p1a: Incineroar
+|-damage|p1a: Incineroar|74/100
+|move|p2a: Metagross|Psychic Fangs|p1b: Milotic
+|-damage|p1b: Milotic|26/100
+|move|p1b: Milotic|Muddy Water|p2a: Metagross|[spread] p2a,p2b
+|-resisted|p2b: Whimsicott|1
+|-damage|p2a: Metagross|116/155
+|-damage|p2b: Whimsicott|112/137
+|-unboost|p2a: Metagross|accuracy|1
+|-unboost|p2b: Whimsicott|accuracy|1
+|
+|-heal|p1b: Milotic|32/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798360257
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Milotic|Hypnosis|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|move|p1a: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|32/155
+|-damage|p1a: Incineroar|54/100|[from] Recoil
+|
+|-heal|p1b: Milotic|38/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798360268
+|move|p2b: Whimsicott|Moonblast|p1b: Milotic
+|-damage|p1b: Milotic|14/100
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Incineroar
+|move|p1b: Milotic|Muddy Water|p2b: Whimsicott|[spread] p2a
+|-miss|p1b: Milotic|p2b: Whimsicott
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p1b: Milotic|20/100y|[from] item: Leftovers
+|upkeep
+|
+|t:|1798360269
+|switch|p2a: Metagross|Metagross-Mega, L50|116/155
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|5
+|
+|t:|1798360277
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Garchomp|[miss]
+|-miss|p2b: Whimsicott|p1a: Garchomp
+|move|p1b: Milotic|Hypnosis|p2b: Whimsicott|[miss]
+|-miss|p1b: Milotic|p2b: Whimsicott
+|
+|-heal|p1b: Milotic|26/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798360285
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|14/155
+|move|p2b: Whimsicott|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|23/100
+|-unboost|p1a: Garchomp|spa|1
+|move|p2a: Metagross|Psychic Fangs|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|upkeep
+|
+|t:|1798360286
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|7
+|
+|t:|1798360288
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Metagross|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|upkeep
+|turn|8
+|
+|t:|1798360291
+|move|p2b: Whimsicott|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|Stockvishy

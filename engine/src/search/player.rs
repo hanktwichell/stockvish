@@ -217,16 +217,35 @@ pub struct HumanPlayer {
     pub old: bool,
     /// Salamence's network with this share in every choice (spec `human:net=W@FILE`, `salnet::Mix`).
     pub net: Option<(f32, &'static super::salnet::net::Net)>,
+    /// Its probabilities to this power: above 1 plays its likely choices more often.
+    pub power: f32,
+    /// Sends in the replacement the evaluation likes best (`both` only), not one at random.
+    pub send: bool,
 }
 
 impl HumanPlayer {
     /// Both sides' play on from a position, by dice of their own (`seed`).
     pub fn pair(seed: u64, net: Option<(f32, &'static super::salnet::net::Net)>) -> [HumanPlayer; 2] {
-        [1u64, 2].map(|k| HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false, net: net.filter(|n| n.0 > 0.0) })
+        [1u64, 2].map(|k| HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false, net: net.filter(|n| n.0 > 0.0), power: 1.0, send: false })
     }
 
     /// What both choose: as each `choose`s, with one look of the network for the two.
     pub fn both(p: &mut [HumanPlayer; 2], b: &Battle) -> [Choice; 2] {
+        if p[0].send && b.request == RequestKind::Switch {
+            let c = [0, 1].map(|s| b.legal_choices(s, false));
+            let any = [0, 1].map(|s| c[s][p[s].rng.random(c[s].len() as u32) as usize]);
+            let seed = Xoshiro::new(p[0].rng.next_u64());
+            return [0, 1].map(|s| {
+                let worth = |&x: &Choice| {
+                    let (mut t, mut dice) = (*b, seed.clone());
+                    t.choose(&mut Ctx::new(&mut dice), if s == 0 { [x, any[1]] } else { [any[0], x] });
+                    let v = if t.ended { t.winner.map_or(0.5, |w| (w == 0) as u8 as f32) } else { super::eval::evaluate(&t) };
+                    if s == 0 { v } else { 1.0 - v }
+                };
+                if c[s].len() < 2 { return c[s][0] }
+                *c[s].iter().map(|x| (x, worth(x))).max_by(|a, b| a.1.total_cmp(&b.1)).unwrap().0
+            });
+        }
         let Some((w, net)) = p[0].net.filter(|_| b.request == RequestKind::Move) else {
             return [p[0].choose(b, 0), p[1].choose(b, 1)];
         };
@@ -241,9 +260,14 @@ impl HumanPlayer {
         }
         let hm = super::human::model().expect("data/human_policy.json");
         super::human::EMB_OFF.with(|f| f.set(self.old));
-        let mut q = hm.joint_probs(b, side, c);
+        let mut q = if net.is_some_and(|n| n.0 >= 1.0) { vec![0.0; c.len()] } else { hm.joint_probs(b, side, c) };
         if let Some((w, p)) = net {
             q.iter_mut().zip(p).for_each(|(q, p)| *q = (1.0 - w) * *q + w * p);
+        }
+        if self.power != 1.0 {
+            q.iter_mut().for_each(|x| *x = x.powf(self.power));
+            let z: f32 = q.iter().sum();
+            q.iter_mut().for_each(|x| *x /= z);
         }
         if self.greedy_pick {
             let i = (0..q.len()).max_by(|&a, &b| q[a].partial_cmp(&q[b]).unwrap()).unwrap();
@@ -740,7 +764,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
             human: parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(0.9),
             samples: parts.get(2).and_then(|s| s.parse().ok()).unwrap_or(1),
         }),
-        "human" => Box::new(HumanPlayer { rng, greedy_pick: parts.contains(&"max"), old: parts.contains(&"old"), net: parts.iter().find_map(|p| p.strip_prefix("net=")).map(|p| { let (w, f) = p.split_once('@').expect("net=W@FILE"); (w.parse().unwrap(), super::salnet::load(f).expect("net= file")) }) }),
+        "human" => Box::new(HumanPlayer { rng, greedy_pick: parts.contains(&"max"), old: parts.contains(&"old"), net: parts.iter().find_map(|p| p.strip_prefix("net=")).map(|p| { let (w, f) = p.split_once('@').expect("net=W@FILE"); (w.parse().unwrap(), super::salnet::load(f).expect("net= file")) }), power: 1.0, send: false }),
         "greedyrp" => Box::new(GreedyRandomPreview(GreedyPlayer { rng })),
         "mcts" => {
             let num = |pre: &str| parts.iter().skip(2).find_map(|p| p.strip_prefix(pre).and_then(|x| x.parse::<f32>().ok()));

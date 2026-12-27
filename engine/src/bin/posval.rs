@@ -18,7 +18,7 @@ use vgc::state::*;
 fn play(b: &Battle, turns: &[u32], seed: u64, sums: &mut [f64]) {
     let mut rng = Xoshiro::new(seed);
     let mut t = *b;
-    let mut p = [1u64, 2].map(|k| HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false, net: None });
+    let mut p = [1u64, 2].map(|k| HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false, net: None, power: 1.0, send: false });
     let (mut n, mut at) = (0, 0);
     while at < turns.len() {
         let over = t.ended;
@@ -39,7 +39,7 @@ fn play(b: &Battle, turns: &[u32], seed: u64, sums: &mut [f64]) {
 fn game(teams: &[(String, Vec<vgc::team::PokemonSet>)], seed: u64) -> Option<(Vec<Battle>, f32)> {
     let mut r = Xoshiro::new(seed);
     let t = [0, 1].map(|_| r.random(teams.len() as u32) as usize);
-    let mut p = [0, 1].map(|_| HumanPlayer { rng: Xoshiro::new(r.next_u64()), greedy_pick: false, old: false, net: None });
+    let mut p = [0, 1].map(|_| HumanPlayer { rng: Xoshiro::new(r.next_u64()), greedy_pick: false, old: false, net: None, power: 1.0, send: false });
     let mut b = Battle::new([&teams[t[0]].1, &teams[t[1]].1]);
     let picks = [p[0].team_preview(&b, 0), p[1].team_preview(&b, 1)];
     b.team_preview(&mut Ctx::new(&mut r), picks);

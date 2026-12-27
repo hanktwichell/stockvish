@@ -1,0 +1,13 @@
+diff --git a/engine/harness/ladder.js b/engine/harness/ladder.js
+index fe61825a..e8aa0259 100644
+--- a/engine/harness/ladder.js
++++ b/engine/harness/ladder.js
+@@ -731,7 +731,7 @@ class LadderClient {
+     g.last = {req, choice};
+     g.choices.push({turn: g.turn || 0, rqid: req.rqid, choice, retry});
+     this.send(`${g.room}|/choose ${choice}${req.rqid !== undefined ? '|' + req.rqid : ''}`);
+-    if (req.teamPreview && this.opts.timer) this.send(`${g.room}|/timer on`);
++    if (this.opts.timer && !g.timerAsked) { g.timerAsked = true; this.send(`${g.room}|/timer on`); }   // at the first choice: random battles have no team preview; again after rejoining
+   }
+ 
+   async finish(g, winnerName) {

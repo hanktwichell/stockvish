@@ -15,8 +15,9 @@ const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const read = f => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')); } catch { return null; } };
 let labels = null; for (const f of ['..', '../..']) try { labels ||= JSON.parse(fs.readFileSync(path.join(dir, f, 'opp-labels.json'), 'utf8')); } catch {}
 
-/** Which version played: the folder of the program that ran, ditto-vX.Y/. */
-const version = p => { const m = /:path=[^:]*\/ditto-v(\d+\.\d+)\//.exec(p || ''); return m ? 'ditto-' + m[1] : null; };
+/** Which version played: in doubles the folder of the program that ran, ditto-vX.Y/; in singles the player's name, ditto-singles-X.Y (v1.0, the first, was plain ditto-singles). */
+const version = p => { const s = /^ditto-singles(?:-(\d+\.\d+))?$/.exec(p || ''); if (s) return 'ditto-singles-' + (s[1] || '1.0');
+  const m = /:path=[^:]*\/ditto-v(\d+\.\d+)\//.exec(p || ''); return m ? 'ditto-' + m[1] : null; };
 /** A room's name without the code that lets people into a private one; private games get no replay link either. */
 const open = room => room.replace(/^(battle-[a-z0-9]+-\d+)-.*/, '$1');
 /** The Pokémon a side showed, leads first: with random teams nobody sees the rest. */
@@ -45,7 +46,7 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^battle-.*
   const g = read(f); if (!g || g.format !== format || own(g.opponent)) continue;
   const foe = g.side === 'p1' ? 'p2' : 'p1', log = g.log || [], id = toID(g.opponent), t = log.find(l => /^\|t:\|\d/.test(l));
   const name = (log.find(l => l.startsWith(`|player|${g.side}|`)) || '').split('|')[3] || '', R = ratings(g.raw), us = R[toID(name)], them = R[id], think = (g.thinking || []).filter(x => !x.preview);
-  games.push({room: open(g.room), date: t ? new Date(+t.slice(4) * 1000).toISOString().slice(0, 19) + 'Z' : fs.statSync(path.join(dir, f)).mtime.toISOString().slice(0, 19) + 'Z', result: g.result, turns: g.turns, version: g.player === 'ditto-singles' ? 'ditto-singles' : version(g.player), bot: name.replace(/^[^A-Za-z0-9]+/, ''),
+  games.push({room: open(g.room), date: t ? new Date(+t.slice(4) * 1000).toISOString().slice(0, 19) + 'Z' : fs.statSync(path.join(dir, f)).mtime.toISOString().slice(0, 19) + 'Z', result: g.result, turns: g.turns, version: version(g.player), bot: name.replace(/^[^A-Za-z0-9]+/, ''),
     rating: us ? us.before : g.ratings[g.side] ?? null, ratingAfter: us ? us.after : null, oppRating: them ? them.before : g.ratings[foe] ?? null,
     opp: labels && id ? crypto.createHash('sha256').update(labels.salt + id).digest('hex').slice(0, 10) : null, oppBot: labels ? labels.ranks[id] ?? null : null,
     ourTeam: shown(log, g.side), oppTeam: shown(log, foe), decisions: think.length, missed: think.filter(x => singles ? !x.answer || x.answer === 'default' : !x.engine).length, replay: g.room === open(g.room) && g.replay || null});
