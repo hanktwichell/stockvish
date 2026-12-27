@@ -1333,8 +1333,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-27T07:39:31Z",
-      "end": null,
+      "end": "2026-12-27T22:28:00Z",
       "why": "v0.2 went 147-103 with this team, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2026-12-27T22:28:00Z",
+      "end": null,
+      "why": "v0.2 went 134-116 with it"
      }
     ]
    }
@@ -1769,6 +1777,11 @@
    "date": "2026-12-27T21:29:35Z",
    "takes_effect": "now",
    "change": "Dragonite v1.9 plays best of three on StockvishDragonite with the new Team S instead of Team A, as the owner asked; the settings stay."
+  },
+  {
+   "date": "2026-12-27T22:28:00Z",
+   "takes_effect": "now",
+   "change": "StockvishMetagross, round 2: Team A Fake Out (forge), its own, for 250 games (v0.2 went 134-116 with it)."
   }
  ]
 }
