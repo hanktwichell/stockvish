@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T06:34:24.716Z",
+ "updated": "2026-12-27T06:36:12.181Z",
  "versions": [
   {
    "version": "1.0",
@@ -1277,6 +1277,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734985398",
+   "date": "2026-12-27T06:34:59.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+   "teamId": null,
+   "rating": 1780,
+   "ratingAfter": 1753,
+   "oppRating": 1717,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Whimsicott",
+    "Regidrago",
+    "Charizard",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Tyranitar",
+    "Gholdengo",
+    "Staraptor",
+    "Excadrill"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734985398",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734985398.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734985398.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734985218",
+   "date": "2026-12-27T06:34:14.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "metagross-0.2",
+   "arm": "ace3",
+   "bot": "StockvishMetagross",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 1828,
+   "ratingAfter": null,
+   "oppRating": 1855,
+   "opp": "a9e53fc053",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Gholdengo",
+    "Milotic",
+    "Arcanine-Hisui"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Whimsicott",
+    "Staraptor",
+    "Indeedee-F",
+    "Gardevoir",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Whimsicott",
+    "Heatran",
+    "Regidrago",
+    "Staraptor"
+   ],
+   "archetype": "Mega Gardevoir / Mega Heatran / Indeedee-F / Regidrago",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2734985218.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734985218.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734984881",
    "date": "2026-12-27T06:32:49.000Z",
