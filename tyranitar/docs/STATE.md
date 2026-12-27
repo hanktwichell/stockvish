@@ -1,19 +1,19 @@
 # Tyranitar: state
 
-Updated: 2026-12-27 09:07 UTC
+Updated: 2026-12-27 10:41 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.11 is in play on both ladders. The v1.12 candidate is **frozen, exists only on the
-session's machine (not pushed)**, and its pass checks have been started. Next: read them; if it passes, unit tests, port as 1.12.0, hand over.
+session's machine (not pushed)**, and check 1 of its pass rule is met. Checks 2 and 3 are running. Next: read them; if it passes, unit tests, port as 1.12.0, hand over.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
 | v1.11.0 | in play, normal and best-of-three ladders, since 2026-12-27 05:10 UTC | `61d36946a` | below | 888-712 (55.5% ± 2.4) against v1.10, 2 s a move, 1,600 games, open and hidden sheets; ladder setup on our 15 teams 425-375; even with v1.10 on real ladder turns ([PLAYER.md](PLAYER.md)) |
 | v1.10.0 | replaced by v1.11 | `c1970a17d` | | 849-751 against v1.9 |
-| v1.12 | frozen candidate, pass checks queued; no number until it passes; **not pushed** | none | below | gain on real ladder turns on both ladders; games not yet run |
+| v1.12 | frozen candidate, check 1 met, checks 2 and 3 running; no number until it passes; **not pushed** | none | below | gain on real ladder turns on both ladders; 422-378 against v1.11 in the ladder setup (not behind; lead within the error) |
 
 v1.11 settings (`FILE` is the memory file, `.../` the build folder):
 - Normal ladder: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.65/0.05/0.2/0.95 TYR_TURN=0.95`
@@ -50,24 +50,26 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-On the session's machine: `bash S/v12/queue.sh`, started about 09:07 UTC. Outputs are not pushed. Started again, it skips finished parts.
-Read each only when it is whole. At 09:06 UTC it was still waiting for a picks check on best-of-three games (`brought_a`, output
-`S/v12/b3/br.txt`), so the games below had not begun. In order:
+**Finished:** ladder setup against v1.11 (baseline `te36`), 10:40 UTC, 800 games, our 15 teams: **422-378, 52.8% ± 3.5** (open sheets 52.8 ± 4.9,
+hidden 52.8 ± 4.9), 0 errors. It is not behind, so check 1 is met by its second way (announced beforehand). The lead is within the error margin:
+the candidate is **not shown to be ahead in games**.
 
-| Part | Command and games | Compare with | Passes if |
+**Running:** the rest of `bash S/v12/queue.sh`, on the session's machine; outputs are not pushed. Started again, it skips finished parts. Read
+each only when its marker file exists:
+
+| Part, in order | Command and games | Marker | Passes if |
 |---|---|---|---|
-| Ladder setup against v1.11 | `S/v12/ownall.sh`: 800 games, our 15 teams, half open, half hidden, about 85 min; results `S/v12/own`, read with `S/v12/own.py` | the games are head to head with `te36` | not behind v1.11 beyond the error margin |
-| Salamence v1.0 | `S/v11/sal.sh P2`: 960 games, `S/v9/sw/P2*` | arms `D1`, `D1h` there | not worse than v1.11 on the same games beyond the error margin |
-| Dragonite v1.7 | `S/v10/vd.sh cand`, 25 parts of 40 (1,000 games), `S/v10/d/cand_*` | `te35_*` there | the same |
-| Safety | `S/gateO.sh`: 420 games, log `S/ready/gateO.log` | | no errors, fallbacks, illegal or slow moves |
+| Salamence v1.0 | `S/v11/sal.sh P2`: 960 games, arms `P2`, `P2h` in `S/v9/sw` | `S/v11/sal_P2.done` | not worse than v1.11 (`D1`, `D1h`) on the same games beyond the error margin |
+| Dragonite v1.7 | `S/v10/vd.sh cand`, 25 parts of 40 (1,000 games), `S/v10/d/cand_*` | `S/v12/crit2.done` | the same, against `te35_*` |
+| Safety | `S/gateO.sh`: 420 games, log `S/ready/gateO.log` | `S/ready/gateO.done` | no errors, fallbacks, illegal or slow moves |
 
-The stored comparison runs (`D1`, `te35`) use build `te35`, a different file from the ladder-setup baseline `te36`.
+Compare the first two with `python3 S/v12/pass.py P2 cand`. The baselines `D1`, `D1h` and `te35` are v1.11.
 
 ## Next steps
-1. Read the queue's results against the rules above and in [DECISIONS.md](DECISIONS.md) (2026-12-27). If it fails: don't send it; tell the owner why.
-2. Run the whole unit test suite.
+1. Read the results of checks 2 and 3 against the rules above and in [DECISIONS.md](DECISIONS.md) (2026-12-27). If it fails: don't send it; tell the owner why.
+2. Run the full unit test suite.
 3. Port `S/exp12/tyra` to `tyranitar/` as 1.12.0 (version in `Cargo.toml` and `ladder/Cargo.toml`, lock files, README, a section in
-   `docs/PLAYER.md`), merge `main`, push, send commit and the settings above to the Integrator, tell the Versus session commit and settings.
+   `docs/PLAYER.md`), merge `main`, test again, push, send commit and the settings above to the Integrator, tell the Versus session commit and settings.
 4. v1.13, then v1.14, the same way (owner's authorisation); refit all four networks on the newest games. Nothing after v1.14 is authorised.
 
 Ideas for later: habits per opponent kept in memory; predictors for new match opponents; one shared memory of all our engines' games; why we use
@@ -86,6 +88,8 @@ Gains over v1.11's settings on unseen ladder turns, points of win chance a turn,
 |---|---|---|---|---|
 | normal ladder, 12,493 turns, start 0.9/0.02/0.05 | +0.62 ± 0.19 | +0.47 ± 0.17 | +0.46 ± 0.24 | `S/v12/rep2.txt` |
 | best of three, 5,396 turns | +1.01 ± 0.34 | +0.67 ± 0.30 | +1.23 ± 0.43 | `S/v12/b3/rep.txt` |
+
+Best-of-three picks replayed (875 games, `S/v12/b3/br.txt`, fitted `joint.picks`): +1.15 ± 0.60 points a game over mostly counting on `ladder.picks`.
 
 Surprise (lower is better). Best of three, newest 1,749 games: turns 2.134 to 1.924, picks 3.776 to 2.724 (exact plan 7.3% to 31.1%). 708 newer
 normal-ladder games (night to Dec 27): turns 2.03 to 1.84, picks 4.02 to 3.33. These were measured before the last refit: the shipped networks
