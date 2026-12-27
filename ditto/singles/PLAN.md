@@ -189,3 +189,12 @@ Measured against Ditto's own estimate at the time, though, nothing is lost late:
 on it won 0.2 points more often than it said (±6.3, 96 games), from turn 30 on 0.6 more (±4.7).
 Long games look worse mostly because clear wins end early. No work is planned on this; look again
 at 1,000 games. (An honest estimate does not show that better play was not there to be found.)
+
+## Looking for the next lever (Dec 27, evening)
+
+- **People's positions**: `f2` on 60,000 positions of people's ladder games: result loss 0.588, and too sure (90s won 92%, single digits 12%), as games between players who err more must look.
+  Drawn towards even by a scale of 0.7 it has 0.579. A correction by the facts of a position (Pokemon, moves, field; learned from one half, tried on the other) does **worse** than that scale
+  (+0.010 ±0.007): no kind of position is seen to be misjudged. That test is coarse (some 6,500 games to learn from), but it gives no reason to train on people's results.
+- **A sharper measure of the search's settings**: `regret` lets each setting choose in the same positions and takes a much longer search's figures for what the choice gives away. The guesses (32),
+  steer and `fine` were settled at 1,000 to 4,000 lines and with `r1` or `r3`; on the ladder 2 s give several times as many, where more guesses may matter. First run: `regret1.sh`, 5,400 s.
+  It only says what to play: a setting goes on the ladder by a match with its own rule, as always.
