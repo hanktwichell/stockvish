@@ -1989,3 +1989,12 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
 - **Second step, if it goes on:** victim 400 steps with drawing on, exploiter 1,600 steps and six questions, every trust level a quarter, 4,000 pairs, new seed 7602 (`DRAW=1 OWN=1600`). **A lead for bar 2** if the *highest* of the four levels is at 53 or less with its upper end below 55.
 - **Odds now:** 75% that the run counts, 55% that drawing goes on, 20% that it ends as a lead.
 - **Unchanged:** it says nothing about closed sheets, two seconds a move, or an exploiter that learns. The training goes first if the owner allows the sending.
+
+## Two checks of running tests, no scores looked at
+
+18:35 UTC.
+- **Full-time run, first 200 pairs, time only:** numbers below from `full.py --time`.
+  - arm 1: 102 pairs, seconds a choice 1.0055 with, 1.0058 without, difference -0.0003 +- 0.0001, slowest pair mean 1.008
+  - arm 2: 100 pairs, seconds a choice 1.0054 with, 1.0055 without, difference -0.0000 +- 0.0001, slowest pair mean 1.008
+  - choices over 1.15 s: 0 of 8520 {} longest 0
+- **The exploiter's test on helper 2:** compiled at the first try, trial of 40 pairs in 120 s, full run since 18:32, done about 03:00. The copy agrees with itself on 42 to 73% of the turns without drawing and names the played move on about half: at 100 steps the victim already varies by the dice of its own search. That makes "the run counts" a little less likely (70%). The rule stays.
