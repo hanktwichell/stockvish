@@ -1634,3 +1634,8 @@ Caution: a new six is not a new idea. Most of its Pokémon and sets are known, o
 | wide network, from `c128`, on everything | 8,000 steps | | 65 min |
 | first match at one second, both sizes against `c64` | 1,000 games each | 8,000 each (± 0.9) | 3 h |
 About 10 hours together. After lots 1 and 2 the old player stays only if the new one is clearly worse. The first match only picks, or stops if both upper ends are under +0.5; the deciding one (16,000 games, new seeds) is started by hand after I have read and logged the first.
+
+
+## FINAL_TEST.md, fourth version; two opponents were replaced today, 09:31 UTC
+Still a proposal. New: Tyranitar v1.11 (its session: 55.5 ± 2.4 against v1.10, simulator) and Metagross v0.3 (v0.2 with a memory) are out since this morning and stand in the table; Salamence v1.5 follows if it passes. Bar 1 got harder without our doing anything; my 20% for it was given against v1.10 and v0.2 and is too high now: **15%**, 7% if Salamence gains another point by itself.
+Said openly there: our networks start from `c64` and `c128`, which are the networks inside v1.5. The engine is never tuned against v1.5, the networks have practised against its judge. The owner has to know that before saying yes.

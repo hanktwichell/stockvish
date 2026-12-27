@@ -1,26 +1,32 @@
-# The final test (proposal, third version, Dec 26)
+# The final test (proposal, fourth version, Dec 27)
+
+**What is new in this version:** the engines released on Dec 27, the starting networks said openly, teams nobody has used counted, hours for eight helper machines. No bar was made easier or harder. Needed: the owner's yes by January 7, before the candidate is frozen.
 
 Only the owner can accept or change this. Places where I propose something other than his brief are marked **owner's choice**.
 It runs **once**, on one frozen commit with one settings line for every part. Nothing is stopped early because it looks good or bad. If a machine or harness breaks, the broken shard is resumed at the first unfinished pair; no finished pair is replayed or dropped.
 
 ## Frozen before the first game
-- **Candidate**: one commit, one network, one settings line, 2 s a move on one core (as its opponents), preview budget 6.8 s (with a budget of 8.0 s Salamence took up to 9.0 s on the first preview after a start). 3 s only if that is frozen too; it adds about 27 hours.
+- **Candidate**: one commit, one network, one settings line, 2 s a move on one core (as its opponents), preview budget 6.8 s (with a budget of 8.0 s Salamence took up to 9.0 s on the first preview after a start). 3 s only if that is frozen too; it adds about 27 machine-hours.
 - **Opponents**, each with its own release's settings:
 
-| Engine | Commit | Settings from |
+| Engine | Commit, as of Dec 27 | Settings from |
 |---|---|---|
 | Dragonite v1.9 | `1d1c9eba4656e7d620798c23b54cafa4b4b3e822` | `versus/results/salamence15` (open), `salamence17` (closed) |
-| Tyranitar v1.10 | `c1970a17d1890a5bf64061f40e3d8431628a3ad0`, harness `a47ea9f0` | `versus/results/salamence16`, `salamence18` |
-| Salamence v1.4 | `a2f16218ebb81e5ff4bb64bca4cd28a1c6978c7e` | `candidate/match/base.sh` |
-| Metagross v0.2 | `7c52c5f27a45ffd695d1154cf33d42232298de5c` | `candidate/match/base.sh` |
+| Tyranitar v1.11 (since Dec 27) | `61d36946a11468962ad4e5b79d23cad514e1b96e` | its release; 55.5 ± 2.4 against v1.10 in the simulator, by its own account |
+| Salamence v1.4; v1.5 if it passes its last match (about 12:30 UTC, Dec 27) | `a2f16218ebb81e5ff4bb64bca4cd28a1c6978c7e`; `79534031b` | `candidate/match/base.sh`; its release |
+| Metagross v0.3 (since Dec 27) | `54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c` | its release: v0.2 with a memory of opponents |
 
-- **Which versions are "the latest"**: the newest version of each engine in `ladder/versions.json` on `main` on the day this file is accepted (Metagross itself is not on `main`). A later release does not replace it (**owner's choice**). Salamence v1.4 came out on Dec 26 at 11:01 UTC and replaced v1.3 in this table, and as the engine to build from.
-- Nothing is trained or tuned against these versions. Said plainly: older versions share their networks (Salamence v1.1 to v1.4 one file, Dragonite v1.8 and v1.9 all four), so developing against older versions is weaker protection than it sounds. If the candidate is built from Salamence v1.4 (or Metagross v0.2), it also descends from an engine it is tested against; a win there says it improved on its parent, not that it was never tuned to it.
+- **Which versions are "the latest"**: the newest version of each engine in `ladder/versions.json` on `main` on the day this file is accepted (Metagross itself is not on `main`). A later release does not replace it (**owner's choice**). All four projects go on working, so the table will change once more. **Every release raises bar 1**: Tyranitar's of Dec 27 alone claims five points on its parent.
+- **Nothing is trained or tuned against these versions.** Said plainly, what the candidate shares with them:
+  - It is built from Salamence v1.4, or v1.5 if that passes, so it descends from an engine it is tested against. A win there says it improved on its parent.
+  - Its networks start from Salamence's `c64` and `c128`, the two networks inside Salamence v1.5, and learn on from there by playing copies of themselves. In that sense it has practised against v1.5's own judge of positions. **If v1.5 is the opponent, "never trained against those exact versions" is met for the engine but not for its networks.** The owner should know this before saying yes. Salamence's session agreed to it. Starting from nothing would avoid it and cost days we don't have.
+  - Older versions of the others share networks with the newer ones (Dragonite v1.8 and v1.9 all four), so developing against older versions is weaker protection than it sounds.
 - **What development may use**: older versions. The frozen versions are met only in the final test. A change to the base is judged one switch on against off, both sides with an older version's settings (Salamence v1.3's), and with the newest settings only checked for breaking nothing. The base match (Salamence v1.4 against Metagross v0.2) only picks the base. A health check of a build plays older versions; it can only stop a broken build, and nothing is changed because of its score.
 - **Ladder games played during development never count as evidence here**, and every team met in them is taken off the untouched list.
 - **Showdown** `6b6a5c7b17d1d401c508083951078cb94c6a60ee`. **Seeds** `final-1-<match>-<shard>`.
 - **Metagross's book** of known teams (`MG_BOOK`) and the others' are the one made by `versus/setup.sh`, without the final teams.
-- **Teams**: a new list from events dated after the last of the five commits was frozen, so that no engine can have seen it: one team for each six not already known, made by one script that reads every store of teams in the repository, at least 100 teams, its sha256 committed before the first game.
+- **Teams**: a new list, taken on the day of the freeze from tournaments after Dec 25: one team for each six Pokémon that stands in no store of teams of any engine, no training pool, no locked set and no ladder game of ours; made by one script, at least 100 teams, its sha256 committed before the first game. The strength test against Salamence in the days before gets other teams, and the final's are set aside first.
+  - Counted on Dec 27: 148 such sixes since Dec 24, about 85 of them from Dec 26 on (`candidate/lab/fresh.py`). By Jan 7 I expect 250 to 450. An engine frozen on Dec 27 can't have seen them; one released later might, and is then asked to name its team sources.
   - `metagross/teams/final.txt` (sha256 `c0e25c40d50130577e882184e30e9a773808dc6c742f7490b03f6382b603c174`) is **not** untouched, as I first wrote. Of its 125 sixes, two have been met by Dragonite, 19 were listed at events before Dec 23, and ten were in public replays of Dec 23 that a network may have learned from. Counted together that is 20 teams with a match or a listing before Dec 23, and 28 with the Dec 23 replays. It is the fallback: 97 teams without all 28, or 105 without the 20.
 - **Memories** start empty and last 50 pairs, for both sides alike. **No engine may remember its own team lists**: a pair swaps the two teams, so that would show it the opponent's hidden team in most closed games.
 
@@ -57,7 +63,7 @@ The candidate and our best engine with the same team on two bot accounts over th
 Over every game above, on the candidate's side: no illegal choice, fallback, timeout or crash. A choice refused for something no player could see (a hidden trapping ability) is listed, not counted. Every move answered in 1 to 3 s and every preview under 8 s at the engine; the worst times are listed.
 
 ## Hours and order
-About **240 to 330 machine-hours before the ladder**: 10 to 14 days on one 4-core machine, 3 to 4 on four (extra sessions need the owner's yes). Order: a clean run of 100 games; the four closest matches of part 1; the rest; the exploiters last. A failed attempt uses up its team list: a second try needs new events, and says that it is the second.
+About **240 to 330 machine-hours before the ladder**: 30 to 42 hours on eight helper machines, 10 to 14 days on one. All eight must have the same kind of processor (one of the first four cloud machines didn't); a match stays on machines of one kind, and both engines of a game always share one. Order: a clean run of 100 games; the four closest matches of part 1; the rest; the exploiters last. A failed attempt uses up its team list: a second try needs new events, and says that it is the second.
 
 ## Against strong humans (needs the owner's yes)
 Ten invited players with a proven record (top cut at a regional or better, or the ladder's top 100) who know they face a bot, ten best-of-three sets each with open sheets, on two different days, after studying 20 of its games. In half the sets the player picks both teams. 100 sets give about ±10 points: a true 60% is shown only half the time, a true 65% nearly nine times in ten. It is reported by player and by day, not as a pass line.
