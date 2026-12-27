@@ -1,7 +1,69 @@
 {
  "about": "Random singles ladder games, newest first. Written by ladder/record-random.js.",
- "updated": "2026-12-27T04:57:55.463Z",
+ "updated": "2026-12-27T05:03:45.175Z",
  "games": [
+  {
+   "room": "battle-gen9randombattle-2734960313",
+   "date": "2026-12-27T04:58:55Z",
+   "result": "win",
+   "turns": 24,
+   "version": "ditto-singles",
+   "bot": "StockvishDitto",
+   "rating": 2080,
+   "ratingAfter": 2091,
+   "oppRating": 1921,
+   "opp": "490ec9a923",
+   "oppBot": null,
+   "ourTeam": [
+    "Camerupt",
+    "Eternatus",
+    "Lurantis",
+    "Roaring Moon",
+    "Iron Moth"
+   ],
+   "oppTeam": [
+    "Alomomola",
+    "Arceus-Dark",
+    "Persian",
+    "Bronzong",
+    "Ninetales",
+    "Leafeon"
+   ],
+   "decisions": 26,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9randombattle-2734960031",
+   "date": "2026-12-27T04:57:59Z",
+   "result": "win",
+   "turns": 23,
+   "version": "ditto-singles",
+   "bot": "StockvishDitto",
+   "rating": 2060,
+   "ratingAfter": 2080,
+   "oppRating": 2059,
+   "opp": "e6fe440a07",
+   "oppBot": null,
+   "ourTeam": [
+    "Cloyster",
+    "Victreebel",
+    "Snorlax",
+    "Jolteon",
+    "Koraidon"
+   ],
+   "oppTeam": [
+    "Snorlax",
+    "Rhydon",
+    "Volcarona",
+    "Arceus-Electric",
+    "Volcanion",
+    "Sceptile"
+   ],
+   "decisions": 27,
+   "missed": 0,
+   "replay": "https://replay.pokemonshowdown.com/gen9randombattle-2734960031"
+  },
   {
    "room": "battle-gen9randombattle-2734959128",
    "date": "2026-12-27T04:54:46Z",
@@ -30,6 +92,37 @@
     "Electivire"
    ],
    "decisions": 23,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9randombattle-2734958652",
+   "date": "2026-12-27T04:53:03Z",
+   "result": "loss",
+   "turns": 33,
+   "version": "ditto-singles",
+   "bot": "StockvishDitto",
+   "rating": 2075,
+   "ratingAfter": 2060,
+   "oppRating": 2169,
+   "opp": "dd1235b41f",
+   "oppBot": null,
+   "ourTeam": [
+    "Swanna",
+    "Oricorio-Pom-Pom",
+    "Shaymin",
+    "Hypno",
+    "Palkia",
+    "Raichu"
+   ],
+   "oppTeam": [
+    "Gallade",
+    "Pachirisu",
+    "Dusknoir",
+    "Magearna-Original",
+    "Torterra"
+   ],
+   "decisions": 38,
    "missed": 0,
    "replay": null
   },
