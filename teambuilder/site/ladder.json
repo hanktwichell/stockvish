@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 0,
+  "up": -7,
   "at": "2026-12-27T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -137,12 +137,6 @@
       "pts": -8
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 106,
-      "l": 61,
-      "pts": -6
-     },
-     {
       "mon": "Dondozo",
       "w": 106,
       "l": 69,
@@ -152,6 +146,12 @@
       "mon": "Tatsugiri",
       "w": 107,
       "l": 69,
+      "pts": -6
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 106,
+      "l": 61,
       "pts": -6
      }
     ],
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 3221,
+    "games": 3223,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 3221,
+    "games": 3223,
     "weak": [
      {
       "mon": "Armarouge",
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 3221,
+    "games": 3223,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1110,7 +1110,7 @@
       "mon": "Tyranitar",
       "w": 36,
       "l": 67,
-      "pts": -19
+      "pts": -20
      }
     ],
     "good": [
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 3221,
+    "games": 3223,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1476,9 +1476,9 @@
       "pts": -7
      },
      {
-      "mon": "Dondozo",
-      "w": 10,
-      "l": 16,
+      "mon": "Golisopod",
+      "w": 36,
+      "l": 51,
       "pts": -7
      }
     ],
@@ -2709,14 +2709,14 @@
       "pts": 8
      },
      {
-      "mon": "Farigiraf",
-      "w": 27,
+      "mon": "Floette-Eternal",
+      "w": 33,
       "l": 14,
       "pts": 8
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 33,
+      "mon": "Farigiraf",
+      "w": 27,
       "l": 14,
       "pts": 8
      }
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-27T01:48:22.000Z",
+ "trialsTo": "2026-12-27T01:51:32.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3049,22 +3049,22 @@
    "plan": 250,
    "ended": null,
    "w": 133,
-   "l": 80,
+   "l": 81,
    "now": {
-    "rating": 2121,
+    "rating": 2119,
     "se": 29,
     "w": 133,
-    "l": 80
+    "l": 81
    },
    "sim": null,
    "foes": {
-    "games": 213,
+    "games": 214,
     "weak": [
      {
       "mon": "Delphox",
       "w": 27,
       "l": 27,
-      "pts": -7
+      "pts": -6
      },
      {
       "mon": "Salamence",
@@ -3075,11 +3075,18 @@
      {
       "mon": "Sylveon",
       "w": 45,
-      "l": 33,
+      "l": 34,
       "pts": -5
      }
     ],
-    "good": []
+    "good": [
+     {
+      "mon": "Garchomp",
+      "w": 22,
+      "l": 9,
+      "pts": 5
+     }
+    ]
    },
    "members": [
     {
@@ -3366,7 +3373,7 @@
    "w": 165,
    "l": 86,
    "now": {
-    "rating": 1976,
+    "rating": 1975,
     "se": 29,
     "w": 165,
     "l": 86
@@ -4041,7 +4048,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 3221,
+    "games": 3223,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4226,12 +4233,6 @@
       "pts": -8
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 106,
-      "l": 61,
-      "pts": -6
-     },
-     {
       "mon": "Dondozo",
       "w": 106,
       "l": 69,
@@ -4241,6 +4242,12 @@
       "mon": "Tatsugiri",
       "w": 107,
       "l": 69,
+      "pts": -6
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 106,
+      "l": 61,
       "pts": -6
      }
     ],
@@ -4403,12 +4410,6 @@
       "pts": -8
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 106,
-      "l": 61,
-      "pts": -6
-     },
-     {
       "mon": "Dondozo",
       "w": 106,
       "l": 69,
@@ -4418,6 +4419,12 @@
       "mon": "Tatsugiri",
       "w": 107,
       "l": 69,
+      "pts": -6
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 106,
+      "l": 61,
       "pts": -6
      }
     ],
@@ -4564,7 +4571,7 @@
    "w": 190,
    "l": 119,
    "now": {
-    "rating": 1784,
+    "rating": 1785,
     "se": 23,
     "w": 190,
     "l": 119
@@ -4618,10 +4625,10 @@
       "pts": 8
      },
      {
-      "mon": "Indeedee-F",
-      "w": 16,
-      "l": 6,
-      "pts": 6
+      "mon": "Sylveon",
+      "w": 18,
+      "l": 7,
+      "pts": 7
      }
     ]
    },
@@ -4768,9 +4775,9 @@
       "pts": -13
      },
      {
-      "mon": "Whimsicott",
-      "w": 48,
-      "l": 64,
+      "mon": "Torkoal",
+      "w": 20,
+      "l": 30,
       "pts": -11
      }
     ],
