@@ -2028,3 +2028,5 @@ Real Showdown rules, new Team S with book and memory against the heuristic playe
 **Best of three: the version has moved little, the team may matter more (Dec 27).** 3,641 matches: v1.9 with Team A 224-139 (62%), v1.8 with Team A 449-274 (62%), Tyranitar v1.9 to v1.11 with Team S 267-105 (72%). Allowing for the opponents (`ladder_fit.py` on `bo3.json`): v1.9 +56 ±66 over v1.8, Tyranitar v1.10 with Team S
 +108 ±73 and v1.11 +100 ±87 over v1.9 with Team A. In Versus v1.11 beat v1.9 with the same teams too, so engine and team both count. v1.9 wins 57% of first games, 70% of second games after a win and 51% after a loss.
 v1.13 with open sheets, 100 games each at ladder times: 56-44 against v1.12, 50-50 against Salamence v1.4.
+
+**The Martyrs + Staraptor + Regidrago on the ladder with v1.9: 130-120, 52% (Dec 27).** Same version and style as the new Team S's 159-91 (64%): twelve points less, about 8.6 of error either way. The new Team S stays the team for the normal ladder.
