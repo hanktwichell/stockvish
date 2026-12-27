@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T00:13:55.677Z",
+ "updated": "2026-12-27T00:15:00.166Z",
  "versions": [
   {
    "version": "1.0",
@@ -1231,6 +1231,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734871716",
+   "date": "2026-12-27T00:13:23.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "metagross-0.2",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1924,
+   "ratingAfter": 1901,
+   "oppRating": 1869,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Farigiraf",
+    "Sneasler",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Delphox",
+    "Sylveon",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734871716",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734871716.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734871716.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734871518",
    "date": "2026-12-27T00:12:47.000Z",
