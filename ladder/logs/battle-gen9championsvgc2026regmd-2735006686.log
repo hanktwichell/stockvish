@@ -1,0 +1,253 @@
+|t:|1798359157
+|gametype|doubles
+|player|p1|Stockvishy|170|1656
+|player|p2|Opponent|101|1793
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798359166
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|turn|1
+|
+|t:|1798359168
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Sinistcha|atk|1
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Annihilape|[spread] p1a,p1b
+|-resisted|p1b: Salamence|2
+|-damage|p1a: Annihilape|153/187
+|-damage|p1b: Salamence|160/172
+|
+|upkeep
+|turn|2
+|
+|t:|1798359170
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Excadrill|Rock Slide|p1b: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Annihilape|1
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Annihilape|138/187
+|-damage|p1b: Salamence|120/172
+|move|p1b: Salamence|Hyper Voice|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Excadrill|74/100
+|-damage|p2b: Tyranitar|88/100
+|move|p1a: Annihilape|Drain Punch|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|-heal|p1a: Annihilape|187/187|[from] drain|[of] p2a: Excadrill
+|faint|p2a: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Salamence|110/172|[from] Sandstorm
+|-damage|p1a: Annihilape|176/187|[from] Sandstorm
+|upkeep
+|
+|t:|1798359170
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-unboost|p1b: Salamence|atk|1
+|turn|3
+|
+|t:|1798359173
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Annihilape|Drain Punch|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2a: Staraptor|69/100|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Salamence|100/172|[from] Sandstorm
+|-damage|p2a: Staraptor|63/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798359175
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|turn|4
+|
+|t:|1798359177
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Raichu|Fake Out|p2b: Tyranitar
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|84/100
+|move|p1b: Salamence|Hyper Voice|p2b: Tyranitar|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|70/100
+|cant|p2b: Tyranitar|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Salamence|90/172|[from] Sandstorm
+|-damage|p1a: Raichu|129/137|[from] Sandstorm
+|-damage|p2a: Staraptor|57/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798359179
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Tyranitar|95/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1b: Salamence|Hyper Voice|p2b: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Sinistcha|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Sinistcha|21/100
+|-damage|p2b: Tyranitar|83/100
+|move|p1a: Raichu|Focus Blast|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|2
+|-damage|p2b: Tyranitar|2/100
+|move|p2b: Tyranitar|Rock Slide|p1a: Raichu|[spread] p1a,p1b
+|-crit|p1a: Raichu
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Raichu|14/137
+|-damage|p1b: Salamence|10/172
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Salamence|0 fnt|[from] Sandstorm
+|-damage|p1a: Raichu|6/137|[from] Sandstorm
+|-damage|p2a: Sinistcha|15/100|[from] Sandstorm
+|faint|p1b: Salamence
+|upkeep
+|
+|t:|1798359179
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798359182
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|move|p1b: Kingambit|Brick Break|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|2
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|-weather|none
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798359182
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|57/100
+|turn|7
+|
+|t:|1798359184
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Sinistcha|Strength Sap|p1b: Kingambit
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-heal|p2a: Sinistcha|100/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798359186
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798359188
+|move|p1a: Raichu|Zap Cannon|p2a: Sinistcha|[miss]
+|-miss|p1a: Raichu|p2a: Sinistcha
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Kingambit|165/207
+|-status|p1b: Kingambit|brn
+|faint|p1a: Raichu
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|18/100
+|-damage|p1b: Kingambit|131/207 brn|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|-damage|p1b: Kingambit|111/207 brn|[from] item: Life Orb
+|
+|-damage|p1b: Kingambit|99/207 brn|[from] brn
+|upkeep
+|turn|10
+|
+|t:|1798359191
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-damage|p1b: Kingambit|87/207 brn|[from] brn
+|upkeep
+|turn|11
+|
+|t:|1798359193
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-damage|p1b: Kingambit|75/207 brn|[from] brn
+|upkeep
+|turn|12
+|
+|t:|1798359195
+|move|p2a: Sinistcha|Protect||[still]
+|-fail|p2a: Sinistcha
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|-damage|p1b: Kingambit|41/207 brn|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|faint|p2a: Sinistcha
+|-damage|p1b: Kingambit|21/207 brn|[from] item: Life Orb
+|
+|win|Stockvishy
