@@ -1,12 +1,12 @@
 # Garchomp: state
 
-Updated: 2026-12-27 09:38 UTC
+Updated: 2026-12-27 10:00 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
 Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot exists yet:** two levers failed their tests (49.3 ± 2.4 and 51.06 ± 2.01), averaging judges at preview was dropped too (−0.40 ± 0.92), and so was the habit reader (+0.92 ± 0.63, needed 2).
 **The plan since Dec 27, 08:05** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. The way there is far more self-play on helper machines (cloud sessions, at most eight). Two failed levers no longer stop the work; failures are still written down as failures.
-**Now:** two helpers test whether training in eight separate parts works; here the switches' trial runs.
+**Now:** two helpers test whether training in eight separate parts works; here the switches' first run.
 **Next:** read the helpers' result by its rule and send it to the manager; six more helpers start only after the manager has seen it.
 
 ## The brief (a summary; the owner has the exact text)
@@ -25,16 +25,17 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 | Lever 1 (plan for an opponent who can't see our sets) | dropped | in the lab | `blind=0.3:bback=1` | 49.3 ± 2.4 |
 | Lever 2 (judge taught from finished games) | dropped, stays dropped | | `candidate/nets/J0.bin` sha256 `3ce4868f3593a95e535b82de7e240107723f1442cbd157a12fbf5dbcf979bcbd`; the one tested was `J0.5` | `J0.5` 51.06 ± 2.01 |
 
-Bar odds as last given (bars 1 to 6): 1%, 5%, 5% (20% if built for it), 75%, 5%, 50% ([`CEILING.md`](CEILING.md)).
+Bar odds as last given (bars 1 to 6): 15%, 5%, 5% as written, 75%, 10%, 60%; better than the newest Salamence, shown by Jan 8: 50% ([`SWARM.md`](SWARM.md) and log).
 
 ## Running now
-The manager's order here: switches' trial (running), switches; `after2.sh` does all but the last. Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
+On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
 
 **1. Two-helper test**, on two other machines (cloud sessions "Garchomp helper 1" and "2"). Branches `claude/garchomp-helper-1` (trains in one place) and `claude/garchomp-helper-2` (in eight parts); each is one commit that is replaced each time; read `swarm/status.txt` there. Expected end about 14:00 UTC Dec 27.
 - Scripts and instructions: [`../lab/swarm/`](../lab/swarm/HELPER.md); one command a helper: `test.sh ROLE W MYBRANCH OTHERBRANCH`, resumable.
 - Both make the same 350,000 games by `c64` (shards 101 to 135, 10,000 each; shard number = seed) and train from `a64`: 12,000 steps in one place, or 8 parts of 1,500 steps with an exchange every 250.
-- Rule, by the *share of the gain kept*: works at 75% or more with the lower end above 50%; doesn't work below 50%; between: one repair (exchange every 100 steps). Also 16,000 quick games apart against together, not clearly below 50. If training in one place shows no gain, the test says nothing. ([log](LOG.md), "Two helpers")
+- Rule, by the *share of the gain kept*: works at 75% or more with the lower end above 50%; doesn't work below 50%; otherwise one repair, the fading run below, by the same marks. Also 16,000 quick games apart against together, not clearly below 50. If training in one place shows no gain, the test says nothing. ([log](LOG.md), "Two helpers")
 - Also to report: games a second, disk, restarts, usage allowance an hour.
+- **Right after both say ALL DONE:** the same two machines train apart once more with fading outer momentum, `swarm/fade.sh ROLE W MYBRANCH OTHERBRANCH` (about 45 minutes), to choose between it and the published fixed one. Rule: [log](LOG.md), "Averaging can overshoot". The helpers must be told to fetch this branch again and start it.
 - **The first helper 1 had no matrix unit (AMX) in its processor and was replaced at 09:19.** Cloud machines differ; expect this again when six more start.
 
 **Done: preview check** (09:08): averaging on `c128` −0.40 ± 0.92, dropped; no ladder model +0.56 ± 1.09, not shown, back of the queue; `c128` against v1.4's network +1.07 ± 1.04, Salamence's gain. Raw: `../results/phase1/preview/l25.txt`.
@@ -43,24 +44,16 @@ The manager's order here: switches' trial (running), switches; `after2.sh` does 
 
 **Done: count (b)** (09:37): fails; people repeat a winning plan 38% of the time against 25% expected by v1.4, worth +0.99 [+0.54, +1.45] points a preview by one measure and +0.43 to +0.60 by the other; asked was +1.0 on both. Totals: `../results/phase1/people/people.out`.
 
-**4. Switches' trial**, running since 09:37: faults and speed only, plus the reader on made-up results. `many` from commit `95d32bf6b` (its reader `many.py` changed once more since, last commit that touched it), not yet run on real games. `L=w/mg/salamence/nets/ladder.bin`
-```
-many 100 $D try100.txt 200 4 7001 $N/b64.bin $N/a64.bin $L; many 400 $D try400.txt 50 4 7002 $N/b64.bin $N/a64.bin $L; python3 many.py --sim 40
-```
-
-**5. Switches' first run**, not started. When the trial behaves: 4 h at 100 steps (about 68,000 games), then 4 h at 400 steps (about 17,000), then tell the manager it runs. **Seeds not chosen yet: new ones, not 7001/7002.**
-```
-many 100 $D run100.txt PAIRS 4 SEED $N/b64.bin $N/a64.bin $L     # then 400 ... run400.txt; SECS=14400 stops it after 4 h
-python3 many.py run100.txt run400.txt
-```
+**2. Switches' first run**, since 09:41 UTC Dec 27, end about 18:00. All switches at once, 34,000 pairs at 100 steps (seed 7011), then 8,500 at 400 (seed 7012). Resumable, same command: `bash candidate/lab/queue/switches1.sh` (needs `S/many1` built from `lab/src/bin/many.rs` and `N/b64.bin`, `N/a64.bin`). Output `S/many/run100.txt`, `run400.txt`; **one look, when both are complete**: `python3 many.py run100.txt run400.txt`.
+- The trial went through without faults (log, "Switches: trial through").
 - Base `b64`, control `a64` (`c64` is v1.5's battle network). The run counts if, in the first half (100 steps), `a64` or "a third fewer steps" is clearly below zero (95%), neither is clearly above it in either half, and neither empty switch is clear of it at 99% in either half. Both controls are reported whichever carried the run. Time is priced by "a third fewer steps" of the same half; where that isn't clearly below zero, slower switches pay the dear end of its interval and faster ones get nothing. `many.py` does all this. A switch goes on if its time-corrected gain has its lower end above zero in one half, is above zero in both and at least +0.4 on average.
 - Survivors go to a second run **on our own new network** (`ONLY=<hex mask>`, each on at 0.5, new seed; the mask always gets `7<<28` added: "a third fewer steps" and both empty switches), **only whose numbers may be quoted**; those clear of zero form one bundle (`ON=<mask> MS=1000`): 4,400 games at one second, lower end above 50, otherwise a failed lever. ([log](LOG.md), "All switches in one run", "Four decisions")
 - Limits: `b64` is `c64`'s parent, and a gain must still be shown on the network we would play with. `a64` is a weaker control than `b64` was, hence the second one beside it (agreed with the manager, 08:02; log, "The controls of the switches' run, final rule"). No other change after the trial, apart from faults.
 
 ## Next steps
-1. The switches' trial: read it for faults and speed only, log, push the raw files, tell the manager. Then start the switches' first run.
-2. Two-helper test: the same. If it works and the manager agrees: six more helpers, then 6 million games in three lots of 2 million, each played by the network trained on the lots before. If not: tell the manager and Salamence at once.
-3. **Kill point, Dec 29:** 8,000 games at one second, two network sizes, only picks (stops if both upper ends are under +0.5); 16,000 games on new seeds decide, lower end above 50.
+1. Two-helper test: read it by its rule (`share.txt` on helper 1's branch, `match.7101.txt` and `match.7102.txt`), then the fading run; log, push, tell the manager; Salamence at once if it fails.
+2. If it works and the manager agrees: six more helpers (never more than eight running, at most 14 opened, unusable ones archived at once), then the big run, `../lab/big/run.sh K 8 BASE`: 6 million games in three lots, both sizes trained, narrow against wide head to head. Numbers and rule: log, "Big run" and "The manager's changes to the big run". **The manager wants to read the scripts' repairs first.**
+3. **Kill point, Dec 29:** the better size (picked head to head, not against `c64`) plays `c64`, 16,000 games at one second on new seeds (`big/match.sh`, twice 500 pairs a machine, seeds from 40000), lower end above 50; after half it may stop for failure only (upper end under +0.5).
 4. **By Dec 30:** bring [`FINAL_TEST.md`](FINAL_TEST.md) up to date (newest engines, hours on eight helpers, what was tuned on what, the starting network said openly); count fresh teams since Dec 25 and reserve the final test's set first.
 5. **About Jan 5 to 7:** strength test against the newest Salamence that has passed its tests: real Showdown, 2 s, 8,000 paired games, lower end above 50, at most two tries.
 6. **About Jan 8:** freeze; then the final test.
