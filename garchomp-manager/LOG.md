@@ -329,3 +329,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Sets of three:** all my additions are in. Two controls added by the builder: the choice when told the real plan (ceiling), and one that expects the wrong thing (must not gain). Builder expects 0.3 points a game: closed or put aside.
 - **Fixed habits:** eight habits and two controls listed. First our engine without the habit reader, numbers to me, then with it. Dropped if not clear of zero or under 2 points. Accepted as sent; builder expects a drop.
 - **Not checked by me yet:** the scripts.
+
+## 2026-12-27 02:21: the judging error is real under stronger play (builder's commit 1d377ef51)
+- **Question:** is the 14.8 points only an effect of our quick 100-step reference games?
+- **Rule, written before:** if games at 400 steps confirm under 60% of r8's squared error, the number is withdrawn and the queue stops.
+- **Happened:** 95% confirmed [79, 113] on 900 positions. The builder's script gives me the same output, and my own calculation the same 95% [79, 113].
+- **Also holds there:** the wide network a128 -18% [-31, -5], r8's one-second search -49% [-72, -31]. a64 (-1%) and b64 (-6%) can't be told from zero on so few positions.
+- **Decision:** the queue goes on. C is running, due about 03:45. Then "does a better judge survive the search", about 04:35.
+- **Limit:** 400 steps are about a third of a second. It says nothing about winning more games.
