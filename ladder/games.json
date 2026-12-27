@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T14:29:37.513Z",
+ "updated": "2026-12-27T14:31:08.002Z",
  "versions": [
   {
    "version": "1.0",
@@ -942,7 +942,7 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "Won 888 of 1,600 simulator games against v1.10 at 2 s a move (55.5 ± 2.4%), and 425 of 800 with the exact ladder settings (53.1 ± 3.5%). On turns from real ladder games it is even with v1.10, so little gain is expected here.",
-   "notes": "Took over from v1.10 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.10 was playing, so the two can be compared on the same days. It had not finished its round with Team A-Volcarona when v1.12 took over.",
+   "notes": "Took over from v1.10 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.10 was playing, so the two can be compared on the same days. It had not finished its round with Team A-Volcarona when v1.12 took over. Best of three went to v1.12 on Dec 27.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -1324,6 +1324,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735094853",
+   "date": "2026-12-27T14:29:10.000Z",
+   "result": "loss",
+   "turns": 9,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1646,
+   "ratingAfter": 1623,
+   "oppRating": 1597,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Rillaboom",
+    "Arcanine-Hisui",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Pelipper",
+    "Gardevoir",
+    "Golisopod",
+    "Archaludon",
+    "Indeedee-F"
+   ],
+   "oppBrought": [
+    "Pelipper",
+    "Golisopod",
+    "Archaludon",
+    "Basculegion"
+   ],
+   "archetype": "Mega Golisopod / Mega Alakazam / Basculegion / Gardevoir",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735094853",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735094853.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735094853.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735094765",
+   "date": "2026-12-27T14:28:51.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "1.5",
+   "arm": "cautious",
+   "bot": "Stockvishy",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1619,
+   "ratingAfter": 1646,
+   "oppRating": 1744,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Arcanine-Hisui",
+    "Rillaboom",
+    "Annihilape"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Floette-Eternal",
+    "Whimsicott",
+    "Garchomp",
+    "Kingambit"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735094765",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735094765.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735094765.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735094450",
    "date": "2026-12-27T14:27:50.000Z",
