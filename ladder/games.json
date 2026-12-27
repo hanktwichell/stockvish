@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T05:43:05.957Z",
+ "updated": "2026-12-27T05:44:25.637Z",
  "versions": [
   {
    "version": "1.0",
@@ -1277,6 +1277,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734971983",
+   "date": "2026-12-27T05:42:13.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.9",
+   "arm": "ace2",
+   "bot": "StockvishDragonite",
+   "team": "The Martyrs + Staraptor + Regidrago; Dragonite members",
+   "teamId": null,
+   "rating": 2015,
+   "ratingAfter": 2034,
+   "oppRating": 1996,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Heatran",
+    "Regidrago",
+    "Whimsicott",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Sneasler",
+    "Basculegion",
+    "Sylveon"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734971983",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734971983.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734971983.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734971970",
+   "date": "2026-12-27T05:42:10.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Team A-Volcarona (run6 built-04)",
+   "teamId": "engine/recommended/A-Volcarona",
+   "rating": 1840,
+   "ratingAfter": 1811,
+   "oppRating": 1684,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Basculegion",
+    "Farigiraf"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Garchomp",
+    "Kingambit"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734971970",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734971970.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734971970.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734971843",
    "date": "2026-12-27T05:41:42.000Z",
