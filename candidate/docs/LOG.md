@@ -2048,3 +2048,14 @@ The manager's sentence:
 - **Expected end:** about 05:15 UTC on Dec 28 instead of midnight on the 29th.
 - **After it:** this machine is free to build. The fault check of our build (the disguised Zoroark repair and a95bbd37d) and the habit half of bar 3 need programs that aren't written; I couldn't compile them beside a timed run. They then go to the helpers. The new machines go through the whole setup for making training games, so they can join at the start of a round if the owner says yes.
 - **Helper 1 noted earlier this evening:** the 60 shards of round 1 are there and `ground.py` waits for round 5.
+
+
+## Draft release: allowed by the owner, refused by the cloud sessions' own rule; nothing was sent
+
+23:46 UTC. The owner wrote in the manager's session at 23:42 UTC: "yes builder may store the training game files temporarily in an unpublished draft release on your stockvish repository, and delete them after use" (read there by me). First step was the trial: make the draft, one small file up, down, compared, deleted.
+- **Result:** the first call, `POST repos/hanktwichell/vgc-engine/releases` with `draft=true`, was refused: "Creating, editing, or deleting releases is not permitted for this session type. (HTTP 403)". It is a rule of these cloud sessions and not of the repository (we have full rights there). No draft exists, no file was sent, the two published releases are untouched.
+- **I should have found this at noon, not now.** The road was planned since 12:47 with "nothing is tried before the yes", and I never said that whether these sessions may make releases at all was unchecked.
+- **Not tried:** any other way round, as the manager asked. `rounds/store.py` with `draft:` can't be used from here.
+- **What really travels:** a shard is 22.8 MB (116 made so far), so a round is 1.4 GB. With five machines four fifths of it travel: about 1.1 GB a round, 8 GB for seven rounds. I had told the owner about 6 GB in total.
+- **Meanwhile nothing stops.** Helper 1 goes on alone: round 10 about 18:00 on Dec 29, the deciding match that evening on all machines. That is 21 hours later than with five machines and still a week before the strength test.
+- **Roads left:** (1) a separate *private* repository of the owner, only for these files, one commit replaced each time, deleted afterwards: needs the owner's yes, and its own small trial first; (2) the parked test of training apart (`swarm/third.sh`), which needs no yes, but that way kept only 61% and 64% of the gain; (3) alone, as now. I advise (1), and (3) until then.

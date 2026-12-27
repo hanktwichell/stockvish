@@ -137,3 +137,6 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 27, 23:44: four more helpers, for the full-time run of the switches (overturns "no further helpers")
 - **What:** helpers 3 to 6 share the run with this machine by fixed pair numbers; rule, arms and single look unchanged. Two more only when they have work. **Why:** the owner wrote "add some morehelpers." in the manager's session; the run ends about 19 hours sooner and frees this machine for building. **Rejected:** six at once (the other jobs have no program yet); training games on them (nothing is uploaded before the owner allows it). **Who:** owner, manager (what they do), builder (how many).
+
+## Dec 27, 23:46: no draft release; helper 1 plays the rounds alone for now
+- **Evidence:** HTTP 403, a rule of the cloud sessions (log, "Draft release: allowed by the owner, refused"). **Rejected:** trying other ways round without asking. **Open, owner:** a separate private repository for the files. **Who:** builder, by the manager's order to stop at a refusal.
