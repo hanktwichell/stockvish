@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T07:48:29.643Z",
+ "updated": "2026-12-27T07:51:11.863Z",
  "versions": [
   {
    "version": "1.0",
@@ -1307,6 +1307,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735002048",
+   "date": "2026-12-27T07:49:55.000Z",
+   "result": "win",
+   "turns": 10,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Team A-Volcarona (run6 built-04)",
+   "teamId": "engine/recommended/A-Volcarona",
+   "rating": 1717,
+   "ratingAfter": 1739,
+   "oppRating": 1748,
+   "opp": "9d08865348",
+   "oppBot": null,
+   "ourBrought": [
+    "Volcarona",
+    "Kingambit",
+    "Farigiraf",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Rillaboom",
+    "Ninetales-Alola",
+    "Heatran",
+    "Raichu",
+    "Basculegion",
+    "Salamence"
+   ],
+   "oppBrought": [
+    "Ninetales-Alola",
+    "Raichu",
+    "Basculegion",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Gardevoir / Mega Salamence / Basculegion / Heatran",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735002048",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735002048.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735002048.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735001538",
+   "date": "2026-12-27T07:47:38.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Salamence + Kingambit + Arcanine-Hisui",
+   "teamId": "salamence-kingambit-arcanine",
+   "rating": 1741,
+   "ratingAfter": 1717,
+   "oppRating": 1678,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "ourBrought": [
+    "Annihilape",
+    "Raichu",
+    "Kingambit",
+    "Arcanine-Hisui"
+   ],
+   "oppTeam": [
+    "Arcanine-Hisui",
+    "Milotic",
+    "Raichu",
+    "Staraptor",
+    "Gholdengo",
+    "Kingambit"
+   ],
+   "oppBrought": [
+    "Arcanine-Hisui",
+    "Gholdengo",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "archetype": "Mega Raichu Y / Mega Staraptor / Arcanine-Hisui / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735001538",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735001538.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735001538.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735001443",
    "date": "2026-12-27T07:47:10.000Z",
