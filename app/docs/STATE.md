@@ -1,20 +1,23 @@
 # App: state
 
-Updated: 2026-12-27 12:07 UTC
+Updated: 2026-12-27 14:30 UTC
 Branch: `claude/nice-fermi-jbh448` · Folder: `app/` · Session: title not recorded (https://claude.ai/code/session_012Cc21Y7yzYrXVikmiCUeFj)
 
 ## In short
 Stockvish is the web and desktop-hosted app for Pokémon VGC: Team Finder, Battle Assistant (team preview, best move), Coach, Meta, Watch (a video with an eval bar),
 Fair Play and Play. TypeScript run by `tsx`, Showdown's simulator, WebAssembly engines; the static build `app/site` is served by GitHub Pages at
-https://hanktwichell.github.io/stockvish/app/site/. Play is finished. Two releases are with the integrator and not on `main` at the time above.
+https://hanktwichell.github.io/stockvish/app/site/. Play is finished. The release commit `5221aa053` (both releases) is with the integrator and not on `main` at the time above.
 What is left is the live check after deployment and a final summary to the owner. **The owner said to stop improving the app once these are released: after that only fixes, no new features, unless the owner asks.**
 
 ## Versions
 | What | State | Commit | Evidence |
 |---|---|---|---|
 | Guided review of a Showdown or watched match, a whole best-of-three at once | live | `1c87d711b` | live check passed for both |
-| Release 1: Play, "How to play this team", "Why this lead" with learned points, tournament lists to Dec 26 | sent to the integrator, being tested, not merged | `04dc75af5` | units and browser tests pass |
-| Release 2: tuned sets and stat points | sent to the integrator, not merged | `3e0941d6c` | units and browser tests pass |
+| Release: Play, "How to play this team", "Why this lead" with learned points, tournament lists to Dec 26, tuned sets and stat points | sent to the integrator, not merged | `5221aa053` | timed tests pass on it (below); units and browser tests passed on the two commits it contains |
+
+`5221aa053` is `04dc75af5` (Play and the rest) + `3e0941d6c` (tuned sets and stat points) + `origin/main` + a fix to `test/play.cjs` only. The integrator's machine is too
+busy for the timed tests, so they were run here one at a time and all pass: `test/think.cjs`, `test/watch.cjs`, `test/play.cjs` (local and `--site`), `test/play-engines.ts`.
+`test/play.cjs` had failed once by chance: it counted forced replacements only after the first turns; it now counts from the first.
 
 **Play.** 24 bots, Gen 4 Pokémon trainers (`src/play/cast/people.ts`), rated from 4,219 games: 654 to 1808, ±62 to 89 ([BENCHMARKS.md](BENCHMARKS.md#play-how-strong-the-bots-are),
 `src/data/play/ratings.json`). 29 engine versions in `web/engines` (29.7 MB): Dragonite 1.0 to 1.9, Tyranitar 1.0 to 1.11, Salamence 1.0 to 1.4, Metagross 0.1 and 0.2.
@@ -24,7 +27,7 @@ Trainer and Pokémon sprites are loaded by address (Showdown, PokeAPI Platinum; 
 7 min, `scripts/tune-spreads.ts --since`); lists: 61 events, 6,133 teams up to December 26.
 
 ## Running now
-- **Waiting for the deploy, then the live checks:** `bash scratch/live4.sh` from `app/`, this machine (process seen running). It waits until the live `play.js`, `guide.js`,
+- **Waiting for the deploy, then the live checks:** `bash scratch/live4.sh` from `app/`, this machine (process seen running; stopped once at its time limit and restarted, so check it is still there). It waits until the live `play.js`, `guide.js`,
   `play.css` and `engines/index.json` equal those in `site/`, then runs `test/play.cjs`, `points.cjs` and `guide.cjs` against the live site. Git-ignored.
   If cut off: once the integrator has merged, run the three tests against the live URL (see `live3.sh` under "Only on this machine" for how).
   Rule: all three must pass; a failure is a fault to fix.
@@ -32,7 +35,7 @@ Trainer and Pokémon sprites are loaded by address (Showdown, PokeAPI Platinum; 
 Both helper agents are finished; no rating games or engine builds are running.
 
 ## Next steps
-1. Waits on the integrator: merge of `3e0941d6c` (which contains `04dc75af5`) to `main`.
+1. Waits on the integrator: merge of `5221aa053` to `main`.
 2. After the deploy: read the live checks.
 3. Send the owner a final summary. Nothing else is planned; [ROADMAP.md](ROADMAP.md) items wait until the owner asks.
 
