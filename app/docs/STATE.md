@@ -55,7 +55,7 @@ work with the other sessions; no pull requests unless asked.
 - **Fair Play.** The app has a tab (`src/engine/fairplay.ts`, `web/fair.js`). A separate session made a product for tournament and Showdown operators in
   `fairplay/` (branch `claude/fair-play-product`, idle): its README has a demo and setup for tournaments, Showdown servers and other apps, measured on Champions
   Reg M-C/M-D open sheets only. Its last change under `fairplay/` is `0783480e5` (2026-12-25).
-- **Desktop.** `desktop/` is not this session's. A separate desktop session built it: branch `claude/project-thread-ugu6l3`, see `desktop/HANDOFF.md`.
+- **Desktop.** `desktop/` is another project: branch `claude/project-thread-iufmd8`, state file `desktop/docs/STATE.md`.
   What it relies on in the app: [DESIGN.md](DESIGN.md#what-the-desktop-app-relies-on).
 
 ## Only on this machine
