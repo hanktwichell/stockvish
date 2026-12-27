@@ -366,3 +366,10 @@ test('closed sheets: a hidden rock or Light Clay adds its 3 turns where a guess 
   }
   assert.ok(seen.maybe > 20 && seen.long > 20 && seen.short > 20, JSON.stringify(seen));
 });
+
+test('a player who leaves the room keeps their name', () => {
+  const {Tracker} = require('../tracker');
+  const t = new Tracker({perspective: null});
+  for (const l of ['|player|p1|Ann|1|', '|player|p2|Bob|2|', '|player|p1|', '|player|p2||']) t.feed(l);
+  assert.deepStrictEqual([t.sides.p1.name, t.sides.p2.name], ['Ann', 'Bob']);
+});

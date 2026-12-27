@@ -466,8 +466,9 @@ var module = {exports: {}};
           if (h) h.call(this, args, kw, line);
         }
         // --- handlers ---------------------------------------------------------------------------------------------
+        // (a player who leaves the room is told of again with an empty name: the name stays)
         on_player(args) {
-          if (args[0] && args[1] !== void 0) this.sides[args[0]].name = args[1];
+          if (args[0] && args[1]) this.sides[args[0]].name = args[1];
         }
         on_gametype(args) {
           this.gameType = args[0];
