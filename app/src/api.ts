@@ -13,6 +13,7 @@ import { turnOptions, playTurn } from './engine/play.ts';
 import { analysePreview, matchupTable, tableForUi } from './engine/preview.ts';
 import { quickPreview } from './engine/quick-preview.ts';
 import { leadCoach } from './engine/lead-coach.ts';
+import { guideFor } from './engine/guide.ts';
 import { boardReport } from './engine/report.ts';
 import { battleLines, loadReplaySource, logOf, MATCH_LINK, parseReplay } from './data/replay.ts';
 import { findMatch, firstGame, gameHead, NOT_PUBLIC, splitSources } from './data/match.ts';
@@ -321,6 +322,10 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
   if (method === 'POST' && p === '/api/lead-coach') {
     // Why the preview recommends body.pick ({lead, back}), or what any other pick does: the same body as /api/quick-preview.
     return send(200, await leadCoach(await factoryFor(body.format), body.myTeam, body.oppTeam, body.sheets === 'closed', body.pick, body.policy, { scale: COACH_SCALE[body.quality], seen: body.seen }));
+  }
+  if (method === 'POST' && p === '/api/team-guide') {
+    // How to play body.team, and whom to test its leads against. body.matchups: what those tests have found so far.
+    return send(200, await guideFor(getFormat(body.format).id, await factoryFor(body.format), body.team, Array.isArray(body.matchups) ? body.matchups : []));
   }
   if (method === 'POST' && p === '/api/jobs/move') {
         const board: Board = body.board;

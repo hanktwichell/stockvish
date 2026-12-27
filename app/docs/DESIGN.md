@@ -240,8 +240,9 @@ The Play tab (`src/play/`, `web/play.js`). `src/play/types.ts` holds what its pa
 `web/coach.js`: one thing to do next, and one place to start reviewing, training and preparing.
 
 - **Opening book.** The first eight different teams of the [meta forecast's](META.md) field: real lists that together look like what the next major should bring, and any number of the first ones is a fair sample. A past regulation has its majors' top cuts there. Without either, recent top cuts with full lists, by players over place: second of 200 comes before first of 70. For each: Dragonite's model of what people would bring, the quick preview's pick, and "why this lead" at Fast. Hardest first. It is kept until the team or regulation changes.
+- **How to play this team** (`web/guide.js`, `src/engine/guide.ts`). The Teams project writes the text; its writer and the 16 common teams are copied into `src/data/guide/`, so the desktop app has them too. The words come at once, the leads when you ask, because they take quick games against each team. Who "usually leads" or is "a specialist" is said only after six teams: two say nothing about that. Damage counts only the two Pokémon that meet, with the weather and terrain they bring themselves.
 - **Habits** need 5 cases over 3 games, and accuracy is compared only between two spans of 10 games. Less than that is mostly luck.
-- **Private.** `vgc.coachLog` and `vgc.book` stay in the browser.
+- **Private.** `vgc.coachLog`, `vgc.book` and `vgc.guide` stay in the browser.
 
 ## Static web build (`/app/`)
 

@@ -69,6 +69,7 @@ This is a living plan. Move items between sections as they land or get repriorit
 - **Reviews use your own team** when you've pasted it, so they no longer recommend moves you don't run.
 
 - **Play:** whole battles against bots with a character of their own and against the versions of our engines, on one difficulty scale ([DESIGN.md](DESIGN.md#playing-against-the-bots)).
+- **How to play this team:** the plan, each Pokémon's job and your lead against the common teams, for any team ([DESIGN.md](DESIGN.md#the-coach-tab)).
 - **Why this lead** uses what a best-of-three has shown of their stat points.
 - **The meta forecast:** what people will bring to the next major, what does well against it, and every Champions major so far. Blind-tested on 16 majors: 88.6% of team slots right ([META.md](META.md)). The Team Finder tests against the forecast field, 94 real teams.
 - **Fair play:** a tab that compares a player's choices with what strong people and engines do in the same positions, and says how unusual they are. With it, how accurate the best tournament players are, and what a match gives away about stat points ([DESIGN.md](DESIGN.md#fair-play), [BENCHMARKS.md](BENCHMARKS.md#fair-play)).
@@ -101,7 +102,6 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Ratings against people: the bots are measured against each other and our engines only.
    - A rating of your own from your results.
 
-0. **How to play this team.** A guide for any saved or pasted team: what to lead and bring against the common tournament teams, and where each Pokémon belongs. The Teams project writes the text (`teambuilder/src/guide.mjs`), the app plays the matchups.
 
 0. **The coach, next steps.**
    - The guided review of a watched match on real recordings: so far it is tested on drawn screens.

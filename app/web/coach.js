@@ -75,6 +75,15 @@ const Coach = (() => {
   const fieldNote = f => (f?.forecast ? `Real teams from recent online events that together look like the field forecast for ${f.forecast}` : f?.teams?.length ? "Teams from this regulation's majors" : 'Recent top-cut teams whose full lists were published');
   const bookKey = () => `${S.format}|${S.my.team.map(t => `${t.species}@${t.item}:${[...t.moves].sort()}`).sort().join('|')}`;
 
+  /** Your best lead against one team, and why (/api/lead-coach): null when the quick games can't play one of the two. */
+  async function opening(format, mine, paste) {
+    const opp = (await api('/api/parse-team', { format, paste })).team, ask = { format, sheets: 'open', myTeam: mine, oppTeam: opp };
+    const p = (await api('/api/engine-preview', ask)), th = p.theirs;
+    const policy = (await askRust({ op: 'policy', who: 'self', id: Date.now(), log: th.log, request: th.request, sheets: 'open', teams: [th.teams[0], p.teams[0]], top: 90 }, 1).catch(() => null))?.policy;
+    const quick = policy?.length ? await api('/api/quick-preview', { ...ask, policy, seen: [] }) : null;
+    return quick && await api('/api/lead-coach', { ...ask, policy, seen: [], pick: quick.picks[0], quality: 'fast' });
+  }
+
   let making = false;
   async function makeBook() {
     const box = $('#coach-book-out'), btn = $('#coach-book');
@@ -89,11 +98,7 @@ const Coach = (() => {
       for (const [i, t] of teams.entries()) {
         if (key !== bookKey()) throw new Error('Your team or regulation changed, so the book was stopped.');
         showBook({ key, rows }, `Playing team ${i + 1} of ${teams.length}…`);
-        const opp = (await api('/api/parse-team', { format, paste: t.paste })).team, ask = { format, sheets: 'open', myTeam: mine, oppTeam: opp };
-        const p = (await api('/api/engine-preview', ask)), th = p.theirs;
-        const policy = (await askRust({ op: 'policy', who: 'self', id: Date.now(), log: th.log, request: th.request, sheets: 'open', teams: [th.teams[0], p.teams[0]], top: 90 }, 1).catch(() => null))?.policy;
-        const quick = policy?.length ? await api('/api/quick-preview', { ...ask, policy, seen: [] }) : null;
-        const why = quick && await api('/api/lead-coach', { ...ask, policy, seen: [], pick: quick.picks[0], quality: 'fast' });
+        const why = await opening(format, mine, t.paste);
         if (why) rows.push({ ...t, lead: why.pick.lead, back: why.pick.back, win: why.pick.win, margin: why.pick.margin, first: why.leads[0], weak: why.leads[why.weak], several: why.leads.length > 1 });
       }
       if (!rows.length) throw new Error("The quick games can't play your team, so there is no book for it.");
@@ -158,5 +163,5 @@ const Coach = (() => {
     $('#coach-watch').addEventListener('click', () => { showTab('watch'); $('#watch-link').focus(); });
     render();
   }
-  return { init, render, log, habits, trend, field };
+  return { init, render, log, habits, trend, field, opening };
 })();

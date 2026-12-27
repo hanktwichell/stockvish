@@ -128,6 +128,7 @@ async function init() {
   });
   Watch.init();
   Coach.init();
+  Guide.init();
   Play.init();
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
   $('#my-saved').addEventListener('change', loadSavedTeam);
@@ -206,7 +207,7 @@ function showTab(name) {
   $('#think-field').classList.toggle('hidden', name !== 'battle');
   if (name === 'meta') Meta.show();
   if (name === 'fair') Fair.show();
-  if (name === 'coach') Coach.render();
+  if (name === 'coach') { Guide.stale(); Coach.render(); }
   if (name === 'play') Play.show();
 }
 

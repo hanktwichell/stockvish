@@ -109,6 +109,7 @@ One thing to do next, and one place to start:
 
 - **Review a game:** paste a replay, pick your side and choose **Guided review**. You play your costliest turns again before you see what was better. For a game on video, open it in **Watch** and choose **Guided review** there. For a best-of-three, **Guided review of all 3 games** picks the turns that cost you the most in the whole match.
 - **Train:** your own puzzles from those reviews, the daily puzzle, or a turn from a top-rated game.
+- **How to play my team** (also next to your team in the Battle Assistant): the plan, each Pokémon's job, what it knocks out and what knocks it out, who moves first, and your lead against the 16 common teams, found one at a time. You can stop and go on later, and print it.
 - **Prepare:** **Make my opening book** finds your lead against eight teams, hardest first, with the lead of theirs to watch for. The teams are real ones that together look like what the next major should bring ([how](docs/META.md)); a regulation without a forecast has teams from its majors or recent top cuts. It takes about a minute.
 - **Your progress:** reviewed games, and habits once a slip has come up five times over three games. It stays in this browser.
 
@@ -264,6 +265,7 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 | Play | `src/play/`, `web/play.js` | Battles against the bots. `game.ts` and `view.ts`: the battle and what you may see of it; `brain.ts`, `think.ts`, `style.ts`: what a bot does; `cast.ts`: who they are. `npx tsx scripts/rate-bots.ts` measures them. |
 | Engine versions | `scripts/build-versions.ts`, `engines-src/`, `web/engines/`, `web/play-engines.js` | Every version of our engines that can be built for the browser, each from its own commit with its own networks. Needs Rust. |
 | Why this lead | `src/engine/lead-coach.ts` | Explains a bring and lead: quick games against each of their likely leads, then the same games without one part of the lead at a time. |
+| How to play a team | `src/engine/guide.ts`, `web/guide.js` | The Teams project's guide writer (copied to `src/data/guide/` by `npm run guide`, which `build:web` runs first) with this app's sets and damage. |
 | Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then starts from tournament and usage-built teams and improves the best by changing one member at a time. Simulated games against the metagame and the Pokémon's tournament records decide every step. |
 | Fast games | `games/`, `src/engine/fast-games.ts` | The finder's and team preview's games in Champions regulations: [Tyranitar](../tyranitar)'s battles and quick pilots, built to `web/games.wasm` (`node scripts/build-games.mjs` after changing either; needs Rust with the `wasm32-unknown-unknown` target). |
 | Salamence | `salamence/`, `src/engine/salamence-worker.ts` | Stockvish Salamence's best move in the Engine's worker, built to `web/salamence.wasm` (`npm run build:salamence` after changing `../salamence`) |

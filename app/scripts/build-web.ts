@@ -21,6 +21,7 @@ import { fileURLToPath } from 'node:url';
 import { listVgcFormats } from '../src/data/formats.ts';
 import { loadUsage } from '../src/data/usage.ts';
 import { loadCurated } from '../src/data/curated.ts';
+import { syncGuide } from './sync-guide.ts';
 import { Dex } from '../src/ps.ts';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -154,6 +155,7 @@ function keepLastChunks() {
 
 async function main() {
   const t0 = Date.now();
+  syncGuide();
   rmSync(OUT, { recursive: true, force: true });
   mkdirSync(OUT, { recursive: true });
 
