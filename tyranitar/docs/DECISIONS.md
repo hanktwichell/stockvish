@@ -101,3 +101,13 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-27: open sheets against engines is a theme for v1.13 (session)
 - Why: the likely Salamence loss is in open sheets, and Versus found v1.10 behind Metagross v0.2 with open sheets (45.7% ± 2.1) but ahead hidden
   (57.0% ± 2.2).
+
+## 2026-12-27: v1.13 starts, with this plan (owner authorised the version; plan by the session)
+- Authorisation: send it to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that (as in the chain entry above).
+- Plan: (1) finish the cause test and repair the open-sheet Salamence loss if a cause shows; (2) refit all four ladder networks on the newest
+  games; (3) individual opponents' habits in memory; (4) the likeliest pick at preview on best of three; (5) open sheets against engines.
+- Why: ladder networks go stale in days; Metagross beat v1.10 with open sheets. Reason not given for (3) and (4).
+- Pass rules: as before, unless others are announced before the first result.
+
+## 2026-12-27: make the load-sensitive test robust without weakening it (session)
+- Why: `a_long_game` (300 ms of clock time) failed twice for the Integrator at lowest priority on a crowded machine and passed at normal priority.

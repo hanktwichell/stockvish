@@ -1,48 +1,32 @@
 # Tyranitar: state
 
-Updated: 2026-12-27 14:21 UTC
+Updated: 2026-12-27 14:32 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
-changing metagame, and to be stronger than Dragonite. v1.12.0 passed its rule, is pushed (`fb5280ef8`) and was sent to the Integrator, but is
-**not yet merged or on the ladders** (14:12 UTC): v1.11.0 is what runs there; the Integrator is testing v1.12. Now: finding the cause of a likely small
-loss against Salamence. Next: v1.13, once v1.12 is on both ladders.
+changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC, and v1.13 has started.
+Now: finishing the cause test for a likely small open-sheet loss against Salamence. Next: read it, then the rest of the v1.13 plan below.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
-| v1.12.0 | passed, pushed, sent to the Integrator; not merged, not on a ladder | `fb5280ef8` | below | see [PLAYER.md](PLAYER.md), v1.12: gain on real ladder turns; 422-378 against v1.11 (not behind; lead within the error); Salamence -3.6 ± 4.1 (-2.9 ± 2.8 with a recheck), Dragonite +0.6 ± 4.0 |
-| v1.11.0 | in play, normal and best-of-three ladders, since 2026-12-27 05:10 UTC | `61d36946a` | below | 888-712 (55.5% ± 2.4) against v1.10, 2 s a move, 1,600 games, open and hidden sheets; ladder setup on our 15 teams 425-375; even with v1.10 on real ladder turns ([PLAYER.md](PLAYER.md)) |
+| v1.12.0 | in play, normal and best-of-three ladders, since 2026-12-27 14:30 UTC | `fb5280ef8`, merged to `main` as `c4cf797ed` | below | see [PLAYER.md](PLAYER.md), v1.12: gain on real ladder turns; 422-378 against v1.11 (not behind; lead within the error); Salamence -3.6 ± 4.1 (-2.9 ± 2.8 with a recheck), Dragonite +0.6 ± 4.0 |
+| v1.11.0 | replaced by v1.12; still the baseline in the matches below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
+| v1.13 | started; nothing built to hand over yet | none | | |
 | v1.10.0 | replaced by v1.11 | `c1970a17d` | | 849-751 against v1.9 |
 
-v1.11 settings (`FILE` is the memory file, `.../` the build folder):
-- Normal ladder: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.65/0.05/0.2/0.95 TYR_TURN=0.95`
-- Best of three (open sheets): `eng:2000:ots:pv=7500:ad:mem=FILE:mw=0.9/4/0.35:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.3/0.05/0.5/0.95 TYR_TURN=0.95`
-- Matches against other engines: `TYR_TURN` unset (predictions off in turns).
+v1.12 ladder settings (`FILE` is the memory file, `.../` the build folder):
+- Normal ladder: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95`
+- Best of three (open sheets): `eng:2000:ots:pv=7500:ad:mem=FILE:mw=0.9/4/0.35:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95 TYR_LADDER=open`
+- Teams (Integrator): normal ladder Team A-Volcarona first, then Team S; best of three Team S. v1.11's last round ended about 80-65 with Team A-Volcarona (Integrator's figure, approximate).
 
-v1.11 network files, `tyranitar/data/`, sha256:
+Network files in `tyranitar/data/` as of v1.12, sha256 (`dragonite`, `people`, `salamence` nets and their picks are unchanged since v1.11):
 
 ```
 0c12c9cc8949a9729c4b113e708477b2f8b97d5337c089dbc9e09a75b0a28977  judge.net
 1bf971739ac837dbf3ec5221ee32a1dcf20b4c7c1d0c9b00845f20605ebab9dc  brief.net
 a3f7e6e1ea5417d8709e3aa163ea21c4c5ad545842915b7af8339018fa0ffa23  value.net
-4a5900a4f4e967c730a6a58666a6fd03ab9457d5d7e4e6ffd9f8e785c9ad1be3  ladder.net
-a748e8d21358989d00d82bf3d99f38658f51f4ff381eded785669427ba8017e2  dragonite.net
-012788e09ef4e3a312a7e2f66db90ded7f3705b87fd006fd563e415cf59a50e9  people.net
-2904416cce3a0b93c0e9b8d08943d7bd3d8d77a90b441857932562930354a901  salamence.net
-ac01760c02917e8a954c3209e1678c4ab36778a61f2e65f60558c9122eed8d20  ladder.picks
-c37277cddca5f1df83782ab991f0d535a0030386e6bc72b3646fd8f235f057e4  dragonite.picks
-65218cc92ad03804cb3b7591dbf5895cae02e5b773dfca25b390c912d6876c62  people.picks
-```
-
-v1.12 settings, as handed over (v1.11's specs):
-- Normal ladder: env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95`
-- Best of three: env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95 TYR_LADDER=open` (`TYR_LADDER=open` on best of three only)
-
-v1.12 networks in `tyranitar/data/`, sha256 (`judge`, `brief`, `value` as above):
-
-```
 01dfa0f797fae133dfd3f50f467a6efc46e88e884e77f08fed96deeed0d617dc  ladder.net
 0a69077210905a48336b20280898951bdf0a8bfb0f538dc664f1e84b22d61e96  ladder.picks
 b02574c922f605fbf77e59349ac2642d04a4d8875e06c755376f2c4b1f644771  open.net
@@ -74,14 +58,19 @@ the recheck. Reading: a small loss is likely, in open sheets; **not proven by th
 **Match settings** (Versus's, for v1.10 and v1.11): `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` unset. Versus was asked to use exactly the same for v1.12,
 with `TYR_LADDER` unset, not the ladder's new trust: with `TYR_TURN` unset the trust acts only at preview.
 
-## Next steps
-1. **Waits on the Integrator:** merge v1.12 and put it on both ladders (commit and settings sent; the Salamence lean was disclosed; Versus was told).
-   At 12:40 UTC it was testing and expected to switch both ladders in roughly two hours.
-2. Read the cause test.
-3. Then v1.13 (owner's authorisation): open sheets against engines is a theme; refit the four ladder networks on the newest games, habits of individual opponents in memory, and the ideas below.
-4. v1.14 after that, the same way. Nothing after v1.14 is authorised.
+## Next steps: v1.13
+The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that. Same pass rules
+as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-Ideas for later: habits per opponent kept in memory; predictors for new match opponents; one shared memory of all our engines' games; why we use
+1. Finish the cause test (compare `G1` and `G2` with `F1`/`P2` and `E1`/`D1` on the same games) and repair the open-sheet loss against Salamence if a cause shows.
+2. Refit all four ladder networks on the newest games: they go stale in days.
+3. Individual opponents' habits in memory.
+4. The likeliest pick at preview on best of three.
+5. Open sheets against engines (Metagross beat v1.10 there).
+
+Also in v1.13: make `a_long_game` in `tyranitar/tests/player.rs` robust **without weakening what it checks**.
+
+Ideas for later: predictors for new match opponents; one shared memory of all our engines' games; why we use
 Protect less than Salamence. What v1.12 changed and how it was measured: [PLAYER.md](PLAYER.md), "v1.12"; its networks learned from the games
 those measures used, so scores on them no longer count.
 
@@ -89,7 +78,7 @@ those measures used, so scores on them no longer count.
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
 - v1.12 is probably a little weaker than v1.11 against Salamence with open sheets (see Running now).
 - The v1.12 gains on ladder turns are replayed turns, not games.
-- v1.11, still on the ladders, dawdles in won games (v1.12's `press` much reduces it).
+- `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority.
 - "errors" counted in some runs are refused Protects under a hidden Imprison: harmless.
 - Stale predictors lose value within days; the old `ladder.picks` (7,439 older games) had.
 
@@ -119,12 +108,12 @@ cargo test --release --manifest-path tyranitar/Cargo.toml
 A ladder-setup match between two builds, from `engine/` (A = new, B = baseline, each `path=` a script that exports `TYR_TURN=0.95` and runs its build):
 
 ```bash
-SHOWDOWN_DIR=... TYR_TRUST=0.65/0.05/0.2/0.95 node harness/battle.js \
+SHOWDOWN_DIR=... TYR_TRUST=0.9/0.02/0.05/0.95 node harness/battle.js \
   --p1 'eng:2000:cts:pv=7500:ad:mw=0.9/4:own:op:tp:mem=A.mem:path=A.sh' --p2 'eng:2000:cts:pv=7500:ad:mw=0.9/4:own:op:tp:mem=B.mem:path=B.sh' \
   --teams ../versus/results/teams.txt --games 50 --seed 98501 --jobs 1 --json --logs LOGS > out.json
 ```
 
-For open sheets use `ots`, `mw=0.9/4/0.35`, the best-of-three `TYR_TRUST`, and seeds 98001 up. `ownall.sh` runs 8 such chunks of 50 for each, 4 at once.
+For open sheets use `ots`, `mw=0.9/4/0.35`, `TYR_LADDER=open` (v1.12 on), and seeds 98001 up. `ownall.sh` runs 8 such chunks of 50 for each, 4 at once.
 
 ## What to read
 - [PLAYER.md](PLAYER.md): every version of the player, with evidence and what was tried and left out.
