@@ -46,7 +46,7 @@ Same six teams, pairs, build (e635cc4bd) and network (n122) in both arms, both c
 Fewer than 600 games an arm. Both opponents together, weighted by precision (496 pairs, worked out after seeing both): **+4.2 [+0.4, +8.1]**.
 
 ## Not done
-The four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets; a check for no harm against
-opponents that never return. To resume: `versus/setup.sh` as in `match/mg.sh`'s head, a file with the first six teams of `teams/dev.txt`,
+The four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets. (Players never met: no harm seen, 51.2% [48.5, 53.8], `analysis/ladderbot/README.md`.)
+To resume: `versus/setup.sh` as in `match/mg.sh`'s head, a file with the first six teams of `teams/dev.txt`,
 then `run_full.sh d18` (edit its paths; rerun until both arms hold 300 pairs) and `run_part.sh TAG HARNESS_SPEC ENGINE_KEYS` for one
 fast arm, e.g. `run_part.sh past "mem=MEM:" ":past=1"`.
