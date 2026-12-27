@@ -19,7 +19,8 @@ The newest state of a project is on **its branch**. `main` gets it when the inte
 | Ditto | `ditto/` | `claude/beautiful-ride-kkdkpy` | `ditto/docs/STATE.md` |
 | Versus | `versus/` | `claude/optimistic-fermi-8y2jab` | `versus/docs/STATE.md` |
 | Teams | `teambuilder/` | `claude/bold-rubin-02so0h` | `teambuilder/docs/STATE.md` |
-| App | `app/`, `desktop/` | `claude/nice-fermi-jbh448` | `app/docs/STATE.md` |
+| App | `app/` | `claude/nice-fermi-jbh448` | `app/docs/STATE.md` |
+| Desktop app | `desktop/` | `claude/project-thread-iufmd8` | `desktop/docs/STATE.md` |
 | Fair Play | `fairplay/` | `claude/fair-play-product` | `fairplay/docs/STATE.md` |
 | Integrator | `ladder/`, `scripts/`, `docs/` | `main` | `ladder/docs/STATE.md` |
 
