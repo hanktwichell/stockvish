@@ -42,7 +42,9 @@ function checkLeaks(r: PlayRecord, v: PlayView) {
   assert.ok(v.bot.mons.length <= seen.size + 1, 'only those that came out');
   for (const [i, l] of (battle.log as string[]).entries()) if (l === '|split|p2' && battle.log[i + 1] !== battle.log[i + 2]) assert.ok(!seenLines(battle, 0).some(x => x.at === i + 1), 'the bot’s own line');
   const under = foe.active.map((p: any) => p?.illusion && !p.fainted && v.bot.mons.some(m => m.slot === p.position) ? p : null);
-  for (const p of under) if (p && !seen.has(p.name)) assert.ok(!JSON.stringify([v.bot, v.events, v.options]).includes(p.species.baseSpecies), 'an Illusion’s real name');
+  // Your own of the same kind may be named.
+  const yours = (p: any) => r.teams[0].some(s => factory.dex.species.get(s.species).baseSpecies === p.species.baseSpecies);
+  for (const p of under) if (p && !seen.has(p.name) && !yours(p)) assert.ok(!JSON.stringify([v.bot, v.events, v.options]).includes(p.species.baseSpecies), 'an Illusion’s real name');
   for (const m of v.bot.mons) {
     assert.ok(m.now === undefined && m.max === undefined && m.hp <= 100, 'the bot’s HP in percent only');
     if (sheet) continue;
