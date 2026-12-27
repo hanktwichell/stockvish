@@ -39,6 +39,21 @@ for (const closed of [false, true]) {
 const inc = (await leadCoach(factory, mine, theirs, false, { lead: ['Rillaboom', 'Incineroar'], back: ['Garchomp', 'Gholdengo'] }, policy))!;
 assert.ok(inc.reasons.some(x => x.what === 'Fake Out' && x.instead !== 'Fake Out'), JSON.stringify(inc.reasons));
 assert.ok(inc.reasons.some(x => x.what === 'Intimidate'), 'and Intimidate');
+// What a best-of-three has given away of their stat points (with a pick that has room to do better: the best one wins nearly always): all the likely spreads play, and it says what they change.
+const evs = (o: object) => ({ hp: 0, atk: 0, def: 0, spa: 0, spd: 0, spe: 0, ...o }), frail = [{ w: 0.6, evs: evs({ atk: 1 }) }, { w: 0.4, evs: evs({ spa: 1 }) }];
+const room = { lead: ['Incineroar', 'Gholdengo'], back: ['Garchomp', 'Charizard'] };
+const plain = (await leadCoach(factory, mine, theirs, false, room, policy))!;
+assert.equal(plain.points, null, 'nothing learned, nothing said');
+const soft = (await leadCoach(factory, mine, theirs.map(s => ({ ...s, evs: frail[0].evs, spreads: frail })), false, room, policy))!;
+assert.equal(soft.points!.who.length, 6);
+assert.ok(soft.points!.clear && soft.points!.gain > 0 && soft.pick.win > plain.pick.win, `a team without its points is easier: ${JSON.stringify(soft.points)}, ${plain.pick.win} to ${soft.pick.win}`);
+// The other spreads count, not just the one in the middle.
+const mid = theirs.map((s, i) => (i ? s : { ...s, spreads: [{ w: 1, evs: s.evs }] })), split = theirs.map(s => ({ ...s, spreads: [{ w: 0.5, evs: s.evs }, { w: 0.5, evs: frail[0].evs }] }));
+assert.deepEqual({ ...(await leadCoach(factory, mine, mid, false, room, policy))!, ms: 0 }, { ...plain, ms: 0 }, 'one spread, the usual one: as without');
+const both = (await leadCoach(factory, mine, split, false, room, policy))!;
+assert.ok(both.pick.win > plain.pick.win && both.pick.win < soft.pick.win, `between the two: ${plain.pick.win}, ${both.pick.win}, ${soft.pick.win}`);
+assert.deepEqual(both.leads[0].theirHit, plain.leads[0].theirHit, 'the damage goes by the spread in the middle');
+console.log(`Learned points: ${plain.pick.win}% with the usual, ${both.pick.win}% when half of them may lack them, ${soft.pick.win}% (${soft.points!.gain} ±${soft.points!.margin}) when all do`);
 assert.equal(await leadCoach(factory, mine.slice(0, 5), theirs, false, pick, policy), null, 'five Pokémon: not for these games');
 assert.equal(await leadCoach(factory, mine, theirs, false, { lead: ['Pikachu', 'Rillaboom'], back: pick.back }, policy), null, "a pick that isn't on the team");
 getPool().close();

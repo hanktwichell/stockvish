@@ -95,7 +95,6 @@ This is a living plan. Move items between sections as they land or get repriorit
    - Battle logs of large online tournaments, if enough players' replays are public.
 
 0. **The coach, next steps.**
-   - Use what a best-of-three has shown of their stat points in **Why this lead** too.
    - The guided review of a watched match on real recordings: so far it is tested on drawn screens.
 
 0. **Watching a match, next steps.**

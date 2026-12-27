@@ -192,6 +192,7 @@ The first part of the coach (`src/engine/lead-coach.ts`, `POST /api/lead-coach`)
 - **"Clearly better" is a paired test.** Both plans play the same dice, and the difference must be 2.6 standard errors from zero, because many are compared. Close plans aren't listed.
 - **A cause has to be tested.** Fake Out, Tailwind, Intimidate and the like are swapped for the likeliest other move or ability and the same games are replayed. Only a clear loss is called a reason. A Mega's ability isn't tried, as it changes when it evolves.
 - **Win chances are scaled** with `realChance()`. A part's worth is the difference between two scaled win chances, not a slope: the scale bends too much for that.
+- **Learned stat points.** In a best-of-three the games are played against the same eight teams as the preview's, which share out the likely spreads by weight. The recommended pick also plays the same dice against the usual points, so the page can say what the match has changed for it, or that it changed nothing clear. The damage column goes by the middle spread, as everywhere else.
 - **Limits.** The players in these games look one turn ahead. The scale was fitted to whole picks, not to moves taken away, so read a reason's size as a guide.
 
 ## Guided review
