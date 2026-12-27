@@ -2,11 +2,11 @@
 choice; 95% intervals from redrawing pairs. "Corrected" takes off what the extra time alone would buy, at the exchange rate of "a third fewer steps" of the same redraw. Rule (LOG.md, Dec 27): the run counts if b64 is clearly below zero and
 neither empty switch is clear of it at 99% in either half; a switch goes on if its corrected gain has its lower end above zero in one half, is above zero in both, and is +0.4 or more on average. Nothing of a first run is quoted.
 many.py --sim N: made-up runs of the real size, nothing planted, then +1 on one switch: how often a false one and the true one go on."""
-import sys, numpy as np
+import os, sys, numpy as np
 N = ['our list 16 for 24', 'their list 10 for 16', 'inner lists 4', 'inner lists 8', 'looks around half as much', 'looks around half as much again', 'new throws half as fast', 'new throws twice as fast', 'two throws of every cell first', 'at most 3 turns deep', 'cheap extra throws', 'a quarter: they play first guesses',
      'a quarter: like ladder players', 'share weighed with first guess', 'best win chance, half the top share', 'Protect favoured', 'Protect held back', 'switches favoured', 'switches held back', 'Mega Evolution now favoured', 'both at one target favoured', 'answers their likeliest replies', 'two half searches',
      'DRAWS: likeliest is a Protect', 'DRAWS: turn 1', 'DRAWS: likeliest under half', 'DRAWS: second has four fifths', 'CONTROL b64 for c64', 'CONTROL nothing', 'CONTROL a third fewer steps', 'CONTROL nothing, again', 'root solved three times as long']
-E = [(2, 3), (4, 5), (6, 7), (15, 16), (17, 18)]; C = {27, 28, 29, 30}; DR = {23, 24, 25, 26}; rng = np.random.default_rng(1)
+E = [(2, 3), (4, 5), (6, 7), (15, 16), (17, 18)]; C = {27, 28, 29, 30}; DR = {23, 24, 25, 26}; rng = np.random.default_rng(os.getpid() if sys.argv[1] == '--sim' else 1)
 bits = lambda h: (np.array([int(x, 16) for x in h], dtype=np.int64)[:, None] >> np.arange(32) & 1).astype(float)
 def load(f):
     w = [l.split() for l in open(f) if l.endswith(' .\n')]; X = bits([x[1] for x in w]) - bits([x[2] for x in w]); y = np.array([float(x[3]) for x in w]) / 2 - .5; s = np.array([x[5:9] for x in w], float)
