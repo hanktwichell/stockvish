@@ -156,7 +156,7 @@
   ]
  },
  "engine": {
-  "player": "eng:2000:cts:pv=7200:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/shared/mem-shared.json:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=teams_md.json:path=salamence-v1.4/salamence-engine",
+  "player": "eng:2000:cts:pv=7200:ad:mem=shared/mem-shared.json:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=teams_md.json:path=salamence-v1.4/salamence-engine",
   "decisions": 13,
   "rejected": 0
  },

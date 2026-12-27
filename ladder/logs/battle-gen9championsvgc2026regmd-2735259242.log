@@ -1,0 +1,131 @@
+|t:|1798409420
+|gametype|doubles
+|player|p1|Opponent|169|1953
+|player|p2|StockvishTyranitar|265|1986
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798409428
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798409430
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Dragonite|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798409432
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|turn|2
+|
+|t:|1798409434
+|move|p1b: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|57/172
+|-damage|p2b: Basculegion|50/197
+|move|p1a: Sneasler|Dire Claw|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p2b: Basculegion|Last Respects|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798409435
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|3
+|
+|t:|1798409437
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Volcarona
+|-damage|p2a: Volcarona|104/192
+|-status|p2a: Volcarona|psn
+|-damage|p1a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|move|p2a: Volcarona|Quiver Dance|p2a: Volcarona
+|-boost|p2a: Volcarona|spa|1
+|-boost|p2a: Volcarona|spd|1
+|-boost|p2a: Volcarona|spe|1
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-damage|p2a: Volcarona|80/192 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798409439
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Volcarona|Struggle Bug|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|2
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1a: Sneasler|75/100
+|-damage|p1b: Farigiraf|65/100
+|-unboost|p1a: Sneasler|spa|1
+|-unboost|p1b: Farigiraf|spa|1
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-damage|p2a: Volcarona|56/192 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798409442
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|move|p1a: Sneasler|Close Combat|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|
+|-damage|p2a: Volcarona|32/192 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798409444
+|move|p2a: Volcarona|Protect||[still]
+|-fail|p2a: Volcarona
+|move|p1b: Farigiraf|Psychic|p2a: Volcarona
+|-damage|p2a: Volcarona|11/192 psn
+|move|p1a: Sneasler|Dire Claw|p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|-damage|p1a: Sneasler|58/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|faint|p2a: Volcarona
+|
+|win|Opponent

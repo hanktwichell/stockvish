@@ -1,0 +1,166 @@
+|t:|1798395775
+|gametype|doubles
+|player|p1|Opponent|169|1966
+|player|p2|StockvishMetagross|170|2053
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798395784
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798395786
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|55/189
+|-boost|p2b: Staraptor|spa|1
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798395787
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|2
+|
+|t:|1798395790
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Raichu|Fake Out|p1a: Whimsicott
+|-damage|p1a: Whimsicott|91/100
+|cant|p1a: Whimsicott|flinch
+|move|p2b: Staraptor|Brave Bird|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798395792
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1b: Staraptor|Close Combat|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798395793
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|4
+|
+|t:|1798395795
+|move|p1a: Whimsicott|Encore|p2a: Raichu
+|-start|p2a: Raichu|Encore
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|move|p1b: Staraptor|Close Combat|p2b: Ninetales
+|-damage|p2b: Ninetales|74/150
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Ninetales|Blizzard|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Staraptor|51/100
+|-status|p1b: Staraptor|frz
+|faint|p1a: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798395795
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798395797
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|-curestatus|p1b: Staraptor|frz|[msg]
+|move|p1b: Staraptor|Close Combat|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Ninetales
+|move|p1a: Regidrago|Draco Meteor|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-weather|none
+|upkeep
+|
+|t:|1798395798
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798395800
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|move|p1b: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Kingambit
+|move|p1a: Regidrago|Draco Meteor|p2a: Raichu|[miss]
+|-miss|p1a: Regidrago|p2a: Raichu
+|
+|-end|p2a: Raichu|Encore
+|upkeep
+|turn|7
+|
+|t:|1798395802
+|move|p2a: Raichu|Zap Cannon|p1b: Staraptor|[miss]
+|-miss|p2a: Raichu|p1b: Staraptor
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Regidrago|Draco Meteor|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Raichu
+|
+|win|Opponent

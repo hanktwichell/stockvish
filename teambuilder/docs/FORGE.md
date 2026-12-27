@@ -688,4 +688,6 @@ The new Team S's ladder rating does not rest on that bot alone: against it 55-44
 
 So the two newest teams stay on top with the hidden items corrected, and the Martyrs' lead over the new Team S is not settled. On tournament teams the two were level (76.7 and 77.5, both ± 2, `tour-field-3`). The tournament pick was not in this run.
 
+**The Martyrs + Staraptor + Regidrago finished theirs too (Dec 27): 130-120 (52%)**, Dragonite v1.9, cautious, like the new Team S's 159-91 (64%) below. The simulator had them level; the ladder does not.
+
 **The new Team S finished its ladder round (Dec 27): 159-91 on Dragonite v1.9, rating 2118 ± 27, the highest of any round.** The next best is Team S with Tyranitar's spreads, 2002 ± 30 on Tyranitar v1.9. Engine, team and shared memory all changed since the older rounds, so the gap is not the team's alone. The second half was weaker than the first (91-50, then 68-41, partly against lower-rated opponents). Plain performance rating, without the correction for the ladder's rise: 2258 ± 36 against the bot that played 99 of the games, 2108 ± 31 against everyone else (104-47). So the earlier statement that the rating is the same with and without that bot no longer holds: it is lower without it, and still the best we have. The Martyrs' round began just before 05:00 UTC on Dec 27 with the same engine, settings and memory.

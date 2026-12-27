@@ -401,3 +401,253 @@ The locked teams have now been played in five final matches, so v1.5 needs fresh
 Dragonite v1.7 without memory), two programs on one file while a third added 300 games: no trouble, all 18,788 games in the file afterwards, slowest move 2.2 s, preview 7.5 s, saving a game 0.4 s. For
 the best known (1,298 games) the engine got their leads from all our bots' games and as its own results only Salamence's with that team, 2 of about 300. The score, 10-14, says nothing: half were with a
 development team that the network itself gives about 30%.
+
+### Versus on v1.2 against the newest two (Dec 26, 10:51 UTC)
+Open sheets, sets of three, our 15 teams, 2,025 games each, no fallbacks: Dragonite v1.9 1,144-881, **56.5%** ± 2.1 (v1.8: 59.1), Tyranitar v1.10 1,137-888, **56.1%** ± 2.3 (v1.9: 58.7). First games of a set 59.1%, later ones 55.2%
+against Dragonite; 56.3 and 56.1 against Tyranitar.
+
+Closed sheets, 2,250 games each, no fallbacks (11:51 UTC): Dragonite v1.9 1,262-988, **56.1%** ± 2.3 (v1.8: 60.2), Tyranitar v1.10 1,242-1,008, **55.2%** ± 2.1 (v1.9: 57.3). Rounds 1-5 and 6-10:
+55.0 and 57.2, 54.9 and 55.5: it holds up as their memories fill. Elo 1920 ± 21, first. In sets against Dragonite it lost ground after the first game both times (v1.8 and v1.9): the memory's weights there are a
+candidate for v1.5.
+
+The next round is v1.4 against the same two, open (memory as v1.2's there, `mw=0.9/4/0.35:own:op`) and closed; v1.3 is skipped.
+
+**v1.4 on the ladder since 11:01:44 UTC, Dec 26** (integrator): merged as `2a58155f`, built from `a2f16218e`, on the shared memory with `by=salamence`. v1.2, v1.3 and v1.4 are shuffled with Team S snow until
+each has 250 games; games from 11:01:44 on compare them. At that moment the client changed to Dragonite v1.9's for all three. Team A Fake Out follows; best of three stays on v1.2.
+
+## Version 1.5 (from Dec 26)
+
+**Fresh teams** (`teams/final2.txt`): 147 sixes from seven tournaments of December 23 to 25 that are in no team file of ours, in neither of Salamence's earlier sets and were never met on the
+ladder (483 full teams, 157 with an unseen six, 10 refused by Showdown). `tools/heldout.py --into=final2`, teams renamed G. Locked like the first 79: for final matches only.
+
+**What to beat**: v1.4 (built from `a2f16218e`, its final match's settings, main's harness of 11:00 UTC) on those teams against the newest two, Dragonite v1.9 (`1d1c9eba4`) and Tyranitar v1.10 (`c1970a17d`, playing
+through v1.9's harness `a47ea9f04`, as Versus has it): 300 pairs each, 2 s / 8 s, seed `final2`. No decision hangs on it; v1.5 will play the same games.
+
+**Result (15:40 UTC, Dec 26)**, no trouble on either side; slowest move 2.34 s, preview 8.4 s (`match/results/v1.4/fresh/`):
+
+| Opponent | v1.4 | Score | Interval | By hundred pairs |
+|---|---|---|---|---|
+| Dragonite v1.9 | 362-238 | 60.3% | 56.6-64.0 | 61.0 / 56.5 / 63.5 |
+| Tyranitar v1.10 | 353-247 | 58.8% | 55.3-62.3 | 52.0 / 62.0 / 62.5 |
+| Together | 715-485 | **59.6%** | 57.0-62.1 | |
+
+So v1.4 keeps nearly all of its lead against the newest two on teams nobody has seen (62.0% on the first locked teams against v1.7 and v1.6), and is again short of 65%.
+
+**The ladder** (15:00 UTC): 8 Salamence games from 11:01 to 11:35, then none until 13:02, because each search was given up after 45 s and nobody near 2246 came in that time; the integrator raised it to 150 s. Six games in the two
+hours after. At that pace the round to 250 each takes days, so v1.5 doesn't wait for it.
+
+**Direction.** With closed sheets v1.2 scores as with open ones against the same two engines (56.1 and 55.2 against 56.5 and 56.1), so what is hidden no longer costs much there. What is left is judgement. Self-play stopped at round 9 after three
+rounds without a gain, but each had at most 90,000 games and a test of ±3.6 points. For v1.5: several times the games, with today's damage estimates, today's ladder teams and our own in the pool, more
+starts nobody would pick (the preview compares 8,100 of them and self-play showed mostly the good ones), and tests of ±1.5.
+
+**What v1.5 must do** (set at 20:07 UTC, before any of its matches): (a) beat v1.4 in the simulator on the development teams, the 95% interval clear of 50%; (b) win at least v1.4's 715 of the same 1,200 games on
+`final2` against the newest two (same seed, pairs and settings), without faults. Failing either, v1.4 stays on the ladder.
+
+**Round 10, first half** (300,000 games by r8, 15:47-17:42 UTC, about 45 a second): 3.09 million positions to train on, 0.16 million held out by game (0.96 million with policies). 12% of teams our own 22, 25% the 1,621 of ladder
+opponents, the rest the old pool; 30% of previews drawn blindly; r8's `td` targets worked out while playing. 8,000 steps of 2,048 at 1e-3.
+
+| Network | From | Held-out loss of the result, last part (full / value-only records) | Against r8, 48 steps a move, given leads |
+|---|---|---|---|
+| r8 | | 0.3701 / 0.3804 | |
+| `a64` (64 wide, two deep) | r8 | 0.3664 / 0.3763 (-0.004 ± 0.003) | **52.4% ± 1.2** (4,000 games) |
+| `a128` (128 wide, three deep) | c128 | 0.3551 / 0.3654 (-0.015 ± 0.005) | **53.4% ± 1.8** (2,000 games) |
+
+The first gain of the main network since round 8. At equal time (500 ms, one thread) `a128` against `a64`: 48.0% ± 2.2 (1,400 games): it judges better by four times as much as `a64` gained, and its double cost a position eats
+that. So `a64` plays on. Averaging r8 and c128 had been worth 0.004-0.006 of loss, less than training `a128` further.
+
+Next: 300,000 more games by `a64`; `pvnet=FILE`, another network for the team preview alone, where time is plentiful (all the arena numbers above start from given leads and say nothing of the preview).
+
+### Versus on v1.4 against the newest two (Dec 26, 20:07 UTC)
+No fallbacks. v1.2's row is the same matches with v1.2.
+
+| | Dragonite v1.9 | Tyranitar v1.10 |
+|---|---|---|
+| Closed, 2,250 games each | 1,412-838, **62.8%** ± 2.4 | 1,349-901, **60.0%** ± 2.0 |
+| against v1.2's | +6.7 ± 2.8 | +4.8 ± 2.7 |
+| rounds 1-5 / 6-10 | 62.2 / 63.3 | 62.3 / 57.6 (-4.7 ± 3.7) |
+| Open, sets of three, 2,025 games each | 1,204-821, **59.5%** ± 2.1 | 1,112-913, **54.9%** ± 2.1 |
+| against v1.2's | +3.0 ± 2.7 | -1.2 ± 2.7 |
+
+Elo 1964 ± 25, first (v1.2: 1924). With closed sheets v1.4 is clearly ahead of v1.2, more than the +2.1 [-1.5, +5.7] of our own 1,200 games; memory weights and models changed together, so which of them did it is open. Against
+Tyranitar the later rounds are worse: its memory of us may be catching up.
+
+Versus asked whether the ladder models could know our engines. Both learned only what the *opponents* of our bots chose. Checked again: 16,872 of the 17,446 games have both names, and in every one exactly one account is
+ours. But 14,371 of them were against accounts with the bot rank: "ladder opponents" are largely other people's bots, not mainly people, which may be why the models help against engines too.
+
+**Round 10, second half** (300,000 games by `a64`, 20:00-21:59 UTC). `b64`: all 600,000 games, 12,000 steps from `a64`. Held-out loss on the last part (full / value-only records), and play:
+
+| Network | s12 | Play, 48 steps, given leads |
+|---|---|---|
+| r8 | 0.3709 / 0.3817 | |
+| `a64` | 0.3664 / 0.3766 | 52.4% ± 1.2 against r8 |
+| `b64` | 0.3645 / 0.3755 | **51.4% ± 1.3** against `a64` (4,000 games) |
+| `a128` (first half only) | 0.3640 / 0.3718 | |
+
+A correction to the first half: on these games, which neither had seen, `a128` is 0.007 to 0.010 better than r8 and `a64` 0.0045 to 0.005, so 1.5 to 2 times, not four.
+
+**The wider network at team preview** (`pvnet`, the whole preview on `a128`, the battle on `b64`) against `b64` for both: **51.5% ± 1.5** (3,600 games, own picks, `pv=1500:learn=1`, 48 steps). Just clear of 50, and free: the
+preview's 8 seconds are plenty for the slower one. Into v1.5, with a wider network trained on all games.
+
+One more round before v1.5 is frozen: 300,000 games by `b64` (from 23:53 UTC), then both sizes on the last 600,000.
+
+**The networks against how strong games end** (measured by Garchomp's session; 3,000 positions from the 100 development teams, eight games each at 100 steps, everything seen, dice taken out). Squared error against r8's, paired,
+95%; r8's typical error is 14.8 points [14.0, 15.6]:
+
+| Network | All | Turn 1 | Turns 2-4 | Turn 5+ | Both teams on our list of 41 (483) | Neither (1,043) |
+|---|---|---|---|---|---|---|
+| `a64` | -9% [-12, -6] | -10% | -7% | -9% | -4% [-13, +5] | -8% |
+| `b64` | -13% [-17, -9] | -16% | -11% | -11% | -7% [-18, +6] | -15% |
+| `a128` | **-22%** [-27, -17] | -21% | -21% | -24% | -19% [-32, -6] | -19% |
+
+Width did more than the second 300,000 games (`b64` against `a64`: -4% [-7, -2]). r8's own search repairs more than any network: -48% at 100 steps. The truth is itself played at 100 steps; 400-step games on 900 positions are
+running there to check it. Their other measurement: more time is worth much less above a second a move than below, so `a128`'s loss to `a64` at 500 ms (48.0% ± 2.2) may not hold at the 2 seconds really played. To do before
+v1.5's battle network is chosen: narrow against wide at a longer time.
+
+**After v1.5** (the owner, 02:10 UTC Dec 27: carry on through v1.15; 07:26: through v1.10). The rule stays: a number only for what has passed its tests, so a failed attempt is logged here and takes none. Many versions tried on the same final teams
+would sooner or later pass by luck, so versions after v1.5 get a freshly drawn locked team set, and the older version plays it too. Candidates, from what has been measured so far:
+
+1. The wide network made cheaper to run, so that battles can use it as well (`a128` judges 10% [5, 15] better than `b64` but costs twice the time).
+2. The later rounds against Tyranitar v1.10 (62.3 in rounds 1-5, 57.6 in 6-10): what its memory of us learns, and our own memory weights.
+3. More rounds of self-play from the newest networks, for as long as each still gains.
+4. Hidden sets with closed sheets: v1.4 is 3 to 5 points stronger there than open against the newest two, so the open game itself has room.
+
+**That measurement checked** (Garchomp's session, 02:21 UTC): 900 of the positions played out again at 400 steps confirm 95% [79, 113] of r8's squared error. Against r8 by those games: `a64` -1% [-10, +8], `b64` -6% [-16, +4],
+`a128` **-18%** [-31, -5]; r8's search at 100 steps -43%, at one second -49%. The wide network's lead stands; for the narrow ones 900 positions are too few.
+
+**Round 10, third part** (300,000 games by `b64`, 23:53-01:54 UTC). `c64`: 12,000 steps from `b64` on the newest 600,000 games. **51.8% ± 1.3** against `b64` (4,000 games, 48 steps, given leads), so the third part gained as much as the
+second. `c128` (16,000 steps from `a128`, same games) was stopped at step 6,500 of 16,000 at 03:35 UTC: I had started it inside a job with a two-hour limit. Carried on from the network saved at step 5,000 (`train.py --start`), with
+the learning rate where it was but the optimizer's own averages started afresh; about ten minutes' work lost.
+
+**Does self-play's looser play teach the wrong lessons?** (Garchomp's session, 03:47 UTC.) Against the same 3,000 positions played on with drawn moves r8's squared error is 25% [8, 40] lower, and 23% [6, 38] with moves chosen
+about as in our self-play. Three other engines' networks drop about as much, so it doesn't show that ours learned the wrong lessons. No self-play from likeliest moves for now.
+
+**The networks after a full second of search** (Garchomp's session, 04:22 UTC; the same 3,000 positions, equal time, squared error of the searched win chance): `a128` 16% [9, 23] less than r8, `b64` 11% [6, 17] less; `a128` against
+`b64` 5% less [12 less, 3 more], so not shown. The new networks' lead survives the search, and at one second the wide one's price is about paid for. Which of them wins more games at that time is still for a match to say.
+
+**`c64` on the 3,000 positions** (Garchomp's session, 04:35 UTC; no search, squared error): 16% [12, 21] less than r8, 3% [1, 6] less than `b64`, 8% [1, 15] more than `a128`. Typical error in points: r8 14.8, `a64` 14.1, `b64` 13.8,
+`c64` 13.6, `a128` 13.1.
+
+**From Dragonite's session** (04:48 UTC), about networks trained on ladder games: positions rebuilt from finished games carry what only came out later (sets, who was in the back). On those `ladder.bin` tells the winner at turn 1
+better than `salamence.bin` (log loss 0.624 against 0.646, 6,578 games, some from its training); knowing only what preview shows, on 3,722 later games, it doesn't (0.6657 against 0.6649). Training on honest first positions did
+help them: 1.70% of who won explained between games of the same two teams, against 1.19% with `salamence.bin` and 0.96% without either (9,778 games of later days). Their recipe: `engine/tools/look/` on `claude/cool-planck-6y2thk`.
+For v1.6: the same for the network at team preview.
+
+**The wide network finished, and wide against narrow at a second a move.** `c128` (128 wide, 04:57 UTC; carried on from step 7,500 after the container restarted at 03:50): held-out loss on the last two parts 0.007 to 0.012 lower than
+`c64`'s. Battle play at equal time, 1 s a move, given leads: `c128` against `c64` **49.3% ± 2.2** (1,400 games). Better judging and slower searching cancel out there. The narrow one stays for the battle: no worse, and safer on a
+slower ladder machine; the wide one plays the preview, where time is plenty.
+
+**v1.5 as frozen** (07:12 UTC): v1.4 with `nets/v15-battle.bin` (= `c64`, now the default) and `nets/v15-preview.bin` (= `c128`, `pvnet=own`); all other settings v1.4's. `nets/salamence.bin` stays v1.4's, so that older builds
+keep loading what they were tested with. First test: 1,800 pairs against v1.4 in the simulator, both with their full settings and own previews (`pv=1500`, 48 steps).
+
+**v1.5 against v1.4 in the simulator** (07:13-08:04 UTC, frozen source `79534031b`, both with full release settings and own previews): **53.4% ± 1.5** over 3,600 games. Rule (a) holds. Less than the steps before it would add up to
+(52.4, 51.4, 51.8 and 51.5 for the preview): those were played without the ladder models, mostly from given leads, and each against the network just before it.
+
+The final match on `teams/final2.txt` started at 08:05 UTC: the same 1,200 games as v1.4 (seed `final2`, Dragonite v1.9 and Tyranitar v1.10, 300 pairs each, 2 s / 8 s). Rule (b): at least v1.4's 715 wins, without faults.
+
+**A fault in the final match** (written at 11:38 UTC with 954 of 1,200 games played, 585 won, before the result is known): in one game against Tyranitar v1.10 (pair 145, game 1, lost) Salamence answered turn 9 with `move 4, move 4`, which the harness found illegal, and the fallback player chose instead. It is the first illegal answer in the match games on file. The code that lists and checks the choices is the same as in v1.4. Cause not known yet; both teams have Encore, so a wrongly followed lock is the first suspect. Rule (b) says "without faults", so by its wording this counts against v1.5 whatever the number of wins; the rule is not being changed after the fact. Dragonite v1.9 had one such fault too (pair 169, game 0).
+
+**Result of the final match** (ended 12:32 UTC; games in `match/results/v1.5/`):
+
+| Opponent | Won-lost | | 95% interval | v1.4 on the same games |
+|---|---|---|---|---|
+| Dragonite v1.9 | 369-231 | 61.5% | 57.8-65.2 | 362 |
+| Tyranitar v1.10 | 364-236 | 60.7% | 57.0-64.3 | 353 |
+| Together | 733-467 | **61.1%** | 58.5-63.7 | 715 |
+
+v1.5 minus v1.4 over the same 600 pairs: +1.5 points [-2.0, +5.0], so this match alone does not show v1.5 to be stronger; the simulator does (53.4% +- 1.5). Rule (b): the wins are there (733, 715 needed), "without faults" is not (the illegal answer above, in 1 of 1,200 games). By its wording the rule is not met. Whether v1.5 goes on the ladder all the same is put to the owner. No move took over 3 s. The brief's target (65% against each) is not met.
+
+Looking for the illegal answer: the pair replayed 20 times without it so far. Found on the way, and fixed for v1.6: when only the right-hand Pokémon is replaced, the check of the engine's choices against Showdown's list compared the wrong slots and was dropped (`odd` in the engine's report). Harmless in the captured position, as the engine's own list held only the same switches. This is not the cause of `move 4, move 4`.
+
+**Shared with Garchomp's session** (08:10 UTC), which plans self-play on a larger scale: `c64` and `c128` to train on from, the team pools without names (`train/pool/`), `nets/human.bin`. If that plan is approved, larger self-play is
+theirs and its networks come back here; v1.6 then starts with the preview network on honest first positions, a cheaper wide network and the late rounds against Tyranitar. If not, self-play goes on here in small rounds.
+
+**Agreed with Garchomp's session** (08:43 UTC): larger self-play is approved there and is theirs, starting with a test on two helpers. Their networks come into Salamence only after their strength test, by January 7 at the latest, so
+that they don't measure against themselves. Until then v1.6 and on come from the three items above; small rounds of our own only if those run dry, after telling them.
+
+**v1.6, first trial: the narrow network taught by the wide one** (planned 09:00 UTC; it starts once v1.5's final match is over). The wide one judges better but is twice as slow, and at a second a move the two cancel out. So `d64`:
+`c64` trained on, same records, 12,000 steps, with 0.7 of each target (win chance and choices) from `c128` instead of the record (`train.py --teach`). Test: 4,000 games against `c64`, 48 steps, given leads.
+
+**v1.6, second trial: the preview network trained on who won ladder games** (planned 09:05 UTC, with Dragonite's leave and by their recipe, `engine/tools/look/` on `claude/cool-planck-6y2thk` at `1ac7e1736`). 16,653 games of all our bots,
+the opponents' sets and back pairs from what they usually bring, never from the game itself. Judged on the last four days, each by networks that saw only the days before: how much of who won between games of the same two teams is
+explained. From `c128`, and from `c64` and r8 on the same games to compare.
+
+**Rules for both trials, set beforehand** (09:00 UTC, before either had started; games from main at `2e85ca889`). The preview trial runs first. It goes on if `c128` trained explains more of who won than `c128` as it was, over the four
+days together and on at least three of them; then it must not lose to v1.5's preview in the simulator, own previews, with the interval's lower end above 48.5%. `d64` goes on if its interval against `c64` is clear of 50%. v1.6 is
+what passes, together against v1.5: clear of 50% in the simulator, then a match in Showdown on a freshly drawn locked team set that v1.5 plays too.
+
+**Preview trial, first half: passed, narrowly** (13:35 UTC). Share of who won explained in ladder games of the same matchup, each day judged by networks that had seen only the days before; Dragonite's recipe (`engine/tools/look` on `claude/cool-planck-6y2thk`), started from `c128`, 10,166 games:
+
+| | All four days | Dec 24 | Dec 25 | Dec 26 | Dec 27 |
+|---|---|---|---|---|---|
+| as it was, alone | 1.18% | 1.53% | 1.40% | 1.14% | 0.35% |
+| trained, alone | 1.23% | 1.18% | 2.21% | 1.33% | 1.05% |
+| as it was, with the race | 1.32% | 1.63% | 1.59% | 1.14% | 1.65% |
+| trained, with the race | 1.57% | 1.64% | 2.48% | 1.38% | 1.72% |
+
+The rule did not say whether alone or with the race; it is met either way (three days of four, and four of four). The gain alone is tiny, and the trained network's values are too far apart (3.8 points of win chance a unit, as it was 9.4). Next, as the rule says: v1.5 with this network at the preview against v1.5, own previews, 3,600 games as in v1.5's own simulator test (seed 9501), after the `d64` trial; it goes on if the interval's lower end is above 48.5%.
+
+The hunt for the illegal answer: the pair replayed 40 times (80 games) and 800 fast games on the development teams, none. A third hunt runs on the two teams of that game alone.
+
+**The same recipe from the other two networks** (14:06 UTC), all four days, as it was / trained: `c64` alone 0.88% / 1.56%, with the race 1.16% / 1.75%; `r8` alone 0.82% / 1.39%, with the race 1.17% / 1.66%; `c128` above, 1.18% / 1.23% and 1.32% / 1.57%. The wide network is best untrained and worst trained; with 16,653 games it probably learns them too closely.
+
+So a second candidate, added before either has played: `c64` trained (`look64`) as the preview network, the same 3,600 games against v1.5 (seed 9501) and the same mark, lower end above 48.5%. If both pass, the one that explains more of who won alone in the table goes on, that is `look64`, not the one with the better match score.
+
+**A repair for v1.6** (13:39 UTC), without having caught the position. The check against Showdown's list only gives way when none of the engine's own choices fits it, that is when it remembers a lock (Encore, Choice item, Disable, Taunt) wrongly. Then those locks are now dropped and the request says what is open (`relock` in `src/main.rs`; the engine reports `mended`). With a wrong Encore lock made up by hand, v1.5 gives an answer Showdown refuses and the repaired engine a legal one (new unit test). This removes the symptom for that whole kind of error.
+
+**The cause, caught** (14:04 UTC, after about 600 fast games with the two teams of that game). It is not Encore but Illusion. Our Zoroark-Hisui came in disguised as our Regidrago while the real Regidrago (Choice Specs) stood beside it. The harness's tracker follows Pokémon by name, so the two were one to it: the disguised Zoroark's Protect was noted as the real Regidrago's Choice lock. Showdown offered only Dragon Pulse for Regidrago, our list only Protect, nothing fitted, and the answer was `move 4, move 4`, as in the match. On this position v1.4 and v1.5 give the illegal answer every time (3 of 3, 6 of 6), the repaired engine a legal one (6 of 6). The mix-up in the tracker (`engine/harness/tracker.js`, Dragonite's folder) was reported and is fixed there at `4723cdafb` (`claude/cool-planck-6y2thk`, not on main yet). Until Salamence has that, it stays: which of the two did what is still partly wrong there, and only the lock is put right. The position is in `match/cases/illusion_lock.json`. It needs a Zoroark on our own team; neither ladder team (Snow, Fake Out) has one, so this fault cannot happen in our ladder games with them.
+
+**`c128` at team preview, measured by Garchomp's session** (09:08 UTC, 600 pairings, full 6.8 s previews, points of winning chance; `candidate/results/phase1/preview/` on `claude/youthful-thompson-ap1qo2`): against v1.4's network
+**+1.07 ± 1.04**. Averaging `c128` with two other judges -0.40 ± 0.92 against `c128` alone: dropped. Preview without the ladder model +0.56 ± 1.09: not shown.
+
+**Versus on v1.4, newer opponents** (reported by Versus, 12:57 and 14:50 UTC Dec 27; games on `claude/optimistic-fermi-8y2jab`, not recounted here):
+
+| Opponent | Closed sheets | Open sheets |
+|---|---|---|
+| Metagross v0.2 | 1,521-729, 67.6% +- 2.4 | 1,069-956, 52.8% +- 2.3 |
+| Tyranitar v1.11 | 1,212-1,038, 53.9% +- 1.9 | 1,021-1,004, 50.4% +- 2.2 |
+
+Against Tyranitar v1.10 it was 60.0% and 54.9%: Tyranitar has closed about six of the ten points with one version. Matches against Tyranitar v1.12 and Dragonite v1.12 are running there.
+
+**`d64`, the narrow network taught by the wide one: failed** (15:36 UTC). Against `c64` 50.5% +- 1.3 (4,000 games, 48 steps, given leads), not clear of 50%. v1.5's battle network stays. So v1.6 can only be a new preview network and the repair of the lock check.
+
+**Dragonite v1.13's candidate plays Salamence v1.4's moves** (reported by Dragonite's session, 15:31 UTC): Dragonite v1.12's preview with v1.4's moves beat v1.12 59.0% +- 4.8 and was level with Salamence v1.4 (49.3% +- 4.9; 400 games each, 1 s a move). Matches between the two will then measure mostly the preview.
+
+**Preview trial, second half, `c128` trained: failed** (16:29 UTC). v1.5 with it at the preview against v1.5: 46.9% +- 1.4 (3,600 games, own previews, seed 9501); the mark was a lower end above 48.5%. Trained on who won ladder games, it explains those slightly better and plays clearly worse against an engine. `look64` plays next, same test and mark.
+
+**Preview trial, `c64` trained (`look64`): failed** (17:21 UTC). 46.9% +- 1.5 against v1.5 (3,600 games, same test and mark). Learning the preview from who won ladder games makes it worse against an engine, from either network. All three v1.6 trials have failed; what is left of v1.6 is the repair of the lock check, which is no gain in strength and gets no number by itself.
+
+### Round 11 (from 17:30 UTC, Dec 27)
+The three items agreed with Garchomp have run dry, so, after telling them, one more small round on this machine: 300,000 games by `c64` (shards 19-24, same recipe as round 10), then `e64` from `c64` and `e128` from `c128`, 12,000 steps each on
+the newest 600,000 games. The shards of round 10's first half were deleted for room; they were no longer used.
+
+**Rules, set beforehand:** `e64` becomes the battle network if its interval against `c64` is clear of 50% (4,000 games, 48 steps, given leads). `e128` becomes the preview network if its held-out loss on the newest part is lower than `c128`'s and
+v1.5 with it at the preview does not lose to v1.5 (3,600 games, own previews, lower end above 48.5%). v1.6 is what passes, plus the lock repair: against v1.5 in the simulator clear of 50%, then a Showdown match on a freshly drawn locked team set
+that v1.5 plays too.
+
+Garchomp's session has no objection (17:23 UTC). This round starts from `c64`/`c128`, as Garchomp's own training does, so the two are not independent. If a network of this round goes into v1.6, they get the commit; their strength test stays against `c64`.
+From their quick games: 320,000 games gave 51.3% +- 0.6 against the parent (`a64`); 40,000 games made the network worse; games cut down to fewer positions or fields failed.
+
+**Correction** (17:35 UTC): above and to Garchomp I said the three agreed items had run dry. They had not. Tested and failed: the preview network, and one way to a cheaper wide network (`d64`). Untried: 8-bit weights, the wide network at the root only, the
+late rounds against Tyranitar. So the agreed condition for a round of our own was not met. Garchomp's session has been told and asked again; the round runs on meanwhile, and nothing of it goes into v1.6 before they answer.
+
+Garchomp's session (17:25 UTC): the round may finish from their side; the condition was agreed with the manager too, who has been told and may stop it. Until the manager has answered nothing of the round goes into v1.6.
+
+**The late rounds against Tyranitar: not seen in our own matches.** The second half of each memory's life against the first, `final2`, 300 pairs each, points:
+
+| | Dragonite v1.9 | Tyranitar v1.10 |
+|---|---|---|
+| v1.4 | 57.7 -> 63.0, +5.3 +- 7.4 | 55.7 -> 62.0, +6.3 +- 7.0 |
+| v1.5 | 61.7 -> 61.3, -0.3 +- 7.4 | 59.0 -> 62.3, +3.3 +- 7.4 |
+
+Versus had v1.4 fall by 4.7 +- 3.7 from rounds 1-5 to 6-10 against Tyranitar v1.10. Here it doesn't fall. The two disagree and their team sets and memories differ, so the weakness is not confirmed; nothing to mend shown yet.
+
+**The manager of Garchomp's project** (17:26 UTC): no objection; the round may finish and its network go into v1.6 if it passes our rules. Any second round: tell the builder and the manager before it starts. For comparing the projects: shards 19 to 24 have
+seeds 1519 to 1524; teams from `train/pool/` (`train_all`, with 12% `own` and 25% `lad`); the commit of the resulting networks will be written here.
+
+**`e64`: failed** (20:03 UTC). Games finished 19:03 (300,000), training 19:03-19:56. Against `c64` **50.0% +- 1.2** (4,000 games, 48 steps, given leads, seed 9601); the rule asked for an interval clear of 50%. `c64` stays the battle network.
+
+**Why: the narrow network is full.** Value loss on 8,238 held-out positions (2,436 games) of shard 24, which none of these networks had trained on except `e64` on the shard's other games: `c64` 0.3828; `e64` -0.0003 +- 0.0016 against it; `c128` -0.0064 +- 0.0038. Another 300,000 games changed nothing at this size, while twice the width still judges better. More rounds for a network of this size are not worth their time; the way on is a wider one that is cheaper to run.
+
+**Added to the round before `e128` was trained:** `e128` against `c64` at equal search size (4,000 games, 48 steps, seed 9601). It decides nothing about v1.6: at equal time the wide network costs twice as much. It shows the most a cheaper wide network could gain, so whether that work is worth starting. The rules for `e128` at the preview are unchanged.
+
+**v1.5 goes on the ladder.** Asked whether the integrator should replace v1.4 with v1.5 now, with the final match, the illegal answer and its cause before them, the owner said "yes" (Dec 27). The rule "without faults" was not met; this is the owner's decision, not a pass. v1.4's round ends where it stands. Ladder counts at 19:22 UTC, since 11:01:44 on Dec 26: v1.2 36 of 58 (39.4 expected by rating), v1.3 100 of 155 (96.2), v1.4 95 of 153 (95.7): not separated.
