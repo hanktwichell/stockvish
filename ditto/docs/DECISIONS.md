@@ -32,3 +32,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 26, session.** Dropped, no gain shown: people's habits expected in the search; `own`, more guesses, `read` and `veil` for hidden sets; teaching the small network from the larger one; the larger and the wide (1,024) networks.
 - **Dec 27, session.** r3 is kept: `k2` did not pass its deciding match (51.2% ±2.3).
 - **Dec 27, session.** The network is given damage and speed facts, because better trained networks of the old kind brought no better play.
+- **Dec 27, session.** Singles 1.1 is the network with damage and speed facts (f2). Why: better trained networks of the old kind brought nothing, the facts did. Evidence: 53.1% +-2.6 over 1,088 games
+  against 1.0 as it plays, then a clean run on a local server. The key fault mended with it cost nothing that shows (50.0% +-2.9, 1,038 games), so the gain is the network's.
+- **Dec 27, session.** Singles round 5: self-play of 1.1's network, then a network trained on from f2; 1.2 only if it beats 1.1 at equal time over about 1,000 games with the whole 95% interval above 50%.
