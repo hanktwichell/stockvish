@@ -1,11 +1,11 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 15:55 UTC
+Updated: 2026-12-27 16:55 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
 This session tests each project's branch, merges it into `main` (which is served as the website), and keeps every bot playing on Pokémon Showdown day and night. Six bot accounts are playing.
-The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v1.12 passed its tests and plays right after The Martyrs' round. The "combined bot" passed its test narrowly and is now compared with Tyranitar v1.12.
+The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v1.12 passed its tests and plays right after The Martyrs' round. The "combined bot" passed its test narrowly but lost to the new Tyranitar v1.12 in a test that favours v1.12; it is repeated on newer games in a day or two.
 
 ## Versions in play
 "Normal" is the Reg M-D best-of-one ladder; "Bo3" is Reg M-D best of three (one match at a time). Counts are from about 13:20 UTC; live ones are on the [ladder page](https://hanktwichell.github.io/stockvish/ladder/) and in `ladder/games.json`.
@@ -37,13 +37,14 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Combined-bot test**, second part: would a bot that pools the moves of Dragonite, Tyranitar, Salamence and Metagross play better than the best one alone?
   - First part (2,000 positions from recent ladder games, 1,459 of them could be judged; 500 ms an engine): the average of the engines' move probabilities did better than every single engine, but over the best one, Tyranitar v1.11, only by 0.38 ± 0.46 points of win chance a turn. That is not above zero for certain. Over Salamence with four times the time: 0.81 ± 0.60. The majority vote was 0.24 ± 0.47 behind the average.
   - Second part (3,867 new positions, 2,856 judged): the average beat Tyranitar v1.11 by 0.45 ± 0.31 and Tyranitar v1.11 with four times the time by 0.46 ± 0.36, so it met the rule set beforehand.
-  - Third part, running since 15:52 UTC, about 35 minutes: the same positions with Tyranitar v1.12 (`scripts/ladder/council/part3.sh`). Rule: the average with v1.12 in it must beat v1.12 alone (mean of the two judges, 95% range by game above zero). Only then propose building it; that needs the owner's yes.
+  - Third part, the same positions with Tyranitar v1.12: the average lost to v1.12 alone by 0.62 ± 0.31, so it isn't recommended. But v1.12 had learned from ladder games of those days, which favours it.
+  - Next: once about 700 normal-ladder games have been played after v1.12 was frozen (Dec 27; `fb5280ef8`), repeat with those only (`council/ask2.js`, `ask3.js`, `rows3.js`, `part3.sh`). Same rule: the average must beat v1.12 alone.
   - The input positions and the answers are only on this machine; if they are lost, start again from the ladder games.
 - **Matches between engines** are the Versus project's; see `versus/docs/STATE.md`.
 - **Site refresher**: another session that updates the site's figures and pushes to `main` too. That is why `sync-main.sh` runs every minute here.
 
 ## Next steps
-1. Read the third part of the combined-bot test by its rule and tell the owner.
+1. Repeat the combined-bot test on newer games (see above).
 2. Send each round's result to its project at 250 games.
 3. Merge and switch versions **already approved** by the owner, once they pass: Dragonite v1.12 (one round, see above), Tyranitar v1.13 (both ladders), Salamence v1.5 (normal), new Ditto versions (singles and doubles).
 4. Merge the Versus project's final match results; refit the ratings with `versus/elo.py`.
