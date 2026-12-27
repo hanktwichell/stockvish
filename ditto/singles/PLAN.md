@@ -141,3 +141,4 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
 - **What the fault cost: nothing that shows.** `r3` mended against `r3` with 1.0's key, 1,600 lines: 50.0% ±2.9 (1,038 games).
 - How `f1` and `f2` were made: `train.py f1.bin 1 g2-*.bin g3-*.bin --drop 0 --bs 2048 --pair 32`, then `train.py f2.bin 2 g1-*.bin g2-*.bin g3-*.bin g4-*.bin --init f1.pt --drop 0 --bs 2048 --lr 1.5e-3 --lam 0.4 --pair 32` (files in name order, `.pr` files beside them from `pairs`). `r3weak`: in a scratch build of the arena, `Small` has a flag set when the
   network's file name holds "weak", and the key's start is then `self.id ^ place as u64` as in 1.0.
+- **`f2` passed**: against 1.0 as it plays on the ladder, 0.15 s a choice each, 1,088 games: **53.1% ±2.6**. It is `data/net.bin` now, version 1.1, once the run on a local Showdown server is clean.
