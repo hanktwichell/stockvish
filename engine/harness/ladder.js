@@ -745,7 +745,8 @@ class LadderClient {
     g.last = {req, choice};
     g.choices.push({turn: g.turn || 0, rqid: req.rqid, choice, retry});
     this.send(`${g.room}|/choose ${choice}${req.rqid !== undefined ? '|' + req.rqid : ''}`);
-    if (req.teamPreview && this.opts.timer) this.send(`${g.room}|/timer on`);
+    // the timer, with a game's first answer (formats without a team preview have a move there)
+    if (this.opts.timer && !g.timerAsked) { g.timerAsked = true; this.send(`${g.room}|/timer on`); }
   }
 
   async finish(g, winnerName) {

@@ -1884,3 +1884,48 @@ See the log at the end of this file.
 - Dec 26, **1.10 candidate: Commander ends when its Dondozo switches out** (found by the Metagross project, passed on by the integrator). `harness/tracker.js` ended it only when the Dondozo fainted, so a Tatsugiri that came in and jumped into
   a Dondozo already switching out that turn stayed "commanding" for the engine, on either side. The simulator had it right. `tracker.test.js` now compares both marks with Showdown's in every game it checks, and plays 60 games of a
   team with the pair (two wrong states without the fix, none with it). None of our teams has the pair; about 6% of saved normal-ladder games had one across the table. Always on, unlike `um` and `book=`: it corrects the state.
+- Dec 26, **known gap, random formats only** (from the Ditto agent; not fixed): there `makeTracker` gets no team of ours, so `tracker.js` never notes our own Choice lock. `position.rs` makes up for it from the last move until that is Struggle;
+  after that the engine may answer with a move that isn't offered and the harness falls back (about one decision in 6,700). Dragonite plays only with a given team, where the lock is known, and Ditto has its own harness now. If someone
+  plays random formats with this one again: let `knownItems` fall back to the item in our request's `side.pokemon`.
+- Dec 26, **Salamence v1.4 beats v1.9 head to head** (Versus, no fallbacks): closed sheets 1,412-838 (we won 37.2% ±2.4), open 1,204-821 (40.5% ±2.1). Dragonite gives itself 59 to 63% on turn 1 of those
+  games. On the ladder the order is the other way round by `ladder_fit.py` (v1.9 with the new Team S 2189 ±97, Salamence v1.3 2062 ±109; the teams differ).
+- Dec 26, **Salamence's network predicts our real games better than ours, and that gives no better moves.** On ladder games of Dec 25 after 08:00, seen by neither, the log loss of who wins is lower with
+  Salamence's self-play network on every turn from 1 to 5, by 0.012 to 0.021 (± 0.005 to 0.009). Best of all is a mix: its value at the first position and our played-on games' result, 0.4 to 0.5 on the network
+  (turn 1: .6547 for the better one alone, .6495 mixed; turn 4: .4337, .4237).
+  Used that way in the move race (its value right after the turn mixed into each played-on game), on 4,204 ladder turns against the real reply at 1 s a move, points of win chance a move against v1.9's
+  own choice by two judges (people's model on both sides / Salamence's bare policy on both sides): weight 0.45 **-0.14 ±0.24 / +0.19 ±0.29**, weight 0.8 **-0.67 ±0.31 / -0.14 ±0.36**. It changes 31% and 42% of the choices.
+  Dropped for the moves. Knowing better who is ahead isn't knowing better which move is best: what a network gets wrong about a position is mostly wrong for all our choices alike, and cancels.
+- Dec 26, **the eight leading teams on the corrected lists** (`tools/swarm/compare.sh`: Dragonite's own preview, real fours of the opponents, the 60 sixes of `tools/swarm/now` weighted as met; ten seeds of 200 games
+  each, 8001-8002, 8101-8104 and 8201-8204, 2,000 games a team; the ± of the gap is from the ten seeds):
+
+  | Team | Won | Behind The Martyrs | Seeds The Martyrs won more |
+  |---|---|---|---|
+  | The Martyrs + Staraptor + Regidrago | **76.0%** | | |
+  | new Team S (Basculegion, Regidrago) | 72.6% | 3.5 ±2.6 | 9 of 10 |
+  | ladder list 5438 | 70.2% | 5.8 ±1.7 | 10 |
+  | ladder list 7264 | 69.8% | 6.2 ±3.2 | 9 |
+  | Team S with Dragonite spreads | 68.8% | 7.2 ±3.1 | 10 |
+  | Team A Fake Out | 67.0% | 9.1 ±4.2 | 10 |
+  | Floette Goodstuff, retuned sets | 66.2% | 9.9 ±3.2 | 10 |
+  | Team A Fake Out, retuned | 64.1% | 11.9 ±2.6 | 10 |
+
+  The other side is played by our engine, so the percentages are no forecast of the ladder; the order is what counts. The retuned Fake Out isn't better than the original (its gain was against
+  the old, wrong sheets) and is dropped.
+- Dec 27, **Salamence's network tells what the other side will do better than our model of people does, and the two mixed best of all.** Its policy, learned from games against itself only, against `human_policy_v16`, on 47,301 turns of
+  6,576 ladder games since Dec 23 12:00 (which neither was fitted on), sheets known, mean log loss of what the other side really did: people 2.231, network 2.183, half and half **2.085**. So for people and bots, above and below 1900, and for each of
+  the 22 opponents met most (the gain with 0.3 on the network 0.08 to 0.17). For the choice at hand the search knows most of that already: after its second look (`rp=`) it stands at 1.902 where the people model has 2.126 (2,558 turns, 200 ms); the network's
+  0.3 on top gives 1.867 (0.035 ± 0.011 better). But the games it plays on, in the move race and in team preview's, are played by the people model alone: there it is 2.126 against 1.967.
+  - In the engine, off by default (1.11 material): `pm=REPLY,PLAY[,PREVIEW]@data/candidates/salamence_net.bin` (`$VGC_POLICY_MIX`, `salnet::Mix`): its share in the expected reply, in the move race's games and in the preview race's.
+    Whether better predictions make better moves is being tested on ladder turns (a better model of each regular didn't, Dec 26). `play:human:net=0.5@FILE` is a third judge for `offeval`, the best predictor we have.
+- Dec 27, **1.10: Salamence's network as a look in team preview's race gains 1.3 to 1.7 points of win chance a game, three runs out of three.** The option: `lk=0.45/data/candidates/salamence_net.bin` (`$VGC_PREVIEW_LOOK`,
+  `preview::Look`): 0.45 of each raced game's value is the network's win chance at its first position, the rest how the game went. Test: 32 s of race on one thread (as 8 s on the ladder's four) with and without it, the new Team S and The Martyrs +
+  Staraptor + Regidrago against each opponent list; where the two picked different plans, both plans played by the full search on the same dice against the four those opponents really brought (64 games a plan in the first run, 96 after).
+
+  | Run | Matchups (another plan in) | Each opponent counted once | As often as met |
+  |---|---|---|---|
+  | `swarm/now`, also used to choose the weight | 120 (51) | +1.71 ±1.15 | +1.45 ±1.54 |
+  | `swarm/now`, new dice | 120 (52) | +1.32 ±1.16 | +0.64 ±1.23 |
+  | `swarm/field`, 50 lists | 100 (48) | +2.11 ±1.82 | +1.58 ±1.00 |
+  | the two new runs | 220 (100) | **+1.68 ±1.04** | **+1.31 ±0.79** |
+
+  Both teams gain alike (+1.8, +1.6). Weight 0.8 changed far more plans (86 of 120) for no more (+0.81 ±1.81). In for 1.10. The same network in the move race gave nothing (Dec 26): a preview's six turns played on leave much more unsaid than a move's four.
