@@ -23,7 +23,7 @@ fn main() {
     }
 }
 fn answer(g: &mut Game, pl: &Player, f: &Format, base: &Battle, seed: u64) -> Option<String> {
-    let j = g.req.take()?; g.n += 1; let first = g.k.is_none();
+    let j = g.req.take()?; g.n += 1; g.last = None; let first = g.k.is_none();
     let mut r = if first { Some(g.p.first_request(&g.lines, &j, f).ok()?) } else { None };
     if first { g.k = Some(Known::new(r.as_ref().unwrap().data.side, f)) } let k = g.k.as_mut().unwrap();
     for l in &g.lines { g.p.feed(l, &mut |e| k.event(&e)); }
