@@ -1,0 +1,60 @@
+# Metagross: decisions
+
+Added to at the end; an entry that is overturned gets a new one that names it. "Owner" or "session" says who decided. Evidence is in
+[`LOG.md`](LOG.md) unless another file is named. This first version was written on 2026-12-27 from the log, so earlier entries give what the log gives.
+
+## 2026-12-25 · Built from scratch (owner)
+**What:** share only the simulator and the match tools; no code or network of another engine. A first copy of Salamence's was deleted unpushed.
+**Why:** the owner's instruction.
+
+## 2026-12-25 · The final test fixed in advance (session)
+**What:** `FINAL_TEST.md`: four bars, run once on a frozen commit; a number only after passing.
+**Why:** so that nothing in it can be chosen by looking at results. Changes are allowed only before its first game, and are logged.
+
+## 2026-12-25 · No conclusion from fewer than 600 games (session)
+**Why:** readings at 200 games misled twice that day (team preview, search scaling).
+
+## 2026-12-25 · n76 to the ladder as v0.1 (owner)
+**What:** commit `5950260a2`, closed `belief=1:blind=0.3`, no memory, best of three plain. A first ladder test; development goes on.
+
+## 2026-12-26 · Play the likeliest move (owner)
+**What:** floor=1 by default for v1.0 and the ladder; team preview keeps its mixing.
+**Why:** stronger against the engines (+4.2 ± 3.1 against Salamence in the simulator; Dragonite and Tyranitar clearly ahead at full time).
+**Known cost:** the exploiter scores 57.5% ± 1.9 (limit 55%), so bar 2 is not met.
+**Rejected:** the default draw (floor 0.15; loses to the engines); lean=0.6, near=0.0002, rel=0.5, floor=0.3, anchor (in between, or not shown);
+pfloor=1 at the preview (46.0% against Salamence).
+
+## 2026-12-26 · Stay at 2 s a move (session, after the owner allowed 5 s)
+**Why:** 5 s against Salamence's 2 s scored 45.0% [40.9, 49.1] on 200 pairs; extra time bought nothing on Showdown.
+
+## 2026-12-26 · n122 as v0.2 on the ladder (owner)
+**What:** commit `7c52c5f27`, likeliest-move play.
+
+## 2026-12-26 · Development stopped, then resumed (owner)
+Stopped 10:19 UTC, resumed 11:30 UTC on `claude/nice-allen-92zq92`.
+
+## 2026-12-26 · Dropped on evidence (session)
+No gain shown for any of these; do not reopen without new evidence.
+
+| Dropped | Result |
+|---|---|
+| More time, wider or narrower menus, other search settings, alt | level, or gain only at few steps |
+| 6-layer and 128-wide networks, richer inputs, deeper-search and likeliest-move self-play, three networks averaged | level or worse |
+| Reading the opponent's sets from their choices | +0.0005 on the chance of the true set |
+| Sixteen guessed worlds against six | 49.7% [47.0, 52.3] |
+| Beliefs without `blind` against `blind=0.3` | 50.7% [48.1, 53.2] (400 steps; full time to be re-measured) |
+| Honest chances (`sharpen=1`) | 49.6% [46.9, 52.3] |
+| Abilities told (a ceiling test) | 46.2% then 48.8% on new pairs: no gain |
+| theirs=24, mine=24:theirs=24 | no gain |
+
+## 2026-12-26 · Propose memory for the closed-sheet ladder (owner's yes to posting; the ladder itself not yet decided)
+**What:** `54f7c92e6` with `past=1:own=1:recall=1` and harness `mem=FILE:bk:own:`, closed sheets only, an empty memory file of its own; best of
+three stays on v0.2. [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8112121566).
+**Why:** opponents return (261 of v0.2's 262 ladder games were against a player our bots had met at least three times with the same six);
++7.1 [+1.7, +12.4] against Tyranitar; 67.0% [63.5, 70.5] on the strong bot's matchup; no harm against strangers (51.2% [48.5, 53.8]).
+**Against:** Dragonite +1.1 [-4.4, +6.7], not shown; open sheets not measured. Overturns the earlier "memory stays off"
+(`../results/memory/README.md`, Dragonite).
+
+## 2026-12-27 · Measure memory against Salamence v1.1 to v1.3 (owner)
+**What:** closed sheets, full time, 300 pairs an arm each; no score read before both arms are full. Command in `STATE.md`.
+**Why:** the owner asked. "Through v1.3" is read by the session as Salamence's versions.
