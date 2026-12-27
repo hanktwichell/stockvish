@@ -564,6 +564,8 @@ The Dragonite session's test puts them ahead of it. The next section explains wh
 
 No version beats the pick: each Sneasler version is ahead on one field and behind on the other, and the means are level. The pick stays. New Team S is level with the pick on tournament lists nobody tuned on (+2.0 ± 2.8); the model of real matches between people still prefers the pick (61.8 to 52.0). `results/engine/fresh-field.md`, `fresh-field-3.md`.
 
+**The simulator sees the Martyrs' bad matchup (Dec 27).** On the ladder they are 12-20 against one bot's Basculegion / Delphox / Kingambit / Salamence / Sneasler / Sylveon and 9-2 against everyone else. 300 simulated games each against that list (`meta/ladder-field-2/f14*`), with the fours the bot really brings against them, Dragonite v1.9 at full strength, seed 61: the Martyrs win 25.0 ± 4.9%, the new Team S 72.0 ± 5.1%. So a search can repair this matchup. Next: forge from the Martyrs with that list weighted up, after the guide games.
+
 ## Who chooses the four matters more than the engine's version (Dec 26)
 
 The Dragonite session's team test (`engine/tools/swarm/confirm.sh`) had our side draw its four from the human preview model (`pv=h`). Our bots on the ladder search for the best four instead, and so do the tests on this page. Both sessions found this on their own. Here are both ways on the current engine (v1.9's search and networks, `search:50`), against the 44 lists of `tour-field-2`, whose four are always drawn from the human model. 506 games per cell, same seed (`v19-check.md`, `v19-preview.md`):
