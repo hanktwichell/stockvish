@@ -768,9 +768,9 @@ Three agents looked for faults (program, arithmetic, design), three others tried
 | 1 s with cheap throws of the dice, more than 1 s | -0.04 ± 0.08 | -0.01 ± 0.05 |
 | 1 s with four shared throws and cheap ones, more than 1 s | -0.01 ± 0.09 | +0.06 ± 0.08 |
 
-- **By the rule: closed.** The upper ends are 0.17 and 0.09, both under 0.25. Four times the thinking time would be worth about 0.7 points a game with open sheets (8 turns) and next to nothing with closed ones, and nothing makes the engine four times faster. The tidier dice (`cheap`) give nothing that can be seen, as expected.
-- **The clock isn't what holds v1.4 back.** Below a second it is: at a quarter of a second it gives away about 2.6 points a game more. So a wider network may cost some time, but not most of it.
+- **By the rule: closed.** The upper ends are 0.17 and 0.09, both under 0.25. Four times the thinking time would be worth about 0.35 points a game with open sheets (only the half of the turns with more than one guess is in here; turns with one weren't measured this time) and 0.2 with closed ones, and nothing makes the engine four times faster. The tidier dice (`cheap`) give nothing that can be seen, as expected.
+- **The clock isn't what holds v1.4 back.** Below a second it is: at a quarter of a second it gives away 1.3 points a game more with open sheets and 2.6 with closed ones. So a wider network may cost some time, but not most of it.
 - It speaks only of this search with this network: all eight share menus, depth and judge, so what they all get wrong doesn't show. That is what the truth check measures.
-- Expected: 0.1 to 0.2 and closed. It was a little less.
+- Expected at first (22:08 UTC): 0.3 to 0.5 points a turn, with `cheap` getting a quarter back; after reading the record (22:44 UTC): closed. The first was three times too high or more, and `cheap` gave nothing.
 
 **The lab's preview is v1.4's own.** Without searches, for six pairings, both seats, with and without the ladder model, the lab's copy and v1.4 built from its release print the same 24 mixes to the last digit (`bin/port.rs`). All positions of a trial with new dice are those of the finished check. The queue started at 01:14 UTC.
