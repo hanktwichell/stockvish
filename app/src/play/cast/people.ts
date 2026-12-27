@@ -6,11 +6,11 @@ const engine = (fog: number, blunder = 0, ms = 300) => ({ engine: 'dragonite-1.9
 const simple = (fog: number, blunder: number) => ({ engine: 'simple', fog, blunder });
 
 /** `aim`: the Elo they're meant to have, on the engines' scale. Ratings are measured (scripts/rate-bots.ts). */
-export type Person = Omit<Bot, 'avatar' | 'teams'> & { aim: number };
+export type Person = Omit<Bot, 'avatar' | 'teams'> & { aim: number; /** A Gen 4 trainer among Showdown's sprites. */ sprite: string };
 
 export const PEOPLE: Person[] = [
   {
-    id: 'pip', name: 'Pip', title: 'First day ever', color: '#c97a1e', group: 'beginner', aim: 500,
+    id: 'pip', name: 'Youngster Pip', sprite: 'youngster-gen4', title: 'First day ever', color: '#c97a1e', group: 'beginner', aim: 500,
     bio: 'Pip got a first team yesterday and has not stopped smiling since. Picks moves because they sound nice. Attack with moves that hit hard against each type and you’ll win: a good first opponent to learn the ropes with.',
     mind: simple(1, 0.88), style: { habit: -0.05 },
     lines: {
@@ -32,8 +32,8 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'tunde', name: 'Tunde', title: 'Explosion is the answer', color: '#d5512b', group: 'beginner', aim: 580,
-    bio: 'Runs the village fireworks and sees no reason to change jobs for a battle. Nearly every Pokémon he owns can explode, and will. When two of his are standing there looking pleased with themselves, use Protect: he loses one, you lose nothing.',
+    id: 'tunde', name: 'Worker Tunde', sprite: 'worker-gen4', title: 'Explosion is the answer', color: '#d5512b', group: 'beginner', aim: 580,
+    bio: 'Does the blasting at the quarry, runs the village fireworks, and sees no reason to change jobs for a battle. Nearly every Pokémon he owns can explode, and will. When two of his are standing there looking pleased with themselves, use Protect: he loses one, you lose nothing.',
     mind: simple(0.45, 0.35), style: { risk: 0.08, spread: 0.08, protect: -0.08, moves: { explosion: 0.35 } },
     lines: {
       hello: ['Stand well back, please.', 'Good evening! Ears covered?', 'I brought six fuses and one match.'],
@@ -54,29 +54,29 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'wen', name: 'Wen', title: 'Better safe than sorry', color: '#4f8f86', group: 'beginner', aim: 660,
-    bio: 'Lives under a very good blanket and comes out only when it’s quiet. Wen uses Protect whenever it could possibly work. It rarely works twice in a row, so set up, change your Pokémon or attack the other one while Wen hides, then strike.',
+    id: 'wen', name: 'Parasol Lady Wen', sprite: 'parasollady-gen4', title: 'Better safe than sorry', color: '#4f8f86', group: 'beginner', aim: 660,
+    bio: 'Lives under a very good parasol and looks out only when it’s quiet. Wen uses Protect whenever it could possibly work. It rarely works twice in a row, so set up, change your Pokémon or attack the other one while Wen hides, then strike.',
     mind: simple(1, 0.3), style: { protect: 0.7, switch: 0.15, risk: -0.15, damage: -0.05 },
     lines: {
       hello: ['Is it safe? Hello.', 'Oh! You startled me. Hi.', 'I’ll wave from in here.'],
       preview: ['They all look so... pointy.', 'I’ll bring the ones with thick shells.'],
       ko: ['Oh no. Is {foe} all right?', 'I only peeked out for a second!', 'That was louder than I wanted.'],
-      hit: ['Sorry! Sorry. Your turn.', 'And back under the blanket.', 'I did it with my eyes closed.'],
+      hit: ['Sorry! Sorry. Your turn.', 'And back under the parasol.', 'I did it with my eyes closed.'],
       lostmon: ['I knew we should have stayed in.', 'Come home, {mon}.', 'This is why I don’t go out.'],
       crit: ['I don’t know my own strength!', 'Goodness.'],
       miss: ['Well, I wasn’t really looking.', 'Maybe it’s for the best.'],
       ahead: ['It’s going well. That worries me.', 'Nobody make any sudden moves.'],
-      behind: ['The blanket is not helping.', 'I’d like to go home now.'],
+      behind: ['The parasol is not helping.', 'I’d like to go home now.'],
       protect: ['Not today, thank you.', 'Nobody’s in!', 'Knock all you like.'],
       mega: ['Look, {mon}, thicker armour!', 'More shell. Lovely.'],
       thinking: ['What’s the safest one...', 'Let me check the locks first.', 'What if... no. What if... no.'],
-      win: ['We’re all safe! And we won!', 'See? Patience and blankets.'],
+      win: ['We’re all safe! And we won!', 'See? Patience and parasols.'],
       lose: ['It’s over? Oh, what a relief.', 'You waited me out. Sensible.', 'Back to bed, then.'],
       forfeit: ['Very wise. It’s cosy at home.', 'I’d have left ages ago.'],
     },
   },
   {
-    id: 'stig', name: 'Old Stig', title: 'Never leaves his post', color: '#5a7fa3', group: 'beginner', aim: 740,
+    id: 'stig', name: 'Sailor Stig', sprite: 'sailor', title: 'Never leaves his post', color: '#5a7fa3', group: 'beginner', aim: 740,
     bio: 'Forty years a ferry captain, and he never once left the wheel. He doesn’t switch, whatever is coming at him. Bring in something that beats what he has out: it will still be standing there next turn, and the turn after that.',
     mind: simple(1, 0.25), style: { switch: -1.5, protect: -0.3, habit: 0.15 },
     lines: {
@@ -98,8 +98,8 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'priya', name: 'Priya', title: 'Paints the whole wall', color: '#c2559a', group: 'beginner', aim: 820,
-    bio: 'A mural painter who has never once stayed inside the lines. She loves moves that hit everybody, her own partner included. Wide Guard ruins her picture, and spread moves do less damage to each target, so a sturdy pair can simply shrug and hit back.',
+    id: 'priya', name: 'Artist Pascal', sprite: 'artist-gen4', title: 'Paints the whole wall', color: '#c2559a', group: 'beginner', aim: 820,
+    bio: 'A mural painter who has never once stayed inside the lines. He loves moves that hit everybody, his own partner included. Wide Guard ruins his picture, and spread moves do less damage to each target, so a sturdy pair can simply shrug and hit back.',
     mind: simple(0.8, 0.25), style: { spread: 0.45, focus: -0.05, moves: { earthquake: 0.12, discharge: 0.08 } },
     lines: {
       hello: ['Wear something you don’t mind staining.', 'Hello, blank canvas!', 'Ready? I only own big brushes.'],
@@ -114,13 +114,13 @@ export const PEOPLE: Person[] = [
       protect: ['Wet paint. No touching!', 'Under the dust sheet we go.'],
       mega: ['{mon}, the gold leaf!', 'Now in extra large!'],
       thinking: ['Needs more red...', 'If I squint, it’s perfect.', 'All of them. I’ll hit all of them.'],
-      win: ['Signed, Priya. A masterpiece!', 'I’ll title this one “You, Losing”.'],
+      win: ['Signed, Pascal. A masterpiece!', 'I’ll title this one “You, Losing”.'],
       lose: ['You painted over me! Beautiful.', 'Every artist needs a critic.', 'I’ll hang this one facing the wall.'],
       forfeit: ['Leaving it unfinished? How modern.', 'Mind the paint on the way out!'],
     },
   },
   {
-    id: 'tilda', name: 'Tilda', title: 'What are the odds?', color: '#d0662f', group: 'beginner', aim: 880,
+    id: 'tilda', name: 'Cowgirl Tilda', sprite: 'cowgirl', title: 'What are the odds?', color: '#d0662f', group: 'beginner', aim: 880,
     bio: 'Has jumped a tractor over a river, twice, on purpose. She always takes the strongest, least accurate move, and never mind the recoil. Now and then it’s glorious; count on the misses, keep your Pokémon healthy, and she beats herself.',
     mind: simple(0.4, 0.35), style: { risk: 0.28, protect: -0.1, damage: 0.05, moves: { zapcannon: 0.1, focusblast: 0.1, dynamicpunch: 0.1, headsmash: 0.1, highjumpkick: 0.1 } },
     lines: {
@@ -142,8 +142,8 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'rafa', name: 'Rafa', title: 'Always one more bite', color: '#c04c35', group: 'intermediate', aim: 950,
-    bio: 'A cook who can’t leave anything on a plate. If something can be knocked out, he goes for it, every time, with everything. So offer him a snack: Protect the weak one, or swap in something sturdy, and punish him with the free turn.',
+    id: 'rafa', name: 'Waiter Rafa', sprite: 'waiter-gen4', title: 'Always one more bite', color: '#c04c35', group: 'intermediate', aim: 950,
+    bio: 'A waiter who can’t leave anything on a plate. If something can be knocked out, he goes for it, every time, with everything. So offer him a snack: Protect the weak one, or swap in something sturdy, and punish him with the free turn.',
     mind: simple(0.45, 0.4), style: { ko: 0.3, damage: 0.12, protect: -0.12, switch: -0.1 },
     lines: {
       hello: ['Smells like dinner!', 'Sit, sit! I’m starving.', 'One battle, then dessert.'],
@@ -164,7 +164,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'zuri', name: 'Zuri', title: 'Fast, faster, there already', color: '#3388a8', group: 'intermediate', aim: 1010,
+    id: 'zuri', name: 'Cyclist Zuri', sprite: 'cyclistf-gen4', title: 'Fast, faster, there already', color: '#3388a8', group: 'intermediate', aim: 1010,
     bio: 'City courier, never once late. Zuri wants Tailwind up on turn one and the battle over before it ends. It only blows for four turns: slow things down with Protect and switches, or put up Trick Room and watch her arrive last.',
     mind: simple(0.2, 0.2), style: { speed: 0.25, damage: 0.06, protect: -0.08, setup: -0.05, moves: { tailwind: 0.1 } },
     lines: {
@@ -186,8 +186,8 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'nanda', name: 'Nanda', title: 'Two against one', color: '#8a63c4', group: 'intermediate', aim: 1070,
-    bio: 'A volleyball captain who believes in teamwork, mostly at your expense. Both of her Pokémon pile onto the same target, every turn. Guess which one, Protect it, and your other Pokémon gets a turn nobody is even looking at it.',
+    id: 'nanda', name: 'Swimmer Nanda', sprite: 'swimmerf-gen4dp', title: 'Two against one', color: '#8a63c4', group: 'intermediate', aim: 1070,
+    bio: 'A beach volleyball captain who believes in teamwork, mostly at your expense. Both of her Pokémon pile onto the same target, every turn. Guess which one, Protect it, and your other Pokémon gets a turn nobody is even looking at it.',
     mind: simple(0.17, 0.16), style: { focus: 0.25, ko: 0.08, spread: -0.12 },
     lines: {
       hello: ['Team huddle! Hi! Ready!', 'We’re warmed up. Both of us.', 'Nice to meet you. Which one’s your weakest?'],
@@ -208,7 +208,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'marisol', name: 'Marisol', title: 'Ninety per cent chance of rain', color: '#3f86c9', group: 'intermediate', aim: 1130,
+    id: 'marisol', name: 'Reporter Marisol', sprite: 'reporter', title: 'Ninety per cent chance of rain', color: '#3f86c9', group: 'intermediate', aim: 1130,
     bio: 'Reads the weather on local television and makes sure she’s right. Sun, rain or snow: her whole team leans on it. Bring a weather of your own, or wait it out: it lasts five turns, and her Pokémon are ordinary once the sky clears.',
     mind: simple(0.13, 0.12), style: { weather: 0.25, moves: { solarbeam: 0.05, electroshot: 0.08, blizzard: 0.05, auroraveil: 0.08, eruption: 0.05, weatherball: 0.06 } },
     lines: {
@@ -230,8 +230,8 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'dario', name: 'Dario', title: 'One more turn, trust me', color: '#b0528d', group: 'intermediate', aim: 1190,
-    bio: 'A stage magician: the trick takes a little preparation. He boosts first and attacks later, sometimes much later. Hit hard before he’s ready, or use Taunt, Haze or Encore. Leave him alone for two turns and you’ll see something vanish: your team.',
+    id: 'dario', name: 'Psychic Dario', sprite: 'psychic-gen4', title: 'One more turn, trust me', color: '#b0528d', group: 'intermediate', aim: 1190,
+    bio: 'A psychic with a stage act: the trick takes a little preparation. He boosts first and attacks later, sometimes much later. Hit hard before he’s ready, or use Taunt, Haze or Encore. Leave him alone for two turns and you’ll see something vanish: your team.',
     mind: simple(0.03, 0.03), style: { setup: 0.14, redirect: 0.06, protect: 0.04 },
     lines: {
       hello: ['Pick a card. No, a better one.', 'Nothing up my sleeve... yet.', 'Welcome to the show!'],
@@ -252,8 +252,8 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'nilo', name: 'Nilo', title: 'Did somebody sneeze?', color: '#6f8f2f', group: 'intermediate', aim: 1240,
-    bio: 'Class clown, retired; practical joker, never. Sleep, burns, paralysis, Encore: Nilo would rather annoy you than hit you. He does little damage himself. Substitute, Safeguard or a quick knockout on the prankster spoils the joke.',
+    id: 'nilo', name: 'Clown Nilo', sprite: 'clown', title: 'Did somebody sneeze?', color: '#6f8f2f', group: 'intermediate', aim: 1240,
+    bio: 'Class clown first, circus clown since. Sleep, burns, paralysis, Encore: Nilo would rather annoy you than hit you. He does little damage himself. Substitute, Safeguard or a quick knockout on the prankster spoils the joke.',
     mind: simple(0.02, 0.02), style: { disrupt: 0.07, damage: -0.04, redirect: 0.05, moves: { willowisp: 0.04, sleeppowder: 0.05, encore: 0.04, yawn: 0.03, thunderwave: 0.04 } },
     lines: {
       hello: ['Shake my hand! Bzzt. Gotcha.', 'Is your shoelace untied? Look!', 'I promise to behave. Ha!'],
@@ -274,7 +274,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'minh', name: 'Minh', title: 'Fine, until he isn’t', color: '#c07a2a', group: 'intermediate', aim: 1290,
+    id: 'minh', name: 'School Kid Minh', sprite: 'schoolkid-gen4', title: 'Fine, until he isn’t', color: '#c07a2a', group: 'intermediate', aim: 1290,
     bio: 'A brilliant student who revises for everything and sleeps for nothing. While it goes to plan he plays a very decent game. Get ahead early and he panics: he attacks at random, forgets to Protect and throws the rest away.',
     mind: engine(0.14, 0.06), style: { protect: 0.03 },
     moods: { behind: { fog: 0.35, blunder: 0.3, style: { risk: 0.12, switch: 0.1 } } },
@@ -297,7 +297,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'zdenka', name: 'Zdenka', title: 'She has all day', color: '#8b6fae', group: 'intermediate', aim: 1340,
+    id: 'zdenka', name: 'Madame Zdenka', sprite: 'madame-gen4', title: 'She has all day', color: '#8b6fae', group: 'intermediate', aim: 1340,
     bio: 'Has knitted through three power cuts and a flood. Poison, healing, one more row: she wins when you get impatient. Don’t trade small hits. Boost up, double one target, and knock it out in a single turn before she picks up the stitch.',
     mind: engine(0.08, 0.03), style: { heal: 0.1, protect: 0.05, disrupt: 0.03, risk: -0.08, moves: { toxic: 0.05, saltcure: 0.05, leechseed: 0.05, infestation: 0.06 } },
     lines: {
@@ -319,7 +319,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'jun', name: 'Jun', title: 'In, out, turn around', color: '#b3478a', group: 'advanced', aim: 1390,
+    id: 'jun', name: 'Rich Boy Jun', sprite: 'richboy-gen4', title: 'In, out, turn around', color: '#b3478a', group: 'advanced', aim: 1390,
     bio: 'Ballroom champion who can’t stand still. U-turn, Volt Switch, Parting Shot: the one you’re aiming at has just left the floor. Don’t chase. Aim at where the next one lands, use moves that hit both sides, and make every entrance cost something.',
     mind: engine(0.04, 0.01), style: { switch: 0.05, habit: -0.08, moves: { uturn: 0.06, voltswitch: 0.06, partingshot: 0.06, flipturn: 0.06, fakeout: 0.03 } },
     lines: {
@@ -341,7 +341,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'bao', name: 'Uncle Bao', title: 'The slow shall be first', color: '#4d8a57', group: 'advanced', aim: 1440,
+    id: 'bao', name: 'Gentleman Bao', sprite: 'gentleman-gen4dp', title: 'The slow shall be first', color: '#4d8a57', group: 'advanced', aim: 1440,
     bio: 'Runs a tea house where nothing takes less than ten minutes. In his Trick Room the slowest Pokémon move first, and his are very slow. Stop the one setting it up, or use up its few turns with Protect and switches. Afterwards he’s a sitting duck.',
     mind: engine(0.035, 0.01), style: { habit: 0.02, moves: { trickroom: 0.12, tailwind: -0.2, eruption: 0.05 }, risk: -0.02 },
     lines: {
@@ -363,7 +363,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'tomasz', name: 'Big Tomasz', title: 'Get behind me', color: '#4a78b5', group: 'advanced', aim: 1490,
+    id: 'tomasz', name: 'Roughneck Tomasz', sprite: 'roughneck-gen4', title: 'Get behind me', color: '#4a78b5', group: 'advanced', aim: 1490,
     bio: 'A night-club doorman with a heart like a sofa. One of his Pokémon stands in the way with Follow Me or Rage Powder while the other gets strong behind it. Moves that hit both ignore the bodyguard, and so does knocking the bodyguard out first.',
     mind: engine(0.03, 0.008), style: { redirect: 0.06, setup: 0.03, heal: 0.03 },
     lines: {
@@ -385,7 +385,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'sigrun', name: 'Sigrun', title: 'Attack is the plan', color: '#cc4452', group: 'advanced', aim: 1540,
+    id: 'sigrun', name: 'Battle Girl Sigrun', sprite: 'battlegirl-gen4', title: 'Attack is the plan', color: '#cc4452', group: 'advanced', aim: 1540,
     bio: 'A boxing coach whose advice on defence is “hit them first”. She plays fast, hard and forwards, and she reads you well. But she hardly ever Protects, so look for the turn where both of yours can hit one of hers: it will be there.',
     mind: engine(0.06, 0.025), style: { damage: 0.08, ko: 0.08, protect: -0.18, switch: -0.06, heal: -0.05, mega: 0.05 },
     lines: {
@@ -407,7 +407,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'solveig', name: 'Solveig', title: 'Quiet, please', color: '#5f7d8c', group: 'advanced', aim: 1590,
+    id: 'solveig', name: 'Veteran Solveig', sprite: 'veteran-gen4', title: 'Quiet, please', color: '#5f7d8c', group: 'advanced', aim: 1590,
     bio: 'A librarian who runs a tidy reading room. Taunt, Encore, Fake Out, screens: she takes away your best turn before you’ve used it. Have a second plan ready. Plain attacks and a well-timed switch out of Encore are what she can’t shush.',
     mind: engine(0.02, 0.005), style: { disrupt: 0.05, switch: 0.02, moves: { taunt: 0.03, encore: 0.04, fakeout: 0.03, partingshot: 0.03 } },
     lines: {
@@ -429,7 +429,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'morwenna', name: 'Morwenna', title: 'The door only opens one way', color: '#7a5bb8', group: 'advanced', aim: 1640,
+    id: 'morwenna', name: 'Psychic Morwenna', sprite: 'psychicf-gen4', title: 'The door only opens one way', color: '#7a5bb8', group: 'advanced', aim: 1640,
     bio: 'Keeps a lighthouse that ships see once. Mega Gengar’s Shadow Tag stops you leaving and Perish Song starts counting: three turns, and everyone who heard it faints. Keep a Ghost type or a pivot move ready, and always know who’s in when the count reaches one.',
     mind: engine(0.015, 0.004), style: { protect: 0.05, mega: 0.08, disrupt: 0.03, moves: { perishsong: 0.1 } },
     lines: {
@@ -451,8 +451,8 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'ekow', name: 'Ekow', title: 'Whatever won last weekend', color: '#2f8f7d', group: 'expert', aim: 1690,
-    bio: 'Watches every tournament, copies the winner, and has the same sunglasses as whoever that was. His teams and plays are the ones everybody runs, and he runs them well. You already know his sets, so bring something nobody expects.',
+    id: 'ekow', name: 'Cameraman Ekow', sprite: 'cameraman', title: 'Whatever won last weekend', color: '#2f8f7d', group: 'expert', aim: 1690,
+    bio: 'Films every tournament, copies the winner, and has the same cap as whoever that was. His teams and plays are the ones everybody runs, and he runs them well. You already know his sets, so bring something nobody expects.',
     mind: engine(0.03, 0.012, 500), style: { moves: { fakeout: 0.03, tailwind: 0.03, protect: 0.01 } },
     lines: {
       hello: ['Nice! I have the same shoes.', 'Did you watch the final? I did. Twice.', 'Hey! I like your greeting. Hey!'],
@@ -468,12 +468,12 @@ export const PEOPLE: Person[] = [
       mega: ['{mon}, like the champion does it!', 'Most popular Mega. Obviously.'],
       thinking: ['Checking what won...', 'I’ve seen this position somewhere.', 'Forty per cent do this, so...'],
       win: ['Copy, paste, win!', 'I’ll tell everyone it was my idea.'],
-      lose: ['What WAS that? Can I have the list?', 'By Sunday everyone will play that.', 'I’m changing my sunglasses.'],
+      lose: ['What WAS that? Can I have the list?', 'By Sunday everyone will play that.', 'I’m changing my cap.'],
       forfeit: ['Is leaving popular now? Should I?', 'Follow me for more!'],
     },
   },
   {
-    id: 'adaeze', name: 'Adaeze', title: 'No unnecessary risks', color: '#3b7d8f', group: 'expert', aim: 1740,
+    id: 'adaeze', name: 'Ace Trainer Adaeze', sprite: 'acetrainerf-gen4', title: 'No unnecessary risks', color: '#3b7d8f', group: 'expert', aim: 1740,
     bio: 'An accountant, and proud of it: every point of HP is written down somewhere. She takes the safe play over the brilliant one and never gives back a lead. You won’t catch her careless, so take your chances early, while the books are still open.',
     mind: engine(0.014, 0.004, 800), style: { risk: -0.05, protect: 0.02, switch: 0.015, heal: 0.01 },
     lines: {
@@ -495,8 +495,8 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'ilse', name: 'Dr. Ilse', title: 'It’s all been calculated', color: '#5b74c9', group: 'expert', aim: 1790,
-    bio: 'A physicist who knows the damage roll before you’ve picked the move. She sees nearly everything Dragonite sees, and plays it without fuss. Be hard to predict: when two plays are about equally good, don’t always take the same one.',
+    id: 'ilse', name: 'Scientist Ilya', sprite: 'scientist-gen4dp', title: 'It’s all been calculated', color: '#5b74c9', group: 'expert', aim: 1790,
+    bio: 'A physicist who knows the damage roll before you’ve picked the move. He sees nearly everything Dragonite sees, and plays it without fuss. Be hard to predict: when two plays are about equally good, don’t always take the same one.',
     mind: engine(0.007, 0, 1200), style: { damage: 0.01 },
     lines: {
       hello: ['Hypothesis: I win. Let’s test it.', 'Fascinating. A new sample!', 'Please don’t touch the glassware.'],
@@ -517,7 +517,7 @@ export const PEOPLE: Person[] = [
     },
   },
   {
-    id: 'amaru', name: 'Amaru', title: 'The one at the summit', color: '#b0692c', group: 'expert', aim: 1840,
+    id: 'amaru', name: 'Hiker Amaru', sprite: 'hiker-gen4', title: 'The one at the summit', color: '#b0692c', group: 'expert', aim: 1840,
     bio: 'A mountain guide who has walked every path of this game, most of them backwards. No habits, no favourites, no hurry. There is no trick to beating Amaru: play your best line every turn, and learn something from the climb.',
     mind: engine(0, 0, 2000), style: {},
     lines: {

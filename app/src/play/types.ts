@@ -115,7 +115,7 @@ export interface Bot {
   title: string;
   /** Two or three sentences on who they are and how to beat them. */
   bio: string;
-  /** web/img/bots/<id>.svg */
+  /** The address of its sprite (cast.ts). */
   avatar: string;
   /** Their colour in the page, a hex value readable on both themes. */
   color: string;

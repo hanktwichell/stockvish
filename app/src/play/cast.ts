@@ -6,9 +6,12 @@ import type { Bot, BotMood } from './types.ts';
 import { PEOPLE } from './cast/people.ts';
 import { ENGINE_TEAMS, TEAMS } from './cast/teams.ts';
 
-const avatar = (id: string) => `img/bots/${id}.svg`;
+/** Official Generation 4 sprites: the trainers from Showdown's collection, as the page's Pokémon, and the engines' Pokémon (Platinum) from PokeAPI's. */
+const trainer = (sprite: string) => `https://play.pokemonshowdown.com/sprites/trainers/${sprite}.png`;
+const DEX: Record<string, number> = { dragonite: 149, tyranitar: 248, salamence: 373, metagross: 376 };
+const pokemon = (family: string) => `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-iv/platinum/${DEX[family] || DEX.metagross}.png`;
 
-export const BOTS: Bot[] = PEOPLE.map(({ aim, ...p }) => ({ ...p, avatar: avatar(p.id), teams: TEAMS[p.id as keyof typeof TEAMS] }));
+export const BOTS: Bot[] = PEOPLE.map(({ aim, sprite, ...p }) => ({ ...p, avatar: trainer(sprite), teams: TEAMS[p.id as keyof typeof TEAMS] }));
 /** The Elo each is meant to have; the measured ones are in src/data/play/ratings.json. */
 export const AIMED: Record<string, number> = Object.fromEntries(PEOPLE.map(p => [p.id, p.aim]));
 
@@ -89,7 +92,7 @@ function engineBot(id: string, name?: string, ms = 2000): Bot {
   const [, family, version] = /^(.+?)-v?(\d.*)$/.exec(id) || [, id, ''], f = FAMILIES[family] || FAMILIES.metagross;
   return {
     id, name: name || `${family[0].toUpperCase()}${family.slice(1)} v${version}`, title: f.title, bio: f.bio, color: f.color, lines: f.lines,
-    avatar: avatar(`engine-${family in FAMILIES ? family : 'metagross'}`), group: 'engine',
+    avatar: pokemon(family), group: 'engine',
     mind: { engine: id, ms, fog: 0, blunder: 0 }, style: {}, teams: ENGINE_TEAMS,
   };
 }

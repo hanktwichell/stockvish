@@ -233,7 +233,7 @@ The Play tab (`src/play/`, `web/play.js`). `src/play/types.ts` holds what its pa
 - **Ratings are measured,** on the scale of the engines' own matches (`scripts/rate-bots.ts`). The engines keep their published Elo, though a browser gives them less time than they had. The page groups bots by the measured rating, not by the one they were meant to have. 4,219 closed-sheet games put the 24 bots between 654 and 1808, ±62 to 89 each, on a scale that rests on four Dragonite versions. No rating has been checked against people or on open sheets. Random legal moves nearly nine times in ten still rate about 790 with a real team, so the ladder can't go much lower without playing badly on purpose.
 - **Assisted games don't count:** taking a turn back or asking for a hint keeps the game going without a trophy at the end.
 - **Downloads.** The versions share networks and code as separate compressed files. None is fetched until its bot is picked, and none is part of the offline install.
-- **The characters are our own.** No characters from the games, no real players. The avatars are drawn by `scripts/art/bots.py`.
+- **The characters are Pokémon trainers** of the Generation 4 classes (Youngster Pip, Sailor Stig), with the official sprites, as the owner asked. The class fits what each one is like. Trainers come from Showdown's sprite collection and the engines' Pokémon (Platinum) from PokeAPI's, loaded by address like the app's other Pokémon sprites, not copied here. Offline the frame stays empty. No real players.
 
 ## The Coach tab
 

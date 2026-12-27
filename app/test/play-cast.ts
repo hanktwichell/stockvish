@@ -1,6 +1,6 @@
 /** Who the bots are: whole, legal and readable. Run with npx tsx test/play-cast.ts. */
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { AIMED, BOTS, botOf, engineBots } from '../src/play/cast.ts';
 import { importTeam, validateTeam } from '../src/data/sets.ts';
 import { formatDex } from '../src/data/formats.ts';
@@ -33,17 +33,13 @@ BOTS.forEach((b, i) => assert.ok(!i || groups.indexOf(b.group) >= groups.indexOf
 const light = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
 const contrast = (a: string, b: string) => { const [x, y] = [light(a), light(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-const paints = new Map<string, string>(), checked = new Set<string>();
+const checked = new Set<string>();
 function check(b: Bot) {
   assert.match(b.color, /^#[0-9a-f]{6}$/);
   for (const ground of ['#fdfefc', '#16251e']) assert.ok(contrast(b.color, ground) >= 3, `${b.id}: ${b.color} on ${ground} is ${contrast(b.color, ground).toFixed(2)}`);
   assert.ok(b.title.length <= 32 && b.bio.length > 80 && b.bio.length <= 330, `${b.id}: title or bio length (${b.title.length}, ${b.bio.length})`);
 
-  const svg = readFileSync(new URL(b.avatar, web), 'utf8');
-  assert.ok(statSync(new URL(b.avatar, web)).size < 6200, `${b.avatar} is small`);
-  assert.match(svg, /^<svg [^>]*viewBox="0 0 256 256"/);
-  assert.ok(!/<text|<script|<image|<style|<foreignObject|href|url\(\s*['"]?(?!#)|\son\w+=/i.test(svg), `${b.avatar}: a plain picture`);
-  if (paints.has(svg)) assert.equal(paints.get(svg), b.avatar, 'nobody looks like somebody else'); else paints.set(svg, b.avatar);
+  assert.match(b.avatar, b.group === 'engine' ? /^https:\/\/raw\.githubusercontent\.com\/PokeAPI\/sprites\/.*\/generation-iv\/platinum\/\d+\.png$/ : /^https:\/\/play\.pokemonshowdown\.com\/sprites\/trainers\/[a-z0-9-]+\.png$/);
 
   for (const mood of MOODS) {
     const lines = b.lines[mood] || [];

@@ -28,7 +28,7 @@ const Play = (() => {
   let cast = null, engines = [], game = null, curated = null, format = null, chosen = null, mine = null, taking = 0, resumed = false;
   const set = { team: '', sheets: 'open', bo3: false, bot: '', botTeam: {}, paste: '', quick: false };
 
-  const face = (b, size) => `<img class="pl-face" src="${esc(b.avatar)}" alt="" width="${size}" height="${size}" style="--bot:${hex(b.color)}">`;
+  const face = (b, size) => `<img class="pl-face" src="${esc(b.avatar)}" alt="" onerror="this.src='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='; this.onerror=null" width="${size}" height="${size}" style="--bot:${hex(b.color)}">`;
   const rated = b => (elo(b) == null ? '<span class="muted">not rated yet</span>' : `<b class="pl-elo" title="${b.rating.estimate ? 'Estimated from the engines’ own ladder' : `Measured over ${esc(b.rating.games)} games, give or take ${esc(Math.round(b.rating.margin))}`}">${elo(b)}</b>`);
   const typeTag = t => `<span class="pl-type" style="--t:${TYPE_COLOURS[t] || '#777'}">${esc(t)}</span>`;
   const chip = name => showdownSprite(name).replace('class="sprite"', `class="sprite" alt="${esc(name)}" title="${esc(name)}"`);
@@ -74,13 +74,13 @@ const Play = (() => {
     const first = botOf(chosen?.id) || botOf(set.bot) || list.find(b => !beaten(b.id)) || list[0];
     chosen = null;
     const lo = s && Math.floor(elo(s[0]) / 50) * 50, hi = s && Math.ceil(elo(s.at(-1)) / 50) * 50;
-    const card = b => `<button type="button" class="pl-card" data-bot="${esc(b.id)}" style="--bot:${hex(b.color)}">${face(b, 60)}<span class="pl-card-text"><span><b>${esc(b.name)}</b> ${trophy(b.id)}</span><span class="small muted">${esc(b.title)}</span><span class="small">${rated(b)}</span></span></button>`;
+    const card = b => `<button type="button" class="pl-card" data-bot="${esc(b.id)}" style="--bot:${hex(b.color)}">${face(b, 84)}<span class="pl-card-text"><span><b>${esc(b.name)}</b> ${trophy(b.id)}</span><span class="small muted">${esc(b.title)}</span><span class="small">${rated(b)}</span></span></button>`;
     const groups = GROUPS.map(([id, label]) => [label, list.filter(b => b.group === id)]).filter(g => g[1].length);
     const families = new Map();
     for (const b of list.filter(x => !GROUPS.some(g => g[0] === x.group))) families.set(familyOf(b), [...(families.get(familyOf(b)) || []), b]);
     const other = running && botOf(running.record.bot);
     el().innerHTML = `
-      ${running ? `<div class="card pl-resume">${face(other, 44)}<div class="grow"><b>Your game against ${esc(other.name)} is waiting.</b><span class="muted small">Starting another one drops it, and it won’t count.</span></div><button type="button" class="primary" id="pl-continue">Continue</button></div>` : ''}
+      ${running ? `<div class="card pl-resume">${face(other, 84)}<div class="grow"><b>Your game against ${esc(other.name)} is waiting.</b><span class="muted small">Starting another one drops it, and it won’t count.</span></div><button type="button" class="primary" id="pl-continue">Continue</button></div>` : ''}
       <div class="pl-home">
         <div class="card pl-slider">
           <h2>Choose your opponent</h2>
@@ -115,7 +115,7 @@ const Play = (() => {
     level.setAttribute('aria-valuetext', `${s && here != null ? `${here}: ` : ''}${b.name}`);
     const near = s && here != null ? nearest(here, 5) : bots().slice(Math.max(0, Math.min(bots().length - 5, bots().indexOf(b) - 2))).slice(0, 5);
     if (!near.includes(b)) near.splice(-1, 1, b);
-    $('#pl-near').innerHTML = near.map(x => `<button type="button" data-near="${esc(x.id)}" aria-pressed="${x === b}" title="${esc(x.title)}">${face(x, 40)}<span>${esc(x.name)}</span><span class="small muted">${elo(x) ?? ''}</span></button>`).join('');
+    $('#pl-near').innerHTML = near.map(x => `<button type="button" data-near="${esc(x.id)}" aria-pressed="${x === b}" title="${esc(x.title)}">${face(x, 44)}<span>${esc(x.name)}</span><span class="small muted">${elo(x) ?? ''}</span></button>`).join('');
     $$('[data-near]').forEach(n => n.addEventListener('click', () => { const id = n.dataset.near; choose(botOf(id), 'near'); $(`[data-near="${CSS.escape(id)}"]`)?.focus(); }));
     $$('.pl-gallery [data-bot]').forEach(x => x.setAttribute('aria-pressed', x.dataset.bot === b.id));
     if (changed) panel(b);
@@ -142,7 +142,7 @@ const Play = (() => {
   function panel(b) {
     const e = engineOf(b), r = resultOf(b.id), closedOk = !e?.sheets || e.sheets.includes('closed'), own = teamsOf(b);
     $('#pl-chosen').innerHTML = `
-      <div class="pl-who" style="--bot:${hex(b.color)}">${face(b, 104)}<div><h2>${esc(b.name)}</h2><p>${esc(b.title)}</p><p>${rated(b)} ${trophy(b.id)}</p></div></div>
+      <div class="pl-who" style="--bot:${hex(b.color)}">${face(b, 164)}<div><h2>${esc(b.name)}</h2><p>${esc(b.title)}</p><p>${rated(b)} ${trophy(b.id)}</p></div></div>
       <p class="pl-bubble">${esc(lineFor(b, 'hello') || 'Ready when you are.')}</p>
       <p>${esc(b.bio)}</p>
       ${r.w + r.l + r.t ? `<p class="muted small">You against ${esc(b.name)}: ${score(r)}.</p>` : ''}
@@ -270,7 +270,7 @@ const Play = (() => {
     const b = g.bot;
     el().innerHTML = `<div class="pl-game" style="--bot:${hex(b.color)}">
       <div class="card pl-stage">
-        <div class="pl-bar">${face(b, 60)}<div class="pl-name"><b>${esc(b.name)}</b> <span class="small">${rated(b)}</span><div class="pl-left" id="pl-left-bot"></div></div>
+        <div class="pl-bar">${face(b, 84)}<div class="pl-name"><b>${esc(b.name)}</b> <span class="small">${rated(b)}</span><div class="pl-left" id="pl-left-bot"></div></div>
           <div class="pl-talk"><p class="pl-bubble hidden" id="pl-bubble"></p></div></div>
         <div id="pl-field"></div>
         <div class="pl-bar mine"><div class="pl-name"><b>You</b> <span id="pl-score" class="small muted"></span><div class="pl-left" id="pl-left-you"></div></div>
