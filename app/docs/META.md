@@ -158,8 +158,9 @@ blind test, to be reported here whatever it says, for both.
 the eight rounds of Day 1: 39 and 36 teams), or none, at one, three or six times the weight of an online tournament; six is
 about a major. The forecaster stays the frozen one: a weight of three is the event given to it three times, and Day 2 is
 repeated until it weighs what its whole challenge does. The page opens with Day 2 only at three
-(`DEFAULT` in `victoryroad.py`; the owner's choice, 27 December), and the test field and the items' worth are made from that; the
-pairs and the teams to bring follow the switches: rated against that setting's field, with the challenges' results counted as
+(`DEFAULT` in `victoryroad.py`; the owner's choice, 27 December), and everything on the tab follows the
+switches: the pairs, the items' worth, the teams to bring, and the field that "Test against this field" and the Team Finder
+play (`fieldAs` in `src/engine/teamfinder.ts`; the opening book keeps the default's). Teams are rated against that setting's field, with the challenges' results counted as
 often as its weight says (every team's record, not only Day 2's, whose players all did well). The
 forecast on record has every setting, so Atlanta will judge them all; the plain frozen forecaster is all teams at one.
 
@@ -210,6 +211,6 @@ cd ../.. && npx tsx scripts/build-meta.ts   # web/meta.json and src/data/field/
 proof by damage; `python3 fit.py check` the leave-a-regulation-out check. To change the forecaster, delete `FROZEN`, and call
 whatever comes out for these 16 majors not blind.
 
-**For the engine.** `src/data/field/<format>.json` holds real teams as Showdown exports: for Reg M-D 94 drawn so that
+**For the engine.** `src/data/field/<format>.json` holds (in `teams`) real teams as Showdown exports: for Reg M-D 94 drawn so that
 together they look like the forecast field (any number of the first ones is a fair sample), for Reg M-C and M-B the top cuts
-of their majors. Majors' lists don't give natures, and none give stat points: those are the usual ones for the set.
+of their majors. `views` says which teams each other setting plays, as places in `teams` followed by `more`. Majors' lists don't give natures, and none give stat points: those are the usual ones for the set.

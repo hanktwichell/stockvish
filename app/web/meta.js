@@ -53,7 +53,7 @@ const Meta = (() => {
     $$('[data-vr-teams], [data-vr-weight]').forEach(b => b.addEventListener('click', () => {
       const by = b.dataset.vrTeams ? 'vr-teams' : 'vr-weight', to = b.getAttribute(`data-${by}`);
       if (by === 'vr-teams') count = to; else weight = Number(to);
-      next(); bring(); $(`[data-${by}="${to}"]`).focus();
+      next(); bring(); sayField(); $(`[data-${by}="${to}"]`).focus();
     }));
   }
 
@@ -65,17 +65,17 @@ const Meta = (() => {
         <div class="row" role="group" aria-label="Victory Road teams that count"><span>Victory Road teams</span>${pick('data-vr-teams', count, [['all', 'All'], ['day2', 'Day 2 only', 'Those still playing after the eight rounds of Day 1'], ['off', 'None']])}</div>
         <div class="row" role="group" aria-label="Weight of the Victory Road teams"><span>Weight</span>${pick('data-vr-weight', weight, [[1, '×1', 'Like any other online tournament'], [3, '×3', 'Like three online tournaments'], [6, '×6', 'About as much as a major']])}</div>
       </div>
-      <p class="muted small" id="vr-record">At the ${view.of} Reg M-C majors, ${count === 'off' ? `leaving Victory Road out had ${pc(view.right, 1)} of team slots right` : `this setting would have had ${pc(view.right, 1)} of team slots right, against ${pc(without.right, 1)} without Victory Road, and been the better one at ${view.better}`}. The settings differ by less than half a point on average, so none is clearly best. They change everything in this box and the teams to bring. What an item is worth, and the field that teams are tested against, stay with ${n.setting.teams === 'day2' ? 'Day 2 only' : 'All'}, ×${n.setting.weight}.</p>`;
+      <p class="muted small" id="vr-record">At the ${view.of} Reg M-C majors, ${count === 'off' ? `leaving Victory Road out had ${pc(view.right, 1)} of team slots right` : `this setting would have had ${pc(view.right, 1)} of team slots right, against ${pc(without.right, 1)} without Victory Road, and been the better one at ${view.better}`}. The settings differ by less than half a point on average, so none is clearly best. They change everything in this box, the teams to bring, and the field that teams are tested against.</p>`;
   }
 
   function bring() {
-    const n = data.next, t = data.test, picks = (chosen() || n).bring.map(k => n.roster[k]), cards = picks.map((b, i) => `<div class="team-card">
+    const n = data.next, view = chosen() || n, t = data.test, picks = view.bring.map(k => n.roster[k]), cards = picks.map((b, i) => `<div class="team-card">
       <div class="head"><div><span class="muted">#${i + 1}</span> <b>${esc(b.species.slice(0, 2).join(' + '))}</b></div><div class="row">
         <button class="small" data-meta-test="${i}">Test against this field</button><button class="small" data-meta-mine="${i}">Use as my team</button><button class="small" data-meta-opp="${i}">Use as opponent</button><button class="small" data-meta-copy="${i}">Copy team</button></div></div>
       ${strip(b.species)}
       <p class="small">These six: won ${b.played[1]} of ${b.played[2]} matches, ${b.played[0]} players.${b.near[0] > b.played[0] ? ` With five of them the same: ${b.near[1]} of ${b.near[2]} (${pc(b.near[1] / b.near[2])}), ${b.near[0]} players.` : ''}</p>
       <details><summary>Team (Showdown export; the stat points are the usual ones)</summary><pre class="paste">${esc(b.paste)}</pre></details></div>`).join('');
-    const better = n.builds.filter(b => b.worth > 0).slice(0, 8), worse = n.builds.filter(b => b.worth < 0).reverse().slice(0, 8);
+    const better = view.builds.filter(b => b.worth > 0).slice(0, 8), worse = view.builds.filter(b => b.worth < 0).reverse().slice(0, 8);
     const builds = l => `<table><tr><th>Pokémon</th><th>Item</th><th class="num">Of its teams</th><th class="num">Points</th></tr>${l.map(b => `<tr><td>${mon(b.name)}</td><td>${esc(b.item)}</td><td class="num">${pc(b.share)}</td><td class="num ${b.worth > 0 ? 'good-text' : 'bad-text'}">${b.worth > 0 ? '+' : '−'}${Math.abs(b.worth).toFixed(1)}</td></tr>`).join('')}</table>`;
     $('#meta-bring').innerHTML = `<h2>What to bring against it</h2>
       <p>Teams people have played, rated against the forecast field from who beat whom at ${data.history.length} majors and online. Treat it as a shortlist: in the blind test, players close to a top-ten pick won ${pc(t['picks won'], 1)} of their matches, those close to the last top eight ${pc(t['copied won'], 1)}.</p>
@@ -155,5 +155,8 @@ const Meta = (() => {
       <ul class="facts"><li>It beat each of the three simple guesses at 14 or more of the 16 majors.</li><li>${t['moves right'].replace('/', ' of ')} changes of three points or more went the way it said.</li><li>The fifth of each field it rated best won ${pc(t.fifths[0], 1)} of its matches, the worst fifth ${pc(t.fifths[4], 1)}.</li><li>Worst case: Worlds, 83% of slots right, and its team ratings meant nothing there.</li><li>Online play does most of the work: the forecast adds ${(100 * (t.forecast - t.online)).toFixed(1)} points to it.</li></ul></div>
       <p class="small"><a href="https://github.com/hanktwichell/stockvish/blob/main/app/docs/META.md" target="_blank" rel="noopener">The method, the rules of the test and all results</a> · Data: official results through pokedata.ovh, online tournaments from play.limitlesstcg.com</p>`;
   }
-  return { show };
+  /** The switches, once the forecast has been opened; and the field they stand for, as the finder's `against`. */
+  const setting = () => (data?.next.views ? { teams: count, weight: count === 'off' ? 0 : weight } : null);
+  const field = () => { const s = setting(); return s ? `field:${s.teams}:${s.weight}` : 'field'; };
+  return { show, setting, field };
 })();

@@ -50,10 +50,12 @@ const shot = process.env.META_SHOTS;
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `the page scrolls sideways at ${width}`);
     }
     // A pick goes to the finder's test, in the forecast's regulation, against the forecast's field.
+    await page.click('[data-vr-teams=all]'); await page.click('[data-vr-weight="6"]');
     await page.click('[data-meta-test="0"]');
     await page.waitForSelector('#finder-results .test-team', { timeout: 120000 });
     assert.equal(await page.inputValue('#format'), 'gen9championsvgc2026regmd');
-    assert.match(await page.textContent('#finder-results h2'), /field forecast for Atlanta/);
+    assert.match(await page.textContent('#finder-results h2'), /field forecast for Atlanta, Victory Road all teams ×6/);
+    assert.match(await page.textContent('#against option[value=field]'), /Victory Road all teams ×6/);
     assert.match(await page.textContent('#against'), /real teams.*recent top cuts/s);
     if (shot) await page.screenshot({ path: `${shot}-finder.png` });
     assert.deepEqual(errors, []);
