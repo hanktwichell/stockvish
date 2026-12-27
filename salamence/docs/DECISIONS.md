@@ -158,3 +158,9 @@ entry that overturns one names it.
 - `d64`: goes on if its interval against `c64` is clear of 50%.
 - v1.6 is what passes, together against v1.5: clear of 50% in the simulator, then a match in Showdown on a freshly drawn locked team set that v1.5 plays too.
 - Why: rules are set before the results (reason for these particular marks not given). Decided: session.
+
+## D34. A small round 11 of self-play on this machine (Dec 27, 17:25). Uses D31's reservation
+- What: 300,000 games by `c64` (shards 19-24), then `e64` from `c64` and `e128` from `c128`. Rules for both set beforehand (LOG.md "Round 11"). Garchomp's session was told beforehand, as D31 asks, and had no objection.
+- Why: the three items agreed with Garchomp have run dry. All three v1.6 trials failed: `d64` 50.5% ± 1.3; preview from `c128` 46.9% ± 1.4, from `c64` 46.9% ± 1.5.
+- Note: it starts from the same networks as Garchomp's training, so the two are not independent. Round 10's first-half shards were deleted for room.
+- Rejected: reason not given for other options. Decided: session.
