@@ -1023,3 +1023,36 @@ Dragonite can't play them, so the built-in search was the judge (`scripts/fairpl
 - Nobody known to have had help is in the data. "A person following Stockvish" is simulated, whether they ask on every turn or a few.
 - Reg M-C and M-D only. Of M-B there were 27 people's ladder games and no engine's.
 - Only 75 turns are from after the human model was trained (23 December), too few to say whether it knows the older games better than it should. It predicts them about as well (0.63 ±0.34 bits a turn over an even guess, against 0.65 before).
+
+## Play: how strong the bots are
+
+4,219 closed-sheet Reg M-D games between the bots and against Dragonite 1.0, 1.3, 1.5 and 1.9, whose published Elo is taken as exact (`scripts/rate-bots.ts`).
+
+| Bot | Elo |
+|---|---|
+| Tunde | 654 ±80 |
+| Pip | 793 ±77 |
+| Wen | 972 ±74 |
+| Stig | 1067 ±73 |
+| Tilda | 1124 ±75 |
+| Priya | 1137 ±75 |
+| Nilo | 1164 ±74 |
+| Zuri | 1189 ±74 |
+| Nanda | 1243 ±74 |
+| Rafa | 1262 ±73 |
+| Marisol | 1284 ±71 |
+| Zdenka | 1377 ±80 |
+| Dario | 1381 ±62 |
+| Minh | 1430 ±89 |
+| Bao | 1472 ±86 |
+| Jun | 1509 ±84 |
+| Tomasz | 1523 ±84 |
+| Solveig | 1552 ±81 |
+| Morwenna | 1568 ±82 |
+| Sigrun | 1592 ±79 |
+| Adaeze | 1689 ±77 |
+| Ekow | 1728 ±78 |
+| Ilse | 1754 ±80 |
+| Amaru | 1808 ±78 |
+
+Neighbours on this list can be in either order. In a browser Salamence and Metagross look at about a quarter and a fifth as many positions as their native programs, so they should play below their published Elo there.
