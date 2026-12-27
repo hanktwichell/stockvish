@@ -1,7 +1,70 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-27T09:39:40.720Z",
+ "updated": "2026-12-27T09:44:48.661Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2735024487",
+   "date": "2026-12-27T09:40:08.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "salamence-1.2",
+   "arm": "bo3-1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "rating": 1470,
+   "ratingAfter": 1498,
+   "oppRating": 1626,
+   "opp": "b1a37e6d89",
+   "oppBot": null,
+   "oppTeam": [
+    "Tyranitar",
+    "Sneasler",
+    "Indeedee",
+    "Excadrill",
+    "Salamence",
+    "Corviknight"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 15,
+     "ourBrought": [
+      "Salamence",
+      "Gholdengo",
+      "Rillaboom",
+      "Excadrill"
+     ],
+     "oppBrought": [
+      "Salamence",
+      "Corviknight",
+      "Excadrill",
+      "Tyranitar"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2735024488"
+    },
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Salamence",
+      "Gholdengo",
+      "Rillaboom"
+     ],
+     "oppBrought": [
+      "Salamence",
+      "Corviknight",
+      "Excadrill",
+      "Tyranitar"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2735024774"
+    }
+   ],
+   "archetype": "Mega Salamence / Corviknight / Excadrill / Indeedee"
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2735023753",
    "date": "2026-12-27T09:36:37.000Z",
