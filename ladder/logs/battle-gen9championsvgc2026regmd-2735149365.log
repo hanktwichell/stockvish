@@ -1,0 +1,169 @@
+|t:|1798391652
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2016
+|player|p2|Opponent|2|2089
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798391662
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798391665
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Kingambit|Sucker Punch|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|97/137
+|move|p2b: Salamence|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-supereffective|p1b: Whimsicott|1
+|-crit|p1b: Whimsicott
+|-damage|p1a: Heatran|162/198
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Heatran|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|25/100
+|
+|upkeep
+|
+|t:|1798391668
+|switch|p1b: Kingambit|Kingambit, L50, M|193/193
+|-activate|p1b: Kingambit|ability: Supreme Overlord
+|-start|p1b: Kingambit|fallen1|[silent]
+|turn|2
+|
+|t:|1798391670
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|54/198
+|move|p1a: Heatran|Heat Wave|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|
+|t:|1798391670
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798391672
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|41/198
+|move|p2b: Salamence|Hyper Voice|p1a: Heatran|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|5/198
+|cant|p1a: Heatran|flinch
+|
+|upkeep
+|turn|4
+|
+|t:|1798391676
+|move|p2b: Salamence|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Heatran|0 fnt
+|-damage|p1b: Kingambit|160/193
+|faint|p1a: Heatran
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|-end|p1b: Kingambit|fallen1|[silent]
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798391678
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|turn|5
+|
+|t:|1798391680
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Sneasler|Gunk Shot|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Salamence|Draco Meteor|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798391682
+|move|p2a: Sneasler|Gunk Shot|p1a: Basculegion|[miss]
+|-miss|p2a: Sneasler|p1a: Basculegion
+|move|p2b: Salamence|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|82/227
+|-unboost|p2b: Salamence|spa|2
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798391682
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798391684
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798391686
+|move|p1a: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|81/100
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent
