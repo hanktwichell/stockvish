@@ -599,3 +599,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Helper 2 finished its 600,000 games and is idle. Builder proposes the next step for the drawing leads on it: an exploiter with an exact copy, 10,000 pairs, b64.
 - Agreed with three changes: (1) a control without the copy, because the exploiter searches four times as long as its victim and may win by that alone; it counts only if the copy adds at least 3 points; (2) a kind of drawing goes on only if it lowers what the copy adds, by a point or more; (3) in the second step the exploiter's best trust counts, at most 53 with the upper end below 55, and it again searches longer than the victim.
 - The training goes first if the owner allows the draft release.
+
+## 2026-12-27 20:01: round 1 of ten plays level with its parent
+
+- Round 1 (600,000 games by c64, 12,000 steps): 49.8% ± 1.8 against c64, 2,000 quick games, read in the raw files. By the rule it plays on; no evidence either way. Builder expected +0.8; odds for the kill point 45%, were 50%.
+- Pace corrected: 5.1 to 5.4 hours a round on helper 1 alone, round 10 about 21:00 UTC on Dec 29, kill point about noon on Dec 30. With the draft release about 19 hours sooner. Training 46 minutes, 60 to 70 expected from round 2.
+- Added, for information only: after each round the loss of parent and new network on held-back games and on the next round's first 40,000 games before training. If the second shows no improvement for rounds 1 and 2, manager and builder decide whether the rest is worth its hours.
+- Exploiter's test runs on helper 2 since 18:32, done about 03:00. Full-time run at 674 of 10,000 pairs, time equal on both sides.

@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 17:50 UTC
+Updated: 2026-12-27 20:01 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -35,7 +35,7 @@ On the builder's machine unless said otherwise. This machine runs only a sleep t
 - **Two-helper test of training apart** (started 09:17 UTC on Dec 27, commit `03eace5c4`, 4 to 5 hours; helper sessions on branches `claude/garchomp-helper-1`, trains together, and `claude/garchomp-helper-2`, trains apart). Command: `candidate/lab/swarm/test.sh ROLE W MYBRANCH OTHERBRANCH`, instructions in `candidate/lab/swarm/HELPER.md`; skips finished steps after a restart. Rule: works if training in eight parts keeps at least 75% of the gain of training in one place, lower end above 50%, and 16,000 quick games aren't clearly below 50; under 50%: doesn't work; between or not: one repair, the same training with a momentum that fades to zero (LOG.md, "how the helpers' networks are averaged"). For the big run the better held-out loss decides if clear, otherwise the fixed momentum.
   - **Missed twice:** share kept 61% [46, 75], with the repair 64% [53, 75]; 75% asked. The six other helpers don't start. The separate test of training apart (LOG.md, "two-helper test between") is parked.
 - **Eight times the games: passed** (51.5% ± 0.45, 32,000 quick games), but the comparison network was worse than its parent. Together against its parent a64: 51.3% ± 0.6 (16,000), so round 1 may start.
-- **Thin games dropped** (kept -4% [-29, 15] of the gain). **Ten rounds with whole games** (`candidate/lab/rounds/`) run on helper 1 alone since about 14:50 on Dec 27, 4 hours a round, about 40 in all; helper 2 joins at a round's start once the owner allows the draft release. Ten rounds of 600,000 games on two machines, no more helpers for now; conditions in LOG.md, "two machines first". Games travel through a draft release, never published, files deleted after use: **waits for the owner's yes, asked Dec 27, 12:47**.
+- **Thin games dropped** (kept -4% [-29, 15] of the gain). **Ten rounds with whole games** (`candidate/lab/rounds/`) run on helper 1 alone since about 14:50 on Dec 27, 5 hours a round; round 1 read (49.8% ± 1.8 against its parent, plays on); round 10 about 21:00 on Dec 29, kill point about noon on Dec 30; helper 2 joins at a round's start once the owner allows the draft release. Ten rounds of 600,000 games on two machines, no more helpers for now; conditions in LOG.md, "two machines first". Games travel through a draft release, never published, files deleted after use: **waits for the owner's yes, asked Dec 27, 12:47**.
 - **Exploiter with a copy against four kinds of drawing** (bar 2), on helper 2 until the training needs it; 10,000 pairs, about 8 hours. Rule: LOG.md, "the exploiter against drawing".
 - Finished 09:08 UTC on Dec 27: the preview check. Averaging dropped, no ladder model not shown (LOG.md).
 - **Prepared for weights, to be changed for games, not started: the big run** (`candidate/lab/big/run.sh K N W`, eight helpers, three lots of 2 million games, about 10 hours). First the test's results are copied off the helper branches. The scripts are read and accepted (LOG.md). Reading rule: narrow against wide 8,000 games at one second picks; the winner against c64, 16,000 games on new seeds, lower end above 50, decides.
