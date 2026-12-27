@@ -1,0 +1,141 @@
+|t:|1798352536
+|gametype|doubles
+|player|p1|Stockvishy|170|1874
+|player|p2|Opponent|2|2049
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798352544
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-fail|p1a: Metagross|unboost|[from] ability: Clear Body|[of] p1a: Metagross
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798352547
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Indeedee|Helping Hand|p1a: Metagross
+|-singleturn|p1a: Metagross|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Delphox|Heat Wave|p1b: Indeedee|[spread] p1a
+|-miss|p2a: Delphox|p1b: Indeedee
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|53/155
+|move|p1a: Metagross|Psychic Fangs|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|24/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798352549
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Indeedee|[spread] p1a
+|-activate|p1b: Indeedee|move: Protect
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|21/155
+|move|p2a: Delphox|Heat Wave|p1b: Indeedee|[spread] p1a
+|-activate|p1b: Indeedee|move: Protect
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|upkeep
+|
+|t:|1798352552
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|turn|3
+|
+|t:|1798352554
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|move|p2a: Delphox|Heat Wave|p1b: Indeedee|[spread] p1a,p1b
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|211/277
+|-damage|p1b: Indeedee|101/177
+|-status|p1a: Regidrago|brn
+|move|p1a: Regidrago|Dragon Energy|p2a: Delphox|[spread] p2a
+|-immune|p2b: Sylveon
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|-damage|p1a: Regidrago|184/277 brn|[from] item: Life Orb
+|move|p1b: Indeedee|Psychic|p2b: Sylveon
+|-damage|p2b: Sylveon|68/100
+|
+|-damage|p1a: Regidrago|167/277 brn|[from] brn
+|upkeep
+|
+|t:|1798352555
+|switch|p2a: Salamence|Salamence-Mega, L50, F|100/100
+|turn|4
+|
+|t:|1798352557
+|move|p2a: Salamence|Hyper Voice|p1a: Regidrago|[spread] p1a,p1b
+|-damage|p1a: Regidrago|56/277 brn
+|-damage|p1b: Indeedee|38/177
+|move|p2b: Sylveon|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1a: Regidrago
+|faint|p1b: Indeedee
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798352558
+|switch|p1a: Whimsicott|Whimsicott, L50, F|137/137
+|turn|5
+|
+|t:|1798352560
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798352562
+|move|p2a: Salamence|Hyper Voice|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/137
+|move|p1a: Whimsicott|Moonblast|p2b: Sylveon
+|-damage|p2b: Sylveon|38/100
+|move|p2b: Sylveon|Hyper Voice|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Opponent
