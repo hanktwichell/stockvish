@@ -1,0 +1,150 @@
+|t:|1798387434
+|gametype|doubles
+|player|p1|Stockvishy|170|1883
+|player|p2|Opponent|2|2067
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798387444
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798387446
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Sylveon|Quick Attack|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-damage|p1a: Charizard|95/155
+|move|p1a: Charizard|Heat Wave|p2a: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|62/100
+|-damage|p2b: Sylveon|45/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798387450
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Sylveon|Quick Attack|p1b: Whimsicott
+|-crit|p1b: Whimsicott
+|-damage|p1b: Whimsicott|97/137
+|move|p1a: Charizard|Heat Wave|p2a: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|23/100
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p2a: Salamence|Hyper Voice|p1b: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Charizard|37/155
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798387452
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798387454
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence|[spread] 
+|-activate|p2a: Salamence|move: Protect
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798387457
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-crit|p2b: Basculegion
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Salamence
+|faint|p2b: Basculegion
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798387457
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|turn|5
+|
+|t:|1798387459
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|
+|-weather|none
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798387462
+|move|p1a: Sneasler|Dire Claw|p2a: Delphox
+|-damage|p2a: Delphox|38/100
+|move|p2a: Delphox|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Regidrago|Earth Power|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|-damage|p1b: Regidrago|223/277|[from] item: Life Orb
+|
+|win|Stockvishy
