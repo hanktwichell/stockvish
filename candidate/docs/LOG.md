@@ -1029,3 +1029,18 @@ r8 (again, new dice), `b64` and `a128`, one second a move each on the 3,000 posi
 **By the manager's earlier ruling:** a judge that survives while C doesn't pass means "wait for Salamence v1.5", not a lever of Garchomp's own. The preview check goes on as planned. My own expectation of v1.5 rises: that its networks bring something at full time was a guess until now, and is now likely, though not shown in games.
 
 Raw: `results/phase1/truth/w23.txt`, `survive.out`; `python3 survive.py t23.txt v23.txt w23.txt s23.txt`.
+
+### Restart at 04:20 UTC, and the clean speed numbers (04:24 UTC)
+The container was restarted at 04:20 UTC, on a slightly faster processor (2.3 instead of 2.1 GHz). No finished result was lost: A3 had ended at 04:18, check 1 carries on at preview 8,304 of 10,800 (last line whole, no doubles). The gate had just begun and starts from the beginning.
+**Caught by the restart:** the gate's script would have used an old program of the same name (`cl6`, Dec 26) without the third arm. It now has a name of its own (`cl_own1`).
+
+**Speed of learning from results, idle cores** (n122's play, 17.8 decisions a game, one pass; learning measured with four learners at once, playing on one core before the restart):
+
+| | played / learned a second a core | games a day, four cores | 8 million games | 330 million |
+|---|---|---|---|---|
+| 64 wide | 15,700 / 7,450 decisions | 98 million | 2.0 h | 3.4 days |
+| 128 wide | 6,800 / 4,030 decisions | 49 million | 3.9 h | 6.7 days |
+| 256 wide | not played / 2,010 decisions | about 23 million (estimate) | about 8 h | about 14 days |
+
+- That is nearly twice my rough numbers of the busy machine, and it assumes nothing is lost in between: four learners would have to average their lessons, which isn't built or measured. One learner on four threads is no way: that run was broken off, and its only reading, disturbed by other programs, was slower than one thread.
+- So the run of the rule would take 2.5 to 3 hours and its matches about an hour, not 3.5 to 4.5 plus one.
