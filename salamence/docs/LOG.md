@@ -520,3 +520,6 @@ the learning rate where it was but the optimizer's own averages started afresh; 
 
 **Does self-play's looser play teach the wrong lessons?** (Garchomp's session, 03:47 UTC.) Against the same 3,000 positions played on with drawn moves r8's squared error is 25% [8, 40] lower, and 23% [6, 38] with moves chosen
 about as in our self-play. Three other engines' networks drop about as much, so it doesn't show that ours learned the wrong lessons. No self-play from likeliest moves for now.
+
+**The networks after a full second of search** (Garchomp's session, 04:22 UTC; the same 3,000 positions, equal time, squared error of the searched win chance): `a128` 16% [9, 23] less than r8, `b64` 11% [6, 17] less; `a128` against
+`b64` 5% less [12 less, 3 more], so not shown. The new networks' lead survives the search, and at one second the wide one's price is about paid for. Which of them wins more games at that time is still for a match to say.
