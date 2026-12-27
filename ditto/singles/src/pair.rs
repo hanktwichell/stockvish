@@ -91,6 +91,10 @@ pub fn hit(a: &M, d: &M, id: u16, tera: bool) -> f32 {
     let burn = if phys && a.status == 2 && a.abil != "guts" && k != "facade" { 0.5 } else { 1.0 }; let crit = if matches!(da, "battlearmor" | "shellarmor") { 1.0 } else if matches!(k, "wickedblow" | "surgingstrikes" | "flowertrick" | "frostbreath" | "stormthrow") { 1.5 } else { match m.d.crit_ratio { 0 | 1 => 1.02, 2 => 1.06, _ => 1.25 } };
     let dmg = (((2.0 * a.level / 5.0 + 2.0).floor() * p * at / df.max(1.0) / 50.0) + 2.0) * 0.925 * x * e * burn * crit; (dmg * acc.min(1.0) / d.hp.max(1.0)).min(2.0)
 }
+/// The best attack of each on the other, and whether the first is faster (1), slower (-1) or as fast.
+pub fn two(a: &M, b: &M) -> (f32, f32, i8) {
+    let g = |a: &M, d: &M| a.moves[..a.n].iter().map(|m| hit(a, d, *m, false)).fold(0.0, f32::max); let (x, y) = (speed(a), speed(b)); (g(a, b), g(b, a), (x > y) as i8 - (x < y) as i8)
+}
 pub fn all(f: &Feat) -> ([[Option<M>; 6]; 2], Pairs) {
     let t = [0, 1].map(|s| std::array::from_fn(|i| read(f, s, i))); let mut o = Pairs { best: [[[0.0; 6]; 6]; 2], fast: [[[0; 6]; 6]; 2] };
     for s in 0..2 { for i in 0..6 { let Some(a) = &t[s][i] else { continue }; let va = speed(a); for j in 0..6 { let Some(d) = &t[1 - s][j] else { continue };

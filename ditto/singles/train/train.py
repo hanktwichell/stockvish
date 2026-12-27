@@ -45,7 +45,8 @@ class Net(nn.Module):
     def dump(s, path):
         """All weights as little-endian f32, in this order; matrices by output row."""
         w = [s.mon.weight, s.act.weight, s.fld.weight, s.num.weight, s.num.bias, s.place, s.b1, s.l2.weight, s.l2.bias, s.out.weight, s.out.bias, s.q.weight, s.q.bias, s.mv.weight, s.mb.weight, s.sw.weight, s.sw.bias, s.wm.weight, s.wa.weight, s.wf.weight, s.wn.weight]
-        head = [np.array([7778, M, H1, H2, Q, PAIR], '<f4')] if (M, H1, H2, Q, PAIR) != (96, 256, 48, 48, 0) else []
+        if P: w += [s.p1, s.p0, s.p2, s.pm.weight, s.pm.bias, s.ps.weight, s.ps.bias]
+        head = [np.array([7779, M, H1, H2, Q, PAIR, P], '<f4')] if P else [np.array([7778, M, H1, H2, Q, PAIR], '<f4')] if (M, H1, H2, Q, PAIR) != (96, 256, 48, 48, 0) else []
         np.concatenate(head + [x.detach().numpy().astype('<f4').ravel() for x in w]).tofile(path)
 class Both:
     """A file of records with its .pr beside it, read as one."""
