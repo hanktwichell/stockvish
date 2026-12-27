@@ -28,7 +28,19 @@ function shown(log, side) {
 }
 const ratings = raw => Object.fromEntries((raw || []).map(l => /^\|raw\|(.+?)'s rating: (\d+) &rarr; <strong>(\d+)</.exec(l)).filter(Boolean).map(m => [toID(m[1]), {before: +m[2], after: +m[3]}]));
 
-const games = [];
+/** For the engines' builders, every choice of a game: TURN:VALUE:SHARE in singles, TURN:VALUE:HUMAN:SHARE in doubles. VALUE is the win chance (%) the engine
+ *  gave itself, HUMAN the figure it calls "human", SHARE how often it wanted the play it chose (%); a dash where it said none. */
+function values(g) {
+  const hundred = m => m ? Math.round(m[1] * 100) : '-';
+  return (g.thinking || []).map((t, i) => {
+    const said = (t.info || []).join(' '), v = /value ([\d.]+)/.exec(said);
+    if (!singles) { const p = (t.policy || []).find(x => x.choice === t.choice); return `${t.turn ?? '?'}:${hundred(v)}:${hundred(/human ([\d.]+)/.exec(said))}:${p ? Math.round(p.p * 100) : '-'}`; }
+    const share = v && new RegExp((t.answer || '').replace(/[^a-z0-9 ]/g, '') + ' (\\d+)%').exec(said);
+    return `${((g.choices || [])[i] || {}).turn ?? '?'}:${hundred(v)}:${share ? share[1] : '-'}`;
+  }).join(' ');
+}
+
+const games = [], lines = [];
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^battle-.*\.json$/.test(f)) : []) {
   const g = read(f); if (!g || g.format !== format || own(g.opponent)) continue;
   const foe = g.side === 'p1' ? 'p2' : 'p1', log = g.log || [], id = toID(g.opponent), t = log.find(l => /^\|t:\|\d/.test(l));
@@ -37,7 +49,10 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^battle-.*
     rating: us ? us.before : g.ratings[g.side] ?? null, ratingAfter: us ? us.after : null, oppRating: them ? them.before : g.ratings[foe] ?? null,
     opp: labels && id ? crypto.createHash('sha256').update(labels.salt + id).digest('hex').slice(0, 10) : null, oppBot: labels ? labels.ranks[id] ?? null : null,
     ourTeam: shown(log, g.side), oppTeam: shown(log, foe), decisions: think.length, missed: think.filter(x => singles ? !x.answer || x.answer === 'default' : !x.engine).length, replay: g.room === open(g.room) && g.replay || null});
+  const G = games.at(-1), room = /-(\d+)$/.exec(G.room)[1].slice(-7), won = g.result[0].toUpperCase();
+  if ((g.thinking || []).length) lines.push(singles ? `${room} ${won} ${values(g)}` : `${G.oppRating ?? '-'} ${room} ${G.version} ${won} ${values(g)}`);
 }
 games.sort((a, b) => b.date.localeCompare(a.date));
 fs.writeFileSync(out, JSON.stringify({about: `Random ${kind} ladder games, newest first. Written by ladder/record-random.js.`, updated: new Date().toISOString(), games}, null, 1) + '\n');
+fs.writeFileSync(path.join(path.dirname(out), `random-${kind}-values.txt`), lines.sort().join('\n') + '\n');
 console.log(`recorded ${games.length} random ${kind} games`);
