@@ -1,11 +1,11 @@
 # Dragonite: state
 
-Updated: 2026-12-27 18:52 UTC
+Updated: 2026-12-27 20:15 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
 Dragonite is Stockvish's main engine for VGC doubles: a Rust simulator and search (`src/`), and a Node harness that plays on Showdown (`harness/`). **v1.9** is frozen and on the ladder; **v1.12** is frozen and approved for its ladder round; it holds what v1.10 and v1.11 found, all about
-team preview. The owner's standing request (Dec 27): keep developing to v1.15, one tested improvement a version. **v1.13** is frozen and waits for the owner's yes: Dragonite's preview, Salamence v1.4's moves. Next step: v1.14, best of three.
+team preview. The owner's standing request (Dec 27): keep developing to v1.15, one tested improvement a version. **v1.13** is frozen and approved for 250 ladder games after v1.12's: Dragonite's preview, Salamence v1.4's moves. Next step: v1.14, best of three.
 
 ## Versions
 | Version | State | Commit | Settings | Evidence |
@@ -15,7 +15,7 @@ team preview. The owner's standing request (Dec 27): keep developing to v1.15, o
 | 1.10 | not played by itself, part of 1.12 | - | v1.9's + `lk=0.45/data/candidates/salamence_net.bin:um:book=data/candidates/book_martyrs.jsonl`; the Commander fix is always on | the look about +1.0 ±0.6 as met (simulated), the book +3.4 ±1.6 for The Martyrs, +4.9 ±2.1 for the new Team S on new dice; six games on real Showdown without a fault |
 | 1.11 | not played by itself, part of 1.12 | - | `lk=0.55/data/candidates/look_v111.bin` instead of Salamence's net | ladder games it hadn't seen: 1.70% of who won explained against 1.19%; simulated -0.0 ±1.8 as met: no clear harm |
 | 1.12 | **frozen Dec 27**, plays 250 games after The Martyrs' round (owner's yes) | the commit titled "Dragonite v1.12" | `rc=3:pm=0,0,1@data/candidates/salamence_net.bin` instead of `rc=6:rh=...`; `lk=` share 0.3 of look_v111 | ladder games: 1.97% against 1.05%; simulated +2.0 ±1.7 as met; 12 games on real Showdown without a fault |
-| 1.13 | **frozen Dec 27**, waits for the owner's yes | c3614310b, with Salamence v1.4's released binary (main's 8f15fcfae) | v1.12's + `bk:mv=SALAMENCE_BINARY:ms=...`, below | 120-80 against v1.12 and 50-50 against Salamence v1.4 at ladder settings; 24 games on real Showdown without a fault |
+| 1.13 | **frozen Dec 27**, plays 250 games after v1.12's round (owner's yes) | c3614310b, with Salamence v1.4's released binary (main's 8f15fcfae) | v1.12's + `bk:mv=SALAMENCE_BINARY:ms=...`, below | 120-80 against v1.12 and 50-50 against Salamence v1.4 at ladder settings; 24 games on real Showdown without a fault |
 
 v1.9's normal-ladder spec: `eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=FILE:pick=max:style=cautious:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1`
 
@@ -28,13 +28,13 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 1. **Which team for best of three (v1.14)** (this machine): `tools/swarm/compare.sh` with seven of our teams, open sheets, against the 38 sixes our best-of-three bots met most since Dec 25 (`tools/logs/bo3_field.py`), 800 games a team.
    v1.13 with open sheets, 100 games each at 2 s and 8 s: 56-44 against v1.12, 50-50 against Salamence v1.4.
 2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.12 with the new Team S, 250 games, started Dec 27 about 18:45 UTC, to compare with v1.9's 159-91 with the same team. The Martyrs + Staraptor + Regidrago finished with v1.9 at 130-120 (52%). v1.9 on best of three with Team A goes on.
-   Queued: v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86; v1.13 with the new Team S before it if the owner says yes.
+   Queued: v1.13 with the new Team S, 250 games (owner's yes, Dec 27), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
 3. **The Teams session** searches changes to The Martyrs + Staraptor + Regidrago (agreed Dec 27); the new Team S is this session's.
 
 The owner wants this work in one session (Dec 27): no helper sessions.
 
 ## Next steps
-1. The owner's answer on v1.13 for the ladder (new Team S, 250 games, after v1.12's round), then tell the integrator.
+1. When v1.13's round starts: check its first games (Salamence chooses the moves, `moverFailed` absent, book used), then compare its 250 with v1.12's and v1.9's 159-91.
 2. Check v1.12's first ladder games (book used, no fallbacks), then compare its 250 with v1.9's 159-91 (`tools/ladder_fit.py`).
 3. The new Team S isn't retuned again (Dec 27); The Martyrs' retune is the Teams session's.
 4. v1.14: best of three, what game 1 showed used in preview and book for games 2 and 3. v1.15: the time per move and everything above retuned together. The full table: [STATUS.md](STATUS.md), "The way to v1.15".
