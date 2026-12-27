@@ -1,12 +1,13 @@
 # Salamence: state
 
-Updated: 2026-12-27 08:59 UTC
+Updated: 2026-12-27 11:39 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. v1.5 (two new networks) beat v1.4 in the simulator
 and is in its final match on the locked teams `teams/final2.txt`. Two v1.6 trials are queued behind it on this machine.
-Next: if v1.5 passes, ask the integrator to put it on the ladder.
+The final match has one illegal answer by Salamence, which by rule (b)'s wording
+counts against v1.5. Next: read the match at 1,200 games; whether v1.5 may still go on the ladder is **a question for the owner**.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -21,7 +22,7 @@ The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it p
 ## Versions
 | Version | State | Build from | Settings, network files (sha256 start) | Evidence |
 |---|---|---|---|---|
-| v1.5 | candidate, in the final match | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | rule (a) holds: 53.4% ± 1.5 v v1.4 (3,600 simulator games); (b) not read |
+| v1.5 | candidate, in the final match | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | rule (a) holds: 53.4% ± 1.5 v v1.4 (3,600 simulator games); (b) not read, one illegal answer |
 | v1.4 | on the ladder | `a2f16218e` | `SAL_SET` below without `pvnet`; `salamence.bin` 718ef566, `ladder.bin` 85158684, `habit.json` 71f3b2e9 | level with v1.3 against engines |
 | v1.3, v1.2 | on the ladder (mixed) | `c281c1019`, `975289046` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
 | v1.1, v1.0 | replaced | `58886938b`, main `a23de0de` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
@@ -33,7 +34,10 @@ Player spec and the shared memory: [HANDOFF.md](HANDOFF.md), v1.4. `nets/` are f
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 
 ### 1. Final match on `teams/final2.txt`, v1.5 (rule (b))
-- Started 08:05 Dec 27 on this machine, expected end about 12:30. First games ran without faults. Output `S/w/v15/final2`, not pushed.
+- Started 08:05 Dec 27 on this machine. At 11:37: 954 of 1,200 games, 585 won (Dragonite v1.9 309 of 500, Tyranitar v1.10 276 of 454). Expected end about 12:35.
+  Output `S/w/v15/final2`, not pushed.
+- **Fault:** Tyranitar v1.10, pair 145, game 1, turn 9: Salamence answered `move 4, move 4`, found illegal; the fallback chose; game lost. Cause unknown (a wrongly
+  followed Encore lock is only a suspect). The choice code is v1.4's. Logged before the result (commit `9924d1b91`); **the rule is not changed**. Dragonite v1.9 had one such fault too (pair 169, game 0).
 - **Rule:** at least v1.4's 715 wins of the same 1,200 games (Dragonite v1.9 362, Tyranitar v1.10 353; `match/results/v1.4/fresh/`), without faults.
   **Don't read it before all 1,200 are played.** Failing it, v1.4 stays on the ladder.
 - Partial score (for progress, not for the decision): `python3 -I S/f2.score.py S/w/v15/final2 dragonite19 tyranitar110`
@@ -67,8 +71,8 @@ for n in c128:<salamence>/nets/round10/c128.bin c64:<salamence>/nets/round10/c64
   python3 -B tools/look/train.py $W ${n#*:} $W/look_${n%%:*}.bin > $W/${n%%:*}.log 2>&1; mv $W/late.tsv $W/late.${n%%:*}.tsv; done
 ```
 - Output `S/w/v16/look/{c128,c64,r8}.log`, `look_*.bin`, not pushed. `values.tsv` is kept if it exists; the three trainings run again.
-- **To read:** share of who won explained, "as it was" against "trained", from `c128`. No pass mark beyond "trained clearly above as it was" was set beforehand.
-  Whatever comes out must then not lose to v1.5 in the simulator with own previews.
+- **Rule (set 09:00):** goes on if `c128` trained explains more of who won than `c128` as it was, over the four days together and on at least three of them;
+  then it must not lose to v1.5's preview in the simulator, own previews, the interval's lower end above 48.5%. The ladder games are from main at `2e85ca889`.
 
 **2b. `d64`: the narrow network taught by `c128`** (share 0.7 of both targets, 12,000 steps from `c64`, shards 7-18). From `salamence/train`:
 ```
@@ -81,29 +85,35 @@ Then, only if training succeeded, 2,000 pairs (4,000 games) against `c64`, given
 O=steps=48:mine=14:theirs=14:inner=5:floor=1; target/release/arena sal:$W/d64.bin:$O sal:nets/round10/c64.bin:$O 2000 4 9401 teams/dev.txt same
 ```
 - Output `S/w/v15t/logs/train.d64.log`, `arena.d64_c64.log`; network `S/w/v15t/nets/d64.bin`. None pushed. Training does not resume by itself (`--start`, below).
-- **To read:** 95% interval clear of 50%.
+- **Rule:** goes on if the 95% interval against `c64` is clear of 50%. v1.6 is what passes, together against v1.5: clear of 50% in the simulator, then a match in
+  Showdown on a freshly drawn locked team set that v1.5 plays too.
 
-### 3. Ladder (other machine, run by the integrator)
-- v1.2, v1.3, v1.4 shuffled with Team S snow until each has 250 games of the Snow round (v1.2 is done), then Team A Fake Out. Counted from `ladder/games.json` on main,
-  games from 11:01:44 Dec 26, read about 08:00 Dec 27 (latest game 07:54):
+### 3. Queued, replaying the faulty pair (`S/repro.sh 145 tyranitar110 40`, detached; starts when `v15.final2.sh` ends)
+- Plays `final2` pair 145 against Tyranitar v1.10 40 times, two at a time, with v1.5's settings and engine (`S/w/v15rel`), harness copy in `S/w/repro`.
+  `ENGINE_DUMP` keeps the position of each illegal answer in `S/w/repro/dump`; log `S/w/repro/log`. Not pushed.
+- It runs beside 2a/2b; neither is a timed test. No rule: it is to find the cause. On a new machine: `match/sal.sh $W tyranitar110 146 <out> 145 146` in a loop, with
+  the settings of 1 and `ENGINE_DUMP=<folder>`.
 
-| Version | Won of played since | Expected by rating | Whole round so far |
+### 4. Ladder (other machine, run by the integrator)
+- v1.2, v1.3, v1.4 shuffled with Team S snow until each has 250 games of the Snow round (v1.2 is done), then Team A Fake Out. At 11:37 Dec 27:
+
+| Version | Won of played since 11:01:44 Dec 26 | Expected by rating | Whole Snow round |
 |---|---|---|---|
-| v1.2 | 34 of 55 | 37.1 | 145 of 250 (round complete) |
-| v1.3 | 41 of 60 | 39.3 | 75 of 125 |
-| v1.4 | 38 of 61 | 39.9 | 38 of 61 |
+| v1.2 | 35 of 56 | 37.7 | 146 of 251 |
+| v1.3 | 59 of 84 | 53.3 | 93 of 149 |
+| v1.4 | 52 of 84 | 53.1 | 52 of 84 |
 
 - Not separated yet. No rule for reading it was recorded.
 
-### 4. Other projects
-- Garchomp's session (`claude/youthful-thompson-ap1qo2`) will send a preview comparison using `c128` and its score on their 3,000 truth positions (mid-morning Dec 27).
+### 5. Other projects
+- Garchomp's session (`claude/youthful-thompson-ap1qo2`) measured `c128` at preview against v1.4's network: +1.07 ± 1.04 points of winning chance (600 pairings; LOG.md).
 - **Agreed with them 08:43 Dec 27:** larger self-play is Garchomp's job, starting from our `c64`/`c128` (with `train/pool/` and `nets/human.bin`). Their networks come into
   Salamence only after their strength test, by January 7 at the latest, so that they don't measure against themselves. If their test in eight parts fails, they tell us.
 
 ## Next steps
-1. When the final match has all 1,200 games, score it, record it in LOG.md and read it by rule (b).
+1. When the final match has all 1,200 games, score it, record it in LOG.md and read it by rule (b), fault included. Then find the fault's cause (Running now, 3).
 2. Read the v1.6 trials (Running now, 2) and record them in LOG.md.
-3. If v1.5 passes: give it its number, add its section to [HANDOFF.md](HANDOFF.md), message the integrator to put it on the ladder.
+3. **Waits on the owner:** whether v1.5 may still go on the ladder, given the fault (undecided). If it may (a version number only for what has passed): add its section to [HANDOFF.md](HANDOFF.md), message the integrator to put it on the ladder.
 4. Report ladder results of v1.2/v1.3/v1.4 (and v1.5) to the owner.
 5. v1.6 and on, in this order (each needs a freshly drawn locked set from `tools/heldout.py`, played by the older version too):
    1. preview network fine-tuned on honest first positions of ladder games (recipe `engine/tools/look/` on `claude/cool-planck-6y2thk`; ask Dragonite's session before using their network);
@@ -114,6 +124,7 @@ O=steps=48:mine=14:theirs=14:inner=5:floor=1; target/release/arena sal:$W/d64.bi
 6. Ask the owner before putting v1.6 or later on the ladder.
 
 ## Open questions and known faults
+- v1.5: the illegal answer above, cause unknown; the same choice code is in v1.4, on the ladder.
 - Target not met; best on the first locked teams about 62%.
 - `ladder.bin`, `habit.json` were judged partly by our own network and picked on data they were measured on (LOG).
 - Damage estimates still wrong in cases Ditto's session listed (LOG, "For a next version"); some were corrected in v1.2.
