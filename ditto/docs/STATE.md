@@ -1,21 +1,21 @@
 # Ditto: state
 
-Updated: 2026-12-27 08:56 UTC
+Updated: 2026-12-27 09:29 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
 Ditto is Stockvish's pair of players for Showdown's random formats, developed side by side: doubles (`gen9championsrandomdoublesbattle`, `ditto/`) and
-singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.0, both on the account StockvishDitto.
-Singles 1.1 (the network sees damage and speed) has passed and was handed to the integrator at about 08:56 UTC Dec 27; 1.0 plays until that is confirmed.
-Running: singles self-play round 5 here, doubles round 5 in a helper session. Next: confirm 1.1 is playing, then train on each round's games and judge by the rules below.
+singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.1, both on the account StockvishDitto.
+Singles 1.1 (the network sees damage and speed) has played on the ladder since 09:27 UTC Dec 27.
+Running: singles self-play round 5 here, doubles round 5 in a helper session. Next: train on each round's games and judge by the rules below.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
 |---|---|---|---|---|
 | Doubles 1.2 | in play since 05:37 UTC Dec 27 | `9587e468a` | `eng:2000:cts:ad`, one core. `ditto/data/net.bin` `500258baa480c11dcaab303a7ee71e5e21459834e8ab3e872bd7a1fe48f84b2a`, `people.bin` `64f8d929c5bd51ef7c99211d849e74f570a7e178a05760135094df3265f3ecce` | v1.1 plus two mends; [LOG](LOG.md) |
 | Doubles v1.1 | kept, to go back to | `c131faf7f` | as built at that commit | 119-81 against v1.0; [README](../README.md) |
-| Singles 1.0 | in play until 1.1 is confirmed | `d8b468a36`, on main at `0a6b672f` | `mcts:steer=0.25:even=1:net=ditto/singles/data/net.bin:ms=2000`; network r3 (that file as of this commit) `7fc2fcc0e47824308ac461fb06e8135faaf12fd6eab94a52fb22bb933e6111b7` | First 100 games 79-20; 146-70 at 07:35 UTC Dec 27; [PLAN](../singles/PLAN.md) |
-| Singles 1.1 | passed; handed to the integrator, not yet confirmed as playing | `5ba2fc209` | same spec; `ditto/singles/data/net.bin` (f2) `9f835ab1bbc81271e3d095303a67cd7e659ec956fe41a691d7d78c5b11201708` | 53.1% +-2.6 over 1,088 games against 1.0; local server: 18 games, 1,368 choices, none refused or left to chance, six engines killed and replaced |
+| Singles 1.0 | ended on the ladder; build and network kept by the integrator | `d8b468a36`, on main at `0a6b672f` | `mcts:steer=0.25:even=1:net=ditto/singles/data/net.bin:ms=2000`; network r3 (that file as of this commit) `7fc2fcc0e47824308ac461fb06e8135faaf12fd6eab94a52fb22bb933e6111b7` | Final: 286 games, 187-99, Elo 2306; [end of PLAN](../singles/PLAN.md) |
+| Singles 1.1 | in play since 09:27 UTC Dec 27; ladder games without limit | built from `df56bfe21` (plays as `5ba2fc209`) | same spec; `ditto/singles/data/net.bin` (f2) `9f835ab1bbc81271e3d095303a67cd7e659ec956fe41a691d7d78c5b11201708` | 53.1% +-2.6 over 1,088 games against 1.0; clean local server run; [PLAN](../singles/PLAN.md) |
 
 The integrator's session plays the ladder games, not this one.
 
@@ -32,21 +32,19 @@ The integrator's session plays the ladder games, not this one.
 ### 2. Doubles, training round 5
 - **Where**: helper session "Ditto doubles: test matches", its own machine, no branch. The owner approved it in that session. Unchanged as far as known.
 - **Self-play**: 32,000 games of `1c38369dd` with `data/net.bin`, 400 steps a searched turn, `full=0.3`, `other=data/people.bin`, 16 parts of 2,000, seeds 9101-9116,
-  teams from seed 8801 (match teams seed 8802). Begun about 06:56 UTC Dec 27, about 2 to 2.25 h.
+  teams from seed 8801 (match teams seed 8802). Begun about 06:56 UTC Dec 27, about 2 to 2.25 h (that time has passed; how far it is, is not known here).
 - **Training**: `big:64:2:2` from `data/net.bin`, `--td 0.8`, one game in 20 held out; the network with the lowest held-out sum of win-chance and policy loss.
 - **Rule, set beforehand**: arena, sets open, 0.25 s a turn, 800 games against `data/net.bin`; if the whole 95% interval is above 50%, 600 games in Showdown, sets hidden,
   1 s a move, against v1.1; a new version only if that interval too is wholly above 50%. No added games.
 - **Output**: nothing pushed. Its progress could not be checked from here. **If cut off**: not known to resume; begin again from the figures above.
 
 ## Next steps
-1. **Singles: see that the integrator has 1.1 playing** (commit `5ba2fc209`, spec above).
-2. **Singles: when round 5 is in**, train, judge and match as under "Running now".
-3. Singles: make a look at a position cheaper (12.5 us against 4 on unrelated positions; about 1.7 times the time a move).
-4. Singles: a fresh engine's first move after a reconnect takes long (16 s seen once on the ladder; a new engine deals its guesses first).
-5. Singles: look at new ladder losses when the integrator sends figures (at 200 new games, then every 500).
-6. **Doubles: read round 5** by its rule.
-7. Doubles: the corrected damage estimates of `aea586db0` come back only with a network trained on them.
-8. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
+1. **Singles: when round 5 is in**, train, judge and match as under "Running now".
+2. Singles: make a look at a position cheaper (12.5 us against 4 on unrelated positions; about 1.7 times the time a move).
+3. Singles: look at 1.1's ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
+4. **Doubles: read round 5** by its rule.
+5. Doubles: the corrected damage estimates of `aea586db0` come back only with a network trained on them.
+6. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
 
 ## Open questions and known faults
 - **Singles 1.0 has a fault** (kept vectors mistaken for one another when place and Tera type cancel; [PLAN](../singles/PLAN.md), Dec 27). Mended in 1.1's code. It cost nothing that
@@ -55,6 +53,7 @@ The integrator's session plays the ladder games, not this one.
 - Singles with hidden sets gains little from longer search; no remedy tried has shown a gain. A foe's Zoroark is taken for what it shows.
 - The ladder client turns no battle timer on without a team preview (reported to the Dragonite session; whether mended is not known here).
 - Strength against others is measured only by the ladder. 2700 is far: singles first place was 2478 on Dec 27.
+- How many of 1.0's opponents were bots is not settled (the integrator counts 2 of 286 with the bot rank; an earlier count was 17 of the first 98).
 
 ## Only on this machine
 | What | Size | How to make it again |
@@ -63,6 +62,7 @@ The integrator's session plays the ladder games, not this one.
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository (r3 in its history); the rest only by training again |
 | Same folder: self-play games g0-g4, and g5 as it comes | several GB | `selfplay`, as in [gen4.sh](../singles/train/scripts/gen4.sh) and gen5.sh; g4 (12,000 games) about 1 h 40 min on 4 cores, g1-g3 several hours. `.pr` files: `pairs`, minutes |
 | `/home/user/cache/sin`: binaries, one-off scripts, ladder and local-server files | about 1 GB | builds from the branch; kept scripts are in [train/scripts](../singles/train/scripts/README.md) |
+| `ditto/singles/target/release/pool-40000.bin`: the dealt teams 1.1 guesses from | 9 MB | made by the first run of the built program |
 | `/home/user/cache/rand`: doubles replays and lab files | 931 MB | from public replays |
 | `/home/user/venv`: Python with PyTorch | 963 MB | install PyTorch and NumPy |
 | `/home/user/smogon/pokemon-showdown`: public Showdown checkout, built (`54ec6f0`) | | clone and build |

@@ -35,3 +35,5 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 27, session.** Singles 1.1 is the network with damage and speed facts (f2). Why: better trained networks of the old kind brought nothing, the facts did. Evidence: 53.1% +-2.6 over 1,088 games
   against 1.0 as it plays, then a clean run on a local server. The key fault mended with it cost nothing that shows (50.0% +-2.9, 1,038 games), so the gain is the network's.
 - **Dec 27, session.** Singles round 5: self-play of 1.1's network, then a network trained on from f2; 1.2 only if it beats 1.1 at equal time over about 1,000 games with the whole 95% interval above 50%.
+- **Dec 27, session.** A fresh singles engine reads its 40,000 dealt teams from a file kept beside the program, and sends `default`, not a random move, if no answer comes twice over. It goes with 1.1 without a new match,
+  as what it plays is unchanged. Why: after dropped connections on a busy machine, fresh engines of 1.0 gave no answer in time (4 moves in 2 games, one lost). Evidence: 0.14 s instead of 2.8 s; 378 moves under load, none refused or left to chance.
