@@ -101,8 +101,10 @@ export const searchSize = (ms = 600) => ({ rows: Math.max(4, Math.min(24, Math.r
 /** Quick rules for every play; with `look`, the best of them are played out for a turn against the opponent's likeliest replies. */
 function quickValues(worlds: PSBattle[], legal: JointAction[], like: (j: JointAction) => number, look?: { rows: number; cols: number }): { values: Map<string, number>; value: number } {
   const [belief] = worlds, now = chance(belief), values = new Map<string, number>();
-  const ranked = rankJointChoices(belief, 0, () => 0.5, { temperature: 0 }, 99), top = ranked[0]?.score ?? 0, score = new Map(ranked.map(r => [r.choice, r.score]));
-  const low = Math.min(0, ...ranked.map(r => r.score));
+  const score = new Map(rankJointChoices(belief, 0, () => 0.5, { temperature: 0 }, 99).map(r => [r.choice, r.score]));
+  // The quick player counts what Explosion takes out, not who goes with it.
+  for (const j of legal) for (const a of j.actions) if (a.kind === 'move' && belief.dex.moves.get(a.moveId).selfdestruct) score.set(j.choice, (score.get(j.choice) ?? 0) - 1.2 * monValue(belief.sides[0].active[a.pos]));
+  const low = Math.min(0, ...score.values()), top = score.size ? Math.max(...score.values()) : 0;
   for (const j of legal) values.set(j.choice, clamp(now + SCORE * ((score.get(j.choice) ?? low) - top)));
   if (!look) return { values, value: now };
   const rows = [...legal].sort((a, b) => values.get(b.choice)! + like(b) - values.get(a.choice)! - like(a)).slice(0, look.rows).map(j => j.choice);

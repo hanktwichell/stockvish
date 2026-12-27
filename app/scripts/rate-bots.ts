@@ -7,7 +7,7 @@
  *
  * Games go to scratch/brain/ratings.jsonl, each with a print of who played: a bot that was changed starts over, the others
  * keep their games. Several can run at once with different seeds. A weak bot loses every game to an engine, which says
- * little, so each plays whoever is near it.
+ * little, so each plays whoever is near it, and the games go where they settle most.
  */
 import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -27,19 +27,18 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at =
 const arg = (name: string, or: string) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? or : process.argv[i + 1]; };
 const F = 'gen9championsvgc2026regmd', FILE = arg('games', at('scratch/brain/ratings.jsonl')), OUT = at('src/data/play/ratings.json');
 /** Raise it when think.ts or style.ts changes how well bots play: older games no longer count. */
-const BRAIN = 2;
+const BRAIN = 3;
 const PER_ELO = Math.LN10 / 400;
 
 interface Row { a: string; b: string; pa: string; pb: string; /** a's result: 1, 0.5 or 0. */ r: number; turns: number }
 
 const published: { name: string; elo: number | null; pm?: number }[] = JSON.parse(readFileSync(at('../versus/elo/elo.json'), 'utf8')).engines;
 const engineElo = new Map(published.filter(e => e.elo !== null).map(e => [e.name.toLowerCase().replace(' v', '-'), { elo: e.elo!, pm: e.pm || 0 }]));
-const builds: { id: string }[] = existsSync(at('web/engines/index.json')) ? JSON.parse(readFileSync(at('web/engines/index.json'), 'utf8')) : [];
+const builds: { id: string; ms?: number }[] = existsSync(at('web/engines/index.json')) ? JSON.parse(readFileSync(at('web/engines/index.json'), 'utf8')) : [];
 
-const ANCHORS = arg('anchors', 'dragonite-1.9,dragonite-1.7,dragonite-1.5').split(',').filter(id => engineElo.has(id) && builds.some(b => b.id === id));
-/** Less than they get on the Play page, for more games: they lose little by it, and thinking times are cut on the ladder's own scale anyway. */
-const ANCHOR_MS = 800;
-const players: Bot[] = [...BOTS, ...ANCHORS.map(id => { const b = botOf(id); return { ...b, mind: { ...b.mind, ms: ANCHOR_MS } }; })], byId = new Map(players.map(b => [b.id, b]));
+const ANCHORS = arg('anchors', 'dragonite-1.0,dragonite-1.5,dragonite-1.9,dragonite-1.3').split(',').filter(id => engineElo.has(id) && builds.some(b => b.id === id));
+const players: Bot[] = [...BOTS, ...ANCHORS.map(id => { const b = botOf(id); return { ...b, mind: { ...b.mind, ms: builds.find(x => x.id === id)!.ms ?? 2000 } }; })];
+const byId = new Map(players.map(b => [b.id, b]));
 const printOf = (b: Bot) => createHash('sha1').update(JSON.stringify([BRAIN, b.mind, b.style, b.moods, b.teams.map(t => t.paste)])).digest('hex').slice(0, 10);
 const prints = new Map(players.map(b => [b.id, printOf(b)]));
 
@@ -50,7 +49,8 @@ function rows(): Row[] {
 }
 
 /** Maximum likelihood by Newton's method, one player at a time; a faint pull to what each is meant to be keeps those who only lose finite. */
-function fit(games: Row[]): Map<string, { elo: number; margin: number; games: number }> {
+interface Fit { of: Map<string, { elo: number; margin: number; near: number; games: number }>; /** The errors' covariance, in the order of BOTS. */ M: number[][] }
+function fit(games: Row[]): Fit {
   const free = BOTS.map(b => b.id), idx = new Map(free.map((id, i) => [id, i])), x = free.map(id => AIMED[id] ?? 1200), PULL = 1 / 500 ** 2;
   const rating = (id: string) => idx.has(id) ? x[idx.get(id)!] : engineElo.get(id)!.elo;
   const pairs = new Map<string, { a: string; b: string; n: number; s: number }>();
@@ -71,7 +71,30 @@ function fit(games: Row[]): Map<string, { elo: number; margin: number; games: nu
   }
   const M = H.map((r, i) => [...r, ...free.map((_, j) => Number(i === j))]);
   for (let c = 0; c < n; c++) { const d = M[c][c]; for (let k = 0; k < 2 * n; k++) M[c][k] /= d; for (let r = 0; r < n; r++) if (r !== c) { const f = M[r][c]; if (f) for (let k = 0; k < 2 * n; k++) M[r][k] -= f * M[c][k]; } }
-  return new Map(free.map((id, i) => [id, { elo: Math.round(x[i]), margin: Math.round(1.96 * Math.sqrt(M[i][n + i])), games: games.filter(g => g.a === id || g.b === id).length }]));
+  const V = M.map(r => r.slice(n)), order = free.map((_, i) => i).sort((a, b) => x[a] - x[b]);
+  // How far apart it and the next bots up and down are is known better than where the whole scale lies.
+  const apart = (i: number, j: number | undefined) => j === undefined ? Infinity : V[i][i] + V[j][j] - 2 * V[i][j];
+  return { M: V, of: new Map(free.map((id, i) => {
+    const k = order.indexOf(i), near = Math.min(apart(i, order[k - 1]), apart(i, order[k + 1]));
+    return [id, { elo: Math.round(x[i]), margin: Math.round(1.96 * Math.sqrt(V[i][i])), near: Math.round(1.96 * Math.sqrt(near)), games: games.filter(g => g.a === id || g.b === id).length }];
+  })) };
+}
+
+/** The pair whose next games say most per second about everybody still wanted, among pairs either can win (15 to 85%). */
+function nextPair({ of, M }: Fit, goal: number, only: string[], rng: () => number): [string, string] | undefined {
+  const ids = BOTS.map(b => b.id), wanted = ids.map((id, i) => i).filter(i => (!only.length || only.includes(ids[i])) && of.get(ids[i])!.margin > goal);
+  if (!wanted.length) return undefined;
+  const elo = (id: string) => of.get(id)?.elo ?? engineElo.get(id)!.elo, cost = (id: string) => { const m = byId.get(id)!.mind; return isEngine(byId.get(id)!) ? 1 + 0.012 * (m.ms ?? 1000) : 0.1; };
+  let best: [string, string] | undefined, most = 0;
+  players.forEach((p, a) => players.forEach((q, b) => {
+    if (b <= a || a >= ids.length) return;
+    const e = 1 / (1 + 10 ** ((elo(q.id) - elo(p.id)) / 400));
+    if (e < 0.15 || e > 0.85) return;
+    const n = 4, w = n * e * (1 - e) * PER_ELO ** 2, d = ids.map((_, i) => M[i][a] - (b < ids.length ? M[i][b] : 0)), s = d[a] - (b < ids.length ? d[b] : 0);
+    const gain = wanted.reduce((t, i) => t + d[i] ** 2, 0) * w / (1 + w * s) / (0.5 + cost(p.id) + cost(q.id)) * (0.6 + 0.8 * rng());
+    if (gain > most) { most = gain; best = [p.id, q.id]; }
+  }));
+  return best;
 }
 
 // ---- games ----
@@ -114,14 +137,14 @@ async function play(bots: [Bot, Bot], seed: number, factory: SetFactory): Promis
   return { r: battle.ended ? battle.winner === 'You' ? 1 : battle.winner ? 0 : 0.5 : left[0] > left[1] ? 1 : 0, turns: battle.turn };
 }
 
-function report(games: Row[], f = fit(games)) {
-  console.log(`${games.length} games\n${'bot'.padEnd(12)} aimed  elo   ±    games`);
-  for (const [id, r] of [...f].sort((a, b) => a[1].elo - b[1].elo)) console.log(`${id.padEnd(12)} ${String(AIMED[id]).padStart(5)} ${String(r.elo).padStart(5)} ${String(r.margin).padStart(4)} ${String(r.games).padStart(6)}`);
+function report(games: Row[], f = fit(games).of) {
+  console.log(`${games.length} games\n${'bot'.padEnd(12)} aimed  elo   ±   ± to the next  games`);
+  for (const [id, r] of [...f].sort((a, b) => a[1].elo - b[1].elo)) console.log(`${id.padEnd(12)} ${String(AIMED[id]).padStart(5)} ${String(r.elo).padStart(5)} ${String(r.margin).padStart(4)} ${String(r.near).padStart(6)}         ${String(r.games).padStart(6)}`);
   return f;
 }
-function save(f: ReturnType<typeof fit>) {
+function save(f: Fit['of']) {
   mkdirSync(path.dirname(OUT), { recursive: true });
-  const out: BotRating[] = [...[...f].filter(([, r]) => r.games).map(([id, r]) => ({ id, ...r })), ...[...engineElo].map(([id, e]) => ({ id, elo: e.elo, margin: e.pm, games: 0, estimate: true }))].sort((a, b) => a.elo - b.elo);
+  const out: BotRating[] = [...[...f].filter(([, r]) => r.games).map(([id, { elo, margin, games }]) => ({ id, elo, margin, games })), ...[...engineElo].map(([id, e]) => ({ id, elo: e.elo, margin: e.pm, games: 0, estimate: true }))].sort((a, b) => a.elo - b.elo);
   writeFileSync(OUT, `[\n${out.map(r => ' ' + JSON.stringify(r)).join(',\n')}\n]\n`);
 }
 
@@ -131,12 +154,9 @@ else {
   const rng = makeRng(Number(arg('seed', '1')) * 7919 + (Date.now() % 1e6));
   mkdirSync(path.dirname(FILE), { recursive: true });
   while (Date.now() < end) {
-    const f = fit(rows()), elo = (id: string) => f.get(id)?.elo ?? engineElo.get(id)!.elo;
-    // Whoever is known least (a little chance in it, for runs side by side), against somebody near it. Simple bots are quick, so they go further.
-    const due = [...f].filter(([id, r]) => (!only.length || only.includes(id)) && r.margin > goal).sort((a, b) => b[1].margin * (0.7 + 0.6 * rng()) - a[1].margin * (0.7 + 0.6 * rng()));
-    if (!due.length) break;
-    const me = due[0][0], near = players.map(b => b.id).filter(id => id !== me).map(id => ({ id, d: Math.abs(elo(id) - elo(me)) - (engineElo.has(id) ? 100 : 0) })).sort((a, b) => a.d - b.d).slice(0, 5), foe = near[Math.floor(rng() * near.length)].id;
-    const n = isEngine(byId.get(me)!) || isEngine(byId.get(foe)!) ? 2 : 20;
+    const pair = nextPair(fit(rows()), goal, only, rng);
+    if (!pair) break;
+    const [me, foe] = pair, n = pair.some(id => isEngine(byId.get(id)!)) ? 2 : 10;
     for (let g = 0; g < n; g++) {
       const [a, b] = g % 2 ? [foe, me] : [me, foe], x = await play([byId.get(a)!, byId.get(b)!], Math.floor(rng() * 2 ** 31), factory);
       appendFileSync(FILE, JSON.stringify({ a, b, pa: prints.get(a)!, pb: prints.get(b)!, ...x } as Row) + '\n');
