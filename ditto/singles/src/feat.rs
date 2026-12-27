@@ -7,8 +7,8 @@ use pikapro_data::Stat;
 pub const MON: usize = 14; pub const NUM: usize = 8; pub const ACT: usize = 24; pub const FLD: usize = 32;
 /// Sizes of the vocabularies.
 pub const V_MON: usize = 1 + 1500 + 620 + 330 + 20 + 20 + 900 + 24; pub const V_ACT: usize = 1 + 91 + 128 + 900 + 900 + 32; pub const V_FLD: usize = 1 + 200;
-const SPE: u16 = 1; const ITM: u16 = SPE + 1500; const ABI: u16 = ITM + 620; const TER: u16 = ABI + 330; const TED: u16 = TER + 20; const MOV: u16 = TED + 20; const STA: u16 = MOV + 900;
-const BOO: u16 = 1; const VOL: u16 = BOO + 91; const LCK: u16 = VOL + 128; const ENC: u16 = LCK + 900; const MSC: u16 = ENC + 900;
+pub const SPE: u16 = 1; pub const ITM: u16 = SPE + 1500; pub const ABI: u16 = ITM + 620; pub const TER: u16 = ABI + 330; pub const TED: u16 = TER + 20; pub const MOV: u16 = TED + 20; pub const STA: u16 = MOV + 900;
+pub const BOO: u16 = 1; pub const VOL: u16 = BOO + 91; const LCK: u16 = VOL + 128; const ENC: u16 = LCK + 900; const MSC: u16 = ENC + 900;
 
 #[derive(Clone, Copy)]
 #[repr(C)]
