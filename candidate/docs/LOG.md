@@ -2006,3 +2006,10 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
 - **Speed:** 12,000 steps took 46 minutes, 0.23 s a step against 0.15 measured with everything in memory. 17 GB of games on a machine with 15 GB: the disk is felt but doesn't stop it. From round 2 it is 34 GB; I expect 60 to 70 minutes. **Nothing is changed before round 2.** If round 2 takes over 100 minutes, I say so before round 3.
 - **Pace on helper 1 alone:** 5.1 hours for round 1, about 5.4 for each later one: round 10 ends about 21:00 UTC on Dec 29, not in the morning as I had written. With helper 2's games it would be about 3.3 hours a round and the end about 02:00 on Dec 29.
 - **Then the kill point:** 16,000 games at a second a move are 23 hours on one machine, about 8 on three. So its result comes around noon on Dec 30.
+
+## A reading of the loss after every round, for information only
+
+20:01 UTC, written before any of it is measured. The manager checked round 1 in the raw files (49.8 ± 1.8, plays on) and asked for this. After each round, parent and new network are read on **(a)** the twentieth of the window's games that training holds back, by game, and **(b)** the next round's first four shards (40,000 games) before anything learns from them. Paired by game, interval from redrawn games. If (a) improves and (b) doesn't, the network learns its own window and not the game. It changes no setting, throws out no round, and is not a gain in strength.
+
+The manager's sentence:
+> If (b) shows no improvement for rounds 1 AND 2, tell me at once, with your reading, and I decide with you whether the other eight rounds are worth their hours.
