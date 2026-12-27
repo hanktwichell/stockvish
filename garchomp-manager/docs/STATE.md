@@ -1,10 +1,10 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 10:47 UTC
+Updated: 2026-12-27 12:08 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
-This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. No Garchomp candidate exists, and the manager's and builder's judgement is that this kind of engine on one machine won't clearly beat the newest engines. Ideas are still being tested because the owner asked to keep going. On Dec 27 the owner set a date (the best bot by Jan 8 to 14, 2027) and allowed a swarm of helper sessions. Next step: the result of the two-helper test.
+This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. No Garchomp candidate exists, and the manager's and builder's judgement is that this kind of engine on one machine won't clearly beat the newest engines. Ideas are still being tested because the owner asked to keep going. On Dec 27 the owner set a date (the best bot by Jan 8 to 14, 2027) and allowed a swarm of helper sessions. The two-helper test came out between (not passed); next step: its one repair, due about 12:55 UTC on Dec 27.
 
 ## The job
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
@@ -33,6 +33,7 @@ Also closed: drawing moves from the mix as a training fix, and teaching from gam
 On the builder's machine unless said otherwise. This machine runs only a sleep timer (about 2 hours, started 06:47 UTC on Dec 27) as a fallback wake-up: nothing to resume. Scheduled tasks are off for this account.
 
 - **Two-helper test of training apart** (started 09:17 UTC on Dec 27, commit `03eace5c4`, 4 to 5 hours; helper sessions on branches `claude/garchomp-helper-1`, trains together, and `claude/garchomp-helper-2`, trains apart). Command: `candidate/lab/swarm/test.sh ROLE W MYBRANCH OTHERBRANCH`, instructions in `candidate/lab/swarm/HELPER.md`; skips finished steps after a restart. Rule: works if training in eight parts keeps at least 75% of the gain of training in one place, lower end above 50%, and 16,000 quick games aren't clearly below 50; under 50%: doesn't work; between or not: one repair, the same training with a momentum that fades to zero (LOG.md, "how the helpers' networks are averaged"). For the big run the better held-out loss decides if clear, otherwise the fixed momentum.
+  - **Result 12:05: between**, share kept 61% [46, 75], quick games 49.70 ± 0.64. The repair runs since 12:07 (`candidate/lab/swarm/fade.sh`), end about 12:55, same marks; the six start only if it passes. If it misses: one separate test (8 parts of 6,000 steps, 24 exchanges; rule in LOG.md, "two-helper test between, not passed"), and its pass alone doesn't start the six without a new yes from the owner. If that misses too, training apart is dropped for good.
 - Finished 09:08 UTC on Dec 27: the preview check. Averaging dropped, no ladder model not shown (LOG.md).
 - **Prepared, not started: the big run** (`candidate/lab/big/run.sh K N W`, eight helpers, three lots of 2 million games, about 10 hours). Starts as soon as the two-helper test (or its one repair) passes its rule: the owner's word, Dec 27, 10:46. The manager checks the raw files during the first 1 h 35 and stops the run before the first training if the reading was wrong. First the test's results are copied off the helper branches. The scripts are read and accepted (LOG.md). Reading rule: narrow against wide 8,000 games at one second picks; the winner against c64, 16,000 games on new seeds, lower end above 50, decides.
 - **Then, by itself** (`candidate/lab/queue/after2.sh`):

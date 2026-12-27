@@ -520,3 +520,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - So the six start as soon as the two-helper test passes its rule, or its one repair by the same marks, without waiting for my check. This overturns "six more only after that result is checked".
 - My check goes on beside it: the six first make games for about 1 h 35 that don't depend on the averaging. If the reading is wrong, I tell the builder before the first training starts. Raw files are copied to the builder's branch first.
 - Limits unchanged: eight running at once, 14 opened at most.
+
+## 2026-12-27 12:08: two-helper test between, not passed; rule for one separate test
+
+- Result (builder's commit 10de15362): share of the gain kept by training apart 61% [46, 75]; asked at least 75% with the lower end above 50%. 16,000 quick games against training together: 49.70 ± 0.64, that condition met. Expected 60 to 95%.
+- Checked: both checksum lists identical (35 shards), the share from the printed losses, both match files, logs, status. Not checked: the interval of the share, because the games lie only on the helpers.
+- Decision by the rule: the one repair (fading momentum) runs since 12:07, end about 12:55, same marks. The six other helpers don't start.
+- Builder asks, before the repair's number is known, for a separate test if it misses: 8 parts of 6,000 steps, since steps are cheap on real machines. Allowed once, with a harder rule: 24 exchanges, one variant; judged on 60,000 new held-out games; must keep at least 75% of the gain (lower end above 50%), have clearly lower loss than one machine training alone on its eighth, and beat that one in 32,000 quick games with the lower end above 50. Any miss drops training apart for good. If it passes, the big run takes over those steps and exchanges.
+- The owner's yes to the six was for "the test". A pass of only the separate test needs a new yes; asked.
+- Seen in Salamence's log (11:45): one illegal answer in v1.5's final match at 954 of 1,200 games, 585 won. By its rule "without faults" that counts against v1.5 whatever the wins. Cause unknown. Builder told to cover the position in its own fault check.
