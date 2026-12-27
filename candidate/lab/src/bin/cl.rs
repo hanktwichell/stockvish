@@ -8,6 +8,7 @@
 //!   roll=K                   a position is worth the mean of K games played out by the network's first guesses, not the network's value
 //!   look                     one turn ahead only
 //!   late=S:left=N            S steps when at most N Pokémon are left in all
+//!   val=NET / own1=NET      the win chance / side 1's first guesses (from its own seat) of another network
 //!   plan=Q                   (own previews) told the other side's plan by a predictor right with chance Q, else a draw from what we expect
 //! or `fix:K:SPEC` (one fixed habit, `lab::fixed`), `sw:NET:...` (Salamence's search with sets=, back=, worlds= and val=: `lab::sal`), `sal:NET:...`, `br:NET:...` (exploiter), or one of the shared simulator's. Tellers choose second. The dice depend on SEED and the pair alone.
 //! `LUCK=SAL_NET`: a last column `L<x>` holds the luck of the dice in A's score of the pair: on every turn, what that network says of the position that came, less its mean over 64 other
@@ -61,6 +62,14 @@ impl Judge for Two {
     fn values(&mut self, ts: &[Battle]) -> Vec<f32> { self.worth.values(ts) }
 }
 
+/// `own1=NET`: side 1's first guesses as NET gives them when it looks from side 1. The search reads both sides' guesses from side 0's view, but a network taught by results (`train_pg.py`) only ever had lessons on the mover's own slots.
+struct Own1 { j: Box<dyn Judge + Send>, net: metagross::net::Net }
+impl Judge for Own1 {
+    fn see(&mut self, b: &Battle, policy: bool) -> Seen { let mut s = self.j.see(b, policy); if policy && !b.ended { let mut f = metagross::feat::Feat::new(b, 1, true); let o = self.net.eval(&f, true); s.prior[1] = joint(&f, &o.logits, 1); s.legal[1] = std::mem::take(&mut f.legal[1]) } s }
+    fn count(&self) -> u64 { self.j.count() }
+    fn values(&mut self, ts: &[Battle]) -> Vec<f32> { self.j.values(ts) }
+}
+
 /// `with=SAL_NET`: the value is the mean of ours and Salamence's network's, in log odds. Two networks of different build, trained on different games.
 struct Both { own: Box<dyn Judge + Send>, net: &'static salamence::net::Net, st: salamence::net::Store }
 fn mean(a: f32, b: f32) -> f32 { let l = |x: f32| { let x = x.clamp(1e-4, 1.0 - 1e-4); (x / (1.0 - x)).ln() }; 1.0 / (1.0 + (-0.5 * (l(a) + l(b))).exp()) }
@@ -82,13 +91,14 @@ fn make(spec: &str, seed: u64) -> P {
     if let Some(x) = spec.strip_prefix("mgp:") { return P::O(Box::new(Mg::new(&format!("mg:{x}"), seed))); }
     if !spec.starts_with("mg:") { return P::O(vgc::search::player::from_spec(spec, seed)); }
     let mut own = vec![];
-    let keys = ["sets", "back", "worlds", "blind", "tell", "trust", "menu", "miss", "roll", "look", "late", "left", "plan", "val", "with", "ask", "asks", "askw", "pred", "hab", "bsets", "bback"];
+    let keys = ["sets", "back", "worlds", "blind", "tell", "trust", "menu", "miss", "roll", "look", "late", "left", "plan", "val", "own1", "with", "ask", "asks", "askw", "pred", "hab", "bsets", "bback"];
     let rest: Vec<&str> = spec.split(':').filter(|x| { let m = keys.contains(&x.split('=').next().unwrap()); if m { own.push(*x) } !m }).collect();
     let mut c = Cp { mg: Mg::new(&rest.join(":"), seed), lv: None, bl: Level { sets: 0.0, back: 0.0, n: 1 }, blind: 0.0, tell: None, trust: 1.0, menu: false, miss: false, late: 0, left: 0, plan: None, look: false, ask: vec![], pred: None, hab: 0.0, key: spec.to_string(), seen: None, asks: 1, askw: 0.8, r: Xoshiro::new(seed ^ 0xc1), grid: vec![], me_top: 0, theirs: vec![], cols: 0, t: [0.0; 24] };
     if !spec.contains("floor=") { c.mg.floor = 1.0 }
     let l0 = Level { sets: 0.0, back: 0.0, n: 6 };
     for kv in own { let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
         if k == "val" { let j = std::mem::replace(&mut c.mg.judge, Box::new(Rules { n: 0 })); c.mg.judge = Box::new(Two { moves: j, worth: metagross::player::judge(v) }); continue; }
+        if k == "own1" { let j = std::mem::replace(&mut c.mg.judge, Box::new(Rules { n: 0 })); c.mg.judge = Box::new(Own1 { j, net: metagross::net::Net::load(v).unwrap() }); continue; }
         if k == "pred" { c.pred = Some(metagross::player::judge(v)); if c.trust == 1.0 { c.trust = 0.5 } continue; }
         if k == "ask" { c.ask.push(match make(&v.replace(',', ":"), seed ^ 0xa5c ^ c.ask.len() as u64) { P::C(z) => Box::new(z.mg), P::S(z) => Box::new(z.s), P::O(o) => o }); if c.trust == 1.0 { c.trust = 0.5 } continue; }
         if k == "with" { let j = std::mem::replace(&mut c.mg.judge, Box::new(Rules { n: 0 })); c.mg.judge = Box::new(Both { own: j, net: salamence::player::net(v), st: salamence::net::Store::new() }); continue; }

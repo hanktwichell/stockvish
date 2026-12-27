@@ -974,7 +974,7 @@ Raw: `results/phase1/truth/d23.txt`, `drawn.out`; command `python3 drawn.py t23.
 The manager's question: my tests that closed this road had 0.36 to 0.48 million games. What would the cheapest free test look like, and are its hours better spent there or on the preview check? Two agents read our record and the published curves, a third attacked my draft. The rule below is the corrected one; the draft had a 128-wide network and a limit that contradicted itself.
 
 **What the record says, sharper than I had it.**
-- The four networks taught by results, pooled: **47.2 ± 1.7 inside the search** against the network they started from (2,400 games). So they are shown to be worse; I had logged "no more, or less".
+- The networks taught by results are **worse on average inside the search** than the network they started from: three networks in four tests, 47.0 ± 1.8 with a third of the weight for each network (twin O tested twice, 48.7 and 46.8; twin I 46.0; X 47.3; 2,400 games), ± 2.3 if the networks themselves are the sample. I had logged "no more, or less". *(Corrected before the gate started: I first wrote "four networks, 47.2 ± 1.7"; two of the four tests are the same twin.)*
 - The one slope there is, twin O from 80,000 to 480,000 games: -0.7 ± 1.8 points a doubling inside the search, 0.0 ± 0.6 without.
 - The judge half of this road was already taught by about 14 million quick results, twice: `J0.5` 51.1 ± 2.0, Tyranitar v1.10 53.1 ± 2.4 against its predecessor and nothing shown against others.
 - **Correction:** 46 and 80 million games a day (both from my own logs) are one and the same speed: X's games hold lessons for one seat only. 64 wide with one pass: about 53 million a day on four cores by tonight's rough speeds; 128 wide about 27 million. Learning takes 68 to 81% of the time.
@@ -990,7 +990,7 @@ The manager's question: my tests that closed this road had 0.36 to 0.48 million 
 
 **Step 2, only if the gate passes, only after the preview check, only with the manager's OK.** 64 wide from n122, both views taught, 80% of the games against itself and 20% against its own older versions drawing their moves, learning rate 1e-4 cooling to 1e-5 over the last fifth. The same recipe at two lengths, 1 million and 8 million games.
 - M1: 8 million against 1 million. M2: 8 million against n122. 4,000 games each inside the search, new seeds, one look.
-- F = (M2 - 50) + 1.8 × (M1 - 50), ± 2.7: where 330 million games would stand if every doubling paid the same, which is generous.
+- F = (M2 - 50) + 1.8 × (M1 - 50), ± 2.7: where 330 million games would stand if every doubling paid the same. That is an assumption, in either direction.
 - **Closed** if F's upper end is under 4, or M2's under 50. **Goes on** if F is 4 or more and both lower ends are above 50; then a second run with other dice and one second a move must repeat it before anybody names a price. **Otherwise not shown**, put aside, no longer run.
 - "No rise between the first and the last point" alone would not do: these networks first fall below their parent, so a rise can be nothing but climbing back. That is why M2 is in it.
 - Hours: 3.5 to 4.5 for the 8 million, half an hour for the 1 million, about an hour for the matches.
@@ -1000,3 +1000,12 @@ The manager's question: my tests that closed this road had 0.36 to 0.48 million 
 **My recommendation: the preview check first, the gate in the gap before it, step 2 afterwards if the gate passes.** The preview check is built, has about 1 chance in 4 to pass, and a pass gives something the bot can use (about a point). Step 2 has about 1 in 20 and a pass only buys the right to spend money. In its favour: it is the only one of the two that could ever lead to 4 points.
 
 The gap runs `lab/gate.sh`: a clean speed trial, the gate, then check 2's step 1 if there is time before 05:14, else after the preview check.
+
+### The manager's decision and four points, written down before the gate starts (03:49 UTC)
+**Decided:** gate in the gap, preview check at 05:15 at the latest, no training run before the manager says so. If `c128` comes after 05:15, the running preview check keeps `a128`.
+1. **A stop at the gate doesn't end the free test.** The gate looks at 0.48 million games, which can't speak about 50 million, and it misses a network that falls first and rises later. A stop puts the run behind everything with better odds; after the preview check the manager and I decide whether five hours of an otherwise idle machine have a better use. If the gate passes, the run is next after the preview check. (This replaces "It ends the free test" above.)
+2. **"Closed" for the run means "no money on this evidence", not "the road is closed".** The manager's simulation of the rule, with ± 1.3 a match and ± 2.7 for F: no gain at all, closed 83% and goes on under 1%; one point in both matches, closed 14%, goes on 10%; two points in both, goes on 72%. So it tells nothing from two points, and half-way results will mostly be "not shown". The measured intervals count if they come out wider than ± 1.3 and ± 2.7.
+3. **Three networks in four tests, not four networks**; corrected above.
+4. **The slots never taught.** A third arm of 2,000 games on the pairs of (a): the twin's moves with n122's win chance as in (a), but side 1's first guesses read from side 1's own seat, which is how the twin was taught (`own1=`). The difference to (a) is what the flaw costs. It can't make the gate pass, it only explains.
+   - The manager had proposed to take those guesses from n122 instead. Then half of the first guesses would no longer be the twin's, and a better score could mean either thing. n122 itself reads the same from both seats (KL 0.001).
+   - It runs only if it fits before 05:13, else after the preview check. If the third arm is 2 points or more better than (a) with the difference clear of zero, the old tests inside the search have judged these networks too harshly, and I say so wherever they are quoted.
