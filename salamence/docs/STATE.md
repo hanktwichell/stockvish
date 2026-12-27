@@ -1,6 +1,6 @@
 # Salamence: state
 
-Updated: 2026-12-27 08:06 UTC
+Updated: 2026-12-27 08:43 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
@@ -66,17 +66,19 @@ python3 match/score.py $O/*/
 
 ### 3. Other projects
 - Garchomp's session (`claude/youthful-thompson-ap1qo2`) will send a preview comparison using `c128` and its score on their 3,000 truth positions (mid-morning Dec 27).
+- **Agreed with them 08:43 Dec 27:** larger self-play is Garchomp's job, starting from our `c64`/`c128` (with `train/pool/` and `nets/human.bin`). Their networks come into
+  Salamence only after their strength test, by January 7 at the latest, so that they don't measure against themselves. If their test in eight parts fails, they tell us.
 
 ## Next steps
 1. When the final match has all 1,200 games, score it, record it in LOG.md and read it by rule (b).
 2. If v1.5 passes: give it its number, add its section to [HANDOFF.md](HANDOFF.md), message the integrator to put it on the ladder.
 3. Report ladder results of v1.2/v1.3/v1.4 (and v1.5) to the owner.
-4. v1.6 and on (candidates, each needs a freshly drawn locked set from `tools/heldout.py`, played by the older version too):
-   - make the wide network cheaper so battles can use it (`a128` judges 10% [5, 15] better than `b64`, at twice the cost);
-   - fine-tune the preview network on honest first positions of ladder games (recipe `engine/tools/look/` on `claude/cool-planck-6y2thk`; ask Dragonite's session before using their network);
-   - check whether `ladder.bin`'s policy suffers from information that came out later;
-   - why results against Tyranitar v1.10 fall in later rounds (62.3 to 57.6), and our memory weights (also in sets against Dragonite);
-   - more self-play rounds, while each still gains; hidden sets with closed sheets.
+4. v1.6 and on, in this order (each needs a freshly drawn locked set from `tools/heldout.py`, played by the older version too):
+   1. preview network fine-tuned on honest first positions of ladder games (recipe `engine/tools/look/` on `claude/cool-planck-6y2thk`; ask Dragonite's session before using their network);
+   2. a cheaper wide network, so battles can use it (`a128` judges 10% [5, 15] better than `b64` at twice the cost). Not tried yet: 8-bit weights, teaching a narrow
+      network from the wide one, wide only at the root;
+   3. why results against Tyranitar v1.10 fall in later rounds (62.3 to 57.6), and our memory weights.
+   - **No self-play of our own for now** (DECISIONS D31). Small rounds only if the three items run dry, after telling Garchomp; if their test fails, our own rounds go on.
 5. Ask the owner before putting v1.6 or later on the ladder.
 
 ## Open questions and known faults
@@ -89,25 +91,21 @@ python3 match/score.py $O/*/
 |---|---|---|
 | `S/w/v15t/sp/s1..s18.rec(.val)`: self-play, 50,000 games a shard (s1-s6 by r8, s7-s12 by `a64`, s13-s18 by `b64`) | 24 GB | `bin/gen`, command below; about 20 min a shard on 4 cores, about 6 h in all |
 | `.pt` checkpoints in `S/w/v15t/nets` and `S/data/nets` (r8, `human`, ...), needed to carry training on (`c64.pt` and `c128.pt` are pushed in `nets/round10/`, the others are not) | 1-3 MB each | retrain; without the older data the early ones can't be made identically |
-| `S/data/nets/human.bin` (from games between people, `other=` in self-play) | under 1 MB | `bin/human` + `train/train.py` on VGC-Bench logs; hours |
 | `S/data` human logs and records | 5 GB | download the VGC-Bench logs again, then `engine/tools/logs/` and `bin/human` (`S/data/ing.sh`) |
-| `S/data/train_all.txt`: 9,552 teams (9,349 ladder, the rest from the generator), 592,086 lines. Its headers hold people's names: don't commit it | 9 MB | exact command not recorded |
-| `S/w/v15t/lad.txt`: 1,621 ladder opponents' teams, none with a locked or development six | 1.5 MB | `S/v15.pool.py` on ladder games with sets filled in (as `engine/tools/logs/fill_closed.js`), at most 4 versions of a six |
-| `S/w/v15t/own.txt`: our 22 teams | 24 KB | copy our teams from `teams/` |
 | `S/w/v15t/tables.json` | 170 KB | `target/release/tables tables.json` |
 | `S/bin`, `S/w/v15rel`, `S/target-*`: builds | about 2 GB | `cargo build` from the commits above; minutes |
 | `S/w/{d19,t110,v15,arena,v17,t16,t12,...}`: worktrees of the engines' versions, `S/w/sd` Showdown (`6b6a5c7b`) | GBs | `versus/setup.sh W name=commit...` (`match/ref.sh` runs a match in them, it does not make them) |
 | `S/py/venv`: PyTorch 2.16.0 CPU, numpy 2.5.5 | 1 GB | `python3 -m venv`, `pip install torch numpy` |
 | Scripts `S/*.sh`, `S/*.py` | small | not needed: `v15.gen.sh`, `v15.train.sh`, `v15.arena.sh`, `v15.build.sh`, `v15.final2.sh` are written out here; `v15.chain/after/c128*/stop6/wait` only sequence them; `lad.v.sh`, `lad.mix.py` count ladder games; `ens.py` compares networks' held-out loss |
 
-The networks of round 10 are pushed (`nets/round10/`, with the weights of `c64` and `c128`). The data for the ladder models and the live memory files are not in the repository (names).
+Pushed: the networks of round 10 (`nets/round10/`, with the weights of `c64` and `c128`), the self-play team pools without names (`train/pool/`, see its README) and `nets/human.bin` (commit `9bc6b134f`). The data for the ladder models and the live memory files are not in the repository (names).
 
 ## How to work on it
 From `salamence/`. CPU only; 4 cores; AMX makes the network several times faster. Rust 1.97, Node 22.
 - Build: `RUSTFLAGS="-C target-cpu=native" cargo build --release --bins` (about 3 min).
 - Match of two networks at equal steps: `target/release/arena sal:A.bin:S sal:B.bin:S PAIRS 4 SEED teams/dev.txt same`, with `S=steps=48:mine=14:theirs=14:inner=5:floor=1`.
-- Self-play, one shard `$k` by network `$NET` (seed 1500+k):
-  `target/release/gen $NET train_all.txt sp/s$k.rec 50000 4 $((1500+k)) other=human.bin other=nets/ladder.bin more=own.txt:0.12 more=lad.txt:0.25 odd=30 full=0.3 td=0.75 steps=24 mine=12 inner=5 extra=2 fsteps=6 fmine=8`
+- Self-play, one shard `$k` by network `$NET` (seed 1500+k); first `gunzip -k train/pool/*.gz`:
+  `target/release/gen $NET train/pool/train_all.txt sp/s$k.rec 50000 4 $((1500+k)) other=nets/human.bin other=nets/ladder.bin more=train/pool/own.txt:0.12 more=train/pool/lad.txt:0.25 odd=30 full=0.3 td=0.75 steps=24 mine=12 inner=5 extra=2 fsteps=6 fmine=8`
 - Training: `cd train && python train.py tables.json OUT --data sp/s7.rec sp/s7.rec.val ... --init X.pt --lam 1 --net big:64:2:2 --steps 12000 --lr 1e-3 --every 2500 --threads 4`
   (`c64`: from `b64.pt`, shards 7-18. `c128`: `--net big:128:3:4 --steps 16000` from `a128.pt`, same shards). Carry on an interrupted run with `--start STEP`, `--init` the last network and another `--seed`.
 - In real Showdown: `match/sal.sh` (above); score `python3 match/score.py`, two runs on the same games `match/compare.py`.

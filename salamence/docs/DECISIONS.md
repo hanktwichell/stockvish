@@ -140,3 +140,9 @@ entry that overturns one names it.
 - What: the final match of D23 rule (b) started on `teams/final2.txt`.
 - Why: rule (a) holds. Evidence: 53.4% ± 1.5 against v1.4 in the simulator, 3,600 games, full release settings and own previews.
 - Note: less than the gains of the steps before it would add up to (those had no ladder models, mostly given leads). Decided: session.
+
+## D31. Larger self-play is Garchomp's job (Dec 27, 08:43)
+- What: it starts from our `c64`/`c128`; their networks come into Salamence only after their strength test, by January 7 at the latest.
+- Why: so that they don't measure against themselves. Reason for giving them the job: reason not given.
+- Reservation: small rounds of our own if the three v1.6 items (preview network on honest first positions, cheaper wide network, late rounds against Tyranitar v1.10) run dry, after telling them. If their test fails, our own rounds go on.
+- Decided: Garchomp's manager; this session agreed.
