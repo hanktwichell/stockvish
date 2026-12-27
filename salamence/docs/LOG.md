@@ -544,6 +544,8 @@ keep loading what they were tested with. First test: 1,800 pairs against v1.4 in
 
 The final match on `teams/final2.txt` started at 08:05 UTC: the same 1,200 games as v1.4 (seed `final2`, Dragonite v1.9 and Tyranitar v1.10, 300 pairs each, 2 s / 8 s). Rule (b): at least v1.4's 715 wins, without faults.
 
+**A fault in the final match** (written at 11:45 UTC with 954 of 1,200 games played, 585 won, before the result is known): in one game against Tyranitar v1.10 (pair 145, game 1, lost) Salamence answered turn 9 with `move 4, move 4`, which the harness found illegal, and the fallback player chose instead. It is the first illegal answer in the match games on file. The code that lists and checks the choices is the same as in v1.4. Cause not known yet; both teams have Encore, so a wrongly followed lock is the first suspect. Rule (b) says "without faults", so by its wording this counts against v1.5 whatever the number of wins; the rule is not being changed after the fact. Dragonite v1.9 had one such fault too (pair 169, game 0).
+
 **Shared with Garchomp's session** (08:10 UTC), which plans self-play on a larger scale: `c64` and `c128` to train on from, the team pools without names (`train/pool/`), `nets/human.bin`. If that plan is approved, larger self-play is
 theirs and its networks come back here; v1.6 then starts with the preview network on honest first positions, a cheaper wide network and the late rounds against Tyranitar. If not, self-play goes on here in small rounds.
 
