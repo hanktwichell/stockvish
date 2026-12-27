@@ -629,3 +629,14 @@ From their quick games: 320,000 games gave 51.3% +- 0.6 against the parent (`a64
 
 **Correction** (17:35 UTC): above and to Garchomp I said the three agreed items had run dry. They had not. Tested and failed: the preview network, and one way to a cheaper wide network (`d64`). Untried: 8-bit weights, the wide network at the root only, the
 late rounds against Tyranitar. So the agreed condition for a round of our own was not met. Garchomp's session has been told and asked again; the round runs on meanwhile, and nothing of it goes into v1.6 before they answer.
+
+Garchomp's session (17:25 UTC): the round may finish from their side; the condition was agreed with the manager too, who has been told and may stop it. Until the manager has answered nothing of the round goes into v1.6.
+
+**The late rounds against Tyranitar: not seen in our own matches.** The second half of each memory's life against the first, `final2`, 300 pairs each, points:
+
+| | Dragonite v1.9 | Tyranitar v1.10 |
+|---|---|---|
+| v1.4 | 57.7 -> 63.0, +5.3 +- 7.4 | 55.7 -> 62.0, +6.3 +- 7.0 |
+| v1.5 | 61.7 -> 61.3, -0.3 +- 7.4 | 59.0 -> 62.3, +3.3 +- 7.4 |
+
+Versus had v1.4 fall by 4.7 +- 3.7 from rounds 1-5 to 6-10 against Tyranitar v1.10. Here it doesn't fall. The two disagree and their team sets and memories differ, so the weakness is not confirmed; nothing to mend shown yet.
