@@ -1954,10 +1954,13 @@ See the log at the end of this file.
   | the same, 3 turns | 1.50% | 1.07% | 1.79% |
   | Salamence's policy, 6 turns | 1.66% | | 1.93% |
   | **Salamence's policy, 3 turns** | **1.97%** | **1.61%** | **2.12%** |
+  | half Salamence's policy, half people model, 3 turns (`send=1`) | 1.78% | | 1.91% |
+  | people model with its probabilities squared, 3 turns (`power=2`) | 1.64% | | 1.93% |
   | greedy players, 6 turns | 0.27% | | 1.54% |
 
   Against today's: +0.92 [0.52, 1.29] alone, +0.47 [0.18, 0.82] beside the network. Two turns do as well as three; played to the end 1.40%. Its probabilities squared (`power=2`) or the evaluation choosing who comes in for a
-  fainted Pokémon (`send=1`, today at random) change nothing (2.00%, 2.00%); Salamence's own win chance in place of our evaluation after three turns 1.91%. The older people model beside the new one (`rh=`), taken in
+  fainted Pokémon (`send=1`, today at random) change nothing (2.00%, 2.00%; both together 2.02-2.05%). Mixing the people model in
+  loses 0.21 [0.03, 0.45] beside the network, so the policy plays alone; Salamence's own win chance in place of our evaluation after three turns 1.91%. The older people model beside the new one (`rh=`), taken in
   v1.6 on simulated judges that disagreed, costs a fifth. Beside this race the trained network's best share falls from 0.55 to about 0.3. That policy gained nothing in the move search (`pm=REPLY,PLAY`): there the games go on
   from a position the search already knows well. Next: that it does no harm in simulated games on new dice.
 
