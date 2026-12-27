@@ -25,3 +25,5 @@
 | `J0` against `J0.5`: 295-305 | `results/phase1/judge_sal/choice/` |
 
 Left out of the report after checking: the new Team S's +5.9 ± 3.1, because half of that test used opponents' lists with wrong items that favoured one of our Pokemon (`engine/docs/ENGINE.md` lines 1877 to 1882), and has to be measured again. On the ladder Dragonite v1.9 stands higher than Salamence v1.2 and v1.3, with a different team; v1.4 has 21 games there (`engine/docs/ENGINE.md` line 1837).
+
+Added Dec 27: the closed idea (16 to 18%, 25%, 14 points): `LOG.md`, "Lever 3's check", files `results/phase1/truth/`. The bigger network at preview, 51.5 ± 1.5 (3,600 games, 48 steps, simulator): branch `claude/determined-brown-qly6k4`, `salamence/docs/LOG.md`, "The wider network at team preview". The preview check: `LOG.md`, "The preview check, second version of its rule".

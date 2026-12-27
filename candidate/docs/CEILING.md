@@ -1,4 +1,4 @@
-# The ceiling (Dec 26)
+# The ceiling (Dec 26, ideas updated Dec 27)
 
 **Two levers in a row failed, and there is no new bot.** Salamence v1.4 stays our best engine in matches between our engines, though it isn't shown to be stronger than Metagross v0.2.
 
@@ -45,11 +45,13 @@ All six together: far below 1 in 1,000.
 
 | | Could gain | Cost | First cheap test | Keep or drop |
 |---|---|---|---|---|
-| **1. One network taught by several.** Averaging networks of *one* family gained nothing, four times. Salamence's and Metagross's learned apart: if they err in different places, their average judges better, and one network can learn it at no cost in thinking time | 0 to 3 points, closed and open, against everyone; 1 in 10 | about 15 hours | no games: is the average nearer to how strong games end? | dropped if it isn't clearly nearer; then 1,800 games or more at 1 second a move, lower end above 50 |
+| **1. Choosing the four and the leads better.** Every network we have is worst right after the leads come in; three of them averaged do better there. The Salamence project gained 1.5 ± 1.5 with a bigger network for the preview alone | 0 to 2 points, against everyone; 1 in 4 to pass its check | a night of machine time | the plan it picks against today's, 400 pairings, each plan played to the end 24 times | goes on if it gains 1 point or more, clear of zero; dropped if it can't be that much |
 | **2. Ten strong players, ten sets each.** *Needs your yes* | no strength, but the only way to learn how good we are against people | a few hours, and people's time | three players first | none: it is a measurement |
 | **3. Teams and spreads with Salamence playing** (the Teams project's work) | tuned spreads gave +3.5 to +4.4 with Dragonite playing; the last retuning only +0.5 ± 0.9. Helps the ladder, not bars 1 to 5 | 20 to 40 hours | one tuned team against its original, 4,000 fast games | kept if the lower end is above 0 on fresh opponents |
 
 **More machines: not now.** They would show small gains sooner (1 point takes 17,500 games, 66 hours here), but they don't create any.
+
+**Closed since the first version (the night of Dec 26): one network taught by several.** Its check said no without a single match: averaged across engines, our networks are 16 to 18% nearer to how strong games end, and I had asked for 25%. The same check showed that every network we have is about 14 points off, against perfect knowledge. That isn't room we know how to use: every known way takes a small slice of it.
 
 ## What would change my mind
 - **Up:** idea 1 or Salamence's next version beats v1.4 at one second a move or more with the lower end above 50, and a second step then does it again.
