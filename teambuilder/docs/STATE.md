@@ -31,22 +31,12 @@ Partly as of 08:10 UTC Dec 27 (from the session); counts were checked at 08:06.
   - Command, from `teambuilder/`: `scripts/guide-games.sh DIR ROUNDS guides/teams/NN-....txt`, then the same with `CONFIRM=1` (replays the best openings on fresh games). ROUNDS: 3, then 16 with CONFIRM=1, for new Team S; 1, then 8, for every other team.
   - Then `node scripts/guide-picks.mjs --pack DIR/out TEAM...`: one JSON line a team.
   - Where: four helper sessions, "Guide swarm 0-3" (the owner halved the swarm at 08:10 UTC Dec 27). Swarm 0: 01, then 05, 12, 19, 26, 33, 40. Swarm 1: 02, 06, 09, 13 and so on, swarm 2 the numbers one higher (03, 07, 10, 14), swarm 3 two higher (04, 08, 11, 15). Expected done about 15:00 UTC Dec 27.
-  - Output: helpers send their lines to this session by message; save them as `guides/results/*.jsonl`, run `node scripts/guides.mjs`, commit `guides/results` and `site/guides`. **None saved yet.**
+  - Output: helpers send their lines to this session by message; save them as `guides/results/*.jsonl`, run `node scripts/guides.mjs`, commit `guides/results` and `site/guides`. What is saved so far is in that folder.
   - If cut off: lines not in `guides/results` are lost with this session. Run `guide-games.sh` again for those teams (it resumes only if DIR survives).
-- **Tournament test, 500 games a team, Dragonite v1.9 at full strength**, on this machine.
-  - First `results/candidates/fresh-field` (5 teams) against `meta/tour-field-4`, seed 9125; then `results/candidates/fresh-field-3` (two Sneasler versions of the pick) against `meta/tour-field-3`, seed 9123, to compare with the pick's 75.7% there.
-  - Command, from `teambuilder/`, with engine commit `58bfe059` built (`teameval`), N = 4 then 3, SEED = 9125 then 9123, DIR = `fresh-field` then `fresh-field-3`:
-    ```
-    export ENGINE_BIN=/path/to/teameval ENGINE_DIR=/path/to/engine VGC_EVAL_WEIGHTS=data/candidates/vnet_v16.json VGC_HUMAN=data/candidates/human_policy_v16.json
-    B=search:200:hp=0.9:mr=4/0.5/1:rp=data/candidates/reply_v17.json:ag=1:te=5:st=greedy
-    node scripts/engine-rate.mjs --candidates results/candidates/DIR --against tour-field-N --weights meta/tour-field-N/weights.json \
-      --games 500 --player $B:p=1000:rc=6:rh=data/candidates/human_policy_v14.json --opp $B:pv=h --seed SEED --threads 4 --out results/engine/DIR
-    ```
-  - Output: partial lists in `results/engine/fresh-field.parts` (ignored by git, **not pushed**; 11 files at 08:06), results in `results/engine/fresh-field*.md` when done.
-  - Rule: suggest changing the tournament pick only if a version clearly wins; the owner approves.
-  - If cut off: the same command resumes while the `.parts` folder exists; on a new machine it starts again.
-- **The Martyrs (Regidrago version) ladder round**, run by the integrator. 250 games planned, Dragonite v1.9; 24-22 in `ladder/games.json` on `origin/main` at 07:59 UTC.
-- **Weather teams on the ladder**, 180 games each planned; rain and dual close to done. All games in `ladder/games.json` since Dec 24: rain 73-91, dual 83-111, Charizard sun 222-144, Torkoal sun 113-113. How these totals map to the 180 is not checked here.
+- **Does the simulator see why the Martyrs lose to one bot's list** (Basculegion / Delphox / Kingambit / Salamence / Sneasler / Sylveon; 12-20 on the ladder)? 300 games each for the Martyrs and new Team S.
+  - `teameval` of engine commit `58bfe059`, full strength on both sides, list `meta/ladder-field-2/f14*`, the bot's real fours from `meta/ladder-field-2/previews-martyrs.json`, seed 61. About 10 minutes; starts again if cut off.
+  - Rule: near 40% for the Martyrs means the simulator can guide a search against that list; clearly above 50% means it can't.
+- The tournament test of Dec 27 is finished and in `docs/FORGE.md`: the pick stays.
 
 ## Next steps
 1. Save the helpers' lines, rebuild the guides, commit and push. Hand-written notes are `guides/notes/<slug>.json` (so far new Team S only).
@@ -66,7 +56,7 @@ Waits on the owner: any change to the ladder, the circuit or the tournament pick
 
 ## Only on this machine
 - **Helper lines not yet in `guides/results`.** Can be made again with `guide-games.sh`; about 30 minutes a team on four cores.
-- **`results/engine/*.parts/`**, partial and finished per-list matrices, ignored by git. The unfinished `fresh-field` run restarts from zero without them.
+- **`results/engine/*.parts/`**, partial and finished per-list matrices, ignored by git. Finished results are in the tracked `.md`, `.json` and `.tsv` files.
 - **Builds** of engine commit `58bfe059` (worktree and cargo target in the scratch folder, under 1 GB). `cargo build --release` makes them again; `guide-games.sh` does this itself.
 - **Run scripts in the scratch folder:** the tournament test's is written out above.
 - Showdown is not built here.

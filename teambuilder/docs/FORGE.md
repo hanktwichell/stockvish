@@ -552,6 +552,18 @@ No single change is proven worse, but none is better, and all of them together a
 
 The Dragonite session's test puts them ahead of it. The next section explains why.
 
+**The pick with Sneasler instead of Annihilape, on fresh lists (Dec 27).** The six with Sneasler won 156 of 218 real matches (53 of 84 without its main player), so we tested two versions on two fields, 500 games a team each, Dragonite v1.9, opponents choosing like people. `people` is the set as people play it; `herb` has White Herb.
+
+| Team | 36 lists of Dec 22-26 (`tour-field-4`, seed 9125) | 48 lists (`tour-field-3`, seed 9123) | Mean |
+|---|---|---|---|
+| Pick, Sneasler with White Herb | 76.4 | 72.3 | 74.4 ± 1.4 |
+| New Team S (Basculegion, Regidrago) | 74.1 | | |
+| Pick, Sneasler as people play it | 70.9 | 77.1 | 74.0 ± 1.4 |
+| **Pick as it is** | 72.1 | 75.7 | 73.9 ± 1.4 |
+| The Martyrs + Staraptor + Regidrago | 69.2 | | |
+
+No version beats the pick: each Sneasler version is ahead on one field and behind on the other, and the means are level. The pick stays. New Team S is level with the pick on tournament lists nobody tuned on (+2.0 ± 2.8); the model of real matches between people still prefers the pick (61.8 to 52.0). `results/engine/fresh-field.md`, `fresh-field-3.md`.
+
 ## Who chooses the four matters more than the engine's version (Dec 26)
 
 The Dragonite session's team test (`engine/tools/swarm/confirm.sh`) had our side draw its four from the human preview model (`pv=h`). Our bots on the ladder search for the best four instead, and so do the tests on this page. Both sessions found this on their own. Here are both ways on the current engine (v1.9's search and networks, `search:50`), against the 44 lists of `tour-field-2`, whose four are always drawn from the human model. 506 games per cell, same seed (`v19-check.md`, `v19-preview.md`):
