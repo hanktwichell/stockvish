@@ -513,3 +513,7 @@ would sooner or later pass by luck, so versions after v1.5 get a freshly drawn l
 
 **That measurement checked** (Garchomp's session, 02:21 UTC): 900 of the positions played out again at 400 steps confirm 95% [79, 113] of r8's squared error. Against r8 by those games: `a64` -1% [-10, +8], `b64` -6% [-16, +4],
 `a128` **-18%** [-31, -5]; r8's search at 100 steps -43%, at one second -49%. The wide network's lead stands; for the narrow ones 900 positions are too few.
+
+**Round 10, third part** (300,000 games by `b64`, 23:53-01:54 UTC). `c64`: 12,000 steps from `b64` on the newest 600,000 games. **51.8% ± 1.3** against `b64` (4,000 games, 48 steps, given leads), so the third part gained as much as the
+second. `c128` (16,000 steps from `a128`, same games) was stopped at step 6,500 of 16,000 at 03:35 UTC: I had started it inside a job with a two-hour limit. Carried on from the network saved at step 5,000 (`train.py --start`), with
+the learning rate where it was but the optimizer's own averages started afresh; about ten minutes' work lost.

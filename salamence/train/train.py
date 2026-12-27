@@ -14,6 +14,7 @@ ap.add_argument('--steps', type=int, default=1000); ap.add_argument('--bs', type
 ap.add_argument('--threads', type=int, default=2); ap.add_argument('--pw', type=float, default=1.0); ap.add_argument('--aux', type=float, default=0.1); ap.add_argument('--every', type=int, default=0)
 ap.add_argument('--valonly', type=float, default=0.0, help='share of steps on the value alone (faster)'); ap.add_argument('--wd', type=float, default=1e-4)
 ap.add_argument('--td', type=float, default=-1.0, help='value target: the searched values of this position and the later ones of its game, each step counting this much less, then the result (instead of --lam)'); ap.add_argument('--f32', action='store_true', help='no 16-bit floats'); ap.add_argument('--net', default='mlp:96:160'); ap.add_argument('--seed', type=int, default=0)
+ap.add_argument('--start', type=int, default=0, help='carry on an interrupted run from this step (with --init its last network and another --seed)')
 ap.add_argument('--rank', type=int, default=-1); ap.add_argument('--port', type=int, default=29511)
 a = ap.parse_args()
 # one process a core, each with its share of every batch: small batches fit the cache, and PyTorch's own threads scale badly here
@@ -54,7 +55,7 @@ params = sum(p.numel() for p in net.parameters())
 torch.manual_seed(a.seed * 100 + rank)
 if rank == 0: print(f'{n} records to train on, {sum(len(s[2]) for s in src)} held out; {params} parameters', flush=True)
 opt = torch.optim.AdamW(net.parameters(), lr=a.lr, weight_decay=a.wd, betas=(0.9, 0.98))
-sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(1, (i + 1) / 200) * (0.05 + 0.95 * 0.5 * (1 + np.cos(np.pi * min(1, i / a.steps)))))
+sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda i: min(1, (i + 1) / 200) * (0.05 + 0.95 * 0.5 * (1 + np.cos(np.pi * min(1, (i + a.start) / a.steps)))))
 
 
 def draw(k, which, size):
@@ -82,7 +83,7 @@ def held(limit=16000):
 
 
 t0 = time.time(); run = {}
-for step in range(a.steps):
+for step in range(a.start, a.steps):
     k = rng.choice(len(src), p=prob)
     b_ = draw(k, 0, a.bs); b = batch(T, b_, tuple(rng.integers(0, 2, 4)))
     pol = rng.random() >= a.valonly and 'opt' in b_.dtype.names
