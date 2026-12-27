@@ -5,3 +5,5 @@ Networks of v1.5's self-play round 10 (docs/LOG.md), for measuring. No release l
 - `a128.bin`: 128 wide, three deep, first 300,000 games; judges better, twice as slow
 - `c64.bin`: from `b64`, on the newest 600,000 of 900,000 games; 51.8% ± 1.3 against `b64`
 - `c128.bin`: from `a128`, 16,000 steps on the newest 600,000 of 900,000 games
+
+`c64.pt` and `c128.pt`: the same two as PyTorch weights, to carry training on from (`train/train.py --init`).
