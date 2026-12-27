@@ -41,6 +41,7 @@ The owner wants this work in one session (Dec 27): no helper sessions.
 Waits on the owner: any new version, and any team with changed items, moves or members, before it plays on the ladder.
 
 ## Open questions and known faults
+- **Open sheets are v1.9's weaker side against our other engines** (Versus, final Dec 27): against Metagross v0.2 44.2 ±2.4% with open sheets (2,025 games), 59.1 ±2.6% with closed ones (2,250); against Salamence v1.4 40.5% open, 37.2% closed. Best of three plays with open sheets, so look here for v1.14.
 - Simulated win rates are too high for the ladder and don't rank our versions there; games between our engines don't either. Compare ladder rounds with `tools/ladder_fit.py`, and preview ideas with `lookcheck` and `tools/look/weigh.py` on real games.
 - The f14 team (Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon) beats most of our bots. v1.9 rates The Martyrs' matchup at 40 to 54% itself.
 - `info oppbring`, the engine's printed guess at what they bring, is the people model's alone. The search does use the memory of that opponent beside it.
