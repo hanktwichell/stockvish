@@ -1911,3 +1911,9 @@ See the log at the end of this file.
 
   The other side is played by our engine, so the percentages are no forecast of the ladder; the order is what counts. The retuned Fake Out isn't better than the original (its gain was against
   the old, wrong sheets) and is dropped.
+- Dec 27, **Salamence's network tells what the other side will do better than our model of people does, and the two mixed best of all.** Its policy, learned from games against itself only, against `human_policy_v16`, on 47,301 turns of
+  6,576 ladder games since Dec 23 12:00 (which neither was fitted on), sheets known, mean log loss of what the other side really did: people 2.231, network 2.183, half and half **2.085**. So for people and bots, above and below 1900, and for each of
+  the 22 opponents met most (the gain with 0.3 on the network 0.08 to 0.17). For the choice at hand the search knows most of that already: after its second look (`rp=`) it stands at 1.902 where the people model has 2.126 (2,558 turns, 200 ms); the network's
+  0.3 on top gives 1.867 (0.035 ± 0.011 better). But the games it plays on, in the move race and in team preview's, are played by the people model alone: there it is 2.126 against 1.967.
+  - In the engine, off by default (1.11 material): `pm=REPLY,PLAY[,PREVIEW]@data/candidates/salamence_net.bin` (`$VGC_POLICY_MIX`, `salnet::Mix`): its share in the expected reply, in the move race's games and in the preview race's.
+    Whether better predictions make better moves is being tested on ladder turns (a better model of each regular didn't, Dec 26). `play:human:net=0.5@FILE` is a third judge for `offeval`, the best predictor we have.

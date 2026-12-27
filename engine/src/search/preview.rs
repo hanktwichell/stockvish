@@ -890,14 +890,9 @@ pub fn race_game(b: &Battle, side: usize, mine: TeamChoice, theirs: TeamChoice, 
 /// `race_game`, with the network's look at its first position mixed in.
 fn race_game_look(b: &Battle, side: usize, mine: TeamChoice, theirs: TeamChoice, seed: u64, race: Race, look: Option<Look>) -> f32 {
     let mut rng = Xoshiro::new(seed);
-    let mut p: [Box<dyn Player>; 2] = [1u64, 2].map(|k| -> Box<dyn Player> {
-        let rng = Xoshiro::new(seed ^ k << 40);
-        if race.human {
-            Box::new(super::player::HumanPlayer { rng, greedy_pick: false, old: false })
-        } else {
-            Box::new(GreedyPlayer { rng })
-        }
-    });
+    let mix = super::salnet::mix().map(|m| (m.preview, m.net));
+    let mut p = super::player::HumanPlayer::pair(seed, mix);
+    let mut g = [1u64, 2].map(|k| GreedyPlayer { rng: Xoshiro::new(seed ^ k << 40) });
     let mut cx = Ctx::new(&mut rng);
     let mut t = *b;
     t.team_preview(&mut cx, if side == 0 { [mine, theirs] } else { [theirs, mine] });
@@ -905,7 +900,7 @@ fn race_game_look(b: &Battle, side: usize, mine: TeamChoice, theirs: TeamChoice,
     let mut steps = 0;
     while !t.ended && t.turn <= race.turns && steps < 200 {
         steps += 1;
-        let c = [p[0].choose(&t, 0), p[1].choose(&t, 1)];
+        let c = if race.human { super::player::HumanPlayer::both(&mut p, &t) } else { [g[0].choose(&t, 0), g[1].choose(&t, 1)] };
         t.choose(&mut cx, c);
     }
     let v = match (t.ended, t.winner) {
@@ -965,7 +960,7 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
         }
         theirs[theirs.len() - 1]
     };
-    let (first, second, seen) = (super::human::model(), race_human2(), preview_look());
+    let (first, second, seen, mix) = (super::human::model(), race_human2(), preview_look(), super::salnet::mix());
     for (stage, keep) in [usize::MAX, 40, 16, 6].into_iter().enumerate() {
         if stage > 0 {
             alive.sort_by(|&x, &y| rate[y].partial_cmp(&rate[x]).unwrap());
@@ -976,8 +971,11 @@ fn preview_race(boards: &[Battle], side: usize, time_ms: u64, threads: usize, se
             let play = |k: u64| -> Vec<f32> {
                 let (them, sd) = (draw(k), seed ^ (k + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15));
                 let was = super::human::MODEL_OVERRIDE.with(|c| c.replace(if k % 2 == 1 && second.is_some() { second } else { first }));
+                // (these may be other threads)
+                let had = super::salnet::MIX.with(|c| c.replace(mix));
                 let r = alive.iter().map(|&i| race_game_look(&boards[(k / 2) as usize % boards.len()], side, mine[i], them, sd, race, seen)).collect();
                 super::human::MODEL_OVERRIDE.with(|c| c.set(was));
+                super::salnet::MIX.with(|c| c.set(had));
                 r
             };
             let res: Vec<Vec<f32>> = if threads == 1 {

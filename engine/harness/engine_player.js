@@ -51,6 +51,8 @@
 //   rh=FILE    team preview's race: every other pair of games is played by this human model ($VGC_RACE_HUMAN2)
 //   lk=W/FILE  team preview's race: share W of a game's value is what this network (Salamence's) makes of its first position
 //              ($VGC_PREVIEW_LOOK, src/search/salnet)
+//   pm=REPLY,PLAY[,PREVIEW]@FILE   this network (Salamence's) mixed into what the engine expects of people: of the reply, in the
+//              games it plays on for moves, and for team preview ($VGC_POLICY_MIX, src/search/salnet)
 //   mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]   moves: the search's best few raced over the same games, TURNS further turns played
 //              like people play ($VGC_MOVE_RACE, src/search/mod.rs)
 //   rp=FILE    moves: a second look at the other side's reply once every pair has been tried, by this network
@@ -693,6 +695,10 @@ function single(spec) {
     else if (/^lk=[\d.]+\/.+$/.test(p)) {   // preview: the network's look
       const [, w, f] = p.match(/^lk=([\d.]+)\/(.+)$/);
       o.env = {...(o.env || {}), VGC_PREVIEW_LOOK: `${w}/${path.isAbsolute(f) ? f : path.join(REPO, f)}`};
+    }
+    else if (/^pm=[\d.,]+@.+$/.test(p)) {   // the network mixed into the people model
+      const [, w, f] = p.match(/^pm=([\d.,]+)@(.+)$/);
+      o.env = {...(o.env || {}), VGC_POLICY_MIX: `${w}@${path.isAbsolute(f) ? f : path.join(REPO, f)}`};
     }
     else if (/^(u|h|w|rh|rp|ag|fp|pick|pvpick|style)=/.test(p)) {
       // engine settings by environment: usage priors, human policy, value network, how moves are picked
