@@ -1,4 +1,4 @@
-// Helpers the three ladder pages share (/ladder/, /ladder/bo3/, /ladder/random/).
+// Helpers the ladder pages share (/ladder/, /ladder/bo3/, /ladder/random/, /ladder/random-singles/).
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const count = n => n.toLocaleString('en-US');
