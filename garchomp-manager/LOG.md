@@ -606,3 +606,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Pace corrected: 5.1 to 5.4 hours a round on helper 1 alone, round 10 about 21:00 UTC on Dec 29, kill point about noon on Dec 30. With the draft release about 19 hours sooner. Training 46 minutes, 60 to 70 expected from round 2.
 - Added, for information only: after each round the loss of parent and new network on held-back games and on the next round's first 40,000 games before training. If the second shows no improvement for rounds 1 and 2, manager and builder decide whether the rest is worth its hours.
 - Exploiter's test runs on helper 2 since 18:32, done about 03:00. Full-time run at 674 of 10,000 pairs, time equal on both sides.
+
+## 2026-12-27 20:25: round 1 did learn something, but little
+
+- Loss on games nobody trained on, builder's reading, seen in the raw file: held-back games by the parent better by 0.00065 [0.00021, 0.00108], next games by the new network better by 0.00147 [0.00111, 0.00179]. By the one yardstick we have (0.0029 for +1.3 quick points) worth +0.3 to +0.65 points, too little for the 2,000-game match.
+- The stop condition for rounds 1 and 2 can't be met any more. New, before round 2's reading: two rounds in a row with neither reading clear of zero: manager and builder decide about the rest. At round 5 the player is read against c64 on c64's own held-back games; below 0.0015 they weigh the last five rounds against other uses. Neither can count as a success.
+- Builder's odds for the kill point: 47%.
