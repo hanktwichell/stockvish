@@ -155,7 +155,7 @@ export function teamGuide({ team, dex, matchups = [], opponents = [], damage = n
 		else if (them.some(m => m.has('tailwind'))) t.push(`Expect Tailwind from ${names2(them.filter(m => m.has('tailwind')).slice(0, 2))}.`);
 		if (damage) {
 			const danger = them.map(b => ({ b, n: four.filter(a => { const r = best(b, a); return r && r[1] >= 100; }).length })).sort((p, q) => q.n - p.n).filter(d => d.n >= 2).slice(0, 2);
-			for (const d of danger.slice(0, 1)) { const ans = four.map(a => ({ a, r: best(a, d.b) })).filter(z => z.r).sort((p, q) => q.r[1] - p.r[1])[0]; t.push(`${d.b.name} is the biggest threat: it knocks out ${names2(four.filter(a => best(d.b, a)?.[1] >= 100))} in one hit.${ans && ans.r[1] >= 50 ? ` ${ans.a.name}'s ${ans.r[0]} ${ans.r[1] >= 100 ? 'knocks it out' : `does about ${Math.round((ans.r[1] + ans.r[2]) / 2)}%`}.` : ''}`); }
+			for (const d of danger.slice(0, 1)) { const ans = four.map(a => ({ a, r: best(a, d.b) })).filter(z => z.r).sort((p, q) => q.r[1] - p.r[1])[0]; t.push(`${d.b.name} is the biggest threat: it knocks out ${names2(four.filter(a => best(d.b, a)?.[1] >= 100))} in one hit.${ans && ans.r[1] >= 50 ? ` ${ans.a.name}'s ${ans.r[0]} ${ans.r[1] >= 100 ? 'knocks it out' : ans.r[1] + ans.r[2] >= 200 ? 'usually knocks it out' : `does about ${Math.round((ans.r[1] + ans.r[2]) / 2)}%`}.` : ''}`); }
 		}
 		if (them.some(m => (m.ability === 'intimidate' || m.first === 'intimidate')) && four.some(m => m.ability === 'defiant')) t.push(`Their Intimidate raises ${names2(four.filter(m => m.ability === 'defiant'))}'s Attack.`);
 		return { ...x, tip: t.join(' ') };

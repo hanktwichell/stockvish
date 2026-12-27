@@ -42,3 +42,23 @@ export function openings(pack) {
 }
 // Openings confirmed on fresh games come first: the best of 90 untested estimates is mostly the luckiest one.
 export const bestOpenings = (list, need = 1) => { const f = list.filter(x => x.fresh[1] >= need); return f.length ? f : list; };
+
+// A pack short enough to send in a message, and back (scripts/guide-picks.mjs --compact, scripts/guide-unpack.mjs). The first pass is
+// one hexadecimal number per opponent: the wins of the 90 openings in sorted order, as digits in base n + 1 (n games each). The hash,
+// made by the caller from canonical(), finds typing mistakes.
+const KEYS = [];
+for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) for (let c = 0; c < 6; c++) for (let d = c + 1; d < 6; d++) if (new Set([a, b, c, d]).size === 4) KEYS.push(`${a}-${b}-${c}-${d}`);
+const map = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
+export const canonical = o => Array.isArray(o) ? JSON.stringify(o) : o && typeof o === 'object' ? '{' + Object.keys(o).sort().map(k => JSON.stringify(k) + ':' + canonical(o[k])).join() + '}' : JSON.stringify(o);
+export function compact(pack) {
+	const n = Object.values(Object.values(pack.first)[0])[0][1];
+	const first = map(pack.first, P => '0x' + KEYS.reduce((a, k) => { if (P[k]?.[1] !== n) throw Error(`${pack.team}: opening ${k} doesn't have ${n} games`); return a * BigInt(n + 1) + BigInt(P[k][0]); }, 0n).toString(16));
+	return { team: pack.team, n, first, confirm: map(pack.confirm, P => Object.entries(P).map(([k, [w, g]]) => `${k.replace(/-/g, '')}:${w}/${g}`).join(' ')) };
+}
+export function expand(c) {
+	const pairs = (s, f) => Object.fromEntries(s.split(' ').map(e => { const [k, v] = e.split(':'); return [f(k), v.split('/').map(Number)]; })), n = c.n ?? 1, B = BigInt(n + 1);
+	const d = { team: c.team, first: map(c.first, h => { let x = BigInt(h.startsWith('0x') ? h : '0x' + h); const w = []; for (const _ of KEYS) { w.push(Number(x % B)); x /= B; } w.reverse(); return Object.fromEntries(KEYS.map((k, i) => [k, [w[i], n]])); }),
+		confirm: map(c.confirm, s => pairs(s, k => k === 'auto' ? k : k.split('').join('-'))) };
+	if (c.own) d.own = map(c.own, s => pairs(s, k => k.split('').map(i => c.mons[i]).join('/')));
+	return d;
+}
