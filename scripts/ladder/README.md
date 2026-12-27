@@ -13,6 +13,8 @@ Copies of the scripts that run on the ladder machine, so that they outlive it. T
 | `combo-count.js` | Games and losses for each version, team and style. |
 | `perfrel.py` | Each round against Dragonite v1.5 in the same hours. Use this to compare rounds from different days: the shown ratings of the whole pool drift. |
 | `fix-mem.sh` | Corrects items in the live opponent memories that an opponent only got by a swap (Trick). First run on Dec 25, 2026, 22:20:49 UTC, so the rounds running then have a part before and a part after. `--dry` only counts. |
+| `setup/` | What the bots run on now: queues, rounds, team files, engine start scripts, changes to frozen clients. Copied by `snapshot-setup.sh` at every save. How to start it all on a new machine: [`ladder/docs/STATE.md`](../../ladder/docs/STATE.md). |
+| `council/` | The combined-bot test: asks every engine for its move in recorded positions, then makes the vote and the average. |
 | `publish-now.sh` | Records the finished games and publishes the page. |
 | `sync-main.sh` | Takes in what others pushed to `main` and pushes ours; `loop` does it every minute. Needed since Dec 26, 2026, when the site refresher began to push there too. |
 
