@@ -28,9 +28,18 @@ function shown(log, side) {
 }
 const ratings = raw => Object.fromEntries((raw || []).map(l => /^\|raw\|(.+?)'s rating: (\d+) &rarr; <strong>(\d+)</.exec(l)).filter(Boolean).map(m => [toID(m[1]), {before: +m[2], after: +m[3]}]));
 
-const games = [];
+/** For the engine's builders: the win chance it gave itself (%) and the share of the play it chose (%), TURN:VALUE:SHARE for every choice; a dash where it said none. */
+function values(g) {
+  return (g.thinking || []).map((t, i) => {
+    const said = (t.info || []).join(' '), v = /value ([\d.]+)/.exec(said), share = v && new RegExp((t.answer || '').replace(/[^a-z0-9 ]/g, '') + ' (\\d+)%').exec(said);
+    return `${((g.choices || [])[i] || {}).turn ?? '?'}:${v ? Math.round(v[1] * 100) : '-'}:${share ? share[1] : '-'}`;
+  }).join(' ');
+}
+
+const games = [], lines = [];
 for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^battle-.*\.json$/.test(f)) : []) {
   const g = read(f); if (!g || g.format !== format || own(g.opponent)) continue;
+  if (singles && (g.thinking || []).length) lines.push(`${/-(\d+)/.exec(g.room.replace(/^battle-[a-z0-9]+/, ''))[1].slice(-7)} ${g.result[0].toUpperCase()} ${values(g)}`);
   const foe = g.side === 'p1' ? 'p2' : 'p1', log = g.log || [], id = toID(g.opponent), t = log.find(l => /^\|t:\|\d/.test(l));
   const name = (log.find(l => l.startsWith(`|player|${g.side}|`)) || '').split('|')[3] || '', R = ratings(g.raw), us = R[toID(name)], them = R[id], think = (g.thinking || []).filter(x => !x.preview);
   games.push({room: open(g.room), date: t ? new Date(+t.slice(4) * 1000).toISOString().slice(0, 19) + 'Z' : fs.statSync(path.join(dir, f)).mtime.toISOString().slice(0, 19) + 'Z', result: g.result, turns: g.turns, version: g.player === 'ditto-singles' ? 'ditto-singles' : version(g.player), bot: name.replace(/^[^A-Za-z0-9]+/, ''),
@@ -40,4 +49,5 @@ for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => /^battle-.*
 }
 games.sort((a, b) => b.date.localeCompare(a.date));
 fs.writeFileSync(out, JSON.stringify({about: `Random ${kind} ladder games, newest first. Written by ladder/record-random.js.`, updated: new Date().toISOString(), games}, null, 1) + '\n');
+if (singles) fs.writeFileSync(path.join(path.dirname(out), 'random-singles-values.txt'), lines.sort().join('\n') + '\n');
 console.log(`recorded ${games.length} random ${kind} games`);
