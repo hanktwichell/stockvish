@@ -1,8 +1,8 @@
-# judge5.py FILE NET P [NET P ...]: losses of networks (name in sp/, width of the pairs) on one file of games, each position counted once; differences from the first with 95% ranges over 200 blocks of about seven games
+# judge5.py FILE[,FILE..] NET P [NET P ...]: losses of networks (name in sp/, width of the pairs) on files of games, each position counted once; differences from the first with 95% ranges over 200 blocks of about seven games
 import sys; sys.path.insert(0,'/home/user/vgc-engine/ditto/singles/train')
 import train as T, torch, numpy as np, torch.nn.functional as F
-torch.set_num_threads(4); S='/home/user/cache/sin/sp/'; f=S+sys.argv[1]
-a=np.fromfile(f+'.bin',T.REC); r=T.Both(a,np.fromfile(f+'.pr',T.EXT))[np.arange(len(a))]; R={}
+torch.set_num_threads(4); S='/home/user/cache/sin/sp/'; fs=[S+x for x in sys.argv[1].split(',')]
+a=np.concatenate([np.fromfile(f+'.bin',T.REC) for f in fs]); r=T.Both(a,np.concatenate([np.fromfile(f+'.pr',T.EXT) for f in fs]))[np.arange(len(a))]; R={}
 for n,P in zip(sys.argv[2::2],map(int,sys.argv[3::2])):
     T.P=P; net=T.Net(); net.load_state_dict(torch.load(S+n+'.pt')); net.eval(); L=[];Q=[]
     for i in range(0,len(a),4096):
