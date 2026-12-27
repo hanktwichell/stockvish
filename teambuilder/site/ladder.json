@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": -1,
+  "up": 1,
   "at": "2026-12-27T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -1810,7 +1810,7 @@
       "mon": "Charizard",
       "w": 21,
       "l": 45,
-      "pts": -13
+      "pts": -12
      },
      {
       "mon": "Garchomp",
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-27T02:17:49.000Z",
+ "trialsTo": "2026-12-27T02:27:09.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3048,29 +3048,29 @@
    "styles": false,
    "plan": 250,
    "ended": null,
-   "w": 139,
+   "w": 140,
    "l": 84,
    "now": {
-    "rating": 2117,
+    "rating": 2118,
     "se": 29,
-    "w": 139,
+    "w": 140,
     "l": 84
    },
    "sim": null,
    "foes": {
-    "games": 223,
+    "games": 224,
     "weak": [
      {
       "mon": "Delphox",
-      "w": 29,
+      "w": 30,
       "l": 30,
       "pts": -7
      },
      {
       "mon": "Salamence",
-      "w": 32,
+      "w": 33,
       "l": 30,
-      "pts": -7
+      "pts": -6
      }
     ],
     "good": []
@@ -3371,6 +3371,12 @@
     "weak": [],
     "good": [
      {
+      "mon": "Staraptor",
+      "w": 22,
+      "l": 2,
+      "pts": 6
+     },
+     {
       "mon": "Golisopod",
       "w": 28,
       "l": 9,
@@ -3380,12 +3386,6 @@
       "mon": "Archaludon",
       "w": 18,
       "l": 4,
-      "pts": 6
-     },
-     {
-      "mon": "Staraptor",
-      "w": 22,
-      "l": 2,
       "pts": 6
      }
     ]
@@ -3512,7 +3512,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1410,
+    "games": 1411,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3527,15 +3527,15 @@
       "pts": -10
      },
      {
-      "mon": "Kangaskhan",
-      "w": 32,
-      "l": 37,
-      "pts": -7
-     },
-     {
       "mon": "Torkoal",
       "w": 52,
       "l": 50,
+      "pts": -8
+     },
+     {
+      "mon": "Kangaskhan",
+      "w": 32,
+      "l": 37,
       "pts": -7
      }
     ],
@@ -3689,7 +3689,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1410,
+    "games": 1411,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3704,15 +3704,15 @@
       "pts": -10
      },
      {
-      "mon": "Kangaskhan",
-      "w": 32,
-      "l": 37,
-      "pts": -7
-     },
-     {
       "mon": "Torkoal",
       "w": 52,
       "l": 50,
+      "pts": -8
+     },
+     {
+      "mon": "Kangaskhan",
+      "w": 32,
+      "l": 37,
       "pts": -7
      }
     ],
@@ -4612,10 +4612,10 @@
       "pts": 8
      },
      {
-      "mon": "Sylveon",
-      "w": 18,
-      "l": 7,
-      "pts": 7
+      "mon": "Indeedee-F",
+      "w": 16,
+      "l": 6,
+      "pts": 6
      }
     ]
    },
@@ -5072,15 +5072,15 @@
     "games": 164,
     "weak": [
      {
-      "mon": "Tyranitar",
-      "w": 9,
-      "l": 23,
-      "pts": -11
-     },
-     {
       "mon": "Archaludon",
       "w": 3,
       "l": 17,
+      "pts": -11
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 9,
+      "l": 23,
       "pts": -11
      },
      {
@@ -5090,9 +5090,9 @@
       "pts": -10
      },
      {
-      "mon": "Excadrill",
-      "w": 9,
-      "l": 19,
+      "mon": "Golisopod",
+      "w": 6,
+      "l": 21,
       "pts": -9
      }
     ],
