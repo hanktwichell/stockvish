@@ -42,6 +42,7 @@ const ENDS = [
   [1, { say: ['The opposing Farigiraf fainted!'] }],
   [2, null],
   [3, { ...FRESH, slots: [['Charizard', 100], ['Incineroar', 100], ['Farigiraf', 100], ['Whimsicott', 100]] }],
+  [1, { say: ['Charizard used Heat Wave!'] }],
   [1, { say: ['The battle has ended due to a forfeit.'] }],
 ];
 
@@ -321,13 +322,15 @@ async function youtube(page) {
   // The guided review below needs a mistake to ask about, whatever the engine thinks of this game's first turn.
   await page.evaluate(() => {
     const ask = api, run = runJob;
-    api = async (path, body) => { const r = await ask(path, body); if (path === '/api/grade' && body.opening && r.mark && body.did[0].side === 0) Object.assign(r.mark, { grade: 'blunder', cost: 30 }); return r; };
+    api = async (path, body) => { const r = await ask(path, body); if (path === '/api/grade' && body.opening && body.did.some(d => d.side === 0 && d.kind === 'move')) r.mark = { labels: body.did.map(d => `${d.species}: ${d.move}`), best: ['x'], ...r.mark, grade: 'blunder', cost: 30 }; return r; };
     runJob = async (path, body, ...rest) => {
       const g = await run(path, body, ...rest);
       if (path !== '/api/jobs/guided-watch') return g;
       window.looked = { turns: body.turns.length, checked: g.checked };
       const play = (score, ok, played, ...labels) => ({ labels, score, ok, played, human: 5 }), a = play(60, true, false, 'Incineroar: Fake Out → Gholdengo', 'Rillaboom: Protect'), b = play(30, false, true, 'Incineroar: Flare Blitz → Gholdengo', 'Rillaboom: Wood Hammer → Whimsicott');
-      return g.stops.length ? g : { ...g, dropped: 0, stops: [{ turn: body.turns[0].turn, options: [a, b], best: a.labels, played: b.labels, fix: a.labels, cost: 30, grade: 'blunder', themes: [], facts: [], likely: [] }] };
+      // Of a match, one from each game.
+      const made = (body.turns[0].game ? body.turns : body.turns.slice(0, 1)).map((t, i) => ({ turn: t.turn, ...(t.game ? { game: t.game } : {}), options: [a, b], best: a.labels, played: b.labels, fix: a.labels, cost: 30 - i, grade: 'blunder', themes: [{ kind: 'move', text: 'Picked a weaker move' }], facts: [], likely: [] }));
+      return g.stops.length >= made.length ? g : { ...g, dropped: 0, stops: made, focus: made[0].game ? { text: 'Picked a weaker move', turns: made.map(m => m.turn), games: made.map(m => m.game) } : null };
     };
   });
   await over(one, two); await show(two); await middle('^Turn 2$');
@@ -412,7 +415,7 @@ async function youtube(page) {
   }
   // The next game, which a forfeit ends: the page can't know whose, and asks.
   await show(next); await middle('^Turn 1$'); await result('^$');
-  await show(forfeit); await middle('^Game over$'); await result('^The game ended by forfeit, .* Who won\\? Left side Right side It isn’t over$');
+  await over(next, forfeit); await show(forfeit); await middle('^Game over$'); await result('^The game ended by forfeit, .* Who won\\? Left side Right side It isn’t over$');
   await page.click('#watch-result [data-won="1"]');
   // To reach the buttons the page is scrolled, and the player isn't all in sight: the bar still says who won.
   const hint = there => page.waitForFunction(on => /^Scroll so the whole video shows/.test(document.querySelector('#watch-heard').textContent) === on, there, { timeout: 20000 });
@@ -422,6 +425,34 @@ async function youtube(page) {
   await page.click('#watch-result [data-wrong]'); await page.click('#watch-result [data-won="0"]'); await middle('^Left won$'); await result('2–0 to the left side');
   if (process.env.KEEP) { await page.setViewportSize({ width: 390, height: 844 }); await page.locator('#watch-stage').screenshot({ path: process.env.KEEP.replace('.png', '-end-phone.png') }); await page.setViewportSize({ width: 1300, height: 950 }); }
   await page.click('.fix-done button'); await middle('^Right won$');
+  // Both games together: the turns say which game they're from, and the video goes there. Each game counts by itself.
+  assert.deepEqual(await page.evaluate(() => {
+    const a = ['Charizard', 'Incineroar', 'Sneasler'], b = ['Gholdengo', 'Whimsicott', 'Farigiraf'], other = ['Milotic', 'Garchomp', 'Raichu'];
+    return [[[a, b], [a, b]], [[a, b], [b, a]], [[a, b], [a, other]], [[a, b], [other, a]]].map(([x, y]) => Watch.turned(x, y));
+  }), [false, true, null, null], 'the same players, the other way round, and others');
+  if (marks) {
+    await page.focus('#watch-guided'); await page.keyboard.press('Enter');
+    await page.waitForSelector('#watch-coach [name=coach-games][value=all]:checked');
+    assert.match(await page.innerText('#watch-coach'), /All 2 games of the match/);
+    await page.click('#watch-coach [data-side="0"]');
+    await page.waitForSelector('#watch-coach [data-stop], #watch-coach .error', { timeout: 180000 });
+    assert.equal(await page.evaluate('looked.turns'), 2, 'a turn of each game is looked at');
+    const from = [];
+    while (await page.locator('#watch-coach [data-stop]').count()) {
+      from.push(/Game (\d), turn 1/.exec(await page.innerText('#watch-coach h3'))[1]);
+      assert.equal((await mons('left')).filter(x => /^(Charizard|Rillaboom)/.test(x)).length, 2);
+      assert.ok(Math.abs(await page.frames().find(f => /youtube/.test(f.url())).evaluate('at') - (from.at(-1) === '1' ? one : next)) < 6, 'the video is at that game');
+      await page.locator('#watch-coach [data-stop]').first().click(); await page.click('#watch-coach [data-next]');
+      await page.waitForFunction(() => !document.querySelector('#watch-coach .stop-reveal table'));
+    }
+    assert.deepEqual([...from].sort(), ['1', '2']);
+    assert.match(await page.innerText('#watch-coach'), /of 2 turns/);
+    const log = await page.evaluate(() => JSON.parse(localStorage.getItem('vgc.coachLog')));
+    assert.deepEqual(log.map(g => g.won), [true, false]);
+    if (process.env.KEEP) await page.locator('#watch-coach').screenshot({ path: process.env.KEEP.replace('.png', '-coach-match.png') });
+    await page.click('#watch-coach [data-full]'); await middle('^Right won$');
+    console.log(`  guided review of a watched match of 2 games: ${from.length} stops, games ${from}`);
+  }
   // Not over after all; and when the video runs out without an end, it asks as well.
   await page.click('#watch-result [data-wrong]'); await page.click('#watch-result [data-won=""]'); await middle('^Turn 1$'); await result('^$');
   for (const f of page.frames()) if (/youtube/.test(f.url())) await f.evaluate(() => { window.state = 0; });

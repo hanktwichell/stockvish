@@ -923,10 +923,33 @@ const Watch = (() => {
     coaching?.stop(); coaching = null;
     $('#watch-stage').classList.remove('coaching');
   }
+  /**
+   * Do two lists of both sides' Pokémon belong to one match? false: the same way round; true: the players have changed
+   * places; null: no. Teams stay the same over a match, but without sheets only those that came out are known.
+   */
+  function turned(a, b) {
+    const fit = (x, y) => { const all = new Set([...x, ...y].map(baseId)), both = x.length + y.length - all.size; return all.size > 6 || both < 2 ? 0 : both; };
+    const [same, cross] = [[0, 1], [1, 0]].map(o => { const s = o.map((k, i) => fit(a[i], b[k])); return s.every(Boolean) ? s[0] + s[1] : 0; });
+    return !same && !cross ? null : cross > same;
+  }
+  /** The games of the match that `e` is from, as far as they were watched and show who did what. */
+  function gamesOf(e) {
+    const numbers = [...new Set(entries.map(x => x.game))], teams = g => entries.filter(x => x.game === g).at(-1).teams, now = numbers.indexOf(e.game);
+    const flips = g => (g === e.game ? false : entries.find(x => x.game === g).match !== e.match ? null : turned(teams(e.game), teams(g)));
+    // Those right before and after it, up to where another match begins.
+    const own = [e.game];
+    for (let i = now - 1; i >= 0 && flips(numbers[i]) !== null; i--) own.unshift(numbers[i]);
+    for (let i = now + 1; i < numbers.length && flips(numbers[i]) !== null; i++) own.push(numbers[i]);
+    return own.map((g, i) => {
+      const turns = entries.filter(x => x.game === g), won = turns.at(-1).end?.won ?? null, lead = turns[0];
+      const names = side => lead.teams[side].map(baseId).sort().join(), out = side => lead.shown[side].filter(m => m.slot !== null).map(m => baseId(m.species)).sort().join();
+      // The same recording gives the same key again, and the games of a match different ones.
+      return { no: i + 1, turns, won, now: g === e.game, flipped: !!flips(g), key: [names(0), names(1), out(0), out(1), turns.length, won ?? ''].join('|') };
+    }).filter(g => g.now || g.turns.some(x => after(x)?.story));
+  }
   async function openCoach() {
     if (!current || redoing || coaching) return;
-    const mine = run, from = current, list = entries.filter(e => e.game === from.game), t0 = performance.now(), live = !src?.seek, time = live ? null : src.time(), jumps = skipped;
-    const end = list.at(-1).end, lead = list[0], names = side => lead.teams[side].map(baseId).sort().join(), out = side => lead.shown[side].filter(m => m.slot !== null).map(m => baseId(m.species)).sort().join();
+    const mine = run, from = current, t0 = performance.now(), live = !src?.seek, time = live ? null : src.time(), jumps = skipped, games = gamesOf(from), all = games.flatMap(g => g.turns);
     closeFix(); asking = null;
     src?.pause?.();
     judging++;
@@ -936,20 +959,18 @@ const Watch = (() => {
     $('#watch-stage').classList.add('coaching');
     draw();
     coaching = WatchCoach.open($('#watch-coach'), {
-      list, format: S.format, live, seek: !live, won: end?.won ?? null, after,
-      // The same recording gives the same key again, and the games of a match different ones.
-      key: [names(0), names(1), out(0), out(1), list.length, end?.won ?? ''].join('|'),
-      move: id => list.flatMap(e => e.legal || []).flatMap(l => Object.values(l).flat()).map(l => /: (?:Mega Evolve \+ )?(.+?)(?: → .+| \(spread\))?$/.exec(l)?.[1]).find(n => n && toID(n) === id) || id,
+      games, format: S.format, live, seek: !live, after,
+      move: id => all.flatMap(e => e.legal || []).flatMap(l => Object.values(l).flat()).map(l => /: (?:Mega Evolve \+ )?(.+?)(?: → .+| \(spread\))?$/.exec(l)?.[1]).find(n => n && toID(n) === id) || id,
       boards: withPoints,
-      async mark(on, say) {
+      async mark(on, say, list) {
         const open = () => list.filter(e => e.boards && after(e)?.story && !e.failed && (!e.depth || !e.ranked || e.wanted || !e.marks)), go = () => on() && mine === run && token === judging;
-        const all = open().length;
-        for (let k = 0, x; go() && k < 3 * all && (x = open()[0]); k++) {
-          say(Math.max(0, all - open().length), all);
+        const count = open().length;
+        for (let k = 0, x; go() && k < 3 * count && (x = open()[0]); k++) {
+          say(Math.max(0, count - open().length), count);
           if (!x.ranked) x.depth = 0;
           await think(x, Math.max(1, x.depth), go);
           if (go() && !x.marks) await markTurn(x);
-          if (go() && k >= 2 * all) x.failed = true;
+          if (go() && k >= 2 * count) x.failed = true;
         }
       },
       at(e) { if (!live) { src.seek(e.t); src.pause?.(); } current = e; draw(); },
@@ -1110,5 +1131,5 @@ const Watch = (() => {
       Picture.addBox(which, { areas: at(side), paste: () => at(side).value, noteAt: () => $(`#watch-${which}-read`), titles: `${which === 'left' ? 'Left' : 'Right'} side’s team from a picture`, use: paste => { fill(side, paste, ''); auto[side] = null; changed(); } });
     });
   }
-  return { init, chance };
+  return { init, chance, turned };
 })();
