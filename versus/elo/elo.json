@@ -1,5 +1,5 @@
 {
- "updated": 1798348459,
+ "updated": 1798350198,
  "ref": "d15",
  "engines": [
   {
@@ -7,27 +7,27 @@
    "name": "Salamence v1.4",
    "elo": 1964,
    "pm": 25,
-   "ladder": 49,
+   "ladder": 52,
    "matches": 4500
   },
   {
    "key": "s13",
    "name": "Salamence v1.3",
-   "elo": 1958,
-   "pm": 75,
-   "ladder": 114,
+   "elo": 1951,
+   "pm": 74,
+   "ladder": 116,
    "matches": 0,
-   "only": 2127,
-   "onlypm": 71
+   "only": 2119,
+   "onlypm": 70
   },
   {
    "key": "s12",
    "name": "Salamence v1.2",
    "elo": 1924,
    "pm": 21,
-   "ladder": 242,
+   "ladder": 245,
    "matches": 9000,
-   "only": 2062,
+   "only": 2059,
    "onlypm": 48
   },
   {
@@ -43,12 +43,12 @@
   {
    "key": "d19",
    "name": "Dragonite v1.9",
-   "elo": 1878,
+   "elo": 1877,
    "pm": 23,
-   "ladder": 256,
+   "ladder": 265,
    "matches": 6750,
-   "only": 2172,
-   "onlypm": 48
+   "only": 2158,
+   "onlypm": 47
   },
   {
    "key": "t19",
@@ -63,7 +63,7 @@
   {
    "key": "d18",
    "name": "Dragonite v1.8",
-   "elo": 1855,
+   "elo": 1856,
    "pm": 18,
    "ladder": 1043,
    "matches": 11250,
@@ -93,7 +93,7 @@
   {
    "key": "s10",
    "name": "Salamence v1.0",
-   "elo": 1841,
+   "elo": 1842,
    "pm": 16,
    "ladder": 1000,
    "matches": 11400,
@@ -111,7 +111,7 @@
   {
    "key": "t18",
    "name": "Tyranitar v1.8",
-   "elo": 1832,
+   "elo": 1833,
    "pm": 19,
    "ladder": 752,
    "matches": 4900,
@@ -121,12 +121,12 @@
   {
    "key": "m02",
    "name": "Metagross v0.2",
-   "elo": 1828,
+   "elo": 1831,
    "pm": 39,
-   "ladder": 487,
+   "ladder": 502,
    "matches": 0,
-   "only": 1906,
-   "onlypm": 34
+   "only": 1909,
+   "onlypm": 33
   },
   {
    "key": "m01",
@@ -205,11 +205,11 @@
   {
    "key": "d15",
    "name": "Dragonite v1.5",
-   "elo": 1746,
+   "elo": 1747,
    "pm": 8,
-   "ladder": 7306,
+   "ladder": 7335,
    "matches": 6700,
-   "only": 1746,
+   "only": 1747,
    "onlypm": 8
   },
   {
@@ -245,7 +245,7 @@
   {
    "key": "d12",
    "name": "Dragonite v1.2",
-   "elo": 1675,
+   "elo": 1676,
    "pm": 27,
    "ladder": 964,
    "matches": 200,
@@ -259,6 +259,13 @@
    "pm": 19,
    "ladder": 0,
    "matches": 2250
+  },
+  {
+   "key": "t111",
+   "name": "Tyranitar v1.11",
+   "elo": null,
+   "ladder": 11,
+   "matches": 0
   },
   {
    "key": "t16",
