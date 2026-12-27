@@ -1,0 +1,149 @@
+|t:|1798322947
+|gametype|doubles
+|player|p1|Opponent|1|1689
+|player|p2|Stockvishy|170|1708
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798322955
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798322961
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|16/100
+|move|p1b: Tatsugiri|Draco Meteor|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|17/168
+|-unboost|p1b: Tatsugiri|spa|2
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|25/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|50/100g|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798322966
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Tatsugiri|Draco Meteor|p2b: Dragonite|[miss]
+|-miss|p1b: Tatsugiri|p2b: Dragonite
+|move|p2b: Dragonite|Dragon Pulse|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798322967
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|3
+|
+|t:|1798322971
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Torkoal
+|-damage|p1a: Torkoal|69/100
+|move|p1a: Torkoal|Eruption|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1b: Sylveon|Yawn|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798322973
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798322975
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Torkoal|Eruption|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1b: Sylveon|Hyper Voice|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798322976
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798322979
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Torkoal|Eruption|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|120/210
+|move|p1b: Sylveon|Hyper Voice|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-damage|p2a: Basculegion|21/210
+|move|p2a: Basculegion|Last Respects|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798322982
+|move|p2a: Basculegion|Aqua Jet|p1b: Sylveon
+|-damage|p1b: Sylveon|84/100
+|move|p1b: Sylveon|Quick Attack|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Dire Claw|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|
+|win|Stockvishy

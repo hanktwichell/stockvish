@@ -1,0 +1,133 @@
+|t:|1798370715
+|gametype|doubles
+|player|p1|Stockvishy|170|1729
+|player|p2|Opponent|170|1631
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798370724
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Raichu|Raichu, L50, M|167/167
+|switch|p2a: Annihilape|Annihilape, L50, F|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|turn|1
+|
+|t:|1798370726
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Zap Cannon|p2b: Golisopod
+|-supereffective|p2b: Golisopod|1
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|move|p2a: Annihilape|Drain Punch|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|23/207
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|upkeep
+|
+|t:|1798370726
+|switch|p2b: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|turn|2
+|
+|t:|1798370730
+|move|p2b: Politoed|Muddy Water|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Raichu|79/167
+|faint|p1a: Kingambit
+|move|p1b: Raichu|Zap Cannon|p2b: Politoed
+|-supereffective|p2b: Politoed|1
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|move|p2a: Annihilape|Drain Punch|p1b: Raichu
+|-damage|p1b: Raichu|12/167
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798370733
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798370735
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798370737
+|move|p2b: Dragapult|Dragon Darts|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-anim|p2b: Dragapult|Dragon Darts|p1a: Basculegion
+|-damage|p1a: Basculegion|123/195
+|faint|p1b: Raichu
+|move|p1a: Basculegion|Last Respects|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-enditem|p2b: Dragapult|Focus Sash
+|-damage|p2b: Dragapult|1/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798370738
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-fail|p2b: Dragapult|unboost|[from] ability: Clear Body|[of] p2b: Dragapult
+|turn|5
+|
+|t:|1798370740
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|move|p1b: Incineroar|Flare Blitz|p2b: Dragapult
+|-activate|p2b: Dragapult|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798370742
+|move|p2b: Dragapult|Dragon Darts|p1b: Incineroar
+|-crit|p1b: Incineroar
+|-damage|p1b: Incineroar|124/202
+|-anim|p2b: Dragapult|Dragon Darts|p1a: Basculegion
+|-damage|p1a: Basculegion|57/195
+|move|p1a: Basculegion|Liquidation|p2b: Dragapult
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|win|Stockvishy

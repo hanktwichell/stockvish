@@ -1,0 +1,134 @@
+|t:|1798322300
+|gametype|doubles
+|player|p1|Stockvishy|170|1602
+|player|p2|Opponent|265|1440
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regice, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Zoroark-Hisui, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798322308
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Froslass|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798322334
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Kingambit|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-crit|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Salamence|Hyper Voice|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798322336
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798322354
+|move|p2b: Garchomp|Icy Wind|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|2
+|-damage|p1a: Sneasler|120/155
+|-damage|p1b: Salamence|60/172
+|-unboost|p1a: Sneasler|spe|1
+|-unboost|p1b: Salamence|spe|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1a: Sneasler|Rock Tomb|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|89/100
+|-unboost|p2a: Garchomp|spe|1
+|move|p1b: Salamence|Draco Meteor|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|7/100
+|-unboost|p1b: Salamence|spa|2
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798322355
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798322361
+|move|p2b: Garchomp|Icy Wind|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-supereffective|p1b: Salamence|2
+|-damage|p1a: Basculegion|179/195
+|-damage|p1b: Salamence|0 fnt
+|-unboost|p1a: Basculegion|spe|1
+|faint|p1b: Salamence
+|move|p1a: Basculegion|Last Respects|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798322363
+|move|p1a: Basculegion|Aqua Jet|p2b: Garchomp
+|-damage|p2b: Garchomp|50/100y
+|replace|p2b: Zoroark|Zoroark-Hisui, L50, M
+|-end|p2b: Zoroark|Illusion
+|move|p2b: Zoroark|Icy Wind|p1a: Basculegion|[miss]
+|-miss|p2b: Zoroark|p1a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798322366
+|move|p1a: Basculegion|Aqua Jet|p2b: Zoroark
+|-damage|p2b: Zoroark|0 fnt
+|faint|p2b: Zoroark
+|
+|win|Stockvishy

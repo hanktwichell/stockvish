@@ -26,9 +26,14 @@
 //   own[=H]    with mem=: at team preview, how our own plans did against this opponent with these teams (`ownResults` in the
 //              state, src/search/preview.rs `OwnResults`); H: how much a plan's unknowns count for it (0.3). On turn 1,
 //              how our own choices did where both sides led like this (`ownOpenings`, src/search/human.rs `OwnOpenings`)
+//   book=FILE  team preview: against a six the preview book knows (src/bin/previewbook.rs) with the very team we play, pick from
+//              its plans, tried with the real search, instead of searching (`previewBook` in the state); with own, our
+//              results with them against this opponent count as before, so a plan that keeps losing makes way
 //   who=FILE   who the opponent is, for a human model that knows some players by name (`oppWho` in the state,
 //              src/search/human.rs `set_who`): FILE is JSON, from a player's Showdown id to the name in the model (a
 //              hash, so that FILE stays on the machine that plays); a player not in it is "ladder". Read anew each game
+//   um         closed sheets: a Pokémon knocked out or flinched before it could move counts as the slower one (harness/infer.js
+//              `unmovedEvidence`)
 //   tp[=FILE]  closed sheets: guess their sets from whole real teams like theirs (harness/team_prior.js; FILE defaults to
 //              data/teams_md.json), not from each Pokémon's usage alone
 //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
@@ -44,6 +49,10 @@
 //   rc=TURNS[/PLAYER[/LOOK]]   team preview: our plans raced over the same games, TURNS long, played like people play
 //              ($VGC_PREVIEW_RACE, src/search/preview.rs), instead of the matrix and t1=
 //   rh=FILE    team preview's race: every other pair of games is played by this human model ($VGC_RACE_HUMAN2)
+//   lk=W/FILE  team preview's race: share W of a game's value is what this network (Salamence's) makes of its first position
+//              ($VGC_PREVIEW_LOOK, src/search/salnet)
+//   pm=REPLY,PLAY[,PREVIEW]@FILE   this network (Salamence's) mixed into what the engine expects of people: of the reply, in the
+//              games it plays on for moves, and for team preview ($VGC_POLICY_MIX, src/search/salnet)
 //   mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]   moves: the search's best few raced over the same games, TURNS further turns played
 //              like people play ($VGC_MOVE_RACE, src/search/mod.rs)
 //   rp=FILE    moves: a second look at the other side's reply once every pair has been tried, by this network
@@ -51,6 +60,10 @@
 //   ag=N       moves: 1 also expects a second Protect in a row from the other side, 2 considers ours too ($VGC_AGAIN)
 //   fp=N       moves, closed sheets: the first pass tries each of their choices N times over the guesses together, not twice in
 //              each ($VGC_FIRST_PASS)
+//   mv=FILE    moves by another engine that speaks the same protocol (Salamence's binary), team preview by this one. Both get
+//              the same states and memory; if FILE's engine fails or answers badly, this engine chooses that move itself
+//   ms=K=V,K=V...   mv='s settings ($SAL_SET, with commas for its colons)
+//   mp=MS      mv='s engine also thinks for MS at team preview, before this one: it guesses from that who they have in the back
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
 //   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
 //   A|B|...    an A/B test: one arm per game (ctx.memo.arm)
@@ -272,6 +285,46 @@ function previewHistory(entry, pokemon) {
   return out;
 }
 
+const books = new Map();   // the preview books by file: {mtime, pages}
+
+/**
+ * The preview book's page (book=FILE, JSON lines from src/bin/previewbook.rs) for our team, sets and all, against their six:
+ * [[the four as our preview indexes, leads first], score, games] a plan; null if it has none. FILE is read again when it changes.
+ * A page says what it took them to bring (`brought`, the share of games of each of `them`). `entry`, the memory's of this
+ * opponent: what they brought in their last 20 games against our six, beside the page's own shares as 6 games; more than
+ * BOOK_FAR of a four away from the page, it isn't about how they play us, and there is none.
+ */
+const BOOK_FAR = 0.2;
+function bookPage(file, ours, theirs, entry) {
+  const {sixKey, baseId} = require('./opp_memory');
+  let b = books.get(file);
+  try {
+    const mtime = fs.statSync(file).mtimeMs;
+    if (!b || b.mtime !== mtime) {
+      b = {mtime, pages: fs.readFileSync(file, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(l => l.us && l.them)};
+      books.set(file, b);
+    }
+  } catch (e) {   // half written or gone: the last good copy, else a normal preview
+    if (!b) { console.error(`preview book ${file}: ${e.message}`); return null; }
+  }
+  const {toID} = require('./lib/sd');
+  const set = p => [p.species, p.item, ...p.moves.map(m => m.id || m).map(toID).sort()].map(toID).join(' ');
+  const mine = ours.map(set);
+  const foe = sixKey(theirs);
+  // the last one written wins, so a page is refreshed by adding it again
+  const page = b.pages.filter(l => sixKey(l.them) === foe && l.us.length === mine.length && l.us.every(p => mine.includes(set(p)))).pop();
+  if (!page) return null;
+  if (page.brought && entry) {
+    const six = sixKey(ours.map(p => p.species));
+    const met = (entry.recent || []).filter(g => g.us === six && (g.b || []).length === 4).slice(-20);
+    const far = page.them.reduce((a, sp, i) =>
+      a + Math.abs(met.filter(g => g.b.includes(baseId(sp))).length - met.length * page.brought[i]) / (met.length + 6), 0) / 8;
+    if (far > BOOK_FAR) return null;
+  }
+  const at = page.us.map(p => mine.indexOf(set(p)));
+  return page.tried.map(([four, score, games]) => [four.map(i => at[i]), score, games]);
+}
+
 /** Our six as the log shows them at team preview (their order is the choice's). */
 function ourPreview(ctx) {
   const pre = `|poke|${ctx.side}|`;
@@ -352,6 +405,7 @@ function enginePlayer(o = {}) {
   const stats = {decisions: 0, engine: 0, fallbacks: 0, rejected: 0, illegal: 0, corrected: 0, errors: 0, timeouts: 0,
     crashes: 0, restarts: 0, ms: 0, slowest: 0, lastError: '', lastInfo: ''};
   let eng = null;
+  let mover = null;   // the engine that chooses the moves, with mv=
   const mem = o.memory ? new (require('./opp_memory').OppMemory)(o.memory) : null;
 
   async function engine() {
@@ -363,6 +417,30 @@ function enginePlayer(o = {}) {
     return eng;
   }
 
+  async function moverEngine() {
+    if (mover && mover.alive) return mover;
+    if (mover) stats.restarts++;
+    mover = new EngineProcess({cmd: o.mover, env: o.moverEnv || {}});
+    mover.start();
+    await mover.handshake(o.handshakeTimeout || 10000);
+    return mover;
+  }
+
+  /** The other engine's choice of a move, or null if this engine has to choose: `stats.moverFailed` counts those. */
+  async function askMover(cmd, request, budget) {
+    let why = '';
+    try {
+      const e = await moverEngine();
+      const r = parseResponse(await e.send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack));
+      if (r.bestmove && legalize(r.bestmove, request).ok) { stats.moved = (stats.moved || 0) + 1; return r; }
+      why = r.errors[0] || `illegal answer "${r.bestmove}"`;
+    } catch (err) { why = err.message; }
+    stats.moverFailed = (stats.moverFailed || 0) + 1;
+    stats.lastError = 'mover: ' + why;
+    if (process.env.ENGINE_DEBUG) console.error(`[${o.name || 'engine'}] ${stats.lastError}`);
+    return null;
+  }
+
   async function askEngine(request, ctx) {
     const m = ctx.memo;
     m.sb.update();
@@ -372,7 +450,6 @@ function enginePlayer(o = {}) {
     }
     const state = m.sb.build(request, m.inf ? m.inf.forState(m.sb.tracker) : null);
     if (!state) return {why: 'no state'};
-    const e = await engine();
     // v1.2: what this opponent did at earlier previews with this team, as preview indexes of their side
     if (request.teamPreview && m.memEntry && m.memEntry.n > 0) {
       const opp = state.sides && state.sides[ctx.side === 'p1' ? 1 : 0];
@@ -388,6 +465,11 @@ function enginePlayer(o = {}) {
         const games = ownResults(m.memEntry, us.pokemon.map(p => baseId(p.baseSpecies || p.species)), o.by);
         if (games.length) state.ownResults = {hope: o.own, games};
       }
+    }
+    if (o.book && request.teamPreview) {
+      const [us, foe] = ctx.side === 'p1' ? state.sides : [state.sides[1], state.sides[0]];
+      const page = bookPage(o.book, us.pokemon, foe.pokemon.map(p => p.baseSpecies || p.species), m.memEntry);
+      if (page) { state.previewBook = page; stats.booked = (stats.booked || 0) + 1; }
     }
     if (o.openings && m.memEntry && (request.teamPreview ? o.openings > 1 : state.turn === 1)) {
       const past = require('./opp_memory').openings(m.memEntry);
@@ -433,10 +515,18 @@ function enginePlayer(o = {}) {
       : `${pre}position ${json}\ngo movetime ${budget} threads ${o.threads}${o.dets ? ` dets ${o.dets}` : ''}${adapt}\n`;
     m.lastCmd = cmd;
     const t0 = Date.now();
-    const lines = await e.send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack);
+    let r = o.mover && !pv ? await askMover(cmd, request, budget) : null;
+    // started at team preview, so that turn 1 doesn't wait for it
+    if (o.mover && pv) {
+      try {
+        const e2 = await moverEngine();
+        // it plans its own preview too, though ours counts: from it comes its guess at who they have in the back
+        if (o.moverPreview) await e2.send(`teampreview ${json} movetime ${o.moverPreview} threads 1\nisready\n`, l => l === 'readyok', o.moverPreview + o.slack);
+      } catch (err) { stats.lastError = 'mover: ' + err.message; }
+    }
+    if (!r) r = parseResponse(await (await engine()).send(cmd + 'isready\n', l => l === 'readyok', budget + o.slack));
     stats.ms += Date.now() - t0;
     stats.slowest = Math.max(stats.slowest, Date.now() - t0);
-    const r = parseResponse(lines);
     if (r.errors.length) { stats.errors++; stats.lastError = r.errors[0]; }
     if (r.info.length) stats.lastInfo = r.info[r.info.length - 1];
     m.lastPolicy = r.policy;
@@ -465,7 +555,7 @@ function enginePlayer(o = {}) {
       if (m.mode === 'cts' && o.infer && !m.random) {
         const {Inference} = require('./infer');
         const {teamBook} = require('./team_prior');
-        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior)});
+        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior), unmoved: o.unmoved});
         m.infFed = 0;
       }
     }
@@ -541,8 +631,8 @@ function enginePlayer(o = {}) {
 
   // at the game's end, add what the opponent showed to the memory
   async function endGame(ctx, result) {
-    if (ctx && ctx.memo && ctx.memo.gid && eng && eng.alive) {
-      try { await eng.send(`endgame ${ctx.memo.gid}\nisready\n`, l => l === 'readyok', 5000); } catch {}
+    for (const e of [eng, mover]) if (ctx && ctx.memo && ctx.memo.gid && e && e.alive) {
+      try { await e.send(`endgame ${ctx.memo.gid}\nisready\n`, l => l === 'readyok', 5000); } catch {}
     }
     if (!mem || !ctx || !ctx.log) return;
     try {
@@ -574,7 +664,7 @@ function enginePlayer(o = {}) {
     stats,
     options: o,
     engineId: () => (eng ? eng.id : ''),
-    close: async () => { if (eng) await eng.quit(); eng = null; },
+    close: async () => { for (const e of [eng, mover]) if (e) await e.quit(); eng = mover = null; },
   };
 }
 
@@ -630,7 +720,9 @@ function single(spec) {
     }
     else if (p === 'op' || p === 'op=2') o.openings = p === 'op' ? 1 : 2;
     else if (p === 'bk') o.backs = true;
+    else if (p === 'um') o.unmoved = true;
     else if (/^by=\w+$/.test(p)) o.by = p.slice(3);
+    else if (p.startsWith('book=')) o.book = path.isAbsolute(p.slice(5)) ? p.slice(5) : path.join(REPO, p.slice(5));
     else if (p.startsWith('who=')) o.who = p.slice(4);
     else if (/^own(=[\d.]+)?$/.test(p)) o.own = p === 'own' ? 0.3 : +p.slice(4);
     else if (p === 'tp' || p.startsWith('tp=')) o.teamPrior = p.slice(3) || path.join(__dirname, '..', 'data', 'teams_md.json');
@@ -638,6 +730,9 @@ function single(spec) {
     else if (p === 'ad') { o.adapt = true; o.env = {...(o.env || {}), VGC_ADAPT: '1'}; }   // the adaptive prior, per game   // per-opponent memory file (harness/opp_memory.js)
     else if (p.startsWith('fb=')) o.fallback = p.slice(3);
     else if (p.startsWith('path=')) o.cmd = p.slice(5);
+    else if (p.startsWith('mv=')) o.mover = path.isAbsolute(p.slice(3)) ? p.slice(3) : path.join(REPO, p.slice(3));
+    else if (/^mp=\d+$/.test(p)) o.moverPreview = +p.slice(3);
+    else if (p.startsWith('ms=')) o.moverEnv = {SAL_SET: p.slice(3).replace(/,/g, ':')};
     else if (p.startsWith('slack=')) o.slack = +p.slice(6);
     else if (/^pv=\d+$/.test(p)) o.previewTime = +p.slice(3);
     else if (p === 'crn') o.env = {...(o.env || {}), VGC_CRN: '1'};   // common random numbers in the search's samples
@@ -647,6 +742,14 @@ function single(spec) {
     else if (/^rc=\d+(\/(human|greedy)(\/[\d.]+)?)?$/.test(p)) o.env = {...(o.env || {}), VGC_PREVIEW_RACE: p.slice(3)};   // preview by racing our plans
     else if (/^mr=\d+(\/[\d.]+){0,3}$/.test(p)) o.env = {...(o.env || {}), VGC_MOVE_RACE: p.slice(3)};   // our best moves raced
     else if (/^te=\d+$/.test(p)) o.env = {...(o.env || {}), VGC_TREE_END: p.slice(3)};   // the tree to the end in endgames
+    else if (/^lk=[\d.]+\/.+$/.test(p)) {   // preview: the network's look
+      const [, w, f] = p.match(/^lk=([\d.]+)\/(.+)$/);
+      o.env = {...(o.env || {}), VGC_PREVIEW_LOOK: `${w}/${path.isAbsolute(f) ? f : path.join(REPO, f)}`};
+    }
+    else if (/^pm=[\d.,]+@.+$/.test(p)) {   // the network mixed into the people model
+      const [, w, f] = p.match(/^pm=([\d.,]+)@(.+)$/);
+      o.env = {...(o.env || {}), VGC_POLICY_MIX: `${w}@${path.isAbsolute(f) ? f : path.join(REPO, f)}`};
+    }
     else if (/^(u|h|w|rh|rp|ag|fp|pick|pvpick|style)=/.test(p)) {
       // engine settings by environment: usage priors, human policy, value network, how moves are picked
       const [k, v] = [p.slice(0, p.indexOf('=')), p.slice(p.indexOf('=') + 1)];
@@ -664,4 +767,4 @@ function single(spec) {
   return enginePlayer(o);
 }
 
-module.exports = {oppDid, whoIs, enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};
+module.exports = {oppDid, whoIs, bookPage, enginePlayer, fromSpec, EngineProcess, parseResponse, legalize, defaultEnginePath};

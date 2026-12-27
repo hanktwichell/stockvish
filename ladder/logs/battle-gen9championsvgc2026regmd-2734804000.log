@@ -1,0 +1,146 @@
+|t:|1798318511
+|gametype|doubles
+|player|p1|Opponent|101|1760
+|player|p2|StockvishMetagross|170|1881
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798318519
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798318524
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Fake Out|p1a: Charizard
+|-damage|p1a: Charizard|78/100
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|cant|p1a: Charizard|flinch
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798318524
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798318529
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2a: Dragonite|Heat Wave|p1a: Charizard|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-miss|p2a: Dragonite|p1b: Floette
+|move|p2b: Basculegion|Liquidation|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798318531
+|move|p2a: Dragonite|Dragon Pulse|p1a: Charizard
+|-damage|p1a: Charizard|25/100
+|move|p2b: Basculegion|Last Respects|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|move|p1a: Charizard|Heat Wave|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Dragonite|144/168
+|-damage|p2b: Basculegion|135/210
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798318535
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|4
+|
+|t:|1798318540
+|move|p2a: Dragonite|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Charizard|1/100
+|-damage|p1b: Kingambit|17/100
+|move|p2b: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|62/168
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798318547
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|5
+|
+|t:|1798318552
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Garchomp|Dragon Claw|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798318558
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Garchomp|Dragon Claw|p2b: Basculegion
+|-damage|p2b: Basculegion|27/210
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|turn|7
+|
+|t:|1798318563
+|move|p2b: Basculegion|Aqua Jet|p1a: Garchomp
+|-damage|p1a: Garchomp|74/100
+|-damage|p2b: Basculegion|1/210|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p2a: Dragonite|Dragon Pulse|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|StockvishMetagross

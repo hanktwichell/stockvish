@@ -1,0 +1,135 @@
+|t:|1798358814
+|gametype|doubles
+|player|p1|Stockvishy|170|1643
+|player|p2|Opponent|101|1725
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798358823
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1798358825
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Regidrago|Draco Meteor|p2a: Charizard
+|-crit|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2a: Charizard
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798358826
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1798358828
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p1a: Whimsicott|Moonblast|p2b: Whimsicott
+|-damage|p2b: Whimsicott|42/100
+|move|p2b: Whimsicott|Moonblast|p1b: Indeedee
+|-damage|p1b: Indeedee|111/177
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798358830
+|switch|p1b: Regidrago|Regidrago, L50|250/277
+|turn|3
+|
+|t:|1798358832
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Whimsicott|Moonblast|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|10/100
+|-damage|p1b: Regidrago|223/277|[from] item: Life Orb
+|move|p2a: Kingambit|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/137
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798358832
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1798358834
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-crit|p2b: Garchomp
+|-damage|p2b: Garchomp|28/100
+|move|p2b: Garchomp|Dragon Claw|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Kingambit|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798358835
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|5
+|
+|t:|1798358837
+|move|p1a: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|136/155|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Regidrago|196/277|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,103 @@
+|t:|1798348169
+|gametype|doubles
+|player|p1|Opponent|170|1707
+|player|p2|Stockvishy|170|1747
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798348177
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798348180
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dragapult|Draco Meteor|p2b: Dragonite|[miss]
+|-miss|p1a: Dragapult|p2b: Dragonite
+|move|p1b: Raichu|Zap Cannon|p2b: Dragonite
+|-damage|p2b: Dragonite|122/168
+|-status|p2b: Dragonite|par
+|move|p2a: Basculegion|Liquidation|p1b: Raichu
+|-damage|p1b: Raichu|11/100
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798348182
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Basculegion|Liquidation|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Dragapult|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|20/210
+|-damage|p1a: Dragapult|90/100|[from] item: Life Orb
+|move|p2b: Dragonite|Dragon Pulse|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|upkeep
+|
+|t:|1798348183
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798348185
+|move|p2a: Basculegion|Aqua Jet|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Dragonite|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|22/100
+|-status|p1a: Kingambit|brn
+|
+|-damage|p1a: Kingambit|16/100 brn|[from] brn
+|upkeep
+|
+|t:|1798348185
+|switch|p1b: Camerupt|Camerupt, L50, F|100/100
+|turn|4
+|
+|t:|1798348187
+|move|p2a: Basculegion|Aqua Jet|p1b: Camerupt
+|-supereffective|p1b: Camerupt|2
+|-damage|p1b: Camerupt|0 fnt
+|faint|p1b: Camerupt
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Dragonite|Dragon Pulse|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Stockvishy

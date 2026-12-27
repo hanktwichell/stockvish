@@ -1,0 +1,129 @@
+|t:|1798287632
+|gametype|doubles
+|player|p1|Opponent|169|1643
+|player|p2|Stockvishy|266|1798
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798287663
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, M|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798287672
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Basculegion|Flip Turn|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2b: Excadrill|[spread] 
+|-activate|p2a: Tyranitar|move: Protect
+|-activate|p2b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Basculegion|93/100|[from] Sandstorm
+|-damage|p1b: Primarina|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798287699
+|move|p2b: Excadrill|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|32/100
+|move|p1a: Basculegion|Flip Turn|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/187
+|
+|t:|1798287724
+|switch|p1a: Ceruledge|Ceruledge, L50, F|100/100|[from] Flip Turn
+|move|p2a: Tyranitar|Rock Slide|p1b: Primarina|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|-damage|p1b: Primarina|0 fnt
+|faint|p1a: Ceruledge
+|faint|p1b: Primarina
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798287748
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|93/100
+|turn|3
+|
+|t:|1798287755
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Tyranitar|Knock Off|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|-enditem|p1b: Basculegion|Choice Scarf|[from] move: Knock Off|[of] p2a: Tyranitar
+|faint|p1b: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798287757
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|4
+|
+|t:|1798287761
+|move|p2b: Rillaboom|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|68/100
+|cant|p1a: Sneasler|flinch
+|move|p2a: Tyranitar|Knock Off|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|19/100
+|-enditem|p1a: Sneasler|White Herb|[from] move: Knock Off|[of] p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Sneasler|13/100|[from] Sandstorm
+|-damage|p2b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p1a: Sneasler|19/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798287765
+|switch|p2a: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvishy

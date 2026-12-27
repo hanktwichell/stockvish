@@ -1,0 +1,172 @@
+|t:|1798265490
+|gametype|doubles
+|player|p1|Opponent|102|1693
+|player|p2|Stockvishy|266|1741
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798265498
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Salamence|Salamence, L50, M|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798265502
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|79/100
+|move|p2a: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|38/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798265507
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Kingambit|20/100y
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798265510
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Whimsicott|Moonblast|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|44/172
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|4
+|
+|t:|1798265515
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798265517
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|turn|5
+|
+|t:|1798265522
+|move|p1b: Whimsicott|Encore|p2b: Salamence
+|-start|p2b: Salamence|Encore
+|move|p2b: Salamence|Protect||[still]
+|-fail|p2b: Salamence
+|move|p2a: Sneasler|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|34/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|136/155|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798265524
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798265528
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Garchomp|Dragon Claw|p2a: Basculegion
+|-damage|p2a: Basculegion|89/195
+|move|p2a: Basculegion|Last Respects|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798265530
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|7
+|
+|t:|1798265534
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Basculegion|Aqua Jet|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|38/207
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|upkeep
+|turn|8
+|
+|t:|1798265536
+|move|p2a: Basculegion|Aqua Jet|p1a: Floette
+|-crit|p1a: Floette
+|-damage|p1a: Floette|50/100g
+|move|p2b: Kingambit|Sucker Punch|p1a: Floette
+|-resisted|p1a: Floette|1
+|-crit|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|-damage|p2b: Kingambit|18/207|[from] item: Life Orb
+|
+|win|Stockvishy

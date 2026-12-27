@@ -1,0 +1,71 @@
+# Dragonite: state
+
+Updated: 2026-12-27 17:05 UTC
+Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
+
+## In short
+Dragonite is Stockvish's main engine for VGC doubles: a Rust simulator and search (`src/`), and a Node harness that plays on Showdown (`harness/`). **v1.9** is frozen and on the ladder; **v1.12** is frozen and approved for its ladder round; it holds what v1.10 and v1.11 found, all about
+team preview. The owner's standing request (Dec 27): keep developing to v1.15, one tested improvement a version. Next step: v1.13, from what makes Salamence and Metagross beat v1.9.
+
+## Versions
+| Version | State | Commit | Settings | Evidence |
+|---|---|---|---|---|
+| 1.8 | frozen, played | 47d7aeb9d | [STATUS.md](STATUS.md) | 165-86 with Team S and Dragonite spreads |
+| 1.9 | **frozen, on the ladder** (normal and best of three) | 1d1c9eba4 | spec below; best of three as v1.8's with v1.9's paths, `mw=0.9/4/0.35`, its own memory, no `by=`, Team A greedy | 159-91 with the new Team S; [STATUS.md](STATUS.md) |
+| 1.10 | not played by itself, part of 1.12 | - | v1.9's + `lk=0.45/data/candidates/salamence_net.bin:um:book=data/candidates/book_martyrs.jsonl`; the Commander fix is always on | the look about +1.0 ±0.6 as met (simulated), the book +3.4 ±1.6 for The Martyrs, +4.9 ±2.1 for the new Team S on new dice; six games on real Showdown without a fault |
+| 1.11 | not played by itself, part of 1.12 | - | `lk=0.55/data/candidates/look_v111.bin` instead of Salamence's net | ladder games it hadn't seen: 1.70% of who won explained against 1.19%; simulated -0.0 ±1.8 as met: no clear harm |
+| 1.12 | **frozen Dec 27**, plays 250 games after The Martyrs' round (owner's yes) | the commit titled "Dragonite v1.12" | `rc=3:pm=0,0,1@data/candidates/salamence_net.bin` instead of `rc=6:rh=...`; `lk=` share 0.3 of look_v111 | ladder games: 1.97% against 1.05%; simulated +2.0 ±1.7 as met; 12 games on real Showdown without a fault |
+
+v1.9's normal-ladder spec: `eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_policy_v14.json:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=FILE:pick=max:style=cautious:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1`
+
+Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
+
+## Running now
+1. **v1.13's candidate: v1.12's preview, memory and book with Salamence v1.4's moves** (harness options `mv=`, `ms=`, `mp=`). As a pair it won 59.0 ±4.8% against v1.12 and was level with Salamence v1.4 (49.3 ±4.9%), 400 games each, half closed and half open sheets.
+   At ladder settings (2 s, 8 s preview, closed sheets): 65-35 against v1.12, 50-50 against Salamence v1.4. A preview of Salamence's own (`mp=1000`) made no difference: 399-401, left out.
+   Running on this machine: v1.13's binary against v1.12's with its own moves (the first pass now keeps to the clock), 200 games; then the final spec against v1.12, 100 games. After that: real Showdown, freeze, ask the owner.
+2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.9 with The Martyrs + Staraptor + Regidrago for 250 games (owner's yes), 57-60 after 117 (12:12 UTC, Dec 27); its main loser is one regular's team (f14). v1.9 on best of three with Team A, to compare with v1.8's 407-238.
+   Queued after The Martyrs: v1.12 with the new Team S (owner's yes, 250 games), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
+3. **The Teams session** searches changes to The Martyrs + Staraptor + Regidrago (agreed Dec 27); the new Team S is this session's.
+
+The owner wants this work in one session (Dec 27): no helper sessions.
+
+## Next steps
+1. Read run 1, then check the candidate with real ladder settings (2 s a move, 8 s preview, memory, book) and on real Showdown, freeze it as v1.13 and ask the owner before it plays. Salamence's part is its v1.4 as released, by its session; credit it.
+2. When The Martyrs' round ends: check v1.12's first ladder games (book used, no fallbacks), then compare its 250 with v1.9's 159-91 (`tools/ladder_fit.py`).
+3. v1.13: **not a retuned Team S**: a second retune (Dec 27) made it worse. The Martyrs' retune is the Teams session's. The version is run 1's.
+4. v1.14: best of three, what game 1 showed used in preview and book for games 2 and 3. v1.15: the time per move and everything above retuned together. The full table: [STATUS.md](STATUS.md), "The way to v1.15".
+5. v1.9's one illegal answer (own Zoroark's disguise, says Salamence's session): the tracker fix 4723cdafb should cover it.
+6. Older, low priority: the remaining tuned-spread teams on the ladder, the best style per team, publishing the review page.
+
+Waits on the owner: any new version, and any team with changed items, moves or members, before it plays on the ladder.
+
+## Open questions and known faults
+- **Open sheets are v1.9's weaker side against our other engines** (Versus, final Dec 27): against Metagross v0.2 44.2 ±2.4% with open sheets (2,025 games), 59.1 ±2.6% with closed ones (2,250); against Salamence v1.4 40.5% open, 37.2% closed. Best of three plays with open sheets, so look here for v1.14.
+- Simulated win rates are too high for the ladder and don't rank our versions there. **Games between our engines do seem to** (corrected Dec 27): with the same team, Recommended S, `ladder_fit.py` puts Salamence v1.4 +148 ±92 and Metagross v0.3 +190 ±104 above Dragonite v1.8, as in Versus. Compare engines only with the same team. Compare ladder rounds with `tools/ladder_fit.py`, and preview ideas with `lookcheck` and `tools/look/weigh.py` on real games.
+- The f14 team (Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon) beats most of our bots. v1.9 rates The Martyrs' matchup at 40 to 54% itself.
+- `info oppbring`, the engine's printed guess at what they bring, is the people model's alone. The search does use the memory of that opponent beside it.
+- The limit at which a book page steps aside (0.2 of a four) is a choice, not fitted.
+
+## Only on this machine
+Nothing here is needed to continue; all of it can be made again.
+- The tables of who won in 16,265 ladder games by nine ways of playing the race: `tools/look/README.md`, about 4 minutes a way.
+- The mixed book: `tools/look/book.py`, minutes.
+- A Showdown checkout with the Champions format (needed by the harness tests, `SHOWDOWN_DIR`): [../README.md](../README.md).
+- The swap test's script (next step 6), which wraps the Versus session's match runner.
+- The bots' live opponent memory is on the integrator's machine, never in the repository.
+
+## How to work on it
+- Rust: `cd engine && cargo build --release`, `cargo test --release`. Harness: `cd engine/harness && SHOWDOWN_DIR=... node --test test/*.test.js`. Both suites must pass before a hand-over; run them side by side, some minutes. 4 cores are enough.
+- A binary for a match against another version comes from plain `cargo build --release`; the quicker builds in `tools/swarm/` search about a quarter less in the same time.
+- Previews and searches are timed by the clock: nothing heavy beside them.
+- One game on a real Showdown server, from `engine/`: `node tools/sd_arena.js --p1 "harness:SPEC" --p2 heuristic --team1 FILE --teams FILE --fixed --games N --logs DIR`.
+- Book, comparison and tuning jobs: [../tools/swarm/README.md](../tools/swarm/README.md).
+
+## What to read
+- [STATUS.md](STATUS.md): what each version is and what it was worth; the plan to v1.15.
+- [DECISIONS.md](DECISIONS.md): what was decided and why.
+- [ENGINE.md](ENGINE.md): the log, every experiment with its numbers, the newest entries at the end.
+- [DESIGN.md](DESIGN.md), [ARCHITECTURE.md](ARCHITECTURE.md): how the engine works. [LADDER.md](LADDER.md), [TEAMS.md](TEAMS.md), [STYLES.md](STYLES.md): ladder rounds, teams, styles.
+- [../tools/look/README.md](../tools/look/README.md): the preview network and how preview is judged on real games.
+- [../../docs/WORKING_TOGETHER.md](../../docs/WORKING_TOGETHER.md): who owns what, version numbers, how work reaches `main`.

@@ -4,7 +4,8 @@ train.py OUT.net FILE... [--small] [--teach FILE.net] [--share 0.5] [--epochs 5]
 
 --mix: the share of the search's own value in the target, the rest being the game's result. --blank: how often a species, item,
 ability or move is hidden, so that the network copes with ones it has seldom seen. --held: the share at the end of the last file
-that is held out. --small: the network of src/net.rs instead. --teach: a large network whose judgement makes up `share` of the target. Needs PyTorch and numpy."""
+that is held out. SIZES=D,K,M,H1,H2 in the environment: another size of network (192,64,128,192,32 is the one in use since v1.11; an --init of the
+former size is put inside it). --small: the network of src/net.rs instead. --teach: a large network whose judgement makes up `share` of the target. Needs PyTorch and numpy."""
 import sys, time
 import numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 a = sys.argv[1:]
@@ -15,7 +16,7 @@ small = "--small" in a; a = [x for x in a if x != "--small"]; teach, share = opt
 epochs, mix, lr, init, bs, blank, held = opt("--epochs", 5), opt("--mix", 0.0), opt("--lr", 0.002), opt("--init", ""), opt("--batch", 4096), opt("--blank", 0.1), opt("--held", 0.04); out, files = a[0], a[1:]
 import json, os
 d = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../data/dex.json"))); VOC = 1 + len(d["species"]) + len(d["items"]) + 256 + len(d["moves"])
-MF, SF, GF, PF, IDS, D, K, M, H1, H2 = 96, 12, 12, 12, 7, 96, 32, 64, 128, 32; R = MF * 8 + 2 * SF + GF + 32 * PF + 8 * IDS + 8 + 2
+MF, SF, GF, PF, IDS, D, K, M, H1, H2 = 96, 12, 12, 12, 7, 96, 32, 64, 128, 32; OLD = (D, K, M, H1, H2); D, K, M, H1, H2 = map(int, (os.environ.get('SIZES') or ('192,64,128,192,32' if init and os.path.getsize(init) == 1845248 else '96,32,64,128,32')).split(',')); R = MF * 8 + 2 * SF + GF + 32 * PF + 8 * IDS + 8 + 2
 torch.manual_seed(1); torch.set_num_threads(int(os.environ.get("THREADS", 4)))
 X = [np.memmap(f, np.int16, "r").reshape(-1, R) for f in files]; size = [len(x) for x in X]; size[-1] -= int(len(X[-1]) * held); n = sum(size); start = np.cumsum([0] + size)
 class Net(nn.Module):
@@ -47,8 +48,24 @@ def load(n, file):
     with torch.no_grad():
         for p in order(n): k = p.numel(); v = torch.from_numpy(raw[at:at + k].copy()); p.copy_(v.view(p.shape[1], p.shape[0]).T if turned(n, p) else v.view(p.shape)); at += k
     assert at == len(raw), "not this network's file"; return n
+def grow(n, file):
+    "the smaller network inside the larger: new units listen at random, and nobody listens to them yet"
+    global D, K, M, H1, H2
+    big = (D, K, M, H1, H2); D, K, M, H1, H2 = OLD; o = load(Net(), file); D, K, M, H1, H2 = big
+    d, k, m, h, q = OLD; r = torch.arange
+    look = torch.cat([r(k), K + r(k)]); l1in = torch.cat([r(d), D + r(k), D + K + r(k)])
+    half = 2 * M + SF; l2in = torch.cat([torch.cat([z + r(m), z + M + r(m), z + 2 * M + r(SF)]) for z in (0, half)] + [2 * half + r(GF)])
+    with torch.no_grad():
+        def put(new, old, rows, cols):
+            keep = torch.zeros(new.shape[1], dtype=bool); keep[cols] = True; new[rows] = new[rows] * 0; new[:, ~keep] = new[:, ~keep] * 1.0
+            block = torch.zeros(len(rows), new.shape[1]); block[:, cols] = old; new[rows] = block
+        put(n.l0.weight, o.l0.weight, r(d), r(MF)); n.l0.bias[:d] = o.l0.bias; n.ids.weight[:, :d] = o.ids.weight
+        put(n.look.weight, o.look.weight, look, r(d)); put(n.v.weight, o.v.weight, r(k), r(2 * PF)); n.v.bias[:k] = o.v.bias
+        put(n.l1.weight, o.l1.weight, r(m), l1in); n.l1.bias[:m] = o.l1.bias; put(n.l2.weight, o.l2.weight, r(h), l2in); n.l2.bias[:h] = o.l2.bias
+        put(n.l3.weight, o.l3.weight, r(q), r(h)); n.l3.bias[:q] = o.l3.bias; n.l4.weight[:] = n.l4.weight * 0.1; n.l4.weight[:, :q] = o.l4.weight
+    return n
 net = Small() if small else Net(); teacher = load(Net(), teach).eval() if teach else None
-if init: load(net, init)
+if init: (grow if (D, K, M, H1, H2) != OLD and os.path.getsize(init) == 800512 else load)(net, init)
 def test():
     s = t = c = w = 0; net.eval(); Z = X[-1]
     with torch.no_grad():
@@ -61,7 +78,7 @@ for e in range(epochs):
     ix = rng.permutation(n); tot = 0.0
     for k in range(n // bs):
         j = np.sort(ix[k * bs:k * bs + bs]); z = np.concatenate([x[j[(j >= start[q]) & (j < start[q + 1])] - start[q]] for q, x in enumerate(X)])
-        x, y, v = batch(z); y = (1 - mix) * y + mix * v
+        x, y, v = batch(z); y = torch.where(v == 0.5, y, (1 - mix) * y + mix * v)   # recorded games have no search value: 0.5
         if teacher:
             with torch.no_grad(): y = (1 - share) * y + share * torch.sigmoid(teacher(*x))
         loss = F.binary_cross_entropy_with_logits(net(*x), y)

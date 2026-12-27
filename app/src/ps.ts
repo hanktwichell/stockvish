@@ -31,6 +31,8 @@ export interface PokemonSet {
   teraType?: string;
   shiny?: boolean;
   happiness?: number;
+  /** Stat points an opponent's Pokémon may well have, with weights: what a match has given away (engine/match-points.ts). */
+  spreads?: { w: number; evs: StatsTable }[];
 }
 
 export const Battle: any = PS.Battle;

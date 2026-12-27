@@ -1,0 +1,216 @@
+|t:|1798396286
+|gametype|doubles
+|player|p1|Opponent|170|1563
+|player|p2|Stockvishy|170|1580
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798396295
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1798396297
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Glimmora|Earth Power|p2b: Annihilape
+|-damage|p2b: Annihilape|130/187
+|move|p2a: Salamence|Hyper Voice|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Glimmora|1
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Glimmora|75/100
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1798396298
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|turn|2
+|
+|t:|1798396302
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Annihilape|[spread] p2b
+|-activate|p2a: Salamence|move: Protect
+|-damage|p2b: Annihilape|9/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|55/187|[from] item: Sitrus Berry
+|move|p1b: Glimmora|Power Gem|p2b: Annihilape
+|-resisted|p2b: Annihilape|1
+|-crit|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798396304
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1798396307
+|move|p1a: Charizard|Heat Wave|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Salamence|97/172
+|-damage|p2b: Arcanine|162/202
+|move|p1b: Glimmora|Power Gem|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798396307
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798396309
+|move|p2b: Kingambit|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|19/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Salamence|Hyper Voice|p1b: Glimmora|[spread] p1a,p1b
+|-resisted|p1b: Glimmora|1
+|-crit|p1b: Glimmora
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Glimmora|34/100
+|faint|p1a: Charizard
+|move|p1b: Glimmora|Power Gem|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798396309
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798396312
+|move|p2b: Kingambit|Brick Break|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Kingambit|167/207|[from] item: Life Orb
+|move|p1b: Glimmora|Sludge Bomb|p2b: Kingambit
+|-immune|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798396314
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|-weather|none
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798396317
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1798396319
+|move|p1b: Glimmora|Spiky Shield||[still]
+|-fail|p1b: Glimmora
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798396321
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|10
+|
+|t:|1798396323
+|move|p1b: Glimmora|Spiky Shield||[still]
+|-fail|p1b: Glimmora
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|11
+|
+|t:|1798396326
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|12
+|
+|t:|1798396329
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|13
+|
+|t:|1798396331
+|move|p1b: Glimmora|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|17/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|faint|p1b: Glimmora
+|-damage|p2b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2b: Kingambit
+|
+|win|Stockvishy

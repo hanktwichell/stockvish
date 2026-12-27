@@ -1,0 +1,182 @@
+|t:|1798266089
+|gametype|doubles
+|player|p1|Opponent|102|1817
+|player|p2|Stockvishy|266|1741
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798266110
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798266134
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Dragonite
+|-crit|p2a: Dragonite
+|-damage|p2a: Dragonite|100/168
+|-status|p2a: Dragonite|par
+|move|p2b: Sneasler|Dire Claw|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798266155
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Gengar
+|-resisted|p1a: Gengar|2
+|-damage|p1a: Gengar|82/100
+|-status|p1a: Gengar|slp
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|31/155
+|-status|p2b: Sneasler|par
+|move|p2a: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|24/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798266175
+|cant|p1a: Gengar|slp
+|move|p1b: Raichu|Zap Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|12/168 par
+|cant|p2b: Sneasler|par
+|move|p2a: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798266176
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1798266183
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|cant|p1a: Gengar|slp
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798266190
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-curestatus|p1a: Gengar|slp|[msg]
+|move|p1a: Gengar|Shadow Ball|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit
+|-damage|p2b: Kingambit|116/207
+|
+|upkeep
+|
+|t:|1798266192
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798266198
+|switch|p1a: Kommo-o|Kommo-o, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|28/100
+|move|p1b: Primarina|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|104/210
+|
+|upkeep
+|turn|7
+|
+|t:|1798266204
+|switch|p2b: Sneasler|Sneasler, L50, M|31/155 par
+|move|p1a: Kommo-o|Aura Sphere|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Last Respects|p1a: Kommo-o
+|-damage|p1a: Kommo-o|3/100
+|move|p1b: Primarina|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|11/210
+|
+|-heal|p1a: Kommo-o|10/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798266204
+|switch|p2b: Kingambit|Kingambit, L50, M|116/207
+|turn|8
+|
+|t:|1798266207
+|move|p1a: Kommo-o|Protect|p1a: Kommo-o
+|-singleturn|p1a: Kommo-o|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-heal|p1a: Kommo-o|16/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798266208
+|switch|p1b: Gengar|Gengar, L50, M|82/100
+|turn|9
+|
+|t:|1798266210
+|move|p1a: Kommo-o|Protect||[still]
+|-fail|p1a: Kommo-o
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Gengar|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-heal|p1a: Kommo-o|22/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798266213
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p1a: Kommo-o|Aura Sphere|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

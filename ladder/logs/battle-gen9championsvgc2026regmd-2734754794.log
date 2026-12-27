@@ -1,0 +1,125 @@
+|t:|1798308808
+|gametype|doubles
+|player|p1|Stockvishy|266|1664
+|player|p2|Opponent|102|1522
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798308816
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1798308819
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|34/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|136/155|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p2a: Sneasler|Gunk Shot|p1a: Dragonite
+|-damage|p1a: Dragonite|115/168
+|-status|p1a: Dragonite|psn
+|move|p2b: Garchomp|Dragon Claw|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-crit|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|upkeep
+|
+|t:|1798308821
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798308824
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Garchomp|Dragon Claw|p1a: Basculegion
+|-damage|p1a: Basculegion|102/210
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798308824
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798308827
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|117/155|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|move|p1a: Basculegion|Last Respects|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798308827
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798308830
+|move|p1a: Basculegion|Aqua Jet|p2a: Charizard
+|-supereffective|p2a: Charizard|1
+|-crit|p2a: Charizard
+|-damage|p2a: Charizard|38/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Sneasler|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Charizard|2
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Charizard|0 fnt
+|-damage|p2b: Kingambit|91/100
+|faint|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798308833
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Kingambit
+|
+|win|Stockvishy

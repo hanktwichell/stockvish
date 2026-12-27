@@ -1,0 +1,141 @@
+|t:|1798277295
+|gametype|doubles
+|player|p1|Opponent|102|1774
+|player|p2|Stockvishy|266|1866
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798277316
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|167/167
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798277334
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Raichu|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|94/100
+|move|p1b: Rillaboom|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|134/167
+|move|p2b: Sneasler|Gunk Shot|p1b: Rillaboom|[miss]
+|-miss|p2b: Sneasler|p1b: Rillaboom
+|cant|p1a: Staraptor|flinch
+|
+|-heal|p2a: Raichu|144/167|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798277347
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Sneasler|Gunk Shot|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Raichu|Zap Cannon|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-heal|p2a: Raichu|154/167|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798277347
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|3
+|
+|t:|1798277357
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Sneasler|Gunk Shot|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-heal|p2a: Raichu|164/167|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798277358
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1798277360
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Sneasler|Gunk Shot|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2a: Raichu|Zap Cannon|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|-heal|p2a: Raichu|167/167|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798277362
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|move|p2a: Raichu|Zap Cannon|p1a: Gholdengo
+|-damage|p1a: Gholdengo|43/100
+|-status|p1a: Gholdengo|par
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-heal|p1a: Gholdengo|49/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798277364
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2b: Incineroar|Throat Chop|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798277366
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Gholdengo|Protect||[still]
+|-fail|p1a: Gholdengo
+|move|p2b: Incineroar|Throat Chop|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|win|Stockvishy

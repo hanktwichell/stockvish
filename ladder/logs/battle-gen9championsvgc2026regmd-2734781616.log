@@ -1,0 +1,205 @@
+|t:|1798313363
+|gametype|doubles
+|player|p1|Opponent|102|1732
+|player|p2|Stockvishy|266|1794
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798313372
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798313381
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Kangaskhan|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|152/168
+|cant|p2a: Dragonite|flinch
+|move|p2b: Rillaboom|Wood Hammer|p1a: Kangaskhan
+|-crit|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|-damage|p2b: Rillaboom|137/207|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p2b: Rillaboom|149/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798313382
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|2
+|
+|t:|1798313391
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|move|p1a: Torkoal|Eruption|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-resisted|p2b: Milotic|1
+|-damage|p2a: Dragonite|69/168
+|-damage|p2b: Milotic|117/202
+|move|p2a: Dragonite|Dragon Pulse|p1a: Torkoal
+|-damage|p1a: Torkoal|35/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Torkoal|41/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|129/202|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798313397
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Milotic|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-damage|p2b: Milotic|65/202
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|115/202|[from] item: Sitrus Berry
+|move|p2b: Milotic|Scald|p1a: Farigiraf
+|-damage|p1a: Farigiraf|81/100
+|-status|p1a: Farigiraf|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Farigiraf|87/100 brn|[from] Grassy Terrain
+|-heal|p2b: Milotic|127/202|[from] Grassy Terrain
+|-damage|p1a: Farigiraf|81/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798313404
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Milotic|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p1a: Farigiraf|Thunderbolt|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Farigiraf|87/100 brn|[from] Grassy Terrain
+|-heal|p2b: Milotic|139/202|[from] Grassy Terrain
+|-damage|p1a: Farigiraf|81/100 brn|[from] brn
+|upkeep
+|
+|t:|1798313406
+|switch|p2a: Rillaboom|Rillaboom, L50, F|149/207
+|turn|5
+|
+|t:|1798313412
+|move|p1b: Sylveon|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|50/207
+|-damage|p2b: Milotic|78/202
+|move|p1a: Farigiraf|Psychic Noise|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Milotic|Scald|p1a: Farigiraf
+|-damage|p1a: Farigiraf|64/100 brn
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Farigiraf|70/100 brn|[from] Grassy Terrain
+|-heal|p2b: Milotic|90/202|[from] Grassy Terrain
+|-damage|p1a: Farigiraf|64/100 brn|[from] brn
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798313412
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798313417
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|move|p2b: Milotic|Ice Beam|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|none
+|-damage|p1a: Farigiraf|58/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798313422
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Milotic|move: Protect
+|-damage|p2a: Basculegion|107/210
+|move|p1a: Farigiraf|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-damage|p1a: Farigiraf|51/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798313425
+|switch|p1a: Torkoal|Torkoal, L50, F|41/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|move|p1b: Sylveon|Hyper Voice|p2b: Milotic
+|-damage|p2b: Milotic|3/202
+|move|p2b: Milotic|Scald|p1a: Torkoal
+|-supereffective|p1a: Torkoal|1
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798313425
+|switch|p1a: Farigiraf|Farigiraf, L50, M|51/100 brn
+|turn|9
+|
+|t:|1798313427
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Farigiraf|45/100 brn|[from] brn
+|upkeep
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|70/100 brn|[from] item: Sitrus Berry
+|turn|10
+|
+|t:|1798313430
+|move|p1b: Sylveon|Hyper Voice|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Opponent

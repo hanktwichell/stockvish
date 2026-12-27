@@ -1,0 +1,195 @@
+|t:|1798263766
+|gametype|doubles
+|player|p1|Opponent|102|1784
+|player|p2|StockvishMetagross|265|1885
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798263774
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798263801
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Raichu|Zap Cannon|p1a: Heatran|[miss]
+|-miss|p2b: Raichu|p1a: Heatran
+|move|p2a: Salamence|Draco Meteor|p1b: Farigiraf
+|-damage|p1b: Farigiraf|49/100
+|-unboost|p2a: Salamence|spa|2
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|74/100|[from] item: Sitrus Berry
+|move|p1a: Heatran|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798263803
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|turn|2
+|
+|t:|1798263831
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|93/100
+|-damage|p1b: Farigiraf|59/100
+|move|p2b: Annihilape|Drain Punch|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|32/100
+|move|p1a: Heatran|Heat Wave|p2a: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|136/172
+|-damage|p2b: Annihilape|123/187
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798263848
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Annihilape|Protect|p2b: Annihilape
+|-singleturn|p2b: Annihilape|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|move|p1a: Heatran|Flash Cannon|p2b: Annihilape
+|-activate|p2b: Annihilape|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798263855
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Farigiraf|Psychic|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|25/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|71/187|[from] item: Sitrus Berry
+|move|p2b: Annihilape|Drain Punch|p1b: Farigiraf
+|-damage|p1b: Farigiraf|24/100
+|-heal|p2b: Annihilape|110/187|[from] drain|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798263855
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798263862
+|move|p1b: Farigiraf|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2a: Kingambit|167/207|[from] item: Life Orb
+|move|p2b: Annihilape|Drain Punch|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|39/100
+|-heal|p2b: Annihilape|187/187|[from] drain|[of] p1a: Regidrago
+|move|p1a: Regidrago|Draco Meteor|p2b: Annihilape
+|-damage|p2b: Annihilape|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Annihilape
+|
+|upkeep
+|
+|t:|1798263862
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Salamence|Salamence-Mega, L50, F|136/172
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Salamence|atk|1
+|turn|6
+|
+|t:|1798263865
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Salamence|Hyper Voice|p1a: Regidrago|[spread] p1b
+|-activate|p1a: Regidrago|move: Protect
+|-damage|p1b: Staraptor|47/100
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798263867
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Regidrago|Protect||[still]
+|-fail|p1a: Regidrago
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1798263869
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Regidrago|[spread] 
+|-activate|p1a: Regidrago|move: Protect
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798263870
+|move|p1a: Regidrago|Protect||[still]
+|-fail|p1a: Regidrago
+|move|p2b: Salamence|Hyper Voice|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1a: Regidrago
+|faint|p1b: Staraptor
+|
+|win|StockvishMetagross

@@ -1,62 +1,62 @@
 # Ladder field: Archaludon / Basculegion / Garchomp / Golisopod / Heatran / Pelipper
-# 24 of 5498 games since 2026-12-24T09:00; rebuilt from 39 games; 2 of 30 item and move slots filled from usage data, all spreads guessed
-
-Golisopod @ Golisopite
-Ability: Emergency Exit
-Level: 50
-EVs: 32 HP / 32 Atk / 2 Def
-Adamant Nature
-- Leech Life
-- Sucker Punch
-- Iron Head
-- Protect
+# Sets as 35 of our games with the player who brought it most say (engine/tools/logs/field_sheets.js)
 
 Garchomp @ Garchompite Z
 Ability: Rough Skin
 Level: 50
 EVs: 2 HP / 32 SpA / 32 Spe
-Modest Nature
+Timid Nature
 - Earth Power
 - Draco Meteor
 - Power Gem
 - Protect
 
-Basculegion @ Focus Sash
+Basculegion @ Choice Band
 Ability: Adaptability
 Level: 50
 EVs: 32 Atk / 2 SpD / 32 Spe
 Jolly Nature
 - Wave Crash
-- Flip Turn
 - Last Respects
+- Flip Turn
 - Aqua Jet
 
-Heatran @ Shuca Berry
-Ability: Flash Fire
+Golisopod @ Golisopite
+Ability: Emergency Exit
 Level: 50
-EVs: 32 HP / 32 SpA / 2 SpD
-Modest Nature
-- Earth Power
+EVs: 32 HP / 32 Atk / 2 SpD
+Brave Nature
+- Sucker Punch
+- Leech Life
+- Iron Head
 - Protect
-- Power Gem
-- Heat Wave
+
+Pelipper @ Choice Scarf
+Ability: Drizzle
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Hurricane
+- Ice Beam
+- Weather Ball
+- Rain Dance
 
 Archaludon @ Leftovers
 Ability: Stamina
 Level: 50
-EVs: 27 HP / 5 Def / 5 SpA / 10 SpD / 19 Spe
-Modest Nature
+EVs: 32 HP / 2 Def / 32 SpD
+Calm Nature
 - Electro Shot
+- Flash Cannon
 - Dragon Pulse
 - Protect
-- Flash Cannon
 
-Pelipper @ Sitrus Berry
-Ability: Drizzle
+Heatran @ Shuca Berry
+Ability: Flash Fire
 Level: 50
-EVs: 31 HP / 1 Def / 5 SpA / 18 SpD / 11 Spe
-Modest Nature
-- Weather Ball
-- Hurricane
-- Ice Beam
-- Rain Dance
+EVs: 32 HP / 32 Atk / 2 SpD
+Adamant Nature
+- Power Gem
+- Protect
+- Earth Power
+- Heat Wave

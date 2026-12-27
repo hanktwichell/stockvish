@@ -1,0 +1,156 @@
+|t:|1798280967
+|gametype|doubles
+|player|p1|Stockvishy|266|1841
+|player|p2|Opponent|102|1919
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798280975
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798280993
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2b: Heatran|Heatran-Mega, L50, F
+|-mega|p2b: Heatran|Heatran|Heatranite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Heatran|Heat Wave|p1b: Glimmora|[spread] p1b
+|-start|p1a: Ceruledge|ability: Flash Fire
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|111/160
+|move|p1b: Glimmora|Earth Power|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-damage|p2b: Heatran|4/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798281006
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p1b: Glimmora|Sludge Bomb|p2a: Regidrago
+|-damage|p2a: Regidrago|56/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798281022
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Ceruledge|Shadow Sneak||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p1a: Ceruledge
+|move|p2a: Regidrago|Draco Meteor|p1a: Ceruledge
+|-damage|p1a: Ceruledge|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Ceruledge
+|-damage|p2a: Regidrago|46/100|[from] item: Life Orb
+|move|p1b: Glimmora|Sludge Bomb|p2a: Regidrago
+|-damage|p2a: Regidrago|2/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798281024
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|4
+|
+|t:|1798281034
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Ninetales|Blizzard|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-crit|p2a: Whimsicott
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|-damage|p2b: Farigiraf|66/100
+|-status|p2a: Whimsicott|frz
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798281040
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Farigiraf|Psychic|p1b: Kingambit
+|-immune|p1b: Kingambit
+|move|p1a: Ninetales|Encore|p2b: Farigiraf
+|-start|p2b: Farigiraf|Encore
+|cant|p2a: Whimsicott|frz
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798281043
+|switch|p2b: Regidrago|Regidrago, L50|2/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1a: Ninetales|Freeze-Dry|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|upkeep
+|
+|t:|1798281044
+|switch|p2b: Heatran|Heatran-Mega, L50, F|4/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|66/100
+|turn|7
+|
+|t:|1798281046
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p1a: Ninetales|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|
+|upkeep
+|turn|8
+|
+|t:|1798281048
+|move|p2a: Farigiraf|Protect||[still]
+|-fail|p2a: Farigiraf
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Stockvishy

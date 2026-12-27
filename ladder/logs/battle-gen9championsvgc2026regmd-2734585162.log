@@ -1,0 +1,238 @@
+|t:|1798270871
+|gametype|doubles
+|player|p1|Opponent|102|1836
+|player|p2|StockvishMetagross|265|1831
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798270890
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|1
+|
+|t:|1798270914
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Basculegion|Flip Turn|p2b: Kingambit
+|-damage|p2b: Kingambit|147/207
+|
+|t:|1798270916
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100|[from] Flip Turn
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798270941
+|move|p2b: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|28/100
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-damage|p2a: Glimmora|42/160
+|-status|p2a: Glimmora|par
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|6/207
+|move|p2a: Glimmora|Sludge Bomb|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|20/100y
+|
+|upkeep
+|turn|3
+|
+|t:|1798270959
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|30/100
+|
+|-heal|p1a: Floette|27/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|36/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|18/207|[from] Grassy Terrain
+|-heal|p2a: Glimmora|52/160 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798270967
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Glimmora|Power Gem|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-heal|p1b: Rillaboom|42/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|30/207|[from] Grassy Terrain
+|-heal|p2a: Glimmora|62/160 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798270968
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798270975
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|28/100
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|move|p1b: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|129/189
+|-damage|p1b: Rillaboom|32/100|[from] Recoil
+|move|p2a: Glimmora|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Raichu|34/100|[from] Grassy Terrain
+|-heal|p2a: Glimmora|72/160 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798270976
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798270980
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Basculegion|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-heal|p1b: Basculegion|93/100|[from] Grassy Terrain
+|-heal|p1a: Raichu|40/100|[from] Grassy Terrain
+|-heal|p2a: Glimmora|82/160 par|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798270985
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1b: Basculegion|Aqua Jet|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|move|p1a: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|62/150
+|-status|p2b: Ceruledge|par
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|99/150 par|[from] item: Sitrus Berry
+|
+|-heal|p1b: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p1a: Raichu|46/100|[from] Grassy Terrain
+|-heal|p2b: Ceruledge|108/150 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798270985
+|switch|p2a: Kingambit|Kingambit, L50, F|30/207
+|turn|8
+|
+|t:|1798270990
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|26/100
+|move|p1a: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|23/150 par
+|
+|upkeep
+|turn|9
+|
+|t:|1798270993
+|switch|p2a: Staraptor|Staraptor, L50, M|129/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|move|p1b: Basculegion|Aqua Jet|p2a: Staraptor
+|-damage|p2a: Staraptor|89/189
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798270994
+|switch|p2a: Kingambit|Kingambit, L50, F|30/207
+|turn|10
+|
+|t:|1798270996
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|cant|p2b: Ceruledge|par
+|
+|upkeep
+|turn|11
+|
+|t:|1798270999
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798271001
+|move|p1a: Raichu|Protect||[still]
+|-fail|p1a: Raichu
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-heal|p2b: Ceruledge|58/150 par|[from] drain|[of] p1a: Raichu
+|faint|p1a: Raichu
+|
+|win|StockvishMetagross

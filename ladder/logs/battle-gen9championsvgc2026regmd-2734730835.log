@@ -1,0 +1,235 @@
+|t:|1798304814
+|gametype|doubles
+|player|p1|Stockvishy|266|1887
+|player|p2|Opponent|102|1831
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798304823
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798304850
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|56/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Kingambit|131/207
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|-damage|p2b: Regidrago|46/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798304852
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|2
+|
+|t:|1798304868
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1a: Kingambit
+|move|p2b: Regidrago|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Regidrago|36/100|[from] item: Life Orb
+|move|p1b: Incineroar|Throat Chop|p2b: Regidrago
+|-damage|p2b: Regidrago|2/100
+|-start|p2b: Regidrago|Throat Chop|[silent]
+|
+|upkeep
+|
+|t:|1798304869
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798304881
+|move|p2b: Regidrago|Draco Meteor|p1b: Incineroar|[miss]
+|-miss|p2b: Regidrago|p1b: Incineroar
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|125/195
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-damage|p2a: Farigiraf|55/100
+|move|p1b: Incineroar|Throat Chop|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-end|p2b: Regidrago|Throat Chop|[silent]
+|upkeep
+|
+|t:|1798304881
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1798304884
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Regidrago|Draco Meteor|p1b: Incineroar
+|-damage|p1b: Incineroar|53/202
+|-unboost|p2b: Regidrago|spa|2
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|move|p1b: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Incineroar|0 fnt|[from] Recoil
+|faint|p1b: Incineroar
+|
+|-heal|p1a: Basculegion|137/195|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798304885
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|turn|5
+|
+|t:|1798304888
+|move|p2a: Whimsicott|Encore|p1a: Basculegion
+|-start|p1a: Basculegion|Encore
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|
+|-heal|p1a: Basculegion|149/195|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798304889
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-heal|p1a: Basculegion|161/195|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798304890
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-heal|p1a: Basculegion|173/195|[from] Grassy Terrain
+|-end|p1a: Basculegion|Encore
+|upkeep
+|turn|8
+|
+|t:|1798304894
+|move|p2a: Whimsicott|Encore|p1a: Basculegion
+|-start|p1a: Basculegion|Encore
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|
+|-heal|p1a: Basculegion|185/195|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798304896
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798304897
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-end|p1a: Basculegion|Encore
+|upkeep
+|turn|11
+|
+|t:|1798304900
+|move|p2a: Whimsicott|Encore|p1a: Basculegion
+|-start|p1a: Basculegion|Encore
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|
+|-end|p1a: Basculegion|Encore
+|upkeep
+|turn|12
+|
+|t:|1798304903
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798304905
+|move|p2a: Whimsicott|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|100/195
+|move|p1a: Basculegion|Last Respects|p2a: Whimsicott
+|-crit|p2a: Whimsicott
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|
+|upkeep
+|turn|14
+|
+|t:|1798304908
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|15
+|
+|t:|1798304910
+|move|p2a: Whimsicott|Protect||[still]
+|-fail|p2a: Whimsicott
+|move|p1a: Basculegion|Aqua Jet|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|Stockvishy

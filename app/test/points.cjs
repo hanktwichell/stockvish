@@ -46,11 +46,25 @@ const { base, start, ready, think } = require('./serve.cjs');
     const text = (await page.locator('#opp-points').innerText()).replace(/\s+/g, ' ');
     assert.match(text, /in 2 games of this set/);
     await page.waitForSelector('#preview-results .notice:has-text("Stat points so far")', { timeout: 60000 });
+    // "Why this lead" counts on them too, and says so.
+    if (await page.locator('#why-lead').count()) {
+      await page.click('#why-lead');
+      await page.waitForSelector('.lead-coach', { timeout: 60000 });
+      const why = (await page.locator('.lead-coach').innerText()).replace(/\s+/g, ' ');
+      assert.match(why, /count on the stat points your set so far has given away for [A-Z].*usual ones/);
+      assert.match(why, /middle of their likely stat points/);
+      console.log('  why this lead: ' + why.match(/These games count on.*?usual ones[^.]*(\.\d\))?/)[0]);
+    } else console.log('  (no "Why this lead" here: the quick games did not run)');
     // Nearer the real points than the usual ones, and the engines get them.
     const far = list => list.reduce((t, [sp, evs]) => t + Object.keys(evs).reduce((s, k) => s + Math.abs(evs[k] - truth[sp][k]), 0), 0);
     const learned = far(await points());
+    // The engine is asked with a few likely spreads of each Pokémon the match has told of, and with none once they're not to be used.
+    const asked = () => page.evaluate(async () => { startBoard({ lead: ['Garchomp', 'Kingambit'], back: ['Charizard', 'Whimsicott'] }, { lead: ['Incineroar', 'Tyranitar'] }); const { spreads } = await api('/api/engine-position', { board: engineBoard() }); return (spreads || []).map(x => x.sets.length); });
+    const sent = await asked();
+    assert.ok(sent.length >= 4 && Math.max(...sent) === 3, `spreads for the engine: ${sent}`);
     await page.locator('#opp-points [data-use-points]').uncheck();
     const usual = far(await points());
+    assert.deepEqual(await asked(), []);
     assert.ok(learned < usual, `${learned} points off with the match, ${usual} without`);
     await page.locator('#opp-points [data-use-points]').check();
     assert.equal(far(await points()), learned);

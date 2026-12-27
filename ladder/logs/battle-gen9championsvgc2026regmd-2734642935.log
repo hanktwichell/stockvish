@@ -1,0 +1,102 @@
+|t:|1798287067
+|gametype|doubles
+|player|p1|Stockvishy|266|1819
+|player|p2|Opponent|101|1786
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798287075
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798287081
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kangaskhan|Fake Out|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Psychic Terrain
+|move|p1b: Regidrago|Dragon Energy|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|27/100
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798287082
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|turn|2
+|
+|t:|1798287089
+|switch|p1b: Metagross|Metagross, L50|155/155
+|move|p2a: Kangaskhan|Double-Edge|p1b: Metagross
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|107/155
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|97/155
+|-hitcount|p1b: Metagross|2
+|-damage|p2a: Kangaskhan|18/100|[from] Recoil
+|move|p1a: Indeedee|Psychic|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|0 fnt
+|faint|p2a: Kangaskhan
+|move|p2b: Sylveon|Hyper Voice|p1a: Indeedee|[spread] p1a,p1b
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Indeedee|105/177
+|-damage|p1b: Metagross|52/155
+|
+|upkeep
+|
+|t:|1798287090
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|3
+|
+|t:|1798287093
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Metagross|Stomping Tantrum|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|37/100
+|move|p1a: Indeedee|Psychic|p2a: Torkoal
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798287095
+|move|p1a: Indeedee|Helping Hand|p1b: Metagross
+|-singleturn|p1b: Metagross|Helping Hand|[of] p1a: Indeedee
+|move|p1b: Metagross|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|win|Stockvishy

@@ -46,7 +46,8 @@ function slotOptions(request, slot, opts = {}) {
   }
   act.moves.forEach((m, i) => {
     if (m.disabled) return;
-    const targets = m.target ? moveTargets(m.target, slot, {...opts, allyAlive}) : [null];
+    // (in singles Showdown takes a move without a target, and refuses the slots that aren't there)
+    const targets = m.target && request.active.length > 1 ? moveTargets(m.target, slot, {...opts, allyAlive}) : [null];
     for (const t of targets) {
       for (const mg of megaFlags) {
         const choice = `move ${i + 1}${t === null ? '' : ' ' + t}${mg}`;

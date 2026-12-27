@@ -1,0 +1,188 @@
+|t:|1798305247
+|gametype|doubles
+|player|p1|Stockvishy|266|1822
+|player|p2|Opponent|102|1892
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798305258
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798305275
+|switch|p2b: Volcarona|Volcarona, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|132/155
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|cant|p1b: Sneasler|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798305297
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Poison Jab|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Volcarona|Quiver Dance|p2b: Volcarona
+|-boost|p2b: Volcarona|spa|1
+|-boost|p2b: Volcarona|spd|1
+|-boost|p2b: Volcarona|spe|1
+|
+|upkeep
+|turn|3
+|player|p1|
+|
+|t:|1798305321
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Volcarona|Quiver Dance|p2b: Volcarona
+|-boost|p2b: Volcarona|spa|1
+|-boost|p2b: Volcarona|spd|1
+|-boost|p2b: Volcarona|spe|1
+|move|p2a: Raichu|Focus Blast|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|15/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|upkeep
+|turn|4
+|player|p1|Stockvishy|266|
+|player|p1|Stockvishy|266|
+|
+|t:|1798305350
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Volcarona|Heat Wave|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-crit|p1b: Sneasler
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1a: Kingambit
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798305352
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p1a: Torkoal|Torkoal, L50, F|177/177
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Volcarona|atk|1
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|5
+|
+|t:|1798305357
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Volcarona|Quiver Dance|p2b: Volcarona
+|-boost|p2b: Volcarona|spa|1
+|-boost|p2b: Volcarona|spd|1
+|-boost|p2b: Volcarona|spe|1
+|move|p2a: Raichu|Zap Cannon|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Torkoal|Eruption|p2b: Volcarona|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Volcarona|68/100
+|faint|p2a: Raichu
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Volcarona|75/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798305358
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Torkoal|atk|1
+|turn|6
+|
+|t:|1798305360
+|move|p1a: Torkoal|Protect|p1a: Torkoal
+|-singleturn|p1a: Torkoal|Protect
+|move|p2b: Volcarona|Heat Wave|p1a: Torkoal
+|-activate|p1a: Torkoal|move: Protect
+|move|p2a: Incineroar|Parting Shot|p2b: Volcarona
+|-unboost|p2b: Volcarona|atk|1
+|-unboost|p2b: Volcarona|spa|1
+|
+|t:|1798305360
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100|[from] Parting Shot
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Volcarona|81/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798305363
+|move|p2b: Volcarona|Struggle Bug|p1a: Torkoal
+|-resisted|p1a: Torkoal|1
+|-damage|p1a: Torkoal|119/177
+|-unboost|p1a: Torkoal|spa|1
+|move|p2a: Basculegion|Wave Crash|p1a: Torkoal
+|-supereffective|p1a: Torkoal|1
+|-damage|p1a: Torkoal|27/177
+|-damage|p2a: Basculegion|84/100|[from] Recoil
+|move|p1a: Torkoal|Earth Power|p2b: Volcarona
+|-damage|p2b: Volcarona|75/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Volcarona|81/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798305366
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Torkoal|atk|1
+|move|p1a: Torkoal|Protect|p1a: Torkoal
+|-singleturn|p1a: Torkoal|Protect
+|move|p2b: Volcarona|Struggle Bug|p1a: Torkoal
+|-activate|p1a: Torkoal|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Volcarona|87/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798305368
+|move|p2b: Volcarona|Protect|p2b: Volcarona
+|-singleturn|p2b: Volcarona|Protect
+|move|p2a: Incineroar|Throat Chop|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|win|Opponent

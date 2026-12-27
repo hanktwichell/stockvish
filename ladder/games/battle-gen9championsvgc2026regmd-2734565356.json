@@ -1,0 +1,276 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734565356",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T06:16:36.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734565356",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team A Fake Out (forge)",
+  "ratingBefore": 1753,
+  "ratingAfter": 1767,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Dragonite",
+   "Sneasler",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "leads": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Dragon Pulse",
+     "Tailwind",
+     "Protect"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Dire Claw"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1636,
+  "preview": [
+   "Meowscarada",
+   "Medicham",
+   "Mudsdale",
+   "Chimecho",
+   "Gliscor",
+   "Araquanid"
+  ],
+  "brought": [
+   "Mudsdale",
+   "Gliscor",
+   "Meowscarada",
+   "Araquanid"
+  ],
+  "leads": [
+   "Mudsdale",
+   "Gliscor"
+  ],
+  "revealed": [
+   {
+    "species": "Mudsdale",
+    "moves": [
+     "Rock Slide"
+    ],
+    "item": null,
+    "ability": "Stamina",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gliscor",
+    "moves": [
+     "Tailwind",
+     "Dual Wingbeat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Meowscarada",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Araquanid",
+    "moves": [
+     "Liquidation"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5613",
+   "engine": true,
+   "info": [
+    "playouts 9112 value 0.872",
+    "oppbring {\"mons\":[{\"name\":\"Meowscarada\",\"lead\":0.570,\"bring\":0.848},{\"name\":\"Medicham\",\"lead\":0.340,\"bring\":0.626},{\"name\":\"Mudsdale\",\"lead\":0.214,\"bring\":0.720},{\"name\":\"Chimecho\",\"lead\":0.256,\"bring\":0.481},{\"name\":\"Gliscor\",\"lead\":0.411,\"bring\":0.634},{\"name\":\"Araquanid\",\"lead\":0.208,\"bring\":0.691}],\"leads\":[{\"lead\":[\"Meowscarada\",\"Gliscor\"],\"p\":0.169},{\"lead\":[\"Medicham\",\"Gliscor\"],\"p\":0.150},{\"lead\":[\"Meowscarada\",\"Chimecho\"],\"p\":0.110},{\"lead\":[\"Meowscarada\",\"Mudsdale\"],\"p\":0.100},{\"lead\":[\"Meowscarada\",\"Araquanid\"],\"p\":0.096}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5613",
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2 mega, move 1 1",
+   "engine": true,
+   "info": [
+    "sims 49526 rows 61 cols 47 dets 4 value 0.846 time 2021 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2 mega, move 1 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.946",
+    "sims 65418 rows 47 cols 40 dets 4 value 0.952 time 2035 human 0.851"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 1 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.907",
+    "sims 30128 rows 40 cols 44 dets 4 value 0.997 time 2011 human 0.816"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.985
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.907",
+    "sims 97248 rows 40 cols 36 dets 4 value 0.992 time 2012 human 0.816"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 148442 rows 2 cols 1 dets 4 value 0.999 time 2000 human 0.816"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "switch 3, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.907",
+    "sims 95007 rows 19 cols 6 dets 4 value 1.000 time 2002 human 0.816"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 3 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

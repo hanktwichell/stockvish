@@ -94,6 +94,7 @@ test('spec: the preview turn-1 look and the memory weights reach the engine play
   assert.deepStrictEqual(fromSpec('eng:500:ots:mw=0.9/4/0.35').options.memWeights, {decay: 0.9, same: 4, lost: 0.35});
   assert.strictEqual(o.openings, 1);
   assert.strictEqual(fromSpec('eng:500:cts:op=2').options.openings, 2);
+  assert.deepStrictEqual(['eng:500:cts:um', 'eng:500:cts'].map(s => fromSpec(s).options.unmoved), [true, undefined]);
   assert.strictEqual((fromSpec('eng:500:cts').options.env || {}).VGC_PREVIEW_T1, undefined);
   assert.strictEqual(fromSpec('eng:500:cts:pv=8000:rc=3').options.env.VGC_PREVIEW_RACE, '3');
   assert.strictEqual(fromSpec('eng:500:cts:rc=3/human/0.5').options.env.VGC_PREVIEW_RACE, '3/human/0.5');
@@ -146,6 +147,50 @@ test('the memory of earlier games reaches the engine with open and closed sheets
   }
 });
 
+test('the preview book\'s page for our team and their six reaches the engine, in our order of now', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'book-'));
+  const [us, them] = [teams[0].sets, teams[1].sets];
+  const page = {us: [...us].reverse().map(s => ({species: s.species, item: s.item, moves: [...s.moves].reverse()})),
+    them: [...them].reverse().map(s => s.species), tried: [[[5, 4, 0, 1], 0.7, 240], [[0, 1, 2, 3], 0.6, 112]]};
+  const other = {...page, us: page.us.map((s, i) => i ? s : {...s, item: 'Leftovers' === s.item ? 'Sitrus Berry' : 'Leftovers'})};
+  const book = path.join(dir, 'book.jsonl');
+  const plays = async pages => {
+    const states = path.join(dir, 'states.jsonl');
+    fs.rmSync(states, {force: true});
+    if (pages) fs.writeFileSync(book, pages.map(p => JSON.stringify(p) + '\n').join(''));
+    const A = fromSpec(`stub:20:cts:book=${pages ? book : path.join(dir, 'none')}`);
+    A.options.env.STUB_STATES = states;
+    await runBattle({seed: 'book', p1: {name: 'A', team: us, player: A}, p2: {name: 'Foe', team: them, player: makePlayer('random')}});
+    await A.close();
+    assert.strictEqual(A.stats.fallbacks, 0);
+    return JSON.parse(fs.readFileSync(states, 'utf8').split('\n')[0]).previewBook;
+  };
+  assert.deepStrictEqual(await plays([other, page]), [[[0, 1, 5, 4], 0.7, 240], [[5, 4, 3, 2], 0.6, 112]]);
+  assert.strictEqual(await plays([other]), undefined);   // another item: not the team the page was made for
+  assert.strictEqual(await plays(null), undefined);
+  fs.rmSync(dir, {recursive: true});
+});
+
+test('a page of the preview book steps aside when the opponent has brought something else against our six', () => {
+  const {bookPage} = require('../engine_player');
+  const {baseId, sixKey} = require('../opp_memory');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'book-'));
+  const [us, them] = [teams[0].sets, teams[1].sets.map(s => s.species)];
+  const page = {us: us.map(s => ({species: s.species, item: s.item, moves: s.moves})), them, tried: [[[0, 1, 2, 3], 0.6, 112]], brought: [1, 1, 1, 1, 0, 0]};
+  const file = path.join(dir, 'book.jsonl');
+  const ask = (four, n, six = sixKey(us.map(s => s.species)), p = page) => {
+    fs.writeFileSync(file, JSON.stringify(p) + '\n');
+    return !!bookPage(file, us, them, n && {recent: Array.from({length: n}, () => ({us: six, b: four.map(i => baseId(them[i]))}))});
+  };
+  assert.ok(ask([0, 1, 2, 3], 0));                       // no memory of them
+  assert.ok(ask([3, 2, 1, 0], 20));                      // they play as the page says
+  assert.ok(ask([0, 1, 4, 5], 2));                       // twice something else may be chance
+  assert.ok(!ask([0, 1, 4, 5], 10));
+  assert.ok(ask([0, 1, 4, 5], 10, 'another,six'));       // against another team of ours
+  assert.ok(ask([0, 1, 4, 5], 10, undefined, {...page, brought: undefined}));   // a page from before `brought`
+  fs.rmSync(dir, {recursive: true});
+});
+
 test('engine faults fall back to the heuristic and the engine is restarted', async () => {
   // each is counted as what it is, with and without ENGINE_DUMP
   const dump = fs.mkdtempSync(path.join(os.tmpdir(), 'dump-'));
@@ -167,6 +212,33 @@ test('engine faults fall back to the heuristic and the engine is restarted', asy
   }
   delete process.env.ENGINE_DUMP;
   fs.rmSync(dump, {recursive: true});
+});
+
+test('mv=: another engine chooses the moves, this one team preview and any move the other fails at', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mover-'));
+  const stub = path.join(__dirname, '..', 'stub_engine.js');
+  const [mine, states, run] = ['mine.txt', 'states.txt', 'mover'].map(f => path.join(dir, f));
+  const seen = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).request) : [];
+  const main = path.join(dir, 'main');
+  const sh = (file, env) => fs.writeFileSync(file, `#!/bin/sh\n${env} exec ${process.execPath} ${stub}\n`, {mode: 0o755});
+  sh(main, `STUB_STATES=${mine}`);
+  for (const fault of ['', 'crash', 'hang', 'illegal', 'garbage']) {
+    for (const f of [mine, states]) fs.rmSync(f, {force: true});
+    sh(run, `STUB_STATES=${states} STUB_FAULT=${fault} STUB_FAULT_AT=4`);
+    const s = await match(`eng:50:slack=600:path=${main}:mv=${run}:ms=floor=1,ph=0.6`, 'random', 2, 'mover-' + fault);
+    const st = s.statsA;
+    assert.strictEqual(st.fallbacks, 0, `${fault}: ${JSON.stringify(st)}`);
+    assert.strictEqual(seen(mine).filter(r => r === 'teampreview').length, 2);
+    assert.ok(!seen(states).includes('teampreview') && st.moved > 0);
+    assert.strictEqual(seen(mine).length - 2, st.moverFailed || 0);
+    assert.strictEqual(!!st.moverFailed, !!fault, fault);
+  }
+  fs.rmSync(states, {force: true});
+  sh(run, `STUB_STATES=${states}`);
+  const st = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mp=50`, 'random', 2, 'mover-mp')).statsA;
+  assert.strictEqual(seen(states).filter(r => r === 'teampreview').length, 2);
+  assert.strictEqual(st.fallbacks + (st.moverFailed || 0), 0, JSON.stringify(st));
+  fs.rmSync(dir, {recursive: true});
 });
 
 test('a move Imprison seals is asked of the engine again, not left to the fallback', async () => {

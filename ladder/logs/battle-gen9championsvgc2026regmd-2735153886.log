@@ -1,0 +1,167 @@
+|t:|1798392400
+|gametype|doubles
+|player|p1|Stockvishy|170|1790
+|player|p2|Opponent|101|1585
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798392409
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|turn|1
+|
+|t:|1798392413
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Charizard|[spread] 
+|-activate|p2a: Charizard|move: Protect
+|-immune|p2b: Whimsicott
+|
+|upkeep
+|turn|2
+|
+|t:|1798392422
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Whimsicott|Moonblast|p2b: Whimsicott
+|-damage|p2b: Whimsicott|42/100
+|move|p1b: Regidrago|Draco Meteor|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|48/100
+|-unboost|p1b: Regidrago|spa|2
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|move|p2b: Whimsicott|Moonblast|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|44/277
+|
+|upkeep
+|turn|3
+|
+|t:|1798392428
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|13/100
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Regidrago|17/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798392434
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1798392445
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Charizard|Heat Wave|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798392447
+|switch|p1b: Metagross|Metagross, L50|155/155
+|turn|5
+|
+|t:|1798392454
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Garchomp|Rock Slide|p1a: Whimsicott|[spread] p1a
+|-activate|p1b: Metagross|move: Protect
+|-damage|p1a: Whimsicott|93/137
+|move|p2a: Charizard|Heat Wave|p1b: Metagross|[spread] p1a
+|-activate|p1b: Metagross|move: Protect
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798392454
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798392460
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Sneasler|Rock Tomb|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1b: Metagross|Iron Head|p2b: Garchomp
+|-damage|p2b: Garchomp|43/100
+|-damage|p1b: Metagross|136/155|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p2b: Garchomp|Earthquake|p1a: Sneasler|[spread] p1a,p1b
+|-activate|p2a: Charizard|move: Protect
+|-supereffective|p1a: Sneasler|1
+|-supereffective|p1b: Metagross|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Metagross|38/155
+|faint|p1a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798392465
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p2a: Charizard|Weather Ball|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798392468
+|move|p1b: Metagross|Iron Head|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1b: Metagross|19/155|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|move|p2a: Charizard|Weather Ball|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|win|Opponent
