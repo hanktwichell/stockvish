@@ -156,6 +156,8 @@ const data = {
 		}
 		return { pick: PICK.name, matches: P.matches, events: P.events, over, rows: rows.filter((r, i) => rows.findIndex(x => x.name === r.name) === i) };
 	})(),
+	// Pages on how to play a team (scripts/guides.mjs): six Pokémon -> page
+	guides: Object.fromEntries(fs.readdirSync(path.join(ROOT, 'guides/teams')).filter(f => f.endsWith('.txt')).sort().reverse().map(f => [loadTeamFile(path.join(ROOT, 'guides/teams', f)).sets.map(s => s.species).sort().join('/'), f.slice(0, -4).replace(/^\d+-/, '')])),
 	ladder: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/ladder.json'), 'utf8')),
 	changelog: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/changelog.json'), 'utf8')),
 };
@@ -169,7 +171,11 @@ const at = process.argv.indexOf('--artifact');
 if (at > 0) {
 	const out = process.argv[at + 1];
 	if (!out) throw new Error('--artifact needs a file name');
+	const { guideViews } = await import('./guides.mjs'), views = guideViews();
 	const alone = page
+		.replace('</body>', () => `${views}\n</body>`)
+		.replaceAll('href="guides/${g}.html"', 'href="#guide-${g}"')
+		.replaceAll('href="guides/"', 'href="#guides"')
 		.replace(/<header class="site-head"[\s\S]*?<\/header>\n?/, '')
 		.replace(/^\$\('site-head'\)\.hidden.*\n/m, '')
 		.replace(/url\("(\.\.\/[^"]+\.woff2)"\)/g, (_, f) => `url("data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'site', f)).toString('base64')}")`);

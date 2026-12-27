@@ -158,6 +158,7 @@ const rows = [...by(played, g => `${g.team}|${g.arm}`)].map(([k, gs]) => {
 const ENOUGH = 20; // no rating before this many games
 const TRIALS = [
 	{ team: 'Team S + Basculegion + Regidrago; Dragonite members', version: '1.9', name: 'Team S (Snow) with Basculegion and Regidrago', plan: 250 },
+	{ team: 'The Martyrs + Staraptor + Regidrago; Dragonite members', version: '1.9', name: 'The Martyrs with Staraptor and Regidrago', plan: 250 },
 	{ team: 'Team A Fake Out (forge)', version: '1.8', name: 'Team A with Fake Out', plan: 250 },
 	{ team: 'Team S (ladder Snow); Tyranitar spreads', version: 'tyranitar-1.9', name: 'Team S (Snow) with Tyranitar’s spreads', plan: 250 },
 	{ team: 'Team S (ladder Snow); Dragonite spreads', version: '1.8', name: 'Team S (Snow) with Dragonite’s spreads', plan: 250 },
