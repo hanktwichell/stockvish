@@ -51,8 +51,9 @@ Same six teams, 2 s a move, 8 s preview, the arms taking turns every 50 pairs on
 | Opponent | without memory | with memory | with minus without, same 300 pairs |
 |---|---|---|---|
 | Salamence v1.1 (keeps no memory of us) | 50.0% [46.4, 53.6] | 59.3% [55.4, 63.2] | **+9.3 [+3.8, +14.8]** |
+| Salamence v1.2 (remembers us) | 41.2% [37.5, 44.9] | 49.5% [45.8, 53.2] | **+8.3 [+3.1, +13.6]** |
 
-By thirds of the match, v1.1: with 59.0 / 59.5 / 59.5, without 52.5 / 46.5 / 51.0. Both arms clean. v1.2 and v1.3, which remember us too: running.
+By thirds of the match, v1.1: with 59.0 / 59.5 / 59.5, without 52.5 / 46.5 / 51.0. v1.2: with 51.0 / 49.0 / 48.5, without 43.5 / 37.5 / 42.5. All arms clean. v1.2 keeps its own memory in both arms, so ours brings us from behind to about level with it. v1.3, which remembers us too: running.
 
 ## Not done
 The four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets. (Players never met: no harm seen, 51.2% [48.5, 53.8], `analysis/ladderbot/README.md`.)
