@@ -2,15 +2,18 @@
  "id": "tyranitar-1.0",
  "name": "Tyranitar v1.0",
  "commit": "3b5b5abc",
- "bytes": 1264845,
+ "bytes": 1492471,
  "wasm": "engine.wasm.gz",
  "scripts": [
   "../shared/harness-ef1523ca69.js.gz"
  ],
  "files": {
   "engine/data/dex.json": "../shared/dex-2c38e639fc.json.gz",
+  "engine/data/eval_weights.json": "../shared/eval_weights-2004feb707.json.gz",
+  "engine/data/human_policy.json": "../shared/human_policy-f0efc27f23.json.gz",
   "engine/data/synth_sets.json": "../shared/synth_sets-6b99d51a0d.json.gz",
   "engine/data/usage.json": "../shared/usage-08abf3ab33.json.gz",
+  "engine/data/vnet_weights.json": "../shared/vnet_weights-64b76ae4d0.json.gz",
   "tyranitar/data/dex.json": "../shared/dex-a32dac9c26.json.gz",
   "play/dex.json": "../shared/showdown-be113efd67.json.gz"
  },

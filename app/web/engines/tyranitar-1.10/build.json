@@ -2,16 +2,19 @@
  "id": "tyranitar-1.10",
  "name": "Tyranitar v1.10",
  "commit": "c1970a1",
- "bytes": 2767235,
+ "bytes": 3195687,
  "wasm": "engine.wasm.gz",
  "scripts": [
   "../shared/harness-5cadfb9087.js.gz"
  ],
  "files": {
   "engine/data/dex.json": "../shared/dex-2c38e639fc.json.gz",
+  "engine/data/eval_weights.json": "../shared/eval_weights-2004feb707.json.gz",
+  "engine/data/human_policy.json": "../shared/human_policy-f0efc27f23.json.gz",
   "engine/data/synth_sets.json": "../shared/synth_sets-6b99d51a0d.json.gz",
   "engine/data/teams_md.json": "../shared/teams_md-0e706593a1.json.gz",
   "engine/data/usage.json": "../shared/usage-08abf3ab33.json.gz",
+  "engine/data/vnet_weights.json": "../shared/vnet_weights-64b76ae4d0.json.gz",
   "tyranitar/data/dex.json": "../shared/dex-a32dac9c26.json.gz",
   "tyranitar/data/dragonite.net": "../shared/dragonite-7e3974f18a.net.gz",
   "tyranitar/data/dragonite.picks": "../shared/dragonite-c37277cddc.picks.gz",
@@ -21,6 +24,7 @@
   "tyranitar/data/people.net": "../shared/people-012788e09e.net.gz",
   "tyranitar/data/people.picks": "../shared/people-65218cc92a.picks.gz",
   "tyranitar/data/rates.json": "../shared/rates-f4c3d924c6.json.gz",
+  "tyranitar/data/teams.txt": "../shared/teams-ed1dc06eb5.txt.gz",
   "tyranitar/data/value.net": "../shared/value-a3f7e6e1ea.net.gz",
   "play/dex.json": "../shared/showdown-be113efd67.json.gz"
  },

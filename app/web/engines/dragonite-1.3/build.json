@@ -2,7 +2,7 @@
  "id": "dragonite-1.3",
  "name": "Dragonite v1.3",
  "commit": "b91ef07",
- "bytes": 1517825,
+ "bytes": 1730650,
  "wasm": "engine.wasm.gz",
  "scripts": [
   "../shared/harness-7a8d0b3c5a.js.gz"
@@ -11,8 +11,11 @@
   "engine/data/candidates/human_policy_v13f.json": "../shared/human_policy_v13f-4a73a6d33b.json.gz",
   "engine/data/candidates/vnet_v13.json": "../shared/vnet_v13-7f55f18dff.json.gz",
   "engine/data/dex.json": "../shared/dex-2c38e639fc.json.gz",
+  "engine/data/eval_weights.json": "../shared/eval_weights-2004feb707.json.gz",
+  "engine/data/human_policy.json": "../shared/human_policy-f0efc27f23.json.gz",
   "engine/data/synth_sets.json": "../shared/synth_sets-6b99d51a0d.json.gz",
   "engine/data/usage.json": "../shared/usage-08abf3ab33.json.gz",
+  "engine/data/vnet_weights.json": "../shared/vnet_weights-64b76ae4d0.json.gz",
   "play/dex.json": "../shared/showdown-be113efd67.json.gz"
  },
  "pageOnly": [

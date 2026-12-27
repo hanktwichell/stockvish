@@ -1,5 +1,5 @@
 // The engine builds of Play (web/engines): each loads, and answers team preview, turns and forced switches of a real game with legal choices, in
-// about the time it's given, with the team sheets it says it plays with. npx tsx test/play-engines.ts [id...]
+// about the time it's given, with the team sheets it says it plays with. npx tsx test/play-engines.ts [id or family...]
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -12,7 +12,7 @@ import type { EngineReply, PlayRecord } from '../src/play/types.ts';
 const DIR = path.join(import.meta.dirname, '../web/engines'), HOST = path.join(import.meta.dirname, '../engines-src/host.cjs');
 const index = JSON.parse(readFileSync(path.join(DIR, 'index.json'), 'utf8')) as { id: string; name: string; bytes: number; dir: string; sheets: ('open' | 'closed')[]; preview: boolean }[];
 const team = (f: string) => importTeam(readFileSync(path.join(import.meta.dirname, 'fixtures', f), 'utf8'));
-const teams: PlayRecord['teams'] = [team('team-mine.txt'), team('team-opp.txt')], MS = 400;
+const teams: PlayRecord['teams'] = [team('team-mine.txt'), team('team-opp.txt')], MS = 200;
 
 type Reply = EngineReply & { op: string; fallback?: string; sheets?: string };
 class Host {
@@ -28,7 +28,9 @@ class Host {
 
 const wanted = process.argv.slice(2);
 let slow = 0;
-for (const e of index.filter(e => !wanted.length || wanted.includes(e.id))) {
+const list = index.filter(e => !wanted.length || wanted.some(w => e.id === w || e.id.startsWith(w + '-')));
+assert.ok(list.length, 'no such build');
+async function check(e: typeof index[number]) {
   const build = JSON.parse(readFileSync(path.join(DIR, e.dir, 'build.json'), 'utf8'));
   const parts = [build.wasm, ...build.scripts, ...Object.values(build.files)].map(f => path.join(DIR, e.dir, f as string));
   assert.ok(parts.every(existsSync), `${e.id}: a file is missing`);
@@ -42,7 +44,7 @@ for (const e of index.filter(e => !wanted.length || wanted.includes(e.id))) {
     let r: PlayRecord = { format: 'gen9championsvgc2026regmd', seed: [11, 22, 33, 44], bot: e.id, teams, sheets, choices: [] };
     for (let n = 0; n < 24; n++) {
       const battle = playBattle(r), [you, bot] = battle.sides;
-      if (battle.ended || (count.turn >= 4 && count.forced)) break;
+      if (battle.ended || (count.turn >= 3 && count.forced)) break;
       const c: PlayRecord['choices'][number] = {};
       if (you.requestState) { const { legal } = choicesOf(battle, 0), hit = legal.filter(x => /^move \d( [12])?( mega)?, move \d( [12])?$/.test(x)); c.you = you.activeRequest.teamPreview ? 'team 1234' : (hit[(n * 7) % hit.length] ?? legal[0]); }
       if (bot.requestState) {
@@ -67,5 +69,7 @@ for (const e of index.filter(e => !wanted.length || wanted.includes(e.id))) {
   host.child.stdin.end();
   console.log(`${e.id} (${(e.bytes / 1e6).toFixed(1)} MB): ${says.join('; ')}`);
 }
-assert.ok(slow < 20 * MS, `an answer took ${Math.round(slow)} ms`);
+// two at a time
+await Promise.all([0, 1].map(async () => { for (let e; (e = list.shift());) await check(e); }));
+assert.ok(slow < 30 * MS, `an answer took ${Math.round(slow)} ms`);
 process.exit(0);

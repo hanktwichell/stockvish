@@ -2,16 +2,19 @@
  "id": "salamence-1.1",
  "name": "Salamence v1.1",
  "commit": "5888693",
- "bytes": 2452394,
+ "bytes": 2658994,
  "wasm": "engine.wasm.gz",
  "scripts": [
   "../shared/harness-8ad9381c18.js.gz"
  ],
  "files": {
   "engine/data/dex.json": "../shared/dex-2c38e639fc.json.gz",
+  "engine/data/eval_weights.json": "../shared/eval_weights-2004feb707.json.gz",
+  "engine/data/human_policy.json": "../shared/human_policy-f0efc27f23.json.gz",
   "engine/data/synth_sets.json": "../shared/synth_sets-6b99d51a0d.json.gz",
   "engine/data/teams_md.json": "../shared/teams_md-0e706593a1.json.gz",
   "engine/data/usage.json": "../shared/usage-08abf3ab33.json.gz",
+  "engine/data/vnet_weights.json": "../shared/vnet_weights-64b76ae4d0.json.gz",
   "salamence/nets/salamence.bin": "../shared/salamence-718ef566b2.bin.gz",
   "play/dex.json": "../shared/showdown-be113efd67.json.gz"
  },

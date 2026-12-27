@@ -1,5 +1,6 @@
 /**
- * Builds every version of our engines into web/engines/, for the bots of Play: `node scripts/build-versions.ts [id...]` (all without ids).
+ * Builds every version of our engines into web/engines/, for the bots of Play: `node scripts/build-versions.ts [id...]` (all without ids; --keep
+ * for the modules that are there, --index for index.json alone).
  * The results are committed, so most people never run this. It takes Rust with the wasm32-unknown-unknown target, the whole git history, and
  * @smogon/calc 0.12.0 (`npm ci` in engine/harness, or $CALC_DIR).
  *
@@ -11,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { build, type Plugin } from 'esbuild';
 import { dexTable } from '../engines-src/dex.ts';
 
@@ -57,7 +58,7 @@ const VERSIONS: Version[] = [
   dragonite('1.7', '6a9105e', 'vnet_v16', 'human_policy_v16', RACE + REPLY, ['human_policy_v14', 'reply_v17']),
   dragonite('1.8', '47d7aeb', 'vnet_v16', 'human_policy_v16', RACE + REPLY, ['human_policy_v14', 'reply_v17']),
   dragonite('1.9', '1d1c9eb', 'vnet_v16', 'human_policy_v16', RACE + REPLY, ['human_policy_v14', 'reply_v17']),
-  { id: 'tyranitar-1.0', commit: '3b5b5abc', elo: 't10', early: true, open: { spec: 'eng:2000:ots:pv=2400' }, note: `${EARLY}, answers at once, and has no win chances to tell.` },
+  { id: 'tyranitar-1.0', commit: '3b5b5abc', elo: 't10', early: true, open: { spec: 'eng:2000:ots:pv=2400' }, note: `${EARLY}, takes some seconds for team preview whatever its time, answers at once after that, and has no win chances to tell.` },
   { id: 'tyranitar-1.1', commit: '28d4b24f', elo: 't11', early: true, open: { spec: 'eng:2000:ots:pv=2400:ad' }, note: `${EARLY}.` },
   other('tyranitar', '1.2', 'c44e8f9', 7500, { openEnv: { TYR_TRUST: '0.8/0.1/0.95' }, closedEnv: { TYR_TRUST: '0.8/0.1/0.95' } }),
   other('tyranitar', '1.3', 'f5af550', 7500, TRUST),
@@ -78,6 +79,7 @@ const VERSIONS: Version[] = [
   other('metagross', '0.2', '7c52c5f', 8000, mg),
 ];
 
+const KEEP = process.argv.includes('--keep');
 const NAMES: Record<Family, string> = { dragonite: 'Dragonite', tyranitar: 'Tyranitar', salamence: 'Salamence', metagross: 'Metagross' };
 const familyOf = (v: Version) => v.id.split('-')[0] as Family;
 const read = (f: string) => readFileSync(f, 'utf8');
@@ -186,6 +188,9 @@ function program(v: Version): { wasm: Buffer; data: string[] } {
 [dependencies]\nserde_json = "1"\nvgc = { path = "../engine" }\nwebstd = { path = ${JSON.stringify(path.join(SRC, 'webstd'))} }\n${family === 'dragonite' ? '' : `${family} = { path = "../${family}" }\n`}
 [profile.release]\nopt-level = 3\nlto = "fat"\ncodegen-units = 1\npanic = "abort"\nstrip = true\n\n[workspace]\n`);
   copyFileSync(path.join(root, 'engine/Cargo.lock'), path.join(root, 'web/Cargo.lock'));
+  // the module as it was, if only the files and the harness are made anew
+  const old = path.join(OUT, v.id, 'engine.wasm.gz');
+  if (KEEP && existsSync(old)) return { wasm: gunzipSync(readFileSync(old)), data };
   const target = path.join(WORK, 'target');
   sh('cargo', ['build', '--release', '-q', '-j', '2', '--target', 'wasm32-unknown-unknown', '--target-dir', target], { cwd: path.join(root, 'web'), stdio: 'inherit',
     env: { ...process.env, RUSTFLAGS: `-C target-feature=+simd128,+bulk-memory -Awarnings --remap-path-prefix ${WORK}=. --remap-path-prefix ${SRC}=. --remap-path-prefix ${process.env.CARGO_HOME || path.join(process.env.HOME!, '.cargo')}=cargo` } });
@@ -233,15 +238,13 @@ function share(name: string, body: Buffer | string): string {
 async function make(v: Version, dex: string) {
   const family = familyOf(v), dir = path.join(OUT, v.id), show = (f: string) => sh('git', ['-C', REPO, 'show', `${v.commit}:${f}`]) as unknown as Buffer;
   const { wasm, data } = program(v);
-  // networks the program has inside but isn't told to use here: Dragonite's, unless it is what plays
-  const unused = (f: string) => /^engine\/data\/(human_policy|vnet_weights|eval_weights)\.json$/.test(f) || /^tyranitar\/data\/teams\.txt$/.test(f);
   const book = v.closed?.spec.includes(':tp') ? ['engine/data/teams_md.json'] : [];
-  const files = [...new Set([...data.filter(f => !unused(f)), ...(v.files ?? []), ...book])].sort();
+  const files = [...new Set([...data, ...(v.files ?? []), ...book])].sort();
   const calls = share('harness.js', await harness(v.harness ?? v.commit));
   mkdirSync(dir, { recursive: true });
   writeFileSync(path.join(dir, 'engine.wasm.gz'), gzipSync(wasm, { level: 9 }));
   const has = Object.fromEntries([...files.map(f => [f, share(path.basename(f), show(f))]), ['play/dex.json', share('showdown.json', dex)]]);
-  const bytes = [`${v.id}/engine.wasm.gz`, calls.slice(3), ...Object.values(has).map(f => f.slice(3))].reduce((a, f) => a + statSync(path.join(OUT, f)).size, 0);
+  const bytes = [`${v.id}/engine.wasm.gz`, calls.slice(3), ...(Object.values(has) as string[]).map(f => f.slice(3))].reduce((a, f) => a + statSync(path.join(OUT, f)).size, 0);
   const pageOnly = ['play/dex.json', ...(v.files?.includes('engine/data/teams_md.json') ? [] : book)];
   const name = `${NAMES[family]} v${v.id.split('-')[1]}`;
   writeFileSync(path.join(dir, 'build.json'), JSON.stringify({ id: v.id, name, commit: v.commit, bytes, wasm: 'engine.wasm.gz', scripts: [calls], files: has, pageOnly, env: v.env ?? {}, sheets: { ...(v.open && { open: v.open }), ...(v.closed && { closed: v.closed }) } }, null, 1) + '\n');
@@ -254,7 +257,7 @@ function index() {
   const list = VERSIONS.filter(v => existsSync(path.join(OUT, v.id, 'build.json'))).map(v => {
     const b = JSON.parse(read(path.join(OUT, v.id, 'build.json'))), e = elo.find(e => e.key === v.elo), [family, version] = v.id.split('-');
     const ms = (s?: Sheets) => { const [, move, pv] = /^eng:(\d+)(?:.*:pv=(\d+))?/.exec(s!.spec)!; return { ms: +move, previewMs: +(pv ?? 3 * +move) }; };
-    return { id: v.id, name: b.name, family, version, elo: e?.elo ?? null, margin: e?.pm ?? null, bytes: b.bytes, dir: v.id, sheets: Object.keys(b.sheets), preview: true, ...ms(v.closed ?? v.open), note: [COMMON, v.note].filter(Boolean).join(' ') };
+    return { id: v.id, name: b.name, family, version, elo: e?.elo ?? null, margin: e?.pm ?? null, bytes: b.bytes, dir: v.id, sheets: Object.keys(b.sheets), preview: true, ...ms(v.closed ?? v.open), note: [COMMON, v.early ? '' : PACE[family as Family], ALSO[v.id], v.note].filter(Boolean).join(' ') };
   });
   writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(list, null, 1) + '\n');
   // shared files no build uses any more
@@ -263,9 +266,18 @@ function index() {
   const all = (d: string): number => readdirSync(d, { withFileTypes: true }).reduce((a, e) => a + (e.isDirectory() ? all(path.join(d, e.name)) : statSync(path.join(d, e.name)).size), 0);
   console.log(`web/engines: ${list.length} versions, ${(all(OUT) / 1e6).toFixed(1)} MB`);
 }
-const COMMON = 'Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games.';
+const COMMON = 'Its own code, networks and settings, on one thread in your browser, without a memory of earlier games.';
+/** Against the same program built for this computer, on one thread each (six decisions a version). */
+const PACE: Record<Family, string> = { dragonite: 'It looks at about 70% as many positions as it would outside a browser.', tyranitar: 'It looks at 20 to 50% as many positions as it would outside a browser.',
+  salamence: 'It was written for processor instructions a browser hasn’t got, and looks at about a quarter as many positions here: expect less than its rating.', metagross: 'It was written for processor instructions a browser hasn’t got, and looks at about a fifth as many positions here: expect less than its rating.' };
+/** What else isn't as on the ladder. */
+const ALSO: Record<string, string> = {
+  'dragonite-1.1': 'On the ladder it took turns with v1.0’s settings; these are its new ones.',
+  ...Object.fromEntries([2, 3, 4, 5, 6, 7, 8, 9].map(n => [`dragonite-1.${n}`, 'On the ladder it played in several styles; this is the greedy one, as in its rating matches.'])),
+  'tyranitar-1.10': 'What tracks the battle for it is v1.9’s, as in its rating matches.',
+};
 
-const ask = process.argv.slice(2), wanted = VERSIONS.filter(v => !ask.length || ask.includes(v.id));
+const ask = process.argv.slice(2).filter(x => x !== '--keep'), wanted = VERSIONS.filter(v => !ask.length || ask.includes(v.id));
 if (ask[0] !== '--index') {
   if (!wanted.length) throw new Error(`no such version: ${ask.join(', ')}`);
   const dex = dexTable();
