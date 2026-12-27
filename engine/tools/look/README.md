@@ -19,3 +19,5 @@ same two teams: did the better plan win? The table shows the share of who won ex
 
 **What to watch for.** Never train or test on sets read from the game itself. A game shows more of a team the longer it lasts, so the first position "knows" how it ended: a network trained that way
 looked twice as good on its own kind of positions and was no better than Salamence's on honest ones.
+
+`book.py` mixes the network into a preview book (`tools/swarm/book.sh`), whose own scores come from simulated games only.
