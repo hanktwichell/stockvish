@@ -575,5 +575,18 @@ explained. From `c128`, and from `c64` and r8 on the same games to compare.
 days together and on at least three of them; then it must not lose to v1.5's preview in the simulator, own previews, with the interval's lower end above 48.5%. `d64` goes on if its interval against `c64` is clear of 50%. v1.6 is
 what passes, together against v1.5: clear of 50% in the simulator, then a match in Showdown on a freshly drawn locked team set that v1.5 plays too.
 
+**Preview trial, first half: passed, narrowly** (13:35 UTC). Share of who won explained in ladder games of the same matchup, each day judged by networks that had seen only the days before; Dragonite's recipe (`engine/tools/look` on `claude/cool-planck-6y2thk`), started from `c128`, 10,166 games:
+
+| | All four days | Dec 24 | Dec 25 | Dec 26 | Dec 27 |
+|---|---|---|---|---|---|
+| as it was, alone | 1.18% | 1.53% | 1.40% | 1.14% | 0.35% |
+| trained, alone | 1.23% | 1.18% | 2.21% | 1.33% | 1.05% |
+| as it was, with the race | 1.32% | 1.63% | 1.59% | 1.14% | 1.65% |
+| trained, with the race | 1.57% | 1.64% | 2.48% | 1.38% | 1.72% |
+
+The rule did not say whether alone or with the race; it is met either way (three days of four, and four of four). The gain alone is tiny, and the trained network's values are too far apart (3.8 points of win chance a unit, as it was 9.4). Next, as the rule says: v1.5 with this network at the preview against v1.5, own previews, 3,600 games as in v1.5's own simulator test (seed 9501), after the `d64` trial; it goes on if the interval's lower end is above 48.5%.
+
+The hunt for the illegal answer: the pair replayed 40 times (80 games) and 766 fast games on the development teams, none so far.
+
 **`c128` at team preview, measured by Garchomp's session** (09:08 UTC, 600 pairings, full 6.8 s previews, points of winning chance; `candidate/results/phase1/preview/` on `claude/youthful-thompson-ap1qo2`): against v1.4's network
 **+1.07 ± 1.04**. Averaging `c128` with two other judges -0.40 ± 0.92 against `c128` alone: dropped. Preview without the ladder model +0.56 ± 1.09: not shown.
