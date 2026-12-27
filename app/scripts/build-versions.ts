@@ -275,6 +275,7 @@ const ALSO: Record<string, string> = {
   'dragonite-1.1': 'On the ladder it took turns with v1.0’s settings; these are its new ones.',
   ...Object.fromEntries([2, 3, 4, 5, 6, 7, 8, 9].map(n => [`dragonite-1.${n}`, 'On the ladder it played in several styles; this is the greedy one, as in its rating matches.'])),
   'tyranitar-1.10': 'What tracks the battle for it is v1.9’s, as in its rating matches.',
+  'metagross-0.2': 'Version 0.3 is this one with a memory of opponents, which isn’t used here, so it has no entry of its own.',
 };
 
 const ask = process.argv.slice(2).filter(x => x !== '--keep'), wanted = VERSIONS.filter(v => !ask.length || ask.includes(v.id));
