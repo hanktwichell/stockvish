@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": -1,
+  "up": 0,
   "at": "2026-12-27T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -137,15 +137,15 @@
       "pts": -8
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 107,
-      "l": 61,
-      "pts": -6
-     },
-     {
       "mon": "Dondozo",
       "w": 106,
       "l": 69,
+      "pts": -6
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 107,
+      "l": 61,
       "pts": -6
      },
      {
@@ -352,7 +352,7 @@
       "mon": "Basculegion-F",
       "w": 117,
       "l": 49,
-      "pts": 11
+      "pts": 12
      },
      {
       "mon": "Pelipper",
@@ -544,7 +544,7 @@
       "mon": "Basculegion-F",
       "w": 117,
       "l": 49,
-      "pts": 11
+      "pts": 12
      },
      {
       "mon": "Pelipper",
@@ -711,15 +711,15 @@
       "pts": -13
      },
      {
-      "mon": "Tyranitar",
-      "w": 43,
-      "l": 48,
-      "pts": -12
-     },
-     {
       "mon": "Gholdengo",
       "w": 57,
       "l": 58,
+      "pts": -12
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 43,
+      "l": 48,
       "pts": -12
      },
      {
@@ -926,7 +926,7 @@
       "mon": "Basculegion-F",
       "w": 117,
       "l": 49,
-      "pts": 11
+      "pts": 12
      },
      {
       "mon": "Pelipper",
@@ -1305,7 +1305,7 @@
       "mon": "Basculegion-F",
       "w": 117,
       "l": 49,
-      "pts": 11
+      "pts": 12
      },
      {
       "mon": "Pelipper",
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-27T03:24:01.000Z",
+ "trialsTo": "2026-12-27T03:24:43.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3048,17 +3048,17 @@
    "styles": false,
    "plan": 250,
    "ended": null,
-   "w": 145,
+   "w": 146,
    "l": 88,
    "now": {
-    "rating": 2113,
+    "rating": 2114,
     "se": 28,
-    "w": 145,
+    "w": 146,
     "l": 88
    },
    "sim": null,
    "foes": {
-    "games": 233,
+    "games": 234,
     "weak": [
      {
       "mon": "Delphox",
@@ -4061,7 +4061,7 @@
       "mon": "Basculegion-F",
       "w": 117,
       "l": 49,
-      "pts": 11
+      "pts": 12
      },
      {
       "mon": "Pelipper",
@@ -4214,15 +4214,15 @@
       "pts": -8
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 107,
-      "l": 61,
-      "pts": -6
-     },
-     {
       "mon": "Dondozo",
       "w": 106,
       "l": 69,
+      "pts": -6
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 107,
+      "l": 61,
       "pts": -6
      },
      {
@@ -4391,15 +4391,15 @@
       "pts": -8
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 107,
-      "l": 61,
-      "pts": -6
-     },
-     {
       "mon": "Dondozo",
       "w": 106,
       "l": 69,
+      "pts": -6
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 107,
+      "l": 61,
       "pts": -6
      },
      {
@@ -5078,9 +5078,9 @@
       "pts": -10
      },
      {
-      "mon": "Golisopod",
-      "w": 6,
-      "l": 21,
+      "mon": "Gholdengo",
+      "w": 11,
+      "l": 23,
       "pts": -9
      }
     ],
