@@ -14,6 +14,7 @@ ap.add_argument('--steps', type=int, default=1000); ap.add_argument('--bs', type
 ap.add_argument('--threads', type=int, default=2); ap.add_argument('--pw', type=float, default=1.0); ap.add_argument('--aux', type=float, default=0.1); ap.add_argument('--every', type=int, default=0)
 ap.add_argument('--valonly', type=float, default=0.0, help='share of steps on the value alone (faster)'); ap.add_argument('--wd', type=float, default=1e-4)
 ap.add_argument('--td', type=float, default=-1.0, help='value target: the searched values of this position and the later ones of its game, each step counting this much less, then the result (instead of --lam)'); ap.add_argument('--f32', action='store_true', help='no 16-bit floats'); ap.add_argument('--net', default='mlp:96:160'); ap.add_argument('--seed', type=int, default=0)
+ap.add_argument('--teach', default='', help='NETSPEC=PT=SHARE: learn this share of both targets from another network, on the same positions')
 ap.add_argument('--start', type=int, default=0, help='carry on an interrupted run from this step (with --init its last network and another --seed)')
 ap.add_argument('--rank', type=int, default=-1); ap.add_argument('--port', type=int, default=29511)
 a = ap.parse_args()
@@ -51,6 +52,10 @@ n = sum(len(s[1]) for s in src)
 net = make(T, a.net)
 if a.init:
     net.load_state_dict(torch.load(a.init))
+teacher = None
+if a.teach:
+    k_, f_, share = a.teach.split('='); share = float(share); teacher = make(T, k_); teacher.load_state_dict(torch.load(f_)); teacher.eval()
+    for p in teacher.parameters(): p.requires_grad_(False)
 params = sum(p.numel() for p in net.parameters())
 torch.manual_seed(a.seed * 100 + rank)
 if rank == 0: print(f'{n} records to train on, {sum(len(s[2]) for s in src)} held out; {params} parameters', flush=True)
@@ -88,6 +93,11 @@ for step in range(a.start, a.steps):
     b_ = draw(k, 0, a.bs); b = batch(T, b_, tuple(rng.integers(0, 2, 4)))
     pol = rng.random() >= a.valonly and 'opt' in b_.dtype.names
     with torch.autocast('cpu', dtype=torch.bfloat16, enabled=not a.f32):
+        if teacher is not None:   # its win chance and choices take the place of a share of the records' own
+            with torch.no_grad():
+                _, _, _, _, tv, tl = losses(teacher, b, a.lam, pol)
+                b['value'] = (1 - share) * b['value'] + share * torch.sigmoid(tv[:, 0])
+                if pol: f = share * b['full'][b['seg']].float(); b['y'] = (1 - f) * b['y'] + f * tl.exp()
         lv, lp, w, la, _, _ = losses(net, b, a.lam, pol)
     loss = lv.mean() + a.aux * la.mean() + (a.pw * lp.sum() / w.sum().clamp(min=1) if pol else 0)
     opt.zero_grad(); loss.backward()

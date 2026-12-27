@@ -549,3 +549,6 @@ theirs and its networks come back here; v1.6 then starts with the preview networ
 
 **Agreed with Garchomp's session** (08:43 UTC): larger self-play is approved there and is theirs, starting with a test on two helpers. Their networks come into Salamence only after their strength test, by January 7 at the latest, so
 that they don't measure against themselves. Until then v1.6 and on come from the three items above; small rounds of our own only if those run dry, after telling them.
+
+**v1.6, first trial: the narrow network taught by the wide one** (planned 09:00 UTC; it starts once v1.5's final match is over). The wide one judges better but is twice as slow, and at a second a move the two cancel out. So `d64`:
+`c64` trained on, same records, 12,000 steps, with 0.7 of each target (win chance and choices) from `c128` instead of the record (`train.py --teach`). Test: 4,000 games against `c64`, 48 steps, given leads.
