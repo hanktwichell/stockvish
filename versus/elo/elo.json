@@ -1,11 +1,11 @@
 {
- "updated": 1798382628,
+ "updated": 1798382972,
  "ref": "d15",
  "engines": [
   {
    "key": "s13",
    "name": "Salamence v1.3",
-   "elo": 1975,
+   "elo": 1976,
    "pm": 62,
    "ladder": 176,
    "matches": 0,
@@ -15,12 +15,22 @@
   {
    "key": "s14",
    "name": "Salamence v1.4",
-   "elo": 1963,
+   "elo": 1962,
    "pm": 23,
    "ladder": 110,
-   "matches": 6750,
+   "matches": 9000,
    "only": 2123,
    "onlypm": 70
+  },
+  {
+   "key": "t111",
+   "name": "Tyranitar v1.11",
+   "elo": 1934,
+   "pm": 24,
+   "ladder": 146,
+   "matches": 4500,
+   "only": 1986,
+   "onlypm": 61
   },
   {
    "key": "s12",
@@ -31,16 +41,6 @@
    "matches": 9000,
    "only": 2056,
    "onlypm": 47
-  },
-  {
-   "key": "t111",
-   "name": "Tyranitar v1.11",
-   "elo": 1906,
-   "pm": 81,
-   "ladder": 146,
-   "matches": 0,
-   "only": 1986,
-   "onlypm": 61
   },
   {
    "key": "t110",
@@ -58,7 +58,7 @@
    "elo": 1881,
    "pm": 22,
    "ladder": 423,
-   "matches": 9000,
+   "matches": 11250,
    "only": 2083,
    "onlypm": 37
   },
