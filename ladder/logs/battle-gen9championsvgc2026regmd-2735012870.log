@@ -1,0 +1,200 @@
+|t:|1798360940
+|gametype|doubles
+|player|p1|Stockvishy|170|1609
+|player|p2|Opponent|169|1559
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Dragapult, L50, M|
+|teampreview|4
+|
+|t:|1798360971
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|turn|1
+|
+|t:|1798360996
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|14/100
+|-status|p2b: Primarina|par
+|move|p2a: Pelipper|Weather Ball|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Pelipper
+|-damage|p2a: Pelipper|33/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Primarina|Hyper Voice|p1b: Kingambit
+|-damage|p1b: Kingambit|37/207
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798360999
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798361025
+|switch|p1b: Annihilape|Annihilape, L50, F|187/187
+|move|p1a: Rillaboom|Fake Out|p2a: Pelipper
+|-damage|p2a: Pelipper|17/100
+|cant|p2a: Pelipper|flinch
+|move|p2b: Primarina|Moonblast|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|19/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|65/187|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Annihilape|76/187|[from] Grassy Terrain
+|-heal|p2b: Primarina|20/100y par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798361051
+|move|p2a: Pelipper|Protect|p2a: Pelipper
+|-singleturn|p2a: Pelipper|Protect
+|move|p1b: Annihilape|Rage Fist|p2a: Pelipper
+|-activate|p2a: Pelipper|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|-damage|p1a: Rillaboom|191/204|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Annihilape|87/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|203/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798361076
+|switch|p2b: Archaludon|Archaludon, L50, F|100/100
+|turn|4
+|
+|t:|1798361103
+|move|p1b: Annihilape|Drain Punch|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|43/100
+|-heal|p1b: Annihilape|142/187|[from] drain|[of] p2b: Archaludon
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Annihilape
+|-damage|p1b: Annihilape|29/187
+|move|p1a: Rillaboom|Wood Hammer|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|-damage|p1a: Rillaboom|193/204|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Annihilape|40/187|[from] Grassy Terrain
+|-heal|p2b: Archaludon|49/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p2b: Archaludon|55/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798361103
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|5
+|
+|t:|1798361121
+|move|p2a: Incineroar|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|185/204
+|move|p1b: Annihilape|Drain Punch|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-heal|p1b: Annihilape|140/187|[from] drain|[of] p2a: Incineroar
+|faint|p2a: Incineroar
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|cant|p1a: Rillaboom|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|62/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|197/204|[from] Grassy Terrain
+|-heal|p2b: Archaludon|68/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798361121
+|switch|p1b: Kingambit|Kingambit, L50, M|37/207
+|turn|6
+|
+|t:|1798361138
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Rillaboom|High Horsepower|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|move|p1b: Kingambit|Brick Break|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|74/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p2b: Archaludon|80/100|[from] item: Leftovers
+|-heal|p1b: Kingambit|49/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798361165
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Rillaboom|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-crit|p2b: Archaludon
+|-damage|p2b: Archaludon|1/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Archaludon|6/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798361190
+|move|p2b: Archaludon|Dragon Pulse|p1a: Rillaboom
+|-damage|p1a: Rillaboom|23/204
+|move|p1a: Rillaboom|High Horsepower|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|win|Stockvishy

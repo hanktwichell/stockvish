@@ -532,6 +532,9 @@ dialog.picture form { display: flex; align-items: start; justify-content: space-
 .meta-cols { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); gap: 8px 32px; align-items: start; }
 .meta-cols.even { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 .meta-cols h3:first-child, .meta-cols h4 { margin-top: 4px; }
+.vr-switches { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 12px 0 4px; }
+.vr-switches .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.vr-switches [aria-pressed=true] { background: var(--mark); border-color: var(--mark-line); font-weight: 600; }
 .fore-table { min-width: 560px; }
 .fore-table td { vertical-align: middle; }
 .fore { position: relative; width: 46%; height: 34px; }

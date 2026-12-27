@@ -72,6 +72,7 @@ Compare the ratings, not the win rates: Team A's account restarted at 1000, so i
 
 | Engine | Team | Record | Rating |
 |---|---|---|---|
+| Dragonite v1.9 | New Team S (Basculegion, Regidrago) | 159-91 | 2118 ± 27 |
 | Tyranitar v1.9 | Team S, Tyranitar's spreads | 176-75 | 1981 ± 31 |
 | Dragonite v1.8 | Team A with Fake Out | 182-68 | 1972 ± 25 |
 | Dragonite v1.8 | Team S, Dragonite's spreads | 165-86 | 1956 ± 30 |
@@ -88,7 +89,7 @@ Compare the ratings, not the win rates: Team A's account restarted at 1000, so i
 | Metagross v0.1 | Team S | 144-107 | 1680 ± 35 |
 | Salamence v1.0 | Mega Gardevoir + Indeedee Trick Room | 135-115 | 1676 ± 24 |
 
-**The first three are level.** Team S on Tyranitar v1.9 is 9 ± 40 points ahead of Team A with Fake Out, and that one 16 ± 39 ahead of Team S with Dragonite's own spreads. The rounds were played on different days, so the drift adds to the doubt; games side by side would settle it. Dragonite's spreads gave Team S 106 ± 41 points on Dragonite v1.8.
+**The new Team S is first (added Dec 27, fitted a day later than the other rows; on that fit the second row is 2002 ± 30). The three after it are level.** Team S on Tyranitar v1.9 is 9 ± 40 points ahead of Team A with Fake Out, and that one 16 ± 39 ahead of Team S with Dragonite's own spreads. The rounds were played on different days, so the drift adds to the doubt; games side by side would settle it. Dragonite's spreads gave Team S 106 ± 41 points on Dragonite v1.8.
 
 **Basculegion's spread on Team A (15 HP / 32 Atk / 3 Def / 2 SpD / 14 Spe) stays.** It comes from usage data and looks made for a Choice Scarf, not our Focus Sash. Still, nothing else did better in 488 full-strength games each, with Team A Fake Out against the ladder field (`../results/engine/basculegion-sash.md`, seed 8801):
 

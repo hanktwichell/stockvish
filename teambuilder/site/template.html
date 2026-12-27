@@ -117,6 +117,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outli
 .facts h5{margin:0 0 4px;font-size:14px;color:var(--muted);font-weight:500}
 .facts ol,.facts ul{margin:0;padding-left:20px}
 .facts+.fine{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.guide{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:18px}
 .copy{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:0;background:var(--accent);color:var(--on-accent);border-radius:4px;cursor:pointer;margin-top:12px}
 pre{background:var(--panel);border:1px solid var(--line);padding:12px;font-size:13px;max-height:260px;overflow:auto;margin:8px 0 0}
 .grid-band{background:var(--panel)}
@@ -165,6 +166,7 @@ a{color:var(--accent);text-underline-offset:3px}
 <div class="wrap">
 <h1 id="title">Reg M-D team ratings</h1>
 <p class="lede" id="lede"></p>
+<p><a class="guide" href="guides/">How to play each team: guides for all of them</a></p>
 <p class="about" id="figs"></p>
 </div>
 </div>
@@ -334,6 +336,8 @@ const bar = (label, s) => `<div class="bar"><span>${label}</span><div class="tra
 const tint = v => { const x = Math.abs(v - 50) * 2; return `background:color-mix(in oklab, ${v >= 50 ? 'var(--good)' : 'var(--bad)'} ${Math.round(x * 0.4)}%, transparent)`; };
 const pilotCells = t => `<span class="pil">${D.pilots.map(p => { const v = t.pilots[p.name], f = D.field[p.name]; return `<span style="${tint(50 + 2 * (v - f))}" title="${esc(pname(p.name))} pilot: ${pct(v)}% (average team: ${pct(f)}%)"><small>${esc(pname(p.name)[0])}</small>${Math.round(v)}</span>`; }).join('')}</span>`;
 const mons = t => t.members.map(m => `<span class="mon${m.mega ? ' mg' : ''}" style="--t:${TYPE[m.types[0]] ?? '#999'}" title="${esc(m.types.join(' / '))}">${esc(m.mega ? m.mega : m.species)}</span>`).join('');
+// The team's own page on how to play it (scripts/guides.mjs), found by its six Pokémon.
+const guideLink = t => { const g = D.guides[t.members.map(m => m.species).sort().join('/')]; return g ? `<p><a class="guide" href="guides/${g}.html">How to play this team</a></p>` : ''; };
 const setCards = t => `<div class="sets">${t.members.map(m => `<div class="set"><h4>${esc(m.species)}</h4><div class="meta">@ ${esc(m.item || 'no item')} · ${esc(m.ability)} · ${esc(m.nature)}</div><ul>${m.moves.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`;
 const detail = t => `<div class="detail" id="d-${esc(t.id)}" hidden>
 	${t.note ? `<p>${esc(t.note)}</p>` : ''}
@@ -345,7 +349,7 @@ const detail = t => `<div class="detail" id="d-${esc(t.id)}" hidden>
 	<h5 style="margin:16px 0 0;font-size:14px;color:var(--muted);font-weight:500">Every matchup, by the pilot style playing this team (opponents strongest first)</h5>
 	<div class="scroll"><table class="mx"><thead><tr><th style="text-align:left">Opponent</th><th>Strength</th><th>All</th>${D.pilots.map(p => `<th title="${esc(pname(p.name))}">${esc(pname(p.name)[0])}</th>`).join('')}</tr></thead>
 	<tbody>${t.sos.opps.map(o => `<tr><th scope="row">${esc(nameOf(o.id))}</th><td style="font-weight:500">${pct(o.strength)}</td>${cellv(o.wr)}${o.pilots.map(cellv).join('')}</tr>`).join('')}</tbody></table></div>
-	<button class="copy" data-copy="${esc(t.id)}">Copy Showdown paste</button>
+	${guideLink(t)}<button class="copy" data-copy="${esc(t.id)}">Copy Showdown paste</button>
 	<pre>${esc(t.paste)}</pre>
 </div>`;
 
@@ -375,7 +379,7 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 		</button>
 		<div class="detail" id="t-${i}" hidden>${setCards(r)}
 			${foesOf(r)}
-			<button class="copy" data-trycopy="${i}">Copy Showdown paste</button>
+			${guideLink(r)}<button class="copy" data-trycopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`).join('');
 	$('try-note').textContent = `Teams that joined after the rotation below, on newer or other versions of our engine, so compare teams on the same version only. ${L.drift?.up > 20 ? `The whole ladder’s ratings have risen by about ${L.drift.up} points since December 24, judging by the results of bots that stayed the same; the ratings here have that rise taken out. ` : ''}Ladder games up to ${new Date(L.trialsTo).toLocaleString('en-US', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' })} UTC.`;
@@ -389,7 +393,7 @@ const cellv = v => v == null ? '<td></td>' : `<td style="${tint(v)}">${Math.roun
 		<div class="detail" id="l-${i}" hidden>${setCards(r)}
 			${foesOf(r)}
 			${r.hardest.length ? `<div class="facts"><div><h5>Opponents it does worst against, with every pilot style (few games each)</h5><ol>${r.hardest.map(o => `<li>${esc(o.name)}: ${o.w}–${o.l}</li>`).join('')}</ol></div></div>` : ''}
-			<button class="copy" data-ladcopy="${i}">Copy Showdown paste</button>
+			${guideLink(r)}<button class="copy" data-ladcopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`; }).join('');
 	$('lad-note').textContent = `Our bot plays every team on the same Reg M-D ladder. The rating is the one at which its expected wins against the opponents it met equal its actual wins. The rotation played our six best team and pilot-style pairs on our engine Dragonite v${L.version} and finished on December 23; the qualifier used the version before it, 100 games each. The six were picked for their qualifier results, so most of them have dropped since. Nearly all the opponents are other bots, about two dozen of them, because Showdown matches bots with bots, and five of them played 69% of the rotation’s games. So these ratings show how a team does against other programs; they say less about people or a tournament.`;
@@ -426,7 +430,7 @@ $('lad').addEventListener('click', async e => {
 			${r.prep ? `<div class="facts"><div><h5>Hardest of 50 common opponents</h5><ol>${r.prep.hard.map(o => `<li>${esc(o.name)}: ${o.wr}%</li>`).join('')}</ol></div>
 			<div><h5>Best matchups</h5><ol>${r.prep.good.map(o => `<li>${esc(o.name)}: ${o.wr}%</li>`).join('')}</ol></div>
 			<div><h5>Pokémon that trouble this team most</h5><p style="margin:0">${esc(r.prep.watch.join(', '))}</p><h5 style="margin-top:12px">Pokémon it handles best</h5><p style="margin:0">${esc(r.prep.easy.join(', '))}</p></div></div>` : ''}
-			<button class="copy" data-pplcopy="${i}">Copy Showdown paste</button>
+			${guideLink(r)}<button class="copy" data-pplcopy="${i}">Copy Showdown paste</button>
 			<pre>${esc(r.paste)}</pre>
 		</div></li>`).join('');
 	$('ppl-more').textContent = `An average tournament team scores about 44%, because the opponents here are teams that reached a top 8. The rating knows Pokémon, items, partners and matchups, not moves or stat points. On tournaments it had not seen, it picks the winner of a match 60% of the time once it knows the players, so most of a match is still up to them. The search is too pleased with its own teams: events it had not seen rated them ${pct(P.over)} points lower than it did, and that is already taken off here. The matchups inside the best teams also use our simulator. Tested on 2,531 real matches, it knows something about who beats whom, but nothing extra about which team is strong.`;

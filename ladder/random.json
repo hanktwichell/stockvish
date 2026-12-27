@@ -1,7 +1,381 @@
 {
  "about": "Random doubles ladder games, newest first. Written by ladder/record-random.js.",
- "updated": "2026-12-27T07:52:33.893Z",
+ "updated": "2026-12-27T12:34:49.405Z",
  "games": [
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735057779",
+   "date": "2026-12-27T12:09:53Z",
+   "result": "win",
+   "turns": 12,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1920,
+   "ratingAfter": 1925,
+   "oppRating": 1584,
+   "opp": "ee1f725185",
+   "oppBot": null,
+   "ourTeam": [
+    "Zangoose",
+    "Inteleon",
+    "Tsareena",
+    "Skarmory",
+    "Forretress",
+    "Tauros"
+   ],
+   "oppTeam": [
+    "Rillaboom",
+    "Stunfisk",
+    "Audino",
+    "Glalie",
+    "Sharpedo",
+    "Passimian"
+   ],
+   "decisions": 15,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735051317",
+   "date": "2026-12-27T11:42:06Z",
+   "result": "win",
+   "turns": 7,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1915,
+   "ratingAfter": 1920,
+   "oppRating": 1596,
+   "opp": "16095bbb9f",
+   "oppBot": null,
+   "ourTeam": [
+    "Greninja",
+    "Tauros-Paldea-Combat",
+    "Bastiodon",
+    "Heliolisk",
+    "Armarouge"
+   ],
+   "oppTeam": [
+    "Goodra",
+    "Trevenant",
+    "Squawkabilly-Yellow",
+    "Klefki",
+    "Kleavor",
+    "Floette-Eternal"
+   ],
+   "decisions": 9,
+   "missed": 0,
+   "replay": "https://replay.pokemonshowdown.com/gen9championsrandomdoublesbattle-2735051317"
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735048731",
+   "date": "2026-12-27T11:31:00Z",
+   "result": "win",
+   "turns": 11,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1910,
+   "ratingAfter": 1915,
+   "oppRating": 1578,
+   "opp": "b723b03882",
+   "oppBot": null,
+   "ourTeam": [
+    "Flygon",
+    "Espeon",
+    "Passimian",
+    "Mr. Mime",
+    "Cofagrigus",
+    "Camerupt"
+   ],
+   "oppTeam": [
+    "Skeledirge",
+    "Toxapex",
+    "Mr. Rime",
+    "Toucannon",
+    "Victreebel",
+    "Raichu"
+   ],
+   "decisions": 15,
+   "missed": 0,
+   "replay": "https://replay.pokemonshowdown.com/gen9championsrandomdoublesbattle-2735048731"
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735037717",
+   "date": "2026-12-27T10:41:56Z",
+   "result": "loss",
+   "turns": 12,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1944,
+   "ratingAfter": 1910,
+   "oppRating": 1650,
+   "opp": "7cde17f6dd",
+   "oppBot": null,
+   "ourTeam": [
+    "Froslass",
+    "Clawitzer",
+    "Gliscor",
+    "Roserade",
+    "Vileplume",
+    "Alakazam"
+   ],
+   "oppTeam": [
+    "Salazzle",
+    "Samurott",
+    "Flamigo",
+    "Sinistcha-Masterpiece",
+    "Emboar",
+    "Sandaconda"
+   ],
+   "decisions": 3,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735030457",
+   "date": "2026-12-27T10:08:42Z",
+   "result": "win",
+   "turns": 11,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1938,
+   "ratingAfter": 1944,
+   "oppRating": 1628,
+   "opp": "7cde17f6dd",
+   "oppBot": null,
+   "ourTeam": [
+    "Houndoom",
+    "Greninja",
+    "Sylveon",
+    "Garganacl",
+    "Seviper",
+    "Sinistcha"
+   ],
+   "oppTeam": [
+    "Meowstic",
+    "Aromatisse",
+    "Banette",
+    "Emolga",
+    "Kangaskhan"
+   ],
+   "decisions": 13,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735029143",
+   "date": "2026-12-27T10:02:16Z",
+   "result": "win",
+   "turns": 10,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1931,
+   "ratingAfter": 1938,
+   "oppRating": 1661,
+   "opp": "7cde17f6dd",
+   "oppBot": null,
+   "ourTeam": [
+    "Venusaur",
+    "Houndoom",
+    "Zoroark",
+    "Feraligatr",
+    "Trevenant"
+   ],
+   "oppTeam": [
+    "Tauros-Paldea-Blaze",
+    "Glimmora",
+    "Samurott-Hisui",
+    "Audino",
+    "Thievul",
+    "Dragalge"
+   ],
+   "decisions": 13,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735026861",
+   "date": "2026-12-27T09:51:29Z",
+   "result": "win",
+   "turns": 9,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1924,
+   "ratingAfter": 1931,
+   "oppRating": 1657,
+   "opp": "7cde17f6dd",
+   "oppBot": null,
+   "ourTeam": [
+    "Kangaskhan",
+    "Decidueye-Hisui",
+    "Jolteon",
+    "Stunfisk",
+    "Tyrantrum"
+   ],
+   "oppTeam": [
+    "Baxcalibur",
+    "Lopunny",
+    "Raichu",
+    "Rillaboom",
+    "Aegislash",
+    "Ampharos"
+   ],
+   "decisions": 11,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735025472",
+   "date": "2026-12-27T09:44:54Z",
+   "result": "loss",
+   "turns": 13,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1944,
+   "ratingAfter": 1924,
+   "oppRating": 1945,
+   "opp": "9dac11b03a",
+   "oppBot": null,
+   "ourTeam": [
+    "Maushold-Four",
+    "Vanilluxe",
+    "Talonflame",
+    "Stunfisk",
+    "Camerupt",
+    "Oranguru"
+   ],
+   "oppTeam": [
+    "Swalot",
+    "Forretress",
+    "Luxray",
+    "Reuniclus",
+    "Seviper",
+    "Weavile"
+   ],
+   "decisions": 16,
+   "missed": 0,
+   "replay": "https://replay.pokemonshowdown.com/gen9championsrandomdoublesbattle-2735025472"
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735024358",
+   "date": "2026-12-27T09:39:33Z",
+   "result": "win",
+   "turns": 16,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1935,
+   "ratingAfter": 1944,
+   "oppRating": 1731,
+   "opp": "490d7ea637",
+   "oppBot": null,
+   "ourTeam": [
+    "Regieleki",
+    "Appletun",
+    "Mawile",
+    "Mr. Mime",
+    "Trevenant",
+    "Beartic"
+   ],
+   "oppTeam": [
+    "Tauros-Paldea-Aqua",
+    "Meowscarada",
+    "Jolteon",
+    "Oranguru",
+    "Trevenant",
+    "Emolga"
+   ],
+   "decisions": 22,
+   "missed": 0,
+   "replay": "https://replay.pokemonshowdown.com/gen9championsrandomdoublesbattle-2735024358"
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735011334",
+   "date": "2026-12-27T08:34:49Z",
+   "result": "win",
+   "turns": 5,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1923,
+   "ratingAfter": 1930,
+   "oppRating": 1641,
+   "opp": "37fafd020d",
+   "oppBot": null,
+   "ourTeam": [
+    "Torterra",
+    "Aegislash",
+    "Mabosstiff",
+    "Mr. Mime"
+   ],
+   "oppTeam": [
+    "Grimmsnarl",
+    "Tinkaton",
+    "Simisage",
+    "Krookodile"
+   ],
+   "decisions": 6,
+   "missed": 0,
+   "replay": null
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735010997",
+   "date": "2026-12-27T08:33:14Z",
+   "result": "win",
+   "turns": 12,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1930,
+   "ratingAfter": 1935,
+   "oppRating": 1600,
+   "opp": "29f951bbc7",
+   "oppBot": null,
+   "ourTeam": [
+    "Espeon",
+    "Sinistcha-Masterpiece",
+    "Swampert",
+    "Froslass",
+    "Hippowdon",
+    "Swalot"
+   ],
+   "oppTeam": [
+    "Gardevoir",
+    "Latias",
+    "Infernape",
+    "Pikachu",
+    "Sirfetch’d",
+    "Absol"
+   ],
+   "decisions": 15,
+   "missed": 0,
+   "replay": "https://replay.pokemonshowdown.com/gen9championsrandomdoublesbattle-2735010997"
+  },
+  {
+   "room": "battle-gen9championsrandomdoublesbattle-2735009257",
+   "date": "2026-12-27T08:24:56Z",
+   "result": "win",
+   "turns": 9,
+   "version": "ditto-1.2",
+   "bot": "StockvishDitto",
+   "rating": 1917,
+   "ratingAfter": 1923,
+   "oppRating": 1602,
+   "opp": "4724394c29",
+   "oppBot": null,
+   "ourTeam": [
+    "Slowking",
+    "Sylveon",
+    "Meowstic",
+    "Ampharos"
+   ],
+   "oppTeam": [
+    "Typhlosion-Hisui",
+    "Slowbro-Galar",
+    "Heracross",
+    "Avalugg",
+    "Rhyperior",
+    "Latios"
+   ],
+   "decisions": 11,
+   "missed": 0,
+   "replay": null
+  },
   {
    "room": "battle-gen9championsrandomdoublesbattle-2734997194",
    "date": "2026-12-27T07:27:21Z",

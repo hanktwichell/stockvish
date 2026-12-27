@@ -1,0 +1,13 @@
+diff --git a/engine/harness/ladder.js b/engine/harness/ladder.js
+index d5b95bff..b38aff67 100644
+--- a/engine/harness/ladder.js
++++ b/engine/harness/ladder.js
+@@ -635,6 +635,8 @@ class LadderClient {
+       return;
+     }
+     if (!/^\[(Invalid|Unavailable) choice\]/.test(msg)) return;
++    // our earlier answer already counts (sent just before the connection dropped, for example): nothing to repeat, the next request comes by itself
++    if (/nothing to choose|too late to make a different move/i.test(msg)) { g.errors.push(msg); clearTimeout(g.timers.retry); return; }
+     g.error = msg;
+     g.attempts++;
+     g.errors.push(msg);

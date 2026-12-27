@@ -1,0 +1,208 @@
+|t:|1798359568
+|gametype|doubles
+|player|p1|Opponent|1|1475
+|player|p2|Stockvishy|170|1569
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Talonflame, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Droopy, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798359578
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|100/100
+|switch|p1b: Talonflame|Talonflame, L50, M|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798359593
+|move|p1b: Talonflame|Brave Bird|p2b: Regidrago
+|-damage|p2b: Regidrago|82/277
+|-damage|p1b: Talonflame|58/100|[from] Recoil
+|-damage|p1b: Talonflame|49/100|[from] item: Life Orb
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1b: Talonflame|[spread] p1a,p1b
+|-damage|p1a: Glimmora|81/100
+|-damage|p1b: Talonflame|3/100
+|-damage|p2b: Regidrago|55/277|[from] item: Life Orb
+|move|p1a: Glimmora|Mortal Spin|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|2
+|-damage|p2a: Whimsicott|101/137
+|-damage|p2b: Regidrago|42/277
+|-status|p2a: Whimsicott|psn
+|-status|p2b: Regidrago|psn
+|
+|-damage|p2a: Whimsicott|84/137 psn|[from] psn
+|-damage|p2b: Regidrago|8/277 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798359609
+|move|p1b: Talonflame|Protect|p1b: Talonflame
+|-singleturn|p1b: Talonflame|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Talonflame
+|-activate|p1b: Talonflame|move: Protect
+|move|p2b: Regidrago|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|
+|-damage|p2a: Whimsicott|67/137 psn|[from] psn
+|upkeep
+|
+|t:|1798359617
+|switch|p2b: Metagross|Metagross, L50|155/155
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|3
+|
+|t:|1798359627
+|switch|p1b: Tatsugiri|Tatsugiri-Droopy, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p2a: Whimsicott|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|87/100
+|move|p2b: Metagross|Psychic Fangs|p1a: Dondozo
+|-damage|p1a: Dondozo|70/100
+|move|p1a: Dondozo|Body Press|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|10/137 psn
+|
+|-heal|p1a: Dondozo|77/100|[from] item: Leftovers
+|-damage|p2a: Whimsicott|0 fnt|[from] psn
+|faint|p2a: Whimsicott
+|upkeep
+|
+|t:|1798359627
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798359631
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Metagross|Psychic Fangs|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|83/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798359634
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Metagross|Psychic Fangs|p1a: Dondozo
+|-damage|p1a: Dondozo|67/100
+|move|p1a: Dondozo|Order Up|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-heal|p1a: Dondozo|73/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798359638
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Metagross|Psychic Fangs|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|79/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798359641
+|move|p2a: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|66/100
+|move|p2b: Metagross|Psychic Fangs|p1a: Dondozo
+|-damage|p1a: Dondozo|49/100
+|move|p1a: Dondozo|Order Up|p2a: Sneasler
+|-damage|p2a: Sneasler|51/155
+|-boost|p1a: Dondozo|def|1
+|
+|-heal|p1a: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798359644
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|move|p2b: Metagross|Psychic Fangs|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|61/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798359648
+|move|p2a: Sneasler|Dire Claw|p1a: Dondozo
+|-damage|p1a: Dondozo|51/100
+|move|p2b: Metagross|Psychic Fangs|p1a: Dondozo
+|-damage|p1a: Dondozo|36/100
+|move|p1a: Dondozo|Order Up|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-boost|p1a: Dondozo|def|1
+|
+|-heal|p1a: Dondozo|42/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798359651
+|move|p1a: Dondozo|Protect|p1a: Dondozo
+|-singleturn|p1a: Dondozo|Protect
+|move|p2b: Metagross|Psychic Fangs|p1a: Dondozo
+|-activate|p1a: Dondozo|move: Protect
+|
+|-heal|p1a: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798359656
+|move|p2b: Metagross|Psychic Fangs|p1a: Dondozo
+|-damage|p1a: Dondozo|37/100
+|move|p1a: Dondozo|Body Press|p2b: Metagross
+|-damage|p2b: Metagross|61/155
+|
+|-heal|p1a: Dondozo|43/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798359659
+|move|p2b: Metagross|Psychic Fangs|p1a: Dondozo
+|-damage|p1a: Dondozo|33/100
+|move|p1a: Dondozo|Body Press|p2b: Metagross
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|win|Opponent

@@ -1944,6 +1944,14 @@ See the log at the end of this file.
   helpers, 12 lists each). In 600 new games times three seeds a half, against the preview without the network's look: 75.3 to 79.8% (+4.5 ±2.5) on the odd lists, 81.3 to 83.7% (+2.4 ±2.1) on the even ones, about **+3.4 ±1.6**
   together. The lists are the ones the book was worked out on, played by our own engine: it says the book picks better against those sheets, not how much is left when an opponent plays unlike us. Six games against real Showdown with all of
   1.10 on (`lk=`, `um`, `book=`): the book was used in all six, no illegal choice, no fallback. Running: base, the look, the book, and the book with the ladder-trained network mixed in (`tools/look/book.py`), all on the same new dice.
+- Dec 27, **both preview networks once more, simulated, on new dice** (The Martyrs + Staraptor + Regidrago and new Team S against lists f01-f24, 48 pairings, 128 games a plan, a helper machine), points of win chance over v1.9's preview, as met / evenly:
+  Salamence's at 0.45 (v1.10) +0.43 ±1.08 / +1.42 ±2.27, the ladder-trained one at 0.55 (v1.11) -0.03 ±1.81 / +0.63 ±2.59. Neither is beyond the error here. With the 220 pairings before, v1.10's stands at about +1.0 ±0.6 / +1.6 ±1.0.
+  For v1.11 the simulation says only that it does no clear harm (The Martyrs, as met: -1.95 ±2.22); what speaks for it is who won on the ladder.
+- Dec 27, **a book page has to know how they play against that team of ours.** The Martyrs' first 43 ladder games with v1.9 went 21-22: 12-20 against one regular's Basculegion/Delphox/Kingambit/Salamence/Sneasler/Sylveon, 9-2 against
+  everyone else. The book's page took that regular's picks over its games with all our teams (Delphox in 29%, Kingambit in 57% of them); against The Martyrs it brought the same four (Basculegion, Salamence, Sneasler, Sylveon) nearly every time.
+  v1.9's own preview knows that (the memory counts games against our six eight times), and put the matchup at 41-49% itself. `tools/swarm/our_previews.py` makes the previews for one team of ours, `PREVIEWS=` gives them to `book.sh`; new Team S's
+  regulars differ most in list f04 (0.31 of a four), f14 and f16. Pages now carry what they assumed (`brought`), and the player leaves a page alone when the last 20 games against our six are more than 0.2 of a four away from it
+  (`bookPage`). The 0.2 is a choice, not a fit. The affected pages are being made again.
 - Dec 27, **team preview's race, judged by who really won: Salamence's policy should play its games, for 3 turns, not our two people models for 6** (v1.12 candidate: `rc=3:pm=0,0,1@data/candidates/salamence_net.bin`).
   16,265 ladder games of all our bots, 1,484 pairs of teams; how much of who won, between games of the same two teams, does a race of 64 games a plan explain? (`lookcheck stops=1,2,3,4,6,10,40 leaf=FILE`, `tools/look/weigh.py`.)
 
