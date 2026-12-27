@@ -27,6 +27,17 @@ const SCREENS = ids('reflect lightscreen auroraveil');
 const FIRST_TURN = ids('fakeout firstimpression matblock');
 const GAMBLES = ids('suckerpunch focuspunch beatup');
 
+/** Moves we can tell to be pointless at times. */
+const KNOWN = [SETUP, SPEED, SLEEP, DISRUPT, HEAL, HEAL_ALL, REDIRECT, SCREENS, new Set(Object.keys(STATUS)), ids('sunnyday raindance sandstorm snowscape hail chillyreception electricterrain grassyterrain mistyterrain psychicterrain')];
+/** Does the weather or terrain that's up make this attack better? */
+function helpedByWeather(battle: PSBattle, move: any): boolean {
+  const w = String(battle.field.weather), sun = w === 'sunnyday' || w === 'desolateland', rain = w === 'raindance' || w === 'primordialsea', snow = w === 'snowscape' || w === 'hail';
+  if (w && move.id === 'weatherball' || battle.field.terrain && ['terrainpulse', 'risingvoltage', 'expandingforce', 'grassyglide'].includes(move.id)) return true;
+  if (sun) return move.type === 'Fire' || move.id === 'solarbeam' || move.id === 'solarblade';
+  if (rain) return move.type === 'Water' || ['thunder', 'hurricane', 'electroshot'].includes(move.id);
+  return snow && move.id === 'blizzard';
+}
+
 export const alive = (p: PSPokemon | null | undefined): p is PSPokemon => !!p && !p.fainted && p.hp > 0;
 const isPsychic = (b: PSBattle, t: PSPokemon) => b.field.terrain === 'psychicterrain' && t.isGrounded();
 
@@ -61,7 +72,7 @@ function riskOf(battle: PSBattle, move: any): number {
 
 /** Works out plays' features one after the other; what they share (dangers, each Pokémon's part) is worked out once. */
 export class StyleReader {
-  private parts = new Map<string, { f: Features; hits: { foe: number; frac: number; ko: number }[]; aim?: number }>();
+  private parts = new Map<string, { f: Features; hits: { foe: number; frac: number; ko: number }[]; aim?: number; idle?: boolean }>();
   private foes: PSPokemon[];
   private dangers = new Map<PSPokemon, number>();
   /** `battle`: the bot's own picture of the game, the bot being side 0. */
@@ -77,7 +88,7 @@ export class StyleReader {
     const key = `${a.pos}${a.kind}${a.moveId}${a.target}${!!a.mega}${a.switchTo}`, known = this.parts.get(key);
     if (known) return known;
     const { battle } = this, [side, foeSide] = battle.sides, me: PSPokemon = side.active[a.pos], ally: PSPokemon = side.active[1 - a.pos];
-    const f = { ...NO_FEATURES }, out = { f, hits: [] as { foe: number; frac: number; ko: number }[], aim: undefined as number | undefined };
+    const f = { ...NO_FEATURES }, out = { f, hits: [] as { foe: number; frac: number; ko: number }[], aim: undefined as number | undefined, idle: false };
     this.parts.set(key, out);
     if (a.kind === 'switch') {
       const to = side.pokemon[a.switchTo! - 1];
@@ -106,7 +117,7 @@ export class StyleReader {
       if (worked && HAMPERING.has(id) && !(id === 'fakeout' && target && (isPsychic(battle, target) || target.hasAbility?.(['innerfocus', 'armortail', 'queenlymajesty', 'dazzling'])))) f.disrupt = id === 'fakeout' ? 1 : 0.5;
       if (worked && move.drain) f.heal = 0.6 * (1 - me.hp / me.maxhp) + 0.1;
       if (worked && SETUP.has(id) || worked && move.self?.boosts && Object.values(move.self.boosts).some((x: any) => x > 0)) f.setup = 0.5;
-      if (worked && id === 'perishsong') f.disrupt = 1;
+      if (worked && helpedByWeather(battle, move)) f.weather = 0.4;
     }
     const conditions = side.sideConditions;
     if (PROTECTS.has(id)) f.protect = me.volatiles.stall ? 0.3 : 0.4 + 0.6 * this.dangerOf(me);
@@ -115,8 +126,10 @@ export class StyleReader {
     else if (id === 'tailwind') f.speed = conditions.tailwind ? 0 : 1;
     else if (id === 'trickroom') f.speed = battle.field.pseudoWeather.trickroom ? 0 : 1;
     else if (SLOWING.has(id) && move.category === 'Status') f.speed = 0.5;
-    else if (SLEEP.has(id)) f.disrupt = target && !target.status && foeSide.pokemon.every((p: PSPokemon) => p.status !== 'slp') ? 1 : 0;
+    else if (SLEEP.has(id)) f.disrupt = target && !target.status && !target.volatiles.yawn && foeSide.pokemon.every((p: PSPokemon) => p.status !== 'slp') ? 1 : 0;
     else if (STATUS[id]) f.disrupt = target && target.side !== side && !target.status && target.runStatusImmunity?.(STATUS[id]) !== false ? 1 : 0;
+    else if (id === 'leechseed') f.disrupt = target && !target.volatiles.leechseed && !target.hasType('Grass') ? 1 : 0;
+    else if (id === 'perishsong') f.disrupt = this.foes.some(p => !p.volatiles.perishsong) ? 1 : 0;
     else if (DISRUPT.has(id)) f.disrupt = (target && (target.side === side || (id === 'taunt' && target.volatiles.taunt) || (id === 'encore' && (target.volatiles.encore || !target.lastMove)) || (id === 'disable' && !target.lastMove))) ? 0 : 1;
     else if (HEAL.has(id)) f.heal = 1.25 * (1 - me.hp / me.maxhp);
     else if (HEAL_ALL.has(id) && move.category === 'Status') f.heal = 1.25 * (1 - (alive(ally) ? ally.hp / ally.maxhp : 1));
@@ -125,6 +138,8 @@ export class StyleReader {
     else if (SCREENS.has(id)) f.protect = conditions[id] ? 0 : 0.7;
     else if (move.weather) f.weather = battle.field.weather === String(move.weather).toLowerCase() ? 0 : 1;
     else if (move.terrain) f.weather = battle.field.terrain === move.terrain ? 0 : 1;
+    // Liking a move is no reason to waste it: a second Trick Room would end the first.
+    out.idle = move.category === 'Status' && !PROTECTS.has(id) && (['speed', 'disrupt', 'heal', 'weather', 'redirect', 'setup', 'protect'] as const).every(k => !f[k]) && KNOWN.some(k => k.has(id));
     if (HEAL_ALL.has(id) && move.category !== 'Status' && a.target && a.target < 0) f.heal = 1.25 * (1 - (alive(ally) ? ally.hp / ally.maxhp : 1));
     return out;
   }
@@ -155,7 +170,7 @@ export class StyleReader {
       // Who hates backing off hates it whatever the danger is.
       s += w * (w < 0 && (k === 'switch' || k === 'protect') ? actions.filter(a => k === 'switch' ? a.kind === 'switch' : PROTECTS.has(a.moveId || '')).length : f[k as keyof Features]);
     }
-    if (style.moves) for (const a of actions) if (a.kind === 'move' && a.moveId) s += style.moves[a.moveId] || 0;
+    if (style.moves) for (const a of actions) if (a.kind === 'move' && a.moveId && !this.part(a).idle) s += style.moves[a.moveId] || 0;
     return s;
   }
 }

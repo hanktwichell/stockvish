@@ -24,6 +24,7 @@ interface Version {
   /** Another version's harness, where the matches used that. */ harness?: string;
   open?: Sheets; closed?: Sheets; env?: Record<string, string>;
   /** Files its program reads, beside those `include_str!` and `include_bytes!` name. */ files?: string[];
+  /** It had no program for Showdown: engines-src/tyranitar-early is one. */ early?: boolean;
   note?: string;
 }
 type Family = 'dragonite' | 'tyranitar' | 'salamence' | 'metagross';
@@ -43,6 +44,7 @@ const TRUST = { openEnv: { TYR_TRUST: '0.3/0.05/0.5/0.95' }, closedEnv: { TYR_TR
 const sal = (set?: string, files: string[] = []) => ({ env: { SAL_NET: '/salamence/nets/salamence.bin', ...(set ? { SAL_SET: set } : {}) }, files: ['salamence/nets/salamence.bin', ...files] });
 const LADDER = 'floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5';
 const mg = { env: { MG_NET: '/metagross/nets/metagross.bin' }, closedEnv: { MG_SET: 'belief=1:blind=0.3', MG_BOOK: '/engine/data/teams_md.json' }, files: ['metagross/nets/metagross.bin', 'engine/data/teams_md.json'] };
+const EARLY = 'Its matches were played inside our own simulator, where it saw the whole opposing team, stat points and picks included; here it goes by the likeliest guess, so it may be a little weaker. It plays only with open sheets';
 
 const VERSIONS: Version[] = [
   { id: 'dragonite-1.0', commit: '43c08dd', elo: 'd10', closed: { spec: 'eng:800:cts' }, open: { spec: 'eng:800:ots' }, files: ['engine/data/human_policy.json', 'engine/data/vnet_weights.json'] },
@@ -55,6 +57,8 @@ const VERSIONS: Version[] = [
   dragonite('1.7', '6a9105e', 'vnet_v16', 'human_policy_v16', RACE + REPLY, ['human_policy_v14', 'reply_v17']),
   dragonite('1.8', '47d7aeb', 'vnet_v16', 'human_policy_v16', RACE + REPLY, ['human_policy_v14', 'reply_v17']),
   dragonite('1.9', '1d1c9eb', 'vnet_v16', 'human_policy_v16', RACE + REPLY, ['human_policy_v14', 'reply_v17']),
+  { id: 'tyranitar-1.0', commit: '3b5b5abc', elo: 't10', early: true, open: { spec: 'eng:2000:ots:pv=2400' }, note: `${EARLY}, answers at once, and has no win chances to tell.` },
+  { id: 'tyranitar-1.1', commit: '28d4b24f', elo: 't11', early: true, open: { spec: 'eng:2000:ots:pv=2400:ad' }, note: `${EARLY}.` },
   other('tyranitar', '1.2', 'c44e8f9', 7500, { openEnv: { TYR_TRUST: '0.8/0.1/0.95' }, closedEnv: { TYR_TRUST: '0.8/0.1/0.95' } }),
   other('tyranitar', '1.3', 'f5af550', 7500, TRUST),
   other('tyranitar', '1.4', '2f1f262', 7500, TRUST),
@@ -110,6 +114,8 @@ function port(root: string, dirs: string[]): string[] {
     const at = (name: string) => { const p = path.relative(root, path.resolve(path.dirname(f), name)); data.add(p); return JSON.stringify(p); };
     s = s.replace(/static DEX_JSON: &str = include_str!\("([^"]+)"\);/, (_, n) => `#[allow(non_snake_case)]\nfn DEX_JSON() -> &'static str { webstd::fs::text(${at(n)}) }`).replace(/from_json\(DEX_JSON\)/g, 'from_json(DEX_JSON())');
     s = s.replace(/include_str!\("([^"]+)"\)/g, (_, n) => `webstd::fs::text(${at(n)})`).replace(/include_bytes!\("([^"]+)"\)/g, (_, n) => `webstd::fs::bytes(${at(n)})`);
+    // Metagross's matrix instructions, which it only uses where the processor has them (`tile::have`)
+    s = s.replace(/^use std::arch::asm;$/m, '#[cfg(target_arch = "x86_64")]\nuse std::arch::asm;\n#[cfg(not(target_arch = "x86_64"))]\nmacro_rules! asm { ($($t:tt)*) => { unreachable!() }; }');
     if (/\.mul_add\(/.test(s)) s = s.replace(/\.mul_add\(/g, '.madd(') + '\n#[allow(unused_imports)] use webstd::Madd as _;\n';
     writeFileSync(f, s);
   }
@@ -124,12 +130,20 @@ function step(s: string, what: string): string {
 }
 const LIST = (it: string, text: string) => `${it}.map(|(c, v)| format!("[\\"{}\\",{v:.4}]", ${text})).collect::<Vec<_>>().join(",")`;
 /** Adds a line `info values [[choice, win chance]...]`: what the search made of each choice it looked at. */
-const tell: Record<Family, (root: string) => void> = {
+const tell: Record<Family, (root: string, early?: boolean) => void> = {
   dragonite(root) {
     const f = ['serve.rs', 'bin/engine.rs'].map(x => path.join(root, 'engine/src', x)).find(x => existsSync(x) && read(x).includes('.lines()'))!;
     writeFileSync(f, swap(read(f), '    writeln!(out, "bestmove {}", b.choice_string(p.side, &pick)).ok();\n', x => `    writeln!(out, "info values [{}]", ${LIST('r.choices.iter().zip(&r.row_values).filter(|x| *x.1 >= 0.0)', 'b.choice_string(p.side, c)')}).ok();\n${x}`, f));
   },
-  tyranitar(root) {
+  tyranitar(root, early) {
+    if (early) {
+      const f = path.join(root, 'tyranitar/src/search.rs');
+      if (!existsSync(f)) return;   // 1.0 searches nothing
+      writeFileSync(f, swap(read(f), '        let mix = [0, 1].map(|s| { let top', x => `        webstd::keep((value, [0, 1].map(|s| x.js[s].iter().enumerate().map(|(i, j)| (*j, if s == 0 { (0..m).map(|k| x.val[i * m + k] * p[1][k]).sum::<f32>() } else { (0..n).map(|k| x.val[k * m + i] * p[0][k]).sum::<f32>() })).collect::<Vec<(Joint, f32)>>())));\n${x}`, f));
+      // what our stand-in for its match runner has to reach
+      for (const [g, from, to] of [['player.rs', 'chart: Chart, watch: Watch,', 'pub chart: Chart, pub watch: Watch,'], ['foresee.rs', 'pub cap: f32, last: Vec<Guess>', 'pub cap: f32, pub last: Vec<Guess>']]) { const at = path.join(root, 'tyranitar/src', g); writeFileSync(at, swap(read(at), from, to, at)); }
+      return;
+    }
     // the same as its race takes a choice to be worth: against what the other side is thought to do, over all worlds
     const f = path.join(root, 'tyranitar/src/search.rs'), g = path.join(root, 'tyranitar/ladder/src/main.rs');
     writeFileSync(f, swap(read(f), '    // what the other side is thought to do, over all worlds\n', x => `    webstd::keep(list.iter().enumerate().map(|(i, j)| (*j, t.iter().map(|s| { let x = &s.nodes[0]; let m = x.js[1].len(); x.p[1 - me].iter().enumerate().map(|(k, w)| w * if me == 0 { x.val[i * m + k] } else { 1.0 - x.val[k * m + i] }).sum::<f32>() }).sum::<f32>() / t.len() as f32)).collect::<Vec<(Joint, f32)>>());\n${x}`, f));
@@ -148,7 +162,14 @@ function program(v: Version): { wasm: Buffer; data: string[] } {
   rmSync(root, { recursive: true, force: true });
   mkdirSync(root, { recursive: true });
   sh('tar', ['x', '-C', root], { input: sh('git', ['-C', REPO, 'archive', v.commit, 'engine/src', 'engine/data', 'engine/Cargo.toml', 'engine/Cargo.lock', ...dirs.slice(1)]) });
-  tell[family](root);
+  tell[family](root, v.early);
+  if (v.early) {
+    const ladder = path.join(root, 'tyranitar/ladder/src'), early = path.join(SRC, 'tyranitar-early');
+    mkdirSync(ladder, { recursive: true });
+    copyFileSync(path.join(early, 'main.rs'), path.join(ladder, 'main.rs'));
+    copyFileSync(path.join(early, `brain-${v.id.split('-')[1]}.rs`), path.join(ladder, 'brain.rs'));
+    writeFileSync(path.join(ladder, 'convert.rs'), sh('git', ['-C', REPO, 'show', 'c44e8f9:tyranitar/ladder/src/convert.rs']) as unknown as Buffer);
+  }
   const crates = [...dirs, ...(family === 'tyranitar' ? ['tyranitar/ladder'] : [])];
   // main.rs beside its own modules; Dragonite's is in the library from v1.9 on
   const main = path.join(root, { dragonite: 'engine/src/bin/engine.rs', tyranitar: 'tyranitar/ladder/src/main.rs', salamence: 'salamence/src/main.rs', metagross: 'metagross/src/main.rs' }[family]);

@@ -1,5 +1,41 @@
 [
  {
+  "id": "dragonite-1.0",
+  "name": "Dragonite v1.0",
+  "family": "dragonite",
+  "version": "1.0",
+  "elo": 1697,
+  "margin": 48,
+  "bytes": 1371162,
+  "dir": "dragonite-1.0",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 800,
+  "previewMs": 2400,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "dragonite-1.1",
+  "name": "Dragonite v1.1",
+  "family": "dragonite",
+  "version": "1.1",
+  "elo": 1753,
+  "margin": 49,
+  "bytes": 1502015,
+  "dir": "dragonite-1.1",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 2400,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
   "id": "dragonite-1.2",
   "name": "Dragonite v1.2",
   "family": "dragonite",
@@ -134,6 +170,328 @@
   "margin": 23,
   "bytes": 2511663,
   "dir": "dragonite-1.9",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 8000,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "tyranitar-1.0",
+  "name": "Tyranitar v1.0",
+  "family": "tyranitar",
+  "version": "1.0",
+  "elo": 1607,
+  "margin": 19,
+  "bytes": 1264845,
+  "dir": "tyranitar-1.0",
+  "sheets": [
+   "open"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 2400,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games. Its matches were played inside our own simulator, where it saw the whole opposing team, stat points and picks included; here it goes by the likeliest guess, so it may be a little weaker. It plays only with open sheets, answers at once, and has no win chances to tell."
+ },
+ {
+  "id": "tyranitar-1.1",
+  "name": "Tyranitar v1.1",
+  "family": "tyranitar",
+  "version": "1.1",
+  "elo": 1816,
+  "margin": 15,
+  "bytes": 1401997,
+  "dir": "tyranitar-1.1",
+  "sheets": [
+   "open"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 2400,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games. Its matches were played inside our own simulator, where it saw the whole opposing team, stat points and picks included; here it goes by the likeliest guess, so it may be a little weaker. It plays only with open sheets."
+ },
+ {
+  "id": "tyranitar-1.2",
+  "name": "Tyranitar v1.2",
+  "family": "tyranitar",
+  "version": "1.2",
+  "elo": 1790,
+  "margin": 26,
+  "bytes": 1817055,
+  "dir": "tyranitar-1.2",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 7500,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "tyranitar-1.3",
+  "name": "Tyranitar v1.3",
+  "family": "tyranitar",
+  "version": "1.3",
+  "elo": 1763,
+  "margin": 19,
+  "bytes": 1944336,
+  "dir": "tyranitar-1.3",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 7500,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "tyranitar-1.4",
+  "name": "Tyranitar v1.4",
+  "family": "tyranitar",
+  "version": "1.4",
+  "elo": 1822,
+  "margin": 18,
+  "bytes": 1963241,
+  "dir": "tyranitar-1.4",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 7500,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "tyranitar-1.5",
+  "name": "Tyranitar v1.5",
+  "family": "tyranitar",
+  "version": "1.5",
+  "elo": 1837,
+  "margin": 22,
+  "bytes": 1987214,
+  "dir": "tyranitar-1.5",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 7500,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "tyranitar-1.6",
+  "name": "Tyranitar v1.6",
+  "family": "tyranitar",
+  "version": "1.6",
+  "elo": null,
+  "margin": null,
+  "bytes": 1975937,
+  "dir": "tyranitar-1.6",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 7500,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "tyranitar-1.7",
+  "name": "Tyranitar v1.7",
+  "family": "tyranitar",
+  "version": "1.7",
+  "elo": 1814,
+  "margin": 21,
+  "bytes": 1986828,
+  "dir": "tyranitar-1.7",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 7500,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "tyranitar-1.8",
+  "name": "Tyranitar v1.8",
+  "family": "tyranitar",
+  "version": "1.8",
+  "elo": 1833,
+  "margin": 19,
+  "bytes": 1986861,
+  "dir": "tyranitar-1.8",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 7500,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "tyranitar-1.9",
+  "name": "Tyranitar v1.9",
+  "family": "tyranitar",
+  "version": "1.9",
+  "elo": 1871,
+  "margin": 20,
+  "bytes": 2746073,
+  "dir": "tyranitar-1.9",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 7500,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "tyranitar-1.10",
+  "name": "Tyranitar v1.10",
+  "family": "tyranitar",
+  "version": "1.10",
+  "elo": 1890,
+  "margin": 23,
+  "bytes": 2767235,
+  "dir": "tyranitar-1.10",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 7500,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "tyranitar-1.11",
+  "name": "Tyranitar v1.11",
+  "family": "tyranitar",
+  "version": "1.11",
+  "elo": null,
+  "margin": null,
+  "bytes": 3940536,
+  "dir": "tyranitar-1.11",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 7500,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "salamence-1.0",
+  "name": "Salamence v1.0",
+  "family": "salamence",
+  "version": "1.0",
+  "elo": 1842,
+  "margin": 16,
+  "bytes": 2425652,
+  "dir": "salamence-1.0",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 8000,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "salamence-1.1",
+  "name": "Salamence v1.1",
+  "family": "salamence",
+  "version": "1.1",
+  "elo": 1845,
+  "margin": 21,
+  "bytes": 2452394,
+  "dir": "salamence-1.1",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 8000,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "salamence-1.2",
+  "name": "Salamence v1.2",
+  "family": "salamence",
+  "version": "1.2",
+  "elo": 1925,
+  "margin": 21,
+  "bytes": 2495746,
+  "dir": "salamence-1.2",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 8000,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "salamence-1.3",
+  "name": "Salamence v1.3",
+  "family": "salamence",
+  "version": "1.3",
+  "elo": 1954,
+  "margin": 72,
+  "bytes": 3419952,
+  "dir": "salamence-1.3",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 8000,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "salamence-1.4",
+  "name": "Salamence v1.4",
+  "family": "salamence",
+  "version": "1.4",
+  "elo": 1965,
+  "margin": 25,
+  "bytes": 3498292,
+  "dir": "salamence-1.4",
+  "sheets": [
+   "open",
+   "closed"
+  ],
+  "preview": true,
+  "ms": 2000,
+  "previewMs": 8000,
+  "note": "Its own code, networks and ladder settings, on one thread in your browser, where it looks at fewer positions a second than on the ladder; it remembers nothing of earlier games."
+ },
+ {
+  "id": "metagross-0.2",
+  "name": "Metagross v0.2",
+  "family": "metagross",
+  "version": "0.2",
+  "elo": 1834,
+  "margin": 38,
+  "bytes": 2557313,
+  "dir": "metagross-0.2",
   "sheets": [
    "open",
    "closed"

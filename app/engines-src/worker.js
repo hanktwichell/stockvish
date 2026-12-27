@@ -85,7 +85,7 @@
     const g = gameOf(d, req);
     ms = Math.max(20, Math.round(d.ms || 1000)); said = []; trouble = ''; dice = (d.seed || 1) >>> 0;
     const player = players[mode] ||= self.PlayHarness.fromSpec(B.sheets[mode].spec), before = player.stats.fallbacks;
-    const choice = await player.choose(req, g.ctx);
+    const choice = await player.choose(req, g.ctx).catch(e => { throw new Error(trouble || player.stats.lastError || e.message); });
     // where its engine had no answer the harness's simple player gives one, as on the ladder; the page is told
     const fell = player.stats.fallbacks > before, find = re => { for (const l of said) { const m = re.exec(l); if (m) return m[1]; } };
     if (fell && !find(/^bestmove (.*)/)) throw new Error(trouble || player.stats.lastError || 'the engine had no answer');

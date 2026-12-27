@@ -27,7 +27,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), at =
 const arg = (name: string, or: string) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? or : process.argv[i + 1]; };
 const F = 'gen9championsvgc2026regmd', FILE = arg('games', at('scratch/brain/ratings.jsonl')), OUT = at('src/data/play/ratings.json');
 /** Raise it when think.ts or style.ts changes how well bots play: older games no longer count. */
-const BRAIN = 1;
+const BRAIN = 2;
 const PER_ELO = Math.LN10 / 400;
 
 interface Row { a: string; b: string; pa: string; pb: string; /** a's result: 1, 0.5 or 0. */ r: number; turns: number }

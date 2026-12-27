@@ -1,0 +1,33 @@
+{
+ "id": "salamence-1.1",
+ "name": "Salamence v1.1",
+ "commit": "5888693",
+ "bytes": 2452394,
+ "wasm": "engine.wasm.gz",
+ "scripts": [
+  "../shared/harness-8ad9381c18.js.gz"
+ ],
+ "files": {
+  "engine/data/dex.json": "../shared/dex-2c38e639fc.json.gz",
+  "engine/data/synth_sets.json": "../shared/synth_sets-6b99d51a0d.json.gz",
+  "engine/data/teams_md.json": "../shared/teams_md-0e706593a1.json.gz",
+  "engine/data/usage.json": "../shared/usage-08abf3ab33.json.gz",
+  "salamence/nets/salamence.bin": "../shared/salamence-718ef566b2.bin.gz",
+  "play/dex.json": "../shared/showdown-be113efd67.json.gz"
+ },
+ "pageOnly": [
+  "play/dex.json",
+  "engine/data/teams_md.json"
+ ],
+ "env": {
+  "SAL_NET": "/salamence/nets/salamence.bin"
+ },
+ "sheets": {
+  "open": {
+   "spec": "eng:2000:ots:pv=8000:ad"
+  },
+  "closed": {
+   "spec": "eng:2000:cts:pv=8000:ad:tp"
+  }
+ }
+}

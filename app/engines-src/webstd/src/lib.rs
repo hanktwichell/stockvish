@@ -129,3 +129,14 @@ impl Madd for f64 { #[inline(always)] fn madd(self, a: f64, b: f64) -> f64 { sel
 pub fn keep<T: 'static>(x: T) { unsafe { KEPT = Some(Box::new(x)); } }
 pub fn kept<T: 'static>() -> Option<T> { unsafe { KEPT.take() }.and_then(|x| x.downcast().ok()).map(|x| *x) }
 static mut KEPT: Option<Box<dyn std::any::Any>> = None;
+
+/// The standard allocator without its `realloc`, which in this toolchain (dlmalloc 0.2.13) loses count of a block's size: Tyranitar 1.6 to 1.10 fell over
+/// it as they read their networks. A new block and a copy instead.
+struct Steady;
+unsafe impl std::alloc::GlobalAlloc for Steady {
+    unsafe fn alloc(&self, l: std::alloc::Layout) -> *mut u8 { std::alloc::System.alloc(l) }
+    unsafe fn alloc_zeroed(&self, l: std::alloc::Layout) -> *mut u8 { std::alloc::System.alloc_zeroed(l) }
+    unsafe fn dealloc(&self, p: *mut u8, l: std::alloc::Layout) { std::alloc::System.dealloc(p, l) }
+}
+#[global_allocator]
+static STEADY: Steady = Steady;

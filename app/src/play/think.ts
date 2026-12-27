@@ -19,7 +19,7 @@ import { evaluate, bestHit, monValue } from '../engine/eval.ts';
 import { evalPairs } from '../engine/sim.ts';
 import { solveZeroSum } from '../engine/nash.ts';
 import type { Board, StatusID } from '../engine/types.ts';
-import { choicesOf } from './game.ts';
+import { choicesOf, refusal } from './game.ts';
 import { StyleReader, arrivalBonus, alive, danger, kindBonus, kindsOf } from './style.ts';
 import type { Bot, BotDecision, BotStyle, EngineReply } from './types.ts';
 
@@ -69,7 +69,7 @@ function boardOf(s: Situation, factory: SetFactory): Board {
     return {
       ...seen.find(m => samePokemon(m.species, p.set.species)), species: p.set.species, set: { ...p.set, item: p.item || p.set.item }, brought: true, slot: active ? i as 0 | 1 : null,
       hp: p.hp / p.maxhp * 100, fainted: p.fainted, status: (p.fainted ? '' : p.status) as StatusID, itemConsumed: lost, mega: !!p.species.isMega,
-      boosts: active ? { ...p.boosts } : {}, notFirstTurn: active && (p.activeMoveActions > 0 || p.activeTurns > 1), lockedMove: p.volatiles.choicelock?.move, protectedLastTurn: !!p.volatiles.stall,
+      boosts: active ? { ...p.boosts } : {}, notFirstTurn: active && (p.activeMoveActions > 0 || p.activeTurns > 1), lastMove: active ? p.lastMove?.id : undefined, lockedMove: p.volatiles.choicelock?.move, protectedLastTurn: !!p.volatiles.stall,
     };
   });
   return { ...board, log: undefined };
@@ -87,8 +87,8 @@ export function beliefs(s: Situation, factory: SetFactory, count = 1): PSBattle[
     });
     const b = createBattle(w);
     for (const i of felled) { const side = b.sides[i], p = side.pokemon[0]; p.hp = 0; p.fainted = true; p.status = 'fnt'; side.pokemonLeft--; side.totalFainted++; }
-    // For who dislikes doing the same again.
-    s.battle.sides[s.side].active.forEach((p: PSPokemon, i: number) => { if (p && b.sides[0].active[i] && p.lastMove) b.sides[0].active[i].lastMove = p.lastMove; });
+    // What each did last: Encore needs it, and so does who dislikes doing the same again.
+    w.sides.forEach((side, k) => side.mons.slice(0, 2).forEach((m, i) => { const p = b.sides[k].active[i]; if (p && !p.lastMove && m.board.lastMove) p.lastMove = b.dex.moves.get(m.board.lastMove); }));
     return b;
   });
 }
@@ -249,7 +249,15 @@ function switchPlays(belief: PSBattle, legal: string[], style: BotStyle): Valued
 function legalPlays(s: Situation): { kind: 'move' | 'switch'; joint: JointAction[]; choices: string[] } {
   const { battle, side } = s;
   if (battle.sides[side].activeRequest.forceSwitch) return { kind: 'switch', joint: [], choices: choicesOf(battle, side).legal };
-  const joint = jointActions(battle, side);
+  let joint = jointActions(battle, side);
+  // It leaves out odd corners (Encore on a Helping Hand with nobody left to help): then everything the page would offer.
+  if (joint.length < 2 && refusal(battle, side, joint[0]?.choice || '')) {
+    const { options, legal } = choicesOf(battle, side);
+    joint = legal.filter(c => !refusal(battle, side, c)).map(choice => ({ choice, actions: choice.split(', ').map((part, pos) => {
+      const o = options[pos].find(x => x.choice === part)!;
+      return { kind: o.kind, pos, moveIndex: Number(/^move (\d)/.exec(part)?.[1]) || undefined, moveId: o.move, target: o.target, mega: o.mega, tera: o.tera, switchTo: o.switchTo };
+    }) }));
+  }
   return { kind: 'move', joint, choices: joint.map(j => j.choice) };
 }
 
