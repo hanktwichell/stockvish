@@ -491,3 +491,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - 1,620 sets, 1,165 players. After a win the whole plan is kept 38.3% [32.3, 43.9] of the time; v1.4 expects 25.2%. Worth +0.99 [0.54, 1.45] points a preview by E and +0.60 / +0.43 [0.03, 0.81] by G; +1.0 was needed from all three. The last upper end is under 1.0, so a fail by the rule.
 - Checked: the arithmetic from the totals. The counting itself can't be redone here, because the replays stay out of the repo.
 - Decision: no new sets by engines. The builder's small idea (a share of 0.28 for "the same plan after a win", best of three only, about 0.3 points a game) goes on the list for the last build if its forecast gain holds on sets played after Dec 27 04:59 UTC with the share fixed now, if single games stay unchanged, and marked "not shown in games". One look, about Jan 3.
+
+## 2026-12-27 09:43: how the helpers' networks are averaged, changed before any number
+
+- Builder: a reader found that the carried-over step (momentum 0.9, the published value) can overshoot in runs as short as ours. Proposal: train once more with a momentum that fades to zero; use fading as the one repair and as the default for the big run.
+- Checked with my own small model (quadratic directions, the formula of apart.py): overshoot in the worst direction +64% at 6 exchanges and +32% at 32, against +12% and +4% with fading. But the share of the one-place gain kept is 85% fixed against 83% fading at 6 exchanges, 98% against 86% at 32. A toy without noise: it decides nothing, but gives no reason to prefer fading unseen.
+- Decision: the extra training with fading runs (about 45 minutes on the same games). It is the one repair if the fixed one doesn't work. For the big run the better held-out loss decides if the difference is clear; otherwise the fixed one. Quick games can only veto. The big run logs the held-out loss after every exchange and stops training if it gets worse three times running.
+- The switches' trial ran without faults; the first run started 09:41, end about 17:45, one look.
+- About ten faults in the big run's restart code are being repaired; I read that diff before it runs on eight machines.
