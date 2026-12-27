@@ -552,3 +552,7 @@ that they don't measure against themselves. Until then v1.6 and on come from the
 
 **v1.6, first trial: the narrow network taught by the wide one** (planned 09:00 UTC; it starts once v1.5's final match is over). The wide one judges better but is twice as slow, and at a second a move the two cancel out. So `d64`:
 `c64` trained on, same records, 12,000 steps, with 0.7 of each target (win chance and choices) from `c128` instead of the record (`train.py --teach`). Test: 4,000 games against `c64`, 48 steps, given leads.
+
+**v1.6, second trial: the preview network trained on who won ladder games** (planned 09:05 UTC, with Dragonite's leave and by their recipe, `engine/tools/look/` on `claude/cool-planck-6y2thk` at `1ac7e1736`). 16,653 games of all our bots,
+the opponents' sets and back pairs from what they usually bring, never from the game itself. Judged on the last four days, each by networks that saw only the days before: how much of who won between games of the same two teams is
+explained. From `c128`, and from `c64` and r8 on the same games to compare.
