@@ -1,7 +1,89 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-27T06:05:00.512Z",
+ "updated": "2026-12-27T06:06:25.893Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734977657",
+   "date": "2026-12-27T06:03:50.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "salamence-1.2",
+   "arm": "bo3-1",
+   "bot": "StockvishSalamence",
+   "team": "Mega Tyranitar Sand",
+   "rating": 1463,
+   "ratingAfter": 1486,
+   "oppRating": 1516,
+   "opp": "a9c531a082",
+   "oppBot": true,
+   "oppTeam": [
+    "Pelipper",
+    "Archaludon",
+    "Golisopod",
+    "Basculegion-F",
+    "Charizard",
+    "Garchomp"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 14,
+     "ourBrought": [
+      "Tyranitar",
+      "Excadrill",
+      "Salamence",
+      "Gholdengo"
+     ],
+     "oppBrought": [
+      "Golisopod",
+      "Basculegion-F",
+      "Archaludon",
+      "Garchomp"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734977658"
+    },
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Tyranitar",
+      "Excadrill",
+      "Salamence",
+      "Gholdengo"
+     ],
+     "oppBrought": [
+      "Golisopod",
+      "Basculegion-F",
+      "Archaludon",
+      "Garchomp"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734977847"
+    },
+    {
+     "result": "win",
+     "turns": 8,
+     "ourBrought": [
+      "Tyranitar",
+      "Excadrill",
+      "Salamence",
+      "Gholdengo"
+     ],
+     "oppBrought": [
+      "Golisopod",
+      "Basculegion-F",
+      "Garchomp",
+      "Archaludon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734977946"
+    }
+   ],
+   "archetype": "Mega Charizard Y / Mega Golisopod / Archaludon / Garchomp"
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734977333",
    "date": "2026-12-27T06:02:37.000Z",
