@@ -649,3 +649,55 @@ A match of 1,800 games sees 3 points four times in five. For ideas worth 1 point
 - The first 1,500 positions of seed 23 again, eight games each by the same two searches at 100 steps, but drawing from the mix (`floor=0`). r8's typical error there, against its error on the same positions in the likeliest-move games.
 - If r8's squared error is lower by a third or more with drawn moves (95% interval of the difference clear of zero), the cure is cheap and new: teach the judge from searched games in which both sides play the likeliest move. If not, the error comes from somewhere else (too small a network, too few games) and the cure is more of the same, which the Salamence project already does.
 - I expect a drop, but less than a third.
+
+### Corrections and what the manager asked for (written 00:02 UTC)
+**Correction 1.** "It misses about half of what decides a game once the leads are on the field" was too strong. Free of dice, r8 explains **64%** of the variance between openings (true spread 24.3 points, r8's 18.2, slope 1.07) and misses **36%**. Over all positions it explains 84%.
+
+**Correction 2.** "That took its error there from 8.5 to 6.8 points" (lever 2, quick games) rests on a guess of mine for the noise of the dice, not on a measurement. Only the held-out loss is measured.
+
+**The main doubt, for whoever reads 14.8 as room to grow.** It is a distance from perfect knowledge, not a gain in reach. r8 itself was already taught by games between searching players. Everything known to help takes a similar small slice:
+
+| What | Off the held-out loss | On whose positions |
+|---|---|---|
+| Salamence's 300,000 new games (`a64`) | 0.0045 to 0.005 | theirs |
+| the same games, twice the width and three deep (`a128`) | 0.007 to 0.010 | theirs |
+| `J0.5` | 0.0054 ± 0.0016 | ours |
+| r8 with n122 | 0.0081 ± 0.0021 | ours |
+| r8, n122 and `J0` | 0.0093 ± 0.0021 | ours |
+
+The two sets of positions differ, so the comparison is rough.
+
+**The running one-second check:** "a candidate" there is a point estimate, so it earns a repeat on new positions, not a match. And four seconds is a ceiling, since nothing makes the engine four times faster. While it ran, between 23:51 and 00:01, I compiled and tried the tools below at the lowest priority for about four minutes; positions searched in those minutes lost at most a few per cent of their time.
+
+### Scoring Salamence's new networks: what I expect and what it would mean (written 00:02 UTC, before any number)
+Salamence put `a64`, `b64` and `a128` on its branch **for measuring only** (its session wants to be asked before any goes into another engine). One question: does more searched self-play, or a wider network, move the 14.8? It is no lever and reopens no rule of lever 3.
+- **How.** The same 3,000 positions of seed 23, against the same 24,000 games, paired with r8, by turn 1 / turns 2 to 4 / later (`lab/values.py`).
+- **Expected**, from the losses above at about 2% of squared error for each 0.001: `a64` -9%, `b64` -12%, `a128` -16%.
+- **If `b64` and `a128` stay within about 20% of r8's squared error**, more games and more width don't reach most of the error, and "teach a judge on strong games" needs a new reason before it costs machine time.
+- **If one of them takes off 25% or more**, judging is open again, and the way there is Salamence's: more games, wider network. One chance in ten, I'd say. Between the two: not decided.
+- **Teams.** None of the 100 development sixes the positions come from is in any team file on Salamence's branch that I could read (ladder, tournament, built, generated, Tyranitar's 1,921, our 22). I can't see the list of 1,621 ladder opponents that made up a quarter of round 10's teams, nor r8's own pool as it was; I'll ask.
+
+**How much of the error is only our truth.** The truth was played at 100 steps, about a thirteenth of a second's thinking. So the first 900 positions get four more games each at 400 steps, two by each engine. What counts is the error that *both* truths see. I expect 80 to 90% of r8's squared error to be confirmed. If it is under 60%, the 14.8 is mostly about how weak searches play, and I withdraw it as a guide.
+
+The search's own error (100 steps, one second; check A above) is reported against the same truths, paired with r8's.
+
+### The preview check, second version of its rule (written 00:02 UTC; replaces B above; it waits for the manager)
+B asked only what perfect knowledge would be worth. Now it first asks about something we could play tomorrow. New program `lab/src/bin/leads.rs`, reading by `lab/leads.py`.
+- **Four ways to choose our plan** (four Pokémon, two leads), each in 6.8 s on one core all told, with Salamence v1.4's settings for the preview, everything seen:
+  - 0: today's, r8.
+  - 1: **the candidate.** r8, n122 and `J0` averaged look at all 8,100 starts instead of r8 alone, which costs about a second of the 6.8. The rest of the time goes to r8's searches as today, and their corrections are added to the average. Battles stay with r8. `J0` is in it because this very average had the smallest error on openings in the finished check (-21%), not for its score in games.
+  - 2: what Salamence v1.5 will do: the whole preview by `a128` (their `pvnet`, +1.5 ± 1.5 in their simulator at 48 steps).
+  - 3: way 2 with `a128`, n122 and `J0` averaged.
+- **Games.** 400 random pairings of the development teams, seed 25, never used before. The other side prepares as way 0 does. Every plan some way likes best is played 24 times to the end against the same draws from the other side's mix, 12 by Salamence's search on both sides and 12 by Metagross's, at 100 steps. Where two ways choose the same plan, their difference is 0. No plan is chosen by the games that score it.
+- **Rule for what we could ship: way 1 against way 0 over all 400 pairings.**
+  - **Candidate** if it gains 1.0 point or more, with the 95% interval clear of zero and more than nothing in each engine's games.
+  - **Dropped** if the upper end is under 1.0.
+  - Between: not shown, and it goes behind other ideas.
+  - A candidate still has to pass a match in Showdown, whose rule goes to the manager first.
+- **If v1.5 brings its own network for the preview:** way 3 against way 2 says what our average would add to that. If the point estimate is zero or less, a passing way 1 isn't pursued on its own, because v1.5 would already have it.
+- **Check of the tool:** way 2 against way 0 should come out near Salamence's +1.5 ± 1.5.
+- **Kept apart, not something we can ship: perfect knowledge.** In every fourth pairing (100) twelve plans are played: the ways' own, then those r8, the average and `a128` like best. From what the two engines' games have in common comes the plans' true spread, and with it what the best plan would gain on today's. As before: teaching a judge for openings is worth a closer look if that is 5 points or more with the lower end above 3, or if picking by one engine's games gains 2 or more in the other's, clear of zero. It is closed if the upper end is under 3.
+- **What it can't show:** all sheets are open and the games are quick, so this is a lead and not a decision. The interval of way 1 against way 0 should be about ±1.0 point.
+- **I expect** way 1 to gain 0.5 to 1 point and most likely end as "not shown"; one in four to pass. Way 2: +1. Perfect knowledge: 5 to 7.
+
+**Order after the one-second check:** A with the new networks (25 minutes), the 900 positions at 400 steps (50), this check (about 3½ hours) once the manager has the rule, then C.

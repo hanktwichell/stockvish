@@ -141,11 +141,17 @@ index 2bef91bde..af0c0d075 100644
          s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
          s
 diff --git a/salamence/src/preview.rs b/salamence/src/preview.rs
-index 6b8a5dc95..88d036558 100644
+index 6b8a5dc95..34466f97a 100644
 --- a/salamence/src/preview.rs
 +++ b/salamence/src/preview.rs
-@@ -46,7 +46,9 @@ pub fn learn(a: &[Vec<TeamChoice>; 2], cells: &[(usize, usize, f64, f64)], kern:
+@@ -44,9 +44,15 @@ pub fn learn(a: &[Vec<TeamChoice>; 2], cells: &[(usize, usize, f64, f64)], kern:
+     out
+ }
  
++thread_local! {
++    /// Lever test: the win chances of side 0 for every start, from other judges, in place of the network's own; what the searches add to the network's own look is added to these. Used once.
++    pub static BOARD: std::cell::Cell<Option<Vec<f32>>> = const { std::cell::Cell::new(None) };
++}
  /// Solves the preview for `me` over weighted worlds. `subset`: only this many random options a side (self-play).
  /// `past`: what earlier games say of them and of our plans against them.
 -pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>) -> Picked {
@@ -155,7 +161,7 @@ index 6b8a5dc95..88d036558 100644
      let t0 = Instant::now();
      let mut r = Xoshiro::new(seed);
      let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
-@@ -57,7 +59,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
+@@ -57,10 +63,10 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
      let k = n[1];
      // the net's value of every start; one chance sample per world (only entry effects are random here)
      let s0 = r.next_u64();
@@ -163,8 +169,12 @@ index 6b8a5dc95..88d036558 100644
 +    for (w, b) in worlds { for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); let row: Vec<&Battle> = row.iter().collect(); let v = match worth.as_mut() { Some((n, s)) => { if s.full() { **s = Store::new() } n.values(&row, s) } None => net.values(&row, st) }; for (j, v) in v.into_iter().enumerate() { g.m[i * k + j] += w / tot * v } } if st.full() { *st = Store::new() } if t0.elapsed() > time { break; } }
      // `m`: win chance of side 0 as known so far. `g` is the game played on it: an opponent met before partly does what it
      // did then (a shift of each of our options' values), and our options carry their earlier results.
-     let raw = g.m.clone(); let mut m = raw.clone();
-@@ -98,7 +100,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
+-    let raw = g.m.clone(); let mut m = raw.clone();
++    let raw = g.m.clone(); let board = BOARD.take().unwrap_or_else(|| raw.clone()); assert_eq!(board.len(), raw.len()); g.m = board.clone(); let mut m = board.clone();
+     let trust = past.map_or(0.0, |x| x.trust()); let bonus = past.map_or(vec![], |x| x.ours(&a[me]));
+     let sign = if me == 0 { 1.0 } else { -1.0 };
+     // what a strong player would do without being exact, from the game as it stands
+@@ -98,12 +104,12 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
              let w = &worlds[draw_w(worlds, &mut r)];
              let t = start(&w.1, [a[0][i], a[1][j]], r.next_u64());
              if t.ended { break; }
@@ -173,6 +183,12 @@ index 6b8a5dc95..88d036558 100644
              sum[bq] += f.value; done[bq] += 1; refined += 1;
              // a searched value replaces the network's; one search of one world counts as much as the network's guess
              if !p.learn { m[bq] = (sum[bq] + raw[bq]) / (done[bq] as f32 + 1.0) }
+             if refined % 4 == 0 {
+-                if p.learn { let c: Vec<_> = (0..done.len()).filter(|&q| done[q] > 0).map(|q| (q / k, q % k, done[q] as f64, (sum[q] / done[q] as f32 - raw[q]) as f64)).collect(); m = learn(&a, &c, &KERN).iter().zip(&raw).map(|(d, r)| (r + d).clamp(0.0, 1.0)).collect() }
++                if p.learn { let c: Vec<_> = (0..done.len()).filter(|&q| done[q] > 0).map(|q| (q / k, q % k, done[q] as f64, (sum[q] / done[q] as f32 - raw[q]) as f64)).collect(); m = learn(&a, &c, &KERN).iter().zip(&board).map(|(d, r)| (r + d).clamp(0.0, 1.0)).collect() }
+                 for s in 0..2 { for q in g.reg[s].iter_mut() { *q *= 0.5 } } v = play(&mut g, &m, 200);
+             }
+         }
 diff --git a/salamence/src/search.rs b/salamence/src/search.rs
 index 3122dc1bc..6f26ed218 100644
 --- a/salamence/src/search.rs
