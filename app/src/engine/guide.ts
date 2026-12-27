@@ -4,7 +4,8 @@
  */
 import { toID, type PokemonSet, type PSBattle, type PSPokemon } from '../ps.ts';
 import { importTeam, type SetFactory } from '../data/sets.ts';
-import { loadCurated, regulationOf } from '../data/curated.ts';
+import { loadCurated } from '../data/curated.ts';
+import { regulationOf } from '../data/formats.ts';
 import { teamGuide, type GuideMatchup, type TeamGuide } from '../data/guide/guide.mjs';
 import meta from '../data/guide/meta.json' with { type: 'json' };
 import { estimateDamage, isSpread } from './calc.ts';

@@ -68,3 +68,11 @@ export function isRestricted(dex: any, species: string): boolean {
   const sp = dex.species.get(species);
   return !!sp.exists && (sp.tags || []).includes('Restricted Legendary');
 }
+
+/** "gen9championsvgc2026regmd" → "M-D"; "gen9vgc2025regi" → "I". */
+export function regulationOf(formatId: string): string {
+  const m = /reg([a-z]+?)(bo3)?$/.exec(formatId);
+  if (!m) return '';
+  const r = m[1].toUpperCase();
+  return r.length === 2 && r[0] === 'M' ? `M-${r[1]}` : r;
+}
