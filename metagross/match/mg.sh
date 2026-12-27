@@ -16,6 +16,7 @@ spec() {  # name -> engine folder, harness spec, extra environment
   mg)  echo "$E|eng:${MG_MS:-$MS}:${MG_SHEETS:-$SHEETS}:pv=${MG_PV:-$PV}:ad:${MG_SPEC:-}tp=$TP:path=${MG_BIN:-$H/../target/release/metagross-engine}";;
   mg2) echo "$E|eng:$MS:${MG2_SHEETS:-$SHEETS}:pv=$PV:ad:${MG2_SPEC:-}tp=$TP:path=${MG2_BIN:?}";;
   s11) echo "$W/s11/engine|eng:$MS:$SHEETS:pv=$PV:ad:$([ "$SHEETS" = cts ] && echo "tp=$TP:")path=$W/s11/salamence/target/release/salamence-engine";;
+  s12|s13) echo "$W/$1/engine|eng:$MS:$SHEETS:pv=$PV:ad:mem=MEM:mw=$([ "$SHEETS" = ots ] && echo 0.9/4/0.35 || echo 0.9/4):own:op:$([ "$SHEETS" = cts ] && echo "bk:tp=$TP:")path=$W/$1/salamence/target/release/salamence-engine";;
   d18) N=$W/d18/engine/data/candidates; local mw=0.9/4; [ "$SHEETS" = ots ] && mw=0.9/4/0.35
        echo "$W/d18/engine|eng:$MS:$SHEETS:pv=$PV:rc=6:rh=$N/human_policy_v14.json:mr=4/0.5/1:mw=$mw:w=$N/vnet_v16.json:h=$N/human_policy_v16.json:ad:mem=MEM:pick=max:style=greedy:te=5:path=$W/d18/engine/target/release/engine:op:hb:$([ "$SHEETS" = cts ] && echo "tp=$TP:")own:rp=$N/reply_v17.json:ag=1";;
   t18) local mw=0.9/4; [ "$SHEETS" = ots ] && mw=0.9/4/0.35
@@ -23,6 +24,8 @@ spec() {  # name -> engine folder, harness spec, extra environment
   *) echo "unknown player $1" >&2; exit 2;;
   esac
 }
+# Salamence v1.2 (s12=975289046) and v1.3 (s13=c281c1019), with a memory of their own: the settings of salamence/docs/HANDOFF.md
+case " $2 $3 " in *" s12 "*) export SAL_SET=floor=1:pfloor=1:learn=1;; *" s13 "*) export SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5;; esac
 a=$(spec "$2") || exit 2; b=$(spec "$3") || exit 2
 export SHOWDOWN_DIR=$W/sd/pokemon-showdown A=${a%%|*} A_SPEC=${a#*|} B=${b%%|*} B_SPEC=${b#*|} A_KEY=$2 B_KEY=$3 TEAMS=${TEAMS:-$H/../teams/dev.txt} PAIRS=$4 OUT=$5 SEED=${SEED:-dev} BLOCK=${BLOCK:-100000}
 # what Tyranitar expects of a player it doesn't know: its closed-ladder and its best-of-three-ladder settings (versus/results/salamence6 and salamence4)
