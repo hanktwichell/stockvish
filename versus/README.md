@@ -67,6 +67,14 @@ Running since December 26, 2026: Metagross v0.2 (`7c52c5f2`) against the newest 
 Metagross is a fourth engine written from scratch. It is a candidate: it never took its final test, and its development stopped on December 26. It keeps no memory of its opponents, while the
 other three remember it, for a set with open sheets and for the whole match with closed ones. It always plays the move it thinks likeliest to be best. With closed sheets it guesses hidden sets from a book of real
 teams, here the one all engines get, without our 15 teams. Its own tests were against Dragonite v1.8, Tyranitar v1.8 and Salamence v1.1.
+- **Metagross v0.2 beat Tyranitar v1.10 1,099-926 (54.3% ± 2.1) with open sheets**, 378-297 in sets (56.0% ± 3.3). See `results/metagross3/RESULTS.md`.
+- **Metagross v0.2 beat Dragonite v1.9 1,130-895 (55.8% ± 2.4) with open sheets**, 388-287 in sets (57.5% ± 3.9). See `results/metagross1/RESULTS.md`.
+- **Salamence v1.4 beat Metagross v0.2 1,069-956 (52.8% ± 2.3) with open sheets**, 375-300 in sets (55.6% ± 3.5). The lead is small and may not hold for other teams. See `results/metagross2/RESULTS.md`.
+- **Salamence v1.4 beat Metagross v0.2 1,521-729 (67.6% ± 2.4) with closed sheets.** See `results/metagross5/RESULTS.md`.
+- **Tyranitar v1.10 beat Metagross v0.2 1,282-968 (57.0% ± 2.2) with closed sheets**, the other way round from open sheets. See `results/metagross6/RESULTS.md`.
+- **Dragonite v1.9 beat Metagross v0.2 1,329-921 (59.1% ± 2.6) with closed sheets**, the other way round from open sheets. See `results/metagross4/RESULTS.md`.
+
+With closed sheets Metagross v0.2 did 11 to 15 points worse against each of the three than with open ones. Why wasn't tested: hidden sets, its opponents' longer memories and other settings all change at once.
 
 ## Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10
 
