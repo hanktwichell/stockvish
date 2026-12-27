@@ -1,5 +1,6 @@
 //! `many STEPS TEAMS OUT PAIRS THREADS SEED BASE OLDER LADDER`: all switches in one run. Salamence's search against itself, open sheets, random fours, the same for both games of a pair (seats swapped). Each side has each switch of NAMES on with
-//! chance 0.3, drawn on its own and kept for the pair; the five settings with two directions have one of three levels (each direction 0.2). The base is BASE (b64) with the plain search v1.2 and v1.3 share, WITHOUT v1.3's model of ladder players; OLDER (a64) is the control that must lose. `many.py` reads what every switch is worth from one regression. `ONLY=mask`: only these switches are drawn, each with chance 0.5 (the second run). `ON=mask`: side A has exactly these switches and side B none (for a match of a bundle); `MS=n` instead of STEPS: a clock.
+//! chance 0.3, drawn on its own and kept for the pair; the five settings with two directions have one of three levels (each direction 0.2). The base is BASE (b64) with the plain search v1.2 and v1.3 share, WITHOUT v1.3's model of ladder players; OLDER (a64) is the control that must lose. `many.py` reads what every switch is worth from one regression. `ONLY=mask`: only these switches are drawn, each with chance 0.5 (the second run). `ON=mask`: side A has exactly these switches and side B none (for a match of a bundle); `MS=n` instead of STEPS: a clock; a choice that takes over 1.15 times as long is told on the error output.
+//! `ARMS=a:b,c:d`: pair 0 is played by side A with exactly the switches a against side B with b, pair 1 by c against d, pair 2 by a against b and so on.
 //! A line: pair, switches of A and of B (hexadecimal), A's points of 2, turns, then for A and B the choices made and the seconds they took. Resumable by pair.
 use lab::*;
 use salamence::{net::{Net, Store}, player::net, search::{Params, Search}};
@@ -17,7 +18,7 @@ struct Side<'a> { n: &'a Nets, st: [Store; 3], on: u32, steps: usize, ms: u64, r
 impl Side<'_> {
     fn choose(&mut self, b: &Battle, me: usize) -> Choice {
         let l = b.legal_choices(me, false); if l.len() == 1 { return l[0] }
-        let t0 = Instant::now(); let c = self.think(b, me, &l); self.made += 1; self.secs += t0.elapsed().as_secs_f64(); c
+        let t0 = Instant::now(); let c = self.think(b, me, &l); self.made += 1; let t = t0.elapsed().as_secs_f64(); self.secs += t; if self.ms > 0 && t > 0.00115 * self.ms as f64 { eprintln!("slow {:08x} {t:.3}", self.on) } c
     }
     fn think(&mut self, b: &Battle, me: usize, legal: &[Choice]) -> Choice {
         let on = |i: usize| self.on >> i & 1 == 1; let two = |lo: usize, hi: usize, a: f32, z: f32| (if on(lo) { a } else { 1.0 }) * if on(hi) { z } else { 1.0 };
@@ -63,16 +64,17 @@ fn main() {
     let a: Vec<String> = std::env::args().collect(); if a.len() < 10 { for (i, n) in NAMES.iter().enumerate() { println!("{i}\t{n}") } return }
     let (steps, pairs, threads, seed): (usize, usize, usize, u64) = (a[1].parse().unwrap(), a[4].parse().unwrap(), a[5].parse().unwrap(), a[6].parse().unwrap()); let teams = read_teams(&a[2]); let nets = Nets { base: net(&a[7]), older: net(&a[8]), ladder: net(&a[9]) };
     let fixed = std::env::var("ON").ok().map(|x| u32::from_str_radix(&x, 16).unwrap()); let only = std::env::var("ONLY").ok().map(|x| u32::from_str_radix(&x, 16).unwrap()); let ms: u64 = std::env::var("MS").ok().map_or(0, |x| x.parse().unwrap()); let limit = std::env::var("SECS").ok().map_or(f64::MAX, |x| x.parse().unwrap());
+    let arms: Vec<[u32; 2]> = std::env::var("ARMS").map_or(vec![], |x| x.split(',').map(|y| { let (a, b) = y.split_once(':').unwrap(); [a, b].map(|z| u32::from_str_radix(z, 16).unwrap()) }).collect());
     let done: std::collections::HashSet<usize> = std::fs::read_to_string(&a[3]).unwrap_or_default().lines().filter(|l| l.ends_with('.')).filter_map(|l| l.split(' ').next()?.parse().ok()).collect();
     let out = Mutex::new(std::fs::OpenOptions::new().create(true).append(true).open(&a[3]).unwrap()); let next = AtomicUsize::new(0); let t0 = Instant::now();
-    std::thread::scope(|sc| for _ in 0..threads { let (teams, nets, out, next, done) = (&teams, &nets, &out, &next, &done); sc.spawn(move || loop {
+    std::thread::scope(|sc| for _ in 0..threads { let (teams, nets, out, next, done, arms) = (&teams, &nets, &out, &next, &done, &arms); sc.spawn(move || loop {
         let g = next.fetch_add(1, Ordering::SeqCst); if g >= pairs || t0.elapsed().as_secs_f64() > limit { break } if done.contains(&g) { continue }
         let mut r = Xoshiro::new(seed.wrapping_mul(1_000_003).wrapping_add(g as u64)); let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize); let b0 = Battle::new([&teams[x].1, &teams[y].1]);
-        let on = match fixed { Some(m) => [m, 0], None => [0, 1].map(|_| (0..32).fold(0u32, |m, i| match (only, EITHER.iter().find(|e| e.0 == i || e.1 == i)) {
+        let on = if !arms.is_empty() { arms[g % arms.len()] } else { match fixed { Some(m) => [m, 0], None => [0, 1].map(|_| (0..32).fold(0u32, |m, i| match (only, EITHER.iter().find(|e| e.0 == i || e.1 == i)) {
             (Some(o), _) => if o >> i & 1 == 1 && r.random(2) == 0 && !EITHER.iter().any(|e| e.1 == i && m >> e.0 & 1 == 1) { m | 1 << i } else { m },
             (None, None) => if r.random(10) < 3 { m | 1 << i } else { m },
             (None, Some(e)) if e.0 == i => match r.random(10) { 0 | 1 => m | 1 << e.0, 2 | 3 => m | 1 << e.1, _ => m },
-            _ => m })) };
+            _ => m })) } };
         let start = loop { let b = metagross::preview::start(&b0, [random_preview(6, &mut r), random_preview(6, &mut r)], r.next_u64()); if !b.ended { break b } };
         let (mut score, mut turns, mut made, mut secs) = (0.0, 0, [0; 2], [0.0; 2]);
         for game in 0..2 {

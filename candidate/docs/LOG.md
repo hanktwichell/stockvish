@@ -1942,3 +1942,26 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
 4. **Which set:** of those that go on, the set `bundle.py` puts highest on this run.
 5. **Then one match of that set** on our own new network after round 10: 4,400 games at one second, new seed, lower end above 50, else failed. Only that match's number is quoted. It replaces the 400-step second run.
 **Expected:** each worth half or less of what it was at 400 steps. Odds: 50% that something goes on, 25% that the match passes. **Still in force:** nothing else computes here beside it; no Salamence v1.4 or v1.5 network is in it.
+
+## The first run read by the manager as well
+
+17:58 UTC. The manager recomputed it from both raw files with a regression of its own: no pair missing or double, all estimates and time costs the same, controls hold. Without the pairs that shared the machine (0-2,900, 3,240-4,220) the time costs stay the same to the percent; **"new throws twice as fast" at 400 steps drops from +1.18 to +0.34 ± 1.58**.
+
+## The full-time run: the manager's design, word for word
+
+17:58 UTC, before its first game. It replaces my proposal above; I found no mistake in it.
+
+> NOT AS A RUN OF SINGLE SWITCHES. At ± 0.82 a switch, with each worth perhaps 0.5 at one second, every one of them has only about a 1 in 4 chance of showing, so you'd most likely close a lever that works. A set played whole against nothing has the same ± 0.82 from half the pairs, but carries the whole gain. So the same 10,000 pairs, b64, one second, equal clocks, seed 7013, in two arms, alternating pair by pair so both see the same machine:
+> - ARM 1, 5,000 pairs: {two throws first, cheap throws, best win chance} against none. Passes with its 95% lower end above zero. Why this set: it is the best of the four's sets at 100 steps (+4.1 ± 1.3), second at 400 (+3.7 ± 2.4), and it leaves out fast new throws, which works against cheap throws in both halves (-2.3 ± 1.2, -2.6 ± 2.4). No other set gets a try, whatever happens.
+> - ARM 2, 5,000 pairs: the same set plus "answers their likeliest replies" against the same set without it. Passes only at 99%, because it missed the first run's rule. Why here: it is the only one that grew with depth, and it seems to help best win chance (+1.4 ± 1.0, +1.5 ± 2.1).
+>
+> One look, when both are complete. Arm 1 misses: the lever is closed as failed, whatever arm 2 says. Arm 1 passes and arm 2 doesn't: the set of three goes on.
+>
+> THE LAST MATCH, on our own network after round 10: 8,000 games at one second instead of 4,400 (± 0.9 instead of ± 1.25), new seed, lower end above 50. Only that number is ever quoted. If round 10's network misses its kill point, ask me first which network it is played on.
+>
+> Add one thing to the run: a check in the first 200 pairs that both sides really use the same time a move and that no side overruns, without looking at the score.
+>
+> The four kinds of drawing stay leads for bar 2, with the exploiter as the next step; that waits until this machine is free.
+
+**Built:** `ARMS=` and a list of overrunning choices in `lab/src/bin/many.rs`; without `ARMS` it plays the same 200 pairs move for move as before, and arm 1 the same as `ON=00004500`. Script `lab/queue/switches2.sh`, reader `lab/full.py` (refuses an incomplete run; tried on made-up runs).
+**Expected:** arm 1 about +0.8, half chance to pass; arm 2 one in five; the last match 30% in all.
