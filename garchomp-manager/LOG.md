@@ -275,3 +275,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Drawn moves (C):** was r8 taught by the wrong kind of games? I found a hole: looser play pulls results toward 50%, so the error shrinks by itself. The unexplained share must fall by a third too.
 - **Stop sign:** if stronger play confirms under 60% of r8's squared error, the 14.8 is withdrawn as a guide and the last two checks wait.
 - **Builder's expectation for the new networks:** a64 -9%, b64 -12%, a128 -16%; written before any number.
+
+## 2026-12-27 00:07: additions checked (builder's commit 6059808b0)
+- **All my additions are in the log and the program,** written before the tests started. I read the changes to leads.rs and leads.py.
+- **My question found a real gap:** v1.4 leans on its ladder model at preview, and the test program did not. It does now.
+- **Way 4 added by the builder, accepted:** today's preview without the ladder model, same rule as way 1, about 20 minutes. It speaks only about opponents like v1.4 itself, which the builder says in its log.
+- **Teams:** Salamence's session says none of our 100 development sixes was in its training pools; 59 share five or more species with one.
