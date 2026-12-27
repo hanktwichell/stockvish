@@ -598,3 +598,12 @@ So a second candidate, added before either has played: `c64` trained (`look64`) 
 
 **`c128` at team preview, measured by Garchomp's session** (09:08 UTC, 600 pairings, full 6.8 s previews, points of winning chance; `candidate/results/phase1/preview/` on `claude/youthful-thompson-ap1qo2`): against v1.4's network
 **+1.07 ± 1.04**. Averaging `c128` with two other judges -0.40 ± 0.92 against `c128` alone: dropped. Preview without the ladder model +0.56 ± 1.09: not shown.
+
+**Versus on v1.4, newer opponents** (reported by Versus, 12:57 and 14:50 UTC Dec 27; games on `claude/optimistic-fermi-8y2jab`, not recounted here):
+
+| Opponent | Closed sheets | Open sheets |
+|---|---|---|
+| Metagross v0.2 | 1,521-729, 67.6% +- 2.4 | 1,069-956, 52.8% +- 2.3 |
+| Tyranitar v1.11 | 1,212-1,038, 53.9% +- 1.9 | 1,021-1,004, 50.4% +- 2.2 |
+
+Against Tyranitar v1.10 it was 60.0% and 54.9%: Tyranitar has closed about six of the ten points with one version. Matches against Tyranitar v1.12 and Dragonite v1.12 are running there.
