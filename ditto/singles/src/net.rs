@@ -126,7 +126,7 @@ impl Small {
         for s in 0..2 {
             for i in 0..6 {
                 if f.mon[s][i][0] == 0 { continue }
-                let place = 2 * s + (i > 0) as usize; let key = hash(self.id ^ place as u64, &f.mon[s][i], &f.num[s][i]); ks[s][i] = key; let c = &mut keep[(key >> 20) as usize % KEPT];
+                let place = 2 * s + (i > 0) as usize; let key = hash(self.id ^ (place as u64 + 1).wrapping_mul(0xD6E8FEB86659FD93), &f.mon[s][i], &f.num[s][i]); ks[s][i] = key; let c = &mut keep[(key >> 20) as usize % KEPT];
                 if c.key != key { self.one(c, e, &f.mon[s][i], &f.num[s][i], place); c.key = key }
                 lin[s] += c.lin; add(a, &c.c); l.sw[(6 * s + i) * (q + 1)..][..q + 1].copy_from_slice(&c.sw);
             }
