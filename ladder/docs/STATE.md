@@ -16,7 +16,7 @@ round of 250 games has just begun for four of them. A test of a "combined bot" i
 | StockvishTyranitar | Tyranitar v1.11 (`61d36946a`), Team A-Volcarona with Tyranitar's spreads: 23-15 of 250 | v1.11, Team S with Tyranitar's spreads |
 | StockvishSalamence | v1.3 (`c281c1019`) 76-50 and v1.4 (`a2f16218e`) 38-23, shuffled in one round with Team S, 250 each. v1.2 finished 145-105 | v1.2 (`975289046`), Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`) |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Team S, memory of opponents on: 1-0 of 250 | v0.2 (`7c52c5f27`), Team S |
-| StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.1 (`df56bfe21`) from about 09:35 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
+| StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.1 (`df56bfe21`) since 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
 | Stockvishy | Dragonite v1.5 (`059d7bc3`): the search for the best team and play style, `grid.sh`. | none |
 | Stockvish Bot | Idle; kept for Garchomp's early games | none |
 | Stockvish 1.0 | Idle until it has Showdown's bot rank | none |
