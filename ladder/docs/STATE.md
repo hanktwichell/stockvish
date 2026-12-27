@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 08:20 UTC
+Updated: 2026-12-27 08:09 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -8,7 +8,7 @@ This session tests each project's branch, merges it into `main` (which is served
 round of 250 games has just begun for four of them. A test of a "combined bot" is running. Next: land the results of these rounds, and Salamence v1.5, Tyranitar v1.12 and new Ditto versions as they pass.
 
 ## Versions in play
-"Normal" is the Reg M-D best-of-one ladder; "Bo3" is Reg M-D best of three (one match at a time). Counts are from 08:15 UTC; live ones are on the [ladder page](https://hanktwichell.github.io/stockvish/ladder/) and in `ladder/games.json`.
+"Normal" is the Reg M-D best-of-one ladder; "Bo3" is Reg M-D best of three (one match at a time). Counts are from about 08:05 UTC; live ones are on the [ladder page](https://hanktwichell.github.io/stockvish/ladder/) and in `ladder/games.json`.
 
 | Account | Normal ladder | Bo3 |
 |---|---|---|
@@ -36,7 +36,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Ditto singles**: figures go to the Ditto session at 200 new games, then every 500.
 - **Combined-bot test**: would a bot that pools the moves of Dragonite, Tyranitar, Salamence and Metagross play better than the best one alone?
   - 2,000 positions from 762 recent ladder games; each engine answers with 500 ms, open sheets, no memory; Salamence also with 2,000 ms, because a combined bot costs four times the computing.
-  - `scripts/ladder/council/ask.js`, in two parts; about a third done at 08:15 UTC, end expected about 09:20. Then `rows.js` makes the majority vote and the average of the engines' move probabilities, and Tyranitar's `asked` tool judges every choice against the opponent's real reply, with two judges.
+  - `scripts/ladder/council/ask.js`, in two parts; about a third done at 08:05 UTC, end expected about 09:10. Then `rows.js` makes the majority vote and the average of the engines' move probabilities, and Tyranitar's `asked` tool judges every choice against the opponent's real reply, with two judges.
   - Rule: the vote or the average is worth building only if it beats **both** the best single engine and Salamence with four times the time, with a 95% range (grouped by game) above zero. Building it still needs the owner's yes. Each judge favours its own engine, so look at both.
   - Cut off: it adds to its output files, which are only on this machine. Start again from the ladder games.
 - **Matches between engines** are the Versus project's; see `versus/docs/STATE.md`.
