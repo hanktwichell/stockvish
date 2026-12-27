@@ -344,3 +344,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Question: is learning from results alone really out of reach on this machine? The builder's log: 480,000 games in 60 minutes and 360,000 in 26 minutes, each on one core. On four cores that is about 46 to 80 million games a day with a small network (my arithmetic, not tested). The tests that closed this road had under half a million games and no league. So it is untested at size, not refuted. Evidence against it: three networks trained this way lost their gain inside the search (48.7, 46.8, 47.3).
 - Checked: the forum thread on the hobby bot was read in full by a helper. The figures are there (8.7M weights, about 330M games, 48.3 hours on one card, 1857 and first place on another regulation's ladder), all the author's own claims. Best of one, ten teams, one reported hole, nothing public.
 - Decision: queue unchanged. The builder is to propose a free test with a rule written first, and may not train before I have read it. No money is asked for.
+
+## 2026-12-27 03:37: drawn moves (C) dropped by its rule
+- Question: did Salamence's judge learn from the wrong kind of games? Rule written before: squared error and unexplained share both a third lower or better, each clear of zero.
+- Answer (commit 889c902d0, 3,000 positions): squared error -25% [-40, -8] with drawn moves and -23% [-38, -6] with moves as in self-play; unexplained share -21% [-35, -6] and -16% [-31, 0]. Neither passes. The builder had expected -15% and -30%.
+- Checked: reran its script from the raw files, same output; my own calculation gives -25% [-40, -8], -23% [-38, -4], and unexplained -21% [-35, -6], -16% [-30, +1].
+- The other three networks drop about as much (20 to 32%), so loose games may simply be easier to judge.
+- Corrected: "at most a quarter" is the best estimate, not a ceiling; the interval reaches 40%.
+- Decision: DROP. No match was played, so not counted as a failed lever. The one-second test runs since 03:36. The builder also checked my speed point: about 130 games a second a core including learning, about 46 million a day on four cores if it scales; it corrected its evidence file. It found that networks taught this way start 1 to 3 points down inside the search, so the test needs a second match against the starting network. Rule due before 05:15.
