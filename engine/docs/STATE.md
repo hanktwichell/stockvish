@@ -1,11 +1,11 @@
 # Dragonite: state
 
-Updated: 2026-12-27 12:08 UTC
+Updated: 2026-12-27 17:05 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
 Dragonite is Stockvish's main engine for VGC doubles: a Rust simulator and search (`src/`), and a Node harness that plays on Showdown (`harness/`). **v1.9** is frozen and on the ladder; **v1.12** is frozen and approved for its ladder round; it holds what v1.10 and v1.11 found, all about
-team preview. The owner's standing request (Dec 27): keep developing to v1.15, one tested improvement a version. Next step: v1.13, the new Team S retuned.
+team preview. The owner's standing request (Dec 27): keep developing to v1.15, one tested improvement a version. Next step: v1.13, from what makes Salamence and Metagross beat v1.9.
 
 ## Versions
 | Version | State | Commit | Settings | Evidence |
@@ -21,26 +21,28 @@ v1.9's normal-ladder spec: `eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_p
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
-1. **One fixed opening for the new Team S** (Kingambit + Ceruledge in front, Basculegion + Staraptor behind) against v1.12's preview on the 36 lists of `teambuilder/meta/tour-field-4`, `previewduel`, 64 games a plan, seed 71.
-     The Teams session found it 5 to 7 points better than v1.9's own choice on 16 common teams. If it holds, the opening becomes a candidate the preview always looks at (v1.13), not a rule.
-2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.9 with The Martyrs + Staraptor + Regidrago for 250 games (owner's yes), 21-22 after 43: 12-20 against one regular's team (f14), 9-2 otherwise. v1.9 on best of three with Team A, to compare with v1.8's 407-238.
+1. **v1.13's candidate: v1.12's preview, memory and book with Salamence v1.4's moves** (harness options `mv=`, `ms=`, `mp=`). As a pair it won 59.0 ±4.8% against v1.12 and was level with Salamence v1.4 (49.3 ±4.9%), 400 games each, half closed and half open sheets.
+   At ladder settings (2 s, 8 s preview, closed sheets): 65-35 against v1.12, 50-50 against Salamence v1.4. A preview of Salamence's own (`mp=1000`) made no difference: 399-401, left out.
+   Running on this machine: v1.13's binary against v1.12's with its own moves (the first pass now keeps to the clock), 200 games; then the final spec against v1.12, 100 games. After that: real Showdown, freeze, ask the owner.
+2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.9 with The Martyrs + Staraptor + Regidrago for 250 games (owner's yes), 57-60 after 117 (12:12 UTC, Dec 27); its main loser is one regular's team (f14). v1.9 on best of three with Team A, to compare with v1.8's 407-238.
    Queued after The Martyrs: v1.12 with the new Team S (owner's yes, 250 games), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
 3. **The Teams session** searches changes to The Martyrs + Staraptor + Regidrago (agreed Dec 27); the new Team S is this session's.
 
 The owner wants this work in one session (Dec 27): no helper sessions.
 
 ## Next steps
-1. Read run 1 (the fixed opening).
+1. Read run 1, then check the candidate with real ladder settings (2 s a move, 8 s preview, memory, book) and on real Showdown, freeze it as v1.13 and ask the owner before it plays. Salamence's part is its v1.4 as released, by its session; credit it.
 2. When The Martyrs' round ends: check v1.12's first ladder games (book used, no fallbacks), then compare its 250 with v1.9's 159-91 (`tools/ladder_fit.py`).
-3. v1.13: retune the new Team S against `tools/swarm/now` with `previews-team-s.json` (`tools/swarm/tune.sh`), checked on lists it hasn't seen (`teambuilder/meta/tour-field-4` on `claude/bold-rubin-02so0h`). A retuned team is proposed only when a second run on new games agrees.
+3. v1.13: **not a retuned Team S**: a second retune (Dec 27) made it worse. The Martyrs' retune is the Teams session's. The version is run 1's.
 4. v1.14: best of three, what game 1 showed used in preview and book for games 2 and 3. v1.15: the time per move and everything above retuned together. The full table: [STATUS.md](STATUS.md), "The way to v1.15".
-5. Which part of Salamence v1.4 beats v1.9 (62.8% closed, 59.5% open sheets): swap its preview or its moves into Dragonite, one at a time. Promised to the Versus session.
+5. v1.9's one illegal answer (own Zoroark's disguise, says Salamence's session): the tracker fix 4723cdafb should cover it.
 6. Older, low priority: the remaining tuned-spread teams on the ladder, the best style per team, publishing the review page.
 
 Waits on the owner: any new version, and any team with changed items, moves or members, before it plays on the ladder.
 
 ## Open questions and known faults
-- Simulated win rates are too high for the ladder and don't rank our versions there; games between our engines don't either. Compare ladder rounds with `tools/ladder_fit.py`, and preview ideas with `lookcheck` and `tools/look/weigh.py` on real games.
+- **Open sheets are v1.9's weaker side against our other engines** (Versus, final Dec 27): against Metagross v0.2 44.2 ±2.4% with open sheets (2,025 games), 59.1 ±2.6% with closed ones (2,250); against Salamence v1.4 40.5% open, 37.2% closed. Best of three plays with open sheets, so look here for v1.14.
+- Simulated win rates are too high for the ladder and don't rank our versions there. **Games between our engines do seem to** (corrected Dec 27): with the same team, Recommended S, `ladder_fit.py` puts Salamence v1.4 +148 ±92 and Metagross v0.3 +190 ±104 above Dragonite v1.8, as in Versus. Compare engines only with the same team. Compare ladder rounds with `tools/ladder_fit.py`, and preview ideas with `lookcheck` and `tools/look/weigh.py` on real games.
 - The f14 team (Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon) beats most of our bots. v1.9 rates The Martyrs' matchup at 40 to 54% itself.
 - `info oppbring`, the engine's printed guess at what they bring, is the people model's alone. The search does use the memory of that opponent beside it.
 - The limit at which a book page steps aside (0.2 of a four) is a choice, not fitted.

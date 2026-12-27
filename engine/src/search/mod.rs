@@ -1018,7 +1018,7 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         let iters = if n > 4000 { 400 } else { 1000 };
         (nash::solve_blocks(&m, rows, &blocks, iters), m)
     };
-    // first pass: every pair twice
+    // first pass: every pair twice, if there is time
     let all: Vec<(usize, u32)> = if groups > 0 {
         let mut cols_of: Vec<Vec<usize>> = vec![vec![]; groups];
         for (j, &g) in group.iter().enumerate() {
@@ -1036,9 +1036,29 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
     } else {
         (0..n).flat_map(|i| [(i, 0), (i, 1)]).collect()
     };
-    for (idx, v) in run(&all, round, false) {
-        sum[idx] += v as f64;
-        cnt[idx] += 1;
+    if p.max_sims > 0 || groups > 0 {
+        for (idx, v) in run(&all, round, false) {
+            sum[idx] += v as f64;
+            cnt[idx] += 1;
+        }
+    } else {
+        // By the clock: a big table, or a crowded machine, would otherwise take several times the whole search's time. Every pair
+        // once, spread over the table, until 0.85 of the time; the second tries until 0.6 of it
+        let stride = (n * 5 / 8..).find(|x| gcd(*x, n) == 1).unwrap_or(1);
+        for (k, share) in [(0, 0.85), (1, 0.6)] {
+            let end = (p.time_ms as f64 * share) as u128;
+            let work: Vec<(usize, u32)> = (0..n).map(|i| (i * stride % n, k)).collect();
+            for (at, part) in work.chunks(512).enumerate() {
+                if t0.elapsed().as_millis() >= end && (k > 0 || at > 0) {
+                    break;
+                }
+                for (idx, v) in run(part, round + ((1 + at as u64 * 2 + k as u64) << 32), false) {
+                    sum[idx] += v as f64;
+                    cnt[idx] += 1;
+                }
+            }
+        }
+        fill_untried(cols, &mut sum, &mut cnt);
     }
     sims = cost.load(std::sync::atomic::Ordering::Relaxed);
     let first_ms = t0.elapsed().as_millis();
@@ -1281,5 +1301,48 @@ pub fn search_multi_with(dets: &[Battle], side: usize, p: &SearchParams, extra: 
         row_worst,
         sims,
         ms: t0.elapsed().as_millis() as u64,
+    }
+}
+
+fn gcd(a: usize, b: usize) -> usize {
+    if b == 0 { a } else { gcd(b, a % b) }
+}
+
+/// Pairs the first pass had no time for get what their row and column say, counted as one try.
+fn fill_untried(cols: usize, sum: &mut [f64], cnt: &mut [u32]) {
+    if cnt.iter().all(|c| *c > 0) {
+        return;
+    }
+    let rows = cnt.len() / cols;
+    let (mut r, mut c, mut t) = (vec![(0f64, 0u32); rows], vec![(0f64, 0u32); cols], (0f64, 0u32));
+    for (i, (&s, &k)) in sum.iter().zip(cnt.iter()).enumerate() {
+        for x in [&mut r[i / cols], &mut c[i % cols], &mut t] {
+            x.0 += s;
+            x.1 += k;
+        }
+    }
+    let all = if t.1 == 0 { 0.5 } else { t.0 / t.1 as f64 };
+    let mean = |x: (f64, u32)| if x.1 == 0 { all } else { x.0 / x.1 as f64 };
+    for i in 0..cnt.len() {
+        if cnt[i] == 0 {
+            sum[i] = (mean(r[i / cols]) + mean(c[i % cols]) - all).clamp(0.0, 1.0);
+            cnt[i] = 1;
+        }
+    }
+}
+
+#[cfg(test)]
+mod first_pass_tests {
+    #[test]
+    fn untried_pairs_follow_their_row_and_column() {
+        // 0.6 0.4 / 0.8 ?: the second row is 0.2 better, the second column 0.2 worse
+        let (mut s, mut c) = (vec![1.2, 0.4, 0.8, 0.0], vec![2, 1, 1, 0]);
+        super::fill_untried(2, &mut s, &mut c);
+        assert_eq!(c, [2, 1, 1, 1]);
+        assert_eq!(&s[..3], [1.2, 0.4, 0.8]);
+        assert!((s[3] - (0.8 + 0.4 - 0.6)).abs() < 1e-9, "{}", s[3]);
+        let (mut s, mut c) = (vec![0.0; 4], vec![0; 4]);
+        super::fill_untried(2, &mut s, &mut c);
+        assert_eq!((s, c), (vec![0.5; 4], vec![1; 4]));
     }
 }

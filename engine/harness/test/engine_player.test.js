@@ -214,6 +214,33 @@ test('engine faults fall back to the heuristic and the engine is restarted', asy
   fs.rmSync(dump, {recursive: true});
 });
 
+test('mv=: another engine chooses the moves, this one team preview and any move the other fails at', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'mover-'));
+  const stub = path.join(__dirname, '..', 'stub_engine.js');
+  const [mine, states, run] = ['mine.txt', 'states.txt', 'mover'].map(f => path.join(dir, f));
+  const seen = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8').split('\n').filter(Boolean).map(l => JSON.parse(l).request) : [];
+  const main = path.join(dir, 'main');
+  const sh = (file, env) => fs.writeFileSync(file, `#!/bin/sh\n${env} exec ${process.execPath} ${stub}\n`, {mode: 0o755});
+  sh(main, `STUB_STATES=${mine}`);
+  for (const fault of ['', 'crash', 'hang', 'illegal', 'garbage']) {
+    for (const f of [mine, states]) fs.rmSync(f, {force: true});
+    sh(run, `STUB_STATES=${states} STUB_FAULT=${fault} STUB_FAULT_AT=4`);
+    const s = await match(`eng:50:slack=600:path=${main}:mv=${run}:ms=floor=1,ph=0.6`, 'random', 2, 'mover-' + fault);
+    const st = s.statsA;
+    assert.strictEqual(st.fallbacks, 0, `${fault}: ${JSON.stringify(st)}`);
+    assert.strictEqual(seen(mine).filter(r => r === 'teampreview').length, 2);
+    assert.ok(!seen(states).includes('teampreview') && st.moved > 0);
+    assert.strictEqual(seen(mine).length - 2, st.moverFailed || 0);
+    assert.strictEqual(!!st.moverFailed, !!fault, fault);
+  }
+  fs.rmSync(states, {force: true});
+  sh(run, `STUB_STATES=${states}`);
+  const st = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mp=50`, 'random', 2, 'mover-mp')).statsA;
+  assert.strictEqual(seen(states).filter(r => r === 'teampreview').length, 2);
+  assert.strictEqual(st.fallbacks + (st.moverFailed || 0), 0, JSON.stringify(st));
+  fs.rmSync(dir, {recursive: true});
+});
+
 test('a move Imprison seals is asked of the engine again, not left to the fallback', async () => {
   const sets = teams.flatMap(t => t.sets);
   const user = sets.find(s => s.moves.includes('Imprison'));

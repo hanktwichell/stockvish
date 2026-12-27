@@ -1996,3 +1996,28 @@ f14 +5.3 ±3.4, f16 +4.2 ±5.8. These are simulated games against the picks seen
 **The last ten pages for the new Team S, and v1.12 frozen (Dec 27).** 1,800 games on new dice (seeds 6201 to 6203): v1.9's own preview 77.1%, the book 81.5%, **+4.4 ±2.5**; nine of ten pages up, f17 -2.2 ±7.5 (level). The book now has 24 pages.
 Frozen as **Dragonite v1.12**: v1.9 with the preview race by Salamence's policy over three turns, the look network trained on our ladder games, the book, and the opponent memory's fix of v1.10 (`um`). Rust tests all pass, harness 79 of 79,
 13 games on a real Showdown server with the ladder spec (11-2 against its heuristic player, every opening from the book): 127 decisions, no fallback, illegal move or error, slowest 2.02 s; previews without a page took up to 8.3 s in the 12 games before.
+
+**One fixed opening for the new Team S: dropped (Dec 27).** The Teams session's games had Kingambit + Ceruledge in front of Basculegion + Staraptor at 79.0% on 16 common tournament teams against 72.2% for v1.9's own choice. Against v1.12's preview, on 36 other
+tournament lists (`tour-field-4`, 64 games a plan, same dice), it is **9.2 ±4.5 points worse**, most against Archaludon teams (84-88% against 34-56%). v1.12 picks it itself on two of the 36, and mostly Ceruledge + Staraptor or Regidrago + Staraptor in front of Basculegion + Kingambit.
+
+**The new Team S retuned on the teams it really meets: nothing (Dec 27).** `spreadtune`, 80% of the games against `tools/swarm/now`, fast check on new games, 12,000 each: new items and moves (Hypnosis for Freeze-Dry, Ancient Power for Dragon Pulse, Swords Dance for Protect, Roost for Tailwind)
+**-2.15 ±1.05 points**, new spreads on top -0.20 ±1.29. With Dec 26's that makes two retunes and a members round without a gain that held, so the team stays as v1.9 played it (159-91). The tuner's own estimates had promised gains of 0.5 to 1 point a member, all inside their error;
+it takes any expected gain (`sure=0`), which is why its picks can lose.
+
+**Salamence v1.4 beats v1.9 by its moves, more than by its preview (Dec 27).** v1.9 with one part of Salamence's in it, against v1.9 alone, 1 s a move, no memory, 200 games a cell: with its **moves** 58.0% closed, 58.0% open (58.0 ±4.8 together);
+with its **preview** 52.0% closed, 54.0% open (53.0 ±4.9). Next: whether it is our bet on people's habits (weight 0.9 on the people model) that an engine punishes.
+
+**With the same team, Salamence and Metagross are stronger than Dragonite v1.8 on the ladder too (Dec 27).** `ladder_fit.py` on 23,501 games, Recommended S (untuned) for all: Metagross v0.3 60-32, 2145 ±106; Salamence v1.4 70-40, 2103 ±94; Salamence v1.3 110-66, 2101 ±82; Dragonite v1.8 155-96, 1954 ±75.
+Salamence v1.4 - v1.8 **+148 ±92**, v1.3 - v1.8 **+146 ±79**, Metagross v0.3 - v1.8 **+190 ±104**. v1.9's 2128 ±78 is with the new Team S, a better team (Dragonite's spreads alone were worth about +60 to +118). So the lead over Salamence noted on Dec 26 was the team's,
+and "matches between our engines don't rank ladder strength" was wrong as far as these can show. v1.9 and v1.12 haven't played Recommended S, so how much they made up is open.
+
+**Less trust in the people model isn't what's missing against Salamence (Dec 27).** v1.12 against Salamence v1.4, closed sheets, 200 games a weight: 0.9 (as played) 34%, 0.6 34%, 0.3 35.5%, 0 32%.
+
+**v1.12's preview with Salamence v1.4's moves: 59.0% against v1.12, level with Salamence (Dec 27).** 1 s a move, 2 s preview, no memory, 400 games against each, no fallbacks. Against v1.12: 60% closed, 58% open, together 59.0 ±4.8. Against Salamence v1.4: 46% closed, 52.5% open, together 49.3 ±4.9,
+where v1.12 itself had 34% closed. Harness: `mv=FILE` lets another engine choose the moves, `ms=` its settings, `mp=MS` gives it a preview of its own first. If it crashes, hangs or answers an illegal move, Dragonite chooses that move.
+
+**v1.13's candidate at ladder settings (Dec 27).** 2 s a move, 8 s preview, closed sheets, no memory or book, 100 games each, Salamence given 1 s of its own preview: 65-35 against v1.12 (65.0%, 55 to 74), 50-50 against Salamence v1.4. That second preview itself, 1 s a move, 800 games with against without: 47.5% closed, 52.2% open, 399-401: dropped.
+A match against Salamence measures mostly the preview, as both play Salamence's moves.
+
+**Why v1.9 sometimes fell silent for 7 s: the first pass had no clock (Dec 27).** All four late moves were early turns with many choices. On a quiet machine the pass took 0.5 s at the median but 5.4 s for a turn of 46,656 pairs, with 2 s allowed; with 36 busy programs beside it 5.7 s at the 90th percentile and time-outs.
+Now every pair is tried once until 85% of the time, twice until 60%, and the rest is filled in from row and column: slowest decision 2.05 s quiet, 2.25 s crowded, no time-outs.
