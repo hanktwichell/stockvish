@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": -48,
+  "up": -34,
   "at": "2026-12-27T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -1476,9 +1476,9 @@
       "pts": -7
      },
      {
-      "mon": "Golisopod",
-      "w": 36,
-      "l": 51,
+      "mon": "Dondozo",
+      "w": 10,
+      "l": 16,
       "pts": -7
      }
     ],
@@ -1627,7 +1627,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 435,
+    "games": 436,
     "weak": [
      {
       "mon": "Farigiraf",
@@ -1651,15 +1651,15 @@
       "mon": "Sinistcha",
       "w": 34,
       "l": 30,
-      "pts": -5
+      "pts": -6
      }
     ],
     "good": [
      {
       "mon": "Salamence",
-      "w": 60,
+      "w": 61,
       "l": 22,
-      "pts": 11
+      "pts": 12
      },
      {
       "mon": "Raichu",
@@ -1669,7 +1669,7 @@
      },
      {
       "mon": "Kingambit",
-      "w": 121,
+      "w": 122,
       "l": 52,
       "pts": 9
      },
@@ -2689,9 +2689,9 @@
       "pts": -6
      },
      {
-      "mon": "Rillaboom",
-      "w": 71,
-      "l": 74,
+      "mon": "Tyranitar",
+      "w": 20,
+      "l": 19,
       "pts": -5
      }
     ],
@@ -3033,7 +3033,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-27T00:43:12.000Z",
+ "trialsTo": "2026-12-27T00:44:56.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3045,7 +3045,7 @@
    "w": 119,
    "l": 72,
    "now": {
-    "rating": 2132,
+    "rating": 2130,
     "se": 30,
     "w": 119,
     "l": 72
@@ -3197,7 +3197,7 @@
    "w": 176,
    "l": 75,
    "now": {
-    "rating": 2001,
+    "rating": 2000,
     "se": 30,
     "w": 176,
     "l": 75
@@ -3239,16 +3239,16 @@
       "pts": 8
      },
      {
+      "mon": "Pelipper",
+      "w": 44,
+      "l": 11,
+      "pts": 7
+     },
+     {
       "mon": "Torkoal",
       "w": 23,
       "l": 3,
       "pts": 7
-     },
-     {
-      "mon": "Basculegion-F",
-      "w": 32,
-      "l": 9,
-      "pts": 6
      }
     ]
    },
@@ -3378,9 +3378,9 @@
     "weak": [],
     "good": [
      {
-      "mon": "Staraptor",
-      "w": 22,
-      "l": 2,
+      "mon": "Archaludon",
+      "w": 18,
+      "l": 4,
       "pts": 6
      },
      {
@@ -3390,10 +3390,10 @@
       "pts": 6
      },
      {
-      "mon": "Archaludon",
-      "w": 18,
-      "l": 4,
-      "pts": 5
+      "mon": "Staraptor",
+      "w": 22,
+      "l": 2,
+      "pts": 6
      }
     ]
    },
@@ -3519,7 +3519,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1359,
+    "games": 1361,
     "weak": [
      {
       "mon": "Dondozo",
@@ -3549,13 +3549,13 @@
     "good": [
      {
       "mon": "Milotic",
-      "w": 148,
+      "w": 149,
       "l": 42,
       "pts": 10
      },
      {
       "mon": "Excadrill",
-      "w": 116,
+      "w": 117,
       "l": 37,
       "pts": 9
      },
@@ -3696,7 +3696,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1359,
+    "games": 1361,
     "weak": [
      {
       "mon": "Dondozo",
@@ -3726,13 +3726,13 @@
     "good": [
      {
       "mon": "Milotic",
-      "w": 148,
+      "w": 149,
       "l": 42,
       "pts": 10
      },
      {
       "mon": "Excadrill",
-      "w": 116,
+      "w": 117,
       "l": 37,
       "pts": 9
      },
@@ -3894,9 +3894,9 @@
       "pts": -9
      },
      {
-      "mon": "Whimsicott",
-      "w": 22,
-      "l": 16,
+      "mon": "Farigiraf",
+      "w": 29,
+      "l": 25,
       "pts": -6
      }
     ],
@@ -4565,7 +4565,7 @@
    "w": 186,
    "l": 118,
    "now": {
-    "rating": 1780,
+    "rating": 1779,
     "se": 23,
     "w": 186,
     "l": 118
@@ -5073,15 +5073,15 @@
     "games": 164,
     "weak": [
      {
-      "mon": "Archaludon",
-      "w": 3,
-      "l": 17,
-      "pts": -11
-     },
-     {
       "mon": "Tyranitar",
       "w": 9,
       "l": 23,
+      "pts": -11
+     },
+     {
+      "mon": "Archaludon",
+      "w": 3,
+      "l": 17,
       "pts": -11
      },
      {
@@ -5091,9 +5091,9 @@
       "pts": -10
      },
      {
-      "mon": "Golisopod",
-      "w": 6,
-      "l": 21,
+      "mon": "Excadrill",
+      "w": 9,
+      "l": 19,
       "pts": -9
      }
     ],
@@ -5233,7 +5233,7 @@
    "w": 83,
    "l": 111,
    "now": {
-    "rating": 1644,
+    "rating": 1643,
     "se": 27,
     "w": 83,
     "l": 111
