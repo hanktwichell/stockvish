@@ -6,7 +6,7 @@
 //! For each of THEIRS: all our plans meet it in `quickn` games of the `quick` player; the best of them, and every plan Dragonite's own race (`race` ms) would
 //! play, go through `stages` (plans x games each, the games adding up) with `player` on our side and `opp` on theirs, whose previews are drawn as `teameval`'s
 //! `leads=` does. All plans of a stage meet the same picks and dice. A line per opponent: `{"team", "foe", "us": our sets, "them": their six, "plan", "score", "games", "race": the race's plans and
-//! shares, "tried": [[plan, score, games]...]}`. Opponents already in BOOK are skipped. `teameval book=BOOK` plays by it.
+//! shares, "tried": [[plan, score, games]...], "brought": the share of games `leads=` has each of theirs in}`. Opponents already in BOOK are skipped. `teameval book=BOOK` plays by it.
 use std::collections::HashMap;
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
@@ -117,7 +117,13 @@ fn main() {
             .map(|p| serde_json::json!({"species": d.sp(p.species).name, "item": d.item(p.item).name, "moves": p.moves.iter().map(|&m| &d.mv(m).name).collect::<Vec<_>>()}))
             .collect();
         let them_six: Vec<_> = theirs.iter().map(|p| &d.sp(p.species).name).collect();
-        writeln!(file, "{}", serde_json::json!({"team": name, "foe": foe, "us": us_six, "them": them_six, "plan": best.0, "score": best.1, "games": best.2, "race": race, "tried": tried})).unwrap();
+        let mut page = serde_json::json!({"team": name, "foe": foe, "us": us_six, "them": them_six, "plan": best.0, "score": best.1, "games": best.2, "race": race, "tried": tried});
+        let shown: f32 = hist.brought.iter().sum();
+        if shown > 0.0 {
+            // a game that ended early showed fewer than four
+            page["brought"] = hist.brought.iter().map(|c| ((4.0 * c / shown) as f64 * 1000.0).round() / 1000.0).collect();
+        }
+        writeln!(file, "{page}").unwrap();
         println!("{foe}: {:?} {:.1}% of {} | race {:?} | {:.0} s, {quick_s:.0} of them before the search", best.0, 100.0 * best.1, best.2, race, t0.elapsed().as_secs_f64());
     }
 }
