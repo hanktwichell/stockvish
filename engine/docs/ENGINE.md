@@ -2010,3 +2010,8 @@ with its **preview** 52.0% closed, 54.0% open (53.0 ±4.9). Next: whether it is 
 **With the same team, Salamence and Metagross are stronger than Dragonite v1.8 on the ladder too (Dec 27).** `ladder_fit.py` on 23,501 games, Recommended S (untuned) for all: Metagross v0.3 60-32, 2145 ±106; Salamence v1.4 70-40, 2103 ±94; Salamence v1.3 110-66, 2101 ±82; Dragonite v1.8 155-96, 1954 ±75.
 Salamence v1.4 - v1.8 **+148 ±92**, v1.3 - v1.8 **+146 ±79**, Metagross v0.3 - v1.8 **+190 ±104**. v1.9's 2128 ±78 is with the new Team S, a better team (Dragonite's spreads alone were worth about +60 to +118). So the lead over Salamence noted on Dec 26 was the team's,
 and "matches between our engines don't rank ladder strength" was wrong as far as these can show. v1.9 and v1.12 haven't played Recommended S, so how much they made up is open.
+
+**Less trust in the people model isn't what's missing against Salamence (Dec 27).** v1.12 against Salamence v1.4, closed sheets, 200 games a weight: 0.9 (as played) 34%, 0.6 34%, 0.3 35.5%, 0 32%.
+
+**v1.12's preview with Salamence v1.4's moves: 59.0% against v1.12, level with Salamence (Dec 27).** 1 s a move, 2 s preview, no memory, 400 games against each, no fallbacks. Against v1.12: 60% closed, 58% open, together 59.0 ±4.8. Against Salamence v1.4: 46% closed, 52.5% open, together 49.3 ±4.9,
+where v1.12 itself had 34% closed. Harness: `mv=FILE` lets another engine choose the moves, `ms=` its settings, `mp=MS` gives it a preview of its own first. If it crashes, hangs or answers an illegal move, Dragonite chooses that move.
