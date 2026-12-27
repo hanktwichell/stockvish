@@ -52,3 +52,7 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 27, session.** Singles 1.1 stays: round 6's network `f4` scored 48.6% ±2.8 against it over 1,110 games ([45.8, 51.4]), though it qualified on held-out positions. No games added.
 - **Dec 27, session.** No round 7 of self-play of the same kind: twice it gave better held-out figures and no better play.
 - **Dec 27, session.** Next is the guessing of the foe's hidden sets (damage seen, who moved first), measured first with `f2` to say where to work. Why: the guesses go by what the log names only, and since 1.1 the network sees damage worked out from them.
+- **Dec 27, session.** The foe's sets are read from turns gone by: each is replayed in the simulator with each set the Pokemon may have (`again=T` in `src/replay.rs`), so that damage seen and move order weigh the guesses. Why replaying: all rules of the game
+  count. Evidence: fewer bits lost on the true set and its item (`read_check`). Not yet shown to play better.
+- **Dec 27, session (rule set before its games).** `read=1:again=1` becomes 1.2 only if (a) at 400 lines the whole 95% interval is above 50%, (b) at 0.15 s it is above 50% and both together have the whole interval above 50%, and the local server run is clean.
+  Two stages, because a gain of a point or so cannot be shown by 1,000 games. No added games.

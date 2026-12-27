@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-27 18:05 UTC
+Updated: 2026-12-27 18:59 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.1, both on the account StockvishDitto.
 Singles 1.1 (the network sees damage and speed) has played on the ladder since 09:27 UTC Dec 27.
 Rounds 5 and 6 of self-play gave no new version: 1.1 stays. Doubles development is on hold until Jan 3, 2027 (owner).
-Running: a measurement of what knowing the foe's sets is worth. Next: weigh the guessed sets by the damage seen and who moved first.
+Running: a match of 1.1's network with the foe's sets also read from the turns gone by (`read=1:again=1`). Next: its second stage, by the rule below.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -21,18 +21,21 @@ Running: a measurement of what knowing the foe's sets is worth. Next: weigh the 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: what knowing the foe's sets is worth, with `f2`
-- **Why**: says where to work on the guesses at hidden sets; nothing is released by it.
-- **Command**: from `/home/user/cache/sin`, four runs at once, each `./arena13 mcts:steer=0.25:even=1:iters=1600:net=sp/f2.bin:X mcts:steer=0.25:even=1:iters=1600:net=sp/f2.bin 1000 1 SEED 3000`
-  with X and SEED: `shown=15` 8401 (everything of the foe's Pokemon seen), `shown=1` 8402 (moves), `shown=6` 8403 (item and ability), `read=1` 8404 (foe's choices read by the policy; the only one that can be played).
-- **Where and when**: this machine; started 18:05 UTC Dec 27, about 50 minutes (by lines, not time).
-- **Output**: printed in this session only; not a file, not pushed. **If cut off**: start again.
+### 1. Singles: `read=1:again=1` against `f2` as it is, stage (a)
+- **Why**: knowing the foe's sets is worth much (59.0% +-3.7). `again=1` ([replay.rs](../singles/src/replay.rs)) replays each turn gone by with each set a foe's Pokemon may have, and weighs the sets by the
+  damage seen and who moved first; it loses fewer bits on the true set, 0.8 ms a move with `read=1`.
+- **Command**: from `/home/user/cache/sin`, `./vsl.sh ./arena15 mcts:steer=0.25:even=1:iters=400:net=sp/f2.bin:read=1:again=1 mcts:steer=0.25:even=1:iters=400:net=sp/f2.bin 8500 3000 4`
+  (`vsl.sh` is [vs.sh](../singles/train/scripts/vs.sh) with 100,000 pairs a process, so that the time ends it; seeds 8501-8504).
+- **Where and when**: this machine; started 18:59 UTC Dec 27, 3,000 s, end about 19:50.
+- **Output**: one line at the end, in this session only; not pushed. **If cut off**: starts again from nothing.
+- **Rule, set beforehand** (a gain of a point or so is likely, which 1,000 games cannot show): (a) this run: the whole 95% interval above 50%; then (b) 0.15 s a choice, 3,000 s on four cores, seeds 8601-8604:
+  above 50% in itself, and the whole interval of (a) and (b) together, weighed by games, above 50%. Both, and a clean run on the local server: 1.2. No added games.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: read the four runs** and record them in PLAN.
-2. **Singles: use the damage seen and the move order to weigh the guessed sets**, then judge it by a match with a rule set beforehand. No round 7 of self-play of the same kind.
+1. **Singles: read stage (a)** by its rule and record it in PLAN.
+2. **Singles: if (a) passes, run stage (b)**, then the local server run. No round 7 of self-play of the same kind.
 3. Singles: look at 1.1's ladder losses when the integrator sends figures (planned at 200 new games, then every 500; 194 at 16:02 UTC).
 4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
@@ -50,6 +53,8 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
   Twice now more self-play of the same kind has given a network that foresees its own games better and plays no better.
 - `train.py` printed held-out losses as means of batches, the short last batch counting as a full one (about 0.024 too high on `g5-8`, for all networks alike). Mended; older printed figures are not comparable.
 - Speed is no lever now: a look with its facts is about 45% of the time, so at best some 1.4 times as fast, worth under one point. Work on it is dropped.
+- What knowing the foe's sets is worth to 1.1's network (1,600 lines, against the usual guesses): everything of the Pokemon seen 59.0% +-3.7 (622 games), item and ability 54.2% +-3.5, moves 53.2% +-3.4;
+  `read=1` alone 51.5% +-3.5, not told from nothing.
 - Singles with hidden sets gains little from longer search; no remedy tried has shown a gain. A foe's Zoroark is taken for what it shows.
 - The ladder client turns no battle timer on without a team preview (reported to the Dragonite session; whether mended is not known here).
 - Strength against others is measured only by the ladder. 2700 is far: singles first place was 2478 on Dec 27.
