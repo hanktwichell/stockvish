@@ -286,9 +286,13 @@ const books = new Map();   // the preview books by file: {mtime, pages}
 /**
  * The preview book's page (book=FILE, JSON lines from src/bin/previewbook.rs) for our team, sets and all, against their six:
  * [[the four as our preview indexes, leads first], score, games] a plan; null if it has none. FILE is read again when it changes.
+ * A page says what it took them to bring (`brought`, the share of games of each of `them`). `entry`, the memory's of this
+ * opponent: what they brought in their last 20 games against our six, beside the page's own shares as 6 games; more than
+ * BOOK_FAR of a four away from the page, it isn't about how they play us, and there is none.
  */
-function bookPage(file, ours, theirs) {
-  const {sixKey} = require('./opp_memory');
+const BOOK_FAR = 0.2;
+function bookPage(file, ours, theirs, entry) {
+  const {sixKey, baseId} = require('./opp_memory');
   let b = books.get(file);
   try {
     const mtime = fs.statSync(file).mtimeMs;
@@ -306,6 +310,13 @@ function bookPage(file, ours, theirs) {
   // the last one written wins, so a page is refreshed by adding it again
   const page = b.pages.filter(l => sixKey(l.them) === foe && l.us.length === mine.length && l.us.every(p => mine.includes(set(p)))).pop();
   if (!page) return null;
+  if (page.brought && entry) {
+    const six = sixKey(ours.map(p => p.species));
+    const met = (entry.recent || []).filter(g => g.us === six && (g.b || []).length === 4).slice(-20);
+    const far = page.them.reduce((a, sp, i) =>
+      a + Math.abs(met.filter(g => g.b.includes(baseId(sp))).length - met.length * page.brought[i]) / (met.length + 6), 0) / 8;
+    if (far > BOOK_FAR) return null;
+  }
   const at = page.us.map(p => mine.indexOf(set(p)));
   return page.tried.map(([four, score, games]) => [four.map(i => at[i]), score, games]);
 }
@@ -429,7 +440,7 @@ function enginePlayer(o = {}) {
     }
     if (o.book && request.teamPreview) {
       const [us, foe] = ctx.side === 'p1' ? state.sides : [state.sides[1], state.sides[0]];
-      const page = bookPage(o.book, us.pokemon, foe.pokemon.map(p => p.baseSpecies || p.species));
+      const page = bookPage(o.book, us.pokemon, foe.pokemon.map(p => p.baseSpecies || p.species), m.memEntry);
       if (page) { state.previewBook = page; stats.booked = (stats.booked || 0) + 1; }
     }
     if (o.openings && m.memEntry && (request.teamPreview ? o.openings > 1 : state.turn === 1)) {
