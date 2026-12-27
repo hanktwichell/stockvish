@@ -965,7 +965,7 @@ All 3,000 positions of seed 23, played on by Salamence against itself in two loo
 
 - **Neither column passes.** I had expected -15% and -30%; the first is a larger drop than I thought, the second a smaller one.
 - **The drop is real, but it isn't r8's own.** The other judges drop about as much: `J0` -32 / -29%, `J0.5` -31 / -28%, n122 -25 / -20%. All of them learned from games with drawn moves, so this can't tell "they learned the wrong games" from "loose games are easier to judge".
-- **What it means.** "Teach the judge from likeliest-move games" could take away at most about a quarter of the squared error, if a network learned all of it. By the rule it isn't built. "Teach a judge on strong games", taken off the list on Dec 27, gets no new reason. What is left for a better judge: more games and a wider network.
+- **What it means.** By my best estimate, "teach the judge from likeliest-move games" could take away about a quarter of the squared error if a network learned all of it; the interval goes to 40%. *(Reworded 03:46 UTC on the manager's advice: I had written "at most a quarter".)* It isn't built because the rule wasn't met and because all four networks drop alike. "Teach a judge on strong games", taken off the list on Dec 27, gets no new reason. What is left for a better judge: more games and a wider network.
 - **Limits.** Four games a position in each column, so the intervals are wide: a third is not excluded for either.
 
 Raw: `results/phase1/truth/d23.txt`, `drawn.out`; command `python3 drawn.py t23.txt d23.txt`. A3 (one second a move, timed) runs since 03:36 with the machine to itself; check 1 waits.
