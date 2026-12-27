@@ -607,3 +607,7 @@ So a second candidate, added before either has played: `c64` trained (`look64`) 
 | Tyranitar v1.11 | 1,212-1,038, 53.9% +- 1.9 | 1,021-1,004, 50.4% +- 2.2 |
 
 Against Tyranitar v1.10 it was 60.0% and 54.9%: Tyranitar has closed about six of the ten points with one version. Matches against Tyranitar v1.12 and Dragonite v1.12 are running there.
+
+**`d64`, the narrow network taught by the wide one: failed** (15:36 UTC). Against `c64` 50.5% +- 1.3 (4,000 games, 48 steps, given leads), not clear of 50%. v1.5's battle network stays. So v1.6 can only be a new preview network and the repair of the lock check.
+
+**Dragonite v1.13's candidate plays Salamence v1.4's moves** (reported by Dragonite's session, 15:31 UTC): Dragonite v1.12's preview with v1.4's moves beat v1.12 59.0% +- 4.8 and was level with Salamence v1.4 (49.3% +- 4.9; 400 games each, 1 s a move). Matches between the two will then measure mostly the preview.
