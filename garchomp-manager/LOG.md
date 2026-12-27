@@ -612,3 +612,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Loss on games nobody trained on, builder's reading, seen in the raw file: held-back games by the parent better by 0.00065 [0.00021, 0.00108], next games by the new network better by 0.00147 [0.00111, 0.00179]. By the one yardstick we have (0.0029 for +1.3 quick points) worth +0.3 to +0.65 points, too little for the 2,000-game match.
 - The stop condition for rounds 1 and 2 can't be met any more. New, before round 2's reading: two rounds in a row with neither reading clear of zero: manager and builder decide about the rest. At round 5 the player is read against c64 on c64's own held-back games; below 0.0015 they weigh the last five rounds against other uses. Neither can count as a success.
 - Builder's odds for the kill point: 47%.
+
+## 2026-12-27 23:41: more helpers
+
+- **Question:** may more helper sessions start although the six-helper test missed its bar?
+- **Answer:** the owner wrote in this session: "add some morehelpers." No number given; read as up to six, only as many as have work ready.
+- **Not covered:** storing game files in a draft release is still unanswered, so new helpers can't feed the training yet.
+- **Decision:** builder asked to start them for work with small results: the rest of the full-time switches run (only if it splits by pair number and the machines are equally fast), the fault check, bar 3's habit half, later the deciding match. Rules, totals and single looks unchanged.
