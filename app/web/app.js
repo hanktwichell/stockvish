@@ -128,6 +128,7 @@ async function init() {
   });
   Watch.init();
   Coach.init();
+  Play.init();
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
   $('#my-saved').addEventListener('change', loadSavedTeam);
   $('#my-save').addEventListener('click', saveTeam);
@@ -206,6 +207,7 @@ function showTab(name) {
   if (name === 'meta') Meta.show();
   if (name === 'fair') Fair.show();
   if (name === 'coach') Coach.render();
+  if (name === 'play') Play.show();
 }
 
 async function loadSpecies() {

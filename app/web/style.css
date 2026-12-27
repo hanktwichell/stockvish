@@ -10,7 +10,7 @@ h3 { font-size: 16px; margin: 12px 0 6px; }
 .small { font-size: 14px; }
 a { color: var(--accent); text-underline-offset: 3px; }
 .hidden { display: none !important; }
-.topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 10px 20px; background: var(--head); color: var(--head-text); flex-wrap: wrap; }
+.topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 10px 20px; background: var(--head); color: var(--head-text); flex-wrap: wrap; }
 .brand { display: flex; align-items: center; gap: 8px; }
 a.brand { text-decoration: none; color: inherit; }
 .brand img { width: 40px; height: 40px; }
@@ -21,7 +21,7 @@ a.brand { text-decoration: none; color: inherit; }
 .fx-grid label { display: flex; align-items: center; gap: 5px; }
 .fx-grid select { max-width: 120px; padding: 2px 4px; }
 .fx-badge { display: inline-block; font-size: 13px; padding: 0 6px; border-radius: 99px; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); margin-left: 4px; }
-.tabs { display: flex; gap: 20px; }
+.tabs { display: flex; gap: 16px; }
 .tab, .tab:hover { background: transparent; border: 0; border-block: 2px solid transparent; border-radius: 0; color: var(--head-muted); padding: 8px 0; font-size: 17px; font-weight: 600; }
 .tab:hover, .tab.active { color: var(--head-text); }
 .tab.active { border-bottom-color: var(--square-2); }
@@ -42,8 +42,8 @@ a.brand { text-decoration: none; color: inherit; }
 .thinking .clock { white-space: nowrap; }
 .thinking .track { flex: 0 1 180px; min-width: 24px; height: 4px; border-radius: 2px; background: var(--panel-2); overflow: hidden; }
 .thinking .track i { display: block; height: 100%; width: 0; background: var(--accent); }
-#format { max-width: 260px; }
-#engine { max-width: 185px; }
+#format { max-width: 236px; }
+#engine { max-width: 125px; }
 .source { max-width: 135px; line-height: 1.25; font-size: 13px; }
 main { max-width: 1280px; margin: 0 auto; padding: 18px 20px 60px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; margin-bottom: 20px; }

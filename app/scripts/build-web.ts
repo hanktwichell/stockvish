@@ -249,7 +249,7 @@ async function main() {
   for (const f of formats) writeFileSync(path.join(OUT, 'data/curated', `${f.id}.json`), JSON.stringify(await loadCurated(f.id)));
 
   // Offline support (web-src/sw.js): precache everything but the other regulations' usage stats, the engines and the picture reader.
-  const files = listFiles(OUT).filter(f => !/^(engine|salamence|ocr)\//.test(f) && (!/^data\/(usage|curated)\//.test(f) || f.endsWith(`/${formats[0].id}.json`)));
+  const files = listFiles(OUT).filter(f => !/^(engine|engines|salamence|ocr)\//.test(f) && (!/^data\/(usage|curated)\//.test(f) || f.endsWith(`/${formats[0].id}.json`)));
   const buildId = createHash('sha256').update(files.map(f => f + readFileSync(path.join(OUT, f)).length).join()).digest('hex').slice(0, 12);
   writeFileSync(path.join(OUT, 'sw.js'), readFileSync(path.join(WEB_SRC, 'sw.js'), 'utf8')
     .replace('__BUILD_ID__', buildId)

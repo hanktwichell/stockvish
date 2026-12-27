@@ -105,6 +105,8 @@ export interface BotMind {
   /** How often it plays something quite else. */
   blunder?: number;
 }
+/** How its play changes with the game: these replace its fog and blunder, and are added to its style. */
+export interface BotTurn { fog?: number; blunder?: number; style?: BotStyle }
 export type BotMood = 'hello' | 'preview' | 'ko' | 'hit' | 'lostmon' | 'crit' | 'miss' | 'ahead' | 'behind' | 'protect' | 'mega' | 'thinking' | 'win' | 'lose' | 'forfeit';
 export interface Bot {
   id: string;
@@ -120,6 +122,8 @@ export interface Bot {
   group: 'beginner' | 'intermediate' | 'advanced' | 'expert' | 'engine';
   mind: BotMind;
   style: BotStyle;
+  /** When it thinks it's losing (a win chance under 0.35) or winning (over 0.7): panics, gets careless... */
+  moods?: { behind?: BotTurn; ahead?: BotTurn };
   /** Showdown pastes; one is drawn for a game. */
   teams: { name: string; paste: string }[];
   /** What they say; one is drawn. {mon}, {move}, {foe} are filled in where known. */
