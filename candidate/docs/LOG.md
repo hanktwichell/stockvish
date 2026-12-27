@@ -1602,3 +1602,7 @@ Fixed: (1) colours of Florges, Furfrou and Alcremie that our dex doesn't list no
 - **Hooks:** the average likes its own plans 1.31 ± 0.19 points more than `c128` does, so it was at work.
 - **Expected:** +0.5 to 1 for averaging, one chance in four. **Belief now:** averaging helped the openings' error, but not the plans chosen once the judge is a better one. It leaves the plan and the bundle.
 - **Limits:** open sheets, games at 100 steps, one set of 100 teams.
+
+## Two-helper test: the trial here passed, the helpers start, 09:16 UTC
+
+`test.sh` ran from start to end on tiny numbers, both roles side by side against a local stand-in for GitHub: same games on both, training stopped by force and carried on gives the same network to the bit as training straight through. The trial's numbers mean nothing (12 games a shard). Four faults repaired on the way: scripts called without `bash`, a missing log folder, a number format the optimizer's file wouldn't load again, and folder names in the reference line. `reference.txt` was taken twice here and agrees. Hank, directly to this session (about 08:56 UTC): "keep cooking, start the two helpers when ready". The rule of 08:45 stands.

@@ -38,7 +38,7 @@ class Part:
         if rnd: opt.load_state_dict(torch.load(s.f + f'.{rnd}'))
         rng = np.random.default_rng([a.seed, s.k, a.rank, rnd]); v = 0.0
         for i in range(start, min(start + a.every, a.local)):
-            for g in opt.param_groups: g['lr'] = a.lr * min(1, (i + 1) / 200) * (.05 + .95 * .5 * (1 + np.cos(np.pi * min(1, i / a.local))))
+            for g in opt.param_groups: g['lr'] = float(a.lr * min(1, (i + 1) / 200) * (.05 + .95 * .5 * (1 + np.cos(np.pi * min(1, i / a.local)))))
             r, ix = s.src[rng.choice(len(s.src), p=s.p)]; b_ = np.array(r[np.sort(rng.choice(ix, min(bs, len(ix)), replace=False))]); pol = 'opt' in b_.dtype.names
             with torch.autocast('cpu', dtype=torch.bfloat16): lv, lp, w, la, _, _ = losses(net, batch(T, b_, tuple(rng.integers(0, 2, 4))), 1.0, pol)
             loss = lv.mean() + .1 * la.mean() + (lp.sum() / w.sum().clamp(min=1) if pol else 0); opt.zero_grad(); loss.backward()
