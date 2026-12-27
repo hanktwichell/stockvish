@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 20:20 UTC
+Updated: 2026-12-27 21:00 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -43,6 +43,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Matches between engines** are the Versus project's; see `versus/docs/STATE.md`.
 - **Site refresher**: another session that updates the site's figures and pushes to `main` too. That is why `sync-main.sh` runs every minute here.
 
+- **Salamence v1.5, held back** (owner's yes, Dec 27, 20:13 UTC, to replace v1.4 with it; built from `79534031b`, merged as `139f3bc0b`): this machine's processor has no AMX, so its wide preview network (`pvnet=own`) leaves no time for the preview's searches: 0 to 17, against v1.4's 45 to 55 on the same positions and 48 to 56 without the wide network. Its session has to choose and test a remedy without AMX; a changed setting needs the owner's yes. Then run `sal15-switch.sh` (`setup/switch/`): Team S Snow, 250 games, shuffled with v1.3, in v1.4's place. Never give it a team with a Zoroark.
+
 ## Next steps
 1. Repeat the combined-bot test on newer games (see above).
 2. Send each round's result to its project at 250 games.
@@ -52,7 +54,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 6. Start Stockvish 1.0 when its bot rank appears (`https://pokemonshowdown.com/users/stockvish10.json`, group 10).
 
 **Waits on the owner:** Dragonite versions after v1.13; Metagross after v0.3, or v0.3 in Bo3; Salamence v1.3 or v1.4 in Bo3; memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
-**Held back:** nothing.
+**Held back:** Salamence v1.5 (above).
 
 ## Open questions and known faults
 - Heavy work beside the live bots makes the busiest one (Stockvishy, 10 games at once) answer late now and then. `nice` alone doesn't help between programs started separately, because the kernel shares the processor by session group: also write 19 to `/proc/self/autogroup` of the test's own session.
