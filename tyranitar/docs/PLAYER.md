@@ -439,7 +439,11 @@ The ladder's exact setup (`TYR_TURN=0.95`, 2 s, 7.5 s of preview) against v1.10 
 
 **On real ladder turns it is no better than v1.10.** On the 7,088 turns above, as set up for the ladder: 0.0 ± 0.3 points a turn by each one's own judge, -0.1 ± 0.2 by the first engine's, -0.1 ± 0.3 played out. The gain is against engines.
 
-The ladder safety checks of this build are still running.
+Ladder checks in that setup, closed and open sheets, ten games at once: 420 games, 3,191 decisions, no error, no illegal move, no fallback. Slowest move 2.0 s, slowest preview 7.8 s, largest process 47 MB. The first
+run had eight fallbacks: when Zoroark falls while it looks like a partner, the harness's record can show nobody of theirs standing, and only Protect was left to choose. Whoever is known to be alive now takes the slot.
+
+**Known weakness: it dawdles in won games.** Once every action looks certain to win, the favourite is any of them, and it can spend twenty turns on Ally Switch and Protect; one game in 200 against a random player was lost that way. v1.10
+does it as often (10 of 200 games over ten turns for both).
 
 ## Predicting people
 
