@@ -1,0 +1,145 @@
+|t:|1798331048
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1966
+|player|p2|Opponent|101|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798331057
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798331059
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Whimsicott|[spread] 
+|-activate|p2a: Charizard|move: Protect
+|-immune|p2b: Whimsicott
+|move|p1b: Ceruledge|Bitter Blade|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798331061
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Whimsicott|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|113/195
+|-unboost|p1a: Basculegion|spa|1
+|move|p2a: Charizard|Weather Ball|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|5/195
+|move|p1b: Ceruledge|Bitter Blade|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|43/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798331063
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|91/100
+|move|p2b: Whimsicott|Moonblast|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Ceruledge|Bitter Blade|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798331066
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|turn|4
+|
+|t:|1798331068
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Charizard|0 fnt
+|-damage|p2b: Sneasler|8/100
+|faint|p2a: Charizard
+|move|p2b: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|78/277
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798331068
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798331071
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2b: Kingambit|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|-weather|none
+|upkeep
+|
+|t:|1798331071
+|switch|p1b: Regidrago|Regidrago, L50|78/277
+|turn|6
+|
+|t:|1798331074
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Regidrago|Dragon Pulse|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|75/100
+|move|p1a: Staraptor|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Kingambit
+|
+|win|StockvishDragonite

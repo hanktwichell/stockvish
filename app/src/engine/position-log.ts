@@ -9,7 +9,7 @@
  * and ability. Durations come out right because the reader counts timers down at each |upkeep|:
  * an effect with r of its D turns left is started D - r upkeeps before the current turn.
  */
-import { Battle, toID, type PSBattle, type PSPokemon, type PokemonSet } from '../ps.ts';
+import { Battle, STATS, toID, type PSBattle, type PSPokemon, type PokemonSet } from '../ps.ts';
 import { exportTeam, type SetFactory } from '../data/sets.ts';
 import { getFormat } from '../data/formats.ts';
 import { buildWorlds } from './worlds.ts';
@@ -17,9 +17,10 @@ import { createBattle, type ConcreteMon } from './state.ts';
 import { jointActions, describeAction } from './choices.ts';
 import type { Board, MonBoard } from './types.ts';
 import { samePokemon } from './replay-board.ts';
+import type { MonSpreads } from './spreads-worker.ts';
 
 /** What the engine is asked: `best`'s and `policy`'s message without the op. */
-export type EngineQuestion = Pick<EnginePosition, 'log' | 'request' | 'teams' | 'sheets'>;
+export type EngineQuestion = Pick<EnginePosition, 'log' | 'request' | 'teams' | 'sheets' | 'spreads'>;
 
 export interface EnginePosition {
   /** Protocol lines as player 1 (you) saw them. */
@@ -29,6 +30,8 @@ export interface EnginePosition {
   /** Showdown exports [yours, theirs]; theirs only on open sheets. */
   teams: [string, string];
   sheets: 'open' | 'closed';
+  /** What's likely about the opponent's stat points, where a match or the sheet you gave says something. The Engine takes none from `teams` (spreads-worker.ts). */
+  spreads?: MonSpreads[];
   /**
    * Our labels for every legal joint choice, keyed by canonicalChoice(); a second key without
    * targets catches moves one side writes a target for and the other doesn't.
@@ -278,6 +281,14 @@ export function positionLog(board: Board, factory: SetFactory): EnginePosition {
     wordsOpp[words] = j.actions.map(a => describeAction(battle, 1, a)).filter(Boolean);
   }
 
+  // Points that aren't just the usual ones are known. The usual ones are the app's guess, and the Engine draws its own.
+  const spreads: MonSpreads[] = closed ? [] : board.opp.mons.flatMap(({ set }) => {
+    if (!set) return [];
+    if (set.spreads?.length) return [{ species: set.species, sets: set.spreads }];
+    const usual = factory.likelySpread(set.species, { item: set.item, nature: set.nature });
+    return !set.evs || STATS.every(k => !set.evs[k]) || STATS.every(k => (set.evs[k] || 0) === (usual[k] || 0)) ? [] : [{ species: set.species, sets: [{ w: 1, evs: set.evs }] }];
+  });
+
   return {
     labels: labelsFor(0),
     labelsOpp: labelsFor(1),
@@ -286,6 +297,7 @@ export function positionLog(board: Board, factory: SetFactory): EnginePosition {
     request,
     teams: [exportTeam(teamSets[0]), closed ? '' : exportTeam(teamSets[1])],
     sheets: board.sheets,
+    ...(spreads.length ? { spreads } : {}),
   };
 }
 

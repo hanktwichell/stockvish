@@ -1,0 +1,129 @@
+|t:|1798273085
+|gametype|doubles
+|player|p1|Stockvishy|266|1828
+|player|p2|Opponent|101|1819
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798273094
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798273098
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p1a: Raichu|Focus Blast|p2a: Farigiraf
+|-damage|p2a: Farigiraf|54/100
+|move|p2b: Tatsugiri|Draco Meteor|p1b: Rillaboom
+|-damage|p1b: Rillaboom|35/204
+|-unboost|p2b: Tatsugiri|spa|2
+|move|p1b: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1798273100
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|turn|2
+|
+|t:|1798273103
+|move|p1a: Raichu|Zap Cannon|p2a: Sylveon
+|-damage|p2a: Sylveon|45/100
+|-status|p2a: Sylveon|par
+|move|p2b: Tatsugiri|Muddy Water|p1b: Arcanine|[spread] p1a,p1b
+|-supereffective|p1b: Arcanine|2
+|-damage|p1a: Raichu|85/137
+|-damage|p1b: Arcanine|10/202
+|-unboost|p1a: Raichu|accuracy|1
+|move|p1b: Arcanine|Flare Blitz|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|
+|-heal|p1a: Raichu|93/137|[from] Grassy Terrain
+|-heal|p1b: Arcanine|22/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798273104
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|3
+|
+|t:|1798273107
+|move|p1b: Arcanine|Extreme Speed|p2a: Torkoal
+|-damage|p2a: Torkoal|79/100
+|move|p1a: Raichu|Zap Cannon|p2a: Torkoal
+|-crit|p2a: Torkoal
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|move|p2b: Tatsugiri|Muddy Water|p1a: Raichu|[spread] p1a
+|-miss|p2b: Tatsugiri|p1b: Arcanine
+|-damage|p1a: Raichu|71/137
+|-unboost|p1a: Raichu|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Raichu|79/137|[from] Grassy Terrain
+|-heal|p1b: Arcanine|34/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798273110
+|move|p1b: Arcanine|Extreme Speed|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|66/100
+|move|p1a: Raichu|Zap Cannon|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|4/100
+|-status|p2b: Tatsugiri|par
+|move|p2b: Tatsugiri|Muddy Water|p1b: Arcanine|[spread] p1a,p1b
+|-supereffective|p1b: Arcanine|2
+|-damage|p1a: Raichu|54/137
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Raichu|62/137|[from] Grassy Terrain
+|-heal|p2b: Tatsugiri|10/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798273110
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|turn|5
+|
+|t:|1798273112
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Annihilape|Drain Punch|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|win|Stockvishy

@@ -1,0 +1,156 @@
+|t:|1798319544
+|gametype|doubles
+|player|p1|Opponent|170|1504
+|player|p2|Stockvishy|170|1585
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798319553
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798319556
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|41/100
+|move|p1b: Basculegion|Muddy Water|p2a: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|16/150
+|-damage|p2b: Staraptor|102/189
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|53/150|[from] item: Sitrus Berry
+|move|p2b: Staraptor|Close Combat|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|65/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798319558
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Staraptor|Brave Bird|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2b: Staraptor|72/189|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798319558
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|turn|3
+|
+|t:|1798319561
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|16/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-enditem|p1a: Archaludon|Sitrus Berry|[eat]
+|-heal|p1a: Archaludon|41/100|[from] item: Sitrus Berry
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798319564
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|4
+|
+|t:|1798319566
+|move|p2b: Ninetales|Blizzard|p1a: Archaludon|[spread] p1a,p1b
+|-resisted|p1b: Golisopod|1
+|-damage|p1a: Archaludon|11/100
+|-damage|p1b: Golisopod|81/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Ceruledge|Bitter Blade|p1b: Golisopod
+|-damage|p1b: Golisopod|43/100
+|-heal|p2a: Ceruledge|88/150|[from] drain|[of] p1b: Golisopod
+|move|p1a: Archaludon|Dragon Pulse|p2a: Ceruledge
+|-damage|p2a: Ceruledge|3/150
+|move|p1b: Golisopod|Iron Head|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798319567
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|5
+|
+|t:|1798319569
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Golisopod
+|-damage|p1b: Golisopod|28/100
+|move|p2b: Glimmora|Power Gem|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|move|p1a: Archaludon|Dragon Pulse|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798319572
+|move|p2b: Glimmora|Power Gem|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|win|Stockvishy

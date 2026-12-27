@@ -1,0 +1,127 @@
+|t:|1798278766
+|gametype|doubles
+|player|p1|Opponent|1|1861
+|player|p2|StockvishTyranitar|170|2035
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798278775
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798278780
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Raichu|Zap Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|125/224
+|-status|p2a: Farigiraf|par
+|move|p2b: Dragonite|Dragon Pulse|p1a: Armarouge
+|-damage|p1a: Armarouge|29/100
+|move|p1a: Armarouge|Armor Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|2/224 par
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|58/224 par|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Psychic|p1b: Raichu
+|-damage|p1b: Raichu|58/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798278783
+|move|p1b: Raichu|Zap Cannon|p2b: Dragonite
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|101/168
+|-status|p2b: Dragonite|par
+|move|p1a: Armarouge|Armor Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-unboost|p1a: Armarouge|def|1
+|-unboost|p1a: Armarouge|spd|1
+|faint|p2a: Farigiraf
+|move|p2b: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798278786
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798278789
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p1b: Sneasler|Rock Slide|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Basculegion|161/210
+|-damage|p2b: Dragonite|33/168 par
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|
+|t:|1798278791
+|switch|p1b: Armarouge|Armarouge, L50, M|29/100
+|turn|4
+|
+|t:|1798278793
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2a: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|45/100
+|-damage|p2a: Basculegion|126/210|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|move|p2b: Dragonite|Dragon Pulse|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p1b: Armarouge|Expanding Force|p2b: Dragonite|[spread] p2a,p2b
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Dragonite
+|
+|upkeep
+|
+|t:|1798278795
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798278797
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|
+|win|StockvishTyranitar

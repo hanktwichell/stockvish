@@ -1,0 +1,144 @@
+|t:|1798279670
+|gametype|doubles
+|player|p1|Opponent|1|1789
+|player|p2|StockvishTyranitar|170|2043
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798279678
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798279681
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Armarouge
+|-damage|p1a: Armarouge|29/100
+|move|p1a: Armarouge|Expanding Force|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798279684
+|move|p1b: Raichu|Zap Cannon|p2b: Dragonite
+|-damage|p2b: Dragonite|120/168
+|-status|p2b: Dragonite|par
+|move|p1a: Armarouge|Expanding Force|p2b: Dragonite
+|-damage|p2b: Dragonite|50/168 par
+|move|p2b: Dragonite|Heat Wave|p1b: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Armarouge|1
+|-damage|p1a: Armarouge|8/100
+|-damage|p1b: Raichu|60/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798279687
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Farigiraf|Psychic|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p2b: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798279688
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|4
+|
+|t:|1798279692
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1b: Indeedee|Psyshock|p2a: Kingambit
+|-immune|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798279693
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|turn|5
+|
+|t:|1798279698
+|move|p2b: Farigiraf|Helping Hand|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Indeedee|Helping Hand|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Kingambit|173/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798279699
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Armarouge|Armarouge, L50, M|8/100
+|turn|6
+|
+|t:|1798279701
+|move|p1b: Armarouge|Protect|p1b: Armarouge
+|-singleturn|p1b: Armarouge|Protect
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|move|p2a: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2b: Basculegion|Liquidation|p1b: Armarouge
+|-activate|p1b: Armarouge|move: Protect
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798279707
+|move|p1b: Armarouge|Expanding Force|p2b: Basculegion|[spread] p2b
+|-immune|p2a: Kingambit
+|-damage|p2b: Basculegion|78/210
+|move|p2b: Basculegion|Last Respects|p1b: Armarouge
+|-supereffective|p1b: Armarouge|1
+|-damage|p1b: Armarouge|0 fnt
+|faint|p1b: Armarouge
+|
+|win|StockvishTyranitar

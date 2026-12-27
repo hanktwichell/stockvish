@@ -1,0 +1,173 @@
+|t:|1798308180
+|gametype|doubles
+|player|p1|Opponent|265|1738
+|player|p2|Stockvishy|266|1690
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Farigiraf, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798308189
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798308198
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Rillaboom|Fake Out|p2a: Floette
+|-crit|p2a: Floette
+|-damage|p2a: Floette|133/173
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|36/100
+|move|p1a: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Staraptor|67/100|[from] Recoil
+|cant|p2a: Floette|flinch
+|
+|-heal|p2a: Floette|143/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|42/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798308200
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|2
+|
+|t:|1798308206
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Floette|Dazzling Gleam|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Rillaboom|3/100
+|faint|p1a: Staraptor
+|
+|-heal|p1b: Rillaboom|9/100|[from] Grassy Terrain
+|-heal|p2a: Floette|153/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798308206
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|3
+|
+|t:|1798308209
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p2a: Floette|163/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798308210
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798308213
+|move|p1b: Regidrago|Draco Meteor|p2b: Rillaboom
+|-damage|p2b: Rillaboom|21/204
+|-unboost|p1b: Regidrago|spa|2
+|move|p1a: Heatran|Heat Wave|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|130/173
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p2a: Floette|140/173|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798308215
+|move|p1b: Regidrago|Earth Power|p2a: Floette
+|-damage|p2a: Floette|130/173
+|move|p1a: Heatran|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|70/173
+|-unboost|p2a: Floette|spd|1
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p2a: Floette|80/173|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798308218
+|move|p1b: Regidrago|Earth Power|p2a: Floette
+|-damage|p2a: Floette|71/173
+|move|p1a: Heatran|Flash Cannon|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|11/173
+|-unboost|p2a: Floette|spd|1
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|7
+|
+|t:|1798308220
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Regidrago|Earth Power|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Heatran|Flash Cannon|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798308222
+|move|p1b: Regidrago|Draco Meteor|p2a: Floette
+|-immune|p2a: Floette
+|move|p1a: Heatran|Earth Power|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Opponent

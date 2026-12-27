@@ -2,14 +2,14 @@
 # ace.sh BOT   one hand-picked team and play style at a time on a model's own account, 250 games each (ace-next.js). Waits for the account's bot rank.
 # Salamence's rounds are played on Stockvishy (the owner, Dec 24: "have salamence take over the bo3 account and run best of 1s on ladder") until StockvishSalamence has its rank.
 # StockvishDragonite's rounds are played on Stockvish Bot until its own rank comes (the owner, Dec 23: "yeah play on stockvish bot"), then move over mid-round. Safe to restart: counts come from the game files.
-S=${LAD:-/tmp/claude-0/s/101101452924/scratchpad/ladder}; BOT=${1:?stockvishtyranitar|stockvishdragonite|stockvishsalamence|stockvishmetagross}; CONC=${CONC:-5}; EVERY=${EVERY:-300}; export SHOWDOWN_DIR=$S/ps TYR_TRUST=0.65/0.05/0.2/0.95
-case $BOT in stockvishdragonite) STAND=stockvishbot V=1.8 ;; stockvishsalamence) STAND=stockvishy V=1.7 MEM=none ;; stockvishmetagross) STAND= V=1.7 MEM=none ;; *) STAND= V=1.7 MEM=$S/mem-tyranitar-v1.8.json ;; esac   # V: the folder of the client; Tyranitar's and Salamence's own programs run in v1.7's; Salamence keeps no memory
+S=${LAD:-/tmp/claude-0/s/101101452924/scratchpad/ladder}; BOT=${1:?stockvishtyranitar|stockvishdragonite|stockvishsalamence|stockvishmetagross}; CONC=${CONC:-5}; EVERY=${EVERY:-300}; export SHOWDOWN_DIR=$S/ps TYR_TRUST=0.65/0.05/0.2/0.95 TYR_TURN=0.95
+case $BOT in stockvishdragonite) STAND=stockvishbot V=1.9 ;; stockvishsalamence) STAND=stockvishy V=1.9 MEM=none ;; stockvishmetagross) STAND= V=1.9 MEM=none ;; *) STAND= V=1.7 MEM=$S/mem-tyranitar-v1.8.json ;; esac   # V: the folder of the client; Tyranitar's own program runs in v1.7's, Salamence's and (from v0.3) Metagross's in v1.9's, which knows the shared memory and doesn't take a swapped item for the owner's; each names its memory in its spec
 MEM=${MEM:-$S/mem-v$V.json}
 rank() { curl -s -m 20 https://pokemonshowdown.com/users/$BOT.json | node -e 'let g=0;try{g=JSON.parse(require("fs").readFileSync(0)).group}catch{}console.log(g)'; }
 ranked() { [ -e $S/ranked-$BOT ] && return 0; [ "$(rank)" = 10 ] || return 1; touch $S/ranked-$BOT; echo "=== $BOT has the bot rank at $(date -u +%H:%M:%S)"; }
 if [ -z "$STAND" ]; then until ranked; do sleep $EVERY; done; fi
 # a round planned before the first game starts now
-flock $S/publish.lock node -e 'const fs=require("fs"),f="/home/user/vgc-engine/ladder/versions.json",d=JSON.parse(fs.readFileSync(f));for(const v of d.versions)if(v.aces&&v.aces.account.toLowerCase()===process.argv[1])for(const r of v.aces.rounds)r.start||=new Date().toISOString().slice(0,19)+"Z";fs.writeFileSync(f,JSON.stringify(d,null,1)+"\n")' $BOT
+flock $S/publish.lock node -e 'const fs=require("fs"),f="/home/user/vgc-engine/ladder/versions.json",d=JSON.parse(fs.readFileSync(f));for(const v of d.versions)if(v.aces&&v.aces.account.toLowerCase()===process.argv[1])for(const r of v.aces.rounds)r.start||=new Date().toISOString().slice(0,19)+"Z";fs.writeFileSync(f+".tmp-ace",JSON.stringify(d,null,1)+"\n");fs.renameSync(f+".tmp-ace",f)' $BOT
 next() { flock $S/publish.lock bash $S/publish-now.sh; flock $S/publish.lock node $S/ace-next.js $BOT; flock $S/publish.lock bash $S/publish-now.sh; }
 while :; do
   [ ! -e $S/STOP-$BOT ] || { echo "=== stop file"; exit 0; }

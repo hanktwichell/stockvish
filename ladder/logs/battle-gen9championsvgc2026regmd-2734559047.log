@@ -1,0 +1,143 @@
+|t:|1798264223
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1863
+|player|p2|Opponent|101|1831
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798264230
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798264236
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Raichu|Zap Cannon|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|36/100
+|-status|p2a: Kangaskhan|par
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|0 fnt
+|faint|p2a: Kangaskhan
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798264236
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|2
+|
+|t:|1798264240
+|move|p2b: Farigiraf|Helping Hand|p2a: Torkoal
+|-singleturn|p2a: Torkoal|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Torkoal|Eruption|p1b: Kingambit|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798264242
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Torkoal|Eruption|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Farigiraf|Psychic Noise|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798264244
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|4
+|
+|t:|1798264246
+|move|p2a: Torkoal|Eruption|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|2
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Arcanine|146/202
+|faint|p1a: Raichu
+|move|p2b: Farigiraf|Psychic Noise|p1b: Arcanine
+|-damage|p1b: Arcanine|88/202
+|-start|p1b: Arcanine|move: Heal Block
+|move|p1b: Arcanine|Head Smash|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798264246
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, M|187/207
+|turn|5
+|
+|t:|1798264250
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|12/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|37/100|[from] item: Sitrus Berry
+|-damage|p1a: Kingambit|167/207|[from] item: Life Orb
+|move|p2a: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Kingambit|79/207
+|-damage|p1b: Arcanine|46/202
+|move|p2b: Farigiraf|Psychic Noise|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Kingambit|91/207|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|43/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798264252
+|move|p2b: Farigiraf|Thunderbolt|p1a: Kingambit
+|-damage|p1a: Kingambit|42/207
+|move|p2a: Sylveon|Hyper Voice|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

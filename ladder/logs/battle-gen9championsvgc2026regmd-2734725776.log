@@ -1,0 +1,189 @@
+|t:|1798303946
+|gametype|doubles
+|player|p1|Opponent|102|1802
+|player|p2|Stockvishy|266|1896
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798303967
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798303994
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Whimsicott|Charm|p1a: Staraptor
+|-boost|p1a: Staraptor|atk|2
+|move|p1a: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|28/226
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|84/226|[from] item: Sitrus Berry
+|move|p2b: Dragonite|Heat Wave|p1b: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Staraptor|79/100
+|-damage|p1b: Whimsicott|33/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798304013
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Whimsicott|Light Screen|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Farigiraf|Psychic|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Staraptor|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|upkeep
+|
+|t:|1798304014
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|3
+|
+|t:|1798304041
+|move|p2a: Farigiraf|Psychic|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|47/100
+|move|p1b: Incineroar|Darkest Lariat|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p2b: Dragonite|Heat Wave|p1a: Staraptor|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-crit|p1b: Incineroar
+|-damage|p1a: Staraptor|34/100
+|-damage|p1b: Incineroar|79/100
+|move|p1a: Staraptor|Roost|p1a: Staraptor
+|-heal|p1a: Staraptor|84/100
+|-singleturn|p1a: Staraptor|move: Roost
+|
+|upkeep
+|
+|t:|1798304043
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798304053
+|move|p1b: Incineroar|Darkest Lariat|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|24/210
+|move|p2a: Basculegion|Last Respects|p1a: Staraptor
+|-damage|p1a: Staraptor|42/100
+|move|p2b: Dragonite|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|16/100
+|move|p1a: Staraptor|Close Combat|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|118/168
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|
+|upkeep
+|turn|5
+|
+|t:|1798304058
+|move|p1b: Incineroar|Parting Shot|p2b: Dragonite
+|-unboost|p2b: Dragonite|atk|1
+|-unboost|p2b: Dragonite|spa|1
+|
+|t:|1798304059
+|switch|p1b: Regidrago|Regidrago, L50|100/100|[from] Parting Shot
+|move|p2a: Basculegion|Liquidation|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|46/100
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798304059
+|switch|p1a: Incineroar|Incineroar, L50, M|79/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|6
+|
+|t:|1798304062
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Incineroar|Fake Out|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Regidrago|36/100|[from] item: Life Orb
+|
+|-sideend|p1: Opponent|move: Light Screen
+|upkeep
+|
+|t:|1798304063
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|7
+|
+|t:|1798304065
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Incineroar|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|45/207
+|-damage|p1a: Incineroar|52/100|[from] Recoil
+|move|p2a: Kingambit|Low Kick|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|upkeep
+|turn|8
+|
+|t:|1798304067
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|Stockvishy

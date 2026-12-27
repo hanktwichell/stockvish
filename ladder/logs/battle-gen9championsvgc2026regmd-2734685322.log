@@ -1,0 +1,135 @@
+|t:|1798296503
+|gametype|doubles
+|player|p1|Opponent|169|1582
+|player|p2|Stockvishy|266|1679
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798296512
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798296514
+|switch|p1a: Latias|Latias, L50, F|100/100
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|181/204
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|9/100
+|cant|p2a: Rillaboom|flinch
+|
+|-heal|p1b: Rillaboom|15/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|193/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798296519
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p2b: Sneasler|Dire Claw|p1a: Latias
+|-damage|p1a: Latias|60/100
+|-status|p1a: Latias|psn
+|move|p1a: Latias|Mist Ball|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|High Horsepower|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-damage|p1a: Latias|48/100 psn|[from] psn
+|upkeep
+|-enditem|p1a: Latias|Sitrus Berry|[eat]
+|-heal|p1a: Latias|73/100 psn|[from] item: Sitrus Berry
+|
+|t:|1798296521
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Rillaboom|Rillaboom, L50, M|15/100
+|turn|3
+|
+|t:|1798296527
+|move|p1b: Rillaboom|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|178/204
+|move|p1a: Latias|Tailwind|p1a: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p2a: Rillaboom|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-damage|p1a: Latias|0 fnt
+|faint|p1a: Latias
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|-heal|p1b: Rillaboom|20/100y|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|190/204|[from] Grassy Terrain
+|-heal|p2b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798296528
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|turn|4
+|
+|t:|1798296534
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|154/204
+|move|p1a: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Rillaboom|Wood Hammer|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Rillaboom|100/204|[from] Recoil
+|
+|-heal|p1b: Rillaboom|26/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|112/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798296534
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|5
+|
+|t:|1798296537
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|5/205
+|move|p2b: Basculegion|Flip Turn|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|6/100
+|move|p2a: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Rillaboom|107/204|[from] Recoil
+|
+|win|Stockvishy

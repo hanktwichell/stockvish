@@ -1,0 +1,162 @@
+|t:|1798289241
+|gametype|doubles
+|player|p1|Stockvishy|266|1888
+|player|p2|Opponent|102|1898
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kommo-o, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798289261
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Heatran|Heatran, L50, M|198/198
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798289280
+|switch|p2a: Kommo-o|Kommo-o, L50, F|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|86/100
+|cant|p2b: Raichu|flinch
+|move|p1b: Heatran|Heat Wave|p2a: Kommo-o|[spread] p2a,p2b
+|-resisted|p2a: Kommo-o|1
+|-damage|p2a: Kommo-o|80/100
+|-damage|p2b: Raichu|28/100
+|
+|-heal|p2b: Raichu|34/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|86/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|92/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798289298
+|move|p1a: Raichu|Focus Blast|p2a: Kommo-o
+|-damage|p2a: Kommo-o|38/100
+|move|p2b: Raichu|Zap Cannon|p1b: Heatran
+|-damage|p1b: Heatran|86/198
+|-status|p1b: Heatran|par
+|move|p2a: Kommo-o|Aura Sphere|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-heal|p2b: Raichu|40/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|45/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|51/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798289300
+|switch|p1b: Sneasler|Sneasler, L50, M|157/157
+|turn|3
+|
+|t:|1798289321
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Kommo-o|Protect|p2a: Kommo-o
+|-singleturn|p2a: Kommo-o|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kommo-o
+|-activate|p2a: Kommo-o|move: Protect
+|
+|-heal|p2b: Raichu|47/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|57/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|63/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798289334
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|move|p1a: Raichu|Focus Blast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|63/100
+|move|p1b: Sneasler|Close Combat|p2a: Kommo-o
+|-damage|p2a: Kommo-o|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kommo-o
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|-heal|p2b: Rillaboom|69/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798289335
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|47/100
+|turn|5
+|
+|t:|1798289341
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|133/157
+|cant|p1b: Sneasler|flinch
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Rillaboom|Wood Hammer|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Rillaboom|47/100|[from] Recoil
+|
+|-heal|p1b: Sneasler|142/157|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|53/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798289342
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798289345
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1a: Rillaboom|High Horsepower|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|-heal|p1b: Sneasler|151/157|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798289347
+|move|p1b: Sneasler|Dire Claw|p2a: Gengar
+|-resisted|p2a: Gengar|2
+|-damage|p2a: Gengar|82/100
+|move|p2a: Gengar|Sludge Bomb|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|73/207
+|-status|p1a: Rillaboom|psn
+|move|p1a: Rillaboom|High Horsepower|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|-start|p1a: Rillaboom|Disable|High Horsepower|[from] ability: Cursed Body|[of] p2a: Gengar
+|faint|p2a: Gengar
+|
+|win|Stockvishy

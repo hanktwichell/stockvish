@@ -1,0 +1,167 @@
+|t:|1798287942
+|gametype|doubles
+|player|p1|StockvishMetagross|265|2037
+|player|p2|Opponent|101|1895
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798287950
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798287957
+|switch|p2b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|move|p1a: Ninetales|Blizzard|p2b: Torkoal|[spread] p2a,p2b
+|-resisted|p2b: Torkoal|1
+|-damage|p2a: Farigiraf|62/100
+|-damage|p2b: Torkoal|73/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798287958
+|switch|p2a: Tatsugiri|Tatsugiri, L50, F|100/100
+|turn|2
+|
+|t:|1798287965
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Torkoal|Weather Ball|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798287970
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2a: Sylveon|Protect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1b: Kingambit|Iron Head|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|move|p2b: Torkoal|Weather Ball|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798287970
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|4
+|
+|t:|1798287974
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Ceruledge|Bitter Blade|p2a: Sylveon
+|-damage|p2a: Sylveon|48/100
+|move|p2a: Sylveon|Hyper Voice|p1b: Ninetales|[spread] p1a
+|-activate|p1b: Ninetales|move: Protect
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|120/150
+|move|p2b: Torkoal|Weather Ball|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798287977
+|move|p1b: Ninetales|Blizzard|p2a: Sylveon|[spread] p2a,p2b
+|-resisted|p2b: Torkoal|1
+|-damage|p2a: Sylveon|23/100
+|-damage|p2b: Torkoal|49/100
+|move|p1a: Ceruledge|Bitter Blade|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|-heal|p1a: Ceruledge|143/150|[from] drain|[of] p2a: Sylveon
+|faint|p2a: Sylveon
+|move|p2b: Torkoal|Weather Ball|p1b: Ninetales
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|111/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798287978
+|switch|p2a: Tatsugiri|Tatsugiri, L50, F|100/100
+|turn|6
+|
+|t:|1798287980
+|detailschange|p2a: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2a: Tatsugiri|Special Order|boost
+|-boost|p2a: Tatsugiri|spa|1
+|move|p1b: Ninetales|Freeze-Dry|p2a: Tatsugiri
+|-supereffective|p2a: Tatsugiri|2
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|move|p1a: Ceruledge|Bitter Blade|p2b: Torkoal
+|-resisted|p2b: Torkoal|1
+|-damage|p2b: Torkoal|31/100
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2b: Torkoal
+|move|p2b: Torkoal|Weather Ball|p1b: Ninetales
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|70/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798287982
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Torkoal
+|-resisted|p2b: Torkoal|1
+|-damage|p2b: Torkoal|12/100
+|move|p2b: Torkoal|Weather Ball|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|115/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798287985
+|move|p1b: Ninetales|Encore|p2b: Torkoal
+|-start|p2b: Torkoal|Encore
+|move|p1a: Ceruledge|Bitter Blade|p2b: Torkoal
+|-resisted|p2b: Torkoal|1
+|-damage|p2b: Torkoal|0 fnt
+|-heal|p1a: Ceruledge|126/150|[from] drain|[of] p2b: Torkoal
+|faint|p2b: Torkoal
+|
+|win|StockvishMetagross

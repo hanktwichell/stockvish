@@ -1,0 +1,154 @@
+|t:|1798291002
+|gametype|doubles
+|player|p1|Stockvishy|266|1844
+|player|p2|Opponent|102|1851
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798291019
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Primarina|Primarina, L50, F|187/187
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|1
+|
+|t:|1798291045
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|10/100
+|-status|p2a: Sneasler|par
+|move|p2b: Archaludon|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2b: Archaludon|spa|2
+|faint|p1a: Raichu
+|cant|p2a: Sneasler|par
+|move|p1b: Primarina|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798291048
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|2
+|
+|t:|1798291068
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Archaludon|Snarl|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Heatran|185/198
+|-damage|p1b: Primarina|181/187
+|-unboost|p1a: Heatran|spa|1
+|-unboost|p1b: Primarina|spa|1
+|move|p1a: Heatran|Earth Power|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|60/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p1b: Primarina|Moonblast|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|16/100
+|
+|-heal|p1b: Primarina|187/187|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798291086
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Salamence|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|154/198
+|-damage|p1b: Primarina|127/187
+|move|p1a: Heatran|Heat Wave|p2a: Salamence|[spread] p2b
+|-miss|p1a: Heatran|p2a: Salamence
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|49/100
+|move|p1b: Primarina|Hyper Voice|p2a: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|2/100
+|-damage|p2b: Kingambit|26/100
+|
+|-heal|p1b: Primarina|138/187|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798291092
+|move|p2a: Salamence|Hyper Voice|p1a: Heatran|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|121/198
+|-damage|p1b: Primarina|69/187
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|-damage|p2b: Kingambit|16/100|[from] item: Life Orb
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Salamence
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798291093
+|switch|p2a: Archaludon|Archaludon, L50, M|60/100
+|switch|p1b: Sneasler|Sneasler, L50, F|157/157
+|turn|5
+|
+|t:|1798291095
+|move|p1b: Sneasler|Fake Out|p2a: Archaludon
+|-resisted|p2a: Archaludon|1
+|-damage|p2a: Archaludon|55/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|cant|p2a: Archaludon|flinch
+|move|p1a: Heatran|Earth Power|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|18/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798291097
+|move|p1b: Sneasler|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Archaludon
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|win|Stockvishy

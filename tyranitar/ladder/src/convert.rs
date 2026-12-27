@@ -73,6 +73,17 @@ pub fn position(b: &vs::Battle, base: &[Vec<tb::Mon>; 2], seed: u64) -> tb::Batt
             y.fallen = u.fallen; y.commanding = u.commanding; y.commanded = u.commanded.is_some();
         }
     }
+    // a switch in the middle of a turn: who still moves after it, and what this turn did to them
+    if b.request == RequestKind::Switch && b.mid_turn && b.queue[..b.qlen as usize].iter().any(|a| a.kind == vs::ActionKind::Residual) {
+        let mut acts = [tb::Act::Pass; 4];
+        for a in b.queue[..b.qlen as usize].iter().filter(|a| a.kind == vs::ActionKind::Move) {
+            let p = Pos { side: a.side, slot: a.slot }; let k = (a.side * 2 + a.slot) as usize; if b.sides[a.side as usize].active[a.slot as usize] != a.mon { continue; }
+            acts[k] = tb::Act::Move { slot: a.arg, target: p.from_loc(a.target_loc).map_or((1 - a.side) * 2, |q| q.side * 2 + q.slot), mega: false };
+        }
+        for s in 0..2 { g.sides[s].wide = b.sides[s].cond.wide_guard; g.sides[s].quick = b.sides[s].cond.quick_guard; for k in 0..2 { let i = b.sides[s].active[k]; if i == tb::NONE { continue; } let (u, y) = (&b.sides[s].mons[i as usize].vol, &mut g.sides[s].mons[i as usize].v);
+            y.flinch = u.flinch; y.help = u.helping_hand; y.endure = u.endure; y.roost = u.roost; if u.follow_me { y.follow = td::Fx::FollowMe; } else if u.rage_powder { y.follow = td::Fx::RagePowder; } } }
+        g.still_to_come(acts);
+    }
     g
 }
 
@@ -96,6 +107,15 @@ pub fn action(side: usize, slot: usize, a: tb::Act, opts: &[SlotChoice]) -> Opti
                 .map(|x| **x)
         }
     }
+}
+/// Zoroark's Illusion can leave the harness's record with nobody of theirs standing though a turn is asked for (Zoroark fell, and the
+/// one it looked like is on the bench). Then nothing can be aimed at; so whoever is known to be left takes the slot.
+pub fn someone_stands(v: &mut serde_json::Value) {
+    if v["request"] != "move" { return; } let Some(o) = v["side"].as_u64().map(|x| 1 - x.min(1) as usize) else { return };
+    let Some(l) = v["sides"][o]["pokemon"].as_array_mut() else { return }; let up = |x: &serde_json::Value| x["fainted"] != true && x["hpPercent"].as_f64().map_or(true, |h| h > 0.0);
+    if l.iter().any(|x| !x["active"].is_null() && up(x)) { return; }
+    let Some(i) = l.iter().position(|x| x["revealed"] == true && up(x)) else { return };
+    let at = l.iter().find_map(|x| x["active"].as_u64()).unwrap_or(0); for x in l.iter_mut() { if x["active"] == at { x["active"] = serde_json::Value::Null; } } l[i]["active"] = at.into();
 }
 /// A Pokémon as Tyranitar builds it from a set, before anything happened to it. A move Tyranitar doesn't know does nothing.
 pub fn mon(m: &vs::Mon) -> tb::Mon {
@@ -131,6 +151,17 @@ pub fn back(b: &vs::Battle, g: &tb::Battle, side: usize, c: &vgc::sim::choice::C
 
 #[cfg(test)]
 mod tests {
+    /// Zoroark fell while it looked like Farigiraf: the record has nobody left standing
+    #[test]
+    fn a_fallen_illusion_leaves_the_real_one_standing() {
+        let mon = |n: &str, at: Option<u8>, hp: u32, seen: bool| serde_json::json!({"species": n, "baseSpecies": n, "ability": "", "item": "", "moves": ["protect", "psychic"], "nature": "modest", "hpPercent": hp, "fainted": hp == 0, "active": at, "revealed": seen, "brought": seen as u8});
+        let side = |l: Vec<serde_json::Value>| serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": l}); let ours = || side(vec![mon("kingambit", Some(0), 100, true), mon("garchomp", Some(1), 100, true)]);
+        let mut v = serde_json::json!({"request": "move", "side": 0, "turn": 9, "field": {}, "sides": [ours(), side(vec![mon("ditto", None, 100, false), mon("zoroark", Some(1), 0, true), mon("farigiraf", None, 44, true), mon("sneasler", None, 0, true)])]});
+        super::someone_stands(&mut v); let at = |v: &serde_json::Value| v["sides"][1]["pokemon"].as_array().unwrap().iter().map(|x| x["active"].as_u64()).collect::<Vec<_>>(); assert_eq!(at(&v), [None, None, Some(1), None]);
+        let (g, _) = super::read(&vgc::position::from_json(&v).unwrap(), 1); assert!(g.up(2) || g.up(3)); let mut l = vec![]; tyranitar::pilot::joints(&g, 0, 14, &mut l); assert!(l.iter().any(|(j, _)| matches!(j[0], super::tb::Act::Move { slot: 1, .. })));
+        // somebody stands: nothing changes
+        let mut w = v.clone(); w["sides"][1]["pokemon"][3] = mon("sneasler", Some(0), 0, true); let before = w.clone(); super::someone_stands(&mut w); assert_eq!(w, before);
+    }
     /// Between turns the state holds only a count of Protects in a row; without it the search takes the next one for certain
     #[test]
     fn a_protect_is_remembered() {

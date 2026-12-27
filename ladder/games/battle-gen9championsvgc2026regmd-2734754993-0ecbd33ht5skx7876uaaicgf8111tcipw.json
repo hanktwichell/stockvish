@@ -1,0 +1,274 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734754993-0ecbd33ht5skx7876uaaicgf8111tcipw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T18:14:00.000Z",
+ "version": "1.5",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 1621,
+  "ratingAfter": 1639,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Raichu",
+   "Kingambit",
+   "Glimmora"
+  ],
+  "leads": [
+   "Raichu",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Focus Blast",
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Glimmora",
+    "moves": [
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1590,
+  "preview": [
+   "Sableye",
+   "Registeel",
+   "Pelipper",
+   "Incineroar",
+   "Gengar",
+   "Archaludon"
+  ],
+  "brought": [
+   "Sableye",
+   "Archaludon",
+   "Pelipper",
+   "Gengar"
+  ],
+  "leads": [
+   "Sableye",
+   "Archaludon"
+  ],
+  "revealed": [
+   {
+    "species": "Sableye",
+    "moves": [
+     "Light Screen",
+     "Reflect",
+     "Skill Swap",
+     "Will-O-Wisp"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Archaludon",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": "Stamina",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Pelipper",
+    "moves": [],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Gengar",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=lookahead:te=5:op:hb:tp",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3425",
+   "engine": true,
+   "info": [
+    "playouts 9112 value 0.844",
+    "oppbring {\"mons\":[{\"name\":\"Sableye\",\"lead\":0.520,\"bring\":0.675},{\"name\":\"Registeel\",\"lead\":0.270,\"bring\":0.636},{\"name\":\"Pelipper\",\"lead\":0.301,\"bring\":0.871},{\"name\":\"Incineroar\",\"lead\":0.237,\"bring\":0.439},{\"name\":\"Gengar\",\"lead\":0.444,\"bring\":0.732},{\"name\":\"Archaludon\",\"lead\":0.228,\"bring\":0.648}],\"leads\":[{\"lead\":[\"Sableye\",\"Gengar\"],\"p\":0.214},{\"lead\":[\"Sableye\",\"Archaludon\"],\"p\":0.105},{\"lead\":[\"Incineroar\",\"Gengar\"],\"p\":0.104},{\"lead\":[\"Sableye\",\"Registeel\"],\"p\":0.104},{\"lead\":[\"Pelipper\",\"Archaludon\"],\"p\":0.078}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3425",
+     "p": 0.867
+    },
+    {
+     "choice": "team 2345",
+     "p": 0.132
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2 mega, move 3 2",
+   "engine": true,
+   "info": [
+    "sims 105796 rows 61 cols 61 dets 4 value 0.882 time 2011 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2 mega, move 3 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.800",
+    "sims 90830 rows 52 cols 46 dets 4 value 0.838 time 2016 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 2, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.201",
+    "sims 103965 rows 52 cols 30 dets 4 value 0.752 time 2021 human 0.181"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, switch 3",
+     "p": 0.473
+    },
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.272
+    },
+    {
+     "choice": "move 2 2, move 3 2",
+     "p": 0.256
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.201",
+    "sims 69762 rows 46 cols 47 dets 4 value 0.931 time 2037 human 0.181"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.751
+    },
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.158
+    },
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.048
+    },
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.025
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.018
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.201",
+    "sims 126412 rows 43 cols 36 dets 4 value 0.999 time 2004 human 0.181"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

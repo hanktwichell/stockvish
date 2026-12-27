@@ -1,0 +1,164 @@
+|t:|1798304695
+|gametype|doubles
+|player|p1|Opponent|169|1791
+|player|p2|Stockvishy|266|1914
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798304704
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|turn|1
+|
+|t:|1798304706
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Raichu
+|-resisted|p2a: Raichu|1
+|-damage|p2a: Raichu|81/137
+|move|p2b: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|50/100g
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798304706
+|switch|p1a: Basculegion|Basculegion-F, L50, F|100/100
+|turn|2
+|
+|t:|1798304708
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Basculegion|Muddy Water|p2a: Raichu|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|163/207
+|-unboost|p2b: Rillaboom|accuracy|1
+|-damage|p1a: Basculegion|90/100|[from] item: Life Orb
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|104/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Basculegion|96/100|[from] Grassy Terrain
+|-heal|p2a: Raichu|89/137|[from] Grassy Terrain
+|-heal|p1b: Archaludon|56/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|116/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798304710
+|move|p2b: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|15/100
+|move|p1a: Basculegion|Muddy Water|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Rillaboom|72/207
+|faint|p2a: Raichu
+|-damage|p1a: Basculegion|5/100|[from] item: Life Orb
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Basculegion|11/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|62/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798304712
+|switch|p2a: Primarina|Primarina, L50, M|187/187
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|turn|4
+|
+|t:|1798304715
+|move|p1a: Basculegion|Muddy Water|p2a: Primarina|[spread] p2b
+|-miss|p1a: Basculegion|p2a: Primarina
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|11/198
+|-damage|p1a: Basculegion|2/100|[from] item: Life Orb
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|move|p2b: Heatran|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|13/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Basculegion|8/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|19/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|23/198|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798304717
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Basculegion|Shadow Ball|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p1b: Archaludon|Flash Cannon|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Basculegion|14/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|25/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|35/198|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798304719
+|move|p1a: Basculegion|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1a: Basculegion|4/100|[from] item: Life Orb
+|
+|win|Opponent

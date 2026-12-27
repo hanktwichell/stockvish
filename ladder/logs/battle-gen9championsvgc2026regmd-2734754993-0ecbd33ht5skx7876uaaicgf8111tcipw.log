@@ -1,0 +1,106 @@
+|t:|1798308840
+|gametype|doubles
+|player|p1|Opponent|colress|1590
+|player|p2|Stockvishy|266|1678
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sableye, L50, M|
+|poke|p1|Registeel, L50|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gengar, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798308852
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sableye|Sableye, L50, M|100/100
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798308871
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p1a: Sableye|Light Screen|p1a: Sableye
+|-sidestart|p1: Opponent|move: Light Screen
+|move|p2a: Raichu|Focus Blast|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-activate|p1b: Archaludon|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798308894
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|move|p1a: Sableye|Reflect|p1a: Sableye
+|-sidestart|p1: Opponent|Reflect
+|move|p2a: Raichu|Focus Blast|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|83/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Pelipper
+|-damage|p1b: Pelipper|40/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|64/100|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798308913
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|move|p1a: Sableye|Skill Swap|p2a: Raichu
+|-activate|p1a: Sableye|Skill Swap|No Guard|Prankster|[of] p2a: Raichu
+|move|p2a: Raichu|Zap Cannon|p1b: Pelipper
+|-supereffective|p1b: Pelipper|2
+|-crit|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798308926
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|4
+|
+|t:|1798308938
+|move|p2a: Raichu|Focus Blast|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|36/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Glimmora|Earth Power|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Sableye|Will-O-Wisp|p2a: Raichu
+|-status|p2a: Raichu|brn
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2a: Raichu|129/137 brn|[from] brn
+|upkeep
+|
+|t:|1798308941
+|switch|p1b: Gengar|Gengar, L50, F|100/100
+|turn|5
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

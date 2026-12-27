@@ -1,0 +1,126 @@
+|t:|1798312891
+|gametype|doubles
+|player|p1|Stockvishy|266|1843
+|player|p2|Opponent|102|1740
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798312922
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798312950
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Rillaboom|Fake Out|p1a: Dragonite
+|-damage|p1a: Dragonite|155/168
+|move|p1b: Rillaboom|Fake Out|p2a: Whimsicott
+|-damage|p2a: Whimsicott|78/100
+|cant|p1a: Dragonite|flinch
+|
+|-heal|p2a: Whimsicott|84/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798312977
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Dragonite|Heat Wave|p2a: Whimsicott|[spread] p2a
+|-start|p2b: Heatran|ability: Flash Fire
+|-supereffective|p2a: Whimsicott|1
+|-crit|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p1b: Rillaboom|U-turn|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|94/100
+|
+|t:|1798312980
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210|[from] U-turn
+|
+|-heal|p2b: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798312980
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798312993
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Heatran|Earth Power|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Dragonite|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|-heal|p2a: Regidrago|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798312996
+|switch|p1a: Milotic|Milotic, L50, F|202/202
+|turn|4
+|
+|t:|1798313004
+|move|p2b: Heatran|Heat Wave|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-crit|p1a: Milotic
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Milotic|133/202
+|-damage|p1b: Basculegion|137/210
+|-status|p1b: Basculegion|brn
+|move|p2a: Regidrago|Dragon Energy|p1a: Milotic|[spread] p1a,p1b
+|-damage|p1a: Milotic|0 fnt
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1a: Milotic
+|faint|p1b: Basculegion
+|-damage|p2a: Regidrago|86/100|[from] item: Life Orb
+|
+|-heal|p2a: Regidrago|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798313007
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|turn|5
+|
+|t:|1798313009
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Regidrago|82/100|[from] item: Life Orb
+|
+|win|Opponent

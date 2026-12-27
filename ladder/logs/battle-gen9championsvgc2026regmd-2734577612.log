@@ -1,0 +1,170 @@
+|t:|1798268868
+|gametype|doubles
+|player|p1|Stockvishy|266|1897
+|player|p2|Opponent|101|1913
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798268877
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Raichu|Raichu, L50, F|167/167
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798268883
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Kangaskhan|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|122/167
+|cant|p1b: Raichu|flinch
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Sylveon
+|-resisted|p2b: Sylveon|1
+|-damage|p2b: Sylveon|69/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798268888
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|34/100
+|-status|p2a: Kangaskhan|par
+|move|p2b: Sylveon|Hyper Voice|p1b: Raichu|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Raichu|23/167
+|move|p2a: Kangaskhan|Hammer Arm|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798268894
+|move|p1a: Kingambit|Sucker Punch|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|0 fnt
+|faint|p2a: Kangaskhan
+|-damage|p1a: Kingambit|167/207|[from] item: Life Orb
+|move|p1b: Raichu|Zap Cannon|p2b: Sylveon
+|-damage|p2b: Sylveon|28/100
+|-status|p2b: Sylveon|par
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|76/207
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798268896
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|4
+|
+|t:|1798268901
+|move|p1b: Basculegion|Last Respects|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|7/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|31/100|[from] item: Sitrus Berry
+|-damage|p1a: Kingambit|56/207|[from] item: Life Orb
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798268901
+|switch|p2b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|5
+|
+|t:|1798268905
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Torkoal|Eruption|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|68/195
+|move|p2a: Farigiraf|Thunderbolt|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798268906
+|switch|p1b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Torkoal|atk|1
+|turn|6
+|
+|t:|1798268908
+|move|p2a: Farigiraf|Helping Hand|p2b: Torkoal
+|-singleturn|p2b: Torkoal|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Torkoal|Eruption|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Incineroar|99/202
+|faint|p1a: Kingambit
+|move|p1b: Incineroar|Snarl|p2b: Torkoal|[spread] p2a,p2b
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|7/100
+|-damage|p2b: Torkoal|85/100
+|-unboost|p2a: Farigiraf|spa|1
+|-unboost|p2b: Torkoal|spa|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798268910
+|move|p2a: Farigiraf|Helping Hand|p2b: Torkoal
+|-singleturn|p2b: Torkoal|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Torkoal|Eruption|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|12/202
+|move|p1b: Incineroar|Snarl|p2a: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Torkoal|71/100
+|-unboost|p2b: Torkoal|spa|1
+|faint|p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798268912
+|move|p2b: Torkoal|Eruption|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|
+|win|Opponent

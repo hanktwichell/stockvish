@@ -1,0 +1,168 @@
+|t:|1798296625
+|gametype|doubles
+|player|p1|Stockvishy|266|1639
+|player|p2|Opponent|1|1716
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798296633
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798296635
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Politoed|Ice Beam|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|87/207
+|move|p2b: Dragapult|Dragon Darts|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|122/168
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Rillaboom
+|-crit|p1b: Rillaboom
+|-damage|p1b: Rillaboom|11/207
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2a: Politoed
+|-supereffective|p2a: Politoed|1
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798296638
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798296641
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|move|p1a: Dragonite|Heat Wave|p2b: Dragapult|[spread] 
+|-activate|p2a: Golisopod|move: Protect
+|-activate|p2b: Dragapult|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798296643
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Dragonite|Dragon Pulse|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|78/100
+|move|p2a: Golisopod|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Golisopod|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798296644
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|turn|4
+|
+|t:|1798296646
+|move|p2b: Dragapult|Protect|p2b: Dragapult
+|-singleturn|p2b: Dragapult|Protect
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1a: Dragonite|Heat Wave|p2a: Golisopod|[spread] 
+|-activate|p2a: Golisopod|move: Protect
+|-activate|p2b: Dragapult|move: Protect
+|move|p1b: Milotic|Scald|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Golisopod|90/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798296648
+|move|p2b: Dragapult|Dragon Darts|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|26/168
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Milotic
+|-damage|p1b: Milotic|156/202
+|move|p1a: Dragonite|Heat Wave|p2b: Dragapult|[spread] p2a,p2b
+|-supereffective|p2a: Golisopod|2
+|-resisted|p2b: Dragapult|1
+|-damage|p2a: Golisopod|37/100
+|-damage|p2b: Dragapult|89/100
+|move|p1b: Milotic|Scald|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|-weather|none
+|-heal|p2b: Dragapult|95/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|168/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798296650
+|move|p2b: Dragapult|Dragon Darts|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-crit|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Milotic
+|-damage|p1b: Milotic|117/202
+|faint|p1a: Dragonite
+|move|p1b: Milotic|Ice Beam|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|23/100
+|-status|p2b: Dragapult|frz
+|
+|upkeep
+|turn|7
+|
+|t:|1798296652
+|cant|p2b: Dragapult|frz
+|move|p1b: Milotic|Ice Beam|p2b: Dragapult
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|
+|win|Stockvishy

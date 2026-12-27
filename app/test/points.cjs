@@ -49,8 +49,13 @@ const { base, start, ready, think } = require('./serve.cjs');
     // Nearer the real points than the usual ones, and the engines get them.
     const far = list => list.reduce((t, [sp, evs]) => t + Object.keys(evs).reduce((s, k) => s + Math.abs(evs[k] - truth[sp][k]), 0), 0);
     const learned = far(await points());
+    // The engine is asked with a few likely spreads of each Pokémon the match has told of, and with none once they're not to be used.
+    const asked = () => page.evaluate(async () => { startBoard({ lead: ['Garchomp', 'Kingambit'], back: ['Charizard', 'Whimsicott'] }, { lead: ['Incineroar', 'Tyranitar'] }); const { spreads } = await api('/api/engine-position', { board: engineBoard() }); return (spreads || []).map(x => x.sets.length); });
+    const sent = await asked();
+    assert.ok(sent.length >= 4 && Math.max(...sent) === 3, `spreads for the engine: ${sent}`);
     await page.locator('#opp-points [data-use-points]').uncheck();
     const usual = far(await points());
+    assert.deepEqual(await asked(), []);
     assert.ok(learned < usual, `${learned} points off with the match, ${usual} without`);
     await page.locator('#opp-points [data-use-points]').check();
     assert.equal(far(await points()), learned);
