@@ -4,7 +4,7 @@ part.py W OUT --init NET.bin --net big:64:2:2 --me K --parts N --src 'p1:1001:10
 import argparse, os, sys, time, glob, subprocess, datetime
 import numpy as np, torch
 ap = argparse.ArgumentParser(); ap.add_argument('w'); ap.add_argument('out')
-for k, t, d in (('init', str, None), ('net', str, 'big:64:2:2'), ('parts', int, 8), ('me', int, 1), ('src', str, None), ('late', int, 600), ('late0', int, 1800), ('local', int, 1500), ('every', int, 250), ('hub', str, ''), ('lr', float, 1e-3), ('bs', int, 2048), ('olr', float, .7), ('omom', float, .9), ('fade', int, 0), ('watch', int, 1), ('seed', int, 0), ('rank', int, -1), ('port', int, 29531), ('need', int, 7)): ap.add_argument('--' + k, type=t, default=d)
+for k, t, d in (('init', str, None), ('net', str, 'big:64:2:2'), ('parts', int, 8), ('me', int, 1), ('src', str, None), ('late', int, 600), ('late0', int, 1800), ('local', int, 1500), ('every', int, 250), ('hub', str, ''), ('lr', float, 1e-3), ('bs', int, 2048), ('olr', float, .7), ('omom', float, .9), ('fade', int, 0), ('watch', int, 3), ('seed', int, 0), ('rank', int, -1), ('port', int, 29531), ('need', int, 7)): ap.add_argument('--' + k, type=t, default=d)
 a = ap.parse_args(); CORES = 4; sys.path[:0] = [a.w + '/sal/salamence/train', os.path.dirname(os.path.abspath(__file__)) + '/../swarm']; from model import Tables, make, batch, losses; from frombin import from_bin
 if a.rank < 0:
     ps = [subprocess.Popen([sys.executable, *sys.argv, '--rank', str(r)], env={**os.environ, 'OMP_NUM_THREADS': '1'}) for r in range(CORES)]
@@ -59,7 +59,7 @@ hub = lambda c: subprocess.run(f'{a.hub} {c}', shell=True, check=True, stdout=su
 def load():
     z = np.load(st); return int(z['at']), z['G'], z['M']
 def save(at, G, M): np.savez(st + '.tmp.npz', at=at, G=G, M=M); os.replace(st + '.tmp.npz', st)
-# the held-out games (one in 20, no network learns from them): loss of who won, each process on its quarter, always the same positions. After every exchange; three times worse in a row on the leader stops the training (the averaging overshoots), for a person to look at. Networks are judged by games
+# the held-out games (one in 20, no network learns from them): loss of who won, each process on its quarter, always the same positions. After every exchange; --watch times (3) worse in a row on the leader stops the training (the averaging overshoots), for a person to look at. Networks are judged by games
 def held(n):
     n.eval(); rng = np.random.default_rng(a.rank); s_ = np.zeros(2)
     with torch.no_grad():
@@ -89,8 +89,8 @@ while at < R:
     dist.barrier(); at, G, M = load(); h = [None] * CORES; dist.all_gather_object(h, float(np.abs(G).sum())); assert len(set(h)) == 1, 'the four processes hold different networks'
     say(f'exchange {rnd + 1} of {R}, now at {at}: {note} {t1 - t0:.0f} s of steps, {time.time() - t1:.0f} s of travel; loss {v:.4f}', end='; ' if a.rank == 0 else '')
     H.append(score()); a.rank == 0 and print(f'held-out {H[-1]:.5f}', flush=True)
-    if a.watch and a.me == 1 and at < R and len(H) > 3 and H[-1] > H[-2] > H[-3] > H[-4]:
-        if a.rank == 0: open(f'{X}/{name}.stop', 'w').write('held-out loss worse three exchanges running: ' + ' '.join(f'{x:.5f}' for x in H))
+    if a.watch and a.me == 1 and at < R and len(H) > a.watch and all(H[-i] > H[-i - 1] for i in range(1, a.watch + 1)):
+        if a.rank == 0: open(f'{X}/{name}.stop', 'w').write(f'held-out loss worse {a.watch} exchanges running: ' + ' '.join(f'{x:.5f}' for x in H))
         dist.barrier(); sys.exit(1)
 put(G)
 if a.rank == 0: net.save(a.out + '.tmp'); os.replace(a.out + '.tmp', a.out + '.bin')

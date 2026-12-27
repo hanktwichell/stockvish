@@ -20,7 +20,9 @@ def fetch(b):
         except subprocess.CalledProcessError: time.sleep(3 * 2 ** i)
     return []
 if cmd == 'send':
-    n, r = a[0], int(a[1]); D = K + '/x'; shutil.rmtree(D, ignore_errors=True); os.makedirs(D)
+    n, r = a[0], int(a[1]); D = K + '/x'; os.makedirs(D, exist_ok=True)      # the last round stays too: another machine may not have fetched it yet
+    for f in glob.glob(f'{D}/*.npy'):
+        if not os.path.basename(f).startswith((f'{n}.{r}.', f'{n}.{r - 1}.')): os.remove(f)
     for f in glob.glob(f'{X}/{n}.{r}.[0-9]*.npy'):
         if not f.endswith('.tmp.npy'): shutil.copy(f, D)
     push(f'Self-play helper: weights of round {r}')
