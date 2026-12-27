@@ -1,13 +1,14 @@
 # Ditto: state
 
-Updated: 2026-12-27 09:29 UTC
+Updated: 2026-12-27 09:59 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
 Ditto is Stockvish's pair of players for Showdown's random formats, developed side by side: doubles (`gen9championsrandomdoublesbattle`, `ditto/`) and
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.1, both on the account StockvishDitto.
 Singles 1.1 (the network sees damage and speed) has played on the ladder since 09:27 UTC Dec 27.
-Running: singles self-play round 5 here, doubles round 5 in a helper session. Next: train on each round's games and judge by the rules below.
+Running: singles self-play round 5 here. Doubles round 5 did not pass (1.2 stays); round 6 is planned and waits for the owner's yes.
+Next: train the singles network `f3` on round 5's games and match it against 1.1.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -24,29 +25,25 @@ The integrator's session plays the ladder games, not this one.
 - **Why**: the first games by a network with the damage and speed facts, and without 1.0's key fault; to train `f3` from `f2`.
 - **Command**: `/home/user/cache/sin/gen5.sh 8`, the same script as [gen5.sh](../singles/train/scripts/gen5.sh): 12,000 games at 1,600 lines a choice, four processes, `selfplay3` with `sp/f2.bin`.
   `selfplay3` was rebuilt at 08:55 UTC from the branch.
-- **Where and when**: this machine; started 08:55 UTC Dec 27. At 09:28 each of the first four files held 20-21 MB of about 60 MB, so all eight should be in about 12:00 UTC.
+- **Where and when**: this machine; started 08:55 UTC Dec 27. At 09:59 files 1-4 were about two thirds done (about 41 of 60 MB); expected end about 12:00-12:10 UTC.
+- **The background limit ends about 10:55**: then start `/home/user/cache/sin/gen5.sh 8` again. Finished files are kept; files still being made begin anew, which can put the end later than said above.
 - **Output**: `sp/g5-1.bin` to `g5-8.bin` (`.part` while being made), not pushed. **If cut off**: run the same command; finished files are kept.
 - **Then, rule set beforehand**: a network trained on from `f2` with g5 and older games, judged by `judge.py` on games none learned from, then against 1.1 at equal time,
   about 1,000 games; 1.2 if the whole 95% interval is above 50%.
 
-### 2. Doubles, training round 5
-- **Where**: helper session "Ditto doubles: test matches", its own machine, no branch. The owner approved it in that session. Unchanged as far as known.
-- **Self-play**: 32,000 games of `1c38369dd` with `data/net.bin`, 400 steps a searched turn, `full=0.3`, `other=data/people.bin`, 16 parts of 2,000, seeds 9101-9116,
-  teams from seed 8801 (match teams seed 8802). Begun about 06:56 UTC Dec 27, about 2 to 2.25 h (that time has passed; how far it is, is not known here).
-- **Training**: `big:64:2:2` from `data/net.bin`, `--td 0.8`, one game in 20 held out; the network with the lowest held-out sum of win-chance and policy loss.
-- **Rule, set beforehand**: arena, sets open, 0.25 s a turn, 800 games against `data/net.bin`; if the whole 95% interval is above 50%, 600 games in Showdown, sets hidden,
-  1 s a move, against v1.1; a new version only if that interval too is wholly above 50%. No added games.
-- **Output**: nothing pushed. Its progress could not be checked from here. **If cut off**: not known to resume; begin again from the figures above.
+No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) waits for the owner's yes to round 6.
 
 ## Next steps
 1. **Singles: when round 5 is in**, train, judge and match as under "Running now".
 2. Singles: make a look at a position cheaper (12.5 us against 4 on unrelated positions; about 1.7 times the time a move).
 3. Singles: look at 1.1's ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
-4. **Doubles: read round 5** by its rule.
-5. Doubles: the corrected damage estimates of `aea586db0` come back only with a network trained on them.
-6. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
+4. **Doubles: round 6**, not started; **waits on the owner's yes, given in the helper session**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
+   `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
+   1,000 games; a new version only if the whole 95% interval is above 50% and there is no fault ([LOG](LOG.md)).
+5. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
 
 ## Open questions and known faults
+- Doubles round 5 (a deeper teacher) did not pass: `n2.1000` 52.9% +-3.2 against `data/net.bin` over 800 arena games ([49.7, 56.0]), so no Showdown match ([LOG](LOG.md)).
 - **Singles 1.0 has a fault** (kept vectors mistaken for one another when place and Tera type cancel; [PLAN](../singles/PLAN.md), Dec 27). Mended in 1.1's code. It cost nothing that
   shows: r3 mended against r3 with the fault 50.0% +-2.9 (1,038 games).
 - Doubles matches of Dec 25-26 between the then candidate and v1.1 had new damage estimates on one side only, so they are biased ([LOG](LOG.md)).
@@ -63,6 +60,7 @@ The integrator's session plays the ladder games, not this one.
 | Same folder: self-play games g0-g4, and g5 as it comes | several GB | `selfplay`, as in [gen4.sh](../singles/train/scripts/gen4.sh) and gen5.sh; g4 (12,000 games) about 1 h 40 min on 4 cores, g1-g3 several hours. `.pr` files: `pairs`, minutes |
 | `/home/user/cache/sin`: binaries, one-off scripts, ladder and local-server files | about 1 GB | builds from the branch; kept scripts are in [train/scripts](../singles/train/scripts/README.md) |
 | `ditto/singles/target/release/pool-40000.bin`: the dealt teams 1.1 guesses from | 9 MB | made by the first run of the built program |
+| Helper session's machine, `/home/user/ditto-nets/`: `n2.1000.bin`, `n2.1000.pt` (round 6 starts from it) | | lost if that container goes; only by round 5 again (32,000 games and training, [LOG](LOG.md)) |
 | `/home/user/cache/rand`: doubles replays and lab files | 931 MB | from public replays |
 | `/home/user/venv`: Python with PyTorch | 963 MB | install PyTorch and NumPy |
 | `/home/user/smogon/pokemon-showdown`: public Showdown checkout, built (`54ec6f0`) | | clone and build |
