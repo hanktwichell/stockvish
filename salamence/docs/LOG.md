@@ -546,3 +546,6 @@ The final match on `teams/final2.txt` started at 08:05 UTC: the same 1,200 games
 
 **Shared with Garchomp's session** (08:10 UTC), which plans self-play on a larger scale: `c64` and `c128` to train on from, the team pools without names (`train/pool/`), `nets/human.bin`. If that plan is approved, larger self-play is
 theirs and its networks come back here; v1.6 then starts with the preview network on honest first positions, a cheaper wide network and the late rounds against Tyranitar. If not, self-play goes on here in small rounds.
+
+**Agreed with Garchomp's session** (08:43 UTC): larger self-play is approved there and is theirs, starting with a test on two helpers. Their networks come into Salamence only after their strength test, by January 7 at the latest, so
+that they don't measure against themselves. Until then v1.6 and on come from the three items above; small rounds of our own only if those run dry, after telling them.
