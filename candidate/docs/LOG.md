@@ -1708,3 +1708,13 @@ Two miniature machines side by side here, `big/dry.sh DIR READY CASE`. In the fi
 
 **Repaired** (found by two readers unless marked): (1) waiting longer than 30 minutes for another machine killed the training; (2) an absent machine cost 10 minutes in every exchange, now only once; (3) six minutes of trouble at GitHub ended a run, now three hours; (4) lock files left by a hard stop blocked everything for good; (5) a new machine wiped its branch before reading it, now it takes back what is there; (6) nothing named the attempt, so files of an earlier one could pass for this one's; (7) a leader stopped between saving and publishing left the others waiting for ever; (8) one-second matches kept nothing until the end, now lots of 100 pairs; (9) a set-up stopped halfway could never be finished; (10) shards damaged by a hard stop counted as finished; (11) the held-out loss was never looked at, now after every exchange; (12) seeds of the deciding match could repeat earlier ones, now from 40,000 up. Found by the trials: (13) in the exchange without a leader (fading run) the faster machine replaced its file before the other had it, and the other waited for ever; (14) a restart right after a kill found the old lock.
 **Not tried:** eight machines, real sizes, a hard power cut. One mistake of mine: five trials at once ran this machine out of memory; the switches' run lost time, no pairs.
+
+
+## Big-run scripts: the manager read them, four changes, trials through, 10:29 UTC
+The manager read all of `big/` and `swarm/` and found leader, followers, resuming, seeds and pick rule right (read, not run). Changed:
+1. **Before the big run's first push**, the two-helper results are copied from the helpers' branches to `candidate/results/phase1/swarm/` (its pushes replace everything there). The big run waits for that.
+2. **Stop rule of the training:** three times worse in a row only counts when all three lie in the second half of the schedule; before that it is logged. More than 0.01 above the start stops at any time.
+3. **Traffic:** the leader keeps the momentum to itself and no longer sends its own change through GitHub. A leader that loses its folder goes on without the momentum. Size of the repository by GitHub's own count, before: 761 MB; to be read again after the run, and the manager is told before a second run of that size.
+4. The text in `share.py` names the right repair.
+Trials again, one at a time: learning rate far too high (stops), leader killed (same networks as before), leader's folder lost (both end alike), follower late (both end alike).
+The switches' run shared the machine with trials during pairs 0 to 2,900 and 3,240 to 4,220. When it is read: do the time costs change without those pairs? The verdict stays with all of them.
