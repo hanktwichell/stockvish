@@ -41,3 +41,8 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 27, session (plan; not started, waits for the owner's yes).** Doubles round 6: round 5's network plays itself with the corrected damage estimates of aea586db0 and is trained on those games, as the estimates come back only with a
   network trained on them. They are part of the program, so the arena cannot hold both sides: judged in Showdown against 1.2 over 1,000 games, whole 95% interval above 50% and no fault.
 - **Dec 27, owner.** Doubles development is on hold for a week, until Jan 3, 2027: round 6 is not started. Doubles 1.2 stays on the ladder and singles goes on.
+- **Dec 27, session.** Singles 1.1 stays: round 5's network `f3b` scored 51.3% ±2.8 against it over 1,064 games ([48.5, 54.1]), where the rule asked for the whole interval above 50%. No added games.
+- **Dec 27, session.** Held-out losses in `train.py` count each position once. Why: the short last batch counted as a full one, which made the figures on `g5-8` some 0.024 too high.
+- **Dec 27, session.** No more work on speed for now (a cheaper look at a position). Why: a look is about 45% of the time, so at most 1.4 times as fast, worth under one point by the 55.6% that eight times the thinking gave.
+- **Dec 27, session (rule set before the training).** Before a new round of self-play, `f3c` and `f3d` (lam 0.1 and 0) are tried on round 5's games, because the search's own win chance teaches better than game results.
+  The best of `f3b`, `f3c`, `f3d` plays 1.1 only if its result loss on `g5-8` is below `f2`'s with the whole 95% range; else round 6 comes first.
