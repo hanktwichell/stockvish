@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T03:56:42.860Z",
+ "updated": "2026-12-27T03:57:41.021Z",
  "versions": [
   {
    "version": "1.0",
@@ -1231,6 +1231,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734941833",
+   "date": "2026-12-27T03:55:57.000Z",
+   "result": "loss",
+   "turns": 5,
+   "version": "metagross-0.2",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1789,
+   "ratingAfter": 1760,
+   "oppRating": 1651,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Indeedee-F",
+    "Sneasler",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Garchomp",
+    "Kingambit",
+    "Floette-Eternal"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734941833",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734941833.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734941833.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734941822",
+   "date": "2026-12-27T03:55:55.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "greedy",
+   "bot": "Stockvishy",
+   "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+   "teamId": null,
+   "rating": 1938,
+   "ratingAfter": 1911,
+   "oppRating": 1814,
+   "opp": "939ebe1d95",
+   "oppBot": true,
+   "ourBrought": [
+    "Sneasler",
+    "Indeedee-F",
+    "Regidrago",
+    "Charizard"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Golisopod",
+    "Pelipper",
+    "Archaludon",
+    "Basculegion-F",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Golisopod",
+    "Sneasler",
+    "Tyranitar",
+    "Basculegion-F"
+   ],
+   "archetype": "Mega Golisopod / Mega Swampert / Archaludon / Basculegion-F",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734941822",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734941822.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734941822.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734941344",
    "date": "2026-12-27T03:54:21.000Z",
