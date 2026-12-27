@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 08:01 UTC
+Updated: 2026-12-27 08:02 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -37,17 +37,16 @@ All on the builder's machine. This machine runs only a sleep timer (about 2 hour
   - Command: not in the builder's log. It is the last `leads4` line of `candidate/lab/queue/night6.sh` on the builder's branch. Resumes by pairing; read only when all 600 are done.
   - Rule: **pass** at 1.0 points or more with the widest interval clear of zero and above nothing against both opponents; **dropped** if the upper end is under 1.0; else not shown, back of the queue. A pass earns one repeat on new pairings, then a place in a bundle of small gains, not a candidate.
   - Which comparisons it is applied to: ways 1 and 4 against today's (0), way 3 against way 2 (c128 averaged against c128 alone). Salamence v1.5, frozen for testing at 07:12 UTC on Dec 27, does use c128 at preview, so 3 against 2 decides about averaging and 1 against 0 is only described (builder's log, "Preview check, final rule"). 2 against 0 is Salamence's gain, not a lever of ours. A pass of way 4 has to repeat on top of c128.
-- **Then, by itself** (`candidate/lab/queue/after.sh`):
+- **Then, by itself** (`candidate/lab/queue/after2.sh`):
   1. Check 2 step 2, a reader of opponents' habits: dropped if the mean gain isn't clear of zero or is under 2 points, or a control loses with its upper end below zero. 900 games a habit, 1,800 a control.
   2. Count (b), do people keep a plan that won: 3,979 replays from 1,207 players fetched, nothing counted. Rule in the builder's log ("Rule for (b)").
-  3. "All switches in one run" (many search settings switched at random in every game): first a trial; the run only if the trial behaves. Rule in the builder's log, commits `580252337` and `b68cbf06c`, with one change ordered at 08:01 UTC on Dec 27: base network **b64**, control **a64**, not c64, because c64 is now v1.5's battle network. Check that it is in the scripts before the trial counts. A failed bundle would be a third failed lever.
+  3. "All switches in one run" (many search settings switched at random in every game): first a trial; the run only if the trial behaves. Rule in the builder's log, commits `580252337` and `b68cbf06c`, with one change ordered at 08:01 UTC on Dec 27: base network **b64**, control **a64**, not c64, because c64 is now v1.5's battle network. It is in the script. What makes the run count: LOG.md, "control rule for the switches". A failed bundle would be a third failed lever.
   4. The free training run that learns from results alone: **only with the manager's OK**.
 
 ## Next steps
 1. Preview result: recompute, apply the rule, add to [LOG.md](../LOG.md), tell the owner. The same for each queued test.
 2. Approve or refuse the switches' run if its trial misbehaves.
-3. Check that the switches' trial really runs on b64.
-4. Follow Salamence v1.5's tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.
+3. Follow Salamence v1.5's tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.
 
 ## Waiting on the owner (unanswered; don't nag)
 - (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No candidate is built before that.

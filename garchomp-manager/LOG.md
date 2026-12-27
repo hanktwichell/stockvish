@@ -422,3 +422,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - What the builder hadn't seen: c64 was the base of "all switches in one run" because it was in no frozen version. Now it is v1.5's battle network, so the run would tune against a possible final opponent. Ordered before the trial: base b64, control a64 (b64 beat a64 51.4% ± 1.3, 4,000 games at 48 steps). Limit: b64 is c64's parent, a near relative.
 - Preview check: by the final rule written before it ran, way 3 against way 2 now decides about averaging; way 1 against way 0 is only described; way 2 against way 0 is Salamence's gain and no lever of ours.
 - Hand-over files written by a subagent, checked and corrected by me.
+
+## 2026-12-27 08:02: control rule for the switches, settled before the run
+
+- Builder: base b64 and control a64 are in (commit 95d32bf6b; candidate/lab/queue/after2.sh read by me). It asks that the run count if a64 OR "a third fewer steps" is clearly below zero in the first half, because a64 is a weaker control.
+- Check: with a64 (lost by 1.4 ± 1.3) and an interval of ± 0.58, 13% of sound runs would be thrown away; with b64 it was 5%. Confirmed. With either control a blind tool passes 4.9% of the time instead of 2.5%.
+- Decision: accepted, no number seen yet. Added: neither control clearly above zero in either half; if "a third fewer steps" isn't clear itself, slower switches are corrected with the dear end of its interval and faster ones get no credit; the rate comes from the half it is applied to; both controls are always reported.
+- Hank asked how good Garchomp will be. Answer: about Salamence's level, 50 to 52% against v1.4, no candidate yet, the brief's bars very unlikely on this machine.
