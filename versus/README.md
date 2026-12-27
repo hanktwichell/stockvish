@@ -57,6 +57,7 @@ Running since December 27, 2026: Tyranitar v1.11 (`61d36946`) against the newest
 Tyranitar v1.11 always plays the action it thinks likeliest to be best, doesn't count on its predictions of the opponent during turns (on the ladder it still does), judges positions with a larger network and
 finishes a turn correctly after a switch in the middle of it. It beat v1.10 888-712 in its own test. It plays through the harness of its own commit, as its session asked; v1.10 played through v1.9's, so a
 difference from v1.10's results may come partly from the newer harness.
+- **Tyranitar v1.11 beat Dragonite v1.9 1,170-855 (57.8% ± 2.3) with open sheets**, 403-272 in sets (59.7% ± 3.7). It did 3.1 points better (± 2.9) than v1.10. See `results/tyranitar13/RESULTS.md`.
 
 ## Metagross v0.2 against Dragonite v1.9, Salamence v1.4 and Tyranitar v1.10
 
