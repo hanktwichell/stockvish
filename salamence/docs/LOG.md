@@ -643,3 +643,9 @@ Versus had v1.4 fall by 4.7 +- 3.7 from rounds 1-5 to 6-10 against Tyranitar v1.
 
 **The manager of Garchomp's project** (17:26 UTC): no objection; the round may finish and its network go into v1.6 if it passes our rules. Any second round: tell the builder and the manager before it starts. For comparing the projects: shards 19 to 24 have
 seeds 1519 to 1524; teams from `train/pool/` (`train_all`, with 12% `own` and 25% `lad`); the commit of the resulting networks will be written here.
+
+**`e64`: failed** (20:03 UTC). Games finished 19:03 (300,000), training 19:03-19:56. Against `c64` **50.0% +- 1.2** (4,000 games, 48 steps, given leads, seed 9601); the rule asked for an interval clear of 50%. `c64` stays the battle network.
+
+**Why: the narrow network is full.** Value loss on 8,238 held-out positions (2,436 games) of shard 24, which none of these networks had trained on except `e64` on the shard's other games: `c64` 0.3828; `e64` -0.0003 +- 0.0016 against it; `c128` -0.0064 +- 0.0038. Another 300,000 games changed nothing at this size, while twice the width still judges better. More rounds for a network of this size are not worth their time; the way on is a wider one that is cheaper to run.
+
+**Added to the round before `e128` was trained:** `e128` against `c64` at equal search size (4,000 games, 48 steps, seed 9601). It decides nothing about v1.6: at equal time the wide network costs twice as much. It shows the most a cheaper wide network could gain, so whether that work is worth starting. The rules for `e128` at the preview are unchanged.
