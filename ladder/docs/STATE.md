@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 22:10 UTC
+Updated: 2026-12-27 22:45 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -43,7 +43,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Matches between engines** are the Versus project's; see `versus/docs/STATE.md`.
 - **Site refresher**: another session that updates the site's figures and pushes to `main` too. That is why `sync-main.sh` runs every minute here.
 
-- **Salamence v1.5, held back** (owner's yes, Dec 27, 20:13 UTC, to replace v1.4 with it; built from `79534031b`, merged as `139f3bc0b`): this machine's processor has no AMX, so its wide preview network (`pvnet=own`) leaves no time for the preview's searches: 0 to 17, against v1.4's 45 to 55 on the same positions and 48 to 56 without the wide network. Its session has to choose and test a remedy without AMX; a changed setting needs the owner's yes. Then run `sal15-switch.sh` (`setup/switch/`): Team S Snow, 250 games, shuffled with v1.3, in v1.4's place. Never give it a team with a Zoroark.
+- **Salamence v1.5 doesn't go on the ladder** (its session's decision, Dec 27, 22:44 UTC). The owner's yes was for the version with the wide preview network, which this machine can't run in time (no AMX: 0 to 17 preview searches against v1.4's 45 to 55). Without that network it won 51.1 ± 1.5% of 3,600 simulator games against v1.4, short of its rule (clear of 50%). v1.4 finishes its 250 games with Team S Snow, then goes on with Team A Fake Out. A preview this machine can afford is being worked on for the next version; try every new Salamence here for preview searches before a switch.
+- **Results, 22:30 UTC:** Salamence v1.3 finished at 155-95 with Team S Snow, Metagross v0.3 at 141-109 (`ladder_fit.py`: +122 ± 74 over v0.2). Dragonite v1.12 stood at 45-39: 19-29 against the f14 team, 26-10 against the rest; no technical fault found.
 
 - **Dragonite v1.13 takes over best of three** from v1.9 with the same team after v1.9's first 150 matches with it (owner's yes, Dec 27, 22:00 UTC; at the pace so far that takes about nine hours). `d113-bo3-switch.sh` waits for that and switches by itself (log `$S/d113-bo3-switch.log`; restart it after a container restart; call it off with `touch $S/STOP-d113-bo3`). Settings: `setup/v113-bo3.json`. Practice on a local server: 12 open-sheet games, no faults. After the switch: check that Salamence chooses the moves (info lines start with "worlds"), and send v1.9's record to the Dragonite session.
 
@@ -56,7 +57,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 6. Start Stockvish 1.0 when its bot rank appears (`https://pokemonshowdown.com/users/stockvish10.json`, group 10).
 
 **Waits on the owner:** Dragonite versions after v1.13; Metagross after v0.3, or v0.3 in Bo3; Salamence v1.3 or v1.4 in Bo3; memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
-**Held back:** Salamence v1.5 (above).
+**Held back:** nothing.
 
 ## Open questions and known faults
 - Heavy work beside the live bots makes the busiest one (Stockvishy, 10 games at once) answer late now and then. `nice` alone doesn't help between programs started separately, because the kernel shares the processor by session group: also write 19 to `/proc/self/autogroup` of the test's own session.
