@@ -802,3 +802,5 @@ Networks are measured standing still, but the bot plays them inside a search, wh
 - **If `a128`'s search has 11% less squared error than r8's or more** (half of its 22%), better judging survives the search and is worth pursuing. **Under 7% (a third) or with zero inside the interval:** most of it is eaten, and I would argue against any lever that only makes a better judge. Between: not decided.
 - It is a measurement, no lever, and nothing of Salamence's goes into another engine. The error of a win chance isn't the quality of moves, so it can rule a road out better than in.
 - I expect -10% for `a128` and -6% for `b64`: not decided, or eaten.
+
+**The preview check waits for the real thing (01:38 UTC, before it starts).** Salamence's session expects `c64` and `c128`, its last two networks before v1.5 is frozen, between 04:00 and 04:30 UTC. If `c128` is on its branch by 05:15, ways 2 and 3 use it instead of `a128`, since that is what v1.5 would bring to its preview; otherwise the check starts with `a128`. Rules unchanged. Both networks are also scored on the 3,000 positions, for measuring only.
