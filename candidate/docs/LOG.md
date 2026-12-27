@@ -1102,6 +1102,8 @@ Raw: `results/phase1/gate/`.
 
 ### Half page for the owner: which road next (Dec 27, 04:55 UTC). Nothing here has been started
 
+**Corrected Dec 27, 08:02 UTC:** the 13-hour match in road 1 (`c128` against `c64` at 2 s) is struck, with the manager's agreement. Salamence played it at one second: 49.3 ± 2.2 over 1,400 games. The odds below don't change; they never rested on `c128`. The newest Salamence is v1.5 now, frozen at 07:12 UTC and not yet tested against v1.4. The manager withdraws the question about road 1.
+
 **Bad news first.** I found nothing this machine does better alone than on Salamence's road, and there it adds about a third of a point (0 to 1.5), too little for a match to show.
 
 **New tonight:** Salamence's new networks still judge better after a full second of thinking (16% less squared error [9, 23]). In games that may be worth 1 to 2 points at full time, anywhere from 0 to 3.5. I lean low: a judge 23% *worse* lost only 0.5 ± 1.8 points tonight.
@@ -1112,7 +1114,7 @@ Raw: `results/phase1/gate/`.
 
 | Road | Cost | Gain over v1.4 at 2 s, and its source | Bar 1, all eight matches, v1.4 frozen |
 |---|---|---|---|
-| **1. This machine tests for Salamence**, first `c128` against `c64` at 2 s | no money; 13 hours for that match | about +2 (0 to +4.5), nearly all Salamence's own: three new networks, +2.4, +1.4 and +1.8 (± 1.2 to 1.3 each) with *quick* thinking; I assume a third survives | about 1 in 5 |
+| **1. This machine tests for Salamence** (~~first `c128` against `c64` at 2 s~~, struck Dec 27) | no money (~~13 hours for that match~~) | about +2 (0 to +4.5), nearly all Salamence's own: three new networks, +2.4, +1.4 and +1.8 (± 1.2 to 1.3 each) with *quick* thinking; I assume a third survives | about 1 in 5 |
 | **2. It also makes games and trains a wide network** | no money; the whole machine for days | +0.3 more (0 to +1.5): a doubling of games gave +1.4 ± 1.3 with quick thinking | hardly more |
 | **3. Salamence's road on rented machines**, 6 million games, then 60 million only if they pay | $20 to $35, then $130 to $300 | about +3 (0 to +6): 4% less error [2, 7] a doubling, drawn on as a straight line | about 1 in 3 |
 | **4. A large network taught by results alone**, on a rented graphics card; the only road that isn't Salamence's | $70 to $200 if it works the first time, likelier two to three times that, plus the building | -8 to +6: a guess | about 1 in 12 for 4 points |
@@ -1507,3 +1509,30 @@ be read. From people against our bots 1,000 matches, Dec 25 to 27, but only 16
 players: its signs will say little. The older replays overlap by a day with the
 sets on which 0.35 for a lost game was chosen (Dec 24). The count runs by itself
 after check 2 step 2.
+
+## Wide against narrow, played by Salamence: no difference at one second, 08:00 UTC
+
+From Salamence's log (`salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`, commit 79534031b, 07:25 UTC); read there, raw games not checked by us.
+
+- **`c128` against `c64`, 1 s a move, given leads: 49.3 ± 2.2** (1,400 games). The wide network judges better, and its slower search uses that up.
+- **v1.5 is frozen since 07:12 UTC:** v1.4 with `c64` in battle and `c128` at preview, nothing else changed. Its first test (1,800 pairs against v1.4 in the simulator) had no result in the log at 08:00.
+- **For the half page:** the 13-hour match it names first (`c128` against `c64` at 2 s) has lost its purpose. A likely difference of a point or less would take about 17,500 games. The page's odds stay: they rested on the three narrow networks.
+- **What could take its place on road 1:** v1.5 against v1.4 in real Showdown at 2 s, about 4,400 games to show 2 points, some 18 hours here. It would meet a possible final opponent early, and Salamence has a Showdown test of its own planned. Nothing of it is started; it is the manager's and the owner's to decide.
+- **Already queued and useful to that road:** the switches run on `c64`; the preview check's way 2 against way 0 is v1.5's preview network against v1.4's.
+
+Handoff files (`STATE.md`, `DECISIONS.md`) begun at the request of the session "Agent progress documentation system", which says the owner asked every project for them.
+
+## Four decisions of the manager's after v1.5 was frozen, 08:02 UTC; no number of any of these tests has been seen
+
+1. **The 13-hour match is struck** and the half page corrected in place. No match of v1.5 against v1.4 here either: Salamence has its own, and it would be a meeting of two possible final opponents. The question to the owner about road 1 is withdrawn.
+2. **The switches run on `b64`, with `a64` as the control that must lose** (before: `c64` and `b64`). `c64` is v1.5's battle network since 07:12 UTC, and v1.5 becomes an opponent if it passes its test. 25 settings chosen by who beats it would be tuning against it. The second run and the bundle match are on `b64` too.
+   - *Limit:* `b64` is `c64`'s parent, a near relative of a possible opponent and not a stranger. And what helps on `b64` still has to be shown on the network we would play with.
+   - *The control is weaker now.* `a64` lost to `b64` by 1.4 ± 1.3 points, `b64` to `c64` by 1.8 ± 1.3. With ± 0.58 in the first half, the older control would have shown clearly below zero in 95 of 100 sound runs, this one in 87. Put to the manager; until there is an answer the rule stands as it was.
+   - `many.rs` and `many.py` changed, neither compiled nor run yet on real games. The queue script that was waiting had started nothing; it was replaced by `lab/queue/after2.sh` at 08:01 UTC.
+3. **The preview check**, by its own rule of 00:29 UTC for the case that v1.5 brings a preview network, which it now does:
+   - **way 3 against way 2 decides about averaging** (on `c128`);
+   - way 1 against way 0 is only described;
+   - way 2 against way 0 is Salamence's gain and no lever of ours, whatever it shows;
+   - way 4 against way 0 keeps its rule, but a pass has to repeat on top of `c128`.
+   - Command: `cd candidate/lab; python3 leads.py l25.txt 12 4 3-2,4-0,1-0,2-0`.
+4. This replaces the last line but two of the entry above ("the switches run on `c64`").

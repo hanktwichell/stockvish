@@ -1,11 +1,11 @@
 """many.py FILE100 [FILE400]: reads `bin/many.rs`. What each switch is worth, in points of win rate, from one regression of a pair's score on (A's switches less B's); the time it costs from the same regression on the logarithm of the seconds a
-choice; 95% intervals from redrawing pairs. "Corrected" takes off what the extra time alone would buy, at the exchange rate of "a third fewer steps" of the same redraw. Rule (LOG.md, Dec 27): the run counts if b64 is clearly below zero and
+choice; 95% intervals from redrawing pairs. "Corrected" takes off what the extra time alone would buy, at the exchange rate of "a third fewer steps" of the same redraw. Rule (LOG.md, Dec 27): the run counts if a64 is clearly below zero (base b64) and
 neither empty switch is clear of it at 99% in either half; a switch goes on if its corrected gain has its lower end above zero in one half, is above zero in both, and is +0.4 or more on average. Nothing of a first run is quoted.
 many.py --sim N: made-up runs of the real size, nothing planted, then +1 on one switch: how often a false one and the true one go on."""
 import os, sys, numpy as np
 N = ['our list 16 for 24', 'their list 10 for 16', 'inner lists 4', 'inner lists 8', 'looks around half as much', 'looks around half as much again', 'new throws half as fast', 'new throws twice as fast', 'two throws of every cell first', 'at most 3 turns deep', 'cheap extra throws', 'a quarter: they play first guesses',
      'a quarter: like ladder players', 'share weighed with first guess', 'best win chance, half the top share', 'Protect favoured', 'Protect held back', 'switches favoured', 'switches held back', 'Mega Evolution now favoured', 'both at one target favoured', 'answers their likeliest replies', 'two half searches',
-     'DRAWS: likeliest is a Protect', 'DRAWS: turn 1', 'DRAWS: likeliest under half', 'DRAWS: second has four fifths', 'CONTROL b64 for c64', 'CONTROL nothing', 'CONTROL a third fewer steps', 'CONTROL nothing, again', 'root solved three times as long']
+     'DRAWS: likeliest is a Protect', 'DRAWS: turn 1', 'DRAWS: likeliest under half', 'DRAWS: second has four fifths', 'CONTROL a64 for b64', 'CONTROL nothing', 'CONTROL a third fewer steps', 'CONTROL nothing, again', 'root solved three times as long']
 E = [(2, 3), (4, 5), (6, 7), (15, 16), (17, 18)]; C = {27, 28, 29, 30}; DR = {23, 24, 25, 26}; rng = np.random.default_rng(os.getpid() if sys.argv[1] == '--sim' else 1)
 bits = lambda h: (np.array([int(x, 16) for x in h], dtype=np.int64)[:, None] >> np.arange(32) & 1).astype(float)
 def load(f):
@@ -33,7 +33,7 @@ if sys.argv[1] == '--sim':
         for _ in range(int(sys.argv[2])):
             H = []
             for n, scale in ((34000, 1.0), (8500, 1.0)):
-                X = draw(n) - draw(n); e = np.zeros(32); e[27], e[29], e[13] = -1.8, -1.0, plant; lt = np.zeros(32); lt[29] = -.35; g = X @ e / 100; u = rng.normal(0, .12, n)
+                X = draw(n) - draw(n); e = np.zeros(32); e[27], e[29], e[13] = -1.4, -1.0, plant; lt = np.zeros(32); lt[29] = -.35; g = X @ e / 100; u = rng.normal(0, .12, n)
                 y = ((rng.random(n) < np.clip(.5 + g + u, 0, 1)).astype(float) + (rng.random(n) < np.clip(.5 + g - u, 0, 1))) / 2 - .5; H.append(half(X, 100 * y, X @ lt + rng.normal(0, .1, n), 60))
             go, ok = verdict(H); valid += ok; true += 13 in go and plant > 0; false.append(len([i for i in go if i != 13 or not plant])); wid.append([(h[1][1, 13] - h[1][0, 13]) / 2 for h in H])
         print(f'planted {plant:+.0f} on one switch, {len(false)} runs: the true one goes on in {100 * true / len(false):.0f}%, false ones a run {np.mean(false):.2f}, the run counts in {100 * valid / len(false):.0f}%; interval ± {np.mean(wid, 0)[0]:.2f} and ± {np.mean(wid, 0)[1]:.2f}', flush=True)

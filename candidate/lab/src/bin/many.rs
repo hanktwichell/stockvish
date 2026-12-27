@@ -1,5 +1,5 @@
-//! `many STEPS TEAMS OUT PAIRS THREADS SEED C64 B64 LADDER`: all switches in one run. Salamence's search against itself, open sheets, random fours, the same for both games of a pair (seats swapped). Each side has each switch of NAMES on with
-//! chance 0.3, drawn on its own and kept for the pair; the five settings with two directions have one of three levels (each direction 0.2). The base is C64 with Salamence v1.3's settings. `many.py` reads what every switch is worth from one regression. `ONLY=mask`: only these switches are drawn, each with chance 0.5 (the second run). `ON=mask`: side A has exactly these switches and side B none (for a match of a bundle); `MS=n` instead of STEPS: a clock.
+//! `many STEPS TEAMS OUT PAIRS THREADS SEED BASE OLDER LADDER`: all switches in one run. Salamence's search against itself, open sheets, random fours, the same for both games of a pair (seats swapped). Each side has each switch of NAMES on with
+//! chance 0.3, drawn on its own and kept for the pair; the five settings with two directions have one of three levels (each direction 0.2). The base is BASE (b64) with Salamence v1.3's settings; OLDER (a64) is the control that must lose. `many.py` reads what every switch is worth from one regression. `ONLY=mask`: only these switches are drawn, each with chance 0.5 (the second run). `ON=mask`: side A has exactly these switches and side B none (for a match of a bundle); `MS=n` instead of STEPS: a clock.
 //! A line: pair, switches of A and of B (hexadecimal), A's points of 2, turns, then for A and B the choices made and the seconds they took. Resumable by pair.
 use lab::*;
 use salamence::{net::{Net, Store}, player::net, search::{Params, Search}};
@@ -9,10 +9,10 @@ use vgc::{dex::*, rng::{Rng, Xoshiro}, search::player::random_preview, sim::{cho
 pub const NAMES: [&str; 32] = ["our list 16 for 24", "their list 10 for 16", "inner lists 4", "inner lists 8", "looks around half as much", "looks around half as much again", "new throws half as fast", "new throws twice as fast", "two throws of every cell first", "at most 3 turns deep",
     "cheap extra throws", "a quarter: they play their first guesses", "a quarter: they play like ladder players", "share weighed with the first guess", "best win chance among moves with half the top share", "Protect favoured", "Protect held back", "switches favoured", "switches held back",
     "Mega Evolution now favoured", "both attacks at one target favoured", "answers their likeliest replies", "two half searches, shares added", "draws when the likeliest is a Protect", "draws on turn 1", "draws when the likeliest has under half", "draws when the second has four fifths",
-    "network b64 for c64", "NOTHING", "a third fewer steps", "NOTHING, again", "root solved three times as long"];
+    "the older network a64 for b64", "NOTHING", "a third fewer steps", "NOTHING, again", "root solved three times as long"];
 /// Directions of one setting: never both on.
 const EITHER: [(usize, usize); 5] = [(2, 3), (4, 5), (6, 7), (15, 16), (17, 18)];
-struct Nets { c64: &'static Net, b64: &'static Net, ladder: &'static Net }
+struct Nets { base: &'static Net, older: &'static Net, ladder: &'static Net }
 struct Side<'a> { n: &'a Nets, st: [Store; 3], on: u32, steps: usize, ms: u64, r: Xoshiro, made: usize, secs: f64 }
 impl Side<'_> {
     fn choose(&mut self, b: &Battle, me: usize) -> Choice {
@@ -25,7 +25,7 @@ impl Side<'_> {
         let mut p = Params { mine: if on(0) { 16 } else { 24 }, theirs: if on(1) { 10 } else { 16 }, inner: 6 - 2 * on(2) as usize + 2 * on(3) as usize, explore: 0.5 * two(4, 5, 0.5, 1.5), widen: two(6, 7, 0.5, 2.0), base: 1 + on(8) as usize, depth: if on(9) { 3 } else { 8 }, cheap: on(10) as usize, steps: steps / half, time: Duration::from_secs(60), ..Params::default() };
         if self.ms > 0 { p.steps = 0; p.time = Duration::from_millis(self.ms / half as u64) } if on(31) { p.iters[2] *= 3 } p.types = [if on(12) { 0.25 } else { 0.0 }, 0.0, if on(11) { 0.25 } else { 0.0 }];
         for s in self.st.iter_mut() { if s.full() { *s = Store::new() } }
-        let own = if on(27) { self.n.b64 } else { self.n.c64 }; let mut m: Vec<(Choice, f32)> = vec![]; let (mut each, mut sharp) = (vec![], vec![]); let seeds: Vec<u64> = (0..half).map(|_| self.r.next_u64()).collect(); let types = p.types;
+        let own = if on(27) { self.n.older } else { self.n.base }; let mut m: Vec<(Choice, f32)> = vec![]; let (mut each, mut sharp) = (vec![], vec![]); let seeds: Vec<u64> = (0..half).map(|_| self.r.next_u64()).collect(); let types = p.types;
         for (q, seed) in seeds.into_iter().enumerate() {
             let [s0, s1, s2] = &mut self.st; let os = if on(27) { s1 } else { s0 }; let mut spare = Store::new();
             let mut z = Search::new(own, os, p.clone(), seed);
@@ -61,7 +61,7 @@ impl Side<'_> {
 }
 fn main() {
     let a: Vec<String> = std::env::args().collect(); if a.len() < 10 { for (i, n) in NAMES.iter().enumerate() { println!("{i}\t{n}") } return }
-    let (steps, pairs, threads, seed): (usize, usize, usize, u64) = (a[1].parse().unwrap(), a[4].parse().unwrap(), a[5].parse().unwrap(), a[6].parse().unwrap()); let teams = read_teams(&a[2]); let nets = Nets { c64: net(&a[7]), b64: net(&a[8]), ladder: net(&a[9]) };
+    let (steps, pairs, threads, seed): (usize, usize, usize, u64) = (a[1].parse().unwrap(), a[4].parse().unwrap(), a[5].parse().unwrap(), a[6].parse().unwrap()); let teams = read_teams(&a[2]); let nets = Nets { base: net(&a[7]), older: net(&a[8]), ladder: net(&a[9]) };
     let fixed = std::env::var("ON").ok().map(|x| u32::from_str_radix(&x, 16).unwrap()); let only = std::env::var("ONLY").ok().map(|x| u32::from_str_radix(&x, 16).unwrap()); let ms: u64 = std::env::var("MS").ok().map_or(0, |x| x.parse().unwrap()); let limit = std::env::var("SECS").ok().map_or(f64::MAX, |x| x.parse().unwrap());
     let done: std::collections::HashSet<usize> = std::fs::read_to_string(&a[3]).unwrap_or_default().lines().filter(|l| l.ends_with('.')).filter_map(|l| l.split(' ').next()?.parse().ok()).collect();
     let out = Mutex::new(std::fs::OpenOptions::new().create(true).append(true).open(&a[3]).unwrap()); let next = AtomicUsize::new(0); let t0 = Instant::now();
