@@ -79,6 +79,9 @@ target/release/arena sal:nets/v15-battle.bin:pvnet=$W/look_c128.bin:$O sal:nets/
 ```
 - Output `S/w/v15t/logs/arena.look_v15.log` (one line at the end), not pushed.
 - **Rule (set 09:00):** the interval's lower end above 48.5%.
+- **Second candidate `look64`** (`c64` trained, `S/w/v16/look/look_c64.bin`; added 14:12 per LOG.md, before either had played): queued detached, `S/v16.pw.sh`, after
+  `v16.pv.sh`. The same command with `pvnet=$W/look_c64.bin`; log `S/w/v15t/logs/arena.look64_v15.log`, not pushed. Same mark. **If both pass, `look64` goes on**
+  (it explains more of who won alone), whatever the two match scores.
 
 ### 3. Ladder (other machine, run by the integrator)
 - v1.2, v1.3, v1.4 shuffled with Team S snow until each has 250 games of the Snow round (v1.2 is done), then Team A Fake Out. At 13:34 Dec 27:
