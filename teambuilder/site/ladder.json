@@ -128,13 +128,19 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2051,
+    "games": 2052,
     "weak": [
      {
       "mon": "Latios",
       "w": 41,
       "l": 29,
       "pts": -8
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 106,
+      "l": 61,
+      "pts": -6
      },
      {
       "mon": "Dondozo",
@@ -146,12 +152,6 @@
       "mon": "Tatsugiri",
       "w": 107,
       "l": 69,
-      "pts": -6
-     },
-     {
-      "mon": "Floette-Eternal",
-      "w": 106,
-      "l": 61,
       "pts": -6
      }
     ],
@@ -1674,9 +1674,9 @@
       "pts": 9
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 31,
-      "l": 10,
+      "mon": "Basculegion",
+      "w": 102,
+      "l": 58,
       "pts": 6
      }
     ]
@@ -2709,14 +2709,14 @@
       "pts": 8
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 33,
+      "mon": "Farigiraf",
+      "w": 27,
       "l": 14,
       "pts": 8
      },
      {
-      "mon": "Farigiraf",
-      "w": 27,
+      "mon": "Floette-Eternal",
+      "w": 33,
       "l": 14,
       "pts": 8
      }
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-27T01:04:16.000Z",
+ "trialsTo": "2026-12-27T01:06:10.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3525,7 +3525,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1385,
+    "games": 1386,
     "weak": [
      {
       "mon": "Dondozo",
@@ -3555,13 +3555,13 @@
     "good": [
      {
       "mon": "Milotic",
-      "w": 154,
+      "w": 155,
       "l": 43,
-      "pts": 10
+      "pts": 11
      },
      {
       "mon": "Excadrill",
-      "w": 122,
+      "w": 123,
       "l": 37,
       "pts": 10
      },
@@ -3573,7 +3573,7 @@
      },
      {
       "mon": "Tyranitar",
-      "w": 134,
+      "w": 135,
       "l": 45,
       "pts": 8
      }
@@ -3702,7 +3702,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1385,
+    "games": 1386,
     "weak": [
      {
       "mon": "Dondozo",
@@ -3732,13 +3732,13 @@
     "good": [
      {
       "mon": "Milotic",
-      "w": 154,
+      "w": 155,
       "l": 43,
-      "pts": 10
+      "pts": 11
      },
      {
       "mon": "Excadrill",
-      "w": 122,
+      "w": 123,
       "l": 37,
       "pts": 10
      },
@@ -3750,7 +3750,7 @@
      },
      {
       "mon": "Tyranitar",
-      "w": 134,
+      "w": 135,
       "l": 45,
       "pts": 8
      }
@@ -3903,7 +3903,7 @@
       "mon": "Farigiraf",
       "w": 29,
       "l": 25,
-      "pts": -5
+      "pts": -6
      }
     ],
     "good": [
@@ -4224,13 +4224,19 @@
    },
    "sim": null,
    "foes": {
-    "games": 2051,
+    "games": 2052,
     "weak": [
      {
       "mon": "Latios",
       "w": 41,
       "l": 29,
       "pts": -8
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 106,
+      "l": 61,
+      "pts": -6
      },
      {
       "mon": "Dondozo",
@@ -4242,12 +4248,6 @@
       "mon": "Tatsugiri",
       "w": 107,
       "l": 69,
-      "pts": -6
-     },
-     {
-      "mon": "Floette-Eternal",
-      "w": 106,
-      "l": 61,
       "pts": -6
      }
     ],
@@ -4401,13 +4401,19 @@
    },
    "sim": null,
    "foes": {
-    "games": 2051,
+    "games": 2052,
     "weak": [
      {
       "mon": "Latios",
       "w": 41,
       "l": 29,
       "pts": -8
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 106,
+      "l": 61,
+      "pts": -6
      },
      {
       "mon": "Dondozo",
@@ -4419,12 +4425,6 @@
       "mon": "Tatsugiri",
       "w": 107,
       "l": 69,
-      "pts": -6
-     },
-     {
-      "mon": "Floette-Eternal",
-      "w": 106,
-      "l": 61,
       "pts": -6
      }
     ],
@@ -4619,9 +4619,9 @@
       "pts": 8
      },
      {
-      "mon": "Charizard",
-      "w": 44,
-      "l": 16,
+      "mon": "Sylveon",
+      "w": 16,
+      "l": 7,
       "pts": 6
      }
     ]
@@ -4769,9 +4769,9 @@
       "pts": -13
      },
      {
-      "mon": "Torkoal",
-      "w": 20,
-      "l": 30,
+      "mon": "Whimsicott",
+      "w": 48,
+      "l": 64,
       "pts": -11
      }
     ],
