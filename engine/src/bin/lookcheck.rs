@@ -2,14 +2,19 @@
 //! Held against who won (`tools/look/weigh.py`), it says which of them knows a good plan from a bad one, and what share each should have.
 //!
 //!   lookcheck GAMES.tsv OURS.txt FOES.txt OUT.tsv [net=FILE]... [race=64] [turns=6] [rh=FILE] [from=DATE] [threads=4]
+//!              [stops=1,2,3,6,40] [leaf=FILE] [power=1] [send=1]
 //!
 //! GAMES: battle, our team, their team, our four (`0123:share,...`, leads first; several where one was never sent in), their leads, their back pairs
-//! (`23:share,...`: what they bring, not what this game showed), won, date. OUT: battle, the race's value (our wins, RACE games shared out over the guesses), then each network's.
+//! (`23:share,...`: what they bring, not what this game showed), won, date. OUT: battle, the race's value (our wins, RACE games shared out over the guesses), then each network's. With `stops=`, instead, each race game is
+//! valued after each of those turns: a column each by the evaluation, then with `leaf=` a column each by that network. `power=`, `send=1`: `HumanPlayer`'s.
 use std::collections::HashMap;
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 use vgc::rng::{Rng, Xoshiro};
+use vgc::search::eval::evaluate;
+use vgc::search::human::MODEL_OVERRIDE;
+use vgc::search::player::HumanPlayer;
 use vgc::search::preview::{parse_race, race_game, RACE_HUMAN2};
 use vgc::search::salnet::{self, enc};
 use vgc::sim::choice::TeamChoice;
@@ -24,6 +29,25 @@ fn shares(s: &str) -> Vec<(Vec<u8>, f32)> {
 fn draw<T>(l: &[(T, f32)], rng: &mut dyn Rng) -> usize {
     let mut x = rng.random(1 << 24) as f32 / (1 << 24) as f32 * l.iter().map(|p| p.1).sum::<f32>();
     l.iter().position(|p| { x -= p.1; x < 0.0 }).unwrap_or(0)
+}
+
+/// A race game played on as `race_game`'s are, valued once each of `stops` turns is over: by the evaluation, then by `leaf`. What is over stays as it ended.
+fn traced(b: &Battle, picks: [TeamChoice; 2], seed: u64, stops: &[u16], leaf: Option<&'static salnet::net::Net>, power: f32, send: bool, sum: &mut [f32]) {
+    let mut rng = Xoshiro::new(seed);
+    let mut p = HumanPlayer::pair(seed, salnet::mix().map(|m| (m.preview, m.net)));
+    p.iter_mut().for_each(|p| (p.power, p.send) = (power, send));
+    let (mut cx, mut t, mut steps) = (Ctx::new(&mut rng), *b, 0);
+    t.team_preview(&mut cx, picks);
+    for (i, &stop) in stops.iter().enumerate() {
+        while !t.ended && t.turn <= stop && steps < 200 {
+            steps += 1;
+            let c = HumanPlayer::both(&mut p, &t);
+            t.choose(&mut cx, c);
+        }
+        let over = t.ended.then(|| t.winner.map_or(0.5, |w| (w == 0) as u8 as f32));
+        sum[i] += over.unwrap_or_else(|| evaluate(&t));
+        if let Some(net) = leaf { sum[stops.len() + i] += over.unwrap_or_else(|| salnet::value(net, &t)) }
+    }
 }
 
 /// A first position as the networks see it: per Pokémon its species, item, ability and moves (0: none) and its features, then each side's field, all times 64.
@@ -71,6 +95,9 @@ fn main() {
     let nets: Vec<_> = a[5..].iter().filter_map(|x| x.strip_prefix("net=")).map(|f| salnet::load(f).expect("net=FILE")).collect();
     let (n, race, from) = (get("race", "64").parse::<u64>().unwrap(), parse_race(&get("turns", "6")).expect("turns="), get("from", ""));
     let human2 = kv.get("rh").map(|f| vgc::search::human::load_model(f).expect("rh= file"));
+    let stops: Vec<u16> = kv.get("stops").map_or(vec![], |s| s.split(',').map(|x| x.parse().expect("stops=")).collect());
+    let leaf = kv.get("leaf").map(|f| salnet::load(f).expect("leaf=FILE"));
+    let (power, send) = (get("power", "1").parse().expect("power="), get("send", "0") == "1");
     let text = read(&a[1]);
     let games: Vec<Vec<&str>> = text.lines().map(|l| l.split('\t').collect()).filter(|g: &Vec<&str>| g[7] >= from.as_str()).collect();
     let (next, out) = (AtomicUsize::new(0), Mutex::new(vec![(String::new(), vec![]); games.len()]));
@@ -88,6 +115,17 @@ fn main() {
                     let me = |k: usize| TeamChoice([mine[k].0[0], mine[k].0[1], mine[k].0[2], mine[k].0[3]]);
                     let them = |k: usize| TeamChoice([lead[0], lead[1], theirs[k].0[0], theirs[k].0[1]]);
                     let mut rng = Xoshiro::new(i as u64 ^ 0x10_0C4E);
+                    if !stops.is_empty() {
+                        let mut v = vec![0.0; stops.len() * if leaf.is_some() { 2 } else { 1 }];
+                        for k in 0..n {
+                            let (x, y) = (draw(&mine, &mut rng), draw(&theirs, &mut rng));
+                            let was = MODEL_OVERRIDE.with(|c| c.replace(human2.filter(|_| k % 2 == 1)));
+                            traced(&b, [me(x), them(y)], rng.next_u64(), &stops, leaf, power, send, &mut v);
+                            MODEL_OVERRIDE.with(|c| c.set(was));
+                        }
+                        out.lock().unwrap()[i].0 = v.iter().fold(g[0].to_string(), |l, v| l + &format!("\t{:.4}", v / n as f32));
+                        continue;
+                    }
                     let won: f32 = (0..n).map(|_| { let (x, y) = (draw(&mine, &mut rng), draw(&theirs, &mut rng)); race_game(&b, 0, me(x), them(y), rng.next_u64(), race) }).sum();
                     let mut v = vec![0.0; nets.len()];
                     let (mut all, mut seen) = (0.0, vec![]);
@@ -114,5 +152,26 @@ fn main() {
     if let Some(r) = rec {
         std::fs::write(r, out.iter().flat_map(|l| l.1.iter().copied()).collect::<Vec<u8>>()).unwrap();
         std::fs::write(format!("{r}.json"), tables().to_string()).unwrap();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn traced_games_are_the_races() {
+        let t = parse_team_file(&std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/data/teams_dragonite_members.txt")).unwrap()).unwrap();
+        let b = Battle::new([&t[0].1, &t[1].1]);
+        let (x, y) = (TeamChoice([0, 1, 2, 3]), TeamChoice([2, 4, 5, 0]));
+        for seed in 0..6 {
+            let mut v = [0.0; 3];
+            traced(&b, [x, y], seed, &[1, 3, 6], None, 1.0, false, &mut v);
+            assert_eq!(v, ["1", "3", "6"].map(|n| race_game(&b, 0, x, y, seed, parse_race(n).unwrap())));
+            // better replacements: same game until something faints, a value in range after
+            let mut w = [0.0; 3];
+            traced(&b, [x, y], seed, &[1, 3, 6], None, 2.0, true, &mut w);
+            assert!(w.iter().all(|x| (0.0..=1.0).contains(x)));
+        }
     }
 }

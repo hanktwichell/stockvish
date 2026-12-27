@@ -87,7 +87,7 @@ fn main() {
             seed += 1;
             let mut t = *b;
             let mut r = Xoshiro::new(seed);
-            let mut p = [1u64, 2].map(|k| HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false, net: None });
+            let mut p = [1u64, 2].map(|k| HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false, net: None, power: 1.0, send: false });
             let mut n = 0;
             while n < 4 && !t.ended && t.request == RequestKind::Move {
                 let c = [p[0].choose(&t, 0), p[1].choose(&t, 1)];
