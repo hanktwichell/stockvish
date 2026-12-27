@@ -1492,7 +1492,7 @@ Tools: `lab/src/bin/many.rs` (not compiled yet), `lab/many.py`. Three made-up
 runs each, for faults: about one false switch goes on in the first run, as
 expected; the real trial of the reader comes when the machine is free.
 *Beside the preview check so far:* the fetching (about 1% of a core) and, between
-05:09 and 05:20 UTC, a few analysis scripts of 5 to 20 seconds each. They hit all
+05:09 and 05:16 UTC, a few analysis scripts of 5 to 20 seconds each. They hit all
 five ways alike, but it is more than "only the fetching"; from now on nothing else.
 
 **About the public replays:** of 13,950 replays listed, 9,671 have a bot in them.
