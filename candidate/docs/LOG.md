@@ -969,3 +969,34 @@ All 3,000 positions of seed 23, played on by Salamence against itself in two loo
 - **Limits.** Four games a position in each column, so the intervals are wide: a third is not excluded for either.
 
 Raw: `results/phase1/truth/d23.txt`, `drawn.out`; command `python3 drawn.py t23.txt d23.txt`. A3 (one second a move, timed) runs since 03:36 with the machine to itself; check 1 waits.
+
+### Learning from results alone at a larger scale: the free test, its rule and my recommendation (written Dec 27, 03:47 UTC, before any run)
+The manager's question: my tests that closed this road had 0.36 to 0.48 million games. What would the cheapest free test look like, and are its hours better spent there or on the preview check? Two agents read our record and the published curves, a third attacked my draft. The rule below is the corrected one; the draft had a 128-wide network and a limit that contradicted itself.
+
+**What the record says, sharper than I had it.**
+- The four networks taught by results, pooled: **47.2 ± 1.7 inside the search** against the network they started from (2,400 games). So they are shown to be worse; I had logged "no more, or less".
+- The one slope there is, twin O from 80,000 to 480,000 games: -0.7 ± 1.8 points a doubling inside the search, 0.0 ± 0.6 without.
+- The judge half of this road was already taught by about 14 million quick results, twice: `J0.5` 51.1 ± 2.0, Tyranitar v1.10 53.1 ± 2.4 against its predecessor and nothing shown against others.
+- **Correction:** 46 and 80 million games a day (both from my own logs) are one and the same speed: X's games hold lessons for one seat only. 64 wide with one pass: about 53 million a day on four cores by tonight's rough speeds; 128 wide about 27 million. Learning takes 68 to 81% of the time.
+- **A flaw in the learner, found by reading:** the search reads side 1's first guesses from the slots of "the other side", and `train_pg.py` never teaches those. Small so far (KL 0.017 after 480,000 games) but growing. It has to be cured before any longer run.
+
+**What a small test can and can't say.** In the Stratego run that ended far above people, the version at 4.7% of the training scored 4% against the last one. 8 million games are 2.4% of 330 million, with a network a tenth the size. **So a fail can't close that road, and a pass can't open it either**; a pass would justify paying for its first tenth.
+
+**Step 1, the gate. No training, networks we already have, about 40 minutes in the gap after A3.** Inside the search (100 steps, likeliest move, development teams, new seeds), 2,000 games each against n122:
+- (a) the moves of twin O (480,000 games) with n122's win chance; (b) n122's moves with twin O's win chance.
+- Also the networks of twin O after 80,000 to 480,000 games on the 3,000 truth positions.
+- **Stop** if neither (a) nor (b) reaches 50.0, or if O's squared error isn't lower after 480,000 games than after 80,000.
+- It looks at 480,000 games only, so it can miss a network that falls first and rises later. It ends the free test, not the road.
+
+**Step 2, only if the gate passes, only after the preview check, only with the manager's OK.** 64 wide from n122, both views taught, 80% of the games against itself and 20% against its own older versions drawing their moves, learning rate 1e-4 cooling to 1e-5 over the last fifth. The same recipe at two lengths, 1 million and 8 million games.
+- M1: 8 million against 1 million. M2: 8 million against n122. 4,000 games each inside the search, new seeds, one look.
+- F = (M2 - 50) + 1.8 × (M1 - 50), ± 2.7: where 330 million games would stand if every doubling paid the same, which is generous.
+- **Closed** if F's upper end is under 4, or M2's under 50. **Goes on** if F is 4 or more and both lower ends are above 50; then a second run with other dice and one second a move must repeat it before anybody names a price. **Otherwise not shown**, put aside, no longer run.
+- "No rise between the first and the last point" alone would not do: these networks first fall below their parent, so a rise can be nothing but climbing back. That is why M2 is in it.
+- Hours: 3.5 to 4.5 for the 8 million, half an hour for the 1 million, about an hour for the matches.
+
+**I expect** the gate to stop it, 7 times in 10: both halves at 48 to 50. If the run happens: M1 50.5 to 51.5, M2 48.5 to 50. Likeliest reason it fails: the network gets surer of its moves, not better; what it does learn, the search repairs by itself. "Goes on" about 1 in 20 with the gate, my judgement.
+
+**My recommendation: the preview check first, the gate in the gap before it, step 2 afterwards if the gate passes.** The preview check is built, has about 1 chance in 4 to pass, and a pass gives something the bot can use (about a point). Step 2 has about 1 in 20 and a pass only buys the right to spend money. In its favour: it is the only one of the two that could ever lead to 4 points.
+
+The gap runs `lab/gate.sh`: a clean speed trial, the gate, then check 2's step 1 if there is time before 05:14, else after the preview check.
