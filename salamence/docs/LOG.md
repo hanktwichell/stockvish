@@ -560,3 +560,6 @@ explained. From `c128`, and from `c64` and r8 on the same games to compare.
 **Rules for both trials, set beforehand** (09:00 UTC, before either had started; games from main at `2e85ca889`). The preview trial runs first. It goes on if `c128` trained explains more of who won than `c128` as it was, over the four
 days together and on at least three of them; then it must not lose to v1.5's preview in the simulator, own previews, with the interval's lower end above 48.5%. `d64` goes on if its interval against `c64` is clear of 50%. v1.6 is
 what passes, together against v1.5: clear of 50% in the simulator, then a match in Showdown on a freshly drawn locked team set that v1.5 plays too.
+
+**`c128` at team preview, measured by Garchomp's session** (09:08 UTC, 600 pairings, full 6.8 s previews, points of winning chance; `candidate/results/phase1/preview/` on `claude/youthful-thompson-ap1qo2`): against v1.4's network
+**+1.07 ± 1.04**. Averaging `c128` with two other judges -0.40 ± 0.92 against `c128` alone: dropped. Preview without the ladder model +0.56 ± 1.09: not shown.
