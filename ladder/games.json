@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T06:56:03.697Z",
+ "updated": "2026-12-27T06:57:05.790Z",
  "versions": [
   {
    "version": "1.0",
@@ -1277,6 +1277,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734989927",
+   "date": "2026-12-27T06:54:56.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+   "teamId": null,
+   "rating": 1778,
+   "ratingAfter": 1789,
+   "oppRating": 1640,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Whimsicott",
+    "Regidrago",
+    "Charizard",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Excadrill",
+    "Gholdengo",
+    "Tyranitar",
+    "Staraptor"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734989927",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734989927.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734989927.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734989262",
    "date": "2026-12-27T06:51:53.000Z",
