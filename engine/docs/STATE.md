@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-27 08:48 UTC
+Updated: 2026-12-27 09:22 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -22,8 +22,10 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 1. **New Team S's book: pages for its other regulars** (this machine, since 08:48 UTC Dec 27). First f04, f14, f16, `PREVIEWS=tools/swarm/now/previews-team-s.json SEEDS="6301 6302 6303" G=600 tools/swarm/book.sh DIR data/teams_dragonite_compare.txt 'Team S + Basculegion + Regidrago; Dragonite members' f04 f14 f16`;
-   then f13, f15, f17 to f24 with `SEEDS="6201 6202 6203"`. About 10 minutes a page and 20 a check seed on 4 cores; it resumes with the same command. Not pushed until read.
+   then f13, f15, f17 to f24 with `SEEDS="6201 6202 6203"`. About 10 minutes a page and 20 a check seed on 4 cores; it resumes with the same command. Not pushed until read. The three pages of the first job are made; its check seeds run.
    - Rule: the pages go into `data/candidates/book_team_s.jsonl` (f04's replaces the present one) unless their check is worse than v1.9's preview beyond the error.
+   - Straight after it: one fixed opening for the new Team S (Kingambit + Ceruledge in front, Basculegion + Staraptor behind) against v1.12's preview on the 36 lists of `teambuilder/meta/tour-field-4`, `previewduel`, 64 games a plan, seed 71.
+     The Teams session found it 5 to 7 points better than v1.9's own choice on 16 common teams. If it holds, the opening becomes a candidate the preview always looks at (v1.13), not a rule.
 2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.9 with The Martyrs + Staraptor + Regidrago for 250 games (owner's yes), 21-22 after 43: 12-20 against one regular's team (f14), 9-2 otherwise. v1.9 on best of three with Team A, to compare with v1.8's 407-238.
    Queued after The Martyrs: v1.12 with the new Team S (owner's yes, 250 games), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
 3. **The Teams session** searches changes to The Martyrs + Staraptor + Regidrago (agreed Dec 27); the new Team S is this session's.
