@@ -934,3 +934,23 @@ Bar 3 asks whether the bot beats its own twin against players with habits. The p
 
 **I expect** 93 to 96% without the reader and +1 to +2 with it: more likely dropped than not. About 15 minutes of the whole machine for each step, in a gap of the queue.
 
+
+### A2: longer games confirm the truth (Dec 27, 02:20 UTC). The queue goes on
+The first 900 positions, played to the end again with 400 steps a move instead of 100, dice of their own (2 + 2 games). They finished at 02:19 UTC.
+- **They confirm 95% [79, 113] of r8's squared error**; 60% was needed, so even the low end of the interval passes. I had expected 80 to 90%. The two ways of playing on differ by 2.5 points a position, typically.
+- r8 is off by 13.6 points [11.0, 15.7] against the 400-step games and by 14.2 [12.7, 15.6] against the 100-step games on the same positions.
+
+| Squared error against r8's, the same 900 positions | against the 100-step games | against the 400-step games |
+|---|---|---|
+| `a64` | -6% [-13, +1] | -1% [-10, +8] |
+| `b64` | -8% [-16, 0] | -6% [-16, +4] |
+| `a128` | -19% [-28, -10] | **-18% [-31, -5]** |
+| n122 (Metagross) | -3% [-17, +14] | +3% [-15, +24] |
+| r8's search, 100 steps | -48% [-60, -37] | -43% [-65, -26] |
+| r8's search, one second | -56% [-68, -45] | **-49% [-72, -31]** |
+
+**What it says.** `a128`'s lead and the search's repair hold when the games are played four times as deep. So the worry that a truth played by quick searches flatters searches is mostly gone: perhaps a few points of the 50%. For `a64` and `b64` these 900 positions are too few either way.
+**What it doesn't say:** that anything makes the bot win more. And 400 steps are still about a tenth of a second, not full time.
+
+C runs since 02:19, check 1 beside it on one core.
+
