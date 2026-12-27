@@ -950,7 +950,7 @@ The first 900 positions, played to the end again with 400 steps a move instead o
 | r8's search, one second | -56% [-68, -45] | **-49% [-72, -31]** |
 
 **What it says.** `a128`'s lead and the search's repair hold when the games are played four times as deep. So the worry that a truth played by quick searches flatters searches is mostly gone: perhaps a few points of the 50%. For `a64` and `b64` these 900 positions are too few either way.
-**What it doesn't say:** that anything makes the bot win more. And 400 steps are still about a tenth of a second, not full time.
+**What it doesn't say:** that anything makes the bot win more. And 400 steps are still only about a third of a second, not full time.
 
 C runs since 02:19, check 1 beside it on one core.
 
