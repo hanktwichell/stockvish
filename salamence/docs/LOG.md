@@ -586,7 +586,9 @@ what passes, together against v1.5: clear of 50% in the simulator, then a match 
 
 The rule did not say whether alone or with the race; it is met either way (three days of four, and four of four). The gain alone is tiny, and the trained network's values are too far apart (3.8 points of win chance a unit, as it was 9.4). Next, as the rule says: v1.5 with this network at the preview against v1.5, own previews, 3,600 games as in v1.5's own simulator test (seed 9501), after the `d64` trial; it goes on if the interval's lower end is above 48.5%.
 
-The hunt for the illegal answer: the pair replayed 40 times (80 games) and 766 fast games on the development teams, none so far.
+The hunt for the illegal answer: the pair replayed 40 times (80 games) and 800 fast games on the development teams, none. A third hunt runs on the two teams of that game alone.
+
+**A repair for v1.6** (13:50 UTC), without having caught the position. The check against Showdown's list only gives way when none of the engine's own choices fits it, that is when it remembers a lock (Encore, Choice item, Disable, Taunt) wrongly. Then those locks are now dropped and the request says what is open (`relock` in `src/main.rs`; the engine reports `mended`). With a wrong Encore lock made up by hand, v1.5 gives an answer Showdown refuses and the repaired engine a legal one (new unit test). This removes the symptom for that whole kind of error; that it was the cause in the match is likely, not shown.
 
 **`c128` at team preview, measured by Garchomp's session** (09:08 UTC, 600 pairings, full 6.8 s previews, points of winning chance; `candidate/results/phase1/preview/` on `claude/youthful-thompson-ap1qo2`): against v1.4's network
 **+1.07 ± 1.04**. Averaging `c128` with two other judges -0.40 ± 0.92 against `c128` alone: dropped. Preview without the ladder model +0.56 ± 1.09: not shown.
