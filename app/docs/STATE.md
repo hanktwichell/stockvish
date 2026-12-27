@@ -1,19 +1,20 @@
 # App: state
 
-Updated: 2026-12-27 07:59 UTC
+Updated: 2026-12-27 09:03 UTC
 Branch: `claude/nice-fermi-jbh448` · Folder: `app/` · Session: title not recorded (https://claude.ai/code/session_012Cc21Y7yzYrXVikmiCUeFj)
 
 ## In short
 Stockvish is the web and desktop-hosted app for Pokémon VGC: Team Finder, Battle Assistant (team preview, best move), Coach, Meta, Watch (a video with an eval bar)
 and Fair Play. TypeScript run by `tsx`, Showdown's simulator, WebAssembly engines; the static build `app/site` is served by GitHub Pages at
-https://hanktwichell.github.io/stockvish/app/site/. Being built now (owner's request, 2026-12-27): a **Play** tab. The next step is to join its parts and release it.
+https://hanktwichell.github.io/stockvish/app/site/. Being built now (owner's request, 2026-12-27): a **Play** tab. "How to play this team" is built and pushed on the branch. The next step is to finish Play's parts, then release both.
 
 ## Released and not
 | What | State | Commit | Evidence |
 |---|---|---|---|
 | Guided review of a Showdown or watched match, a whole best-of-three at once | live | `1c87d711b` | live check passed for both |
 | "Why this lead" against the likely stat points a best-of-three has given away | done, branch only; goes out with Play | `b32de2899` | |
-| Play tab | in progress, not released | `9e407abc1` and the working tree | below |
+| "How to play this team" | built and pushed, branch only, not released | `17efe8df3`, `873155005` | `test/guide.ts`, `test/guide.cjs` (local and `--site`) pass |
+| Play tab | in progress, not released | the branch and the working tree | below |
 
 ## Play: the parts
 Contract: `app/src/play/types.ts`. Play against every engine version and against bots with personalities, on one difficulty scale.
@@ -23,27 +24,29 @@ Helper agents build the parts; they die with this machine. Their work is in the 
 |---|---|---|
 | Battle | `src/play/game.ts`, `view.ts`, API routes | done; `test/play-game.ts` passes |
 | Cast | `src/play/cast.ts`, `cast/`, `web/img/bots` (drawn by `scripts/art/bots.py`) | done; `test/play-cast.ts` passes; difficulty numbers in `cast/people.ts` being tuned from the rating games |
-| Bot minds, ratings | `src/play/brain.ts`, `style.ts`, `think.ts`, `scripts/rate-bots.ts`, `src/data/play/ratings.json` | agent running; partly uncommitted |
-| Engine versions as WebAssembly | `scripts/build-versions.ts`, `engines-src/`, `web/engines`, `web/play-engines.js` | agent running, one version after another |
-| Page | `web/play.js`, `play.css`, `test/play.cjs` | agent running; partly uncommitted |
+| Bot minds, ratings | `src/play/brain.ts`, `style.ts`, `think.ts`, `scripts/rate-bots.ts`, `src/data/play/ratings.json` | agent "bot minds" running; partly uncommitted |
+| Engine versions as WebAssembly | `scripts/build-versions.ts`, `engines-src/`, `web/engines`, `web/play-engines.js`, `test/play-engines.ts` | agent "engine versions" running; rebuilds partly uncommitted |
+| Page | `web/play.js`, `play.css`, `test/play.cjs` | no agent running for it now |
 
-Engine builds: `web/engines/index.json` listed Dragonite 1.0 to 1.9, Tyranitar 1.8 to 1.11 and Salamence 1.0 to 1.4 (21 MB; budget 60 MB, hard limit
-100 MB), much of it not committed yet. Metagross is in the build script but not in the index. A version that can't be built is left out, never faked.
+Engine builds: `web/engines` holds Dragonite 1.0 to 1.9, Tyranitar 1.0 to 1.11, Salamence 1.0 to 1.4 and Metagross 0.1 and 0.2 (about 29 MB; budget 60 MB,
+hard limit 100 MB), being rebuilt, so partly uncommitted. A version that can't be built is left out, never faked.
+
+"How to play this team": `src/engine/guide.ts`, `web/guide.js`, `src/data/guide/` (copied from `teambuilder` by `npm run guide`; `build:web` runs it first),
+API `POST /api/team-guide`. `origin/main` (`c2bd0e50c`) is merged in.
 
 ## Running now
-- **Bot rating games**, for the bots' Elo on Play. `npx tsx scripts/rate-bots.ts --minutes 40 --seed 1` and `--seed 2`, from `app/`, this machine.
-  These two started about 07:58 (to about 08:38), after earlier batches; 435 games were in `scratch/brain/ratings.jsonl` (not pushed). It writes
-  `src/data/play/ratings.json`. If cut off: run again, it keeps the games of unchanged bots. `BRAIN` in the script is raised when bot play changes.
-- **Engine builds**: `node scripts/build-versions.ts <id>`, one version at a time (Tyranitar 1.7 at 07:59). If cut off: run it for the ids missing from `web/engines/index.json`.
-- **Browser runs** of `test/play.cjs` by the page agent.
+- **Bot rating games**, for the bots' Elo on Play, started by the "bot minds" agent. `npx tsx scripts/rate-bots.ts --minutes 28 --seed 1`, `--seed 2` and `--seed 3`,
+  from `app/`, this machine; started 08:49 UTC (to about 09:17). Games in `scratch/brain/ratings.jsonl` (git-ignored; 1343 lines at 09:03). Writes `src/data/play/ratings.json`.
+  Aim: about ±80 margin; then tune fog and blunder for an even difficulty ladder. If cut off: run again, it keeps the games of unchanged bots.
+- **Engine rebuilds** by the "engine versions" agent (`node scripts/build-versions.ts <id>`), including `metagross-0.1`, and `test/play-engines.ts`.
+  If cut off: run it for any version whose build in `web/engines` is missing or doesn't match the script.
 
 ## Next steps
-1. Finish the parts. Play through it in a real browser.
-2. Docs: `README.md`, `docs/DESIGN.md`, `docs/ROADMAP.md`. Put the new tests in `package.json`'s scripts (`play-game` and `play-cast` are in; check the rest).
-3. Merge `origin/main`, build the site, run everything, push, send the integrator the short hash, check the live site (see "How to work on it").
-4. **"How to play this team"** view for any saved or pasted team, agreed 2026-12-27 with the Teams session: it writes a dependency-free text generator
-   (`teambuilder/guides`, branch `claude/bold-rubin-02so0h`, opponents in `teambuilder/guides/meta/`, commit `484ea169f`); the app runs the previews against
-   those 16 teams and shows the text. The Teams session relayed the owner's wish; the owner has been told and may still object.
+1. When both agents finish: review their work, play through it in a real browser.
+2. Add `test/play-brain.ts` and `test/play-engines.ts` to `package.json`'s `test` (`play-game`, `play-cast` and `guide` are in). Docs: `README.md`, `docs/DESIGN.md`, `docs/ROADMAP.md`.
+3. Merge `origin/main`, build the site, run all unit and browser tests, push, send the integrator the hash (Play tab, about 28 MB of `web/engines`,
+   "Why this lead" with learned points, the team guide).
+4. After the deploy: live checks of `play.cjs`, `points.cjs`, `guide.cjs` (see "How to work on it").
 5. Later items: [ROADMAP.md](ROADMAP.md).
 
 **Waits on the owner:** testing Watch and its guided review on a real recording of theirs; whether "Built-in search" is a good name for the older TypeScript engine (keep it unless they say otherwise).

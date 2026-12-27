@@ -47,3 +47,22 @@ DESIGN.md.) Add new entries at the end; never rewrite one.
 ## 2026-12-27: Play supports Reg M-D first
 - **Why:** it is the regulation the engines are built for.
 - **Who:** session.
+
+## 2026-12-27: the team guide's writer and teams are copied into the app
+- **What:** the guide writer and the 16 common teams from `teambuilder` are copied into `src/data/guide` by `npm run guide` (`build:web` runs it first).
+- **Why:** the desktop app doesn't stage `teambuilder/src`.
+- **Who:** session.
+
+## 2026-12-27: "usually leads" and "specialist" wait for six matchups
+- **What:** the team guide uses that wording only after six matchups.
+- **Why:** reason not given.
+- **Who:** session.
+
+## 2026-12-27: the guide finds leads on request
+- **What:** leads are found when asked for, not automatically.
+- **Why:** reason not given.
+- **Who:** session.
+
+## 2026-12-27: the guide's damage counts only the two Pokémon that meet
+- **Why:** reason not given.
+- **Who:** session.
