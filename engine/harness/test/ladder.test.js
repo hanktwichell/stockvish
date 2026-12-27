@@ -225,12 +225,13 @@ test('request before log (as on Showdown servers), closed sheets, engine-free he
       if (req.teamPreview) assert.deepStrictEqual(ctx.oppSheet, []);
       return heur.choose(req, ctx);
     }};
-    const c = client(url, {player, games: 1, settle: 2000});
+    const c = client(url, {player, games: 1, settle: 2000, timer: true});
     const t0 = Date.now();
     const res = await c.run();
     assert.strictEqual(res.length, 1);
     assert.strictEqual(res[0].ots, false);
     assert.deepStrictEqual(res[0].errors, []);
+    assert.strictEqual(srv.received.filter(m => /\|\/timer on$/.test(m)).length, 1);
     // each move decision sees its own turn's |turn| line (the log arrived before deciding): 1, 2, 3, ...
     assert.ok(seen.length > 0);
     assert.deepStrictEqual(seen, seen.map((_, i) => i + 1));
@@ -378,11 +379,13 @@ test('random format: no team, no preview, the engine\'s state from what the requ
         states.push(ctx.memo.spy.build(req));
         return randomChoice(req, r);
       }};
-      const c = client(url, {player, team: [], games: 2, settle: 2000, format: 'gen9championsrandomdoublesbattle'});
+      const c = client(url, {player, team: [], games: 2, settle: 2000, timer: true, format: 'gen9championsrandomdoublesbattle'});
       const res = await c.run();
       assert.strictEqual(res.length, 2);
       assert.deepStrictEqual(res.flatMap(r => r.errors).filter(e => !hiddenRejection(e)), []);
       assert.ok(srv.received.some(m => m.endsWith('/utm null')));
+      // the timer is asked for once a game, though there is no team preview
+      assert.strictEqual(srv.received.filter(m => /\|\/timer on$/.test(m)).length, 2);
       assert.ok(states.length > 5);
       // a forced switch is answered on its log, not on the settle timer (without a preview the first turn tells the order)
       assert.ok(switches > 0);

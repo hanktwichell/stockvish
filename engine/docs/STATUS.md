@@ -1,4 +1,4 @@
-# Status (agent 1, Dec 23, 2026)
+# Status (agent 1, Dec 27, 2026)
 
 Branch `claude/cool-planck-6y2thk`. Agent 2's harness work is on `claude/agent2-showdown-harness` and merged here
 regularly (`docs/agent2/STATUS.md`).
@@ -46,6 +46,19 @@ regularly (`docs/agent2/STATUS.md`).
   for seeds 1 to 460, but for three games that hit a Showdown quirk (Imprison on the last active Pokémon); docs/SIM_FIDELITY.md lists what each batch fixed and the mechanics still approximated.
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
+
+## The way to v1.15 (Dec 27; the owner: "keep gigacooking through v1.15")
+
+One tested improvement a version. A number is given only once it holds on games it wasn't found on; an idea that fails goes into `docs/ENGINE.md` and the next one takes the number. The owner decides which version plays on the ladder.
+
+| Version | What it should bring | Must show |
+|---|---|---|
+| 1.10 | Team preview: Salamence's network as a look in the race (`lk=`), a book worked out ahead against the teams we keep meeting (`book=`), Speed read from who never got to move (`um`), the Commander fix | A gain in win chance on new games against the current opponents, for the ladder teams |
+| 1.11 | The strongest regulars, bots among them, don't choose as people do: a second model of the opponent's replies (Salamence's policy) for those it fits better, picked from their past games | Better predictions of their real choices, then a gain on those turns |
+| 1.12 | A preview network of our own, trained on every engine's ladder games as well as self-play, in place of Salamence's | Beats 1.10's look on ladder games it hasn't seen, then in preview games |
+| 1.13 | Teams for the opponents met now: both leading teams retuned on the corrected lists with the better preview | Two independent runs, as the rule says |
+| 1.14 | Best of three: what game 1 showed (sets, leads, habits) used in preview and book for games 2 and 3 | More sets won than the version before |
+| 1.15 | The time: what the freed or added seconds are worth now (owner's rule 1 to 3 s a move, 8 s at preview), and everything above retuned together | A match and the ladder turns both agree |
 
 ## Dragonite v1.9 (finished Dec 26; on the ladder when the owner says so)
 
