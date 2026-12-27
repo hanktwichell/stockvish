@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-27 14:05 UTC
+Updated: 2026-12-27 14:36 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -21,8 +21,8 @@ v1.9's normal-ladder spec: `eng:2000:cts:pv=8000:rc=6:rh=data/candidates/human_p
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
-1. **Does less trust in the people model beat Salamence?** (this machine, since 14:03 UTC Dec 27): v1.12 with `$VGC_HUMAN_WEIGHT` 0.9 (as it is), 0.6, 0.3 and 0 against Salamence v1.4, closed sheets, 200 games each, 1 s a move.
-   If a lower weight wins there, the next test is that it costs nothing on ladder turns (`offeval`); in v1.2's day 0.5 to 0.9 were level against people.
+1. **Dragonite's preview with Salamence's moves** (this machine, Dec 27 afternoon): v1.12's preview + Salamence v1.4's moves against each of the two alone, closed and open sheets, 200 games a cell, 1 s a move.
+   Before it, less trust in the people model against Salamence: 36 / 34 / 37 / 31% (weights 0.9, 0.6, 0.3, 0; first 100 games each): not the cause.
 2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.9 with The Martyrs + Staraptor + Regidrago for 250 games (owner's yes), 57-60 after 117 (12:12 UTC, Dec 27); its main loser is one regular's team (f14). v1.9 on best of three with Team A, to compare with v1.8's 407-238.
    Queued after The Martyrs: v1.12 with the new Team S (owner's yes, 250 games), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
 3. **The Teams session** searches changes to The Martyrs + Staraptor + Regidrago (agreed Dec 27); the new Team S is this session's.
@@ -30,7 +30,7 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 The owner wants this work in one session (Dec 27): no helper sessions.
 
 ## Next steps
-1. Read run 1.
+1. Read run 1. If the pair beats v1.12 clearly and holds against Salamence, v1.13's moves come from Salamence's search and network.
 2. When The Martyrs' round ends: check v1.12's first ladder games (book used, no fallbacks), then compare its 250 with v1.9's 159-91 (`tools/ladder_fit.py`).
 3. v1.13: **not a retuned Team S**: a second retune (Dec 27) made it worse. The Martyrs' retune is the Teams session's. The version comes from run 1, or from v1.14's work on open sheets.
 4. v1.14: best of three, what game 1 showed used in preview and book for games 2 and 3. v1.15: the time per move and everything above retuned together. The full table: [STATUS.md](STATUS.md), "The way to v1.15".
@@ -41,7 +41,7 @@ Waits on the owner: any new version, and any team with changed items, moves or m
 
 ## Open questions and known faults
 - **Open sheets are v1.9's weaker side against our other engines** (Versus, final Dec 27): against Metagross v0.2 44.2 ±2.4% with open sheets (2,025 games), 59.1 ±2.6% with closed ones (2,250); against Salamence v1.4 40.5% open, 37.2% closed. Best of three plays with open sheets, so look here for v1.14.
-- Simulated win rates are too high for the ladder and don't rank our versions there; games between our engines don't either. Compare ladder rounds with `tools/ladder_fit.py`, and preview ideas with `lookcheck` and `tools/look/weigh.py` on real games.
+- Simulated win rates are too high for the ladder and don't rank our versions there. **Games between our engines do seem to** (corrected Dec 27): with the same team, Recommended S, `ladder_fit.py` puts Salamence v1.4 +148 ±92 and Metagross v0.3 +190 ±104 above Dragonite v1.8, as in Versus. Compare engines only with the same team. Compare ladder rounds with `tools/ladder_fit.py`, and preview ideas with `lookcheck` and `tools/look/weigh.py` on real games.
 - The f14 team (Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon) beats most of our bots. v1.9 rates The Martyrs' matchup at 40 to 54% itself.
 - `info oppbring`, the engine's printed guess at what they bring, is the people model's alone. The search does use the memory of that opponent beside it.
 - The limit at which a book page steps aside (0.2 of a four) is a choice, not fitted.
