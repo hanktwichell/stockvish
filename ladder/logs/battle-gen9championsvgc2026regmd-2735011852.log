@@ -1,0 +1,153 @@
+|t:|1798360639
+|gametype|doubles
+|player|p1|Stockvishy|170|1619
+|player|p2|Opponent|169|1634
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798360650
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798360655
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Garchomp|Dragon Claw|p1b: Rillaboom
+|-damage|p1b: Rillaboom|99/204
+|-damage|p2a: Garchomp|90/100|[from] item: Life Orb
+|move|p2b: Floette|Dazzling Gleam|p1a: Kingambit|[spread] p1a,p1b
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|48/207
+|-damage|p1b: Rillaboom|18/204
+|move|p1b: Rillaboom|Wood Hammer|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Garchomp
+|-damage|p2a: Garchomp|18/100
+|-damage|p1a: Kingambit|23/207|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-damage|p1a: Kingambit|3/207|[from] item: Life Orb
+|
+|-heal|p2a: Garchomp|24/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|15/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798360657
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1798360660
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Rillaboom|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|157/172
+|move|p1a: Kingambit|Sucker Punch|p2a: Garchomp
+|-crit|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1a: Kingambit|0 fnt|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|faint|p1a: Kingambit
+|cant|p1b: Salamence|flinch
+|
+|upkeep
+|
+|t:|1798360661
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Arcanine|atk|1
+|-unboost|p1b: Salamence|atk|1
+|turn|3
+|
+|t:|1798360663
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|High Horsepower|p1b: Salamence
+|-immune|p1b: Salamence
+|move|p2a: Incineroar|Flare Blitz|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|126/172
+|-damage|p2a: Incineroar|95/100|[from] Recoil
+|
+|-heal|p2a: Incineroar|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798360666
+|move|p1b: Salamence|Hyper Voice|p2a: Incineroar|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Incineroar|65/100
+|-damage|p2b: Rillaboom|36/100
+|move|p1a: Arcanine|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Incineroar|Flare Blitz|p1a: Arcanine
+|-resisted|p1a: Arcanine|2
+|-damage|p1a: Arcanine|179/202
+|-damage|p2a: Incineroar|61/100|[from] Recoil
+|
+|-heal|p1a: Arcanine|191/202|[from] Grassy Terrain
+|-heal|p2a: Incineroar|67/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798360668
+|move|p2a: Incineroar|Protect|p2a: Incineroar
+|-singleturn|p2a: Incineroar|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|move|p1a: Arcanine|Head Smash|p2a: Incineroar
+|-activate|p2a: Incineroar|move: Protect
+|
+|-heal|p1a: Arcanine|202/202|[from] Grassy Terrain
+|-heal|p2a: Incineroar|73/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798360670
+|move|p2a: Incineroar|Protect||[still]
+|-fail|p2a: Incineroar
+|move|p1b: Salamence|Hyper Voice|p2a: Incineroar
+|-damage|p2a: Incineroar|28/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|53/100|[from] item: Sitrus Berry
+|move|p1a: Arcanine|Head Smash|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|win|Stockvishy
