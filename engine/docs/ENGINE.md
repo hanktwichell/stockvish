@@ -1999,3 +1999,7 @@ Frozen as **Dragonite v1.12**: v1.9 with the preview race by Salamence's policy 
 
 **One fixed opening for the new Team S: dropped (Dec 27).** The Teams session's games had Kingambit + Ceruledge in front of Basculegion + Staraptor at 79.0% on 16 common tournament teams against 72.2% for v1.9's own choice. Against v1.12's preview, on 36 other
 tournament lists (`tour-field-4`, 64 games a plan, same dice), it is **9.2 ±4.5 points worse**, most against Archaludon teams (84-88% against 34-56%). v1.12 picks it itself on two of the 36, and mostly Ceruledge + Staraptor or Regidrago + Staraptor in front of Basculegion + Kingambit.
+
+**The new Team S retuned on the teams it really meets: nothing (Dec 27).** `spreadtune`, 80% of the games against `tools/swarm/now`, fast check on new games, 12,000 each: new items and moves (Hypnosis for Freeze-Dry, Ancient Power for Dragon Pulse, Swords Dance for Protect, Roost for Tailwind)
+**-2.15 ±1.05 points**, new spreads on top -0.20 ±1.29. With Dec 26's that makes two retunes and a members round without a gain that held, so the team stays as v1.9 played it (159-91). The tuner's own estimates had promised gains of 0.5 to 1 point a member, all inside their error;
+it takes any expected gain (`sure=0`), which is why its picks can lose.

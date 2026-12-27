@@ -39,3 +39,4 @@ Newest at the end. An overturned decision gets a new entry. Evidence and details
 - **v1.12 may play (owner, Dec 27):** 250 normal-ladder games with the new Team S (Team S + Basculegion + Regidrago) after The Martyrs' round, ahead of v1.9 with Team S and Dragonite spreads. It carries v1.10's book and v1.11's network. Same team as v1.9's 159-91, so that mainly the engine differs.
 - **v1.12 frozen.** All 24 pages of the new Team S's book are in: +2.1 to +4.9 for the first twelve, +12.0 ±2.7 and +4.4 ±2.5 for the rest, each on new dice. f17 (-2.2 ±7.5) stays, by the rule that only a page worse beyond its error goes.
 - **No fixed opening for the new Team S.** Tested against v1.12's preview on lists neither was chosen on: -9.2 ±4.5 points.
+- **The new Team S isn't changed for v1.13.** Its second retune lost 2.15 ±1.05 points on new games (items and moves), spreads nothing. No further retunes of this team until the field changes.
