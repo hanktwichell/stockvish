@@ -499,3 +499,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Decision: the extra training with fading runs (about 45 minutes on the same games). It is the one repair if the fixed one doesn't work. For the big run the better held-out loss decides if the difference is clear; otherwise the fixed one. Quick games can only veto. The big run logs the held-out loss after every exchange and stops training if it gets worse three times running.
 - The switches' trial ran without faults; the first run started 09:41, end about 17:45, one look.
 - About ten faults in the big run's restart code are being repaired; I read that diff before it runs on eight machines.
+
+## 2026-12-27 10:17: big-run scripts read (builder's commit a322cc45d)
+
+- Read, not run: all of candidate/lab/big and candidate/lab/swarm. The builder lists 14 repaired faults and five breakdown trials with two tiny machines that end in the same networks. Not tried: eight machines, real sizes.
+- Two things to repair before the start: (1) the first push of the big run would delete the two-helper test's results from the helper branches; they must be copied to the builder's branch first. (2) My rule "three times worse in a row stops the training" is too eager, because a restart lifts the learning rate and the loss may rise at first. Now: only in the second half of the schedule; before that only if the loss is more than 0.01 above the start.
+- About 1.6 GB of pushes a run by my count: size of the repository to be noted before and after.
+- Status 09:55: 8 of 35 shards done on each helper, 54 GB free.
+- Hank asked for v1.0's Elo: about 1990 (1950 to 2035) on the project's table, against 1962 ± 25 for v1.4. A projection.
