@@ -375,3 +375,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - It is a habit of our own older engines; nobody has shown it in people. Estimated win chances, not games won.
 - Decision: a LEAD for best of three and returning opponents, not for beating the four engines. Next, rule first: do people do it (public best-of-three replays, counting only)? Only then new sets.
 - Gate for learning from results: the twin's judge after 480,000 games is no better than after 80,000 (+2% [-2, +6], reproduced) and 23% worse than the network it came from. Stop condition met; the training run goes to the back of the queue, not out. Matches of the two halves still to come.
+
+## 2026-12-27 04:56: gate says stop; the choice of road goes to the owner
+- Gate for learning from results (commit dce8004c5), 2,000 games each: the twin's moves with the parent's win chance 47.1 ± 1.8, the parent's moves with the twin's win chance 49.5 ± 1.8, first guesses read from the own seat 47.6 ± 1.9. Recomputed from the raw files, same. Both stop conditions met. The training run goes behind everything with better odds; not ended.
+- By-product: a judge with 23% more squared error lost only 0.5 ± 1.8 points. So the wide network's 16% should not be read as many points.
+- Half page (commit f0e30603e): the builder found nothing this machine does better alone than on Salamence's road; there it adds about 0.3 points (0 to 1.5). It would test for Salamence. Checked: Salamence's c64 beat b64 with 51.8 ± 1.3 at quick thinking, as quoted. My simulation of all eight matches with a gain of 2 (0 to 4.5): 20 to 33%, the builder says 1 in 5. That holds only against v1.4 frozen, and it would be Salamence's progress. The prices are estimates without a trial.
+- Decision: the road is the owner's choice. Until he writes it, nothing of the four roads starts. After the preview check: own small checks (habits, people in sets of three, c128 against c64 at one second).
