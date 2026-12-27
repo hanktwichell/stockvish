@@ -63,8 +63,11 @@ One tested improvement a version. A number is given only once it holds on games 
 **v1.11's network on ladder games it hadn't seen** (Dec 27; 9,778 games of the last four days, each day judged by networks trained on the days before). Share of who won explained between games of the
 same two teams: the race alone 0.96%, with v1.10's look 1.19%, with the new network 1.70%. It also confirms v1.10's look on real games. Best share for either about 0.55.
 
-## Dragonite v1.9 (finished Dec 26; on the ladder when the owner says so)
+## Dragonite v1.9 (finished Dec 26; on the ladder since Dec 26)
 
+- **Ladder, Dec 26-27, with Team S + Basculegion + Regidrago: 159-91 in 250 normal-ladder games**, the strongest round of any of our bots in the joint fit (2116 ±79; `tools/ladder_fit.py`, the integrator's count):
+  +104 ±76 on v1.8 with Team S and Dragonite spreads, +91 ±79 on v1.8 with Team A Fake Out. Version, team and memory changed together, so it doesn't say which did it. The Martyrs + Staraptor + Regidrago
+  started just before 05:00 UTC on Dec 27; v1.9 with Team S and Dragonite spreads follows, which against v1.8's 165-86 with the same team shows the engine and memory alone.
 - Level with v1.8 in games between the two (**50.9% ±2.3** of 1,200, closed sheets), though its test build searched 27% less in the same time: nothing broke. Six illegal choices, all v1.8's.
 - What it repairs is what it knows of people, which such a match doesn't test: items an opponent only got from our Trick are no longer remembered as theirs; what a game says of an opponent's stat points
   is kept for the next (who moves first on turns 1 and 2 called right 92% instead of 79%); a switch in the middle of a turn no longer ends the turn in the search; several counters now reach the engine.
