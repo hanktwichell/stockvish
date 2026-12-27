@@ -33,7 +33,7 @@
 ## 4. Beside it, each by its own rule
 - **On this machine:** the preview check and the chain behind it stay. Pointless now: the free training run on results alone (last place), and `c128` on the truth positions unless ten minutes are free.
 - **Switches:** first run here as planned. The second run waits for the new network and goes to helpers, where 4 hours at 400 steps give ± 0.3 on eight machines, ± 0.9 on one. **One thing for you to decide:** survivors found on `b64` would then be confirmed on *our own* network; I'd do that, because that is what plays.
-- **Averaging at preview and the habit reader:** by the rules already written; the habit reader for bar 3 only.
+- **Averaging at preview:** dropped at 09:08 UTC, -0.40 ± 0.92. **The habit reader:** by its rule, for bar 3 only.
 - **Bar 2:** a helper measures what drawing moves gains against an exploiter, once the switches have given its cost.
 
 ## 5. Calendar

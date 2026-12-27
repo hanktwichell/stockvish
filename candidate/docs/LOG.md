@@ -1587,3 +1587,18 @@ Approved by the manager at 08:42 UTC; the owner's word for helper sessions is in
 ## Count (b): a fresh reader found no fault in the numbers and two that could have stopped it, 08:47 UTC, nothing counted yet
 
 Fixed: (1) colours of Florges, Furfrou and Alcremie that our dex doesn't list now count as the base species; (2) games with a team that isn't six are left out and counted. The reader checked everything else against the rule: sets, seats, winners, bots, places, v1.4's forecast and its correction, E, G, the redraws. Two things to know when reading: `people.py` prints the numbers and I apply the rule by hand; and G reaches +1.0 only if 44.1% (first judge) or 47.0% (second) keep their plan, so G and not the 32% is the hard mark.
+
+## Preview check: averaging DROPPED, preview without the ladder model NOT SHOWN (finished 09:08, read 09:08 UTC, Dec 27)
+
+600 pairings, 1,390 plans, 24 games each, one look. Raw file and output: `results/phase1/preview/`.
+
+| | Other plan in | Points a game | v1.4's games / Metagross's | By the rule |
+|---|---|---|---|---|
+| **Way 3 against 2:** averaging on top of `c128` | 48% | **-0.40 ± 0.92** | +0.26 / -1.06 | upper end +0.52, under 1.0: **dropped** |
+| **Way 4 against 0:** no ladder model | 46% | **+0.56 ± 1.09** | +0.37 / +0.74 | **not shown**: back of the queue |
+| Way 1 against 0: averaging on r8 | 49% | +0.46 ± 0.97 | +0.15 / +0.76 | only described |
+| Way 2 against 0: `c128` against r8 | 55% | +1.07 ± 1.04 | +0.65 / +1.49 | Salamence's gain |
+
+- **Hooks:** the average likes its own plans 1.31 ± 0.19 points more than `c128` does, so it was at work.
+- **Expected:** +0.5 to 1 for averaging, one chance in four. **Belief now:** averaging helped the openings' error, but not the plans chosen once the judge is a better one. It leaves the plan and the bundle.
+- **Limits:** open sheets, games at 100 steps, one set of 100 teams.
