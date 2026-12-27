@@ -1,17 +1,18 @@
 # Tyranitar: state
 
-Updated: 2026-12-27 12:39 UTC
+Updated: 2026-12-27 14:21 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 passed its rule, is pushed (`fb5280ef8`) and was sent to the Integrator, but is
-**not yet merged or on the ladders**: v1.11.0 is what runs there. Next: once v1.12 is on both ladders, start v1.13.
+**not yet merged or on the ladders** (14:12 UTC): v1.11.0 is what runs there; the Integrator is testing v1.12. Now: finding the cause of a likely small
+loss against Salamence. Next: v1.13, once v1.12 is on both ladders.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
-| v1.12.0 | passed, pushed, sent to the Integrator; not merged, not on a ladder | `fb5280ef8` | below | see [PLAYER.md](PLAYER.md), v1.12: gain on real ladder turns; 422-378 against v1.11 (not behind; lead within the error); Salamence -3.6 ± 4.1, Dragonite +0.6 ± 4.0 |
+| v1.12.0 | passed, pushed, sent to the Integrator; not merged, not on a ladder | `fb5280ef8` | below | see [PLAYER.md](PLAYER.md), v1.12: gain on real ladder turns; 422-378 against v1.11 (not behind; lead within the error); Salamence -3.6 ± 4.1 (-2.9 ± 2.8 with a recheck), Dragonite +0.6 ± 4.0 |
 | v1.11.0 | in play, normal and best-of-three ladders, since 2026-12-27 05:10 UTC | `61d36946a` | below | 888-712 (55.5% ± 2.4) against v1.10, 2 s a move, 1,600 games, open and hidden sheets; ladder setup on our 15 teams 425-375; even with v1.10 on real ladder turns ([PLAYER.md](PLAYER.md)) |
 | v1.10.0 | replaced by v1.11 | `c1970a17d` | | 849-751 against v1.9 |
 
@@ -49,20 +50,35 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-Nothing. The pass checks are finished; their numbers are in [PLAYER.md](PLAYER.md), "v1.12". In short:
+**Cause test** for the Salamence loss, on the session's machine, outputs not pushed: `bash S/v12/cause.sh`, started about 14:14 UTC.
+- Open sheets, 0.7 s, 960 games an arm, in `S/v9/sw`: `G1` = v1.12 without `press` (`TYR_PRESS=0`, build `S/te40`); `G2` = v1.12 with v1.11's
+  `ladder.picks` (build `S/te40p`, source `S/exp13/oldpk`). Turn predictions are off in matches, so only the picks file can matter there, not `ladder.net`.
+- Same games as `D1`/`P2` (chunks 1-8) and `E1`/`F1` (chunks 31-38). Marker when done: `S/v12/cause.done`. Read only when whole.
+- Reading: an arm that wins the loss back points to what it undid. No numeric threshold was given.
+
+**Finished**, the pass checks ([PLAYER.md](PLAYER.md), "v1.12"):
 
 - Against v1.11, ladder setup, 800 games: 422-378, 52.8% ± 3.5, 0 errors. **Not shown ahead in games.**
 - Salamence v1.0, the same 960 games: open 48.1% to 44.2% (-4.0 ± 5.7), hidden 50.4% to 47.1% (-3.3 ± 5.9), both **-3.6 ± 4.1**.
 - Dragonite v1.7, 1,000 games: 60.8% to 61.4% (+0.6 ± 4.0). The one error was Dragonite's own illegal choice (a disabled Psychic Noise).
-- Safety: 420 games, and 80 more on the merged build (`S/te40`): no errors; slowest move 2.2 s, slowest preview 7.8 s. 48 tests pass.
+- Safety: 420 games, and 80 more on the merged build (`S/te40`): no errors; slowest move 2.2 s, slowest preview 7.8 s. 36 distinct unit tests pass.
 
 Not claimed: stronger against engines, or proven ahead in games.
 
+**Recheck** against Salamence on 960 new games each, v1.12 (`F1`, `F1h`) against v1.11 (`E1`, `E1h`), read with `S/v12/salnew.py F1`: open 46.5% to
+41.2% (-5.2 ± 5.7), hidden 51.0% to 52.1% (+1.0 ± 4.8), both -2.1 ± 3.8. With the first 960 together -2.9 ± 2.8, but the first set is what prompted
+the recheck. Reading: a small loss is likely, in open sheets; **not proven by the new games alone**.
+
+**Other engines, from Versus:** v1.10 against Metagross v0.2, open sheets 926-1,099 (45.7% ± 2.1), hidden 1,282-968 (57.0% ± 2.2).
+
+**Match settings** (Versus's, for v1.10 and v1.11): `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` unset. Versus was asked to use exactly the same for v1.12,
+with `TYR_LADDER` unset, not the ladder's new trust: with `TYR_TURN` unset the trust acts only at preview.
+
 ## Next steps
 1. **Waits on the Integrator:** merge v1.12 and put it on both ladders (commit and settings sent; the Salamence lean was disclosed; Versus was told).
-2. Then v1.13 (owner's authorisation). First: find out whether the Salamence loss is real (fresh games, v1.12 against v1.11) and whether `press`
-   or the new `ladder.net` causes it.
-3. Then refit the four ladder networks on the newest games, habits of individual opponents in memory, and the ideas below.
+   At 12:40 UTC it was testing and expected to switch both ladders in roughly two hours.
+2. Read the cause test.
+3. Then v1.13 (owner's authorisation): open sheets against engines is a theme; refit the four ladder networks on the newest games, habits of individual opponents in memory, and the ideas below.
 4. v1.14 after that, the same way. Nothing after v1.14 is authorised.
 
 Ideas for later: habits per opponent kept in memory; predictors for new match opponents; one shared memory of all our engines' games; why we use
@@ -71,7 +87,7 @@ those measures used, so scores on them no longer count.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
-- v1.12 may be a little weaker than v1.11 against Salamence (-3.6 ± 4.1, both halves lean the same way).
+- v1.12 is probably a little weaker than v1.11 against Salamence with open sheets (see Running now).
 - The v1.12 gains on ladder turns are replayed turns, not games.
 - v1.11, still on the ladders, dawdles in won games (v1.12's `press` much reduces it).
 - "errors" counted in some runs are refused Protects under a hidden Imprison: harmless.

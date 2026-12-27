@@ -86,3 +86,18 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - What: once v1.12 is on both ladders, first find out on fresh games (v1.12 against v1.11) whether the loss is real, and whether `press` or the
   new `ladder.net` causes it. Then refit the four ladder networks, habits of individual opponents in memory, and so on.
 - Why: both halves of the Salamence games lean the same way, only just inside the margin.
+
+## 2026-12-27: recheck the Salamence loss at once, then test its cause (session; moves the step before it earlier)
+- What: the check planned as v1.13's first item was run before v1.12 reached the ladders. New games (960 each): -2.1 ± 3.8 (open -5.2 ± 5.7,
+  hidden +1.0 ± 4.8); with the first 960, -2.9 ± 2.8. Read as: a small loss likely, in open sheets; not proven by the new games alone.
+- Cause test: v1.12 without `press`, and v1.12 with v1.11's `ladder.picks`, open sheets. Why the picks and not `ladder.net`: with `TYR_TURN` unset
+  only preview predictions act. This corrects the previous entry, which named `ladder.net`.
+- Why run it now: reason not given.
+
+## 2026-12-27: engine matches play v1.12 with the same settings as v1.11 (session, asked of Versus)
+- What: `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` and `TYR_LADDER` unset; not the ladder's new trust.
+- Why: with `TYR_TURN` unset the trust acts only at preview, and the comparison should be like for like.
+
+## 2026-12-27: open sheets against engines is a theme for v1.13 (session)
+- Why: the likely Salamence loss is in open sheets, and Versus found v1.10 behind Metagross v0.2 with open sheets (45.7% ± 2.1) but ahead hidden
+  (57.0% ± 2.2).
