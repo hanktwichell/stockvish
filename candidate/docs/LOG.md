@@ -804,3 +804,17 @@ Networks are measured standing still, but the bot plays them inside a search, wh
 - I expect -10% for `a128` and -6% for `b64`: not decided, or eaten.
 
 **The preview check waits for the real thing (01:38 UTC, before it starts).** Salamence's session expects `c64` and `c128`, its last two networks before v1.5 is frozen, between 04:00 and 04:30 UTC. If `c128` is on its branch by 05:15, ways 2 and 3 use it instead of `a128`, since that is what v1.5 would bring to its preview; otherwise the check starts with `a128`. Rules unchanged. Both networks are also scored on the 3,000 positions, for measuring only.
+
+### Before that number: what I would do if a better judge survives the search (written 01:40 UTC; the manager asked)
+**The manager reran the network scores** and adds its own measure, the error that both players' games share: `a64` -10% [-13, -7], `b64` -15% [-19, -11], `a128` -25% [-30, -19], r8's one-second search -59% [-66, -52]. By the rule, which used the other measure, it stays *not decided*.
+
+**What would Garchomp add that v1.5 won't have? Honestly, almost nothing.** Wider networks and more games are Salamence's road, and it is on it.
+- *The same width at a lower price a look:* saves time only, and tonight's check says that four times the time is worth about 0.35 points a game above one second. No.
+- *A network of `a64`'s size taught by `a128`:* the same, time bought with accuracy. No.
+- *An average of `a128` with n122 and `J0`:* -4% [-8, +1] on top of `a128`. No.
+- *A far wider network* (256, four times the price): the same check says the price would hardly matter at two seconds a move, and going from 64 to 128 wide did more than doubling the games. That is the one open step. But Salamence has the games, the program and the practice for it; here it would take about half a day for perhaps half a point. So I would hand it the evidence, not build it.
+- *Other games to learn from:* only if a column of C passes. That would be ours to do.
+
+**So, fixed now:** if a better judge survives and C doesn't pass, "judging is worth pursuing" means "wait for v1.5 and tell Salamence that width is cheap at full time". No judge lever for Garchomp; the hours go to the preview check and then to reading the opponent. If it doesn't survive, the same hours go to the same places, and I tell Salamence so.
+
+**How it is read** (`lab/survive.py`, tried on made-up files): r8's side is the mean of its two runs' squared errors. The rule reads all games. Beside it: Metagross's games alone, since r8's search may be favoured where r8's search also played the games; Salamence's alone; what both share; the 400-step games on the first 900 positions; the three parts of the game.
