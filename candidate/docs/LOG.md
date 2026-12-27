@@ -954,3 +954,18 @@ The first 900 positions, played to the end again with 400 steps a move instead o
 
 C runs since 02:19, check 1 beside it on one core.
 
+
+### C: did the judge learn from the wrong kind of games? Partly, but under the bar (Dec 27, 03:36 UTC). Closed; the queue goes on to A3 and then the preview check
+All 3,000 positions of seed 23, played on by Salamence against itself in two looser ways, four games each. Finished at 03:35 UTC (76 minutes). Rule: squared error **and** unexplained share both down by a third or more, each clear of zero.
+
+| r8, against Salamence's likeliest-move games (15.9 points off, 19.7% unexplained) | Error | Squared error | Unexplained share |
+|---|---|---|---|
+| (1) moves drawn from the search's mix, 100 steps | 13.8 | -25% [-40, -8] | -21% [-35, -6] |
+| (2) moves chosen about as in the self-play it learned from | 13.9 | -23% [-38, -6] | -16% [-31, 0] |
+
+- **Neither column passes.** I had expected -15% and -30%; the first is a larger drop than I thought, the second a smaller one.
+- **The drop is real, but it isn't r8's own.** The other judges drop about as much: `J0` -32 / -29%, `J0.5` -31 / -28%, n122 -25 / -20%. All of them learned from games with drawn moves, so this can't tell "they learned the wrong games" from "loose games are easier to judge".
+- **What it means.** "Teach the judge from likeliest-move games" could take away at most about a quarter of the squared error, if a network learned all of it. By the rule it isn't built. "Teach a judge on strong games", taken off the list on Dec 27, gets no new reason. What is left for a better judge: more games and a wider network.
+- **Limits.** Four games a position in each column, so the intervals are wide: a third is not excluded for either.
+
+Raw: `results/phase1/truth/d23.txt`, `drawn.out`; command `python3 drawn.py t23.txt d23.txt`. A3 (one second a move, timed) runs since 03:36 with the machine to itself; check 1 waits.
