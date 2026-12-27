@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T12:52:26.622Z",
+ "updated": "2026-12-27T12:54:03.746Z",
  "versions": [
   {
    "version": "1.0",
@@ -386,29 +386,16 @@
       "keep": 8
      }
     ],
-    "round": 3,
+    "round": 4,
     "active": [
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|lookahead",
      "Team A (run5 built-02)|cautious",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
      "Mega Salamence + Kingambit + Arcanine-Hisui|cautious",
      "Mega Salamence + Kingambit + Arcanine-Hisui|greedy",
-     "Team A (run5 built-02)|lookahead",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|greedy",
-     "Team A (run5 built-02)|greedy",
-     "Recommended S (ladder Snow)|cautious",
-     "Team A-Volcarona (run6 built-04)|greedy",
-     "Team A-Volcarona (run6 built-04)|cautious",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|lookahead",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
-     "Recommended S (ladder Snow)|greedy",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
-     "Team A-Volcarona (run6 built-04)|erratic",
-     "Mega Tyranitar Sand|greedy",
-     "Team A-Volcarona (run6 built-04)|lookahead"
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic"
     ]
    },
    "duel": {
@@ -1307,6 +1294,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735068039",
+   "date": "2026-12-27T12:51:39.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "1.9",
+   "arm": "ace2",
+   "bot": "StockvishDragonite",
+   "team": "The Martyrs + Staraptor + Regidrago; Dragonite members",
+   "teamId": null,
+   "rating": 1908,
+   "ratingAfter": 1923,
+   "oppRating": 1826,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Staraptor",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735068039",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735068039.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735068039.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735068041",
+   "date": "2026-12-27T12:51:39.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "metagross-0.3",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2161,
+   "ratingAfter": 2179,
+   "oppRating": 2122,
+   "opp": "4c1a0dcec3",
+   "oppBot": null,
+   "ourBrought": [
+    "Glimmora",
+    "Staraptor",
+    "Ceruledge",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Delphox",
+    "Sylveon",
+    "Basculegion",
+    "Sneasler"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735068041",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735068041.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735068041.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735067319",
    "date": "2026-12-27T12:48:50.000Z",

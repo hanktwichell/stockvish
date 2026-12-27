@@ -386,29 +386,16 @@
       "keep": 8
      }
     ],
-    "round": 3,
+    "round": 4,
     "active": [
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|lookahead",
      "Team A (run5 built-02)|cautious",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
      "Mega Salamence + Kingambit + Arcanine-Hisui|cautious",
      "Mega Salamence + Kingambit + Arcanine-Hisui|greedy",
-     "Team A (run5 built-02)|lookahead",
-     "Charizard sun: Mega Charizard-Y + Mega Metagross|erratic",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|cautious",
      "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|greedy",
-     "Team A (run5 built-02)|greedy",
-     "Recommended S (ladder Snow)|cautious",
-     "Team A-Volcarona (run6 built-04)|greedy",
-     "Team A-Volcarona (run6 built-04)|cautious",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|lookahead",
-     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic",
-     "Recommended S (ladder Snow)|greedy",
-     "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)|lookahead",
-     "Team A-Volcarona (run6 built-04)|erratic",
-     "Mega Tyranitar Sand|greedy",
-     "Team A-Volcarona (run6 built-04)|lookahead"
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|greedy",
+     "Charizard sun: Mega Charizard-Y + Mega Metagross|cautious",
+     "Mega Salamence + Kingambit + Arcanine-Hisui|erratic"
     ]
    },
    "duel": {
@@ -1676,6 +1663,11 @@
    "date": "2026-12-27T07:39:31Z",
    "takes_effect": "now",
    "change": "Metagross v0.3 takes over from v0.2, as the owner asked. StockvishMetagross, round 1: Recommended S (ladder Snow), its own, for 250 games (v0.2 went 147-103 with this team, so the two versions can be compared)."
+  },
+  {
+   "date": "2026-12-27T12:52:55Z",
+   "takes_effect": "now",
+   "change": "Best team and play style, round 4: the best 8 pairs play on to 250 games each. Leading: Team A (run5 built-02) (cautious), Mega Salamence + Kingambit + Arcanine-Hisui (cautious), Mega Salamence + Kingambit + Arcanine-Hisui (greedy)."
   }
  ]
 }
