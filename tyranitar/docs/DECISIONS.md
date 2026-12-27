@@ -126,3 +126,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 
 ## 2026-12-27: give `a_long_game` 3 s instead of 300 ms (session)
 - Carries out the entry on the load-sensitive test; the checks are unchanged. In the v1.13 working copy only, not pushed.
+
+## 2026-12-27: likeliest pick and no predictions at preview, only for open sheets against engines, if confirmed (session)
+- Screen (v1.12 against Salamence, 480 paired games a cell): likeliest pick open +5.0 ± 5.7, hidden -3.1 ± 5.6; no predictions open +5.6 ± 5.5,
+  hidden -1.7 ± 5.7; both open +8.1 ± 5.6, hidden -3.8 ± 5.7.
+- What: both together go into v1.13 for open-sheet matches against engines, and only if they gain more than the 95% error on 960 fresh games. Rule
+  fixed before the results. Hidden sheets stay as they are.
+- Why the caution: best of six comparisons, and the baseline was unusually low in that set.

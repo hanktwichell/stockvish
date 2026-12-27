@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-27 15:43 UTC
+Updated: 2026-12-27 18:02 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC, and v1.13 has started.
-Now: a screen of team-preview settings (`pick.sh`). The cause test for v1.12's open-sheet loss against Salamence showed no single culprit.
-Next: confirm any winner of the screen on fresh games, then the rest of the v1.13 plan below.
+Now: confirming on fresh games (`conf.sh`) a team-preview setting for open-sheet matches against engines.
+Next: read it, then the rest of the v1.13 plan below.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -35,36 +35,25 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-**Preview screen**, on the session's machine, outputs not pushed: `bash S/v12/pick.sh`, started about 15:42 UTC, about 2 h. Marker `S/v12/pick.done`;
-read only when done.
-- v1.12 (build `S/te40`) against Salamence at team preview: `H1` likeliest pick (`VGC_PICK=max`), `I1` no predictions (`TYR_TRUST=0/0/0/0`), `J1` both.
-  Each open and hidden (hidden arm: name + `h`), chunks 31-38, arms in `S/v9/sw`, baseline `F1`/`F1h`.
-- Why: in the best-of-three preview replay (875 games) the likeliest pick was worth +1.13 ± 0.47 points a game when nothing is predicted, only about
-  +0.2 when predicted.
-- Rule: this is a screen; a winner must be confirmed on fresh games. Known risk: an opponent that remembers our picks can exploit a fixed one.
+**Confirmation run**, on the session's machine, outputs not pushed: `bash S/v12/conf.sh`, started about 18:01 UTC, about 80 min. Marker `S/v12/conf.done`.
+- Open sheets against Salamence v1.0, 960 new games an arm: `F1` = v1.12 (`S/te40`), `J1` = the same with `VGC_PICK=max TYR_TRUST=0/0/0/0` (likeliest
+  pick, no predictions at preview). Chunks 41-56 in `S/v9/sw`.
+- Rule, fixed beforehand: `J1` goes into v1.13, for open-sheet matches against engines only, only if `J1` minus `F1` is above its 95% error. Read only
+  when all are done. Hidden sheets stay as they are.
+- **Count chunks 41-56 only**: `S/v9/sw` also holds `F1` and `J1` chunks 31-38 from the screen, and the scripts in `S/v12` pick up every chunk there.
 
-**Finished**, the pass checks ([PLAYER.md](PLAYER.md), "v1.12"):
+**Preview screen** (done, `python3 S/v12/pick.py`): v1.12 against Salamence, chunks 31-38, 480 paired games a cell, change from `F1`/`F1h`:
 
-- Against v1.11, ladder setup, 800 games: 422-378, 52.8% ± 3.5, 0 errors. **Not shown ahead in games.**
-- Salamence v1.0, the same 960 games: open 48.1% to 44.2% (-4.0 ± 5.7), hidden 50.4% to 47.1% (-3.3 ± 5.9), both **-3.6 ± 4.1**.
-- Dragonite v1.7, 1,000 games: 60.8% to 61.4% (+0.6 ± 4.0). The one error was Dragonite's own illegal choice (a disabled Psychic Noise).
-- Safety: 420 games, and 80 more on the merged build (`S/te40`): no errors; slowest move 2.2 s, slowest preview 7.8 s. 36 distinct unit tests pass.
-
-Not claimed: stronger against engines, or proven ahead in games.
-
-**Recheck** against Salamence on 960 new games each, v1.12 (`F1`, `F1h`) against v1.11 (`E1`, `E1h`): open -5.2 ± 5.7, hidden +1.0 ± 4.8, both
--2.1 ± 3.8; with the first 960 together -2.9 ± 2.8 (the first set is what prompted the recheck).
-
-**Cause test** (`python3 S/v12/cause.py`), open sheets against Salamence v1.0, the same 960 games an arm, 0 errors:
-
-| arm | score | difference |
+| arm | open | hidden |
 |---|---|---|
-| v1.11 | 47.3% | |
-| v1.12 | 42.7% | -4.6 ± 4.0 against v1.11 |
-| v1.12 without `press` (`G1`) | 44.6% | +1.9 ± 3.9 over v1.12 |
-| v1.12 with v1.11's `ladder.picks` (`G2`) | 45.6% | +2.9 ± 4.1 over v1.12 |
+| `H1` likeliest pick | +5.0 ± 5.7 | -3.1 ± 5.6 |
+| `I1` no predictions at preview | +5.6 ± 5.5 | -1.7 ± 5.7 |
+| `J1` both | +8.1 ± 5.6 | -3.8 ± 5.7 (one error, Salamence's own) |
 
-**No single culprit shown.** Not chased further with small tests; Versus's 2,000-game v1.12 matches (running) will measure the size.
+`J1` is the best of six comparisons and the baseline was unusually low in that set, hence the confirmation.
+
+**Finished:** v1.12's pass checks ([PLAYER.md](PLAYER.md), "v1.12"), and a recheck and cause test of its open-sheet loss against Salamence
+(-4.6 ± 4.0, no single culprit; [DECISIONS.md](DECISIONS.md)). Versus is running 2,000-game matches of v1.12.
 
 **v1.11's final matches, from Versus** (over v1.10 on the same pairings; part may be the newer harness):
 
@@ -72,10 +61,9 @@ Not claimed: stronger against engines, or proven ahead in games.
 |---|---|---|---|
 | Dragonite v1.9 | 1,170-855 (57.8% ± 2.3) | 1,292-958 (57.4% ± 2.4) | +3.1 ± 2.9 / +5.7 ± 3.0 |
 | Salamence v1.4 | 1,004-1,021 (49.6% ± 2.2) | 1,038-1,212 (46.1% ± 1.9) | +4.5 ± 2.8 / +6.1 ± 2.3 |
+| Metagross v0.2 | 1,038-987 (51.3% ± 2.0) | 1,414-836 (62.8% ± 2.1) | +5.5 ± 2.5 / +5.9 ± 2.6 |
 
-Elo 1934 ± 24 against 1888 ± 22 for v1.10.
-
-**Other engines, from Versus:** v1.10 against Metagross v0.2, open sheets 926-1,099 (45.7% ± 2.1), hidden 1,282-968 (57.0% ± 2.2).
+Elo 1934 ± 24 against 1888 ± 22 for v1.10. It is clearly behind only Salamence v1.4 with hidden sheets.
 
 **Match settings** (Versus's, for v1.10 and v1.11): `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` unset. Versus was asked to use exactly the same for v1.12,
 with `TYR_LADDER` unset, not the ladder's new trust: with `TYR_TURN` unset the trust acts only at preview.
@@ -84,11 +72,11 @@ with `TYR_LADDER` unset, not the ladder's new trust: with `TYR_TURN` unset the t
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that. Same pass rules
 as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Done: the cause test showed no single culprit. Take the size of the Salamence loss from Versus's v1.12 matches.
+1. Read the confirmation run. Take the size of the Salamence loss from Versus's v1.12 matches.
 2. Refit all four ladder networks on the newest games: they go stale in days.
 3. Individual opponents' habits in memory.
-4. The likeliest pick at preview on best of three (the screen above is its first look).
-5. Open sheets against engines (Metagross beat v1.10 there).
+4. The likeliest pick at preview on best of three (the screen above was against an engine, not the ladder).
+5. Open sheets against engines.
 
 Also in v1.13, done in the working copy: `a_long_game` in `tests/player.rs` gets 3 s instead of 300 ms; its checks are unchanged.
 
@@ -98,7 +86,7 @@ those measures used, so scores on them no longer count.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
-- v1.12 is probably a little weaker than v1.11 against Salamence with open sheets (see Running now).
+- v1.12 is probably a little weaker than v1.11 against Salamence with open sheets (-4.6 ± 4.0 over 960 games).
 - The v1.12 gains on ladder turns are replayed turns, not games.
 - `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed only in the unpushed v1.13 copy.
 - "errors" counted in some runs are refused Protects under a hidden Imprison: harmless.
