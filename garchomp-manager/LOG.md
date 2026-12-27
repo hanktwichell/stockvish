@@ -551,3 +551,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Decision: start with two if the test of eight times the games allows it. Ten rounds of 600,000 games, 12,000 steps on the newest 1.2 million, instead of three lots of 2 million. Conditions: a round is thrown out only if clearly worse (2,000 games, no evidence of gain); one look after round 5 against c64 that can only stop the run; the kill point stays as written and takes the last network, not the best.
 - Sending: a draft release (seen only by people with write access, never published, files deleted after use). No upload before the owner's yes; asked now.
 - Builder reports that none of the 11,195 teams in these games is in a locked, development or held-out list. Not checked by me.
+
+## 2026-12-27 13:39: eight times the games passes, with a weak comparison; one check added
+
+- Result (builder's commit 61bf08065, read in both match files): training on 320,000 games against training on 40,000: 51.5% ± 0.45 over 32,000 quick games. Lower end above 50: PASSED, go on. The builder saw one half seven minutes early; nothing depended on it.
+- Weak spot, named by the builder: the network from 40,000 games judges worse than its own parent (loss 0.3831 against 0.3812), so part of the 1.5 points is damage from too few games. Whether 320,000 games beat the parent was never played.
+- Decision: 16,000 quick games against the parent a64 before round 1. Lower end above 50: start. Upper end below +0.5 points: round 1 doesn't start. In between: start, the kill point decides.
+- Without the owner's yes to the draft release, helper 1 starts alone at half speed after the thin test, rounds still 600,000 games. Games of a player more than two rounds back are not used.
