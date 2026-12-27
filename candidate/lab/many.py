@@ -1,6 +1,7 @@
 """many.py FILE100 [FILE400]: reads `bin/many.rs`. What each switch is worth, in points of win rate, from one regression of a pair's score on (A's switches less B's); the time it costs from the same regression on the logarithm of the seconds a
-choice; 95% intervals from redrawing pairs. "Corrected" takes off what the extra time alone would buy, at the exchange rate of "a third fewer steps" of the same redraw. Rule (LOG.md, Dec 27): the run counts if a64 is clearly below zero (base b64) and
-neither empty switch is clear of it at 99% in either half; a switch goes on if its corrected gain has its lower end above zero in one half, is above zero in both, and is +0.4 or more on average. Nothing of a first run is quoted.
+choice; 95% intervals from redrawing pairs. "Corrected" takes off what the extra time alone would buy, at the exchange rate of "a third fewer steps" in the same half and the same redraw. If that control isn't clearly below zero in a half, its rate isn't
+known there: slower switches then pay the dear end of its interval and faster ones get nothing for their time. Rule (LOG.md, Dec 27): the run counts if in the first half a64 (base b64) or a third fewer steps is clearly below zero, neither is clearly above
+it in either half, and neither empty switch is clear of it at 99% in either half; a switch goes on if its corrected gain has its lower end above zero in one half, is above zero in both, and is +0.4 or more on average. Nothing of a first run is quoted.
 many.py --sim N: made-up runs of the real size, nothing planted, then +1 on one switch: how often a false one and the true one go on."""
 import os, sys, numpy as np
 N = ['our list 16 for 24', 'their list 10 for 16', 'inner lists 4', 'inner lists 8', 'looks around half as much', 'looks around half as much again', 'new throws half as fast', 'new throws twice as fast', 'two throws of every cell first', 'at most 3 turns deep', 'cheap extra throws', 'a quarter: they play first guesses',
@@ -16,12 +17,15 @@ def solve(X, Y, B=300):
     use = np.flatnonzero(np.abs(X).sum(0) > 0); Z = X[:, use]; one = lambda k: np.linalg.solve((Z * k[:, None]).T @ Z + 1e-6 * np.eye(len(use)), (Z * k[:, None]).T @ Y); n = len(X); b = one(np.ones(n)); r = np.array([one(np.bincount(rng.integers(0, n, n), minlength=n).astype(float)) for _ in range(B)])
     full = np.zeros((32, Y.shape[1])); full[use] = b; R = np.zeros((B, 32, Y.shape[1])); R[:, use] = r; return full, R, use
 def corrected(b, R):
-    f = lambda b: b[..., 0] - b[..., 1] * (b[..., 29, 0] / np.minimum(b[..., 29, 1], -.05))[..., None]; return f(b), f(R)
+    lo, hi = np.percentile(R[:, 29, 0], [2.5, 97.5]); t = lambda b: np.minimum(b[..., 29, 1], -.05)
+    if hi < 0: f = lambda b: b[..., 0] - b[..., 1] * (b[..., 29, 0] / t(b))[..., None]
+    else: dear = lo / t(b); f = lambda x: x[..., 0] - np.where(b[:, 1] > 0, x[..., 1], 0) * dear
+    return f(b), f(R)
 def half(X, y, t, B=300):
     b, R, use = solve(X, np.stack([y, t], 1), B); c, S = (corrected(b, R) if 29 in use else (b[:, 0], R[:, :, 0])); q = lambda v: np.percentile(v, [2.5, 97.5], axis=0); return b, q(R[:, :, 0]), c, q(S), np.percentile(R[:, :, 0], [.5, 99.5], axis=0), use
 def verdict(H):
     """switches that go on, and whether the run counts"""
-    ok = all(h[1][1, 27] < 0 for h in H[:1]) and all(h[4][0, i] <= 0 <= h[4][1, i] for h in H for i in (28, 30)); m = np.mean([h[2] for h in H], 0)
+    ok = any(H[0][1][1, i] < 0 for i in (27, 29)) and not any(h[1][0, i] > 0 for h in H for i in (27, 29)) and all(h[4][0, i] <= 0 <= h[4][1, i] for h in H for i in (28, 30)); m = np.mean([h[2] for h in H], 0)
     return [i for i in range(32) if i not in C and any(h[3][0, i] > 0 for h in H) and all(h[2][i] > 0 for h in H) and m[i] >= .4], ok
 def draw(n):
     on = (rng.random((n, 32)) < .3).astype(float)
@@ -42,6 +46,7 @@ H = []
 for f in sys.argv[1:]:
     X, y, t, w = load(f); H.append(half(X, y, t)); print(f'{f}: {2 * len(w)} games, {np.mean([float(x[4]) for x in w]) / 2:.1f} turns, {np.sum([float(x[6]) + float(x[8]) for x in w]) / 2 / len(w):.2f} s a game')
 go, ok = verdict(H); print('the controls ' + ('hold' if ok else 'DO NOT HOLD: the run does not count'))
+for i in (27, 29): print(f'  {N[i]}: ' + ', '.join(f'{h[0][i, 0]:+.2f} [{h[1][0, i]:+.2f}, {h[1][1, i]:+.2f}]' for h in H) + ('' if i == 27 else '; the rate for time is ' + ', '.join('known' if h[1][1, i] < 0 else 'NOT known (dear end used)' for h in H)))
 print(f'{"":38s}' + ''.join(f'| points{"":14s} time   corrected{"":12s}' for _ in H))
 for i in range(32):
     if i in H[0][5]: print(f'{N[i]:38s}' + ''.join(f'| {h[0][i, 0]:+.2f} [{h[1][0, i]:+.2f}, {h[1][1, i]:+.2f}] {100 * (np.exp(h[0][i, 1]) - 1):+4.0f}% {h[2][i]:+.2f} [{h[3][0, i]:+.2f}, {h[3][1, i]:+.2f}] ' for h in H) + ('GOES ON' if i in go else ''))

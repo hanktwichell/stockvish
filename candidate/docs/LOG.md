@@ -1536,3 +1536,13 @@ Handoff files (`STATE.md`, `DECISIONS.md`) begun at the request of the session "
    - way 4 against way 0 keeps its rule, but a pass has to repeat on top of `c128`.
    - Command: `cd candidate/lab; python3 leads.py l25.txt 12 4 3-2,4-0,1-0,2-0`.
 4. This replaces the last line but two of the entry above ("the switches run on `c64`").
+
+## The controls of the switches' run, final rule, 08:03 UTC; before the trial, nothing seen
+
+The manager accepts the change and gets the same 13 and 5 in 100. Its price: a tool that sees nothing now gets through about 5 times in 100 instead of 2.5.
+
+1. **The run counts** if in the first half (100 steps) `a64` or "a third fewer steps" is clearly below zero (95%), and neither is clearly above zero in *either* half. The two empty switches stay as they were (99%, either half).
+2. **The exchange rate for time** comes from "a third fewer steps" of the half it is applied to. If that control isn't clearly below zero in a half, the rate isn't known there: slower switches then pay the dear end of its interval, faster ones get no credit for their time.
+3. **Both controls are reported** with their intervals, whichever one carried the run.
+
+No other change after the trial, apart from faults. `lab/many.py` does all three now; so far only checked that it compiles, its trial on made-up runs comes when the machine is free.
