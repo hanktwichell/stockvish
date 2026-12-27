@@ -59,7 +59,7 @@ by Salamence's policy, and a network trained on our ladder games has a say. Its 
 
 ## Tyranitar v1.11 against Dragonite v1.9 and Salamence v1.4
 
-Running since December 27, 2026: Tyranitar v1.11 (`61d36946`) against the newest versions of the other two, played exactly like the rounds below:
+Played December 27, 2026: Tyranitar v1.11 (`61d36946`) against the newest versions of the other two, played exactly like the rounds below:
 2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each. Dragonite v1.9 against Salamence v1.4 is two rounds below.
 
 Tyranitar v1.11 always plays the action it thinks likeliest to be best, doesn't count on its predictions of the opponent during turns (on the ladder it still does), judges positions with a larger network and
@@ -68,6 +68,7 @@ difference from v1.10's results may come partly from the newer harness.
 - **Tyranitar v1.11 beat Dragonite v1.9 1,170-855 (57.8% ± 2.3) with open sheets**, 403-272 in sets (59.7% ± 3.7). It did 3.1 points better (± 2.9) than v1.10. See `results/tyranitar13/RESULTS.md`.
 - **Salamence v1.4 and Tyranitar v1.11 are level with open sheets: 1,021-1,004** (50.4% ± 2.2 for Salamence), 330-345 in sets. Tyranitar did 4.5 points better (± 2.8) than v1.10. See `results/tyranitar14/RESULTS.md`.
 - **Tyranitar v1.11 beat Dragonite v1.9 1,292-958 (57.4% ± 2.4) with closed sheets.** It did 5.7 points better (± 3.0) than v1.10. See `results/tyranitar15/RESULTS.md`.
+- **Salamence v1.4 beat Tyranitar v1.11 1,212-1,038 (53.9% ± 1.9) with closed sheets.** Tyranitar did 6.1 points better (± 2.3) than v1.10. See `results/tyranitar16/RESULTS.md`.
 
 ## Metagross v0.2 against Dragonite v1.9, Salamence v1.4 and Tyranitar v1.10
 

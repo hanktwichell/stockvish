@@ -4,7 +4,6 @@ O,C=', open sheets',', closed sheets'
 CUR=[('tyranitar17','Dragonite v1.12 against Tyranitar v1.12'+O),('tyranitar18','Salamence v1.4 against Tyranitar v1.12'+O),('salamence23','Dragonite v1.12 against Salamence v1.4'+O),
      ('tyranitar19','Dragonite v1.12 against Tyranitar v1.12'+C),('tyranitar20','Salamence v1.4 against Tyranitar v1.12'+C),('salamence24','Dragonite v1.12 against Salamence v1.4'+C),
      ('metagross2','Salamence v1.4 against Metagross v0.2'+O),('metagross5','Salamence v1.4 against Metagross v0.2'+C)]
-CUR+=[('tyranitar16','Salamence v1.4 against Tyranitar v1.11'+C)]   # TEMP16
 CUR+=[('metagross7','Metagross v0.2 against Tyranitar v1.11'+O),('metagross8','Metagross v0.2 against Tyranitar v1.11'+C)]   # TEMP78: until finished
 import os
 for p in sorted(glob.glob('results/*/match.json')+['results/match.json']):
