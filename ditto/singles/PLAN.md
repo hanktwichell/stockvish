@@ -121,3 +121,4 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
 - 17 moves seemed played against the search (0 to 5% of it): all were turns with one choice, where `>why` still told of the search before. Mended in `play` (no report without a search).
 - **How far 2700 is** (Showdown's top list, Dec 27): first 2478, tenth 2355, 50th 2250, 100th 2214. 2140 would be about 235th, our highest, 2237, about 68th. Nobody has 2700.
 - **Round 4, another way**: 12,000 games of `r3` against itself at 1,600 lines a choice instead of 400 (`even=1`), to give the network better choices to learn from, not more of the same. Being played.
+- **Versions**: the build on the ladder since Dec 26 (merged at 0a6b672f) is singles **1.0**. The number is in `VERSION`, and `tools/pilot.cjs` gives it as the player's name; it goes up only when a version has passed its tests. Since Dec 27 such a version goes on the ladder without asking the owner each time.
