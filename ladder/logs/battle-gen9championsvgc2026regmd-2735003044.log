@@ -1,0 +1,154 @@
+|t:|1798358086
+|gametype|doubles
+|player|p1|Opponent|170|1766
+|player|p2|StockvishTyranitar|265|2004
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Volcarona, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798358097
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|switch|p2b: Dragonite|Dragonite, L50, F|172/172
+|turn|1
+|
+|t:|1798358109
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Basculegion|56/197
+|-damage|p2b: Dragonite|67/172
+|move|p1b: Metagross|Iron Head|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Basculegion|Last Respects|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|upkeep
+|
+|t:|1798358120
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|2
+|
+|t:|1798358131
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|130/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|93/100|[from] Sandstorm
+|-damage|p2b: Sneasler|146/155|[from] Sandstorm
+|-heal|p1a: Regidrago|100/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|155/155|[from] Grassy Terrain
+|-heal|p2a: Kingambit|142/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798358144
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|53/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|102/207
+|-damage|p2b: Sneasler|74/155
+|move|p2b: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Regidrago
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|65/155|[from] Sandstorm
+|-damage|p1b: Rillaboom|93/100|[from] Sandstorm
+|-heal|p2b: Sneasler|74/155|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|114/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798358155
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|turn|4
+|
+|t:|1798358167
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Tyranitar|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|65/155|[from] Sandstorm
+|-damage|p1b: Rillaboom|93/100|[from] Sandstorm
+|-heal|p2b: Sneasler|74/155|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798358167
+|switch|p2a: Basculegion|Basculegion, L50, M|56/197
+|turn|5
+|
+|t:|1798358178
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Tyranitar|Rock Slide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Rillaboom|93/100|[from] Sandstorm
+|-damage|p2a: Basculegion|44/197|[from] Sandstorm
+|-heal|p1b: Rillaboom|100/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|56/197|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798358189
+|move|p1b: Rillaboom|Wood Hammer|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Rillaboom|90/100|[from] Recoil
+|
+|win|Opponent
