@@ -36,7 +36,10 @@ const at = process.argv.indexOf('--shots'), SHOTS = at > 0 ? path.resolve(proces
     }, any);
     const bring = async () => { await page.waitForSelector('[data-bring]'); for (const k of ['2', '1', '4', '3']) await page.keyboard.press(k); await page.waitForSelector('#pl-bring-go:not(:disabled)'); };
     const turnNow = () => page.evaluate(() => Number(document.querySelector('.pl-mid b')?.textContent.replace(/\D/g, '')) || 0);
-    const nextTurn = async () => { const was = await turnNow(); for (let i = 0; i < 30 && await turnNow() === was && !await page.locator('.pl-end').count(); i++) { await waits(); await tap(); await page.waitForTimeout(80); } await waits(); };
+    // How often somebody had to come in for a fallen one, in the whole game: both can fall as early as turn 2.
+    let switched = 0;
+    const play = async any => { if (/comes in/.test(await tap(any))) switched++; };
+    const nextTurn = async () => { const was = await turnNow(); for (let i = 0; i < 30 && await turnNow() === was && !await page.locator('.pl-end').count(); i++) { await waits(); await play(); await page.waitForTimeout(80); } await waits(); };
 
     // 1. Junk from another version of the app is no obstacle.
     await page.goto(`${base}/`);
@@ -93,8 +96,7 @@ const at = process.argv.indexOf('--shots'), SHOTS = at > 0 ? path.resolve(proces
     assert.ok((await text('#pl-log')).length < log.length, 'the last turn is off the log');
 
     // 6. To the end, with who comes in for a fallen one on the way.
-    let switched = 0;
-    for (let i = 0; i < 400 && !await page.locator('.pl-end').count(); i++) { await waits(); if (/comes in/.test(await tap(true))) switched++; await page.waitForTimeout(30); }
+    for (let i = 0; i < 400 && !await page.locator('.pl-end').count(); i++) { await waits(); await play(true); await page.waitForTimeout(30); }
     assert.ok(await page.locator('.pl-end').count(), 'the game ends');
     assert.match(await text('.pl-end'), /won|tie/);
     assert.match(await text('.pl-end'), /Not counted/);
