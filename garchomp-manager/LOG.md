@@ -466,3 +466,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Limits: open sheets, 100 steps, 100 development teams.
 - Decision: averaging leaves the bundle. A small idea dropped, not the main lever.
 - Two-helper test: rule in the builder's log (08:45 UTC) accepted as written. Start network a64, games by c64, share of the gain at least 75% with the lower end above 50%, 6 weight exchanges (about 10 in the real run, each part there with six times the games), 16,000 quick games. Hank told the builder directly to start the two helpers when ready.
+
+## 2026-12-27 09:17: two helpers started
+
+- 09:17 UTC, branches claude/garchomp-helper-1 (trains together) and claude/garchomp-helper-2 (trains apart), test.sh at commit 03eace5c4. The builder ran it in miniature first and fixed four faults. Result expected between 13:15 and 14:15.
+- To check when it ends: both pass the same-play test, checksums of the 35 game files agree, then the share and the match from the raw files.

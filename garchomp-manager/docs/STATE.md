@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 09:09 UTC
+Updated: 2026-12-27 09:17 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -30,9 +30,9 @@ This session builds nothing. It reviews the builder session "Stockvish Engine - 
 Also closed: drawing moves from the mix as a training fix, and teaching from game results alone (stopped at its first gate). The ceiling report (`candidate/docs/CEILING.md`) expects a new bot of this kind to score 50 to 52% against Salamence v1.4.
 
 ## Running now
-All on the builder's machine. This machine runs only a sleep timer (about 2 hours, started 06:47 UTC on Dec 27) as a fallback wake-up: nothing to resume. Scheduled tasks are off for this account.
+On the builder's machine unless said otherwise. This machine runs only a sleep timer (about 2 hours, started 06:47 UTC on Dec 27) as a fallback wake-up: nothing to resume. Scheduled tasks are off for this account.
 
-- **Two-helper test of training apart** (about to start; about 4 hours, on two helper sessions). Command: `candidate/lab/swarm/test.sh ROLE W MYBRANCH OTHERBRANCH`, instructions in `candidate/lab/swarm/HELPER.md`; skips finished steps after a restart. Rule: works if training in eight parts keeps at least 75% of the gain of training in one place, lower end above 50%, and 16,000 quick games aren't clearly below 50; under 50%: doesn't work; between: one repair (exchange every 100 steps).
+- **Two-helper test of training apart** (started 09:17 UTC on Dec 27, commit `03eace5c4`, 4 to 5 hours; helper sessions on branches `claude/garchomp-helper-1`, trains together, and `claude/garchomp-helper-2`, trains apart). Command: `candidate/lab/swarm/test.sh ROLE W MYBRANCH OTHERBRANCH`, instructions in `candidate/lab/swarm/HELPER.md`; skips finished steps after a restart. Rule: works if training in eight parts keeps at least 75% of the gain of training in one place, lower end above 50%, and 16,000 quick games aren't clearly below 50; under 50%: doesn't work; between: one repair (exchange every 100 steps).
 - Finished 09:08 UTC on Dec 27: the preview check. Averaging dropped, no ladder model not shown (LOG.md).
 - **Then, by itself** (`candidate/lab/queue/after2.sh`):
   1. Check 2 step 2, a reader of opponents' habits: dropped if the mean gain isn't clear of zero or is under 2 points, or a control loses with its upper end below zero. 900 games a habit, 1,800 a control.
