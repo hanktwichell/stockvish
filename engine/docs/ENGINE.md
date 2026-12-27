@@ -1944,6 +1944,17 @@ See the log at the end of this file.
   helpers, 12 lists each). In 600 new games times three seeds a half, against the preview without the network's look: 75.3 to 79.8% (+4.5 ±2.5) on the odd lists, 81.3 to 83.7% (+2.4 ±2.1) on the even ones, about **+3.4 ±1.6**
   together. The lists are the ones the book was worked out on, played by our own engine: it says the book picks better against those sheets, not how much is left when an opponent plays unlike us. Six games against real Showdown with all of
   1.10 on (`lk=`, `um`, `book=`): the book was used in all six, no illegal choice, no fallback. Running: base, the look, the book, and the book with the ladder-trained network mixed in (`tools/look/book.py`), all on the same new dice.
+- Dec 27, **six ways of team preview side by side: v1.12's race gains in simulated games too.** The Martyrs + Staraptor + Regidrago against lists f01 to f24, 128 games a plan, new dice (`previewduel`, seed 61, built from bb7778d0b); points of win chance over v1.9's preview:
+
+  | Preview | another plan | as met | evenly |
+  |---|---|---|---|
+  | Salamence's network 0.45 (v1.10's look) | 14 of 24 | +0.82 ±1.81 | +4.39 ±4.26 |
+  | race by Salamence's policy, 3 turns (v1.12) | 17 | **+1.96 ±1.73** | +3.55 ±4.28 |
+  | the same with 0.3 of `look_v111` | 18 | **+2.03 ±1.69** | +4.00 ±5.34 |
+  | the book | 20 | +1.52 ±2.20 | +4.36 ±5.57 |
+  | the book with `look_v111` mixed in | 20 | +2.08 ±2.22 | +4.52 ±5.49 |
+
+  By the rule set beforehand (docs/STATE.md): look and book stay in v1.10, v1.12 does no harm. That race was chosen on real ladder games, so the simulation is a second, independent sign. The five can't be told from each other here. The book's lists are the ones it was worked out on.
 - Dec 27, **both preview networks once more, simulated, on new dice** (The Martyrs + Staraptor + Regidrago and new Team S against lists f01-f24, 48 pairings, 128 games a plan, a helper machine), points of win chance over v1.9's preview, as met / evenly:
   Salamence's at 0.45 (v1.10) +0.43 ±1.08 / +1.42 ±2.27, the ladder-trained one at 0.55 (v1.11) -0.03 ±1.81 / +0.63 ±2.59. Neither is beyond the error here. With the 220 pairings before, v1.10's stands at about +1.0 ±0.6 / +1.6 ±1.0.
   For v1.11 the simulation says only that it does no clear harm (The Martyrs, as met: -1.95 ±2.22); what speaks for it is who won on the ladder.
