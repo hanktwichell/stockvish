@@ -1583,3 +1583,7 @@ Approved by the manager at 08:42 UTC; the owner's word for helper sessions is in
 *From the manager as well:* the second run of the switches also carries both empty switches (99% rule). `many.py` prints them into the mask now.
 
 *Pools:* Salamence's three team pools hold none of the 381 locked or development sixes of Salamence and Metagross (checked by six species; 63 of Metagross's 125 locked sixes share five or more with some pool team).
+
+## Count (b): a fresh reader found no fault in the numbers and two that could have stopped it, 08:47 UTC, nothing counted yet
+
+Fixed: (1) colours of Florges, Furfrou and Alcremie that our dex doesn't list now count as the base species; (2) games with a team that isn't six are left out and counted. The reader checked everything else against the rule: sets, seats, winners, bots, places, v1.4's forecast and its correction, E, G, the redraws. Two things to know when reading: `people.py` prints the numbers and I apply the rule by hand; and G reaches +1.0 only if 44.1% (first judge) or 47.0% (second) keep their plan, so G and not the 32% is the hard mark.

@@ -22,7 +22,7 @@ fn main() {
     let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&a[4]).unwrap(); if old.is_empty() { writeln!(f, "plans {}", o.iter().map(|c| c.0[..4].iter().map(|x| x.to_string()).collect::<String>()).collect::<Vec<_>>().join(" ")).unwrap() }
     let out = Mutex::new(f); let jobs: Vec<_> = by.iter().filter(|(_, v)| v.iter().any(|e| !done.contains(&e.0))).collect(); let next = AtomicUsize::new(0);
     let habit = Habit::load(concat!(env!("CARGO_MANIFEST_DIR"), "/w/mg/salamence/nets/habit.json")).unwrap();
-    std::thread::scope(|sc| for _ in 0..a[5].parse().unwrap() { sc.spawn(|| {
+    std::thread::scope(|sc| for _ in 0..a[5].parse::<usize>().unwrap() { sc.spawn(|| {
         let sal = salamence::player::Sal::new(&format!("sal:{}:learn=1", a[3]), 0);
         loop {
             let j = next.fetch_add(1, Ordering::SeqCst); if j >= jobs.len() { break } let ((us, foe), evs) = jobs[j]; let mut r = Xoshiro::new(0x9e09_0000 + (*us * 100_000 + *foe) as u64);

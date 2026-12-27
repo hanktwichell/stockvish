@@ -19,6 +19,7 @@ for l in open(D + '/p.jsonl'):
     x = json.loads(l)
     if any(x['bot']): left['a bot'] += 1; continue
     if not all(x['sheet']): left['no sheet'] += 1; continue
+    if any(len(z) != 6 for z in x['six']): left['a team that is not six'] += 1; continue
     S[x['set']][x['game']] = x
 for s, g in S.items():
     n = [g[i] for i in (1, 2, 3) if i in g]
@@ -32,15 +33,17 @@ for s, g in S.items():
 for l in open(D + '/b.jsonl') if os.path.exists(D + '/b.jsonl') else []:
     x = json.loads(l)
     if x['bot'].count(True) != 1 or not all(x['sheet']): left['B: not one bot, or no sheet'] += 1; continue
+    if any(len(z) != 6 for z in x['six']): left['B: a team that is not six'] += 1; continue
     q = x['bot'].index(False); six = x['six'][q]; g = [([place(six, y) for y in z['opp']], {'loss': 1, 'win': 0}.get(z['result'])) for z in x['games']]
     if any(None in b or len(b) < 2 for b, _ in g): left['B: a name not in the six'] += 1; continue
     if g[0][0][:len(x['brought'][q])] != x['brought'][q][:len(g[0][0])]: left['B: game 1 differs from its replay'] += 1; continue
     emit('B', x['set'].rsplit('-', 1)[1], x['opp'], x['rate'][q], team(x['sheet'][1 - q]), team(x['sheet'][q]), g)
 open(D + '/events.txt', 'w').write('\n'.join(out) + '\n')
+KNOWN = {x['id'] for x in json.load(open(E + '/data/dex.json'))['species']}      # colours of Florges, Furfrou, Alcremie ...: the dex holds them as the base species, as tools/logs/ingest.js does
 def paste(sheet):
     o = []
     for m in sheet.split(']'):
-        f = m.split('|'); sp = f[1] or f[0]; o.append(f"{sp} @ {f[2]}\nAbility: {f[3]}\nLevel: 50\n{f[5]} Nature\n" + '\n'.join('- ' + v for v in f[4].split(',')))
+        f = m.split('|'); sp = f[1] or f[0]; sp = sp if key(sp) in KNOWN else sp.split('-')[0]; o.append(f"{sp} @ {f[2]}\nAbility: {f[3]}\nLevel: 50\n{f[5]} Nature\n" + '\n'.join('- ' + v for v in f[4].split(',')))
     return '\n\n'.join(o)
 open(D + '/bare.txt', 'w').write('\n\n'.join(f'=== [gen9championsvgc2026regmd] T{i} ===\n\n{paste(s)}' for i, s in enumerate(T)) + '\n')
 subprocess.run(['python3', 'tools/logs/fill_spreads.py', os.path.abspath(D + '/bare.txt'), os.path.abspath(D + '/teams.txt')], cwd=E, check=True)
