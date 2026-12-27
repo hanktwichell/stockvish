@@ -1812,3 +1812,29 @@ Measured on helper 1, one full shard: 285.0 MB (32,867 positions with moves, 76,
 **Without history:** as files attached to a GitHub release: outside git, up to 2 GB each, deleted at once when the lot is trained; then at most one lot is there at a time. Not tried to upload.
 **My advice:** B. It takes the one step that failed twice out of the plan. B2 if it passes its rule, else B1 with the window. A only if Hank doesn't want the games on GitHub.
 **All roads wait for `worth.sh`:** if eight times the games don't make a stronger player, none of them pays.
+
+
+## What two machines reach and what eight reach, 12:42 UTC (asked by the manager; nothing of it has started)
+**Road picked by the manager (12:45):** games are brought together (B); training apart is parked, its separate test isn't run unless Hank refuses games on GitHub. If `worth.sh` allows going on, helper 1 runs `thin.sh`, helper 2 makes games with `c64` at once. Thin passes: thin games are sent; misses: whole ones; no second recipe.
+
+A machine makes 184,000 games an hour. From Dec 27, 14:00 to Jan 4, 12:00 are 190 hours. Deciding matches at one second cost about 13 machine-hours for 8,000 games; I count 64 for all of them.
+
+| | Two machines | Eight (six from Dec 28, noon) |
+|---|---|---|
+| First 6 million games, with training | Dec 28, about noon | Dec 28, about 18:00 (they start later) |
+| Kill point (16,000 games at 1 s) | 13 h more: Dec 29, early | 3 h more: Dec 28, late |
+| Games by Jan 4 | about 45 million | about 230 million |
+| What the first 6 million are worth at 1 s | +1.3 (0 to +3.5) | the same |
+| What the rest is worth on top | +0.9 (0 to +2.5) | +1.4 (0 to +3.5) |
+| Strength test (about 36 machine-hours), with this machine | 12 h | 4 h |
+| Final test (240 to 330 machine-hours), with this machine | 3.5 to 4.6 days: done Jan 12 or 13 | 1.1 to 1.5 days |
+
+The worth of the rest is a guess with little under it: about +0.3 points for each doubling after the first 6 million, because the narrow network is probably nearly full by then. **So six more machines are worth about half a point in training, and two days of reserve in January.** My advice: start with two, now; ask Hank for the six for the tests from Jan 5 on, and for training only if the kill point is passed and the gain hasn't flattened.
+
+**Proposed change: small rounds instead of three lots of 2 million.** One round: 600,000 new games by the newest network (about 2 hours on two machines), 12,000 steps from it on the newest 1.2 million games, 2,000 quick games against its parent (only to catch one that got worse: then the parent plays on, two of these in a row and it stops). Ten rounds are the same 6 million games and end at the same kill point: 16,000 games at one second against `c64`, new seeds, lower end above 50.
+- For it: it is the recipe that worked three times out of three (`a64`, `b64`, `c64`: 300,000 games a round, newest 600,000, 12,000 steps: +2.4, +1.4, +1.8 quick). A new player is what gained; ten new players instead of three. The training machine holds 1.2 million thin games (10 GB), nearly all in memory.
+- Against it: nobody has compared the two at equal games; a network can drift round by round without a quick match of ± 1.9 seeing it. The kill point sees it.
+
+**Sending through GitHub without a trace in git:** a **draft** release. Only people who can write to the repository see a draft; it makes no tag; its files can be deleted one by one. It must stay a draft: our desktop app looks for its updates in the newest published release. Fetching a release file works from here (tried with one of the app's own small files, reading only). Uploading not tried.
+**Checked:** none of the 11,195 teams that play these games stands in any locked, development or held-out list of any project as of now (383 sixes on main, Metagross's and Salamence's branches). The records hold numbers only: species, moves, state, choices, results; no team names, no player names.
+**Written and tried in miniature:** `lab/rounds/make.sh` makes games by the newest player until told to stop, packs them, compares them byte for byte after unpacking, deletes the raw files and sends nothing. A hard stop in packing was survived, with the same games by the same network afterwards. Packing at a quicker setting: about 2 kB a game, 3 s a 400 games (setting 6 for what is sent).

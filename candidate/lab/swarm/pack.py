@@ -5,15 +5,15 @@ import numpy as np
 from concurrent.futures import ProcessPoolExecutor
 w = sys.argv[1]; sys.path.insert(0, w + '/sal/salamence/train'); from model import Tables
 T = Tables(w + '/tables.json'); EXT = ('.rec', '.rec.val'); COL = ('dyn', 'field', 'opt', 'known', 'alive', 'nopt', 'outcome', 'weight', 'group', 'turn', 'switch', 'pad', 'value')
-def one(x): name, B = x; return lzma.compress((np.ascontiguousarray(B.T) if name in COL else B).tobytes(), preset=6)
+def one(x): name, B, pre = x; return lzma.compress((np.ascontiguousarray(B.T) if name in COL else B).tobytes(), preset=pre)
 def fields(d):      # every byte of a record belongs to one field; bytes between fields would be lost, so they are refused
     f = [(n, d.fields[n][1], d[n].itemsize) for n in d.names]; at = 0
     for _, o, k in sorted(f, key=lambda z: z[1]): assert o == at, 'a gap between fields'; at += k
     assert at == d.itemsize; return f
-def pack(recs, out):
+def pack(recs, out, pre=6):
     jobs = []; head = []
     for r in recs:
-        B = np.ascontiguousarray(r).view('u1').reshape(len(r), r.dtype.itemsize); f = fields(r.dtype); head.append([len(r), r.dtype.itemsize, f]); jobs += [(n, np.ascontiguousarray(B[:, o:o + k])) for n, o, k in f]
+        B = np.ascontiguousarray(r).view('u1').reshape(len(r), r.dtype.itemsize); f = fields(r.dtype); head.append([len(r), r.dtype.itemsize, f]); jobs += [(n, np.ascontiguousarray(B[:, o:o + k]), pre) for n, o, k in f]
     with ProcessPoolExecutor(4) as p: z = list(p.map(one, jobs))
     h = json.dumps([head, [len(x) for x in z]]).encode(); open(out + '.tmp', 'wb').write(struct.pack('<I', len(h)) + h + b''.join(z)); os.replace(out + '.tmp', out); return os.path.getsize(out)
 def unpack(src):
@@ -31,7 +31,7 @@ def thin(recs):
 load = lambda s: [np.array(T.open(s + e)) for e in EXT]
 if __name__ == '__main__':
     c, a, b = sys.argv[2:]
-    if c == 'pack': print(pack(load(a), b))
+    if c == 'pack': print(pack(load(a), b, 3))      # five times faster than 6 and a sixth bigger
     elif c == 'thin': print(pack(thin(load(a)), b))
     elif c == 'unpack': [x.tofile(b + e) for x, e in zip(unpack(a), EXT)]
     else:
