@@ -2059,3 +2059,8 @@ The manager's sentence:
 - **What really travels:** a shard is 22.8 MB (116 made so far), so a round is 1.4 GB. With five machines four fifths of it travel: about 1.1 GB a round, 8 GB for seven rounds. I had told the owner about 6 GB in total.
 - **Meanwhile nothing stops.** Helper 1 goes on alone: round 10 about 18:00 on Dec 29, the deciding match that evening on all machines. That is 21 hours later than with five machines and still a week before the strength test.
 - **Roads left:** (1) a separate *private* repository of the owner, only for these files, one commit replaced each time, deleted afterwards: needs the owner's yes, and its own small trial first; (2) the parked test of training apart (`swarm/third.sh`), which needs no yes, but that way kept only 61% and 64% of the gain; (3) alone, as now. I advise (1), and (3) until then.
+
+
+## The repository's new name isn't the cause
+
+23:47 UTC. The owner wrote to me: "repo is now /stockvish". Checked with reads only: GitHub's programming interface answers from here to the old name alone, and calls it `hanktwichell/stockvish` itself (the same repository); `git` reaches it under both names. So the refusal of 23:46 stands, and nothing was tried again. New helper sessions get the new address once it is shown to work for them.
