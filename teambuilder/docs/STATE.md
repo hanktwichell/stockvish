@@ -37,6 +37,8 @@ Partly as of 08:10 UTC Dec 27 (from the session); counts were checked at 08:06.
   - `teameval` of engine commit `58bfe059`, full strength on both sides, list `meta/ladder-field-2/f14*`, the bot's real fours from `meta/ladder-field-2/previews-martyrs.json`, seed 61. About 10 minutes; starts again if cut off.
   - Rule: near 40% for the Martyrs means the simulator can guide a search against that list; clearly above 50% means it can't.
 - The tournament test of Dec 27 is finished and in `docs/FORGE.md`: the pick stays.
+- **The Martyrs (Regidrago version) ladder round**, run by the integrator. 250 games planned, Dragonite v1.9; 24-22 in `ladder/games.json` on `origin/main` at 07:59 UTC.
+- **Weather teams on the ladder**, 180 games each planned: rain 73-91 is the one still short; dual, Charizard sun and Torkoal sun have passed 180.
 
 ## Next steps
 1. Save the helpers' lines, rebuild the guides, commit and push. Hand-written notes are `guides/notes/<slug>.json` (so far new Team S only).
