@@ -556,3 +556,7 @@ that they don't measure against themselves. Until then v1.6 and on come from the
 **v1.6, second trial: the preview network trained on who won ladder games** (planned 09:05 UTC, with Dragonite's leave and by their recipe, `engine/tools/look/` on `claude/cool-planck-6y2thk` at `1ac7e1736`). 16,653 games of all our bots,
 the opponents' sets and back pairs from what they usually bring, never from the game itself. Judged on the last four days, each by networks that saw only the days before: how much of who won between games of the same two teams is
 explained. From `c128`, and from `c64` and r8 on the same games to compare.
+
+**Rules for both trials, set beforehand** (09:00 UTC, before either had started; games from main at `2e85ca889`). The preview trial runs first. It goes on if `c128` trained explains more of who won than `c128` as it was, over the four
+days together and on at least three of them; then it must not lose to v1.5's preview in the simulator, own previews, with the interval's lower end above 48.5%. `d64` goes on if its interval against `c64` is clear of 50%. v1.6 is
+what passes, together against v1.5: clear of 50% in the simulator, then a match in Showdown on a freshly drawn locked team set that v1.5 plays too.
