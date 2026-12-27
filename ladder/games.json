@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T07:18:25.580Z",
+ "updated": "2026-12-27T07:21:46.080Z",
  "versions": [
   {
    "version": "1.0",
@@ -1277,6 +1277,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734995384",
+   "date": "2026-12-27T07:19:18.000Z",
+   "result": "loss",
+   "turns": 4,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+   "teamId": null,
+   "rating": 1794,
+   "ratingAfter": 1768,
+   "oppRating": 1677,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Salamence",
+    "Sneasler",
+    "Basculegion",
+    "Incineroar"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Floette-Eternal",
+    "Whimsicott",
+    "Kingambit",
+    "Garchomp"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734995384",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734995384.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734995384.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734995063",
+   "date": "2026-12-27T07:17:48.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "1.5",
+   "arm": "lookahead",
+   "bot": "Stockvishy",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 1823,
+   "ratingAfter": 1794,
+   "oppRating": 1665,
+   "opp": "72a045a5ca",
+   "oppBot": false,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Rillaboom",
+    "Sneasler",
+    "Regidrago",
+    "Tyranitar",
+    "Metagross",
+    "Volcarona"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Metagross",
+    "Tyranitar",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Metagross / Mega Garchomp Z / Volcarona / Incineroar",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734995063",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734995063.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734995063.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734990924",
    "date": "2026-12-27T06:59:22.000Z",
