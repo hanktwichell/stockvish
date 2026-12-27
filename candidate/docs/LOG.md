@@ -1931,7 +1931,7 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
 - **Three of the four are one idea:** try more throws of the dice for each pair of moves. They overlap (faster throws with cheap throws -2.3 ± 1.2 on top of each other at 100 steps), so the gains don't add up. Found with separate arithmetic (`lab/bundle.py`), which gives the same four.
 - **Not going on, one worth naming:** "answers their likeliest replies" was level at 100 steps (-0.31 ± 0.5) and clearly above zero at 400 (+1.55 ± 1.02). The only switch that grew with depth. Best of 27 looks, so it needs new games before I believe it.
 - **Drawing instead of the likeliest move** costs nothing that can be seen in any of the four kinds of turn: turn 1 +0.07 ± 0.45, likeliest is a Protect +0.19 ± 0.44, likeliest under half -0.30 ± 0.40, second has four fifths -0.06 ± 0.47 (both halves together). All four are leads for bar 2 by the rule (cost under 0.5, upper end of the cost under 1.5). Next step there as written: the exploiter with a copy.
-- **What speaks against the four:** quick-search gains have faded at depth three times here, and Tyranitar tried what reads like cheap extra throws at 2 s a move: 48.2 ± 4.0 and 51.0 ± 4.0.
+- **What speaks against the four:** quick-search gains have faded at depth twice here (Metagross's `lean`, lever 1), and Tyranitar tried what reads like cheap extra throws at 2 s a move: 48.2 ± 4.0 and 51.0 ± 4.0.
 
 ## Proposed rule: the second run at full time instead of 400 steps
 
