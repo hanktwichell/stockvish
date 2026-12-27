@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 09:17 UTC
+Updated: 2026-12-27 09:22 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -10,7 +10,7 @@ This session builds nothing. It reviews the builder session "Stockvish Engine - 
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
 - Recompute the builder's numbers from raw result files. Keep or drop with the builder by the rule written beforehand. "Not shown" is a result. Two failed levers (ideas for more strength) in a row no longer stop the work (owner, Dec 27); log them as failed.
 - Don't interrupt a running test. Reports to the owner: short, plain words, bad news first, measured numbers with intervals.
-- Helper sessions for this work are allowed where needed (owner, Dec 27); at most eight for now. Only the owner can approve: public Showdown or any ladder, spending, renting hardware, pull requests, merging to main, the engine's name, changes to the brief's goals or its final test. Never tell the builder the owner approved something the owner did not write. What the owner has written is in [DECISIONS.md](DECISIONS.md).
+- Helper sessions for this work are allowed where needed (owner, Dec 27); at most eight running at once (14 opened, because some machines lack the AMX unit). Only the owner can approve: public Showdown or any ladder, spending, renting hardware, pull requests, merging to main, the engine's name, changes to the brief's goals or its final test. Never tell the builder the owner approved something the owner did not write. What the owner has written is in [DECISIONS.md](DECISIONS.md).
 - Limits: no edits to engine code or other folders; push only to `claude/garchomp-manager`; heavy matches run on the builder's machine; no names, chat or raw replays in the repository.
 
 ## Bars the engine must meet (all with the same settings)

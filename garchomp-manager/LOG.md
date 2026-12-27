@@ -471,3 +471,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - 09:17 UTC, branches claude/garchomp-helper-1 (trains together) and claude/garchomp-helper-2 (trains apart), test.sh at commit 03eace5c4. The builder ran it in miniature first and fixed four faults. Result expected between 13:15 and 14:15.
 - To check when it ends: both pass the same-play test, checksums of the 35 game files agree, then the share and the match from the raw files.
+
+## 2026-12-27 09:22: one helper machine swapped
+
+- The first helper 1 had a processor without the matrix unit (AMX) and stopped at its own check; the builder closed it and opened a new one at 09:19 with the same job and branch. Neither helper has reported "same play" yet.
+- Decision: the limit is eight sessions running at once. Swaps are allowed, one after another, at most 14 opened for the first eight; after that the builder asks.
