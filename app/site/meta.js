@@ -3,7 +3,7 @@
  * shown was worked out beforehand (scripts/meta, scripts/build-meta.ts; docs/META.md) and comes as one file, meta.json.
  */
 const Meta = (() => {
-  let data = null, asked = null, open = null, all = false, count = 'all', weight = 1;
+  let data = null, asked = null, open = null, all = false, count, weight;
   const FORMAT = 'gen9championsvgc2026regmd', MONTHS = 'January February March April May June July August September October November December'.split(' ');
   const pc = (x, d = 0) => `${(100 * x).toFixed(d)}%`, one = x => (100 * x).toFixed(1);
   const signed = (x, d = 0) => { const v = (100 * x).toFixed(d); return Number(v) === 0 ? '0' : `${x > 0 ? '+' : '−'}${v.replace('-', '')}`; };
@@ -16,7 +16,7 @@ const Meta = (() => {
     const out = $('#meta');
     if (!asked) asked = fetch('meta.json').then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); });
     try { data = await asked; } catch (e) { asked = null; out.innerHTML = `<div class="card"><p class="error">The forecast couldn’t be loaded (${esc(e.message)}). Open this tab again to retry.</p></div>`; return; }
-    open = data.history.length - 1;
+    open = data.history.length - 1; ({ teams: count, weight } = data.next.setting || { teams: 'all', weight: 1 });
     out.innerHTML = `<div class="card" id="meta-next"></div><div class="card" id="meta-bring"></div><div class="card" id="meta-season"></div><div class="card" id="meta-test"></div>`;
     next(); bring(); season(); proof();
   }
@@ -62,7 +62,7 @@ const Meta = (() => {
         <div class="row" role="group" aria-label="Victory Road teams that count"><span>Victory Road teams</span>${pick('data-vr-teams', count, [['all', 'All'], ['day2', 'Day 2 only', 'Those still playing after the eight rounds of Day 1'], ['off', 'None']])}</div>
         <div class="row" role="group" aria-label="Weight of the Victory Road teams"><span>Weight</span>${pick('data-vr-weight', weight, [[1, '×1', 'Like any other online tournament'], [3, '×3', 'Like three online tournaments'], [6, '×6', 'About as much as a major']])}</div>
       </div>
-      <p class="muted small" id="vr-record">At the ${view.of} Reg M-C majors, ${count === 'off' ? `leaving Victory Road out had ${pc(view.right, 1)} of team slots right` : `this setting would have had ${pc(view.right, 1)} of team slots right, against ${pc(without.right, 1)} without Victory Road, and been the better one at ${view.better}`}. The settings differ by less than half a point on average, so none is clearly best. They change the usage and Mega tables; the pairs, teams and test field stay with All, ×1.</p>`;
+      <p class="muted small" id="vr-record">At the ${view.of} Reg M-C majors, ${count === 'off' ? `leaving Victory Road out had ${pc(view.right, 1)} of team slots right` : `this setting would have had ${pc(view.right, 1)} of team slots right, against ${pc(without.right, 1)} without Victory Road, and been the better one at ${view.better}`}. The settings differ by less than half a point on average, so none is clearly best. They change the usage and Mega tables; the pairs, teams and test field stay with ${n.setting.teams === 'day2' ? 'Day 2 only' : 'All'}, ×${n.setting.weight}.</p>`;
   }
 
   function bring() {

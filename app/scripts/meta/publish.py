@@ -28,7 +28,10 @@ def off(first):
 first = not any(e['reg'] == reg for e in M); width = off(first); print('80% within, log-odds:', first, width, 'later:', off(not first))
 def span(p): w = np.interp(p, [.03, .1, .25], width); return [float(expit(logit(p) - w)), float(expit(logit(p) + w))]
 
-p, pm = forecast(S, t), forecast(G, t); known = [e for e in S.events if e['reg'] == reg and e['kind'] == 'online' and e['day'] < t['day']]
+# The forecast counts the Victory Road teams as victoryroad.DEFAULT says; everything else here counts every event as it was.
+def ahead(book, unit):
+    b = Book(M, victoryroad.weighted(O, *victoryroad.DEFAULT), unit); q = dict(zip(b.names, forecast(b, t))); return np.array([q.get(n, 0.) for n in book.names])
+p, pm = ahead(S, species_unit), ahead(G, mega_unit); known = [e for e in S.events if e['reg'] == reg and e['kind'] == 'online' and e['day'] < t['day']]
 newest = max(e['day'] for e in known); share = lambda a, b: (lambda l: sum(e['count'] for e in l) / max(1, sum(e['n'] for e in l)))([e for e in known if a <= newest - e['day'] < b])
 now, was = share(0, 8), share(8, 16); lastm = max((e for e in S.events if e['kind'] == 'major'), key=lambda e: e['day'])
 # The Victory Road challenges among them (scripts/fetch-vr.py), and all the others, for the reader to compare.
@@ -53,6 +56,7 @@ def view(setting):
 if vr:
     past = {(x['teams'], x['weight']): x for x in json.loads((HERE / 'results/victoryroad.json').read_text())}
     with multiprocessing.get_context('fork').Pool(4) as pool: views = pool.map(view, victoryroad.SETTINGS, chunksize=1)
+    out['next']['setting'] = dict(zip(('teams', 'weight'), victoryroad.DEFAULT))
     out['next']['views'] = [{**v, **{k: past[v['teams'], v['weight']][k] for k in ('right', 'better', 'of')}} for v in views]
 
 # Builds: the same Pokémon with different items, rated on real teams against the forecast field, its teammates being equal.

@@ -7,6 +7,7 @@ import data
 from forecast import *
 
 SETTINGS = [('off', 0), *((t, w) for t in ('all', 'day2') for w in (1, 3, 6))]  # 6: about as much as a major
+DEFAULT = ('day2', 3)  # what the Meta tab opens with, and what its pairs, teams and test field are made from
 def ours(e): return e['id'].startswith('vr-')
 def day2(e):
     """Day 1 is eight rounds; who played more came through to Day 2 (rounds nine and on, then the top cut)."""
