@@ -1610,3 +1610,10 @@ Fixed: (1) colours of Florges, Furfrou and Alcremie that our dex doesn't list no
 
 ## Helper 1's machine had no AMX, replaced, 09:19 UTC
 Expected: every cloud machine is like this one. Happened: the first helper 1 got a Xeon at 2.60 GHz without the matrix unit (AMX) and stopped at the first check, as written; nothing had run. Its session was closed and a new one started at 09:19 with the same job and branch; still two helpers. That one and helper 2 passed the processor check. So one machine in four (this one counted) couldn't be used; with eight helpers expect a few to be swapped, a minute each. Nothing in the rule changes.
+
+
+## Fresh teams for the strength test and the final: a first count, 09:24 UTC
+Tool: `candidate/lab/fresh.py ROOT CACHE 2026-12-24` (tournaments of 16 players or more on the public list; a team counts as new when its six Pokémon stand in none of 7,604 known sixes: every engine's lists and books, all locked and development sets, the training pools, the ladder's games up to today). Only counts are kept in the repository.
+Dec 24 to the morning of Dec 27: 13 events, 664 full lists, **148 new sixes** (44, 19, 75, 10 a day). Most events up to Dec 25 were already used up by Salamence's last locked set.
+What it means: about 85 came in the last day and a half, a weekend; weekdays give fewer. If a day brings 25 to 40, some 250 to 450 will be there by Jan 7, before Showdown rejects a few for typing errors. That should do for the final test (at least 100) **and** the strength test (about 150), and perhaps a second try. Not sure: new teams get rarer as the lists fill, and ladder play by our own engines uses sixes up. I count again on Dec 30 and Jan 3.
+Caution: a new six is not a new idea. Most of its Pokémon and sets are known, only the six together isn't.
