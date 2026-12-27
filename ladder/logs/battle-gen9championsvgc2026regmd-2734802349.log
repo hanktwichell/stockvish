@@ -1,0 +1,154 @@
+|t:|1798317032
+|gametype|doubles
+|player|p1|Stockvishy|266|1780
+|player|p2|Opponent|265|1803
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798317041
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, F|192/192
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Volcarona|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798317046
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Staraptor|Brave Bird|p1a: Volcarona
+|-supereffective|p1a: Volcarona|1
+|-damage|p1a: Volcarona|0 fnt
+|-damage|p2b: Staraptor|83/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|faint|p1a: Volcarona
+|-damage|p2b: Staraptor|50/100g|[from] Recoil
+|move|p1b: Dragonite|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798317049
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798317052
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Whimsicott|Encore|p1b: Dragonite
+|-start|p1b: Dragonite|Encore
+|move|p1b: Dragonite|Dragon Pulse|p2a: Whimsicott
+|-immune|p2a: Whimsicott
+|move|p1a: Basculegion|Last Respects|p2a: Whimsicott
+|-damage|p2a: Whimsicott|1/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798317055
+|move|p2a: Whimsicott|Charm|p1a: Basculegion
+|-unboost|p1a: Basculegion|atk|2
+|move|p1a: Basculegion|Aqua Jet|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|100/100
+|-singleturn|p2b: Staraptor|move: Roost
+|move|p1b: Dragonite|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|49/100
+|
+|upkeep
+|
+|t:|1798317056
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1798317058
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|99/100
+|-singleturn|p2b: Staraptor|move: Roost
+|move|p1b: Dragonite|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|48/100
+|move|p2a: Heatran|Power Gem|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|119/168
+|move|p1a: Basculegion|Liquidation|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|38/100
+|
+|-end|p1b: Dragonite|Encore
+|upkeep
+|turn|5
+|
+|t:|1798317063
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|98/100
+|-singleturn|p2b: Staraptor|move: Roost
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Basculegion|Liquidation|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|upkeep
+|turn|6
+|
+|t:|1798317065
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|
+|upkeep
+|turn|7
+|
+|t:|1798317067
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Dragonite|Dragon Pulse|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798317069
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|56/100
+|-status|p2b: Staraptor|par
+|move|p1b: Dragonite|Dragon Pulse|p2b: Staraptor
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Stockvishy

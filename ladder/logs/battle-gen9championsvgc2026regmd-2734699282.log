@@ -1,0 +1,170 @@
+|t:|1798299189
+|gametype|doubles
+|player|p1|Opponent|102|1781
+|player|p2|Stockvishy|266|1826
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798299209
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Delphox|Delphox, L50, M|160/160
+|switch|p2b: Torkoal|Torkoal, L50, M|177/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|1
+|
+|t:|1798299228
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Delphox
+|-damage|p2a: Delphox|143/160
+|cant|p2a: Delphox|flinch
+|move|p2b: Torkoal|Eruption|p1a: Heatran|[spread] p1b
+|-start|p1a: Heatran|ability: Flash Fire
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798299230
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|2
+|
+|t:|1798299251
+|move|p2a: Delphox|Nasty Plot|p2a: Delphox
+|-boost|p2a: Delphox|spa|2
+|move|p1a: Heatran|Substitute|p1a: Heatran
+|-start|p1a: Heatran|Substitute
+|-damage|p1a: Heatran|75/100
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p2b: Torkoal|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-end|p1a: Heatran|Substitute
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798299268
+|move|p2a: Delphox|Psyshock|p1b: Primarina
+|-damage|p1b: Primarina|7/100
+|move|p1a: Heatran|Substitute|p1a: Heatran
+|-start|p1a: Heatran|Substitute
+|-damage|p1a: Heatran|50/100y
+|move|p1b: Primarina|Hyper Voice|p2b: Torkoal|[spread] p2a,p2b
+|-supereffective|p2a: Delphox|1
+|-supereffective|p2b: Torkoal|1
+|-damage|p2a: Delphox|77/160
+|-damage|p2b: Torkoal|75/177
+|move|p2b: Torkoal|Earth Power|p1a: Heatran
+|-supereffective|p1a: Heatran|2
+|-crit|p1a: Heatran
+|-end|p1a: Heatran|Substitute
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Primarina|13/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798299273
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Delphox|Heat Wave|p1b: Primarina|[spread] 
+|-activate|p1b: Primarina|move: Protect
+|-immune|p1a: Heatran|[from] ability: Flash Fire
+|move|p1a: Heatran|Heat Wave|p2a: Delphox|[spread] p2a,p2b
+|-resisted|p2a: Delphox|1
+|-resisted|p2b: Torkoal|1
+|-damage|p2a: Delphox|9/160
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Primarina|19/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798299275
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798299279
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|move|p2a: Delphox|Heat Wave|p1a: Heatran|[spread] p1b
+|-immune|p1a: Heatran|[from] ability: Flash Fire
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Heatran
+|
+|-weather|none
+|upkeep
+|
+|t:|1798299280
+|switch|p1a: Primarina|Primarina, L50, F|19/100
+|turn|6
+|
+|t:|1798299282
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Delphox|Psyshock|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p1a: Primarina|26/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798299284
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Sneasler|Poison Jab|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|
+|-heal|p1a: Primarina|32/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798299286
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Primarina|Protect||[still]
+|-fail|p1a: Primarina
+|move|p2a: Delphox|Psyshock|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|win|Stockvishy

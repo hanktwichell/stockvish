@@ -1,0 +1,209 @@
+|t:|1798250791
+|gametype|doubles
+|player|p1|Opponent|101|1863
+|player|p2|StockvishDragonite|170|1926
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798250800
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798250809
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|214/277
+|-damage|p2b: Regidrago|199/277
+|-hitcount|p2b: Regidrago|2
+|cant|p2b: Regidrago|flinch
+|move|p2a: Ninetales|Blizzard|p1a: Kangaskhan|[spread] p1a,p1b
+|-damage|p1a: Kangaskhan|67/100
+|-damage|p1b: Farigiraf|63/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798250818
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|move|p1a: Kangaskhan|Double-Edge|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|move|p2a: Ninetales|Blizzard|p1b: Torkoal|[spread] p1b
+|-miss|p2a: Ninetales|p1a: Kangaskhan
+|-resisted|p1b: Torkoal|1
+|-damage|p1b: Torkoal|76/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798250827
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Kangaskhan|Sucker Punch|p2b: Ninetales
+|-resisted|p2b: Ninetales|1
+|-damage|p2b: Ninetales|120/149
+|-resisted|p2b: Ninetales|1
+|-damage|p2b: Ninetales|113/149
+|-hitcount|p2b: Ninetales|2
+|move|p1b: Torkoal|Earth Power|p2b: Ninetales
+|-damage|p2b: Ninetales|43/149
+|move|p2b: Ninetales|Blizzard|p1b: Torkoal|[spread] p1a
+|-miss|p2b: Ninetales|p1b: Torkoal
+|-damage|p1a: Kangaskhan|37/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798250834
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|move|p1b: Torkoal|Earth Power|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p2b: Ninetales|Blizzard|p1a: Kangaskhan|[spread] p1a
+|-miss|p2b: Ninetales|p1b: Torkoal
+|-damage|p1a: Kangaskhan|8/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798250841
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Kangaskhan|Sucker Punch|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|14/149
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|7/149
+|-hitcount|p2a: Ninetales|2
+|move|p1b: Torkoal|Earth Power|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798250843
+|switch|p2a: Regidrago|Regidrago, L50|199/277
+|turn|6
+|
+|t:|1798250849
+|move|p1a: Kangaskhan|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|125/277
+|-damage|p2a: Regidrago|103/277
+|-hitcount|p2a: Regidrago|2
+|move|p2a: Regidrago|Dragon Energy|p1b: Torkoal|[spread] p1a,p1b
+|-damage|p1a: Kangaskhan|0 fnt
+|-damage|p1b: Torkoal|40/100
+|faint|p1a: Kangaskhan
+|move|p2b: Ceruledge|Bitter Blade|p1b: Torkoal
+|-resisted|p1b: Torkoal|1
+|-damage|p1b: Torkoal|11/100
+|move|p1b: Torkoal|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|40/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|84/178|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|
+|t:|1798250850
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|turn|7
+|
+|t:|1798250854
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Ceruledge|Bitter Blade|p1b: Torkoal
+|-resisted|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|-heal|p2b: Ceruledge|95/178|[from] drain|[of] p1b: Torkoal
+|faint|p1b: Torkoal
+|move|p1a: Sylveon|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Basculegion|95/195
+|-damage|p2b: Ceruledge|60/178
+|
+|upkeep
+|
+|t:|1798250855
+|switch|p1b: Farigiraf|Farigiraf, L50, F|63/100
+|turn|8
+|
+|t:|1798250862
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|9
+|
+|t:|1798250869
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Sylveon|Hyper Voice|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-resisted|p2b: Ceruledge|1
+|-crit|p2b: Ceruledge
+|-damage|p2b: Ceruledge|9/178
+|move|p1b: Farigiraf|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1798250869
+|switch|p2b: Regidrago|Regidrago, L50|103/277
+|turn|10
+|
+|t:|1798250875
+|move|p1a: Sylveon|Hyper Voice|p2b: Regidrago|[spread] p2a,p2b
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Basculegion|8/195
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1b: Farigiraf|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

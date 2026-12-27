@@ -1,0 +1,125 @@
+|t:|1798362608
+|gametype|doubles
+|player|p1|Stockvishy|170|1702
+|player|p2|Opponent|lucas|1611
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, M, shiny|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798362619
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Kingambit|Kingambit, L50, M, shiny|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798362623
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Indeedee
+|-activate|p1b: Indeedee|move: Protect
+|move|p1a: Metagross|Psychic Fangs|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798362627
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Metagross|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|turn|2
+|
+|t:|1798362632
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Metagross|Psychic Fangs|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Indeedee|Psychic|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|5/155
+|
+|upkeep
+|turn|3
+|
+|t:|1798362644
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p1a: Metagross|Psychic Fangs|p2b: Whimsicott
+|-damage|p2b: Whimsicott|24/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|upkeep
+|
+|t:|1798362647
+|switch|p1a: Sneasler|Sneasler, L50, M|155/155
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|4
+|
+|t:|1798362659
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Indeedee|Psychic|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|upkeep
+|
+|t:|1798362661
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|100/100
+|turn|5
+|
+|t:|1798362663
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|59/100
+|move|p2a: Staraptor|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|72/177
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-damage|p2a: Staraptor|42/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1b: Indeedee|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Stockvishy

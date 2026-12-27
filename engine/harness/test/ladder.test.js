@@ -225,12 +225,13 @@ test('request before log (as on Showdown servers), closed sheets, engine-free he
       if (req.teamPreview) assert.deepStrictEqual(ctx.oppSheet, []);
       return heur.choose(req, ctx);
     }};
-    const c = client(url, {player, games: 1, settle: 2000});
+    const c = client(url, {player, games: 1, settle: 2000, timer: true});
     const t0 = Date.now();
     const res = await c.run();
     assert.strictEqual(res.length, 1);
     assert.strictEqual(res[0].ots, false);
     assert.deepStrictEqual(res[0].errors, []);
+    assert.strictEqual(srv.received.filter(m => /\|\/timer on$/.test(m)).length, 1);
     // each move decision sees its own turn's |turn| line (the log arrived before deciding): 1, 2, 3, ...
     assert.ok(seen.length > 0);
     assert.deepStrictEqual(seen, seen.map((_, i) => i + 1));
@@ -378,11 +379,13 @@ test('random format: no team, no preview, the engine\'s state from what the requ
         states.push(ctx.memo.spy.build(req));
         return randomChoice(req, r);
       }};
-      const c = client(url, {player, team: [], games: 2, settle: 2000, format: 'gen9championsrandomdoublesbattle'});
+      const c = client(url, {player, team: [], games: 2, settle: 2000, timer: true, format: 'gen9championsrandomdoublesbattle'});
       const res = await c.run();
       assert.strictEqual(res.length, 2);
       assert.deepStrictEqual(res.flatMap(r => r.errors).filter(e => !hiddenRejection(e)), []);
       assert.ok(srv.received.some(m => m.endsWith('/utm null')));
+      // the timer is asked for once a game, though there is no team preview
+      assert.strictEqual(srv.received.filter(m => /\|\/timer on$/.test(m)).length, 2);
       assert.ok(states.length > 5);
       // a forced switch is answered on its log, not on the settle timer (without a preview the first turn tells the order)
       assert.ok(switches > 0);
@@ -396,4 +399,16 @@ test('random format: no team, no preview, the engine\'s state from what the requ
       await srv.stop();
     }
   }
+});
+
+test('an answer the server dropped for typing too quickly is sent again, unless a newer request is waiting', async () => {
+  const sent = [];
+  const notice = `|raw|<strong class="message-throttle-notice">Your message was not sent because you've been typing too quickly.</strong>`;
+  const c = Object.assign(Object.create(LadderClient.prototype), {log() {}, opts: {throttleRetry: 20}, finished: new Set(), games: new Map(), send(m) { sent.push(m); }});
+  const game = (room, more) => { const g = {room, raw: [], lines: [], errors: [], timers: {}, pending: null, busy: false, ended: false, ...more}; c.games.set(room, g); return g; };
+  const last = {req: {rqid: 7}, choice: 'move 1 +2, switch 3'};
+  game('battle-1', {last}); game('battle-2', {last, pending: {rqid: 9}}); game('battle-3', {}); game('battle-4', {last, busy: true});
+  for (const room of c.games.keys()) { c.onBattleFrame(room, [notice]); c.onBattleFrame(room, [notice]); }
+  await new Promise(r => setTimeout(r, 80));
+  assert.deepStrictEqual(sent, ['battle-1|/choose move 1 +2, switch 3|7']);
 });

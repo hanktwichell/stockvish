@@ -1,0 +1,202 @@
+|t:|1798275515
+|gametype|doubles
+|player|p1|StockvishMetagross|265|2022
+|player|p2|Opponent|102|1868
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798275534
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798275553
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|201/207
+|move|p1a: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|91/100
+|cant|p1b: Kingambit|flinch
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p2b: Rillaboom|97/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798275566
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Rillaboom|High Horsepower|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-heal|p2b: Rillaboom|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798275585
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|62/100
+|move|p2b: Rillaboom|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-heal|p2a: Raichu|68/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798275586
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|4
+|
+|t:|1798275593
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Staraptor|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Heatran
+|
+|-heal|p2a: Raichu|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798275593
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|turn|5
+|
+|t:|1798275600
+|move|p2b: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|196/207
+|cant|p1b: Kingambit|flinch
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Staraptor|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Raichu
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798275601
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|turn|6
+|
+|t:|1798275604
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p2a: Gholdengo|Make It Rain|p1b: Glimmora|[spread] p1a
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p1a: Staraptor|131/189
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|90/100|[from] item: Life Orb
+|move|p2b: Rillaboom|Grassy Glide|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2b: Rillaboom|87/100|[from] Spiky Shield|[of] p1b: Glimmora
+|
+|upkeep
+|turn|7
+|
+|t:|1798275606
+|move|p1a: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Staraptor|71/189|[from] Recoil
+|move|p1b: Glimmora|Earth Power|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|36/100
+|move|p2a: Gholdengo|Make It Rain|p1b: Glimmora|[spread] p1a,p1b
+|-supereffective|p1b: Glimmora|1
+|-crit|p1b: Glimmora
+|-damage|p1a: Staraptor|40/189
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|26/100|[from] item: Life Orb
+|
+|upkeep
+|turn|8
+|
+|t:|1798275608
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Glimmora|Earth Power|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798275611
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798275613
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Glimmora|Earth Power|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|StockvishMetagross

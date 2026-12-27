@@ -1,0 +1,188 @@
+|t:|1798321545
+|gametype|doubles
+|player|p1|Opponent|101|1710
+|player|p2|Stockvishy|170|1601
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798321553
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, M|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798321555
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sneasler|Gunk Shot|p2a: Ninetales|[miss]
+|-miss|p1a: Sneasler|p2a: Ninetales
+|move|p2a: Ninetales|Blizzard|p1b: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Sneasler|43/100
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798321560
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Whimsicott|Encore|p2b: Glimmora
+|-start|p2b: Glimmora|Encore
+|move|p2b: Glimmora|Spiky Shield||[still]
+|-fail|p2b: Glimmora
+|move|p1a: Sneasler|Gunk Shot|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798321563
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1a: Sneasler|Close Combat|p2a: Ninetales
+|-damage|p2a: Ninetales|51/150
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p1b: Whimsicott|Moonblast|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798321565
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|4
+|
+|t:|1798321568
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Sneasler|Gunk Shot|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Glimmora|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798321572
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|5
+|
+|t:|1798321575
+|move|p1b: Whimsicott|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|55/189
+|move|p2b: Staraptor|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|49/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|32/189|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Dragon Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Glimmora|Sludge Bomb|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-weather|none
+|upkeep
+|
+|t:|1798321576
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798321579
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798321581
+|move|p2b: Kingambit|Sucker Punch|p1a: Garchomp
+|-damage|p1a: Garchomp|2/100
+|-damage|p2b: Kingambit|182/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|34/100
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|turn|8
+|
+|t:|1798321583
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Garchomp|Rock Slide|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798321585
+|move|p1b: Kingambit|Sucker Punch|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|win|Opponent

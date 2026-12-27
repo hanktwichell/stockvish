@@ -1,0 +1,195 @@
+|t:|1798308898
+|gametype|doubles
+|player|p1|Opponent|102|1545
+|player|p2|Stockvishy|266|1644
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798308906
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798308909
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|15/100
+|move|p1a: Kingambit|Low Kick|p2a: Rillaboom
+|-damage|p2a: Rillaboom|145/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Whimsicott|94/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|133/207|[from] Sandstorm
+|-heal|p1b: Whimsicott|100/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|21/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|145/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798308915
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|16/100
+|cant|p1a: Kingambit|flinch
+|move|p2b: Excadrill|Iron Head|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Whimsicott|94/100|[from] Sandstorm
+|-damage|p2a: Rillaboom|133/207|[from] Sandstorm
+|-heal|p1b: Whimsicott|100/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|22/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|145/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798308918
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1a: Kingambit|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|76/187
+|move|p1b: Whimsicott|Moonblast|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|32/187
+|move|p2b: Excadrill|Iron Head|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Whimsicott|0 fnt|[from] Sandstorm
+|-damage|p2a: Sneasler|176/187|[from] Sandstorm
+|faint|p1b: Whimsicott
+|-heal|p2b: Excadrill|43/187|[from] Grassy Terrain
+|-heal|p2a: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1a: Kingambit|28/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798308918
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|4
+|
+|t:|1798308923
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|153/187
+|move|p1b: Floette|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Floette|94/100|[from] Sandstorm
+|-heal|p1b: Floette|100/100|[from] Grassy Terrain
+|-heal|p2b: Excadrill|54/187|[from] Grassy Terrain
+|-heal|p1a: Kingambit|33/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798308925
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|turn|5
+|
+|t:|1798308928
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1a: Kingambit|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p1b: Floette|Dazzling Gleam|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|21/177
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|
+|-weather|none
+|-heal|p2a: Tyranitar|32/177|[from] Grassy Terrain
+|-heal|p1a: Kingambit|39/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798308928
+|switch|p2b: Rillaboom|Rillaboom, L50, F|145/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798308932
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|5/177
+|move|p2a: Tyranitar|Rock Slide|p1b: Floette|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|19/100
+|
+|-heal|p2a: Tyranitar|16/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|157/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|25/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798308934
+|move|p2b: Rillaboom|Grassy Glide|p1b: Floette
+|-damage|p1b: Floette|49/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Tyranitar
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|move|p1b: Floette|Dazzling Gleam|p2b: Rillaboom
+|-damage|p2b: Rillaboom|48/207
+|
+|-heal|p1b: Floette|55/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|60/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|31/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798308936
+|move|p2b: Rillaboom|Grassy Glide|p1b: Floette
+|-damage|p1b: Floette|5/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Floette|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

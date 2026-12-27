@@ -1,0 +1,109 @@
+|t:|1798364929
+|gametype|doubles
+|player|p1|Opponent|170|1751
+|player|p2|Stockvishy|170|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Volcarona, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798364940
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-fail|p1b: Metagross|unboost|[from] ability: Clear Body|[of] p1b: Metagross
+|turn|1
+|
+|t:|1798364951
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Gholdengo|117/183
+|faint|p2a: Salamence
+|move|p1b: Metagross|Stomping Tantrum|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|5/183
+|move|p2b: Gholdengo|Shadow Ball|p1a: Regidrago
+|-damage|p1a: Regidrago|18/100
+|
+|upkeep
+|
+|t:|1798364954
+|switch|p2a: Excadrill|Excadrill, L50, F|187/187
+|turn|2
+|
+|t:|1798364964
+|move|p1a: Regidrago|Dragon Energy|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Excadrill|169/187
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1b: Metagross|Iron Head|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|103/187
+|move|p2a: Excadrill|Iron Head|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798364974
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798364985
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|12/100
+|move|p1b: Metagross|Psychic Fangs|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p2a: Excadrill|114/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|19/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798364996
+|move|p1b: Metagross|Stomping Tantrum|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|win|Opponent

@@ -1,0 +1,155 @@
+|t:|1798366853
+|gametype|doubles
+|player|p1|Stockvishy|170|1763
+|player|p2|Opponent|170|1720
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|teampreview|4
+|
+|t:|1798366861
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Gardevoir|Gardevoir, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798366864
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Indeedee|Helping Hand|p1a: Metagross
+|-singleturn|p1a: Metagross|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p2a: Basculegion|Flip Turn|p1b: Indeedee
+|-damage|p1b: Indeedee|111/177
+|-damage|p2a: Basculegion|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|t:|1798366865
+|switch|p2a: Pelipper|Pelipper, L50, M|100/100|[from] Flip Turn
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|move|p1a: Metagross|Psychic Fangs|p2a: Pelipper
+|-enditem|p2a: Pelipper|Focus Sash
+|-damage|p2a: Pelipper|1/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798366867
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|move|p1a: Metagross|Iron Head|p2b: Indeedee
+|-crit|p2b: Indeedee
+|-damage|p2b: Indeedee|18/100
+|move|p1b: Indeedee|Psychic|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p2a: Pelipper|Muddy Water|p1b: Indeedee|[spread] p1b
+|-miss|p2a: Pelipper|p1a: Metagross
+|-damage|p1b: Indeedee|53/177
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798366868
+|switch|p2b: Basculegion|Basculegion, L50, M|83/100
+|turn|3
+|
+|t:|1798366870
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Basculegion|Flip Turn|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Basculegion|67/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|t:|1798366870
+|switch|p2b: Gardevoir|Gardevoir, L50, M|100/100|[from] Flip Turn
+|move|p1a: Metagross|Psychic Fangs|p2b: Gardevoir
+|-resisted|p2b: Gardevoir|1
+|-damage|p2b: Gardevoir|31/100
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798366872
+|switch|p1b: Whimsicott|Whimsicott, L50, M|137/137
+|turn|4
+|
+|t:|1798366874
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Metagross|Stomping Tantrum|p2b: Gardevoir
+|-damage|p2b: Gardevoir|0 fnt
+|faint|p2b: Gardevoir
+|move|p2a: Pelipper|Muddy Water|p1b: Whimsicott|[spread] p1b
+|-miss|p2a: Pelipper|p1a: Metagross
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|100/137
+|-unboost|p1b: Whimsicott|accuracy|1
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798366874
+|switch|p2b: Basculegion|Basculegion, L50, M|67/100
+|turn|5
+|
+|t:|1798366877
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p1b: Whimsicott|Encore|p2a: Pelipper|[miss]
+|-miss|p1b: Whimsicott|p2a: Pelipper
+|move|p2b: Basculegion|Last Respects|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p2a: Pelipper|Hurricane|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798366878
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|turn|6
+|
+|t:|1798366880
+|move|p2b: Basculegion|Last Respects|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-crit|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|move|p1b: Regidrago|Dragon Energy|p2a: Pelipper|[spread] p2a,p2b
+|-damage|p2a: Pelipper|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Pelipper
+|faint|p2b: Basculegion
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|
+|win|Stockvishy

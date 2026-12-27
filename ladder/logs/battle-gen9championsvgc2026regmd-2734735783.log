@@ -1,0 +1,167 @@
+|t:|1798305641
+|gametype|doubles
+|player|p1|Stockvishy|266|1818
+|player|p2|Opponent|169|1676
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Kingambit, L50, F, shiny|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798305649
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|turn|1
+|
+|t:|1798305652
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Sneasler|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|114/155
+|cant|p1b: Sneasler|flinch
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|move|p1a: Kingambit|Iron Head|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|8/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798305654
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Floette|32/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Sinistcha|[spread] p2a
+|-activate|p2b: Floette|move: Protect
+|-crit|p2a: Sinistcha
+|-damage|p2a: Sinistcha|74/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798305657
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Rock Slide|p2a: Incineroar|[spread] p2a,p2b
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|74/100
+|-damage|p2b: Floette|16/100
+|move|p1a: Dragonite|Heat Wave|p2b: Floette|[spread] 
+|-miss|p1a: Dragonite|p2a: Incineroar
+|-miss|p1a: Dragonite|p2b: Floette
+|move|p2b: Floette|Dazzling Gleam|p1a: Dragonite|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|56/168
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798305659
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798305662
+|move|p1b: Basculegion|Aqua Jet|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2a: Incineroar|Throat Chop|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|52/210
+|-start|p1b: Basculegion|Throat Chop|[silent]
+|
+|upkeep
+|
+|t:|1798305663
+|switch|p2b: Sinistcha|Sinistcha, L50|74/100
+|-heal|p2a: Incineroar|99/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|turn|5
+|
+|t:|1798305665
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p1a: Dragonite|Heat Wave|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2a: Incineroar|86/100
+|-damage|p2b: Sinistcha|15/100
+|move|p1b: Basculegion|Liquidation|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|move|p2a: Incineroar|Flare Blitz|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Incineroar|77/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798305666
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|6
+|
+|t:|1798305668
+|move|p2b: Sneasler|Fake Out|p1a: Dragonite
+|-damage|p1a: Dragonite|33/168
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|cant|p1a: Dragonite|flinch
+|move|p2a: Incineroar|Throat Chop|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|upkeep
+|turn|7
+|
+|t:|1798305671
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|15/207
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Kingambit|Low Kick|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|25/100
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|50/100y|[from] item: Sitrus Berry
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Incineroar|47/100|[from] Recoil
+|
+|win|Opponent

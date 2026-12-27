@@ -1,0 +1,187 @@
+|t:|1798322978
+|gametype|doubles
+|player|p1|Stockvishy|170|1739
+|player|p2|Opponent|101|1630
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798322987
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798322989
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Whimsicott|[spread] p2a
+|-activate|p2b: Whimsicott|move: Protect
+|-damage|p2a: Sneasler|51/100
+|move|p2a: Sneasler|Rock Tomb|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|52/150
+|-unboost|p1b: Ceruledge|spe|1
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|89/150|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|-heal|p1b: Ceruledge|130/150|[from] drain|[of] p2a: Sneasler
+|faint|p2a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798322990
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|turn|2
+|
+|t:|1798322992
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-crit|p1b: Ceruledge
+|-damage|p1b: Ceruledge|91/150
+|move|p2a: Charizard|Weather Ball|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|45/100
+|-heal|p1b: Ceruledge|134/150|[from] drain|[of] p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798322995
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Charizard|Weather Ball|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Ceruledge|Bitter Blade|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Charizard
+|faint|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798322997
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Whimsicott|atk|1
+|turn|4
+|
+|t:|1798322999
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Whimsicott|Moonblast|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|124/150
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|13/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|145/189
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798323001
+|move|p1a: Ceruledge|Ally Switch||[still]
+|-fail|p1a: Ceruledge
+|move|p2b: Whimsicott|Moonblast|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|53/189
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798323003
+|move|p2b: Whimsicott|Moonblast|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Ceruledge|Bitter Blade|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2b: Whimsicott
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798323004
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|7
+|
+|t:|1798323006
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798323008
+|move|p2b: Whimsicott|Protect||[still]
+|-fail|p2b: Whimsicott
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|win|Stockvishy

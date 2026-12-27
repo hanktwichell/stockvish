@@ -1,0 +1,111 @@
+|t:|1798365846
+|gametype|doubles
+|player|p1|Stockvishy|170|1666
+|player|p2|Opponent|170|1755
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Volcarona, L50, M|
+|teampreview|4
+|
+|t:|1798365858
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|202/202
+|switch|p1b: Salamence|Salamence, L50, F|172/172
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798365869
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Incineroar|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|84/100
+|move|p2a: Sneasler|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Incineroar
+|cant|p2b: Regidrago|flinch
+|move|p1b: Salamence|Hyper Voice|p2b: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Regidrago|41/100
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798365880
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798365892
+|move|p2a: Rillaboom|Fake Out|p1b: Salamence
+|-damage|p1b: Salamence|150/172
+|move|p2b: Regidrago|Draco Meteor|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Sneasler
+|cant|p1b: Salamence|flinch
+|
+|-heal|p2b: Regidrago|48/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798365892
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798365903
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Regidrago|Draco Meteor|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Salamence
+|
+|-heal|p2b: Regidrago|54/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798365913
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/195
+|move|p2b: Regidrago|Draco Meteor|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Basculegion
+|
+|win|Opponent

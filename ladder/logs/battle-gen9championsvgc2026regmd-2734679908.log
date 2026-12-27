@@ -1,0 +1,109 @@
+|t:|1798295432
+|gametype|doubles
+|player|p1|Stockvishy|266|1807
+|player|p2|Opponent|1|1735
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Delphox, L50, F|
+|teampreview|4
+|
+|t:|1798295442
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|1
+|
+|t:|1798295445
+|move|p2a: Farigiraf|Helping Hand|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Close Combat|p1a: Indeedee
+|-damage|p1a: Indeedee|17/177
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-status|p1a: Indeedee|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|move|p1b: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|7/100
+|-damage|p2b: Sneasler|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|32/100|[from] item: Sitrus Berry
+|faint|p2b: Sneasler
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|
+|-damage|p1a: Indeedee|0 fnt|[from] psn
+|faint|p1a: Indeedee
+|upkeep
+|
+|t:|1798295448
+|switch|p2b: Delphox|Delphox, L50, F|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|2
+|
+|t:|1798295450
+|detailschange|p2b: Delphox|Delphox-Mega, L50, F
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p1a: Sneasler|Rock Tomb|p2b: Delphox
+|-activate|p2b: Delphox|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Delphox|move: Protect
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Regidrago|223/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798295451
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798295453
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Sneasler|Rock Tomb|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|42/100
+|-unboost|p2b: Delphox|spe|1
+|move|p1b: Regidrago|Dragon Energy|p2b: Delphox|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|-damage|p1b: Regidrago|196/277|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798295455
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|win|Stockvishy

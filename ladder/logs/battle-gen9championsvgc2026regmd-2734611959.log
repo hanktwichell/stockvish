@@ -1,0 +1,201 @@
+|t:|1798278621
+|gametype|doubles
+|player|p1|Opponent|102|1837
+|player|p2|Stockvishy|266|1856
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798278630
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798278648
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|116/168
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798278661
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|64/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|143/207
+|-damage|p1b: Regidrago|54/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798278673
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|18/100
+|move|p1a: Whimsicott|Moonblast|p2b: Farigiraf
+|-damage|p2b: Farigiraf|163/224
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|5/207
+|-damage|p1b: Regidrago|8/100|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798278677
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798278679
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798278683
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Farigiraf|Psychic|p1a: Whimsicott
+|-damage|p1a: Whimsicott|40/100
+|-unboost|p1a: Whimsicott|spd|1
+|move|p2a: Basculegion|Last Respects|p1b: Farigiraf
+|-immune|p1b: Farigiraf
+|move|p1a: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|129/210
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798278687
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Farigiraf|Psychic|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p1b: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|53/210
+|move|p2a: Basculegion|Liquidation|p1b: Farigiraf
+|-damage|p1b: Farigiraf|48/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|73/100|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|7
+|
+|t:|1798278691
+|switch|p2a: Dragonite|Dragonite-Mega, L50, F|116/168
+|switch|p1a: Regidrago|Regidrago, L50|8/100
+|move|p2b: Farigiraf|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Farigiraf|Psychic|p2a: Dragonite
+|-damage|p2a: Dragonite|65/168
+|-unboost|p2a: Dragonite|spd|1
+|
+|upkeep
+|
+|t:|1798278694
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798278697
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Farigiraf|Psychic|p1b: Farigiraf
+|-resisted|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|59/100
+|-unboost|p1b: Farigiraf|spd|1
+|move|p1b: Farigiraf|Psychic|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|-damage|p1a: Basculegion|73/100|[from] Recoil
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798278698
+|switch|p2b: Basculegion|Basculegion, L50, M|53/210
+|turn|9
+|
+|t:|1798278701
+|switch|p1b: Whimsicott|Whimsicott, L50, M|40/100
+|move|p2a: Dragonite|Dragon Pulse|p1b: Whimsicott
+|-immune|p1b: Whimsicott
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798278703
+|switch|p1a: Farigiraf|Farigiraf, L50, M|59/100
+|turn|10
+|
+|t:|1798278705
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p1a: Farigiraf|Psychic|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798278709
+|move|p1b: Whimsicott|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|14/100
+|move|p1a: Farigiraf|Psychic|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|win|Opponent

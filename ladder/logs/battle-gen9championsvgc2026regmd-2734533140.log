@@ -1,0 +1,192 @@
+|t:|1798258602
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1877
+|player|p2|Opponent|170|2046
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Sinistcha-Masterpiece, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798258626
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1798258630
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|44/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Regidrago|Dragon Energy|p1a: Annihilape|[spread] p1b
+|-activate|p1a: Annihilape|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|157/207
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798258634
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Annihilape
+|-damage|p1a: Annihilape|75/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|121/187|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798258637
+|move|p2a: Kingambit|Sucker Punch|p1a: Annihilape
+|-damage|p1a: Annihilape|39/187
+|-damage|p2a: Kingambit|90/100|[from] item: Life Orb
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|65/100
+|-damage|p1b: Kingambit|137/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798258638
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798258641
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|84/100
+|-damage|p1a: Rillaboom|179/204|[from] ability: Rough Skin|[of] p2b: Garchomp
+|cant|p2b: Garchomp|flinch
+|move|p1b: Kingambit|Brick Break|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p2b: Garchomp|90/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|191/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|71/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|149/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798258644
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|88/204
+|-damage|p2a: Kingambit|61/100|[from] item: Life Orb
+|move|p2b: Garchomp|Stomping Tantrum|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2b: Garchomp|96/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|67/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|161/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798258645
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Garchomp|atk|1
+|turn|6
+|
+|t:|1798258648
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|51/207
+|
+|-heal|p2b: Garchomp|100/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|63/207|[from] Grassy Terrain
+|-heal|p2a: Kingambit|73/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798258650
+|switch|p2b: Regidrago|Regidrago, L50|44/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|3/207
+|-damage|p2a: Kingambit|63/100|[from] item: Life Orb
+|move|p1a: Salamence|Draco Meteor|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2b: Regidrago
+|move|p1b: Kingambit|Brick Break|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798258650
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|turn|8
+|
+|t:|1798258652
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Garchomp|Dragon Claw|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798258654
+|move|p1a: Salamence|Draco Meteor|p2b: Basculegion
+|-damage|p2b: Basculegion|62/100
+|-unboost|p1a: Salamence|spa|2
+|move|p2a: Garchomp|Dragon Claw|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|Opponent

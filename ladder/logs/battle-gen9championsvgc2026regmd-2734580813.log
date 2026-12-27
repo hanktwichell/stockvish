@@ -1,0 +1,162 @@
+|t:|1798269700
+|gametype|doubles
+|player|p1|Stockvishy|266|1883
+|player|p2|Opponent|102|1744
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798269709
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-unboost|p1b: Raichu|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798269736
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Raichu|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|94/100
+|move|p2b: Rillaboom|Fake Out|p1b: Raichu
+|-damage|p1b: Raichu|94/137
+|cant|p2a: Staraptor|flinch
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-heal|p1b: Raichu|102/137|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798269757
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Annihilape|Drain Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|21/100
+|
+|-heal|p2b: Rillaboom|27/100|[from] Grassy Terrain
+|-heal|p1b: Raichu|110/137|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798269775
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|move|p2a: Staraptor|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Raichu
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|
+|t:|1798269777
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|4
+|
+|t:|1798269784
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|67/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|113/187|[from] item: Sitrus Berry
+|-damage|p2a: Staraptor|73/100|[from] Recoil
+|move|p2b: Gholdengo|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2b: Gholdengo|90/100|[from] item: Life Orb
+|
+|-heal|p2b: Gholdengo|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798269784
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|5
+|
+|t:|1798269791
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|63/100
+|cant|p2a: Staraptor|flinch
+|move|p2b: Gholdengo|Make It Rain|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|121/204
+|-damage|p1b: Arcanine|76/202
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|86/100|[from] item: Life Orb
+|move|p1b: Arcanine|Head Smash|p2a: Staraptor
+|-damage|p2a: Staraptor|11/100
+|
+|-heal|p2b: Gholdengo|92/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|88/202|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|133/204|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798269795
+|move|p1b: Arcanine|Extreme Speed|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Gholdengo|Make It Rain|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|89/204
+|-damage|p1b: Arcanine|33/202
+|-unboost|p2b: Gholdengo|spa|2
+|-damage|p2b: Gholdengo|83/100|[from] item: Life Orb
+|move|p1a: Rillaboom|High Horsepower|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|15/100
+|
+|upkeep
+|
+|t:|1798269796
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|7
+|
+|t:|1798269799
+|move|p2b: Gholdengo|Shadow Ball|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-damage|p2b: Gholdengo|5/100|[from] item: Life Orb
+|move|p2a: Heatran|Heat Wave|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

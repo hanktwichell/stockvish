@@ -1,0 +1,169 @@
+|t:|1798337058
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1866
+|player|p2|Opponent|1|1958
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798337065
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Dragonite|Dragonite, L50, M|172/172
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798337073
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kangaskhan|Fake Out|p1a: Volcarona
+|-damage|p1a: Volcarona|147/192
+|-damage|p2a: Kangaskhan|83/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|-damage|p1a: Volcarona|138/192
+|-damage|p2a: Kangaskhan|66/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|-hitcount|p1a: Volcarona|2
+|move|p1b: Dragonite|Dragon Pulse|p2b: Farigiraf
+|-damage|p2b: Farigiraf|42/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|67/100|[from] item: Sitrus Berry
+|cant|p1a: Volcarona|flinch
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798337079
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p1b: Dragonite|Heat Wave|p2a: Torkoal|[spread] p2a,p2b
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|70/100
+|-damage|p2b: Sylveon|69/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798337084
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|move|p2a: Torkoal|Weather Ball|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|113/197
+|move|p2b: Sylveon|Hyper Voice|p1a: Basculegion|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Basculegion|32/197
+|-damage|p1b: Dragonite|111/172
+|move|p1b: Dragonite|Dragon Pulse|p2a: Torkoal
+|-damage|p2a: Torkoal|2/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798337089
+|switch|p1b: Volcarona|Volcarona, L50, M|138/192
+|move|p2b: Sylveon|Quick Attack|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Torkoal|Weather Ball|p1b: Volcarona
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798337091
+|switch|p1a: Dragonite|Dragonite-Mega, L50, M|111/172
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798337094
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Torkoal|Weather Ball|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Sylveon|Hyper Voice|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798337096
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Dragonite|Heat Wave|p2a: Torkoal|[spread] p2a
+|-activate|p2b: Sylveon|move: Protect
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|-weather|none
+|upkeep
+|
+|t:|1798337097
+|switch|p2a: Farigiraf|Farigiraf, L50, F|67/100
+|turn|7
+|
+|t:|1798337100
+|switch|p2b: Kangaskhan|Kangaskhan-Mega, L50, F|66/100
+|move|p1a: Dragonite|Heat Wave|p2b: Kangaskhan|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|40/100
+|-damage|p2b: Kangaskhan|43/100
+|move|p2a: Farigiraf|Psychic Noise|p1a: Dragonite
+|-damage|p1a: Dragonite|66/172
+|-start|p1a: Dragonite|move: Heal Block
+|
+|upkeep
+|turn|8
+|
+|t:|1798337102
+|switch|p2a: Sylveon|Sylveon, L50, F|69/100
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2b: Kangaskhan|Fake Out|p1a: Dragonite
+|-activate|p1a: Dragonite|move: Protect
+|
+|-end|p1a: Dragonite|move: Heal Block
+|upkeep
+|turn|9
+|
+|t:|1798337105
+|move|p2a: Sylveon|Protect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1a: Dragonite|Heat Wave|p2b: Kangaskhan|[spread] p2b
+|-activate|p2a: Sylveon|move: Protect
+|-damage|p2b: Kangaskhan|20/100y
+|move|p2b: Kangaskhan|Double-Edge|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|-damage|p2b: Kangaskhan|9/100|[from] Recoil
+|
+|win|Opponent

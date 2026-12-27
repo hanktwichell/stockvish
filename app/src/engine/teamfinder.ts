@@ -22,7 +22,7 @@ import { loadFastGames } from './games-file.ts';
 import type { MatchItem } from './fast-games.ts';
 import type { ConcreteBoard } from './state.ts';
 import type { GameItem } from './sim.ts';
-import { loadCurated, type EventTop, type Field } from '../data/curated.ts';
+import { loadCurated, type EventTop, type Field, type FieldSetting } from '../data/curated.ts';
 import { LEAST_GAIN, USUAL, setKey } from '../data/tuned-sets.ts';
 import { expectedWinRate, ratingBonus, type Results } from '../data/results.ts';
 
@@ -51,8 +51,8 @@ export interface FinderOptions {
    * against it.
    */
   target?: PokemonSet[];
-  /** Who it plays: the field file's real teams (the forecast for the next major) where there is one, or `recent`: recent top cuts and teams drawn from usage. */
-  against?: 'field' | 'recent';
+  /** Who it plays: the field file's real teams (the forecast for the next major) where there is one, `field:day2:6` for one of its other settings (Field.views), or `recent`: recent top cuts and teams drawn from usage. */
+  against?: 'field' | 'recent' | `field:${string}`;
   /** For measurement scripts: finalists, and games per finalist and metagame team (all of them, no race). */
   tune?: { seed?: number; slow?: boolean; noResults?: boolean; top?: number; games?: number; q?: Record<string, unknown>; onGames?: (g: { t: number; o: number; g: number; v: number; model: number }[]) => void };
 }
@@ -142,7 +142,7 @@ export interface FinderResult {
   /** The team the search was asked to beat (its species), when there was one. */
   target?: string[];
   /** The field file it played, if it did: how many real teams, and the major they are a forecast for (none: a past regulation's top cuts). */
-  field?: { teams: number; forecast?: string; date?: string; made?: string };
+  field?: { teams: number; forecast?: string; date?: string; made?: string; setting?: FieldSetting };
   /** Played by Tyranitar's quick pilots (fast-games.ts), not the app's own simulator. */
   quick?: boolean;
   /** The tournament records behind `expected`. */
@@ -416,7 +416,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
   }
   // Recent tournament top cuts: their Pokémon join the pool (as Megas when they Mega Evolved).
   let events: EventTop[] = [], results: Results | null = null, field: Field | null = null;
-  try { const c = await loadCurated(format.id); events = c?.events || []; results = c?.results || null; if (opts.against !== 'recent') field = c?.field || null; } catch { /* no teambuilder data */ }
+  try { const c = await loadCurated(format.id); events = c?.events || []; results = c?.results || null; if (opts.against !== 'recent') field = fieldAs(c?.field, opts.against); } catch { /* no teambuilder data */ }
   if (opts.tune?.noResults) results = null;
   const eventTeams: { species: string[]; source: string; short: string; paste?: string }[] = [];
   const addToPool = (name: string): boolean => {
@@ -990,7 +990,7 @@ export async function findTeams(formatId: string, opts: FinderOptions = {}, onPr
     ...(locked.length ? { locked: locked.length } : {}),
     ...(aiming ? { target: targetIdx.map(i => pool[i].species) } : {}),
     ...(results && !aiming ? { results: { events: results.events, teams: results.teams, matches: results.matches } } : {}),
-    ...(field && fieldTeams.length >= 40 && !aiming ? { field: { teams: real.length, forecast: field.forecast, date: field.date, made: field.made } } : {}),
+    ...(field && fieldTeams.length >= 40 && !aiming ? { field: { teams: real.length, forecast: field.forecast, date: field.date, made: field.made, setting: field.setting } } : {}),
     ...(readable ? { quick: true } : {}),
     games: gamesPlayed,
     ms: Date.now() - t0,
@@ -1012,6 +1012,14 @@ function threatsTo(pool: PoolMon[], m: number[][], team: number[], meta: number[
   });
   return out.filter(t => t.beats.length > t.answers.length).sort((a, b) => b.danger - a.danger).slice(0, 8)
     .map(({ danger, ...t }) => t);
+}
+
+/** The field file as one of its settings, `field:<teams>:<weight>`, draws it; as it is where it has no such setting. */
+export function fieldAs(field: Field | null | undefined, against?: string): Field | null {
+  const view = field?.views?.find(v => against === `field:${v.teams}:${v.weight}`);
+  if (!field || !view) return field || null;
+  const all = [...field.teams, ...(field.more || [])];
+  return { ...field, setting: { teams: view.teams, weight: view.weight }, teams: view.order.map(i => all[i]) };
 }
 
 /** How a given team does against the regulation's metagame (recent tournament teams included). */

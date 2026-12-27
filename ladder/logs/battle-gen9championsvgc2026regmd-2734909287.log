@@ -1,0 +1,183 @@
+|t:|1798337406
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1898
+|player|p2|Opponent|2|2014
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798337414
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|1
+|
+|t:|1798337416
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1798337418
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Delphox|Encore|p1b: Sneasler
+|-start|p1b: Sneasler|Encore
+|move|p1b: Sneasler|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p1b: Sneasler
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|120/207
+|-damage|p1b: Sneasler|61/155
+|
+|upkeep
+|turn|3
+|
+|t:|1798337421
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Delphox|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|27/207
+|-damage|p1b: Farigiraf|140/224
+|
+|upkeep
+|turn|4
+|
+|t:|1798337423
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Kingambit|Sucker Punch|p2b: Sylveon
+|-resisted|p2b: Sylveon|1
+|-damage|p2b: Sylveon|78/100
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Farigiraf|62/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|118/224|[from] item: Sitrus Berry
+|faint|p1a: Kingambit
+|move|p1b: Farigiraf|Psychic|p2b: Sylveon
+|-damage|p2b: Sylveon|50/100g
+|
+|upkeep
+|
+|t:|1798337424
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798337427
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2a: Delphox|Psychic|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Basculegion|[spread] 
+|-activate|p1a: Basculegion|move: Protect
+|-activate|p1b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798337430
+|move|p1a: Basculegion|Aqua Jet|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|34/100
+|move|p2a: Delphox|Encore|p1a: Basculegion
+|-start|p1a: Basculegion|Encore
+|move|p2b: Sylveon|Hyper Voice|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Basculegion|104/210
+|-damage|p1b: Farigiraf|45/224
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1798337432
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p2b: Sylveon|Hyper Voice|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-damage|p1a: Basculegion|1/210
+|
+|upkeep
+|
+|t:|1798337432
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|8
+|
+|t:|1798337434
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|upkeep
+|
+|t:|1798337435
+|switch|p1a: Sneasler|Sneasler, L50, F|61/155
+|turn|9
+|
+|t:|1798337438
+|move|p1a: Sneasler|Fake Out|p2b: Sylveon
+|-damage|p2b: Sylveon|34/100
+|cant|p2b: Sylveon|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|upkeep
+|turn|10
+|
+|t:|1798337440
+|move|p2b: Sylveon|Yawn|p2a: Kingambit
+|-start|p2a: Kingambit|move: Yawn|[of] p2b: Sylveon
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent

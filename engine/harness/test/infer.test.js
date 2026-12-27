@@ -250,3 +250,24 @@ test('a game played with a memory starts from the earlier ones', async () => {
   assert.ok(again.beliefs.some(b => b.particles.some(p => p.ll)));
   assert.ok(again.forState().every(o => o && Math.abs(o.sets.reduce((a, x) => a + x.w, 0) - 1) < 0.02));
 });
+
+test('one knocked out before it could move was the slower one: a Scarf shows in a mirror', () => {
+  const {loadTeams} = require('../lib/teams');
+  const team = loadTeams(path.join(__dirname, '..', '..', 'data', 'teams_dragonite_members.txt')).map(t => t.sets)
+    .find(t => t.some(s => s.species === 'Regidrago' && s.item === 'Choice Scarf'));
+  const play = (first, unmoved = true) => {
+    const inf = new Inference({side: 'p1', team, unmoved});
+    const foe = ['Regidrago', 'Metagross', 'Kingambit', 'Farigiraf', 'Whimsicott', 'Sneasler'];
+    const [a, b] = first === 'p1' ? ['p1a', 'p2a'] : ['p2a', 'p1a'];
+    const names = a[1] === '1' ? ['p1a', 'p2a'] : ['p2a', 'p1a'];
+    inf.feedAll(['|gametype|doubles', '|player|p1|a||', '|player|p2|b||', '|clearpoke', ...team.map(s => `|poke|p1|${s.species}, L50|`),
+      ...foe.map(s => `|poke|p2|${s}, L50|`), '|teampreview|4', '|start', '|switch|p1a: Regidrago|Regidrago, L50|276/276',
+      '|switch|p2a: Regidrago|Regidrago, L50|100/100', '|turn|1', '|', `|move|${names[0]}: Regidrago|Dragon Energy|${names[1]}: Regidrago`,
+      `|-damage|${b}: Regidrago|0 fnt`, `|faint|${b}: Regidrago`, '|', '|upkeep', '|turn|2']);
+    return inf.forState()[0].itemProbs.choicescarf || 0;
+  };
+  const [ours, theirs] = [play('p1'), play('p2')];
+  assert.ok(theirs > 0.6, `it moved before our Scarf: ${theirs}`);
+  assert.ok(ours < 0.3 && ours > 0.01, `ours moved first: ${ours}`);
+  assert.ok(Math.abs(play('p1', false) - play('p2', false)) < 0.1);   // without the option (the default) it says little
+});

@@ -215,24 +215,60 @@ pub struct HumanPlayer {
     pub greedy_pick: bool,
     /// The human model without its embedding scores (spec `human:old`).
     pub old: bool,
+    /// Salamence's network with this share in every choice (spec `human:net=W@FILE`, `salnet::Mix`).
+    pub net: Option<(f32, &'static super::salnet::net::Net)>,
+    /// Its probabilities to this power: above 1 plays its likely choices more often.
+    pub power: f32,
+    /// Sends in the replacement the evaluation likes best (`both` only), not one at random.
+    pub send: bool,
 }
 
-impl Player for HumanPlayer {
-    fn name(&self) -> String {
-        "human".into()
+impl HumanPlayer {
+    /// Both sides' play on from a position, by dice of their own (`seed`).
+    pub fn pair(seed: u64, net: Option<(f32, &'static super::salnet::net::Net)>) -> [HumanPlayer; 2] {
+        [1u64, 2].map(|k| HumanPlayer { rng: Xoshiro::new(seed ^ k << 40), greedy_pick: false, old: false, net: net.filter(|n| n.0 > 0.0), power: 1.0, send: false })
     }
-    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
-        let g = self.greedy_pick;
-        human_preview_pick(b, side, &mut self.rng, g).unwrap_or_else(|| super::preview::heuristic_preview(b, side, &mut self.rng))
+
+    /// What both choose: as each `choose`s, with one look of the network for the two.
+    pub fn both(p: &mut [HumanPlayer; 2], b: &Battle) -> [Choice; 2] {
+        if p[0].send && b.request == RequestKind::Switch {
+            let c = [0, 1].map(|s| b.legal_choices(s, false));
+            let any = [0, 1].map(|s| c[s][p[s].rng.random(c[s].len() as u32) as usize]);
+            let seed = Xoshiro::new(p[0].rng.next_u64());
+            return [0, 1].map(|s| {
+                let worth = |&x: &Choice| {
+                    let (mut t, mut dice) = (*b, seed.clone());
+                    t.choose(&mut Ctx::new(&mut dice), if s == 0 { [x, any[1]] } else { [any[0], x] });
+                    let v = if t.ended { t.winner.map_or(0.5, |w| (w == 0) as u8 as f32) } else { super::eval::evaluate(&t) };
+                    if s == 0 { v } else { 1.0 - v }
+                };
+                if c[s].len() < 2 { return c[s][0] }
+                *c[s].iter().map(|x| (x, worth(x))).max_by(|a, b| a.1.total_cmp(&b.1)).unwrap().0
+            });
+        }
+        let Some((w, net)) = p[0].net.filter(|_| b.request == RequestKind::Move) else {
+            return [p[0].choose(b, 0), p[1].choose(b, 1)];
+        };
+        let c = [0, 1].map(|s| b.legal_choices(s, false));
+        let q = super::salnet::policies(net, b, [0, 1].map(|s| if c[s].len() < 2 { &[][..] } else { &c[s][..] }));
+        [0, 1].map(|s| p[s].draw(b, s, &c[s], Some((w, &q[s]))))
     }
-    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
-        let c = b.legal_choices(side, false);
+
+    fn draw(&mut self, b: &Battle, side: usize, c: &[Choice], net: Option<(f32, &[f32])>) -> Choice {
         if b.request != RequestKind::Move || c.len() < 2 {
             return c[self.rng.random(c.len() as u32) as usize];
         }
         let hm = super::human::model().expect("data/human_policy.json");
         super::human::EMB_OFF.with(|f| f.set(self.old));
-        let q = hm.joint_probs(b, side, &c);
+        let mut q = if net.is_some_and(|n| n.0 >= 1.0) { vec![0.0; c.len()] } else { hm.joint_probs(b, side, c) };
+        if let Some((w, p)) = net {
+            q.iter_mut().zip(p).for_each(|(q, p)| *q = (1.0 - w) * *q + w * p);
+        }
+        if self.power != 1.0 {
+            q.iter_mut().for_each(|x| *x = x.powf(self.power));
+            let z: f32 = q.iter().sum();
+            q.iter_mut().for_each(|x| *x /= z);
+        }
         if self.greedy_pick {
             let i = (0..q.len()).max_by(|&a, &b| q[a].partial_cmp(&q[b]).unwrap()).unwrap();
             return c[i];
@@ -245,6 +281,24 @@ impl Player for HumanPlayer {
             r -= x;
         }
         c[c.len() - 1]
+    }
+}
+
+impl Player for HumanPlayer {
+    fn name(&self) -> String {
+        "human".into()
+    }
+    fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+        let g = self.greedy_pick;
+        human_preview_pick(b, side, &mut self.rng, g).unwrap_or_else(|| super::preview::heuristic_preview(b, side, &mut self.rng))
+    }
+    fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+        let c = b.legal_choices(side, false);
+        let p = self.net.filter(|_| b.request == RequestKind::Move && c.len() > 1).map(|(w, net)| {
+            let [x, y] = super::salnet::policies(net, b, if side == 0 { [&c, &[]] } else { [&[], &c] });
+            (w, if side == 0 { x } else { y })
+        });
+        self.draw(b, side, &c, p.as_ref().map(|(w, q)| (*w, &q[..])))
     }
     fn rng(&mut self) -> &mut Xoshiro {
         &mut self.rng
@@ -472,6 +526,10 @@ pub struct SearchPlayer {
     pub preview_race: Option<super::preview::Race>,
     /// The race's second human model (spec `rh=PATH`, `preview::RACE_HUMAN2`).
     pub race_human2: Option<&'static super::human::HumanModel>,
+    /// The network's look in that race (spec `lk=W/FILE`, `preview::PREVIEW_LOOK`).
+    pub preview_look: Option<super::preview::Look>,
+    /// Salamence's network in what the search expects of people (spec `pm=REPLY,PLAY[,PREVIEW]@FILE`, `salnet::Mix`).
+    pub policy_mix: Option<super::salnet::Mix>,
     /// The move race (spec `mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]`, `search::MOVE_RACE`).
     pub move_race: Option<super::MoveRace>,
     /// The second look at the other side's reply (spec `rp=PATH`, `search::reply`).
@@ -497,6 +555,8 @@ impl Player for SearchPlayer {
             super::preview::PREVIEW_T1.with(|c| c.set(self.preview_t1));
             super::preview::PREVIEW_RACE.with(|c| c.set(self.preview_race));
             super::preview::RACE_HUMAN2.with(|c| c.set(self.race_human2));
+            super::preview::PREVIEW_LOOK.with(|c| c.set(self.preview_look));
+            super::salnet::MIX.with(|c| c.set(self.policy_mix));
             super::human::MODEL_OVERRIDE.with(|c| c.set(self.human_model));
             super::eval::MODEL.with(|m| m.set(self.model));
             let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon, self.params.human);
@@ -505,6 +565,8 @@ impl Player for SearchPlayer {
             super::preview::PREVIEW_T1.with(|c| c.set(None));
             super::preview::PREVIEW_RACE.with(|c| c.set(None));
             super::preview::RACE_HUMAN2.with(|c| c.set(None));
+            super::preview::PREVIEW_LOOK.with(|c| c.set(None));
+            super::salnet::MIX.with(|c| c.set(None));
             super::human::MODEL_OVERRIDE.with(|c| c.set(None));
             return r.pick(&mut self.rng);
         }
@@ -529,10 +591,12 @@ impl Player for SearchPlayer {
         super::TREE_END.with(|c| c.set(self.tree_end));
         super::human::MODEL_OVERRIDE.with(|c| c.set(self.human_model));
         super::MOVE_RACE.with(|c| c.set(self.move_race));
+        super::salnet::MIX.with(|c| c.set(self.policy_mix));
         super::reply::MODEL.with(|c| c.set(self.reply));
         super::AGAIN.with(|c| c.set(self.again));
         let r = search(b, side, &self.params);
         super::MOVE_RACE.with(|c| c.set(None));
+        super::salnet::MIX.with(|c| c.set(None));
         super::reply::MODEL.with(|c| c.set(None));
         super::AGAIN.with(|c| c.set(None));
         super::human::MODEL_OVERRIDE.with(|c| c.set(None));
@@ -700,7 +764,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
             human: parts.get(1).and_then(|s| s.parse().ok()).unwrap_or(0.9),
             samples: parts.get(2).and_then(|s| s.parse().ok()).unwrap_or(1),
         }),
-        "human" => Box::new(HumanPlayer { rng, greedy_pick: parts.contains(&"max"), old: parts.contains(&"old") }),
+        "human" => Box::new(HumanPlayer { rng, greedy_pick: parts.contains(&"max"), old: parts.contains(&"old"), net: parts.iter().find_map(|p| p.strip_prefix("net=")).map(|p| { let (w, f) = p.split_once('@').expect("net=W@FILE"); (w.parse().unwrap(), super::salnet::load(f).expect("net= file")) }), power: 1.0, send: false }),
         "greedyrp" => Box::new(GreedyRandomPreview(GreedyPlayer { rng })),
         "mcts" => {
             let num = |pre: &str| parts.iter().skip(2).find_map(|p| p.strip_prefix(pre).and_then(|x| x.parse::<f32>().ok()));
@@ -767,6 +831,8 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 preview_t1: parts.iter().find_map(|p| p.strip_prefix("t1=")).and_then(super::preview::parse_t1),
                 preview_race: parts.iter().find_map(|p| p.strip_prefix("rc=")).and_then(super::preview::parse_race),
                 race_human2: parts.iter().find_map(|p| p.strip_prefix("rh=")).map(|p| super::human::load_model(p).expect("rh= file")),
+                policy_mix: parts.iter().find_map(|p| p.strip_prefix("pm=")).map(|p| super::salnet::parse_mix(p).expect("pm=REPLY,PLAY[,PREVIEW]@FILE")),
+                preview_look: parts.iter().find_map(|p| p.strip_prefix("lk=")).map(|p| super::preview::parse_look(p).expect("lk=W/FILE")),
                 reply: parts.iter().find_map(|p| p.strip_prefix("rp=")).map(|p| super::reply::load(p).expect("reply network")),
                 again: parts.iter().find_map(|p| p.strip_prefix("ag=").and_then(|x| x.parse().ok())),
                 move_race: parts.iter().find_map(|p| p.strip_prefix("mr=")).and_then(super::parse_move_race),

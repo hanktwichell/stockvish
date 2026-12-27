@@ -1,0 +1,169 @@
+|t:|1798306761
+|gametype|doubles
+|player|p1|Stockvishy|266|1809
+|player|p2|Opponent|102|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798306770
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|165/165
+|switch|p1b: Garchomp|Garchomp, L50, F|183/183
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798306798
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Garchomp|Earth Power|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|70/100
+|move|p2b: Indeedee|Psychic|p1b: Garchomp
+|-damage|p1b: Garchomp|105/183
+|
+|upkeep
+|turn|2
+|
+|t:|1798306816
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|switch|p2b: Metagross|Metagross, L50|100/100
+|move|p2a: Whimsicott|Moonblast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|150/204
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|
+|-heal|p2a: Whimsicott|76/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|162/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798306836
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Rillaboom|Fake Out|p2a: Indeedee
+|-activate|p2a: Indeedee|move: Psychic Terrain
+|move|p2b: Metagross|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|upkeep
+|
+|t:|1798306838
+|switch|p1a: Garchomp|Garchomp-Mega-Z, L50, F|105/183
+|turn|4
+|
+|t:|1798306846
+|move|p2b: Metagross|Psychic Fangs|p1b: Rillaboom
+|-damage|p1b: Rillaboom|23/204
+|move|p1a: Garchomp|Earth Power|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|35/100
+|move|p2a: Indeedee|Psychic|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798306846
+|switch|p1b: Dragapult|Dragapult, L50, F|165/165
+|turn|5
+|
+|t:|1798306850
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Dragapult|Draco Meteor|p2a: Indeedee
+|-damage|p2a: Indeedee|27/100
+|-unboost|p1b: Dragapult|spa|2
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|move|p2b: Metagross|Psychic Fangs|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798306855
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Garchomp|Power Gem|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|move|p1b: Dragapult|Will-O-Wisp|p2b: Metagross
+|-status|p2b: Metagross|brn
+|move|p2b: Metagross|Psychic Fangs|p1b: Dragapult
+|-damage|p1b: Dragapult|63/165
+|
+|-damage|p2b: Metagross|29/100 brn|[from] brn
+|upkeep
+|
+|t:|1798306856
+|switch|p2a: Whimsicott|Whimsicott, L50, M|76/100
+|turn|7
+|
+|t:|1798306860
+|move|p1b: Dragapult|Protect|p1b: Dragapult
+|-singleturn|p1b: Dragapult|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Metagross|Psychic Fangs|p1b: Dragapult
+|-activate|p1b: Dragapult|move: Protect
+|move|p1a: Garchomp|Power Gem|p2a: Whimsicott
+|-damage|p2a: Whimsicott|29/100
+|
+|-damage|p2b: Metagross|23/100 brn|[from] brn
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|8
+|
+|t:|1798306863
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p2b: Metagross|Psychic Fangs|p1b: Dragapult
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|
+|-damage|p2b: Metagross|17/100 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1798306865
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Whimsicott|Moonblast|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|win|Opponent
