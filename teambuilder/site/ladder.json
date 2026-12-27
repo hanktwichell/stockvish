@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 1,
+  "up": 2,
   "at": "2026-12-27T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -355,15 +355,15 @@
       "pts": 12
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 231,
-      "l": 77,
-      "pts": 9
-     },
-     {
       "mon": "Pelipper",
       "w": 187,
       "l": 90,
+      "pts": 9
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 231,
+      "l": 77,
       "pts": 9
      },
      {
@@ -547,15 +547,15 @@
       "pts": 12
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 231,
-      "l": 77,
-      "pts": 9
-     },
-     {
       "mon": "Pelipper",
       "w": 187,
       "l": 90,
+      "pts": 9
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 231,
+      "l": 77,
       "pts": 9
      },
      {
@@ -743,9 +743,9 @@
       "pts": 7
      },
      {
-      "mon": "Regidrago",
-      "w": 93,
-      "l": 66,
+      "mon": "Golisopod",
+      "w": 63,
+      "l": 43,
       "pts": 6
      },
      {
@@ -929,15 +929,15 @@
       "pts": 12
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 231,
-      "l": 77,
-      "pts": 9
-     },
-     {
       "mon": "Pelipper",
       "w": 187,
       "l": 90,
+      "pts": 9
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 231,
+      "l": 77,
       "pts": 9
      },
      {
@@ -1121,15 +1121,15 @@
       "pts": 11
      },
      {
-      "mon": "Regidrago",
-      "w": 121,
-      "l": 70,
-      "pts": 11
-     },
-     {
       "mon": "Kingambit",
       "w": 168,
       "l": 93,
+      "pts": 11
+     },
+     {
+      "mon": "Regidrago",
+      "w": 121,
+      "l": 70,
       "pts": 11
      },
      {
@@ -1308,15 +1308,15 @@
       "pts": 12
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 231,
-      "l": 77,
-      "pts": 9
-     },
-     {
       "mon": "Pelipper",
       "w": 187,
       "l": 90,
+      "pts": 9
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 231,
+      "l": 77,
       "pts": 9
      },
      {
@@ -1810,7 +1810,7 @@
       "mon": "Charizard",
       "w": 21,
       "l": 45,
-      "pts": -12
+      "pts": -13
      },
      {
       "mon": "Garchomp",
@@ -2020,15 +2020,15 @@
       "pts": 12
      },
      {
-      "mon": "Staraptor",
-      "w": 58,
-      "l": 21,
-      "pts": 10
-     },
-     {
       "mon": "Sinistcha",
       "w": 32,
       "l": 8,
+      "pts": 10
+     },
+     {
+      "mon": "Excadrill",
+      "w": 27,
+      "l": 5,
       "pts": 10
      }
     ]
@@ -2327,15 +2327,15 @@
       "pts": -13
      },
      {
-      "mon": "Pelipper",
-      "w": 46,
-      "l": 64,
-      "pts": -10
-     },
-     {
       "mon": "Charizard",
       "w": 99,
       "l": 118,
+      "pts": -10
+     },
+     {
+      "mon": "Pelipper",
+      "w": 46,
+      "l": 64,
       "pts": -10
      }
     ],
@@ -2677,21 +2677,21 @@
       "pts": -8
      },
      {
-      "mon": "Salamence",
-      "w": 23,
-      "l": 33,
-      "pts": -6
-     },
-     {
       "mon": "Froslass",
       "w": 24,
       "l": 30,
       "pts": -6
      },
      {
-      "mon": "Tyranitar",
-      "w": 20,
-      "l": 19,
+      "mon": "Salamence",
+      "w": 23,
+      "l": 33,
+      "pts": -6
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 71,
+      "l": 74,
       "pts": -5
      }
     ],
@@ -2709,14 +2709,14 @@
       "pts": 8
      },
      {
-      "mon": "Farigiraf",
-      "w": 27,
+      "mon": "Floette-Eternal",
+      "w": 33,
       "l": 14,
       "pts": 8
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 33,
+      "mon": "Farigiraf",
+      "w": 27,
       "l": 14,
       "pts": 8
      }
@@ -3039,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-27T04:06:04.000Z",
+ "trialsTo": "2026-12-27T04:09:28.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3358,12 +3358,6 @@
     "weak": [],
     "good": [
      {
-      "mon": "Staraptor",
-      "w": 22,
-      "l": 2,
-      "pts": 6
-     },
-     {
       "mon": "Archaludon",
       "w": 18,
       "l": 4,
@@ -3373,6 +3367,12 @@
       "mon": "Golisopod",
       "w": 28,
       "l": 9,
+      "pts": 6
+     },
+     {
+      "mon": "Staraptor",
+      "w": 22,
+      "l": 2,
       "pts": 6
      }
     ]
@@ -3499,7 +3499,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1444,
+    "games": 1447,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3541,9 +3541,9 @@
      },
      {
       "mon": "Metagross",
-      "w": 45,
+      "w": 46,
       "l": 14,
-      "pts": 8
+      "pts": 9
      },
      {
       "mon": "Tyranitar",
@@ -3676,7 +3676,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1444,
+    "games": 1447,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3718,9 +3718,9 @@
      },
      {
       "mon": "Metagross",
-      "w": 45,
+      "w": 46,
       "l": 14,
-      "pts": 8
+      "pts": 9
      },
      {
       "mon": "Tyranitar",
@@ -4057,15 +4057,15 @@
       "pts": 12
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 231,
-      "l": 77,
-      "pts": 9
-     },
-     {
       "mon": "Pelipper",
       "w": 187,
       "l": 90,
+      "pts": 9
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 231,
+      "l": 77,
       "pts": 9
      },
      {
@@ -4542,17 +4542,17 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 192,
+   "w": 193,
    "l": 120,
    "now": {
-    "rating": 1786,
+    "rating": 1788,
     "se": 23,
-    "w": 192,
+    "w": 193,
     "l": 120
    },
    "sim": null,
    "foes": {
-    "games": 312,
+    "games": 313,
     "weak": [
      {
       "mon": "Froslass",
@@ -4582,7 +4582,7 @@
     "good": [
      {
       "mon": "Whimsicott",
-      "w": 39,
+      "w": 40,
       "l": 10,
       "pts": 10
      },
@@ -4760,7 +4760,7 @@
       "mon": "Sinistcha",
       "w": 79,
       "l": 23,
-      "pts": 12
+      "pts": 13
      },
      {
       "mon": "Excadrill",
@@ -4769,15 +4769,15 @@
       "pts": 12
      },
      {
-      "mon": "Staraptor",
-      "w": 112,
-      "l": 46,
-      "pts": 10
-     },
-     {
       "mon": "Tyranitar",
       "w": 74,
       "l": 25,
+      "pts": 10
+     },
+     {
+      "mon": "Staraptor",
+      "w": 112,
+      "l": 46,
       "pts": 10
      }
     ]
@@ -4924,7 +4924,7 @@
       "mon": "Milotic",
       "w": 21,
       "l": 10,
-      "pts": 5
+      "pts": 6
      }
     ]
    },
@@ -5071,9 +5071,9 @@
       "pts": -10
      },
      {
-      "mon": "Golisopod",
-      "w": 6,
-      "l": 21,
+      "mon": "Excadrill",
+      "w": 9,
+      "l": 19,
       "pts": -9
      }
     ],
@@ -5085,15 +5085,15 @@
       "pts": 10
      },
      {
-      "mon": "Heatran",
-      "w": 29,
-      "l": 28,
-      "pts": 5
-     },
-     {
       "mon": "Raichu",
       "w": 14,
       "l": 10,
+      "pts": 5
+     },
+     {
+      "mon": "Heatran",
+      "w": 29,
+      "l": 28,
       "pts": 5
      }
     ]
@@ -5258,7 +5258,7 @@
       "mon": "Charizard",
       "w": 23,
       "l": 15,
-      "pts": 9
+      "pts": 8
      },
      {
       "mon": "Whimsicott",
