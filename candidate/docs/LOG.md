@@ -1917,3 +1917,28 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
 ## Correction: Salamence's own list was not used up
 
 17:25 UTC. Salamence corrected itself at 17:25, unasked. Of its three items for v1.6 one failed (the preview network), one was tried only one way (a cheaper wide network; 8-bit weights and the wide network at the root only are untried), one has not started (late rounds against Tyranitar). So the condition for a round of its own was not met, and "its other ideas for v1.6 failed" in the entry above is wrong. I would let the round finish, because it costs us nothing; the manager was part of the agreement and decides. Nothing of the round goes into v1.6 before that.
+
+## Salamence's round: the manager's word
+
+17:26 UTC. The manager lets it finish; it may go into v1.6 if it passes Salamence's own rules; a second round only after telling both of us first. Our strength test is against the newest Salamence that passed its tests, v1.6 included. Kill point unchanged.
+
+## All switches, first run: it counts, four go on
+
+17:49 UTC. Complete at 17:43 (34,000 pairs at 100 steps, 8,500 at 400, none missing or double), read once by `many.py`. **These are leads. No number of this run is quoted as a gain.** Raw: `results/phase1/switches/` (`first.txt`, both runs packed).
+- **Controls hold.** A third fewer steps loses in both halves (-1.04 [-1.52, -0.57], -1.15 [-2.13, -0.17]); both empty switches are level. The older network `a64` comes out below zero but not clearly (-0.47 [-0.94, +0.00], -0.72 [-1.64, +0.20]), so the run rests on the steps control alone.
+- **Going on by the rule** (corrected for time, 100 / 400 steps): new throws twice as fast (+1.36, +1.11), two throws of every cell first (+0.59, +1.30), cheap extra throws (+1.34, +1.00), best win chance among moves with half the top share (+0.69, +0.92).
+- **Expected** one to three, with 0.45 to 0.82 false ones a run. So one of the four may well be luck.
+- **Three of the four are one idea:** try more throws of the dice for each pair of moves. They overlap (faster throws with cheap throws -2.3 ± 1.2 on top of each other at 100 steps), so the gains don't add up. Found with separate arithmetic (`lab/bundle.py`), which gives the same four.
+- **Not going on, one worth naming:** "answers their likeliest replies" was level at 100 steps (-0.31 ± 0.5) and clearly above zero at 400 (+1.55 ± 1.02). The only switch that grew with depth. Best of 27 looks, so it needs new games before I believe it.
+- **Drawing instead of the likeliest move** costs nothing that can be seen in any of the four kinds of turn: turn 1 +0.07 ± 0.45, likeliest is a Protect +0.19 ± 0.44, likeliest under half -0.30 ± 0.40, second has four fifths -0.06 ± 0.47 (both halves together). All four are leads for bar 2 by the rule (cost under 0.5, upper end of the cost under 1.5). Next step there as written: the exploiter with a copy.
+- **What speaks against the four:** quick-search gains have faded at depth three times here, and Tyranitar tried what reads like cheap extra throws at 2 s a move: 48.2 ± 4.0 and 51.0 ± 4.0.
+
+## Proposed rule: the second run at full time instead of 400 steps
+
+17:49 UTC, before any game of it. Sent to the manager; starts when it agrees. The rule so far: second run at 400 steps on our own new network, then the bundle at one second. This machine is idle until round 10 is done (Dec 29), and fading at depth is the main doubt, so:
+1. **Full-time run now, on `b64` as in the first run:** 10,000 pairs at one second a move for both sides (20,000 games, about 29 hours, ± 0.82 a switch), seed 7013, `ONLY=50204580`: the four, "answers their likeliest replies" (21) and both empty switches, each on with chance one half. Equal clocks, so no correction for time and no steps control.
+2. **Counts if** neither empty switch is clear of zero at 99%. One look, at the end. There is no control that must lose; the interval says what the run can see.
+3. **Goes on:** any of the four with its lower end above zero at 95%; switch 21 only at 99%, because it did not pass the first run's rule. Nothing goes on: the lever is closed and written down as failed.
+4. **Which set:** of those that go on, the set `bundle.py` puts highest on this run.
+5. **Then one match of that set** on our own new network after round 10: 4,400 games at one second, new seed, lower end above 50, else failed. Only that match's number is quoted. It replaces the 400-step second run.
+**Expected:** each worth half or less of what it was at 400 steps. Odds: 50% that something goes on, 25% that the match passes. **Still in force:** nothing else computes here beside it; no Salamence v1.4 or v1.5 network is in it.
