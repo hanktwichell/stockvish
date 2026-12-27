@@ -11,6 +11,6 @@ cp $S/{grid-next,shared-links,arms}.js $S/{fix-mem-loop,shared-mem-loop,crashwat
 cp $S/{t111,mg03,sal14}-{setup.js,switch.sh} $S/ditto12-switch.sh $S/sal12-bo3.sh $D/switch/ 2>/dev/null
 for e in salamence-v1.2 salamence-v1.3 salamence-v1.4 metagross-v0.2 metagross-v0.3; do cp $S/$e/engine.sh $D/engines/$e.sh; done
 cp $S/metagross-v0.2/engine-ots.sh $D/engines/metagross-v0.2-ots.sh
-for v in v1.5 v1.7 v1.8 ditto/ditto-v1.1 ditto/ditto-singles-0.1; do
+for v in v1.5 v1.7 v1.8 ditto/ditto-v1.1 ditto/ditto-singles-0.1 ditto/ditto-singles-1.1; do
   git -C $S/$v diff -- engine/harness > $D/patches/$(basename $v).patch.tmp && mv $D/patches/$(basename $v).patch.tmp $D/patches/$(basename $v).patch; done
 exit 0

@@ -20,7 +20,11 @@ export interface EventTeam {
 }
 export interface EventTop { name: string; date: string; kind: string; players: number | null; source: string; teams: EventTeam[] }
 /** Real teams with their whole lists to test against (scripts/build-meta.ts): the field forecast for the next major, or the top cuts of a past regulation's majors. */
-export interface Field { regulation: string; /** The major it is a forecast for, with its first day and when the forecast was made. */ forecast?: string; date?: string; made?: string; teams: { event: string; date: string; place: number | null; species: string[]; paste: string }[] }
+export interface Field { regulation: string; /** The major it is a forecast for, with its first day and when the forecast was made. */ forecast?: string; date?: string; made?: string; teams: FieldTeam[];
+  /** The forecast can count the Victory Road teams otherwise (docs/META.md): how `teams` does, and each way's own teams, as places in `teams` followed by `more`. */
+  setting?: FieldSetting; more?: FieldTeam[]; views?: (FieldSetting & { order: number[] })[] }
+export interface FieldTeam { event: string; date: string; place: number | null; species: string[]; paste: string }
+export interface FieldSetting { teams: string; weight: number }
 export interface Curated { regulation: string; teams: CuratedTeam[]; events: EventTop[]; results?: Results | null; field?: Field | null }
 
 export const TEAMBUILDER_DIR = process.env.VGC_TEAMBUILDER_DIR ||

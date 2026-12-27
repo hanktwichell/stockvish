@@ -1,0 +1,140 @@
+|t:|1798365691
+|gametype|doubles
+|player|p1|Opponent|170|1601
+|player|p2|Stockvishy|170|1682
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798365708
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798365725
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Garchomp
+|-immune|p1a: Garchomp
+|
+|upkeep
+|turn|2
+|
+|t:|1798365732
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Rillaboom|Wood Hammer|p1a: Garchomp
+|-damage|p1a: Garchomp|9/100
+|-damage|p2b: Rillaboom|179/204|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-damage|p2b: Rillaboom|124/204|[from] Recoil
+|
+|-heal|p1a: Garchomp|15/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|136/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798365735
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1798365740
+|move|p1b: Whimsicott|Encore|p2b: Rillaboom
+|-start|p2b: Rillaboom|Encore
+|move|p1a: Garchomp|Stomping Tantrum|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/202
+|move|p2a: Arcanine|Head Smash|p1b: Whimsicott
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Rillaboom|111/204|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|-damage|p2b: Rillaboom|102/204|[from] Recoil
+|
+|-heal|p1b: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|13/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|114/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798365744
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1798365748
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Arcanine|Extreme Speed|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p1a: Charizard|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|2
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Arcanine|0 fnt
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2a: Arcanine
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798365750
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798365753
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Charizard|Heat Wave|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798365757
+|move|p2a: Kingambit|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|24/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Charizard|Weather Ball|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

@@ -1202,7 +1202,7 @@ async function findTeams(target = false) {
   out.innerHTML = '';
   let r;
   try {
-    r = await runJob('/api/jobs/teams', { format: S.format, quality: $('#quality').value, against: $('#against').value || undefined, include: picks.include, keep, exclude: picks.exclude, target: target ? S.opp.team : undefined }, $('#finder-progress'), target ? $('#beat-team') : $('#find-teams'));
+    r = await runJob('/api/jobs/teams', { format: S.format, quality: $('#quality').value, against: against(), include: picks.include, keep, exclude: picks.exclude, target: target ? S.opp.team : undefined }, $('#finder-progress'), target ? $('#beat-team') : $('#find-teams'));
   } catch { return; }
   const src = r.source;
   const vs = r.target ? 'win rate vs their team' : 'win rate vs metagame teams';
@@ -1312,16 +1312,16 @@ async function testMyTeam() {
   const saved = otherName ? savedTeams().find(x => x.name === otherName) : null;
   let r, other = null;
   try {
-    r = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, against: $('#against').value || undefined, team: S.my.team }, $('#finder-progress'), $('#test-team'));
+    r = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, against: against(), team: S.my.team }, $('#finder-progress'), $('#test-team'));
     if (saved) {
       const parsed = await api('/api/parse-team', { format: S.format, paste: saved.paste });
-      other = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, against: $('#against').value || undefined, team: parsed.team }, $('#finder-progress'), $('#test-team'));
+      other = await runJob('/api/jobs/test-team', { format: S.format, quality: $('#quality').value, against: against(), team: parsed.team }, $('#finder-progress'), $('#test-team'));
     }
   } catch { return; }
   const t = r.teams[0];
   const pctClass = w => w >= 60 ? 'good' : w <= 40 ? 'bad' : '';
   out.innerHTML = (other ? compareTeamsHtml(r, other, otherName) : '') + `<div class="card test-team">
-    <h2>Your team against ${r.field?.forecast ? `the field forecast for ${esc(r.field.forecast)}` : `the ${esc(r.format.replace(/^\[Gen 9( Champions)?\] /, ''))} metagame`}</h2>
+    <h2>Your team against ${r.field?.forecast ? `the field forecast for ${esc(r.field.forecast)}${vrText(r.field.setting)}` : `the ${esc(r.format.replace(/^\[Gen 9( Champions)?\] /, ''))} metagame`}</h2>
     <div class="row">${t.expected === undefined ? `<span class="big-num">${t.winRate}%</span><span class="muted">±${t.margin} · simulated win rate over ${t.games} games against ${t.matchups.length} metagame teams</span>` : `<div>${rateHtml(t)}</div>`}</div>
     ${r.results ? `<p class="muted small">${recordsNote(r.results)}</p>` : ''}
     <div class="team-strip">${t.species.map(sp => `<span class="mon-chip">${showdownSprite(sp)}${esc(sp)}</span>`).join('')}</div>
@@ -1373,6 +1373,16 @@ async function testMyTeam() {
   $$('[data-tweak]', out).forEach(b => b.addEventListener('click', () => { const x = r.tweaks[Number(b.dataset.tweak)]; useVersion(b, x.species, x.paste); }));
 }
 
+/** Whom the finder's games are against, for the server: the forecast's field as the Meta tab's switches have it. */
+function against() { const v = $('#against').value; return v === 'field' ? Meta.field() : v || undefined; }
+/** How the forecast counts the Victory Road teams, in words. */
+const vrText = s => (!s ? '' : s.teams === 'off' ? ', without Victory Road' : `, Victory Road ${s.teams === 'day2' ? 'Day 2 only' : 'all teams'} ×${s.weight}`);
+/** The choice of field in the finder says which one it is. */
+function sayField() {
+  const f = S.curated?.field, o = $('#against option[value=field]');
+  if (o && f) o.textContent = f.forecast ? `the field forecast for ${f.forecast}${f.views ? vrText(Meta.setting() || f.setting) : ''} (${f.teams.length} real teams)` : `the top cuts of its majors (${f.teams.length} real teams)`;
+}
+
 async function loadCurated() {
   const out = $('#curated');
   const format = S.format;
@@ -1383,8 +1393,9 @@ async function loadCurated() {
   // Who the finder's games are against: real teams that together look like the next major's field, where there is a forecast.
   const field = c?.field, was = $('#against').value || localStorage.getItem('vgc.against') || 'field';
   $('#against-row').classList.toggle('hidden', !field);
-  $('#against').innerHTML = field ? `<option value="field">${field.forecast ? `the field forecast for ${esc(field.forecast)}` : 'the top cuts of its majors'} (${field.teams.length} real teams)</option><option value="recent">recent top cuts and teams drawn from usage</option>` : '';
+  $('#against').innerHTML = field ? `<option value="field"></option><option value="recent">recent top cuts and teams drawn from usage</option>` : '';
   if (field) $('#against').value = was === 'recent' ? 'recent' : 'field';
+  sayField();
   if (!c) { out.innerHTML = ''; return; }
   const strip = (species, megas = []) => species.map(sp => {
     const mega = megas.some(f => toID(f).startsWith(toID(sp)));

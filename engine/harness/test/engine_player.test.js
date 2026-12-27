@@ -171,6 +171,26 @@ test('the preview book\'s page for our team and their six reaches the engine, in
   fs.rmSync(dir, {recursive: true});
 });
 
+test('a page of the preview book steps aside when the opponent has brought something else against our six', () => {
+  const {bookPage} = require('../engine_player');
+  const {baseId, sixKey} = require('../opp_memory');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'book-'));
+  const [us, them] = [teams[0].sets, teams[1].sets.map(s => s.species)];
+  const page = {us: us.map(s => ({species: s.species, item: s.item, moves: s.moves})), them, tried: [[[0, 1, 2, 3], 0.6, 112]], brought: [1, 1, 1, 1, 0, 0]};
+  const file = path.join(dir, 'book.jsonl');
+  const ask = (four, n, six = sixKey(us.map(s => s.species)), p = page) => {
+    fs.writeFileSync(file, JSON.stringify(p) + '\n');
+    return !!bookPage(file, us, them, n && {recent: Array.from({length: n}, () => ({us: six, b: four.map(i => baseId(them[i]))}))});
+  };
+  assert.ok(ask([0, 1, 2, 3], 0));                       // no memory of them
+  assert.ok(ask([3, 2, 1, 0], 20));                      // they play as the page says
+  assert.ok(ask([0, 1, 4, 5], 2));                       // twice something else may be chance
+  assert.ok(!ask([0, 1, 4, 5], 10));
+  assert.ok(ask([0, 1, 4, 5], 10, 'another,six'));       // against another team of ours
+  assert.ok(ask([0, 1, 4, 5], 10, undefined, {...page, brought: undefined}));   // a page from before `brought`
+  fs.rmSync(dir, {recursive: true});
+});
+
 test('engine faults fall back to the heuristic and the engine is restarted', async () => {
   // each is counted as what it is, with and without ENGINE_DUMP
   const dump = fs.mkdtempSync(path.join(os.tmpdir(), 'dump-'));

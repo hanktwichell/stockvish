@@ -1,0 +1,140 @@
+|t:|1798367789
+|gametype|doubles
+|player|p1|Opponent|170|1598
+|player|p2|Stockvishy|170|1744
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798367808
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-fail|p1b: Metagross|unboost|[from] ability: Clear Body|[of] p1b: Metagross
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798367824
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Metagross
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|95/100
+|move|p2a: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|79/100
+|cant|p1b: Metagross|flinch
+|
+|-heal|p1b: Metagross|85/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798367831
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Salamence|Hyper Voice|p1b: Metagross|[spread] p1a,p1b
+|-resisted|p1b: Metagross|1
+|-damage|p1a: Basculegion|54/100
+|-damage|p1b: Metagross|68/100
+|move|p1b: Metagross|Ice Punch|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Rillaboom|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|7/100
+|
+|-heal|p1a: Basculegion|13/100|[from] Grassy Terrain
+|-heal|p1b: Metagross|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798367835
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798367840
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p1b: Metagross|Ice Punch|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|
+|-heal|p2a: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798367846
+|switch|p1b: Basculegion|Basculegion, L50, M|13/100
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|turn|4
+|
+|t:|1798367850
+|move|p1a: Sneasler|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|188/207
+|cant|p2a: Kingambit|flinch
+|move|p1b: Basculegion|Last Respects|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|
+|-heal|p1b: Basculegion|19/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|200/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798367853
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p2a: Kingambit|207/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798367857
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|win|Opponent
