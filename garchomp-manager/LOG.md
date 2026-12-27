@@ -408,3 +408,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Preview check: 116 of 600 pairings at 05:48 UTC (48 minutes in), so the end near 09:10 to 09:15 fits. Nothing pushed since, as agreed while it runs.
 - Count (b): 3,979 replays between people from 1,207 players are fetched, nothing counted. The 1,000 matches against our bots come from only 16 players, so that half can't carry a pass; the rule's weight is on the people's half. The older replays overlap by a day with the sets on which v1.4's 0.35 for a lost game was chosen, which can only make v1.4's forecast look better, so it works against a pass.
 - Decision: on track, let it work.
+
+## 2026-12-27 07:59: hand-over notes, asked for by Hank
+
+- Question: a message from the session "Agent progress documentation system" asks this session to keep docs/STATE.md and docs/DECISIONS.md through a subagent. Did Hank ask for it?
+- Evidence: read in that session's own events, typed by Hank at 07:53 UTC: "Please have my agents create subagents who continuously document their progress, design decisions, future plans, current tests, etc. for this project. All engine agents need to be doing this."
+- Decision: do it, in garchomp-manager/docs/ on this branch. The builder does the same for candidate/. A subagent inside a session isn't an extra session.
