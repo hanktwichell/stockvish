@@ -56,6 +56,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 
 ## Open questions and known faults
 - Heavy work beside the live bots makes the busiest one (Stockvishy, 10 games at once) answer late now and then. `nice` alone doesn't help between programs started separately, because the kernel shares the processor by session group: also write 19 to `/proc/self/autogroup` of the test's own session.
+- Dragonite v1.5, v1.9 and v1.12 can answer late on early turns ("engine timeout after 7000 ms", then a fallback move): the search's first pass doesn't look at the clock. Its session fixed it in `c3614310b`, a candidate for v1.13. Until then keep heavy work behind the bots; other engines aren't affected.
 - Results saves read every game (a minute of processor time). Since Dec 27 all bots share one save in ten minutes, at low priority; before that five loops did it separately.
 - Tests that measure clock time fail when run at the lowest priority beside the bots (Tyranitar's `a_long_game`, the App's `think`, `watch` and `play-engines`). Repeat them at normal priority, or ask the project to run them on its own machine.
 - Finding opponents, not computing, limits the number of games. Our accounts with close ratings take turns searching so that they don't meet; waits of ten minutes are normal.
