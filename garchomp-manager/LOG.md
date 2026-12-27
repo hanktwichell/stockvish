@@ -558,3 +558,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Weak spot, named by the builder: the network from 40,000 games judges worse than its own parent (loss 0.3831 against 0.3812), so part of the 1.5 points is damage from too few games. Whether 320,000 games beat the parent was never played.
 - Decision: 16,000 quick games against the parent a64 before round 1. Lower end above 50: start. Upper end below +0.5 points: round 1 doesn't start. In between: start, the kill point decides.
 - Without the owner's yes to the draft release, helper 1 starts alone at half speed after the thin test, rounds still 600,000 games. Games of a player more than two rounds back are not used.
+
+## 2026-12-27 14:18: training on 320,000 games beats its own parent; round 1 may start
+
+- together against a64, 16,000 quick games, seed 7501: 51.3% ± 0.6, read in the match file. Lower end above 50: by the rule set at 13:43, round 1 may start once the thin test has decided the kind of games.
+- So most of the 1.5 points against "alone" were real gain. Not answered: whether c64 gains from its own games, because a64 learned here from a stronger player.
+- Salamence's session traced the illegal answer to its own disguised Zoroark, not Encore; v1.4 has the fault too (told by the builder, not checked). Repairs and the position go into the builder's build and fault check.
