@@ -46,14 +46,18 @@ Same six teams, pairs, build (e635cc4bd) and network (n122) in both arms, both c
 Fewer than 600 games an arm. Both opponents together, weighted by precision (496 pairs, worked out after seeing both): **+4.2 [+0.4, +8.1]**.
 
 ## Full time against Salamence, 600 games an arm
-Same six teams, 2 s a move, 8 s preview, the arms taking turns every 50 pairs on one machine (`run_sal.sh`), engine source of 54f7c92e6. No score read before both arms were full.
+Same six teams, 2 s a move, 8 s preview, the arms taking turns every 50 pairs on one machine (`run_sal.sh`), engine source of 54f7c92e6. No score was used before both arms were full; v1.2's part scores were seen once, at 474 games, in the script's printout, and nothing was changed.
 
 | Opponent | without memory | with memory | with minus without, same 300 pairs |
 |---|---|---|---|
 | Salamence v1.1 (keeps no memory of us) | 50.0% [46.4, 53.6] | 59.3% [55.4, 63.2] | **+9.3 [+3.8, +14.8]** |
 | Salamence v1.2 (remembers us) | 41.2% [37.5, 44.9] | 49.5% [45.8, 53.2] | **+8.3 [+3.1, +13.6]** |
+| Salamence v1.3 (remembers us) | 37.2% [33.7, 40.7] | 45.7% [41.8, 49.6] | **+8.5 [+3.2, +13.8]** |
 
-By thirds of the match, v1.1: with 59.0 / 59.5 / 59.5, without 52.5 / 46.5 / 51.0. v1.2: with 51.0 / 49.0 / 48.5, without 43.5 / 37.5 / 42.5. All arms clean. v1.2 keeps its own memory in both arms, so ours brings us from behind to about level with it. v1.3, which remembers us too: running.
+By thirds of the match, v1.1: with 59.0 / 59.5 / 59.5, without 52.5 / 46.5 / 51.0. v1.2: with 51.0 / 49.0 / 48.5, without 43.5 / 37.5 / 42.5. All arms clean. v1.2 keeps its own memory in both arms, so ours brings us from behind to about level with it. v1.3: with 49.5 / 48.5 / 39.0, without 38.5 / 35.5 / 37.5; still behind it with memory.
+
+All three together, averaged over the same 300 pair numbers (looked at afterwards): +8.7 [+5.5, +11.9]. One thing to watch, also seen afterwards: against v1.3 the gain is +11.0 and +13.0 in the first two thirds and +1.5 [-8.1, +11.1] in the last. The drop is -10.5 ± 11.5, so not shown; a longer match would tell whether v1.3 catches up as it learns us.
+The three versions were played one after another, without memory of ours 50.0, 41.2 and 37.2%: on these six teams only, not a measure over the development teams.
 
 ## Not done
 The four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets. (Players never met: no harm seen, 51.2% [48.5, 53.8], `analysis/ladderbot/README.md`.)

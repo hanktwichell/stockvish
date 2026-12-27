@@ -58,6 +58,7 @@ three stays on v0.2. [PR 3 comment](https://github.com/hanktwichell/stockvish/pu
 ## 2026-12-27 · Measure memory against Salamence v1.1 to v1.3 (owner)
 **What:** closed sheets, full time, 300 pairs an arm each; no score read before both arms are full. Command in `STATE.md`.
 **Why:** the owner asked. "Through v1.3" is read by the session as Salamence's versions.
+**Outcome:** memory helps against all three (+9.3, +8.3, +8.5); it stays on for closed sheets.
 
 ## 2026-12-27 · v0.3 on the normal ladder (owner)
 **What:** `54f7c92e6` with opponent memory, Team S, 250 games from 07:40 UTC; best of three stays on v0.2. Runs in Dragonite v1.9's ladder program.
