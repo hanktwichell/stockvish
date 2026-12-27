@@ -529,3 +529,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Builder asks, before the repair's number is known, for a separate test if it misses: 8 parts of 6,000 steps, since steps are cheap on real machines. Allowed once, with a harder rule: 24 exchanges, one variant; judged on 60,000 new held-out games; must keep at least 75% of the gain (lower end above 50%), have clearly lower loss than one machine training alone on its eighth, and beat that one in 32,000 quick games with the lower end above 50. Any miss drops training apart for good. If it passes, the big run takes over those steps and exchanges.
 - The owner's yes to the six was for "the test". A pass of only the separate test needs a new yes; asked.
 - Seen in Salamence's log (11:45): one illegal answer in v1.5's final match at 954 of 1,200 games, 585 won. By its rule "without faults" that counts against v1.5 whatever the wins. Cause unknown. Builder told to cover the position in its own fault check.
+
+## 2026-12-27 12:16: do eight times the games help at all, and games packed small
+
+- Builder's two points, before the repair's number: (1) a game packs to 2.0 kB instead of 27, so games could be brought to one training machine; 2 million are 3 to 4 GB, or about 1.2 GB thinned. (2) Nobody has measured whether eight times the games give a stronger player.
+- (2) approved, right after the repair is read: training together on 320,000 games against one machine's 40,000, 32,000 quick games. Upper end below +0.5 points: no big training, new plan. Lower end above 50: go on. In between: go on only from +0.5 points; below that a cheaper plan first. It flatters the big run, because here the weaker a64 learns from the stronger c64's games.
+- (1) If the repair misses: the builder compares both roads (hours, GB, what is unproven) and the manager picks. The separate test stays allowed once but isn't compulsory. Gigabytes in the repository only with the owner's yes.
