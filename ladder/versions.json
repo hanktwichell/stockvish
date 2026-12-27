@@ -608,8 +608,16 @@
       "team": "Team S + Basculegion + Regidrago; Dragonite members",
       "style": "cautious",
       "start": "2026-12-26T02:04:53Z",
-      "end": null,
+      "end": "2026-12-27T04:57:05Z",
       "why": "Team S with Basculegion and Regidrago for Glimmora and Raichu won 7.8 ± 2.0 points more than Team S with Dragonite’s spreads over 4,512 simulated games each"
+     },
+     {
+      "arm": "ace2",
+      "team": "The Martyrs + Staraptor + Regidrago; Dragonite members",
+      "style": "cautious",
+      "start": "2026-12-27T04:57:05Z",
+      "end": null,
+      "why": "the owner chose it to follow the new Team S, on the same version, settings and memory, so the two teams can be compared"
      }
     ]
    }
@@ -1575,6 +1583,11 @@
    "date": "2026-12-26T20:29:42Z",
    "takes_effect": "now",
    "change": "StockvishMetagross, round 2: Team A Fake Out (forge), its own, for 250 games (v0.1 went 140-110 with it, Dragonite v1.8 182-68 and Salamence v1.1 128-122)."
+  },
+  {
+   "date": "2026-12-27T04:57:05Z",
+   "takes_effect": "now",
+   "change": "StockvishDragonite, round 2: The Martyrs + Staraptor + Regidrago; Dragonite members, cautious, for 250 games (the owner chose it to follow the new Team S, on the same version, settings and memory, so the two teams can be compared)."
   }
  ]
 }
