@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 18:40 UTC
+Updated: 2026-12-27 20:20 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -12,7 +12,7 @@ The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v
 
 | Account | Normal ladder | Bo3 |
 |---|---|---|
-| StockvishDragonite | Dragonite v1.9 (`1d1c9eba4`), cautious, The Martyrs + Staraptor + Regidrago: 72-71 of 250 | v1.9, greedy, Team A |
+| StockvishDragonite | Dragonite v1.12 (`c4dcef458`), cautious, Team S + Basculegion + Regidrago, 250 games; v1.13 next | v1.9, greedy, Team A |
 | StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27, Team A-Volcarona with Tyranitar's spreads, 250 games; v1.11 (`61d36946a`) stopped at about 80-65 with it | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
 | StockvishSalamence | v1.3 (`c281c1019`) 104-62 and v1.4 (`a2f16218e`) 59-39, shuffled in one round with Team S, 250 each. v1.2 finished 145-105 | v1.2 (`975289046`), Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`) |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Team S, memory of opponents on: 45-22 of 250 | v0.2 (`7c52c5f27`), Team S |
@@ -27,7 +27,7 @@ Exact settings of each: `scripts/ladder/setup/` (refreshed at every results save
 All on this session's machine. Raw games are only there; results are pushed at every save (about every 10 minutes).
 
 - **Ladder rounds**, 250 games each, one team and play style at a time (`ace.sh`). The order is in `scripts/ladder/setup/ace-queue.json`. They are cut off safely: counts come from the game files.
-  - Dragonite: The Martyrs, then **v1.12** with Team S + Basculegion + Regidrago, cautious, 250 games (owner's yes, Dec 27; frozen at `c4dcef458`, tested, on `main` and queued by `setup/switch/d112-setup.js`; `ace-next.js` makes the change between two rounds and gives the ladder back to v1.9 afterwards), then v1.9 with Team S and Dragonite spreads. Compare with Team S + Basculegion + Regidrago, 159-91, performance 2116 ± 79, its best round.
+  - Dragonite: v1.12 (`c4dcef458`) with Team S + Basculegion + Regidrago, cautious, 250 games since 18:47 UTC; then **v1.13** (`c3614310b`) with the same team, 250 games (owner's yes, Dec 27, 20:13 UTC; `setup/switch/d113-setup.js`, Salamence v1.4 chooses the moves through `setup/engines/salamence-v1.4-mover.sh`); then v1.9 goes on with Team S and Dragonite's spreads. `ace-next.js` makes the changes between rounds. v1.9 finished The Martyrs at 130-120, against 159-91 with the new Team S. At the end, split v1.12's round into games with and without the opening book, and against the f14 team (Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon).
   - Tyranitar v1.12: this team against v1.11's 80-65 and v1.10's 100-69 with it, then Team S against v1.9's 175-75.
   - Salamence: whichever of v1.3 and v1.4 did better goes on with Team A Fake Out; v1.4 if it is close.
   - Metagross v0.3: Team S against v0.2's 147-103.
@@ -51,13 +51,14 @@ All on this session's machine. Raw games are only there; results are pushed at e
 5. Garchomp may play on Stockvish Bot as a candidate before its long final test. Waiting for its manager.
 6. Start Stockvish 1.0 when its bot rank appears (`https://pokemonshowdown.com/users/stockvish10.json`, group 10).
 
-**Waits on the owner:** Dragonite v1.13 on the ladder (`c3614310b`, merged as `f8b28fc91`; its session is asking) and later versions; Metagross after v0.3, or v0.3 in Bo3; Salamence v1.3 or v1.4 in Bo3; memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
+**Waits on the owner:** Dragonite versions after v1.13; Metagross after v0.3, or v0.3 in Bo3; Salamence v1.3 or v1.4 in Bo3; memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
 **Held back:** nothing.
 
 ## Open questions and known faults
 - Heavy work beside the live bots makes the busiest one (Stockvishy, 10 games at once) answer late now and then. `nice` alone doesn't help between programs started separately, because the kernel shares the processor by session group: also write 19 to `/proc/self/autogroup` of the test's own session.
-- Dragonite v1.5, v1.9 and v1.12 can answer late on early turns ("engine timeout after 7000 ms", then a fallback move): the search's first pass doesn't look at the clock. Its session fixed it in v1.13 (`c3614310b`: on `main`, not playing). Until then keep heavy work behind the bots; other engines aren't affected.
+- Dragonite v1.5, v1.9 and v1.12 can answer late on early turns ("engine timeout after 7000 ms", then a fallback move): the search's first pass doesn't look at the clock. Its session fixed it in v1.13 (`c3614310b`: queued). Until then keep heavy work behind the bots; other engines aren't affected.
 - v1.13's harness test "mv=: another engine chooses the moves" (`engine/harness/test/engine_player.test.js`, the illegal-answer case) failed once on a crowded machine: the failed move wasn't counted. It then passed 11 of 11 alone and in a full run (78 passed, 0 failed, 3 skipped). Likely cause, from its session: the faulty answer fell on a turn with one legal option, where it is put right and counted as `corrected` instead. The test is fixed in `94fd591f2` (tests only, not merged yet).
+- A game's version is read from its settings by `ladder/record.js` and `combo-count.js`. Since Dec 27 Salamence and Metagross are recognised only by the program that ran (`path=`), because Dragonite v1.13 names Salamence's program as its `mv=`; before that its games would have counted as Salamence v1.4's and its round would never have ended.
 - Results saves read every game (a minute of processor time). Since Dec 27 all bots share one save in ten minutes, at low priority; before that five loops did it separately.
 - Tests that measure clock time fail when run at the lowest priority beside the bots (Tyranitar's `a_long_game`, the App's `think`, `watch` and `play-engines`). Repeat them at normal priority, or ask the project to run them on its own machine.
 - Finding opponents, not computing, limits the number of games. Our accounts with close ratings take turns searching so that they don't meet; waits of ten minutes are normal.
