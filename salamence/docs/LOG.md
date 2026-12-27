@@ -678,3 +678,5 @@ This is the second comparison with v1.4 for the ladder machine (the first: 51.1%
 Rule 1's test started at 22:55 UTC with 35 searches against v1.4's 50, no count from the ladder machine being in yet. If its count turns out below 35, the test is played again at that number.
 
 **The count from the ladder machine** (22:58 UTC; six recorded previews, two runs each, ladder games running beside it): the new preview 14 to 57 searches, mean 28; v1.4 33 to 57, mean 45. Both networks were used in all twelve. So rule 1's test was stopped after three minutes, before any result was seen, and started again with 28 against 45, same seed.
+
+**Rule 1: passed. The one-world wide preview against v1.4: 52.9% +- 1.5** (3,600 games, 28 searches against 45, seed 9303, 22:58-23:46 UTC). Rule 2 is playing. After it, added now, before its games: 15 searches against 35 (seed 9305), the ladder machine's slowest runs; the lower end has to stay above 48.5%, or v1.6 isn't put to the owner for that machine.
