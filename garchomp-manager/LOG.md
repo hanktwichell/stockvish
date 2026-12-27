@@ -429,3 +429,13 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Check: with a64 (lost by 1.4 ± 1.3) and an interval of ± 0.58, 13% of sound runs would be thrown away; with b64 it was 5%. Confirmed. With either control a blind tool passes 4.9% of the time instead of 2.5%.
 - Decision: accepted, no number seen yet. Added: neither control clearly above zero in either half; if "a third fewer steps" isn't clear itself, slower switches are corrected with the dear end of its interval and faster ones get no credit; the rate comes from the half it is applied to; both controls are always reported.
 - Hank asked how good Garchomp will be. Answer: about Salamence's level, 50 to 52% against v1.4, no candidate yet, the brief's bars very unlikely on this machine.
+
+## 2026-12-27 08:05: Hank sets a date and allows a swarm
+
+- Hank, in this session, 08:03 to 08:05 UTC: "keep cooking. even if it can't meet our benchmarks, i want this bot to come out and be better than salamence. even if it requires iteration. let's cook"; "swarm it if necessary"; "only change the aim if you think it will result in a better bot. i want the best by the second week of january. i don't care if it needs a first version now or in two weeks"
+- Decision on the aim: unchanged. A lower aim would only bring an early release, which Hank doesn't need. The six bars stay, and the final test still needs Hank's yes before a final candidate exists. Being better than the newest Salamence is the least the bot must show.
+- Date: Jan 8 to 14. Plan: final candidate frozen about Jan 8, final tests Jan 8 to 11, the rest reserve.
+- Helper sessions are now allowed where needed; at most eight for now, none before the builder's page is checked. Not covered: money, rented hardware, more ladder play, pull requests, merging to main, the name.
+- Internal versions may be built and compared from now on. Two failed levers in a row no longer stop the work; they're still logged as failed.
+- Why the odds may change: the ceiling report assumed four cores. Eight helpers are up to about 30 million quick-search games a day (estimate from 45 games a second in Salamence's log), and searched self-play gained three times running (+2.4, +1.4, +1.8, each ± 1.2 to 1.3, 48 steps). Whether that carries to full time isn't known.
+- Asked of the builder: one page with the plan, first kill point, calendar and new odds. A first version of the message failed to send; the second replaces it.

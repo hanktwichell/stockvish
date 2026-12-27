@@ -1,16 +1,16 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 08:02 UTC
+Updated: 2026-12-27 08:05 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
-This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. No Garchomp candidate exists, and the manager's and builder's judgement is that this kind of engine on one machine won't clearly beat the newest engines. Ideas are still being tested because the owner asked to keep going. Next step: when the builder's preview check ends, recompute it, apply its rule, log it, tell the owner.
+This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. No Garchomp candidate exists, and the manager's and builder's judgement is that this kind of engine on one machine won't clearly beat the newest engines. Ideas are still being tested because the owner asked to keep going. On Dec 27 the owner set a date (the best bot by Jan 8 to 14, 2027) and allowed a swarm of helper sessions. Next step: check the builder's one-page swarm plan; no helper starts before that. Then the preview check's result.
 
 ## The job
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
-- Recompute the builder's numbers from raw result files. Keep or drop with the builder by the rule written beforehand. "Not shown" is a result. After two failed levers (ideas for more strength) in a row: stop and bring the real ceiling to the owner.
+- Recompute the builder's numbers from raw result files. Keep or drop with the builder by the rule written beforehand. "Not shown" is a result. Two failed levers (ideas for more strength) in a row no longer stop the work (owner, Dec 27); log them as failed.
 - Don't interrupt a running test. Reports to the owner: short, plain words, bad news first, measured numbers with intervals.
-- Only the owner can approve: public Showdown or any ladder, spending, renting hardware, extra sessions, pull requests, merging to main, the engine's name, changes to the brief's goals or its final test. Never tell the builder the owner approved something the owner did not write. What the owner has written is in [DECISIONS.md](DECISIONS.md).
+- Helper sessions for this work are allowed where needed (owner, Dec 27); at most eight for now. Only the owner can approve: public Showdown or any ladder, spending, renting hardware, pull requests, merging to main, the engine's name, changes to the brief's goals or its final test. Never tell the builder the owner approved something the owner did not write. What the owner has written is in [DECISIONS.md](DECISIONS.md).
 - Limits: no edits to engine code or other folders; push only to `claude/garchomp-manager`; heavy matches run on the builder's machine; no names, chat or raw replays in the repository.
 
 ## Bars the engine must meet (all with the same settings)
@@ -44,12 +44,15 @@ All on the builder's machine. This machine runs only a sleep timer (about 2 hour
   4. The free training run that learns from results alone: **only with the manager's OK**.
 
 ## Next steps
+Calendar: final candidate frozen about Jan 8, final tests Jan 8 to 11, reserve to Jan 14.
+
+0. The builder's page on self-play at swarm scale: check the data transport, the first kill point at one second a move, the calendar and the odds. Approve or send back.
 1. Preview result: recompute, apply the rule, add to [LOG.md](../LOG.md), tell the owner. The same for each queued test.
 2. Approve or refuse the switches' run if its trial misbehaves.
 3. Follow Salamence v1.5's tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.
 
 ## Waiting on the owner (unanswered; don't nag)
-- (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No candidate is built before that.
+- (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No final candidate before that; internal versions may be built and compared.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.
 - Withdrawn on Dec 27, 08:01: whether Garchomp's machine should run test matches for Salamence. The match it was for has been played by Salamence itself. The four roads and their costs: builder's log, "Half page for the owner: which road next". None has been started.
