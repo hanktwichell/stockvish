@@ -72,8 +72,8 @@ difference from v1.10's results may come partly from the newer harness.
 
 ## Metagross v0.2 against Dragonite v1.9, Salamence v1.4 and Tyranitar v1.10
 
-Running since December 26, 2026: Metagross v0.2 (`7c52c5f2`) against the newest version of each other engine, played exactly like the rounds below:
-2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each. Tyranitar v1.11 (`61d36946`) came out while they played, so Metagross also plays it since December 27
+Played December 26 and 27, 2026: Metagross v0.2 (`7c52c5f2`) against the newest version of each other engine, played exactly like the rounds below:
+2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each. Tyranitar v1.11 (`61d36946`) came out while they played, so Metagross also played it on December 27
 (`metagross7` with open sheets, `metagross8` with closed ones).
 
 Metagross is a fourth engine written from scratch. It is a candidate: it never took its final test, and its development stopped on December 26. It keeps no memory of its opponents, while the
@@ -86,7 +86,9 @@ teams, here the one all engines get, without our 15 teams. Its own tests were ag
 - **Tyranitar v1.10 beat Metagross v0.2 1,282-968 (57.0% ± 2.2) with closed sheets**, the other way round from open sheets. See `results/metagross6/RESULTS.md`.
 - **Dragonite v1.9 beat Metagross v0.2 1,329-921 (59.1% ± 2.6) with closed sheets**, the other way round from open sheets. See `results/metagross4/RESULTS.md`.
 
-With closed sheets Metagross v0.2 did 11 to 15 points worse against each of the three than with open ones. Why wasn't tested: hidden sets, its opponents' longer memories and other settings all change at once.
+With closed sheets Metagross v0.2 did 11 to 15 points worse against each opponent than with open ones. Why wasn't tested: hidden sets, its opponents' longer memories and other settings all change at once.
+- **Tyranitar v1.11 and Metagross v0.2 are about level with open sheets: 1,038-987** (51.3% ± 2.0 for Tyranitar), 347-328 in sets. Tyranitar did 5.5 points better (± 2.5) than v1.10. See `results/metagross7/RESULTS.md`.
+- **Tyranitar v1.11 beat Metagross v0.2 1,414-836 (62.8% ± 2.1) with closed sheets.** It did 5.9 points better (± 2.6) than v1.10. See `results/metagross8/RESULTS.md`.
 
 ## Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10
 
