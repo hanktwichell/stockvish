@@ -787,14 +787,14 @@ Three agents looked for faults (program, arithmetic, design), three others tried
 | `b64` | 13.8, **-13%** [-17, -9] | -16% | -11% | -11% | -12% |
 | `a128` | 13.1, **-22%** [-27, -17] | -21% | -21% | -24% | -16% |
 | r8, n122, `J0` averaged | 13.4, -18% [-22, -15] | -21% | -14% | -17% | |
-| r8's search, 100 steps | 10.7, **-48%** [-53, -42] | -46% | -45% | -52% | -20% |
+| r8's search, 100 steps | 10.7, **-48%** [-53, -42] | -46% | -45% | -52% | none written |
 | r8's search, one second | 10.1, **-53%** [-59, -48] | -56% | -47% | -54% | -33% |
 
 **The networks.** By the rule: *not decided*. `b64` stays well within 20%; `a128` is at 22%, between the two limits (20% known ways don't reach it, 25% judging is open again). It is the best single judge we have measured, 10% [5, 15] better than `b64`, and no worse than three networks averaged (-5% [-10, +1] in its favour). Width did more than twice the games did. An average of `a128` with n122 and `J0` comes to -25% [-30, -21], but the rule asked about single networks, so that settles nothing.
 
 **Teams.** On the 483 positions where both teams are far from everything the networks learned from (at most four species shared): `a64` -4% [-13, +5], `b64` -7% [-18, +6], `a128` -19% [-32, -6]. On the 1,043 where neither is: -8%, -15%, -19%. The gain of `b64` may be smaller on strange teams, but the intervals overlap widely. `a128`'s holds.
 
-**The search repairs half of the judge's error, more than I expected** (a third), and less than the two thirds at which I would have said that the judge hardly matters. 100 steps already repair nearly all of that; thirteen times as many add another 10% [3, 18]. What is left at one second is 10 points. Caution: the truth is itself played by 100-step searches, which may flatter searches. The 400-step games, running now, show how much.
+**The search repairs half of the judge's error, more than I expected** (a third, and less on openings; there it was most), and less than the two thirds at which I would have said that the judge hardly matters. 100 steps already repair nearly all of that; thirteen times as many add another 10% [3, 18]. What is left at one second is 10 points. Caution: the truth is itself played by 100-step searches, which may flatter searches. The 400-step games, running now, show how much.
 
 ### What is left of a better judge after a one-second search? (written 01:37 UTC, before it runs; put in after C)
 Networks are measured standing still, but the bot plays them inside a search, which repairs half of the error by itself. If it repairs the same half that a better network repairs, better judging is worth little at our thinking time, whoever teaches it.
