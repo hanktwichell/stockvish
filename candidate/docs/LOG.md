@@ -1045,3 +1045,32 @@ The container was restarted at 04:20 UTC, on a slightly faster processor (2.3 in
 
 - That is nearly twice my rough numbers of the busy machine, and it assumes nothing is lost in between: four learners would have to average their lessons, which isn't built or measured. One learner on four threads is no way: that run was broken off, and its only reading, disturbed by other programs, was slower than one thread.
 - So the run of the rule would take 2.5 to 3 hours and its matches about an hour, not 3.5 to 4.5 plus one.
+
+### Check 1, sets of three: it passes, and the dumb rule goes on (finished about 04:41, read Dec 27, 04:44 UTC)
+10,800 recorded previews, 2,700 sets of three, all 225 pairings. Points a preview after a game they won, against v1.4's own way of expecting them; the bar was 2.5 with the lower end above 1, with both judges.
+
+| | Salamence's judge | Metagross's judge |
+|---|---|---|
+| **the rule** (same leads after a win, chances from the other matches) | **+3.48 ± 0.69** | **+3.20 ± 0.75** |
+| the dumb rule (after a win exactly the same plan; after a loss never the same leads) | +3.36 ± 0.73 | +3.12 ± 0.82 |
+| the rule against the dumb rule | +0.12 ± 0.10 | +0.08 ± 0.17 |
+| told their real plan: the ceiling | +5.40 ± 1.06 | +5.28 ± 1.11 |
+| control: the same after a game they lost (should lose) | +0.45 ± 0.50 | +0.37 ± 0.64 |
+| **points a game over the whole set**, the rule | **+1.16 ± 0.24** | **+1.07 ± 0.23** |
+| the same, the dumb rule | +1.08 ± 0.27 | +0.98 ± 0.24 |
+
+- **Passes with both judges**, in each of the four matches (+2.8 to +3.8). I expected +1 a preview and 0.3 a game: wrong by a factor of three.
+- **The dumb rule goes on.** The fitted one is ahead clear of zero with one judge only. "If it does as well, use that." After a win it gave their real plan 0.79; v1.4's memory gives it 0.30.
+- **Two thirds of the ceiling** after a win. After a loss there would be more to gain (+8 to +9 if told), but the dumb rule gains nothing there (-0.13 ± 0.16, -0.18 ± 0.20).
+
+**What makes me careful**
+1. **The control should have lost and didn't.** By the rule the tool stands (the lower ends are under zero), but only just: from the sets alone the first would be clear of zero. Expecting the wrong leads firmly does no worse than v1.4's own forecast after a loss. So part of the gain may come from v1.4's forecast being poor, or from trusting any single guess more, and not from knowing who won. Up to about 0.4 of the 3.4.
+2. **It is a habit of our own older engines.** Nothing here says that people do it.
+3. The habit was found on data that include these matches. A pass is only a lead.
+4. The points are win chances by search, not games won.
+
+**Where it could count:** best of three (bar 5 and the owner's "best of one and best of three"), and returning opponents (bar 3). Not bar 1, whose pairs change teams. One point a game can't be shown by a match (about 17,500 games), only by more previews.
+
+**Next, proposed to the manager, nothing started:** (a) the same check with the dumb rule alone on new sets of three by engines that aren't in the final test and that nobody has looked at; (b) whether people do it, from the public best-of-three replays with open sheets that our engines already learned from.
+
+Raw: `results/phase1/sets/sets.txt.gz`, `sets.out`; `python3 sets.py sets.txt`.
