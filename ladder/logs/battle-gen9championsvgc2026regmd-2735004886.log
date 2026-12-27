@@ -1,0 +1,197 @@
+|t:|1798358622
+|gametype|doubles
+|player|p1|Opponent|266|1522
+|player|p2|Stockvishy|170|1638
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regieleki, L50|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Scrafty, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798358631
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Regice|Regice, L50|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|1
+|
+|t:|1798358633
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Arcanine|Flare Blitz|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|29/100
+|move|p1b: Regice|Blizzard|p2a: Annihilape|[spread] p2b
+|-activate|p2a: Annihilape|move: Protect
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|159/202
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798358635
+|move|p1a: Froslass|Blizzard|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Annihilape|126/187
+|-damage|p2b: Arcanine|121/202
+|move|p2b: Arcanine|Head Smash|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Regice|Blizzard|p2b: Arcanine|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Annihilape|63/187
+|-damage|p2b: Arcanine|77/202
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|109/187|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798358636
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798358638
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Basculegion|Flip Turn|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1b: Regice|Blizzard|p2b: Arcanine|[spread] 
+|-activate|p2a: Annihilape|move: Protect
+|-activate|p2b: Arcanine|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798358640
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Basculegion|Flip Turn|p2b: Kingambit
+|-damage|p2b: Kingambit|153/207
+|
+|t:|1798358641
+|switch|p1a: Heatran|Heatran, L50, F|100/100|[from] Flip Turn
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Regice|Blizzard|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Annihilape|49/187
+|-damage|p2b: Kingambit|115/207
+|-status|p2a: Annihilape|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798358644
+|cant|p2a: Annihilape|frz
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Regice|Blizzard|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798358647
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|77/202
+|turn|6
+|
+|t:|1798358649
+|move|p2b: Kingambit|Sucker Punch|p1a: Heatran
+|-crit|p1a: Heatran
+|-damage|p1a: Heatran|29/100
+|-damage|p2b: Kingambit|95/207|[from] item: Life Orb
+|move|p2a: Arcanine|Flare Blitz|p1b: Regice
+|-supereffective|p1b: Regice|1
+|-damage|p1b: Regice|0 fnt
+|faint|p1b: Regice
+|move|p1a: Heatran|Heat Wave|p2a: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|2
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Arcanine|55/202
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798358650
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1798358653
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Heatran|Heat Wave|p2a: Arcanine|[spread] p2b
+|-activate|p2a: Arcanine|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|4/204
+|
+|-heal|p2a: Arcanine|67/202|[from] Grassy Terrain
+|-heal|p1a: Heatran|35/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|16/204|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798358655
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Arcanine|Head Smash|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2a: Arcanine|79/202|[from] Grassy Terrain
+|-heal|p1a: Heatran|41/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|28/204|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798358657
+|move|p2a: Arcanine|Head Smash|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|win|Stockvishy
