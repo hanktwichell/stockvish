@@ -1,0 +1,52 @@
+
+PEOPLE AGAINST PEOPLE: 4512 previews, 1620 sets, 1165 players
+correction for sharpness, share for "the same after a win", by fold: 0.70/0.34, 0.70/0.28, 0.70/0.28, 0.70/0.28, 0.70/0.26
+AFTER A WIN:
+  same leads (2256 previews, 868 players): 47.0% [43.3, 50.9], v1.4 expects 46.5%, difference 0.5% [-3.3, 4.0]; every player the same: 43.1% [40.4, 45.9], v1.4 45.8%, difference -2.7% [-5.7, 0.2]
+  same full plan (1475 previews, 660 players): 38.3% [32.3, 43.9], v1.4 expects 25.2%, difference 13.1% [7.0, 18.8]; every player the same: 37.0% [33.5, 40.5], v1.4 24.5%, difference 12.6% [9.2, 15.9]
+  full plan with unknown backs all changed / all kept: 25.0% [21.3, 28.9] / 41.8% [36.7, 46.5]
+  full plan against the corrected forecast (14.1%): 24.2% [18.1, 29.7]; every player the same 23.3% [19.9, 26.6]
+  log chance of the real plan: v1.4 -3.414; the correction +0.03 [-0.03, +0.08]; and knowing "the same after a win" +0.19 [+0.09, +0.28]
+  E, points a preview: +0.99 [+0.54, +1.45]; every player the same +0.96 [+0.69, +1.23]
+  G, judge 1: +0.60 [+0.22, +1.00]; every player the same +0.52 [+0.29, +0.76]
+  G, judge 2: +0.43 [+0.03, +0.81]; every player the same +0.34 [+0.12, +0.56]
+AFTER A LOSS:
+  same leads (2256 previews, 967 players): 24.0% [21.0, 27.0], v1.4 expects 29.8%, difference -5.8% [-8.8, -2.4]; every player the same: 21.9% [19.5, 24.4], v1.4 28.8%, difference -6.9% [-9.3, -4.4]
+  same full plan (1869 previews, 835 players): 15.5% [11.9, 19.6], v1.4 expects 12.1%, difference 3.4% [-0.0, 7.8]; every player the same: 12.5% [10.5, 14.4], v1.4 11.7%, difference 0.8% [-1.3, 3.0]
+  full plan with unknown backs all changed / all kept: 12.8% [10.0, 16.5] / 15.7% [12.8, 19.4]
+  full plan against the corrected forecast (7.6%): 7.8% [4.4, 12.0]; every player the same 5.1% [3.1, 7.1]
+  log chance of the real plan: v1.4 -4.239; the correction +0.20 [+0.17, +0.25]
+GAME 3, won game 1, lost game 2 (420 previews): plan of game 1 23.6% [18.4, 28.8], v1.4 expects 23.6%; plan of game 2 16.2% [11.7, 21.7], v1.4 expects 15.8%
+  of those who had changed after game 1 (272): plan of game 1 17.3% [12.9, 22.6], v1.4 expects 19.7%
+  of those who played the same plan in games 1 and 2 (148): plan of game 1 35.1% [25.2, 44.2], v1.4 expects 30.6%
+GAME 3, lost game 1, won game 2 (433 previews): plan of game 1 15.2% [10.7, 20.4], v1.4 expects 11.1%; plan of game 2 40.0% [32.8, 47.6], v1.4 expects 22.8%
+  of those who had changed after game 1 (358): plan of game 1 5.9% [3.4, 8.5], v1.4 expects 6.9%
+  of those who played the same plan in games 1 and 2 (75): plan of game 1 60.0% [47.7, 71.0], v1.4 expects 30.9%
+PLAYERS differ beyond chance after a win, kept or not: spread 23 points [18, 27] (196 players with two sets or more)
+PLAYERS differ beyond chance after a win, kept less v1.4's chance: spread 22 points [16, 26] (196 players with two sets or more)
+
+PEOPLE AGAINST OUR BOTS: 635 previews, 451 sets, 12 players
+correction for sharpness, share for "the same after a win", by fold: 1.15/0.38, 1.10/0.32, 1.15/0.36, 1.15/0.34, 1.10/0.34
+AFTER A WIN:
+  same leads (312 previews, 11 players): 71.8% [62.8, 84.1], v1.4 expects 50.6%, difference 21.1% [14.2, 31.6]; every player the same: 76.6% [65.9, 87.2], v1.4 50.1%, difference 26.6% [15.1, 37.7]
+  same full plan (242 previews, 11 players): 57.0% [45.8, 73.2], v1.4 expects 31.2%, difference 25.8% [18.2, 38.0]; every player the same: 63.9% [45.9, 80.3], v1.4 31.5%, difference 32.4% [16.6, 45.8]
+  full plan with unknown backs all changed / all kept: 44.2% [35.7, 58.2] / 59.9% [47.4, 76.2]
+  full plan against the corrected forecast (36.7%): 20.3% [13.0, 33.1]; every player the same 26.4% [11.0, 40.8]
+  log chance of the real plan: v1.4 -2.251; the correction +0.02 [-0.03, +0.08]; and knowing "the same after a win" +0.17 [+0.06, +0.28]
+  E, points a preview: +1.96 [+1.38, +3.02]; every player the same +2.46 [+1.31, +3.57]
+  G, judge 1: +1.88 [+1.03, +2.95]; every player the same +2.35 [+1.19, +3.42]
+  G, judge 2: +1.66 [+0.86, +2.64]; every player the same +2.12 [+0.91, +3.15]
+AFTER A LOSS:
+  same leads (323 previews, 12 players): 54.2% [43.1, 72.8], v1.4 expects 34.0%, difference 20.2% [10.3, 37.2]; every player the same: 67.2% [51.8, 81.6], v1.4 30.4%, difference 36.7% [22.2, 51.7]
+  same full plan (299 previews, 12 players): 44.5% [31.6, 67.0], v1.4 expects 17.2%, difference 27.3% [15.5, 47.9]; every player the same: 58.4% [43.2, 73.9], v1.4 15.6%, difference 42.8% [27.5, 58.8]
+  full plan with unknown backs all changed / all kept: 41.2% [28.5, 63.8] / 43.7% [32.1, 66.5]
+  full plan against the corrected forecast (19.8%): 24.7% [13.7, 44.1]; every player the same 40.3% [24.5, 56.5]
+  log chance of the real plan: v1.4 -2.877; the correction -0.01 [-0.06, +0.06]
+GAME 3, won game 1, lost game 2 (77 previews): plan of game 1 51.9% [35.6, 73.5], v1.4 expects 30.1%; plan of game 2 46.8% [30.0, 69.6], v1.4 expects 23.8%
+  of those who had changed after game 1 (40): plan of game 1 37.5% [19.2, 60.0], v1.4 expects 23.9%
+  of those who played the same plan in games 1 and 2 (37): plan of game 1 67.6% [47.6, 87.0], v1.4 expects 36.7%
+GAME 3, lost game 1, won game 2 (73 previews): plan of game 1 49.3% [35.2, 69.6], v1.4 expects 21.7%; plan of game 2 58.9% [46.6, 75.9], v1.4 expects 28.3%
+  of those who had changed after game 1 (36): plan of game 1 25.0% [12.1, 40.0], v1.4 expects 10.6%
+  of those who played the same plan in games 1 and 2 (37): plan of game 1 73.0% [57.1, 88.2], v1.4 expects 32.5%
+PLAYERS differ beyond chance after a win, kept or not: spread 16 points [8, 24] (9 players with two sets or more)
+PLAYERS differ beyond chance after a win, kept less v1.4's chance: spread 13 points [3, 22] (9 players with two sets or more)

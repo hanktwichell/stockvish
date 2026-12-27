@@ -1649,3 +1649,22 @@ All 216 runs finished; one look; raw files and `step2.out` in `results/phase1/ha
 - **What it means for bar 3:** the engine without a reader wins 95.0% against these players, so at most 5.0 points of room, and the final test needs a true gain of 5 to 6 to see one. The habit half of bar 3 can't be passed as written, by any bot. Put into FINAL_TEST.md as the owner's choice, with habits laid over a strong player instead. Changing the test to something that can be passed is not a reason to revive the reader; that would need its own cheap check against such players.
 - It counts as a failed cheap check of the lever "read the opponent" (the third failure in a row with levers 1 and 2; the work goes on by the owner's word of 08:05).
 - **Belief now:** bar 3 from 15% to 5% as written. Reading people is worth under a point against strangers; memory of returning opponents (Metagross v0.3 reports +7.1 ± 5.3 against one engine, +1.1 ± 5.5 against another) is the part of bar 3 with something in it.
+
+
+## Count (b): FAILS by its rule, narrowly; people do repeat what won, more than v1.4 expects. Finished 09:37, read 09:38 UTC
+One count, once. Totals in `results/phase1/people/people.out`; commands: `people_prep.py`, `people`, `people.py` as in STATE.md. People against people: 1,620 sets of Dec 23 15:16 to Dec 27 04:59 UTC, 1,165 players, 1,475 previews after a win with the whole plan known.
+
+| Condition, after a win | Asked | Found | |
+|---|---|---|---|
+| E, points a preview | at least +1.0 | **+0.99 [+0.54, +1.45]**; every player the same +0.96 [+0.69, +1.23] | missed by a hair |
+| G, first judge | at least +1.0 | +0.60 [+0.22, +1.00] | missed |
+| G, second judge | at least +1.0 | +0.43 [+0.03, +0.81] | **upper end under +1.0: this is what makes it a fail, not "not shown"** |
+| whole plan kept | lower end over 32% | 38.3% [32.3, 43.9] | met |
+| above v1.4's corrected forecast (14%) | lower end over 0 | +24.2 points [18.1, 29.7] | met |
+
+- **Expected:** kept 37 to 42% (right); v1.4 expecting 32 to 38% (**wrong: it expects 25%**); so E is about double what I thought. Odds given 15%.
+- **By the rule: no new sets, nothing is built.** A point after a win is about 0.3 a game, in best of three only.
+- **What is true all the same:** v1.4's memory underrates people who stick to a winning plan (38% real, 25% expected), not their leads (47.0% real, 46.5% expected); knowing "the same after a win" makes its forecast better on players it hadn't seen (+0.19 [+0.09, +0.28] in log chance). After a loss it is about right (15.5% real, 12.1% expected, +3.4 [−0.0, +7.8]). In game 3, somebody who won game 2 repeats that plan 40% [33, 48] of the time, v1.4 says 23%.
+- The people who play our bots repeat more still (57% [46, 73] after a win, E +1.96), but that is 11 players, and G there passes; it changes no verdict, as the rule only asks for the same signs.
+- Players differ by 23 points [18, 27] beyond chance in this: a lead for returning opponents, not for strangers.
+- **Belief now:** worth one line in the memory's formula in best of three (a share for "exactly the same after a win", about 0.28), not a lever. It can't be shown in games: 0.3 points need far more games than we can play. I'd put it before the manager as an unproven small change for bars 3 and 5, or leave it.
