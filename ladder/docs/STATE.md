@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 21:00 UTC
+Updated: 2026-12-27 21:35 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -12,7 +12,7 @@ The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v
 
 | Account | Normal ladder | Bo3 |
 |---|---|---|
-| StockvishDragonite | Dragonite v1.12 (`c4dcef458`), cautious, Team S + Basculegion + Regidrago, 250 games; v1.13 next | v1.9, greedy, Team A |
+| StockvishDragonite | Dragonite v1.12 (`c4dcef458`), cautious, Team S + Basculegion + Regidrago, 250 games; v1.13 next | v1.9, greedy, new Team S since 21:29 UTC Dec 27 (owner's yes; `setup/switch/d19s-bo3-*`). Before: Team A, 253-171 matches |
 | StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27, Team A-Volcarona with Tyranitar's spreads, 250 games; v1.11 (`61d36946a`) stopped at about 80-65 with it | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
 | StockvishSalamence | v1.3 (`c281c1019`) 104-62 and v1.4 (`a2f16218e`) 59-39, shuffled in one round with Team S, 250 each. v1.2 finished 145-105 | v1.2 (`975289046`), Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`) |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Team S, memory of opponents on: 45-22 of 250 | v0.2 (`7c52c5f27`), Team S |
