@@ -439,3 +439,14 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Internal versions may be built and compared from now on. Two failed levers in a row no longer stop the work; they're still logged as failed.
 - Why the odds may change: the ceiling report assumed four cores. Eight helpers are up to about 30 million quick-search games a day (estimate from 45 games a second in Salamence's log), and searched self-play gained three times running (+2.4, +1.4, +1.8, each ± 1.2 to 1.3, 48 steps). Whether that carries to full time isn't known.
 - Asked of the builder: one page with the plan, first kill point, calendar and new odds. A first version of the message failed to send; the second replaces it.
+
+## 2026-12-27 08:42: the swarm plan checked (builder's commit 19b6e5489, candidate/docs/SWARM.md)
+
+- Plan: helpers train where they play and average their weights every 500 steps (6 million games weigh 160 GB and can't travel). Two helpers test that first, about 4 hours. Networks 64 and 128 wide. First kill point about Dec 29. Builder's odds: 50% shown better than Salamence v1.5 by Jan 8, 20% for bar 1 against v1.5, all six bars far under 1%.
+- Approved: the two-helper test; switches confirmed on our own network; at most two strength tests (the second at 99%).
+- Changed: (1) loss margin 0.001 was as large as a whole round's gain (b64 beat a64 by 0.0011 to 0.0019), so training apart must keep 75% of the gain, lower end above 50%; (2) 16,000 quick games, not 4,000; (3) as many weight exchanges in the test as in the real run; (4) disk, speed and usage measured.
+- Asked: three generations of 2 million games instead of 6 million by one network, because every gain on record came from a new player. Kill point: 8,000 games pick, 16,000 on new seeds decide. A true +1.3 then passes about 97% of the time, against 66% if two 8,000-game matches must both be clear.
+- Hole: Salamence expects our networks back. Then it rises with us. The newest Salamence stays the opponent; the builder asks it to wait until after our strength test (Jan 7 at the latest).
+- Usage: seven reading agents hit the account's 5-hour limit; the builder stood still from about 08:10 to 08:40. At most one or two at a time from now on.
+- Six more helpers only after the two-helper result has been checked. The updated final test is due from the builder by Dec 30 and goes to Hank.
+- Salamence v1.5 beat v1.4 in the simulator, 53.4% ± 1.5 (3,600 games, its log); its Showdown match started at 08:05.

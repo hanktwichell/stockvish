@@ -1,10 +1,10 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 08:05 UTC
+Updated: 2026-12-27 08:42 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
-This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. No Garchomp candidate exists, and the manager's and builder's judgement is that this kind of engine on one machine won't clearly beat the newest engines. Ideas are still being tested because the owner asked to keep going. On Dec 27 the owner set a date (the best bot by Jan 8 to 14, 2027) and allowed a swarm of helper sessions. Next step: check the builder's one-page swarm plan; no helper starts before that. Then the preview check's result.
+This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. No Garchomp candidate exists, and the manager's and builder's judgement is that this kind of engine on one machine won't clearly beat the newest engines. Ideas are still being tested because the owner asked to keep going. On Dec 27 the owner set a date (the best bot by Jan 8 to 14, 2027) and allowed a swarm of helper sessions. Next step: the preview check's result, then the result of the two-helper test.
 
 ## The job
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
@@ -46,7 +46,7 @@ All on the builder's machine. This machine runs only a sleep timer (about 2 hour
 ## Next steps
 Calendar: final candidate frozen about Jan 8, final tests Jan 8 to 11, reserve to Jan 14.
 
-0. The builder's page on self-play at swarm scale: check the data transport, the first kill point at one second a move, the calendar and the odds. Approve or send back.
+0. Swarm plan (`candidate/docs/SWARM.md`, checked with changes, see LOG.md): the builder starts two helper sessions for a 4-hour test of training apart. Check its result; only then six more. First kill point about Dec 29, strength test Jan 5 to 7. The final test, brought up to date by Dec 30, goes to the owner, who must say yes by Jan 7.
 1. Preview result: recompute, apply the rule, add to [LOG.md](../LOG.md), tell the owner. The same for each queued test.
 2. Approve or refuse the switches' run if its trial misbehaves.
 3. Follow Salamence v1.5's tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.
