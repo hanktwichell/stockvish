@@ -489,3 +489,16 @@ A correction to the first half: on these games, which neither had seen, `a128` i
 preview's 8 seconds are plenty for the slower one. Into v1.5, with a wider network trained on all games.
 
 One more round before v1.5 is frozen: 300,000 games by `b64` (from 23:53 UTC), then both sizes on the last 600,000.
+
+**The networks against how strong games end** (measured by Garchomp's session; 3,000 positions from the 100 development teams, eight games each at 100 steps, everything seen, dice taken out). Squared error against r8's, paired,
+95%; r8's typical error is 14.8 points [14.0, 15.6]:
+
+| Network | All | Turn 1 | Turns 2-4 | Turn 5+ | Both teams on our list of 41 (483) | Neither (1,043) |
+|---|---|---|---|---|---|---|
+| `a64` | -9% [-12, -6] | -10% | -7% | -9% | -4% [-13, +5] | -8% |
+| `b64` | -13% [-17, -9] | -16% | -11% | -11% | -7% [-18, +6] | -15% |
+| `a128` | **-22%** [-27, -17] | -21% | -21% | -24% | -19% [-32, -6] | -19% |
+
+Width did more than the second 300,000 games (`b64` against `a64`: -4% [-7, -2]). r8's own search repairs more than any network: -48% at 100 steps. The truth is itself played at 100 steps; 400-step games on 900 positions are
+running there to check it. Their other measurement: more time is worth much less above a second a move than below, so `a128`'s loss to `a64` at 500 ms (48.0% ± 2.2) may not hold at the 2 seconds really played. To do before
+v1.5's battle network is chosen: narrow against wide at a longer time.
