@@ -1888,3 +1888,12 @@ Illusion. Our own Zoroark-Hisui, disguised as our Regidrago, stood beside the re
 `swarm/duel.sh W MYBRANCH together a64 8000 7501`, 16,000 quick games, raw `results/phase1/swarm/match.7501.txt`. 51.3 [50.7, 51.9]; asked: lower end above 50. **Verdict: round 1 starts as planned** once the thin test has said which games it uses.
 Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth about 1.3 quick points to `a64`, and `alone` was about as strong as `a64` itself (51.5 against it), not much weaker: 40,000 games gave nothing.
 **Still open:** whether `c64` gains from its own games. Salamence's steps with 300,000 games by the learner itself gave +2.4, +1.4 and +1.8 quick; at one second and on top of `c64` nobody knows. Kill point 50%, unchanged.
+
+
+## Thin games: MISSED outright, share kept −4% [−29, 15]; read 14:48 UTC
+`swarm/thin.sh W MYBRANCH` on helper 1, 13:38 to 14:48. Raw: `results/phase1/swarm/share.thin.txt` (its word "apart" means the thin network), `train.thin.log`, `thin.bin`. 60,000 new games by `c64`, seen by nobody: loss of the parent 0.37765, `together` 0.37468 (gain 0.00297 [0.00248, 0.00348]), thin 0.37777 (gain −0.00011 [−0.00073, +0.00051]). Asked: at least 75%.
+- **Verdict: dropped. Whole games are used** (road B1), no second recipe.
+- **Expected:** 60% that it passes. Badly wrong. Same games and winners, a quarter of the positions, and nothing is left of the gain: with 25 passes over each position it learned them by heart. I had seen the warning an hour before (`alone` after 6,000 steps) and left my 60% standing.
+- `together`'s own gain holds on games nobody had looked at (0.00297 against 0.00285 before).
+- **What it says about the rounds:** positions per game are worth having, and passes are the danger. In the rounds a position is seen about twice a round and about four times in all.
+**Changed in `round.sh`:** shards wait packed (2.1 kB a game) and are unpacked only while training (120 whole ones: 34 GB; peak with the packed ones about 40 GB). **To send:** about 30 shards of 21 MB a round from helper 2, 0.6 GB a round, 6 GB over ten rounds, each deleted once it has arrived.
