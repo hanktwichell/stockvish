@@ -878,3 +878,32 @@ Asked for by the manager as the next direction if the preview check ends "not sh
 - **Not as a lever for strength.** If the preview check ends "not shown" too, I have no direction left that I believe reaches bar 1 with this kind of engine on one machine. v1.5 may move the base; that is Salamence's work.
 - **As an add-on for bar 3, on top of whatever becomes the base:** v1.4's memory as it is, plus what passes checks 1 and 2. Then one match, on against off, by bar 3's own conditions. My odds for bar 3 stay at 20% if built, 5% if not.
 - **Order:** check 1 first (new, cheap, no matches), then check 2, check 3 only to fill idle hours. All after tonight's queue, or beside its untimed parts if one core is free.
+
+### Check 1, sets of three: the rule (Dec 27, 02:13 UTC, before it runs)
+**The manager agrees with the paper**: an add-on for bar 3, not a road to bar 1. Check 1 may run on one core during C, at the lowest priority, never during a timed part. Check 3 only on an idle machine. It added conditions, all taken in below.
+
+**The question.** After winning a game of a set, our engines lead the same again about nine times in ten; v1.4's memory gives that about one chance in three. Is knowing it worth points at the next preview?
+
+**What is played: nothing.** 10,800 recorded previews of games 2 and 3, from the four matches without a version of the final test: `salamence11` (Dragonite v1.8 against Salamence v1.2), `salamence12` (Salamence v1.2 against Tyranitar v1.9), `tyranitar7` and `tyranitar9` (Dragonite v1.8 against Tyranitar v1.8 and v1.9), 2 s a move, open sheets, both sides remembering. Salamence v1.4's preview sits in our seat and knows the set so far. It chooses in five ways that differ only in what they expect:
+0. **today**: v1.4's own forecast and trust, copied from its code;
+1. **the rule**: after a game they won, the same leads and then the same back with the chance seen in *the other three matches* (each match is left out in turn), trusted 0.9; after one they lost, as today;
+2. **the dumb rule**, nothing fitted: after a win exactly the same plan, after a loss never the same leads;
+3. told their real plan: the ceiling;
+4. a control: way 1 also after games they *lost*, where it should lose.
+
+Each choice is judged against the plan they really brought (they chose without seeing ours, so the record holds for any choice of ours), by searches of 100 steps, once with Salamence's network and once with Metagross's. Both ways see the same 90 x 90 win chances, corrected by 300 searches as in play. Programs: `lab/sets_prep.py`, `lab/src/bin/sets.rs`, `lab/sets.py`.
+
+**The rule, on points a preview after a game they won, way 1 against way 0:**
+- **Closed** if the upper end is under 2 with either judge.
+- **Goes on** if it is 2.5 or more with the lower end above 1, with both judges.
+- **Between:** put aside, no second look at these sets.
+- If the control gains with its lower end above zero, the tool is wrong and nothing counts.
+- If way 1 isn't shown to be better than the dumb rule, the dumb rule is the one that goes on.
+- Intervals from whole sets and from teams redrawn; the widest decides. Beside it stands the gain in points a game over the whole set, about a third of the gain a preview. That is the number that matters.
+
+**A pass is only a lead.** The habit was found on nine matches that include these four, among about 40 cuts. It would have to hold again on sets nobody has looked at, by engines that aren't in the final test.
+
+**Left out:** the best-of-three ladder. Its record holds no sheets, so our preview can't be rebuilt there; what is known stands in the paper (one regular supplies half of the sets).
+
+**I expect** +1 a preview, 0.3 a game: closed or put aside. A good plan is often the right answer to the likely one already. About an hour on one core. A trial on one of the 225 pairings ran for time and format only (its previews are in the test, its results weren't read beyond two lines).
+
