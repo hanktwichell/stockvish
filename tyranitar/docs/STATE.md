@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-27 19:26 UTC
+Updated: 2026-12-27 20:06 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC, and v1.13 has started.
-Now: measuring on real ladder turns where there is room left to gain. Preview stays as in v1.12 (the screened change didn't confirm).
-Next: refit the four ladder networks on the newest games.
+Now: testing a `judge.net` fine-tuned on ladder results. Effort goes to the judge, then teams and spreads.
+Next: read that test; refit the four predictors as standing work.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -35,13 +35,24 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-**Measurement for v1.13**, on the session's machine: `replies` (in `ladder/`) on real ladder turns, to see where there is room left (thinking time,
-foreseeing). Reported running; its exact command and output file were not given, and no such process was seen at 19:26 UTC. It decides what
-v1.13 works on; no pass rule applies to it. Cut off, it starts again.
+**Fine-tuned judges on ladder turns**, on the session's machine, outputs not pushed. In `S/v13`, started 20:05 UTC, about an hour, output `jrep.txt`:
+`./replies_h new/n5.jsonl new/n5.rec ms=200 threads=4 every=1 play=8 'try=A;A,judge=jE.net;A,judge=jD.net'` with `A` = `sharp=50,start=0.9/0.02/0.05/0.01`.
+All `n5` turns; `jE`, `jD` against the built-in `judge.net`. `replies_h` is built from the working copy `S/exp13/head`. No rule for reading it was
+given. Cut off, it starts again.
 
-**Confirmation of the preview screen** (done): open sheets against Salamence v1.0, chunks 41-56, 960 fresh games each: v1.12 50.5%, likeliest pick
-with no predictions at preview 49.9%, **-0.6 ± 3.9**, 0 errors. By the rule fixed beforehand it is dropped. The screen had shown +8.1 ± 5.6; v1.12
-open scored 41.2% on chunks 31-38 and 50.5% on 41-56, so **480-game sets swing a lot and screens that small mislead**.
+**New data** (`S/v13/new`): 1,856 newest ladder games, 07:57 to 19:20 UTC Dec 27, none seen by v1.12's networks (`n5.{jsonl,rec,fea}`, `t13.pk`:
+1,642 games usable, 11,668 decisions). v1.12's predictors hold well on them: moves surprise 1.920, first guess 41.2%; picks 2.934, 26.7%.
+
+**Where there is room** (done, `S/v13/head.txt`, 3,080 turns, three judges, points of win chance a turn over the same setup):
+- Five times the thinking time (200 to 1000 ms): -0.1 to +0.2, nothing outside the error.
+- Memory of earlier games: 0.0.
+- Knowing the opponent's exact action: +7.0 to +8.5. An upper bound that can't be reached: in the same first-turn position the busiest accounts
+  repeat the same action only 15-38% of the time.
+
+**Fine-tuned judges** (`tools/train.py` with `--init` and `--teach judge.net`), log loss on the unseen `n5` (12,224 positions, 1,642 games):
+`judge.net` 0.4192; `jA` 0.4163 (-0.0029 ± 0.0022); `jD` (lr 0.0005) 0.4157 (-0.0034 ± 0.0030); `jE` (newest part three times) 0.4158
+(-0.0034 ± 0.0026); trained on the newest part only: no gain. Training positions: `lad.pos` (from `S/lad` g0-g7, `S/lad2` g0-g3, `S/v12` n4) and
+`recent.pos` (the newest part).
 
 **Finished:** v1.12's pass checks ([PLAYER.md](PLAYER.md), "v1.12"), and a recheck and cause test of its open-sheet loss against Salamence
 (-4.6 ± 4.0, no single culprit; [DECISIONS.md](DECISIONS.md)). Versus is running 2,000-game matches of v1.12.
@@ -63,11 +74,13 @@ with `TYR_LADDER` unset, not the ladder's new trust: with `TYR_TURN` unset the t
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that. Same pass rules
 as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read the `replies` measurement. No more hunting for small gains against Salamence v1.0; Versus's v1.12 matches decide whether there is a loss.
-2. Refit all four ladder networks on the newest games: they go stale in days.
-3. Individual opponents' habits in memory.
+1. Read the judge test (`S/v13/jrep.txt`). No more hunting for small gains against Salamence v1.0; Versus's v1.12 matches decide whether there is a loss.
+2. The judge, then teams and spreads.
+3. Refit the four ladder networks on the newest games (standing work: they go stale in days).
 4. The likeliest pick at preview on best of three, on the ladder (the dropped test was against an engine).
 5. Open sheets against engines.
+
+Dropped from the plan: individual opponents' habits in memory, and longer thinking time (see Running now).
 
 Also in v1.13, done in the working copy: `a_long_game` in `tests/player.rs` gets 3 s instead of 300 ms; its checks are unchanged.
 
@@ -89,13 +102,15 @@ those measures used, so scores on them no longer count.
 
 | What | Size | To make again |
 |---|---|---|
-| `S/exp13/tyra`: **v1.13 working copy, not pushed** | 8.2 MB | so far the only change noted is the test's clock time (3 s) |
+| `S/exp13`: **v1.13 working copies, not pushed** (`tyra`; `head` for `replies_h`) | 25 MB | can't be, except by writing them again |
+| `S/v13`: newest games' rows, `lad.pos`, fine-tuned judges `j*.net` | 665 MB | games from public ladder logs; time to remake not recorded |
+| `S/lad`, `S/lad2`: ladder games as training rows | 1.4 GB, 744 MB | as for `S/v12/g`; time not recorded |
 | `S/v12/g`: training rows (about 18 million numbers) | 1.8 GB | about 15 min: `tools/ladder_decisions.js`, `engine/tools/logs/ingest.js`, `ladder/`'s `decisions` (from `fb5280ef8` on) |
 | `S/v12/pk`: preview rows and fitted picks | 258 MB | about 15 min, the same with `PREVIEW=BOOK.json`, then `picks` and `tools/picks.py` |
 | `S/v12/b3`: best-of-three replays and rows | in `S/v12` (3.4 GB in all) | download again (under an hour of requests); holds players' names, never commit |
 | `S/book.json`: real tournament teams, used for `tp=` and `PREVIEW` | 0.65 MB | how it was made is not recorded here |
 | `S/v9/recteams.txt`: 100 tournament teams for matches | 92 KB | not recorded here |
-| Self-play positions for the judge: `S/op`, `S/v11/g`, `S/v11/vs` | 13 + 6.5 + 7.8 GB | **can't be made again cheaply** (days of compute); `judge.net` itself is in `tyranitar/data` |
+| Self-play positions for the judge: `S/v11/g`, `S/v11/vs` (`S/op/tr*.pos` were deleted on Dec 27 for disk space) | 6.5 + 7.8 GB | **can't be made again cheaply** (days of compute); `judge.net` itself is in `tyranitar/data` |
 | Match scripts `S/v11/*.sh`, `S/v12/*.sh`; safety-check scripts `S/ready` | small (`ready` 195 MB with logs) | write again from [PLAYER.md](PLAYER.md) |
 | Engine builds `S/te*` (`te40` = v1.12 merged build, `te36` = v1.11, `te28` = v1.10), 660 MB together; `S/de7` (Dragonite v1.7), `S/sal` (Salamence v1.0) | 16 MB, 136 MB | rebuild from the commits |
 

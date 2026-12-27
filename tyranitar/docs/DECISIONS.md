@@ -143,3 +143,12 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   open-sheet loss less certain; Versus's matches decide it.
 - What: for v1.13, measure with `replies` on real ladder turns where there is room left (thinking time, foreseeing), then refit the four ladder
   networks on the newest games.
+
+## 2026-12-27: v1.13 drops individual opponents' habits and longer thinking; effort to the judge, then teams and spreads (session)
+- Replaces items (3) and part of the measuring step in the v1.13 plan above.
+- Evidence, 3,080 unseen ladder turns, points of win chance a turn: 200 to 1000 ms a choice -0.1 to +0.2 (nothing outside the error); memory of
+  earlier games 0.0; knowing the exact action +7.0 to +8.5, not reachable, as the busiest accounts repeat a first-turn action only 15-38% of the time.
+- Predictors get only their standing refit: on 1,642 newer games they hold well (moves 1.920, picks 2.934).
+
+## 2026-12-27: delete the self-play positions `S/op/tr*.pos` (session)
+- Why: disk space. They were listed as costly to make again; `S/v11/g` and `S/v11/vs` are kept.
