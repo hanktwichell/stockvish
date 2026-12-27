@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T07:00:20.357Z",
+ "updated": "2026-12-27T07:01:55.431Z",
  "versions": [
   {
    "version": "1.0",
@@ -1277,6 +1277,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734990924",
+   "date": "2026-12-27T06:59:22.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "metagross-0.2",
+   "arm": "ace3",
+   "bot": "StockvishMetagross",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 1885,
+   "ratingAfter": null,
+   "oppRating": 1829,
+   "opp": "a9e53fc053",
+   "oppBot": true,
+   "ourBrought": [
+    "Staraptor",
+    "Milotic",
+    "Gholdengo",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Staraptor",
+    "Heatran",
+    "Rillaboom",
+    "Primarina",
+    "Regidrago",
+    "Farigiraf"
+   ],
+   "oppBrought": [
+    "Heatran",
+    "Rillaboom",
+    "Regidrago",
+    "Primarina"
+   ],
+   "archetype": "Mega Staraptor / Mega Raichu Y / Farigiraf / Heatran",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2734990924.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734990924.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734990344",
    "date": "2026-12-27T06:56:46.000Z",
