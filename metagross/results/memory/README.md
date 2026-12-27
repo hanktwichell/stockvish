@@ -32,10 +32,21 @@ memory was played later that day on another machine, to 264 pairs, with the memo
 
 Neither a gain nor its absence is shown: the interval still holds part of the fast-time +7.7 [+2.7, +12.6]. Memory stays off.
 (On the 100 dev teams, without memory, the lead's match gave 58.8% [54.4, 63.1]; other teams, and Dragonite forgetting little there.)
-- Tyranitar v1.8 at full time was being played on matches machine F from commit e635cc4bd; its numbers are with that thread.
+
+## Full time against Tyranitar v1.8: memory helps
+Same six teams, pairs, build (e635cc4bd) and network (n122) in both arms, both clean. The memory arm was stopped at 233 of 300 pairs on machine F
+(`full-t18-mem-partial/`); the arm without memory was played on Dec 27 on another machine (`full-t18-base/`; one container restart, resumed at the next pair).
+
+| | pairs | score | by thirds of the match |
+|---|---|---|---|
+| with memory | 233 | 66.3% [62.3, 70.3] | 65.6 / 69.5 / 63.9 |
+| without | 240 | 58.5% [54.7, 62.4] | 60.6 / 64.4 / 50.6 |
+| with minus without, shared pairs | 233 | **+7.1 [+1.7, +12.4]** | |
+
+Fewer than 600 games an arm. Both opponents together, weighted by precision (496 pairs, worked out after seeing both): **+4.2 [+0.4, +8.1]**.
 
 ## Not done
-Tyranitar's arm without memory at full time (its memory arm: 66.3% [62.3, 70.3] after 233 pairs); the four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets; a check for no harm against
+The four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets; a check for no harm against
 opponents that never return. To resume: `versus/setup.sh` as in `match/mg.sh`'s head, a file with the first six teams of `teams/dev.txt`,
 then `run_full.sh d18` (edit its paths; rerun until both arms hold 300 pairs) and `run_part.sh TAG HARNESS_SPEC ENGINE_KEYS` for one
 fast arm, e.g. `run_part.sh past "mem=MEM:" ":past=1"`.
