@@ -625,3 +625,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Question:** may the builder store training game files temporarily in an unpublished draft release and delete them after use?
 - **Answer:** the owner wrote in this session: "yes builder may store the training game files temporarily in an unpublished draft release on your stockvish repository, and delete them after use".
 - **Decision:** relayed with the quote. One small file first (up, down, checksum, deleted). Helpers join only at a round's start with fresh seeds; size of a round, rules and looks unchanged. The exploiter test may finish if new helpers cover the next round's games.
+
+## 2026-12-27 23:44: better than Salamence is the must
+
+- **Owner, this session:** "giga cook with this. garchomp must be better than salamence". Confirms the minimum; no rule or permission changes.
+- **Question to the builder:** a written plan for the saved days, for a pass and for a miss of the deciding match, with rule, hours and odds; and how much gain over c64 is needed by Jan 5, since Salamence keeps training too.
