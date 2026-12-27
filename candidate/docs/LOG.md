@@ -2013,3 +2013,18 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
 
 The manager's sentence:
 > If (b) shows no improvement for rounds 1 AND 2, tell me at once, with your reading, and I decide with you whether the other eight rounds are worth their hours.
+
+## Loss reading of round 1: better on both, small
+
+20:25 UTC, read at 20:24. For information only.
+
+| Games nobody trained on | Games | Parent | New | Better by |
+|---|---|---|---|---|
+| (a) held back from the window (played by the parent) | 30,011 | 0.37897 | 0.37832 | 0.00065 [0.00021, 0.00108] |
+| (b) next four shards (played by the new network) | 40,000 | 0.37302 | 0.37156 | 0.00147 [0.00111, 0.00179] |
+
+- **The warning doesn't start:** (b) shows an improvement, so "no improvement for rounds 1 AND 2" can no longer happen.
+- **It learns the game and not just its window:** new games gain more than the window's own held-back ones. (b) is the new network's home ground, so (a) is the stricter number.
+- **How much that is in play:** the big step before (`a64` to `together`) was worth 0.0029 of loss and +1.3 ± 0.6 points quick. By that yardstick this round is worth +0.3 to +0.65 points quick, too little for its 2,000-game match (49.8 ± 1.8) to see. The yardstick is one pair of numbers and nothing more.
+- **For ten rounds:** +2 to +4 quick if later rounds taught as much; they usually teach less, and about half was left at one second before. The kill point needs about +0.8 at one second. Odds from 45% to **47%**.
+- It took 427 s beside the self-play.
