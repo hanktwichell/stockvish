@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-27 21:27 UTC
+Updated: 2026-12-27 21:35 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -25,9 +25,10 @@ v1.13's: `eng:2000:cts:pv=8000:rc=3:pm=0,0,1@data/candidates/salamence_net.bin:l
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
-1. v1.13 against v1.9 in best-of-three sets with the memory on (v1.14's groundwork, this machine).
+1. v1.14's groundwork: how people change leads and four after a win or a loss, from real best-of-three replays (this machine).
+   Finished: v1.13 against v1.9 in best-of-three sets, open sheets, memory on, 1 s a move, the eleven ladder teams: **160-80 (66.7 ±6.3%)**, no faults; by game 157-83, 149-91, 52-38, so no growing lead from what game 1 showed. Next: ask the owner whether v1.13 plays best of three.
    Finished: which team for best of three. Against the 38 sixes our bots met there, 800 games a team, open sheets: The Martyrs + Staraptor + Regidrago +6.5 ±4.3, Team A Fake Out +5.9 ±4.2 and the new Team S +5.2 ±4.2 over Team A. The owner chose the new Team S (Dec 27).
-2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.12 with the new Team S, 250 games, started Dec 27 about 18:45 UTC, to compare with v1.9's 159-91 with the same team. The Martyrs + Staraptor + Regidrago finished with v1.9 at 130-120 (52%). Best of three: the owner approved the new Team S in Team A's place (Dec 27); v1.9 and every setting stay, the integrator makes the switch. Compare with Team A's record there.
+2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.12 with the new Team S, 250 games, started Dec 27 about 18:45 UTC, to compare with v1.9's 159-91 with the same team. The Martyrs + Staraptor + Regidrago finished with v1.9 at 130-120 (52%). Best of three: the owner approved the new Team S in Team A's place (Dec 27); v1.9 and every setting stay, switched 21:29 UTC (arm `bo3-2`). Team A's final record with v1.9: 253-171 (59.7%); v1.8's 449-274 (62.1%).
    Queued: v1.13 with the new Team S, 250 games (owner's yes, Dec 27), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
 3. **The Teams session** searches changes to The Martyrs + Staraptor + Regidrago (agreed Dec 27); the new Team S is this session's.
 
