@@ -507,3 +507,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - About 1.6 GB of pushes a run by my count: size of the repository to be noted before and after.
 - Status 09:55: 8 of 35 shards done on each helper, 54 GB free.
 - Hank asked for v1.0's Elo: about 1990 (1950 to 2035) on the project's table, against 1962 ± 25 for v1.4. A projection.
+
+## 2026-12-27 10:29: repairs to the big-run scripts read, accepted
+
+- Read the diff from a322cc45d: the new stop rule is right (three worse in a row only in the second half; more than 0.01 above the start at any time), the leader keeps its momentum to itself, texts corrected. The two-helper results are copied to candidate/results/phase1/swarm/ before any helper starts the big run.
+- Traffic about 0.6 GB a run by the builder's count (my 1.6 GB assumed the networks twice as large). Repository 761 MB before the run.
+- Left before the start: the two-helper result, the fading comparison, my check of both.
