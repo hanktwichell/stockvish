@@ -1929,3 +1929,15 @@ See the log at the end of this file.
   | the two new runs | 220 (100) | **+1.68 ±1.04** | **+1.31 ±0.79** |
 
   Both teams gain alike (+1.8, +1.6). Weight 0.8 changed far more plans (86 of 120) for no more (+0.81 ±1.81). In for 1.10. The same network in the move race gave nothing (Dec 26): a preview's six turns played on leave much more unsaid than a move's four.
+- Dec 27, Salamence's policy in the move search (`pm=REPLY,PLAY`): **no gain, dropped for moves**. 2,128 ladder turns, 1 s a move, points of win chance a move against v1.10's search. Judged by games
+  people's model and Salamence's policy play half and half: 0.3 of it in the expected reply +0.09 ±0.41, half of it in the games played on -0.16 ±0.36, both -0.36 ±0.46; judged by people's model alone
+  +0.11, -0.49 ±0.38 and -0.61 ±0.46. It predicts opponents better (log loss 2.23 to 2.09), but not in a way that changes a move for the better. Stopped halfway of 4,200 turns by looking at these numbers; the first
+  setting could still be worth up to 0.5, the others less. The option stays, off.
+- Dec 27, **a preview network trained on our own ladder games** (`tools/look/`, `data/candidates/look_v111.bin`). 16,265 games of all our bots against 84 known sixes, our four and leads, their leads, their
+  back drawn from what they usually bring; Salamence's network trained on for 400 steps (four runs averaged). Tested on the last four days, each by networks that had seen only the days before, on
+  9,778 games. Between games of the same two teams, a unit of log odds of the network is worth 5.7 ±1.4 points of real win chance beside the race's 5.5 ±2.4, and the two explain 1.70% of who won
+  (race alone 0.96%, with Salamence's network 1.19%). Better on Dec 25 and 26, about level on Dec 24 (1.69 to 1.80%) and Dec 27 (296 games).
+  - **Salamence's `ladder.bin` was a false friend.** On positions rebuilt from the logs it said who won far better than `salamence.bin` (turn 1 log loss 0.624 against 0.646, 6,578 games). Those
+    positions hold what the game went on to show. With what is known at preview, on games after it was trained: 0.6657 against 0.6649, no better. Any network judged on such positions, ours too, should be judged again this way.
+  - Games between people (19,315 of Reg M-D, 9,602 older ones, open sheets) beside ours made it slightly worse. Holding it close to the start costs a little (1.52 to 1.59% against 1.68 to 1.73%), and so does twice the training (1.54%).
+

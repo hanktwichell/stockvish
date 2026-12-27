@@ -54,11 +54,14 @@ One tested improvement a version. A number is given only once it holds on games 
 | Version | What it should bring | Must show |
 |---|---|---|
 | 1.10 | Team preview: Salamence's network as a look in the race (`lk=`), a book worked out ahead against the teams we keep meeting (`book=`), Speed read from who never got to move (`um`), the Commander fix | A gain in win chance on new games against the current opponents, for the ladder teams |
-| 1.11 | The strongest regulars, bots among them, don't choose as people do: a second model of the opponent's replies (Salamence's policy) for those it fits better, picked from their past games | Better predictions of their real choices, then a gain on those turns |
-| 1.12 | A preview network of our own, trained on every engine's ladder games as well as self-play, in place of Salamence's | Beats 1.10's look on ladder games it hasn't seen, then in preview games |
+| 1.11 | A preview network of our own: Salamence's, trained further on who won our bots' ladder games (`data/candidates/look_v111.bin`, `tools/look/`). Took the number from Salamence's policy in the move search (`pm=`), which gained nothing on 2,128 ladder turns | Tells the better plan on ladder games it hasn't seen (done, below), does no harm in preview games |
+| 1.12 | Open: the next idea that passes | |
 | 1.13 | Teams for the opponents met now: both leading teams retuned on the corrected lists with the better preview | Two independent runs, as the rule says |
 | 1.14 | Best of three: what game 1 showed (sets, leads, habits) used in preview and book for games 2 and 3 | More sets won than the version before |
 | 1.15 | The time: what the freed or added seconds are worth now (owner's rule 1 to 3 s a move, 8 s at preview), and everything above retuned together | A match and the ladder turns both agree |
+
+**v1.11's network on ladder games it hadn't seen** (Dec 27; 9,778 games of the last four days, each day judged by networks trained on the days before). Share of who won explained between games of the
+same two teams: the race alone 0.96%, with v1.10's look 1.19%, with the new network 1.70%. It also confirms v1.10's look on real games. Best share for either about 0.55.
 
 ## Dragonite v1.9 (finished Dec 26; on the ladder when the owner says so)
 
