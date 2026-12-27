@@ -2,7 +2,7 @@
 //! it: `harness/engine_player.js` with `path=.../salamence`. The harness follows the battle; `vgc::position` turns its
 //! state into full positions with the hidden sets drawn from what is known; Salamence decides.
 //!
-//! $SAL_NET: the network (default: `nets/salamence.bin` by the binary's crate). $SAL_SET: `key=value:...` as in `player.rs`.
+//! $SAL_NET: the network (default: `nets/v15-battle.bin` by the binary's crate). $SAL_SET: `key=value:...` as in `player.rs`.
 use salamence::{past::{self, Past}, player::Sal, preview, search::*};
 use serde_json::Value;
 use std::collections::HashMap;
@@ -148,7 +148,7 @@ impl Table {
     }
 }
 fn main() {
-    let path = std::env::var("SAL_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/salamence.bin").into());
+    let path = std::env::var("SAL_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin").into());
     let set = std::env::var("SAL_SET").unwrap_or_default();
     let seed = std::env::var("SAL_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let num = |k: &str, d: usize| set.split(':').find_map(|x| x.strip_prefix(k)).map_or(d, |x| x.parse().unwrap());
@@ -182,7 +182,7 @@ mod tests {
     /// The worlds' share with one turn of sleep less is a third, whether or not `vgc::position` draws the length too.
     #[test]
     fn a_third_of_the_worlds_wake_a_turn_early() {
-        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/salamence.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 6, pworlds: 4, past: true, mend: true, games: HashMap::new(), theirs: vec![] };
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 6, pworlds: 4, past: true, mend: true, games: HashMap::new(), theirs: vec![] };
         for (slept, moves, left, share) in [(0, ["Protect", "Fake Out"], 3, 1.0 / 3.0), (1, ["Protect", "Fake Out"], 2, 1.0 / 3.0), (2, ["Protect", "Fake Out"], 1, 0.0), (1, ["Rest", "Fake Out"], 2, 0.0)] {
             let mon = |sp: &str, st: &str| serde_json::json!({"species": sp, "active": true, "hpPercent": 100, "status": st, "statusTurns": slept, "moves": moves});
             t.state = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [

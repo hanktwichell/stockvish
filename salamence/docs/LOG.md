@@ -531,3 +531,10 @@ about as in our self-play. Three other engines' networks drop about as much, so 
 better than `salamence.bin` (log loss 0.624 against 0.646, 6,578 games, some from its training); knowing only what preview shows, on 3,722 later games, it doesn't (0.6657 against 0.6649). Training on honest first positions did
 help them: 1.70% of who won explained between games of the same two teams, against 1.19% with `salamence.bin` and 0.96% without either (9,778 games of later days). Their recipe: `engine/tools/look/` on `claude/cool-planck-6y2thk`.
 For v1.6: the same for the network at team preview.
+
+**The wide network finished, and wide against narrow at a second a move.** `c128` (128 wide, 04:57 UTC; carried on from step 7,500 after the container restarted at 03:50): held-out loss on the last two parts 0.007 to 0.012 lower than
+`c64`'s. Battle play at equal time, 1 s a move, given leads: `c128` against `c64` **49.3% ± 2.2** (1,400 games). Better judging and slower searching cancel out there. The narrow one stays for the battle: no worse, and safer on a
+slower ladder machine; the wide one plays the preview, where time is plenty.
+
+**v1.5 as frozen** (07:12 UTC): v1.4 with `nets/v15-battle.bin` (= `c64`, now the default) and `nets/v15-preview.bin` (= `c128`, `pvnet=own`); all other settings v1.4's. `nets/salamence.bin` stays v1.4's, so that older builds
+keep loading what they were tested with. First test: 1,800 pairs against v1.4 in the simulator, both with their full settings and own previews (`pv=1500`, 48 steps).
