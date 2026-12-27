@@ -352,3 +352,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - The other three networks drop about as much (20 to 32%), so loose games may simply be easier to judge.
 - Corrected: "at most a quarter" is the best estimate, not a ceiling; the interval reaches 40%.
 - Decision: DROP. No match was played, so not counted as a failed lever. The one-second test runs since 03:36. The builder also checked my speed point: about 130 games a second a core including learning, about 46 million a day on four cores if it scales; it corrected its evidence file. It found that networks taught this way start 1 to 3 points down inside the search, so the test needs a second match against the starting network. Rule due before 05:15.
+
+## 2026-12-27 03:48: rule for the free test of learning from results (commit b5e7cb4e7), accepted with changes
+- Proposed: a 40-minute gate on networks already here (2,000 games for each half of the 480,000-game twin inside the search, and its squared error); then, only with my OK, 1 and 8 million games from Metagross's network, 4,000 games each for 8M against 1M and 8M against the start.
+- The builder's odds, its judgement: preview check about 1 in 4 to pass, worth about a point; training run about 1 in 20 to say "goes on".
+- Checked: its pooled 47.2 is the mean of 48.7, 46.0, 46.8 and 47.3, but that is three networks in four tests, not four networks. My simulation of the run's rule: true gain nothing, closed 83% and goes on under 1%; one point in both matches, 14% and 10%; two points, goes on 72%.
+- Changes asked: a stop at the gate only moves the run back, since 0.48 million games can't speak for 50 million; "closed" means no money on this evidence, not that the road is closed; equal pay per doubling is an assumption, not generous; explain, if cheap, how much the never-taught slots cost.
+- Decision: gate in the gap after the one-second test, preview check by 05:15, no training run without my OK.
