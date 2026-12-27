@@ -523,3 +523,6 @@ about as in our self-play. Three other engines' networks drop about as much, so 
 
 **The networks after a full second of search** (Garchomp's session, 04:22 UTC; the same 3,000 positions, equal time, squared error of the searched win chance): `a128` 16% [9, 23] less than r8, `b64` 11% [6, 17] less; `a128` against
 `b64` 5% less [12 less, 3 more], so not shown. The new networks' lead survives the search, and at one second the wide one's price is about paid for. Which of them wins more games at that time is still for a match to say.
+
+**`c64` on the 3,000 positions** (Garchomp's session, 04:35 UTC; no search, squared error): 16% [12, 21] less than r8, 3% [1, 6] less than `b64`, 8% [1, 15] more than `a128`. Typical error in points: r8 14.8, `a64` 14.1, `b64` 13.8,
+`c64` 13.6, `a128` 13.1.
