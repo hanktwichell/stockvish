@@ -1,0 +1,25 @@
+{
+ "version": "salamence-1.4",
+ "per": 250,
+ "spec": {
+  "ace1": "eng:2000:cts:pv=7200:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/shared/mem-shared.json:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=/tmp/claude-0/s/101101452924/scratchpad/ladder/salamence-v1.4/engine/data/teams_md.json:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/salamence-v1.4/engine.sh"
+ },
+ "combos": [
+  {
+   "file": "team-00.txt",
+   "arm": "ace1",
+   "version": "salamence-1.2",
+   "spec": "eng:2000:cts:pv=7200:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-salamence-v1.2.json:mw=0.9/4:own:op:bk:tp=/tmp/claude-0/s/101101452924/scratchpad/ladder/salamence-v1.2/engine/data/teams_md.json:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/salamence-v1.2/engine.sh"
+  },
+  {
+   "file": "team-00.txt",
+   "arm": "ace1",
+   "version": "salamence-1.3",
+   "spec": "eng:2000:cts:pv=7200:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-salamence-v1.2.json:mw=0.9/4:own:op:bk:tp=/tmp/claude-0/s/101101452924/scratchpad/ladder/salamence-v1.3/engine/data/teams_md.json:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/salamence-v1.3/engine.sh"
+  },
+  {
+   "file": "team-00.txt",
+   "arm": "ace1"
+  }
+ ]
+}
