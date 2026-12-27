@@ -298,3 +298,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Belief now:** at one second the clock isn't what holds v1.4 back. What is left is judging, preview and knowing the opponent.
 - **Passed on:** Salamence's wide network lost at half a second a move; at the full 2 s its cost should hurt less. Salamence's decision.
 - **Running since 01:14:** new networks on the 3,000 positions, then 900 positions with stronger play, C, preview.
+
+## 2026-12-27 01:39: Salamence's newer networks scored: not decided (builder's commit df47972a3)
+- **Question:** do more training games or a wider network move the 14.8 points of judging error?
+- **Rule, written before:** about 20% less squared error or under: known ways don't reach most of it. 25% or more: judging is open again.
+- **Happened (against r8):** a64 -9% [-12, -6], b64 -13% [-17, -9], a128 (wider, twice as slow) -22% [-27, -17]. Rerun by me: same output. On the error both engines' games share I get -10%, -15% and -25% [-30, -19].
+- **Decision:** not decided, by the rule. Width helps more than games do. On teams far from the training teams a128 keeps -19% [-32, -6].
+- **The search repairs half of the error by itself:** -53% [-59, -48] at one second. The builder expected a third. About 10 points remain.
+- **Next measurement, approved:** does a better network still help once the search has done its part? The same positions, one second, r8 against b64 and a128. At least 11% less error: worth pursuing. Under 7% or not clear of zero: judging alone is argued against. After C, about 50 minutes.
+- **Asked first:** what would Garchomp add that Salamence v1.5 won't have? Without an answer it is Salamence's road, not ours.
