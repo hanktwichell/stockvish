@@ -1295,7 +1295,7 @@ match itself.
   spread of 22 [18, 26].
 
 Seen while fetching: of the newest 9,000 replays listed, 6,374 have a bot in
-them, nearly all ours. The replays of people against people therefore reach
+them, ours or somebody else's. The replays of people against people therefore reach
 back to before Dec 24. The 0.35 for a lost game was chosen on sets of that time,
 which helps v1.4's forecast a little if at all (one number from 9,000 sets).
 
