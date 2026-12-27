@@ -630,3 +630,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - **Owner, this session:** "giga cook with this. garchomp must be better than salamence". Confirms the minimum; no rule or permission changes.
 - **Question to the builder:** a written plan for the saved days, for a pass and for a miss of the deciding match, with rule, hours and odds; and how much gain over c64 is needed by Jan 5, since Salamence keeps training too.
+
+## 2026-12-27 23:45: four helpers created, split accepted
+
+- **Question:** is the full-time switches run still fair when five machines share it?
+- **Evidence:** builder's 9de9ad5b0 (LOG, pairs.sh, speed.py, join.py), read by me. Fixed ranges, no overlap, both sides of a pair on one machine, arms alternate, joiner prints no score. A machine joins only with 200 identical games and 0.126 to 0.208 s a choice; that band is wide, so depth can differ a little, for both sides alike.
+- **Decision:** accepted; total, arms, rule and single look unchanged. Helpers 3 to 6 created 23:44, setup not confirmed. They join game making at round 4, helper 2 at round 3 if its test has ended. Five machines for games, because from four on training is the limit.
+- **Builder's estimates (UTC):** exploiter test 01:00, switches 05:15 on Dec 28; round 10 about 21:00 on Dec 28; deciding match about 3.5 h on seven machines.
