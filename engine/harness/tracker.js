@@ -117,6 +117,7 @@ class Mon {
     this.ppUsed = {};
     this.revealed = false;
     this.lastMove = '';
+    this.movesUsed = new Set();  // moves it spent PP on since switching in (Last Resort needs every other one)
     this.moveActions = 0;        // move actions since switch-in (Fake Out works while 0)
     this.protectCount = 0;
     this.protectedThisTurn = false;
@@ -217,7 +218,8 @@ class Tracker {
 
   // --- handlers ---------------------------------------------------------------------------------------------
 
-  on_player(args) { if (args[0] && args[1] !== undefined) this.sides[args[0]].name = args[1]; }
+  // (a player who leaves the room is told of again with an empty name: the name stays)
+  on_player(args) { if (args[0] && args[1]) this.sides[args[0]].name = args[1]; }
   on_gametype(args) { this.gameType = args[0]; }
   on_clearpoke() { for (const s of Object.values(this.sides)) s.preview = []; }
   on_poke(args) {
@@ -426,6 +428,8 @@ class Tracker {
   }
 
   switchOut(m) {
+    // Commander ends when its Dondozo leaves too (it was already switching out the turn its Tatsugiri came in)
+    if (m.volatiles.commanded) for (const x of this.sides[m.side].mons) delete x.volatiles.commanding;
     m.slot = null;
     m.boosts = {};
     m.volatiles = {};
@@ -437,6 +441,7 @@ class Tracker {
     m.itemIsNew = false;
     m.itemLostActive = false;
     m.lastMove = '';             // Showdown's clearVolatile (Encore needs a move used since switching in)
+    m.movesUsed.clear();
     // abilities that revert (e.g. after Trace / Skill Swap) go back to the base ability
     if (m.baseAbility) m.ability = m.baseAbility;
   }
@@ -454,6 +459,8 @@ class Tracker {
       // what we attributed to the fake since its switch-in belonged to the real one
       real.hp = fake.hp; real.maxhp = fake.maxhp; real.exact = fake.exact;
       real.status = fake.status; real.boosts = fake.boosts; real.volatiles = fake.volatiles;
+      real.moveActions = fake.moveActions; real.lastMove = fake.lastMove; real.movesUsed = fake.movesUsed;
+      fake.moveActions = 0; fake.lastMove = ''; fake.movesUsed = new Set();
       const s = fake.illusionStart;
       if (s) {
         const moved = fake.moves.splice(s.movesKnown);
@@ -639,7 +646,10 @@ class Tracker {
       m.itemIsNew = false;
       m.lastMove = move;
       const pp = m.volatiles.transform ? m.volatiles.transform.ppUsed : m.ppUsed;
-      if (!locked && !from) pp[move] = (pp[move] || 0) + 1;
+      if (!locked && !from && move !== 'struggle') {
+        pp[move] = (pp[move] || 0) + 1;
+        m.movesUsed.add(move);
+      }
       const item = this.itemOf(m);
       if (item && CHOICE_ITEMS.has(item) && !m.choiceLock) m.choiceLock = move;
     }
@@ -825,7 +835,7 @@ class Tracker {
       this.swapped = o ? new Map([[m, o], [o, m]].map(([to, giver]) => [to, giver.itemKnown ? null : giver])) : null;
     }
     if (m && effectId(eff) === 'commander' && kw.of) {
-      // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints
+      // Commander: the Tatsugiri is inside its Dondozo until the Dondozo faints or switches out
       const ally = this.mon(kw.of);
       m.volatiles.commanding = {};
       if (ally) ally.volatiles.commanded = {};
@@ -974,6 +984,7 @@ class Tracker {
     const t = this.mon(args[1]);
     if (!m || !t) return;
     // it has the other's species, stats (not HP), moves (5 PP each) and stat changes until it leaves
+    m.movesUsed.clear();         // the copied moves are new ones
     m.volatiles.transform = {species: t.species, side: t.side, baseSpecies: t.baseSpecies, ppUsed: {}};
     m.boosts = {...t.boosts};
   }
@@ -1037,6 +1048,7 @@ class Tracker {
     if (m.moveActions > 0) out.push('fakeoutused');
     // before encore, whose own move takes precedence
     if (m.lastMove) out.push(`lastmove:${m.lastMove}`);
+    if (m.movesUsed.size) out.push(`movesused:${[...m.movesUsed].join(',')}`);
     if (m.choiceLock) out.push(`choicelock:${m.choiceLock}`);
     else if (m.itemIsNew) out.push('newitem');
     if (m.itemLostActive) out.push('itemlost');   // Unburden is on

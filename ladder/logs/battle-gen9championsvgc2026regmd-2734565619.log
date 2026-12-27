@@ -1,0 +1,128 @@
+|t:|1798265858
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1887
+|player|p2|Opponent|170|2155
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Charizard, L50, F|
+|teampreview|4
+|
+|t:|1798265867
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798265869
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|200/207
+|cant|p1b: Kingambit|flinch
+|move|p2b: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Kingambit|124/207
+|faint|p1a: Salamence
+|
+|upkeep
+|
+|t:|1798265870
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|2
+|
+|t:|1798265872
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Arcanine|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|45/207
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798265874
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798265876
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1b: Rillaboom|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Rillaboom
+|move|p2b: Regidrago|Dragon Energy|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Arcanine|36/202
+|-damage|p1b: Rillaboom|78/204
+|move|p1a: Arcanine|Head Smash|p2b: Regidrago
+|-damage|p2b: Regidrago|20/100y
+|
+|-heal|p2b: Regidrago|26/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|48/202|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|90/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798265878
+|move|p2b: Regidrago|Dragon Energy|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Arcanine|9/202
+|-damage|p1b: Rillaboom|60/204
+|move|p1a: Arcanine|Head Smash|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1b: Rillaboom|High Horsepower|p2a: Farigiraf
+|-damage|p2a: Farigiraf|72/100
+|move|p2a: Farigiraf|Psychic|p1b: Rillaboom
+|-damage|p1b: Rillaboom|2/204
+|
+|-heal|p1a: Arcanine|21/202|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|14/204|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|78/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798265878
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798265880
+|move|p2b: Sneasler|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Arcanine|Head Smash|p2a: Farigiraf
+|-damage|p2a: Farigiraf|18/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|43/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Psychic|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|win|Opponent

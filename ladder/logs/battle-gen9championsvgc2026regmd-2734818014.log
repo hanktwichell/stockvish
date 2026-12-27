@@ -1,0 +1,183 @@
+|t:|1798321047
+|gametype|doubles
+|player|p1|Stockvishy|170|1684
+|player|p2|Opponent|1|1726
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798321055
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Tatsugiri|atk|1
+|turn|1
+|
+|t:|1798321061
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Tatsugiri|[spread] p2a
+|-activate|p2b: Tatsugiri|move: Protect
+|-damage|p2a: Farigiraf|57/100
+|move|p1b: Gholdengo|Make It Rain|p2b: Tatsugiri|[spread] p2a
+|-activate|p2b: Tatsugiri|move: Protect
+|-damage|p2a: Farigiraf|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798321062
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|turn|2
+|
+|t:|1798321066
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1a: Salamence|Draco Meteor|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Sylveon|[spread] p2a
+|-activate|p2b: Tatsugiri|move: Protect
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|47/100
+|-unboost|p1b: Gholdengo|spa|2
+|move|p2a: Sylveon|Hyper Voice|p1b: Gholdengo|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Salamence|14/172
+|-damage|p1b: Gholdengo|145/183
+|
+|upkeep
+|turn|3
+|
+|t:|1798321070
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Sylveon|Quick Attack|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Tatsugiri|Muddy Water|p1b: Tyranitar|[spread] 
+|-activate|p1a: Salamence|move: Protect
+|-miss|p2b: Tatsugiri|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Salamence|4/172|[from] Sandstorm
+|-damage|p2b: Tatsugiri|94/100|[from] Sandstorm
+|-damage|p2a: Sylveon|41/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798321075
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Sylveon|Quick Attack|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2b: Tatsugiri|Muddy Water|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Tatsugiri|88/100|[from] Sandstorm
+|-damage|p2a: Sylveon|35/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798321077
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|turn|5
+|
+|t:|1798321081
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1a: Excadrill|High Horsepower|p2a: Sylveon
+|-damage|p2a: Sylveon|0 fnt
+|faint|p2a: Sylveon
+|move|p1b: Tyranitar|Dragon Dance|p1b: Tyranitar
+|-boost|p1b: Tyranitar|atk|1
+|-boost|p1b: Tyranitar|spe|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Tatsugiri|82/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798321082
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|6
+|
+|t:|1798321085
+|move|p1b: Tyranitar|Rock Slide|p2b: Tatsugiri|[spread] p2a,p2b
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|35/100
+|-damage|p2b: Tatsugiri|28/100
+|move|p1a: Excadrill|High Horsepower|p2b: Tatsugiri|[miss]
+|-miss|p1a: Excadrill|p2b: Tatsugiri
+|move|p2b: Tatsugiri|Muddy Water|p1b: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1a: Excadrill|1
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1a: Excadrill|49/187
+|-damage|p1b: Tyranitar|79/177
+|move|p2a: Torkoal|Eruption|p1b: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1a: Excadrill|1
+|-resisted|p1b: Tyranitar|1
+|-damage|p1a: Excadrill|0 fnt
+|-damage|p1b: Tyranitar|47/177
+|faint|p1a: Excadrill
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798321085
+|switch|p1a: Gholdengo|Gholdengo, L50|145/183
+|turn|7
+|
+|t:|1798321087
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Tyranitar|Rock Slide|p2a: Torkoal|[spread] p2a
+|-activate|p2b: Tatsugiri|move: Protect
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|move|p1a: Gholdengo|Power Gem|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798321089
+|move|p1b: Tyranitar|Knock Off|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|0 fnt
+|faint|p2b: Tatsugiri
+|
+|win|Stockvishy

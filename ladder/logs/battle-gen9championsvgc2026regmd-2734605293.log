@@ -1,0 +1,122 @@
+|t:|1798276676
+|gametype|doubles
+|player|p1|Stockvishy|266|1889
+|player|p2|Opponent|102|1785
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798276685
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|202/202
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-block|p2b: Whimsicott|ability: Flower Veil|[of] p2a: Floette
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-block|p2b: Whimsicott|ability: Flower Veil|[of] p2a: Floette
+|turn|1
+|
+|t:|1798276688
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Floette
+|-damage|p2a: Floette|81/100
+|move|p1b: Salamence|Hyper Voice|p2b: Whimsicott|[spread] p2a
+|-activate|p2b: Whimsicott|move: Protect
+|-damage|p2a: Floette|47/100
+|cant|p2a: Floette|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798276690
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Floette|Dazzling Gleam|p1a: Incineroar|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Incineroar|130/202
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Incineroar|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|-damage|p1a: Incineroar|85/202|[from] Recoil
+|
+|upkeep
+|
+|t:|1798276693
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798276696
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|move|p1b: Basculegion|Aqua Jet|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p2a: Floette|Dazzling Gleam|p1b: Basculegion|[spread] p1a,p1b
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Basculegion|78/195
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798276698
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|switch|p1a: Incineroar|Incineroar, L50, F|85/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798276701
+|move|p1a: Incineroar|Fake Out|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|94/100
+|move|p2a: Floette|Dazzling Gleam|p1a: Incineroar|[spread] p1a,p1b
+|-damage|p1a: Incineroar|16/202
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|cant|p2b: Kingambit|flinch
+|
+|upkeep
+|turn|5
+|
+|t:|1798276704
+|move|p2b: Kingambit|Sucker Punch|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|win|Opponent

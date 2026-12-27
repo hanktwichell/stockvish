@@ -1,0 +1,174 @@
+|t:|1798309948
+|gametype|doubles
+|player|p1|Stockvishy|266|1732
+|player|p2|Opponent|102|1790
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kommo-o, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798309969
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798309991
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|14/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|39/100|[from] item: Sitrus Berry
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Dragonite|Dragon Pulse|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|upkeep
+|
+|t:|1798309992
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|turn|2
+|
+|t:|1798310020
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1b: Sneasler|Dire Claw|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|14/100
+|-damage|p1b: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Gengar|Perish Song|p2a: Gengar
+|-start|p1a: Dragonite|perish3|[silent]
+|-start|p1b: Sneasler|perish3|[silent]
+|-start|p2a: Gengar|perish3|[silent]
+|-start|p2b: Primarina|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Primarina|Moonblast|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|105/168
+|
+|-start|p1b: Sneasler|perish3
+|-start|p1a: Dragonite|perish3
+|-start|p2a: Gengar|perish3
+|-start|p2b: Primarina|perish3
+|upkeep
+|turn|3
+|
+|t:|1798310033
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Gengar
+|-damage|p2a: Gengar|52/100
+|move|p2a: Gengar|Sludge Bomb|p1a: Dragonite
+|-damage|p1a: Dragonite|30/168
+|-status|p1a: Dragonite|psn
+|
+|-damage|p1a: Dragonite|9/168 psn|[from] psn
+|-start|p1b: Sneasler|perish2
+|-start|p1a: Dragonite|perish2
+|-start|p2a: Gengar|perish2
+|-start|p2b: Primarina|perish2
+|upkeep
+|turn|4
+|
+|t:|1798310036
+|switch|p2b: Kommo-o|Kommo-o, L50, F|100/100
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Kommo-o
+|-damage|p2b: Kommo-o|61/100
+|-damage|p1b: Sneasler|110/155|[from] item: Life Orb
+|move|p1a: Dragonite|Dragon Pulse|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|-heal|p2b: Kommo-o|67/100|[from] item: Leftovers
+|-damage|p1a: Dragonite|0 fnt|[from] psn
+|faint|p1a: Dragonite
+|-start|p1b: Sneasler|perish1
+|-start|p2a: Gengar|perish1
+|upkeep
+|
+|t:|1798310038
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798310041
+|switch|p2a: Primarina|Primarina, L50, M|14/100
+|move|p1b: Sneasler|Dire Claw|p2b: Kommo-o
+|-damage|p2b: Kommo-o|27/100
+|-damage|p1b: Sneasler|95/155|[from] item: Life Orb
+|move|p1a: Kingambit|Iron Head|p2b: Kommo-o
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|
+|-start|p1b: Sneasler|perish0
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|faint|p1b: Sneasler
+|
+|t:|1798310042
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Gengar|Gengar-Mega, L50, F|52/100
+|turn|6
+|
+|t:|1798310044
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Gengar
+|-activate|p2b: Gengar|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798310046
+|move|p2b: Gengar|Protect||[still]
+|-fail|p2b: Gengar
+|move|p1b: Basculegion|Liquidation|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|move|p2a: Primarina|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Kingambit|138/207
+|-damage|p1b: Basculegion|177/210
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|win|Stockvishy

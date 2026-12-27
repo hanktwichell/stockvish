@@ -1,0 +1,180 @@
+|t:|1798286835
+|gametype|doubles
+|player|p1|Opponent|101|1807
+|player|p2|Stockvishy|266|1796
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798286844
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798286848
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|149/168
+|-damage|p2a: Dragonite|140/168
+|-hitcount|p2a: Dragonite|2
+|cant|p2a: Dragonite|flinch
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|29/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|54/100|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|154/207|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|60/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|166/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798286853
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Farigiraf|Psychic Noise|p2a: Basculegion
+|-damage|p2a: Basculegion|143/210
+|-start|p2a: Basculegion|move: Heal Block
+|move|p2b: Rillaboom|Wood Hammer|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|4/100
+|-damage|p2b: Rillaboom|99/207|[from] Recoil
+|move|p1a: Kangaskhan|Double-Edge|p2a: Basculegion
+|-immune|p2a: Basculegion
+|
+|-heal|p1b: Farigiraf|66/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|111/207|[from] Grassy Terrain
+|-heal|p1a: Kangaskhan|10/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798286857
+|move|p1b: Farigiraf|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|41/210
+|move|p2b: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Rillaboom|61/207|[from] Recoil
+|move|p2a: Basculegion|Liquidation|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|
+|-heal|p2b: Rillaboom|73/207|[from] Grassy Terrain
+|-end|p2a: Basculegion|move: Heal Block
+|upkeep
+|
+|t:|1798286857
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|4
+|
+|t:|1798286861
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Torkoal|Eruption|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Sylveon|Hyper Voice|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Basculegion|54/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798286863
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|140/168
+|turn|5
+|
+|t:|1798286865
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Torkoal
+|-supereffective|p1a: Torkoal|1
+|-damage|p1a: Torkoal|81/100
+|move|p1a: Torkoal|Eruption|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Sylveon|Hyper Voice|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Torkoal|88/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798286865
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798286867
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Torkoal
+|-damage|p1a: Torkoal|12/100
+|move|p1a: Torkoal|Eruption|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Sneasler|124/155
+|-damage|p2b: Dragonite|131/168
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798286870
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2a: Sneasler|109/155|[from] item: Life Orb
+|move|p1a: Torkoal|Eruption|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-damage|p2a: Sneasler|78/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798286872
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|win|Stockvishy

@@ -1,0 +1,207 @@
+|t:|1798277326
+|gametype|doubles
+|player|p1|Opponent|102|1765
+|player|p2|Stockvishy|266|1855
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798277334
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798277338
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Raichu|Fake Out|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|129/137|[from] Sandstorm
+|-damage|p2a: Annihilape|176/187|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798277343
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p1b: Excadrill|High Horsepower|p2a: Annihilape
+|-damage|p2a: Annihilape|95/187
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Annihilape|84/187|[from] Sandstorm
+|-damage|p2b: Rillaboom|192/204|[from] Sandstorm
+|-damage|p1a: Sinistcha|88/100|[from] Sandstorm
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|130/187|[from] item: Sitrus Berry
+|-heal|p2a: Annihilape|141/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|94/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798277347
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Rillaboom|High Horsepower|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p1a: Sinistcha|Matcha Gotcha|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Annihilape|96/187
+|-heal|p1a: Sinistcha|100/100|[from] drain|[of] p2a: Annihilape
+|-damage|p2b: Rillaboom|178/204
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Annihilape|85/187|[from] Sandstorm
+|-damage|p2b: Rillaboom|166/204|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|-heal|p2a: Annihilape|96/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|178/204|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|100/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798277353
+|move|p1b: Excadrill|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|93/204
+|move|p2a: Annihilape|Drain Punch|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-heal|p2a: Annihilape|187/187|[from] drain|[of] p1b: Excadrill
+|move|p2b: Rillaboom|Wood Hammer|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|-damage|p2b: Rillaboom|92/204|[from] Recoil
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Annihilape|141/187
+|-damage|p2b: Rillaboom|65/204
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Annihilape|130/187|[from] Sandstorm
+|-damage|p2b: Rillaboom|53/204|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|-heal|p2a: Annihilape|141/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|65/204|[from] Grassy Terrain
+|-heal|p1a: Sinistcha|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798277355
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|turn|5
+|
+|t:|1798277359
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Brave Bird|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|55/187
+|-damage|p1b: Staraptor|85/100|[from] Recoil
+|move|p2a: Annihilape|Drain Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|30/100
+|-heal|p2a: Annihilape|107/187|[from] drain|[of] p1b: Staraptor
+|move|p2b: Rillaboom|Wood Hammer|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|5/100
+|-damage|p2b: Rillaboom|49/204|[from] Recoil
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Annihilape|[spread] p2a
+|-miss|p1a: Sinistcha|p2b: Rillaboom
+|-damage|p2a: Annihilape|58/187
+|
+|-weather|none
+|-heal|p2a: Annihilape|69/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|61/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798277363
+|move|p2b: Rillaboom|Grassy Glide|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2a: Annihilape|Rage Fist|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p2a: Annihilape|38/187|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|faint|p1a: Sinistcha
+|
+|-heal|p2a: Annihilape|49/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|73/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798277365
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|7
+|
+|t:|1798277368
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|129/137
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Annihilape|Drain Punch|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|121/137|[from] Sandstorm
+|-damage|p2a: Annihilape|38/187|[from] Sandstorm
+|upkeep
+|turn|8
+|
+|t:|1798277370
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-crit|p1b: Tyranitar
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|win|Stockvishy

@@ -1,0 +1,150 @@
+|t:|1798350461
+|gametype|doubles
+|player|p1|Opponent|2|2056
+|player|p2|StockvishDragonite|102|2034
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798350471
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798350473
+|switch|p2b: Kingambit|Kingambit, L50, M|193/193
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Heatran|162/198
+|-damage|p2b: Kingambit|160/193
+|move|p2a: Heatran|Flash Cannon|p1a: Salamence
+|-damage|p1a: Salamence|47/100
+|move|p1b: Sylveon|Yawn|p2a: Heatran
+|-start|p2a: Heatran|move: Yawn|[of] p1b: Sylveon
+|
+|upkeep
+|turn|2
+|
+|t:|1798350475
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Heatran|Heat Wave|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|40/100
+|-damage|p1b: Sylveon|68/100
+|move|p1b: Sylveon|Hyper Voice|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|142/198
+|
+|-end|p2a: Heatran|move: Yawn|[silent]
+|-status|p2a: Heatran|slp
+|upkeep
+|turn|3
+|
+|t:|1798350478
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|cant|p2a: Heatran|slp
+|move|p1a: Sneasler|Fake Out|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|128/198 slp
+|move|p1b: Sylveon|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|107/198 slp
+|-damage|p2b: Basculegion|119/227
+|
+|upkeep
+|turn|4
+|
+|t:|1798350480
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|cant|p2a: Heatran|slp
+|move|p2b: Basculegion|Wave Crash|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2b: Basculegion|77/227|[from] Recoil
+|
+|upkeep
+|
+|t:|1798350481
+|switch|p1b: Salamence|Salamence-Mega, L50, F|47/100
+|turn|5
+|
+|t:|1798350483
+|move|p2b: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Salamence|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-crit|p2b: Basculegion
+|-damage|p2a: Heatran|76/198 slp
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-curestatus|p2a: Heatran|slp|[msg]
+|move|p2a: Heatran|Flash Cannon|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|upkeep
+|
+|t:|1798350485
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|160/193
+|-activate|p2b: Kingambit|ability: Supreme Overlord
+|-start|p2b: Kingambit|fallen1|[silent]
+|turn|6
+|
+|t:|1798350487
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|upkeep
+|
+|t:|1798350488
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|turn|7
+|
+|t:|1798350490
+|move|p2a: Regidrago|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|62/100
+|-damage|p2a: Regidrago|250/277|[from] item: Life Orb
+|move|p1b: Basculegion|Last Respects|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishDragonite

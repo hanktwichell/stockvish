@@ -1,0 +1,292 @@
+|t:|1798261690
+|gametype|doubles
+|player|p1|Opponent|1|1657
+|player|p2|StockvishMetagross|265|1774
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|player|p2|
+|player|p2|StockvishMetagross|265|
+|player|p2|StockvishMetagross|265|
+|
+|t:|1798261716
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Glimmora|Glimmora, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798261718
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|95/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishMetagross|move: Toxic Spikes
+|move|p2b: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|23/100
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishMetagross|move: Toxic Spikes
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|118/207
+|cant|p1b: Glimmora|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798261720
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Whimsicott|Encore|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|-damage|p2b: Kingambit|98/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798261721
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|3
+|
+|t:|1798261722
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|-status|p2a: Arcanine|tox
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Whimsicott|Encore||[still]
+|-fail|p1a: Whimsicott
+|move|p1b: Charizard|Heat Wave|p2a: Arcanine|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-resisted|p2a: Arcanine|2
+|-damage|p2a: Arcanine|167/202 tox
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Arcanine|155/202 tox|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798261725
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Arcanine|Head Smash|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|70/100
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Arcanine|131/202 tox|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798261728
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-status|p2a: Rillaboom|tox
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Kingambit|76/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|110/207|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|192/204 tox|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798261730
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|41/207
+|move|p2b: Kingambit|Brick Break|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Kingambit|82/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|204/204 tox|[from] Grassy Terrain
+|-heal|p2b: Kingambit|53/207|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|180/204 tox|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798261732
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|54/204 tox
+|-damage|p1b: Kingambit|72/100|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|23/100
+|move|p2b: Kingambit|Brick Break|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Kingambit|33/207|[from] item: Life Orb
+|
+|-weather|none
+|-heal|p2a: Rillaboom|66/204 tox|[from] Grassy Terrain
+|-heal|p2b: Kingambit|45/207|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|30/204 tox|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798261732
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|turn|8
+|
+|t:|1798261735
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|70/100
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Whimsicott|76/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|57/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798261736
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|131/202 tox
+|turn|9
+|
+|t:|1798261739
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Whimsicott|82/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|143/202 tox|[from] Grassy Terrain
+|-damage|p2a: Arcanine|131/202 tox|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798261739
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|-status|p2b: Raichu|tox
+|turn|10
+|
+|t:|1798261742
+|move|p2b: Raichu|Fake Out|p1a: Whimsicott
+|-damage|p1a: Whimsicott|70/100
+|cant|p1a: Whimsicott|flinch
+|move|p1b: Charizard|Solar Beam||[still]
+|-prepare|p1b: Charizard|Solar Beam
+|-anim|p1b: Charizard|Solar Beam|p2a: Arcanine
+|-damage|p2a: Arcanine|14/202 tox
+|move|p2a: Arcanine|Head Smash|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Raichu|129/137 tox|[from] psn
+|-damage|p2a: Arcanine|0 fnt|[from] psn
+|faint|p2a: Arcanine
+|upkeep
+|turn|11
+|
+|t:|1798261744
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Whimsicott|Encore|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2b: Raichu|113/137 tox|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|12
+|
+|t:|1798261746
+|move|p1a: Whimsicott|Encore|p2b: Raichu
+|-start|p2b: Raichu|Encore
+|move|p2b: Raichu|Protect||[still]
+|-fail|p2b: Raichu
+|
+|-weather|none
+|-damage|p2b: Raichu|89/137 tox|[from] psn
+|upkeep
+|turn|13
+|
+|t:|1798261747
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-damage|p2b: Raichu|57/137 tox|[from] psn
+|upkeep
+|turn|14
+|
+|t:|1798261748
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-damage|p2b: Raichu|17/137 tox|[from] psn
+|-end|p2b: Raichu|Encore
+|upkeep
+|turn|15
+|
+|t:|1798261751
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-damage|p2b: Raichu|0 fnt|[from] psn
+|faint|p2b: Raichu
+|
+|win|Opponent

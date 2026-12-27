@@ -1,0 +1,118 @@
+|t:|1798302130
+|gametype|doubles
+|player|p1|Stockvishy|266|1913
+|player|p2|Opponent|102|1685
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798302139
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798302167
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|94/100
+|move|p2b: Rillaboom|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|101/137
+|cant|p2a: Staraptor|flinch
+|move|p1b: Arcanine|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|17/100
+|
+|-heal|p1a: Raichu|109/137|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|23/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798302183
+|move|p2b: Rillaboom|Grassy Glide|p1a: Raichu
+|-damage|p1a: Raichu|12/137
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Arcanine|Head Smash|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Raichu|20/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798302184
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1798302193
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Heatran
+|-damage|p2b: Heatran|42/100
+|-status|p2b: Heatran|par
+|move|p1b: Arcanine|Flare Blitz|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|move|p2b: Heatran|Substitute|p2b: Heatran
+|-start|p2b: Heatran|Substitute
+|-damage|p2b: Heatran|17/100 par
+|
+|-heal|p1a: Raichu|28/137|[from] Grassy Terrain
+|-heal|p2b: Heatran|23/100 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798302199
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Gholdengo
+|-damage|p2a: Gholdengo|38/100
+|-status|p2a: Gholdengo|par
+|move|p1b: Arcanine|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-heal|p1a: Raichu|36/137|[from] Grassy Terrain
+|-heal|p2b: Heatran|29/100 par|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798302201
+|move|p1a: Raichu|Focus Blast|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-end|p2b: Heatran|Substitute
+|move|p1b: Arcanine|Head Smash|p2b: Heatran
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|win|Stockvishy

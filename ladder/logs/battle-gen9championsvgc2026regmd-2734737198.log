@@ -1,0 +1,93 @@
+|t:|1798305874
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1879
+|player|p2|Opponent|102|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798305882
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Volcarona|Volcarona, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798305910
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|7/100
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|move|p2a: Volcarona|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|21/207
+|
+|upkeep
+|
+|t:|1798305912
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1798305923
+|switch|p1a: Farigiraf|Farigiraf, L50, F|227/227
+|move|p2a: Volcarona|Struggle Bug|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Farigiraf|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Farigiraf|159/227
+|-damage|p1b: Basculegion|180/197
+|-unboost|p1a: Farigiraf|spa|1
+|-unboost|p1b: Basculegion|spa|1
+|move|p2b: Rillaboom|Wood Hammer|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Rillaboom|70/100|[from] Recoil
+|
+|-heal|p2b: Rillaboom|76/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|173/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798305923
+|switch|p1b: Kingambit|Kingambit, L50, M|21/207
+|turn|3
+|
+|t:|1798305931
+|move|p2a: Volcarona|Struggle Bug|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|105/227
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p1a: Farigiraf|spa|1
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|161/227|[from] item: Sitrus Berry
+|faint|p1b: Kingambit
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Rillaboom|50/100g|[from] Recoil
+|
+|win|Opponent

@@ -1,0 +1,122 @@
+|t:|1798289477
+|gametype|doubles
+|player|p1|Opponent|102|1713
+|player|p2|Stockvishy|266|1864
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Absol, L50, M|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798289486
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Absol|Absol, L50, M|100/100
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Absol|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|-ability|p1a: Absol|Pressure
+|turn|1
+|
+|t:|1798289501
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Absol|Absol-Mega-Z, L50, M
+|-mega|p1a: Absol|Absol|Absolite Z
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Absol|Night Slash|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|153/189
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798289504
+|move|p1a: Absol|Protect|p1a: Absol
+|-singleturn|p1a: Absol|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Absol
+|-activate|p1a: Absol|move: Protect
+|move|p2a: Kingambit|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798289509
+|switch|p1b: Dragapult|Dragapult, L50, F|100/100
+|turn|3
+|
+|t:|1798289514
+|move|p1a: Absol|Protect|p1a: Absol
+|-singleturn|p1a: Absol|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Dragapult
+|-supereffective|p1b: Dragapult|1
+|-damage|p1b: Dragapult|0 fnt
+|faint|p1b: Dragapult
+|-damage|p2a: Kingambit|167/207|[from] item: Life Orb
+|move|p2b: Staraptor|Brave Bird|p1a: Absol
+|-activate|p1a: Absol|move: Protect
+|
+|upkeep
+|
+|t:|1798289516
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-boost|p2b: Staraptor|atk|1
+|turn|4
+|
+|t:|1798289520
+|move|p2b: Staraptor|Brave Bird|p1a: Absol
+|-damage|p1a: Absol|0 fnt
+|faint|p1a: Absol
+|-damage|p2b: Staraptor|106/189|[from] Recoil
+|move|p2a: Kingambit|Iron Head|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|53/100
+|-damage|p2a: Kingambit|147/207|[from] item: Life Orb
+|move|p1b: Incineroar|Parting Shot|p2b: Staraptor
+|-boost|p2b: Staraptor|atk|1
+|-boost|p2b: Staraptor|spa|1
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798289522
+|move|p2b: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-enditem|p1b: Incineroar|Chople Berry|[eat]
+|-enditem|p1b: Incineroar|Chople Berry|[weaken]
+|-damage|p1b: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Incineroar
+|
+|win|Stockvishy

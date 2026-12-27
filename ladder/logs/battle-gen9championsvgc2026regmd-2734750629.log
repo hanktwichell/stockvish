@@ -1,0 +1,168 @@
+|t:|1798308124
+|gametype|doubles
+|player|p1|Opponent|102|1754
+|player|p2|Stockvishy|266|1704
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798308146
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|switch|p1b: Kommo-o|Kommo-o, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Gengar|atk|1
+|-unboost|p1b: Kommo-o|atk|1
+|turn|1
+|
+|t:|1798308174
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Brave Bird|p1b: Kommo-o
+|-supereffective|p1b: Kommo-o|1
+|-damage|p1b: Kommo-o|32/100
+|-damage|p2b: Staraptor|153/189|[from] Recoil
+|move|p1b: Kommo-o|Aura Sphere|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-heal|p1b: Kommo-o|38/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798308177
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|2
+|
+|t:|1798308205
+|move|p1a: Incineroar|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|135/189
+|cant|p2b: Staraptor|flinch
+|move|p1b: Kommo-o|Clanging Scales|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Glimmora|82/160
+|-damage|p2b: Staraptor|62/189
+|-unboost|p1b: Kommo-o|def|1
+|move|p2a: Glimmora|Power Gem|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|30/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|55/100|[from] item: Sitrus Berry
+|
+|-heal|p1b: Kommo-o|45/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798308220
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Glimmora|Power Gem|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|-heal|p1b: Kommo-o|51/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798308221
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1798308228
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|move|p2b: Staraptor|Close Combat|p1a: Gengar
+|-immune|p1a: Gengar
+|move|p2a: Glimmora|Sludge Bomb|p1a: Gengar
+|-resisted|p1a: Gengar|2
+|-damage|p1a: Gengar|88/100
+|move|p1b: Kommo-o|Clanging Scales|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Glimmora|12/160
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-unboost|p1b: Kommo-o|def|1
+|
+|-heal|p1b: Kommo-o|57/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798308229
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|5
+|
+|t:|1798308236
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2a: Glimmora|Power Gem|p1a: Gengar
+|-damage|p1a: Gengar|48/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|move|p1b: Kommo-o|Clanging Scales|p2a: Glimmora|[spread] p2a,p2b
+|-crit|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-damage|p2b: Ceruledge|93/150
+|faint|p2a: Glimmora
+|-unboost|p1b: Kommo-o|def|1
+|
+|-heal|p1b: Kommo-o|63/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798308237
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|6
+|
+|t:|1798308240
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Kommo-o|Clangorous Soul|p1b: Kommo-o
+|-boost|p1b: Kommo-o|atk|1
+|-boost|p1b: Kommo-o|def|1
+|-boost|p1b: Kommo-o|spa|1
+|-boost|p1b: Kommo-o|spd|1
+|-boost|p1b: Kommo-o|spe|1
+|-damage|p1b: Kommo-o|31/100
+|move|p1a: Primarina|Hyper Voice|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-heal|p1b: Kommo-o|37/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798308242
+|move|p1b: Kommo-o|Protect|p1b: Kommo-o
+|-singleturn|p1b: Kommo-o|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Kommo-o
+|-activate|p1b: Kommo-o|move: Protect
+|move|p1a: Primarina|Hyper Voice|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|win|Opponent

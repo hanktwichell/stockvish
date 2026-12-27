@@ -144,17 +144,64 @@ online says more than who won.
 
 ## The forecast for January 2027
 
-Made on 24 December 2026 for the first Reg M-D majors (Atlanta, 15 January) from 27 online tournaments, before any of them
-was played: `scripts/meta/results/forecast-2026-12-24-atlanta.json`. That Reg M-D is what they will play is an assumption
-from the season so far. When they have been played, this is a second blind test, to be reported here whatever it says.
+For the first Reg M-D majors (Atlanta, 15 January), none of which had been played. The newest one is on the site; each is kept:
+
+- 24 December 2026, from 27 online tournaments: `scripts/meta/results/forecast-2026-12-24-atlanta.json`.
+- 27 December 2026, from 32: `scripts/meta/results/forecast-2026-12-27-atlanta.json`. New in it are the Victory Road Circuit's
+  challenges of 13 and 20 December (531 teams), which aren't on Limitless. The forecaster is the frozen one; it counts them
+  like any other online tournament at first, which moved no Pokémon by more than about a point; see the switches below.
+
+That Reg M-D is what they will play is an assumption from the season so far. When they have been played, this is a second
+blind test, to be reported here whatever it says, for both.
+
+**The Victory Road switches.** The Meta tab can count all teams of the challenges, only those of Day 2 (who played on after
+the eight rounds of Day 1: 39 and 36 teams), or none, at one, three or six times the weight of an online tournament; six is
+about a major. The forecaster stays the frozen one: a weight of three is the event given to it three times, and Day 2 is
+repeated until it weighs what its whole challenge does. The page opens with Day 2 only at three
+(`DEFAULT` in `victoryroad.py`; the owner's choice, 27 December), and the test field and the items' worth are made from that; the
+pairs and the teams to bring follow the switches: rated against that setting's field, with the challenges' results counted as
+often as its weight says (every team's record, not only Day 2's, whose players all did well). The
+forecast on record has every setting, so Atlanta will judge them all; the plain frozen forecaster is all teams at one.
+
+How each setting would have done at the 12 Reg M-C majors (`victoryroad.py`; every major in `results/victoryroad.txt`). This
+isn't blind, as the majors were known, but nothing was fitted:
+
+| | None | All ×1 | All ×3 | All ×6 | Day 2 ×1 | Day 2 ×3 | Day 2 ×6 |
+|---|---|---|---|---|---|---|---|
+| Team slots right | 89.30% | 89.37% | 89.36% | 89.22% | 89.55% | 89.67% | 89.45% |
+| Better than none, of 12 | | 6 | 5 | 5 | 8 | 7 | 5 |
+
+All teams make no difference. Day 2 may help a little, but a third of a point over 12 majors, picked from six settings, can
+be chance; Atlanta and the majors after it will tell.
+
+**For rating teams they do help, a little** (`vrteams.py`, results in `results/vrteams.txt`; not blind either): at the 12 Reg
+M-C majors the rank correlation between a team's rating and its result was 0.173 without the challenges' results, 0.182 with
+them, 0.187 at three times the weight and 0.186 at six; three was better than none at 9 of 12.
+
+**Do the Seniors and Juniors help?** No (`divisions.py`, results in `results/divisions.txt`; 27 December, not blind, nothing
+fitted). Every major of both seasons was forecast with the younger divisions of the earlier majors left out or added, and
+scored on the Masters' field alone:
+
+| | Masters only | + Seniors | + both | + both, ×5 | Each as a major of its own |
+|---|---|---|---|---|---|
+| Masters team slots right, 44 majors | 89.82% | 89.80% | 89.77% | 89.33% | 89.60% |
+| Better, worse | | 16, 26 | 14, 28 | 8, 34 | 12, 30 |
+
+Counted as players like any other they are about 80 among 500 to 1,000, too few to matter; the more they count, the worse it
+gets, as they play somewhat other Pokémon: a Junior field is 73% the Masters' where as many Masters drawn at random are 79%
+(Seniors 78% and 81%). So the forecast stays with the Masters.
 
 ## Running it
 
 ```
 python3 scripts/fetch-majors.py          # new majors into cache/ (not committed: they hold names)
 python3 scripts/fetch-online.py          # new online tournaments
+python3 scripts/fetch-vr.py vr-dec26-2:2026-12-20:M-D   # a Victory Road challenge: its page, last day, regulation
 cd scripts/meta
 python3 response.py                      # how the meta answers
+python3 ../fetch-divisions.py && python3 divisions.py > results/divisions.txt   # the younger divisions
+python3 vrteams.py > results/vrteams.txt           # Victory Road results in the team ratings
+python3 victoryroad.py > results/victoryroad.txt   # how each Victory Road setting would have done
 python3 publish.py Atlanta 2027-01-15 M-D
 cd ../.. && npx tsx scripts/build-meta.ts   # web/meta.json and src/data/field/
 ```

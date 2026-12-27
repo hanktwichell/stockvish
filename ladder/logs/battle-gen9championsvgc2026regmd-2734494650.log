@@ -1,0 +1,168 @@
+|t:|1798251113
+|gametype|doubles
+|player|p1|Opponent|102|1696
+|player|p2|StockvishMetagross|265|1800
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798251120
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798251122
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|34/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|58/100|[from] item: Sitrus Berry
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p1b: Milotic|Scald|p2b: Sneasler
+|-damage|p2b: Sneasler|89/155
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|80/155|[from] Sandstorm
+|-damage|p2a: Dragonite|158/168|[from] Sandstorm
+|-damage|p1b: Milotic|52/100|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798251125
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Sneasler|Dire Claw|p1a: Sinistcha
+|-damage|p1a: Sinistcha|56/100
+|-status|p1a: Sinistcha|par
+|-damage|p2b: Sneasler|55/155|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p2a: Dragonite|Heat Wave|p1a: Sinistcha|[spread] p1a
+|-miss|p2a: Dragonite|p1b: Milotic
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|move|p1b: Milotic|Ice Beam|p2a: Dragonite
+|-supereffective|p2a: Dragonite|2
+|-damage|p2a: Dragonite|34/168
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|46/155|[from] Sandstorm
+|-damage|p2a: Dragonite|24/168|[from] Sandstorm
+|-damage|p1b: Milotic|47/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798251127
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798251131
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Dragonite|Heat Wave|p1a: Staraptor|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|38/100
+|move|p1b: Milotic|Icy Wind|p2a: Dragonite|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Dragonite|2
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|37/155|[from] Sandstorm
+|-damage|p1a: Staraptor|94/100|[from] Sandstorm
+|-damage|p1b: Milotic|32/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798251131
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798251135
+|move|p1a: Staraptor|Protect||[still]
+|-fail|p1a: Staraptor
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|52/100
+|move|p2a: Basculegion|Liquidation|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Milotic|Scald|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|197/210|[from] Sandstorm
+|-damage|p1b: Milotic|26/100|[from] Sandstorm
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798251139
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|turn|5
+|
+|t:|1798251142
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Milotic
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|12/100
+|move|p1b: Milotic|Scald|p2b: Kingambit
+|-damage|p2b: Kingambit|147/207
+|move|p2b: Kingambit|Low Kick|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798251146
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p1a: Tyranitar|Protect||[still]
+|-fail|p1a: Tyranitar
+|move|p2a: Basculegion|Aqua Jet|p1b: Milotic
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p2b: Kingambit|Low Kick|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|
+|win|StockvishMetagross

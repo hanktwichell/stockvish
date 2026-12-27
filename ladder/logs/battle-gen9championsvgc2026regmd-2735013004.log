@@ -1,0 +1,190 @@
+|t:|1798360989
+|gametype|doubles
+|player|p1|Opponent|170|1733
+|player|p2|StockvishSalamence|102|2038
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798360996
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1798360999
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p2a: Glimmora|Earth Power|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798361003
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Metagross|Stomping Tantrum|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1a: Glimmora|Power Gem|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Glimmora|Earth Power|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|40/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798361006
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1b: Metagross|Stomping Tantrum|p2b: Ninetales
+|-damage|p2b: Ninetales|95/150
+|move|p1a: Glimmora|Earth Power|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|move|p2a: Glimmora|Earth Power|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-enditem|p1a: Glimmora|Focus Sash
+|-damage|p1a: Glimmora|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798361008
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Metagross|atk|1
+|move|p1b: Metagross|Bullet Punch|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|move|p1a: Glimmora|Power Gem|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798361009
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Glimmora|Glimmora, L50, M|1/160
+|turn|5
+|
+|t:|1798361011
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Metagross|Bullet Punch|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Metagross|28/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Glimmora
+|-crit|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: StockvishSalamence|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798361011
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|6
+|
+|t:|1798361014
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Metagross|Bullet Punch|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Metagross|16/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p2b: Ceruledge|Bitter Blade|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|24/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|-damage|p1a: Kingambit|14/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798361016
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Glimmora|Spiky Shield||[still]
+|-fail|p2a: Glimmora
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798361018
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Metagross|Bullet Punch|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Metagross|3/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|upkeep
+|turn|9
+|
+|t:|1798361021
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|move|p1b: Metagross|Stomping Tantrum|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Metagross|0 fnt|[from] Spiky Shield|[of] p2a: Glimmora
+|faint|p1b: Metagross
+|
+|upkeep
+|
+|t:|1798361021
+|switch|p1b: Kingambit|Kingambit, L50, M|14/100
+|turn|10
+|
+|t:|1798361023
+|move|p1b: Kingambit|Sucker Punch|p2a: Glimmora
+|-crit|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|-damage|p1b: Kingambit|5/100|[from] item: Life Orb
+|
+|win|Opponent

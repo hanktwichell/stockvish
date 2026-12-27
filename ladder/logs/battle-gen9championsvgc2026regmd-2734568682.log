@@ -1,0 +1,155 @@
+|t:|1798266597
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1821
+|player|p2|Opponent|169|1753
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regieleki, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798266624
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|turn|1
+|
+|t:|1798266634
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Garchomp|Earth Power|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Annihilape|Drain Punch|p2b: Garchomp
+|-damage|p2b: Garchomp|61/100
+|-damage|p1a: Annihilape|164/187|[from] ability: Rough Skin|[of] p2b: Garchomp
+|
+|upkeep
+|turn|2
+|
+|t:|1798266644
+|move|p1b: Raichu|Zap Cannon|p2a: Heatran
+|-damage|p2a: Heatran|38/100
+|-status|p2a: Heatran|par
+|move|p2b: Garchomp|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Annihilape|Drain Punch|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-heal|p1a: Annihilape|187/187|[from] drain|[of] p2a: Heatran
+|faint|p2a: Heatran
+|
+|upkeep
+|
+|t:|1798266645
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|3
+|
+|t:|1798266655
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|3/100
+|move|p2b: Garchomp|Dragon Pulse|p1b: Rillaboom
+|-damage|p1b: Rillaboom|126/204
+|move|p2a: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p2a: Basculegion|9/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798266656
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798266666
+|switch|p2a: Regieleki|Regieleki, L50|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Garchomp|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|61/207
+|-unboost|p1b: Kingambit|spd|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1a: Annihilape|Rage Fist|p2b: Garchomp
+|-damage|p2b: Garchomp|31/100
+|
+|-heal|p1b: Kingambit|73/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798266676
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Regieleki|Thunderbolt|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Garchomp|Dragon Pulse|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Regieleki
+|-damage|p2a: Regieleki|30/100
+|
+|-heal|p2a: Regieleki|36/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|85/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798266686
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Regieleki|Thunderbolt|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Garchomp|Earth Power|p1a: Annihilape
+|-damage|p1a: Annihilape|130/187
+|move|p1a: Annihilape|Rage Fist|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|
+|-heal|p1a: Annihilape|141/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798266686
+|switch|p2a: Basculegion|Basculegion, L50, M|9/100
+|turn|7
+|
+|t:|1798266688
+|move|p2b: Garchomp|Dragon Pulse|p1a: Annihilape
+|-damage|p1a: Annihilape|65/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|111/187|[from] item: Sitrus Berry
+|move|p2a: Basculegion|Last Respects|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|win|Opponent

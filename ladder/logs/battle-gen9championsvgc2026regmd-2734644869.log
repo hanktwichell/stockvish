@@ -1,0 +1,122 @@
+|t:|1798287539
+|gametype|doubles
+|player|p1|Opponent|102|1790
+|player|p2|Stockvishy|266|1804
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798287547
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798287549
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Raichu|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|189/204
+|move|p1a: Heatran|Heat Wave|p2a: Floette|[spread] p2b
+|-miss|p1a: Heatran|p2a: Floette
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|23/204
+|-damage|p1a: Heatran|90/100|[from] item: Life Orb
+|move|p2a: Floette|Moonblast|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|cant|p2b: Rillaboom|flinch
+|
+|-heal|p1a: Heatran|96/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|35/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798287549
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|2
+|
+|t:|1798287553
+|move|p1a: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|103/173
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Heatran|86/100|[from] item: Life Orb
+|move|p2a: Floette|Moonblast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|37/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Floette
+|-damage|p2a: Floette|48/173
+|
+|-heal|p1a: Heatran|92/100|[from] Grassy Terrain
+|-heal|p2a: Floette|58/173|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|43/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798287555
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798287557
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Heatran|98/100|[from] Grassy Terrain
+|-heal|p2a: Floette|68/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798287558
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798287560
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-crit|p1a: Heatran
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Heatran
+|move|p1b: Regidrago|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Sneasler
+|move|p2a: Floette|Moonblast|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|Stockvishy

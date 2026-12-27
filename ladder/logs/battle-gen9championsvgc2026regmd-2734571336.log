@@ -1,0 +1,257 @@
+|t:|1798267264
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1888
+|player|p2|Opponent|102|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798267283
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-fail|p1b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1b: Dragonite
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-fail|p1b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1b: Dragonite
+|turn|1
+|
+|t:|1798267311
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Incineroar|Fake Out|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2a: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798267333
+|move|p1b: Dragonite|Heat Wave|p2a: Staraptor|[spread] p2b
+|-miss|p1b: Dragonite|p2a: Staraptor
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|87/100
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p2a: Staraptor|Close Combat|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|144/168
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|upkeep
+|
+|t:|1798267335
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|3
+|
+|t:|1798267348
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Dragonite|Heat Wave|p2b: Gholdengo|[spread] p2a
+|-activate|p2b: Gholdengo|move: Protect
+|-damage|p2a: Staraptor|79/100
+|move|p1a: Basculegion|Liquidation|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p2a: Staraptor|Close Combat|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|96/168
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798267354
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p1b: Dragonite|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Regidrago|1
+|-damage|p2a: Staraptor|64/100
+|-damage|p2b: Regidrago|83/100
+|move|p1a: Basculegion|Liquidation|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|52/100
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|100/100
+|-singleturn|p2a: Staraptor|move: Roost
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798267360
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798267366
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|move|p1a: Sneasler|Rock Slide|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Staraptor|85/100
+|-damage|p2b: Gholdengo|87/100
+|-damage|p1a: Sneasler|140/155|[from] item: Life Orb
+|cant|p2a: Staraptor|flinch
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|turn|7
+|
+|t:|1798267373
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|56/100
+|-damage|p1a: Sneasler|125/155|[from] item: Life Orb
+|move|p1b: Dragonite|Heat Wave|p2b: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Staraptor|41/100
+|-damage|p2b: Gholdengo|36/100
+|move|p2a: Staraptor|Close Combat|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|52/168
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Gholdengo|Make It Rain|p1b: Dragonite|[spread] p1a,p1b
+|-damage|p1a: Sneasler|5/155
+|-damage|p1b: Dragonite|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Dragonite
+|
+|upkeep
+|
+|t:|1798267376
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|8
+|
+|t:|1798267379
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|18/100
+|-damage|p1a: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p1a: Sneasler
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798267380
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Regidrago|Regidrago, L50|52/100
+|turn|9
+|
+|t:|1798267383
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798267385
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Gholdengo|Make It Rain|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Kingambit|178/207
+|-damage|p1b: Basculegion|180/210
+|-unboost|p2b: Gholdengo|spa|2
+|move|p1b: Basculegion|Last Respects|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798267387
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p2a: Regidrago|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Basculegion
+|-damage|p2a: Regidrago|42/100|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|turn|12
+|
+|t:|1798267389
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798267391
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1798267393
+|move|p2b: Gholdengo|Protect||[still]
+|-fail|p2b: Gholdengo
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|win|StockvishTyranitar

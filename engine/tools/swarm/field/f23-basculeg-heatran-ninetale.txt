@@ -1,55 +1,5 @@
 # Ladder field: Basculegion / Heatran / Ninetales-Alola / Regidrago / Rillaboom / Staraptor
-# 70 of 5498 games since 2026-12-24T09:00; rebuilt from 123 games; 3 of 30 item and move slots filled from usage data, all spreads guessed
-
-Staraptor @ Staraptite
-Ability: Intimidate
-Level: 50
-EVs: 29 HP / 1 Atk / 4 SpD / 32 Spe
-Jolly Nature
-- Close Combat
-- Protect
-- Brave Bird
-- Tailwind
-
-Basculegion @ Focus Sash
-Ability: Adaptability
-Level: 50
-EVs: 32 Atk / 2 SpD / 32 Spe
-Jolly Nature
-- Last Respects
-- Protect
-- Aqua Jet
-- Liquidation
-
-Heatran @ Shuca Berry
-Ability: Flash Fire
-Level: 50
-EVs: 32 HP / 32 SpA / 2 SpD
-Modest Nature
-- Heat Wave
-- Flash Cannon
-- Protect
-- Earth Power
-
-Ninetales-Alola @ Light Clay
-Ability: Snow Warning
-Level: 50
-EVs: 2 HP / 32 SpA / 32 Spe
-Timid Nature
-- Aurora Veil
-- Blizzard
-- Hypnosis
-- Freeze-Dry
-
-Regidrago @ Life Orb
-Ability: Dragon's Maw
-Level: 50
-EVs: 2 HP / 32 SpA / 32 Spe
-Timid Nature
-- Dragon Energy
-- Draco Meteor
-- Dragon Pulse
-- Earth Power
+# Sets as 38 of our games with the player who brought it most say (engine/tools/logs/field_sheets.js)
 
 Rillaboom @ Assault Vest
 Ability: Grassy Surge
@@ -57,6 +7,56 @@ Level: 50
 EVs: 32 HP / 15 Atk / 19 SpD
 Adamant Nature
 - High Horsepower
-- Wood Hammer
-- Grassy Glide
 - Fake Out
+- Grassy Glide
+- Wood Hammer
+
+Heatran @ Shuca Berry
+Ability: Flash Fire
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Quiet Nature
+- Earth Power
+- Protect
+- Heat Wave
+- Flash Cannon
+
+Regidrago @ Choice Scarf
+Ability: Dragon's Maw
+Level: 50
+EVs: 2 HP / 32 SpA / 32 Spe
+Modest Nature
+- Dragon Energy
+- Dragon Pulse
+- Draco Meteor
+- Earth Power
+
+Basculegion @ Focus Sash
+Ability: Adaptability
+Level: 50
+EVs: 2 HP / 32 Atk / 32 Spe
+Adamant Nature
+- Last Respects
+- Liquidation
+- Protect
+- Aqua Jet
+
+Ninetales-Alola @ Light Clay
+Ability: Snow Warning
+Level: 50
+EVs: 1 HP / 32 SpA / 1 SpD / 32 Spe
+Timid Nature
+- Aurora Veil
+- Blizzard
+- Hypnosis
+- Freeze-Dry
+
+Staraptor @ Staraptite
+Ability: Intimidate
+Level: 50
+EVs: 1 HP / 32 Atk / 1 SpD / 32 Spe
+Jolly Nature
+- Close Combat
+- Brave Bird
+- Protect
+- Tailwind

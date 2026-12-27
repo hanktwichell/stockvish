@@ -56,6 +56,36 @@ const { base, start, ready, think } = require('./serve.cjs');
     await page.waitForSelector('#opp-points .points-table');
     assert.match(await page.locator('#opp-points').innerText(), /in 3 games of this set/);
 
+    // A guided review of all the games: the costliest turns first, each on its own game's board.
+    await page.click('[data-tab=battle]');
+    await load(`https://replay.pokemonshowdown.com/${IDS[1]}`);
+    await page.waitForSelector('#match-guided');
+    await page.click('input[name=replay-side][value="0"]');
+    assert.equal(await page.innerText('#match-guided'), 'Guided review of all 3 games');
+    await page.click('#match-guided');
+    await page.waitForSelector('#review-box .guided', { timeout: 300000 });
+    const asked = [];
+    while (await page.locator('#review-box [data-stop]').count()) {
+      const [, game, turn] = /Game (\d), turn (\d+): what would you play/.exec(await page.innerText('#stop h3'));
+      assert.deepEqual(await page.evaluate(() => [S.replay.id, S.replaySide, S.replayTurn, S.board.turn]), [IDS[game - 1], 0, Number(turn), Number(turn)]);
+      await page.locator('#review-box [data-stop]').first().click();
+      asked.push({ game, turn });
+      await page.click('#review-box [data-next]');
+      await page.waitForFunction(() => !document.querySelector('#review-box .stop-reveal table'));
+    }
+    assert.ok(asked.length <= 5);
+    assert.match(await page.innerText('#review-box h3'), asked.length ? /better play on \d of \d/ : /No clear mistakes in this match/);
+    const log = await page.evaluate(() => JSON.parse(localStorage.getItem('vgc.coachLog')));
+    assert.deepEqual(log.map(g => [g.key, g.won]), IDS.map((id, i) => [`${id}:0`, i !== 1]), 'each game counts by itself');
+    assert.equal(log.flatMap(g => g.slips).length, asked.length);
+    const cost = asked.map(a => log[a.game - 1].slips.find(s => s.turn === Number(a.turn)).cost);
+    assert.deepEqual(cost, [...cost].sort((a, b) => b - a), 'the costliest first');
+    if (process.argv.includes('--shot')) await page.locator('#import-card').screenshot({ path: 'scratch/match-guided.png' });
+    await page.click('#review-box [data-full="2"]');
+    await page.waitForSelector('#review-box [data-full-review] table');
+    assert.equal(await page.evaluate(() => S.replay.id), IDS[2]);
+    console.log(`  guided review of a match: ${asked.length} turns`);
+
     // The match's own link opens game 1. A log of a game brings the others too.
     await load(`https://play.pokemonshowdown.com/${MATCH}`);
     await page.waitForSelector('[data-match-game]');

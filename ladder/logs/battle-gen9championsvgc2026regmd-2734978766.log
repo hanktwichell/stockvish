@@ -1,0 +1,174 @@
+|t:|1798351690
+|gametype|doubles
+|player|p1|Opponent|170|1731
+|player|p2|StockvishMetagross|170|1860
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Gardevoir, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798351698
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798351702
+|switch|p2b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Milotic|Hypnosis|p1a: Archaludon
+|-status|p1a: Archaludon|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798351706
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p1b: Golisopod|Iron Head|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|20/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|32/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798351712
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100 slp
+|move|p2b: Rillaboom|Fake Out|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|94/100 slp
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Basculegion|Wave Crash|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Basculegion|94/100|[from] Recoil
+|move|p2a: Milotic|Hypnosis|p1a: Basculegion|[miss]
+|-miss|p2a: Milotic|p1a: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Basculegion|100/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|100/100 slp|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798351713
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|4
+|
+|t:|1798351716
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Basculegion|Wave Crash|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|cant|p1b: Archaludon|slp
+|move|p2a: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798351719
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|cant|p1a: Basculegion|slp
+|move|p2b: Raichu|Focus Blast|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p2a: Milotic|Muddy Water|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|73/100 slp
+|
+|-weather|none
+|-heal|p1a: Basculegion|79/100 slp|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798351720
+|switch|p1b: Golisopod|Golisopod-Mega, L50, F|100/100
+|turn|6
+|
+|t:|1798351723
+|cant|p1a: Basculegion|slp
+|move|p2b: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2a: Milotic|Hypnosis|p1b: Golisopod
+|-status|p1b: Golisopod|slp|[from] move: Hypnosis
+|cant|p1b: Golisopod|slp
+|
+|upkeep
+|
+|t:|1798351724
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|7
+|
+|t:|1798351727
+|move|p2b: Raichu|Zap Cannon|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-enditem|p1a: Pelipper|Focus Sash
+|-damage|p1a: Pelipper|1/100
+|-status|p1a: Pelipper|par
+|move|p2a: Milotic|Muddy Water|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|0 fnt
+|-damage|p1b: Golisopod|71/100 slp
+|-unboost|p1b: Golisopod|accuracy|1
+|faint|p1a: Pelipper
+|cant|p1b: Golisopod|slp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798351729
+|-curestatus|p1b: Golisopod|slp|[msg]
+|move|p1b: Golisopod|Sucker Punch|p2a: Milotic
+|-damage|p2a: Milotic|150/202
+|move|p2b: Raichu|Zap Cannon|p1b: Golisopod
+|-damage|p1b: Golisopod|15/100
+|-status|p1b: Golisopod|par
+|move|p2a: Milotic|Muddy Water|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|StockvishMetagross
