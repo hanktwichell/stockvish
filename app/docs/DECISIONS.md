@@ -66,3 +66,19 @@ DESIGN.md.) Add new entries at the end; never rewrite one.
 ## 2026-12-27: the guide's damage counts only the two Pokémon that meet
 - **Why:** reason not given.
 - **Who:** session.
+
+## 2026-12-27: stop improving the app after the current releases
+- **What:** once the current tasks are released, only fixes, no new features, unless the owner asks.
+- **Why:** reason not given.
+- **Who:** owner.
+
+## 2026-12-27: Play's characters are Gen 4 Pokémon trainers with official sprites
+- **What:** the bots are Gen 4 trainers with Showdown's trainer sprites; engines show Platinum sprites from PokeAPI; both loaded by address. Two names changed: Artist Pascal (id `priya`) and Scientist Ilya (id `ilse`); ids are kept.
+- **Why:** reason not given.
+- **Rejected:** our own generated avatars (deleted, with `scripts/art/bots.py` that drew them).
+- **Who:** owner (the characters and sprites). The reason for the two name changes was not given.
+
+## 2026-12-27: Metagross 0.3 has no Play build
+- **What:** Play offers Metagross 0.1 and 0.2 only.
+- **Why:** 0.3 is listed as 0.2 plus an opponent memory, which the app doesn't use.
+- **Who:** session.
