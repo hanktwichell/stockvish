@@ -62,7 +62,7 @@ impl Reader {
 /// The same action, whether or not it Mega Evolves on the way
 pub fn alike(a: &Joint, b: &Joint) -> bool { (0..2).all(|i| match (a[i], b[i]) { (Act::Move { slot, target, .. }, Act::Move { slot: s, target: t, .. }) => slot == s && target == t, (x, y) => x == y }) }
 /// An action of the other side: how likely each of the fitted players is to take it, then some other sensible player
-pub const KINDS: usize = 4;
+pub const KINDS: usize = 5;
 pub type Guess = (Joint, [f32; KINDS]);
 /// What `side` might do here, by each kind of player
 pub fn expect<J: Judge + ?Sized>(r: &[Reader], judge: &J, c: &Chart, b: &Battle, side: usize) -> Vec<Guess> {
@@ -84,6 +84,11 @@ impl Watch {
     pub fn one(p: f32, cap: f32) -> Watch { let mut s = [0.0; KINDS]; s[0] = p; s[KINDS - 1] = 1.0 - p; Watch::new(s, cap) }
     /// Chances again, none of those we began with below the least (a kind that began with none stays out)
     fn level(&mut self) { for _ in 0..2 { let t: f32 = self.odds.iter().sum(); for x in &mut self.odds { if *x > 0.0 { *x = (*x / t).max(LEAST); } } } let t: f32 = self.odds.iter().sum(); self.odds.iter_mut().for_each(|x| *x /= t); }
+    /// Whom this player seems to be, as the one number the harness keeps between games: 0.1 for each kind before it, then its chance; 0.5 if it is nobody we know.
+    /// Earlier versions kept `trust` there, which is hardly ever below 0.4
+    pub fn sign(&self) -> f32 { let k = (0..KINDS).max_by(|&a, &b| self.odds[a].total_cmp(&self.odds[b])).unwrap(); if k == KINDS - 1 { 0.5 } else { 0.1 * (k as f32 + self.odds[k].min(0.98)) } }
+    /// Begins a game with what the last one said, for the most part. The harness hands `sign` back as 0.8 x + 0.16
+    pub fn recall(&mut self, kept: f32) { let x = (kept - 0.16) / 0.08; if !(0.0..(KINDS - 1) as f32).contains(&x) || self.odds[x as usize] <= 0.0 { return; } let w = 0.8 * x.fract(); for (k, o) in self.odds.iter_mut().enumerate() { *o = (1.0 - w) * *o + if k == x as usize { w } else { 0.0 }; } }
     pub fn trust(&self) -> f32 { self.cap * (1.0 - self.odds[KINDS - 1]) }
     /// What to expect given `g`: the fitted players' predictions, each by its chance
     pub fn mix(&self, g: &[Guess]) -> Vec<(Joint, f32)> { let t = (1.0 - self.odds[KINDS - 1]).max(1e-6); g.iter().map(|(j, q)| (*j, (0..KINDS - 1).map(|k| self.odds[k] * q[k]).sum::<f32>() / t)).collect() }
