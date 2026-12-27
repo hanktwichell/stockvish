@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 10:29 UTC
+Updated: 2026-12-27 10:47 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -34,7 +34,7 @@ On the builder's machine unless said otherwise. This machine runs only a sleep t
 
 - **Two-helper test of training apart** (started 09:17 UTC on Dec 27, commit `03eace5c4`, 4 to 5 hours; helper sessions on branches `claude/garchomp-helper-1`, trains together, and `claude/garchomp-helper-2`, trains apart). Command: `candidate/lab/swarm/test.sh ROLE W MYBRANCH OTHERBRANCH`, instructions in `candidate/lab/swarm/HELPER.md`; skips finished steps after a restart. Rule: works if training in eight parts keeps at least 75% of the gain of training in one place, lower end above 50%, and 16,000 quick games aren't clearly below 50; under 50%: doesn't work; between or not: one repair, the same training with a momentum that fades to zero (LOG.md, "how the helpers' networks are averaged"). For the big run the better held-out loss decides if clear, otherwise the fixed momentum.
 - Finished 09:08 UTC on Dec 27: the preview check. Averaging dropped, no ladder model not shown (LOG.md).
-- **Prepared, not started: the big run** (`candidate/lab/big/run.sh K N W`, eight helpers, three lots of 2 million games, about 10 hours). Starts only when the two-helper result has been checked by the manager and the test's results are copied off the helper branches. The scripts are read and accepted (LOG.md). Reading rule: narrow against wide 8,000 games at one second picks; the winner against c64, 16,000 games on new seeds, lower end above 50, decides.
+- **Prepared, not started: the big run** (`candidate/lab/big/run.sh K N W`, eight helpers, three lots of 2 million games, about 10 hours). Starts as soon as the two-helper test (or its one repair) passes its rule: the owner's word, Dec 27, 10:46. The manager checks the raw files during the first 1 h 35 and stops the run before the first training if the reading was wrong. First the test's results are copied off the helper branches. The scripts are read and accepted (LOG.md). Reading rule: narrow against wide 8,000 games at one second picks; the winner against c64, 16,000 games on new seeds, lower end above 50, decides.
 - **Then, by itself** (`candidate/lab/queue/after2.sh`):
   1. Done 09:35: check 2 step 2, the reader of opponents' habits, dropped (+0.92 ± 0.62 points, 2 needed; LOG.md).
   2. Done 09:37: count (b), do people keep a plan that won, fails (LOG.md). About Jan 3: one check whether a small correction of the best-of-three forecast holds on new public sets.
@@ -44,7 +44,7 @@ On the builder's machine unless said otherwise. This machine runs only a sleep t
 ## Next steps
 Calendar: final candidate frozen about Jan 8, final tests Jan 8 to 11, reserve to Jan 14.
 
-0. Swarm plan (`candidate/docs/SWARM.md`, checked with changes, see LOG.md): the builder starts two helper sessions for a 4-hour test of training apart. Check its result; only then six more. First kill point about Dec 29, strength test Jan 5 to 7. The final test, brought up to date by Dec 30, goes to the owner, who must say yes by Jan 7.
+0. Swarm plan (`candidate/docs/SWARM.md`, checked with changes, see LOG.md): the builder starts two helper sessions for a 4-hour test of training apart. Six more start when it passes; check the raw files at once. First kill point about Dec 29, strength test Jan 5 to 7. The final test, brought up to date by Dec 30, goes to the owner, who must say yes by Jan 7.
 1. Each queued test: recompute from the raw file, apply its rule, add to [LOG.md](../LOG.md), tell the owner.
 2. Approve or refuse the switches' run if its trial misbehaves.
 3. Follow Salamence v1.5's tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.

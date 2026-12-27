@@ -513,3 +513,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Read the diff from a322cc45d: the new stop rule is right (three worse in a row only in the second half; more than 0.01 above the start at any time), the leader keeps its momentum to itself, texts corrected. The two-helper results are copied to candidate/results/phase1/swarm/ before any helper starts the big run.
 - Traffic about 0.6 GB a run by the builder's count (my 1.6 GB assumed the networks twice as large). Repository 761 MB before the run.
 - Left before the start: the two-helper result, the fading comparison, my check of both.
+
+## 2026-12-27 10:47: Hank lets the six other helpers start when the test passes
+
+- Hank, typed in the builder's session at 10:46 UTC (read there): "keep cooking, start the other six when the test passes".
+- So the six start as soon as the two-helper test passes its rule, or its one repair by the same marks, without waiting for my check. This overturns "six more only after that result is checked".
+- My check goes on beside it: the six first make games for about 1 h 35 that don't depend on the averaging. If the reading is wrong, I tell the builder before the first training starts. Raw files are copied to the builder's branch first.
+- Limits unchanged: eight running at once, 14 opened at most.
