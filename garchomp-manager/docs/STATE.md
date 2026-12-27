@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 14:51 UTC
+Updated: 2026-12-27 17:50 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -41,7 +41,7 @@ On the builder's machine unless said otherwise. This machine runs only a sleep t
 - **Then, by itself** (`candidate/lab/queue/after2.sh`):
   1. Done 09:35: check 2 step 2, the reader of opponents' habits, dropped (+0.92 ± 0.62 points, 2 needed; LOG.md).
   2. Done 09:37: count (b), do people keep a plan that won, fails (LOG.md). About Jan 3: one check whether a small correction of the best-of-three forecast holds on new public sets.
-  3. "All switches in one run" (many search settings switched at random in every game): trial fine; first run 09:41 to about 17:45 UTC on Dec 27, one look. Rule in the builder's log, commits `580252337` and `b68cbf06c`, with one change ordered at 08:01 UTC on Dec 27: base network **b64**, control **a64**, not c64, because c64 is now v1.5's battle network. It is in the script. What makes the run count: LOG.md, "control rule for the switches". A failed bundle would be a third failed lever.
+  3. "All switches in one run": first run read 17:49 on Dec 27, it counts, four leads. **Second run** at one second a move on b64 (two arms of 5,000 pairs, about 29 hours, one look; rule: LOG.md, "switches' first run counts") starts now on the builder's machine. If arm 1 misses, the lever is closed.
   4. The free training run that learns from results alone: **only with the manager's OK**.
 
 ## Next steps

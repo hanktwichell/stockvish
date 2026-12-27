@@ -583,3 +583,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Agreement of 08:43: larger self-play is Garchomp's; Salamence runs small rounds only when its own three items are used up, after telling us. It started one (300,000 games by c64) with two items still open, and corrected that itself.
 - Decision: no objection, it may finish and go into v1.6 if it passes Salamence's rules. Seeds, pool and commit in its log; a second round only after telling both of us. Both sessions told.
 - Effect: the engine to beat may be about a point stronger. Builder's odds of showing "better than the newest Salamence" by Jan 8: 40%, was 50%.
+
+## 2026-12-27 17:50: switches' first run counts, four leads; the second run tests a whole set at full time
+
+- Read once by the builder, recomputed by me from both raw files (34,000 and 8,500 pairs, none missing) with my own regression: same values. Controls hold: a third fewer steps -1.04 ± 0.48 and -1.15 ± 0.96, both empty switches level. The run COUNTS.
+- Four go on by the rule: new throws twice as fast, two throws of every cell first, cheap extra throws, best win chance among moves with half the top share. Leads only; no number of this run is a gain. 0.45 to 0.82 false ones expected in such a run.
+- Without the pairs that shared the machine the time costs are the same; "new throws twice as fast" at 400 steps falls to +0.34 ± 1.58.
+- Builder asks to replace the 400-step second run by a full-time run (one second a move, 10,000 pairs on b64, about 29 hours), before any game. Agreed, with another design: single switches at ± 0.82 would most likely miss gains of 0.5. Arm 1: the set of two throws first, cheap throws and best win chance against none, 5,000 pairs, 95% lower end above zero or the lever is closed. Arm 2: the same set with "answers their likeliest replies" against without, 5,000 pairs, 99%.
+- Then one match of the set on our own network after round 10, 8,000 games at one second, lower end above 50. Only that number may be quoted.
+- Drawing moves in four kinds of turn shows no cost (worst -0.30 ± 0.40): leads for bar 2, next step an exploiter with a copy.
