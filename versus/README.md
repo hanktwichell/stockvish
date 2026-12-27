@@ -57,6 +57,7 @@ Running since December 27, 2026: Tyranitar v1.12 (`fb5280ef`), Dragonite v1.12 (
 Tyranitar v1.12 plays with exactly v1.11's match settings. Its changes are made for the ladder, and its session expects no gain against engines. Dragonite v1.12 mostly changes team preview: its race is played
 by Salamence's policy, and a network trained on our ladder games has a say. Its book of openings for two ladder teams is left out, as none of our 15 teams is in it. Its session expects little of the gap to Salamence to close.
 - **Salamence v1.4 beat Dragonite v1.12 1,206-819 (59.6% ± 2.3) with open sheets**, 426-249 in sets (63.1% ± 3.8). Dragonite did as well as v1.9 (-0.1 points ± 2.8). See `results/salamence23/RESULTS.md`.
+- **Tyranitar v1.12 beat Dragonite v1.12 1,168-857 (57.7% ± 2.1) with open sheets**, 406-269 in sets (60.1% ± 3.3). The gap is the same as between v1.11 and v1.9 (± 2.8 points). See `results/tyranitar17/RESULTS.md`.
 
 ## Tyranitar v1.11 against Dragonite v1.9 and Salamence v1.4
 
