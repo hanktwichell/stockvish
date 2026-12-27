@@ -40,3 +40,4 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 27, session.** Doubles round 5's network is not taken on and 1.2 stays: 52.9% ±3.2 over 800 games ([49.7, 56.0]), where the rule set before asked for the whole interval above 50%. No Showdown match, no added games.
 - **Dec 27, session (plan; not started, waits for the owner's yes).** Doubles round 6: round 5's network plays itself with the corrected damage estimates of aea586db0 and is trained on those games, as the estimates come back only with a
   network trained on them. They are part of the program, so the arena cannot hold both sides: judged in Showdown against 1.2 over 1,000 games, whole 95% interval above 50% and no fault.
+- **Dec 27, owner.** Doubles development is on hold for a week, until Jan 3, 2027: round 6 is not started. Doubles 1.2 stays on the ladder and singles goes on.

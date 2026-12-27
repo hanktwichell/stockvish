@@ -7,7 +7,7 @@ Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/si
 Ditto is Stockvish's pair of players for Showdown's random formats, developed side by side: doubles (`gen9championsrandomdoublesbattle`, `ditto/`) and
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.1, both on the account StockvishDitto.
 Singles 1.1 (the network sees damage and speed) has played on the ladder since 09:27 UTC Dec 27.
-Running: singles self-play round 5 here. Doubles round 5 did not pass (1.2 stays); round 6 is planned and waits for the owner's yes.
+Running: singles self-play round 5 here. Doubles round 5 did not pass (1.2 stays); round 6 is planned; doubles development is on hold until Jan 3, 2027 (owner, Dec 27).
 Next: train the singles network `f3` on round 5's games and match it against 1.1.
 
 ## Versions
@@ -31,13 +31,13 @@ The integrator's session plays the ladder games, not this one.
 - **Then, rule set beforehand**: a network trained on from `f2` with g5 and older games, judged by `judge.py` on games none learned from, then against 1.1 at equal time,
   about 1,000 games; 1.2 if the whole 95% interval is above 50%.
 
-No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) waits for the owner's yes to round 6.
+No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
 1. **Singles: when round 5 is in**, train, judge and match as under "Running now".
 2. Singles: make a look at a position cheaper (12.5 us against 4 on unrelated positions; about 1.7 times the time a move).
 3. Singles: look at 1.1's ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
-4. **Doubles: round 6**, not started; **waits on the owner's yes, given in the helper session**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
+4. **Doubles: round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
    1,000 games; a new version only if the whole 95% interval is above 50% and there is no fault ([LOG](LOG.md)).
 5. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
