@@ -37,3 +37,10 @@ and the day it was decided is not. Where no reason is written, none was given.
 | No. | Date | Decision | Why, evidence |
 |---|---|---|---|
 | 20 | Dec 26 | The Elo fit halves a step that does not lower the cost (commit `b2a43e854`) | The fit did not always settle: Tyranitar v1.10 had come out about 120 points too low |
+
+## Session, the round with Dragonite v1.12 and Tyranitar v1.12
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 21 | Dec 27 | Dragonite v1.12's opening book (`book=`) is left out of matches | Its session said it does nothing with our 15 teams | |
+| 22 | Dec 27 | The new round uses Dragonite v1.12 before its ladder round | It is frozen | Playing Tyranitar v1.12 against Dragonite v1.9 |

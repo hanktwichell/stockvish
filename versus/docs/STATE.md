@@ -1,76 +1,92 @@
 # Versus: state
 
-Updated: 2026-12-27 12:57 UTC
+Updated: 2026-12-27 14:34 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
 
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
-final scores and keeps the engine Elo page. Versions being matched: Dragonite v1.9, Salamence v1.4, Tyranitar v1.11, Metagross v0.2.
-Six matches are running, each in its own cloud session. metagross4-6 are final, published and in the Elo (commit `00ebf23b7`).
-Next: as each running one finishes, check it, publish the result, add the closed-sheet ones to the Elo, and tell the owner the score.
+final scores and keeps the engine Elo page. A new round of six matches between Dragonite v1.12, Tyranitar v1.12 and Salamence v1.4 started
+at 14:33 UTC on Dec 27; three matches of the earlier rounds are still finishing. tyranitar13-15 are final and published (scores in
+`versus/README.md`). Next: publish each running match as it finishes, then add the closed-sheet ones to the Elo.
 
 ## Versions
 
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
-| Dragonite v1.9 | in play | `1d1c9eba4656e7d620798c23b54cafa4b4b3e822` | each match's `results/<name>/run.sh`; files in that commit | Dragonite's state file |
-| Tyranitar v1.10 | matches finished | `c1970a17d1890a5bf64061f40e3d8431628a3ad0` | as above; plays through v1.9's harness | `results/tyranitar12/` |
-| Tyranitar v1.12 | with the integrator, not known to be released; not matched yet | `fb5280ef8` (`claude/bold-fermat-k1jrsz`) | settings and network checksums in Tyranitar's state file | its session expects no gain against engines |
-| Tyranitar v1.11 | in play | `61d36946a11468962ad4e5b79d23cad514e1b96e` | as above; its own commit's harness | README |
-| Salamence v1.4 | in play | `a2f16218ebb81e5ff4bb64bca4cd28a1c6978c7e` | as above, with `SAL_SET`; needs AMX | `results/salamence19/` to `22/` |
+| Dragonite v1.12 | frozen, one ladder round later on Dec 27; being matched | `c4dcef458b26f68b84c15c54fca088e4c74f5567` | `results/tyranitar17/run.sh` (open), `19/run.sh` (closed), confirmed by its session; files in that commit | Dragonite's state file |
+| Dragonite v1.9 | earlier rounds; no match of it left running | `1d1c9eba4656e7d620798c23b54cafa4b4b3e822` | each match's `results/<name>/run.sh` | README |
+| Tyranitar v1.12 | on both ladders since 14:30 UTC Dec 27; being matched | `fb5280ef8c84b9f03cd882c9067837fdb8edb90e` | match settings exactly v1.11's; network checksums in Tyranitar's state file | `results/tyranitar17/` to `20/` (running) |
+| Tyranitar v1.11 | earlier round, finishing | `61d36946a11468962ad4e5b79d23cad514e1b96e` | `results/<name>/run.sh`; its own commit's harness | README |
+| Salamence v1.4 | in play; being matched. v1.5 is training | `a2f16218ebb81e5ff4bb64bca4cd28a1c6978c7e` | `run.sh`, with `SAL_SET`; needs AMX | `results/salamence19/` to `22/` |
 | Metagross v0.3 | candidate, on the ladder since Dec 27; no matches set up | `54f7c92e6` | Metagross's state file | |
-| Metagross v0.2 | candidate, never took its final test | `7c52c5f27a45ffd695d1154cf33d42232298de5c` | as above; needs AMX | `results/metagross1/` to `3/` |
+| Metagross v0.2 | candidate, never took its final test; matches finishing | `7c52c5f27a45ffd695d1154cf33d42232298de5c` | `run.sh`; needs AMX | `results/metagross1/` to `6/` |
 
-All matches use the file of real teams without our 15 teams (checksum in `setup.sh`). Sha256 of the engines' own network files are not recorded here.
+Dragonite v1.12's team preview runs best with AMX. All matches use the file of real teams without our 15 teams (checksum in `setup.sh`).
+Sha256 of the engines' own network files are not recorded here.
 
 ## Running now
 
-Each runs in its own cloud session on branch `claude/versus-<name>`, pushes partial results about every 5 minutes, and resumes after a stop
-(`versus/RUNNING.md`; they have survived container restarts). Command there: `MINUTES=115 versus/results/<name>/run.sh W`, again until complete.
-Output: `versus/<name>/` (page) and `versus/results/<name>/saved/` (hourly copies of games and memories), both pushed.
+Each match runs in its own cloud session on branch `claude/versus-<name>`, pushes partial results about every 5 minutes, and resumes after a stop
+(`versus/RUNNING.md`). Command there: `MINUTES=115 versus/results/<name>/run.sh W`, again until complete; `W` comes from `setup.sh` with the
+commits named at the top of each `run.sh`. Output: `versus/<name>/` (page) and `versus/results/<name>/saved/` (hourly copies of games and
+memories), both pushed.
 
-| Name | Match | Sheets | Games | Had at about 12:55 | Expected end (UTC, Dec 27, estimated from the recent rate) |
-|---|---|---|---|---|---|
-| tyranitar13 | Dragonite v1.9 - Tyranitar v1.11 | open | 2,025 | 1,996 | about 13:10 |
-| tyranitar14 | Salamence v1.4 - Tyranitar v1.11 | open | 2,025 | 1,964 | about 13:20 |
-| tyranitar15 | Dragonite v1.9 - Tyranitar v1.11 | closed | 2,250 | 2,039 | about 13:45 |
-| tyranitar16 | Salamence v1.4 - Tyranitar v1.11 | closed | 2,250 | 2,010 | about 14:00 |
-| metagross7 | Metagross v0.2 - Tyranitar v1.11 | open | 2,025 | 1,381 | about 15:30 |
-| metagross8 | Metagross v0.2 - Tyranitar v1.11 | closed | 2,250 | 1,420 | about 16:00 |
+**Earlier rounds** (counts from the branches' last commits, about 14:30 UTC):
 
-The plan's 5-hour usage limit stopped the metagross4-6 sessions at 08:11-08:22 UTC on Dec 27. They did not resume by themselves; the Versus
-session woke them by message at 12:40. No games were lost.
+| Name | Match | Sheets | Had | Expected end (UTC, Dec 27) |
+|---|---|---|---|---|
+| tyranitar16 | Salamence v1.4 - Tyranitar v1.11 | closed | 2,228 of 2,250 | very soon |
+| metagross7 | Metagross v0.2 - Tyranitar v1.11 | open | 1,786 of 2,025 | about 16:00-17:00 |
+| metagross8 | Metagross v0.2 - Tyranitar v1.11 | closed | 1,839 of 2,250 | about 16:00-17:00 |
+
+**New round, started 14:33 UTC** (no branches pushed and no short-test reports yet at 14:35). Expected end about 23:30 Dec 27 to 00:30 Dec 28.
+
+| Name | Match | Sheets | Games | Compare with |
+|---|---|---|---|---|
+| tyranitar17 | Dragonite v1.12 - Tyranitar v1.12 | open | 2,025 | tyranitar13 |
+| tyranitar18 | Salamence v1.4 - Tyranitar v1.12 | open | 2,025 | tyranitar14 |
+| tyranitar19 | Dragonite v1.12 - Tyranitar v1.12 | closed | 2,250 | tyranitar15 |
+| tyranitar20 | Salamence v1.4 - Tyranitar v1.12 | closed | 2,250 | tyranitar16 |
+| salamence23 | Dragonite v1.12 - Salamence v1.4 | open | 2,025 | salamence19 |
+| salamence24 | Dragonite v1.12 - Salamence v1.4 | closed | 2,250 | salamence21 |
+
+A plan usage limit can stop match sessions without a report (it stopped metagross4-6 on Dec 27; they did not resume by themselves, and no games
+were lost when woken). If a report is late, check the branches and wake the session by message.
 
 **Rule for reading:** only the full number of games, with 95% intervals; no early partial numbers.
 Open sheets: 675 sets of three, all three games always played, new player names each set. Closed sheets: 10 games a pairing; memories
 start empty and last the whole match.
 
-**Finished, sent to the integrator to merge to `main`:** metagross1 to 6 (scores in `versus/README.md`; commit `00ebf23b7` has 4-6 and the
-refitted Elo). Not on `main` when checked at 12:57 UTC.
+**On `main`:** metagross1 to 6 and the Elo with them (merge `8eabc874d`). The integrator was asked to merge `a4dbaa314` (the new round's setup);
+not on `main` when checked at 14:35 UTC.
 
 ## Next steps
 
 1. **As each match finishes:** `tools/take.sh <name>` (`PLANNED=2025` for open sheets); `tools/fin3.py` (open) or `tools/fin2.py` (closed),
-   comparing tyranitar13 with tyranitar11, 14 with salamence20, 15 with tyranitar12, 16 with salamence22, metagross7 with metagross3,
-   metagross8 with metagross6; `python3 report.py results/<name>/games.jsonl`; write the "How to read it" notes (examples in `tools/`);
-   `tools/done.sh`; tell the owner the final score.
-2. **After tyranitar13-16:** add to `MATCHES` in `elo.py` `('d19','t111',*score('results/tyranitar15/games.jsonl'))` and
-   `('s14','t111',*score('results/tyranitar16/games.jsonl','salamence'))`. **After metagross8:**
-   `('m02','t111',*score('results/metagross8/games.jsonl','metagross'))`. Refit from `versus/`:
-   `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 elo.py ../ladder/games.json elo/elo.json`. Update the notes in `elo/index.html` and the
+   comparing as in the table above (tyranitar16 with salamence22, metagross7 with metagross3, metagross8 with metagross6);
+   `python3 report.py results/<name>/games.jsonl`; write the "How to read it" notes (examples in `tools/`); `tools/done.sh`; tell the owner the
+   final score. `take.sh` resolves a merge conflict in `elo/elo.json` with `main`'s copy; `done.sh` puts the new round's README bullets before the
+   Tyranitar v1.11 section.
+2. **In `tools/relink.py`:** when tyranitar16 is final, delete the line marked `TEMP16`; when metagross7 and 8 are both final, the `TEMP78` line.
+3. **Elo, earlier rounds:** add to `MATCHES` in `elo.py`, together with tyranitar16's line (tyranitar15 is final but not in yet)
+   `('d19','t111',*score('results/tyranitar15/games.jsonl'))` and `('s14','t111',*score('results/tyranitar16/games.jsonl','salamence'))`.
+   After metagross8: `('m02','t111',*score('results/metagross8/games.jsonl','metagross'))`.
+4. **Elo, new round** (closed only; `NAMES` already has `d112` and `t112`):
+   `('d112','t112',*score('results/tyranitar19/games.jsonl'))`, `('s14','t112',*score('results/tyranitar20/games.jsonl','salamence'))`,
+   `('d112','s14',*score('results/salamence24/games.jsonl'))`.
+5. **After each Elo addition:** refit from `versus/` with
+   `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 elo.py ../ladder/games.json elo/elo.json`; update the notes in `elo/index.html` and the
    README (change "Running since" to "Played ..."), send the commit to the integrator and the results to the engine sessions.
-3. **When Tyranitar v1.12 is released** (with the integrator): open and closed matches against the newest of each other engine, each in a
-   new cloud session. Same Tyranitar settings as for v1.11 (see below).
-4. **When a newer Dragonite or Salamence is released** (Salamence v1.5 is training, Dragonite v1.10 is a candidate): the same.
-5. **Waits on the owner:** whether to play matches with Metagross v0.3. Asked, no answer yet.
+6. **Next versions to watch:** Salamence v1.5 (training). When a newer engine is released, match it the same way, each match in a new cloud session.
+7. **Waits on the owner:** whether to play matches with Metagross v0.3. Asked, no answer yet.
 
 ## Open questions and known faults
 
-- **Tyranitar v1.12's settings, confirmed by its session on Dec 27:** exactly v1.11's: `TYR_TRUST=0.3/0.05/0.5/0.95` with open sheets and
-  `0.65/0.05/0.2/0.95` with closed ones, `TYR_TURN` and `TYR_LADDER` unset; not the ladder's new `0.9/0.02/0.05/0.95`. Its session hasn't tested the closed
-  values against engines with v1.12; they could cost it a little at team preview. The v1.11 matches are set up correctly.
-- Tyranitar v1.11 plays through its own commit's harness and v1.10 through v1.9's, so a difference between their results may partly come from the harness.
+- **Tyranitar v1.12's match settings:** exactly v1.11's (`TYR_TRUST=0.3/0.05/0.5/0.95` open, `0.65/0.05/0.2/0.95` closed, `TYR_TURN` and
+  `TYR_LADDER` unset), not the ladder's. Its session hasn't tested the closed values against engines with v1.12; they could cost it a little at
+  team preview. It expects no gain against engines.
+- Tyranitar v1.11 and v1.12 play through their own commits' harnesses and v1.10 through v1.9's, so differences may partly come from the harness.
 - `elo/elo.json` is also rewritten on `main` by the site refresher (`docs/WORKING_TOGETHER.md`): expect to merge it.
 - The live pages read from the match branches, so keep each `claude/versus-<name>` branch until its final page is on `main`. Finished match
   sessions are idle; their branches are left for the owner to delete.
@@ -90,7 +106,7 @@ Not known to be missing otherwise: match games and hourly memory copies are on t
 - A match on a new machine: `versus/RUNNING.md`. Setup about 10 minutes (`versus/setup.sh /tmp/w NAME=COMMIT...`), a 3-minute dry run, then
   8 to 9 hours of play, two games at a time on at least 4 processors. Salamence and Metagross need AMX (`lscpu | grep amx_tile`).
 - Live page, from `versus/`: `PLANNED=<games> ./live.sh results/<name> <name> "<title>"`. Background commands stop after 2 hours: restart both.
-- Report: `python3 report.py results/<name>/games.jsonl`. Elo: command in step 2 (needs numpy).
+- Report: `python3 report.py results/<name>/games.jsonl`. Elo: command in step 5 (needs numpy).
 - Only the integrator merges to `main`.
 
 ## What to read
