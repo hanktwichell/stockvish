@@ -1882,3 +1882,9 @@ It doesn't undo the pass. Expected: +1.5 (Salamence's `b64` beat `a64` by 1.4 af
 Illusion. Our own Zoroark-Hisui, disguised as our Regidrago, stood beside the real Regidrago with Choice Specs. The shared `engine/harness/tracker.js` follows Pokémon by name and noted the disguised one's Protect as the real one's lock. Showdown offered only move 2, the engine only move 4, nothing fitted, and it answered from its own list. v1.4, our base, does it too on that position (3 of 3).
 - Position: `salamence/match/cases/illusion_lock.json`; repair: commit e8ad27070 (`fitting`, `relock` in `salamence/src/main.rs`: if none of our choices fits the request, remembered locks are dropped and set from the request); legal 6 of 6 there. The tracker's mix-up itself stays. By Salamence's account, not checked by us yet.
 - **For our build:** take e8ad27070 and a95bbd37d; our fault check gets this position **and** games by a team with a Zoroark of its own, beside a real copy of what it is disguised as with a choice item. Only such teams are affected.
+
+
+## `together` against its own parent: 51.3 ± 0.6, round 1 may start; read 14:18 UTC
+`swarm/duel.sh W MYBRANCH together a64 8000 7501`, 16,000 quick games, raw `results/phase1/swarm/match.7501.txt`. 51.3 [50.7, 51.9]; asked: lower end above 50. **Verdict: round 1 starts as planned** once the thin test has said which games it uses.
+Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth about 1.3 quick points to `a64`, and `alone` was about as strong as `a64` itself (51.5 against it), not much weaker: 40,000 games gave nothing.
+**Still open:** whether `c64` gains from its own games. Salamence's steps with 300,000 games by the learner itself gave +2.4, +1.4 and +1.8 quick; at one second and on top of `c64` nobody knows. Kill point 50%, unchanged.
