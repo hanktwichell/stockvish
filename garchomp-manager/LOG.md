@@ -394,3 +394,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Also: the rule for free mixing can't pass at ± 1.2 and picks among many kinds of turn; half of the replies came from v1.4, which may be a frozen opponent, so fitting on them would break the brief; a fixed mix of replies shows room even for a perfect player.
 - Decision: next long run after the preview check, the habits and the count of people's repeats, but only with a method that returns the right answer on made-up turns, older engines for the replies, a 30-turn trial, and a final rule I have read.
 - Noted by the builder while fetching: of the newest 9,000 public replays 6,374 have a bot in them.
+
+## 2026-12-27 05:14: the move-quality check withdrawn; "all switches in one run" approved with six changes
+- The builder tried its own reader on made-up turns and found it only good to about ± 1 point a turn. It withdrew the idea; accepted.
+- New proposal (commit 580252337): about 25 settings of the search and the final choice, each switched on at random in every game, all read from one run. 8 hours, then 4 for the survivors, then a match of 4,400 games at one second. Earlier tests tried one setting at a time at ± 3 to 6 points and couldn't see gains of 1 point.
+- Checked: my precision is ± 0.58 (68,000 games) and ± 1.16 (17,000), a little worse than stated.
+- Changes: the base must not use v1.4's network, which may be a frozen opponent (c64 instead); three-way settings drawn as levels; survivors tested again alone, and only those numbers may be quoted; costs in time taken into account; a trial on made-up results and 500 games first.
+- The builder's odds: 60% that something survives the second run, 12% that the bundle passes at one second. A fail there counts as a failed lever.
+- Decision: may start after the preview check (now expected about 09:30), the habits and the count of people's repeats, if the trial behaves.
