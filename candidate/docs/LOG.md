@@ -1074,3 +1074,28 @@ The container was restarted at 04:20 UTC, on a slightly faster processor (2.3 in
 **Next, proposed to the manager, nothing started:** (a) the same check with the dumb rule alone on new sets of three by engines that aren't in the final test and that nobody has looked at; (b) whether people do it, from the public best-of-three replays with open sheets that our engines already learned from.
 
 Raw: `results/phase1/sets/sets.txt.gz`, `sets.out`; `python3 sets.py sets.txt`.
+
+### The gate for learning from results: STOP, by both conditions (Dec 27, 04:55 UTC)
+Twin O, taught by 480,000 games of results, taken apart. Inside the search at 100 steps, 2,000 games each against its parent n122, new seeds.
+
+| | Score against n122 |
+|---|---|
+| (a) the twin's moves, n122's win chance | **47.1 ± 1.8** |
+| (b) n122's moves, the twin's win chance | **49.5 ± 1.8** |
+| (a) again, side 1's first guesses read from its own seat (explains only) | 47.6 ± 1.9; +0.5 ± 2.4 on the same pairs |
+
+| Alone on the 3,000 truth positions, squared error against n122's | |
+|---|---|
+| twin O after 80,000 / 160,000 / 240,000 / 320,000 / 400,000 / 480,000 games | +21 / +25 / +23 / +29 / +28 / +23% (each clear of zero) |
+| 480,000 against 80,000 games | +2% [-2, +6] |
+| the exploiter X after 120,000 / 240,000 / 360,000 games | +26 / +15 / +15% |
+
+- **Neither half reaches 50, and the judge didn't get better with more games.** Expected: 48 to 50 for both halves, stop 7 times in 10.
+- **It is the moves that cost the games** (-2.9 ± 1.8). Their menus miss the other side's real choice in 11.5% of the positions against 7.2% for n122's. The network got surer (entropy 2.1 to 1.0), not better.
+- **The judge got much worse and it hardly mattered** (-0.5 ± 1.8). It learned how loose play by a bare network ends.
+- **The slots never taught don't explain it:** +0.5 ± 2.4. A loss of 2 or 3 points through that flaw isn't excluded, but nothing points to it. The old tests stand as quoted.
+- **By the manager's ruling a stop doesn't end the free test.** It puts the training run behind everything with better odds. This gate looks at half a million games and can't speak about 50 million. If the run comes, two things should change: a larger bonus for staying unsure, and lessons for both views.
+
+**A by-product that matters more: what better judging is worth.** 23% more squared error cost 0.5 ± 1.8 points at 100 steps, so 0.02 ± 0.08 points for each percent. The three older tests gave 0.076 ± 0.078. Together 0.05 ± 0.055: a judge 20% better would bring about 1 point, 0 to 2. So `a128`'s lead is worth less than its percentages suggest, unless its moves are better too. (Different searches and scales thrown together: a rough guide.)
+
+Raw: `results/phase1/gate/`.
