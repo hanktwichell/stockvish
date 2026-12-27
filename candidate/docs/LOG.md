@@ -723,3 +723,33 @@ The manager agreed to the preview check with three additions and corrected the r
 With two rules that can pass, one of them passing by luck alone has a chance of about 1 in 20, since each also needs a full point.
 
 **Teams, answered by Salamence's session:** none of the 100 development sixes is in the pool of r1 to r9 and c128 (9,552 teams), in the 1,621 ladder teams or in our own 22. But 59 of the 100 share five or more species with some six of the big pool. It will tell me the 41 others, and r8 against `b64` gets a separate line on those.
+
+### Six fresh readers tried to break the queued tests before they ran; what I changed (written 00:26 UTC, no result seen)
+Three agents looked for faults (program, arithmetic, design), three others tried to refute what those found. The hooks, sides, index order and v1.4's ladder lean were read as right. These faults were real and are repaired:
+
+| Fault | What it would have done | Now |
+|---|---|---|
+| The 400-step games took the same dice as the first 100-step games | made the 100-step truth look better confirmed than it is, by perhaps 4 to 8 points: too easy a stop rule | their own dice (`SALT`) |
+| Both engines' games met the same 12 drawn plans | "perfect knowledge" 0.3 to 0.4 points too high | each engine's games have their own draws |
+| The perfect-knowledge part can hardly ever say "closed" | with *nothing* to gain it says so in 6 to 11 runs of 100, and it takes 40% of the games | **taken out**; its games go to the ways |
+| C averaged Salamence's and Metagross's drawn games | a halving of r8's error in its own kind of games would have read as -29%, a "no" | judged on Salamence's games alone |
+| C's "no" would not have cleared "the wrong kind of games" | r8 learned from quick games (30% of moves at 24 steps, 70% at 6, 4% random), not from 100-step ones | a second column plays about like that |
+| The other side was always v1.4 | about a third of a gain may only be r8's own mistakes repaired | half of the games are against Metagross |
+| v1.5 will probably have its own preview network, yet way 3 against way 2 had only a sign test | way 1 could have gone on with no evidence on the new base | full rule, see below |
+| "The question is closed" for way 4 | one opponent, v1.4, can't close it for engines in general | wording changed |
+
+**C, final rule.** All 3,000 positions of seed 23, four games each a column by Salamence's search against itself: (1) moves drawn from the mix, 100 steps; (2) moves chosen about as in the self-play r8 learned from (`own:` in `bin/truth.rs`; left out: a fifth of those games had one side on a bare policy). Each against Salamence's likeliest-move games of the finished check. A column passes if r8's squared error *and* its unexplained share are both lower by a third or more, each difference clear of zero.
+- *(1) passes:* playing the likeliest move is what r8 never saw. Teach the judge from games of likeliest moves.
+- *Only (2) passes:* its games were too quick and too random. That would be the new reason that "teach a judge on strong games" needs.
+- *Neither:* r8 is about as far off for its own kind of games. Then it isn't the kind of games but how much a network of this size learns from this many, and known ways are the only ones.
+- I expect -15% for (1) and -30% for (2): neither passes, narrowly.
+
+**Preview check, final rule** (600 pairings, seed 25, no twelve-plan part). Each plan is played 12 times against v1.4 (its preview, its search) and 12 times against Metagross (v0.2's own preview at 6.8 s, drawn as it does in play, and its search). Our side is always Salamence's search. So both halves are games we could really meet, apart from open sheets and 100 steps.
+- Way 1 or way 4 against way 0, and way 3 against way 2, each by the same rule: **pass** at 1.0 point or more, the widest interval clear of zero, above nothing against each of the two opponents. **Dropped** if the upper end is under 1.0. Otherwise not shown.
+- **If v1.5 brings its own preview network, way 3 against way 2 decides about averaging**, and way 1 against way 0 is only described.
+- A pass earns the repeat described above, on new pairings, then with v1.5's real preview network. If way 0 beats way 4, the ladder model helps against these two; other engines stay open.
+- *Proof that the hooks work:* `leads.py` prints, free of dice, how much better the average (and `a128`) likes the plans of its own way than r8 does. If that isn't clearly above zero, the result isn't read.
+- *Chances, by simulation:* the interval will be about ±0.9 to ±1.1. A true gain of 1 point passes about half of the time at best; a true zero passes about 2 in 100 and is dropped about half of the time. **So "not shown" won't mean "no gain".**
+- v1.4 would always bring its likeliest plan; here it draws from its mix. By calculation that moves the differences by 0.1 to 0.3 points, in no agreed direction.
+- With closed sheets the average would have to look at up to four guessed worlds, not one. That price shows only in the repeat.
+- Time: nearer 6 hours than 3½. It resumes by pairing and is read only when all 600 are done.

@@ -3,7 +3,9 @@
 //! random; from the position on, each SPEC plays both sides REPS times to the end, both seeing everything, new dice each time. NET: a Salamence network, or `mg=NET` one of Metagross's.
 //! A line: game, kind (0 opening, 1 turn, 2 replacement), turn, wins of side 0 over REPS for each SPEC, then what each NET says of side 0. OUT.pos holds the positions as records (`lab::sal::position`).
 //! REPS 0: no games to the end; for the same positions (same SPEC1, TEAMS and SEED) the win chance of side 0 by a search of every further SPEC (`sal:`), which sees everything.
+//! `own:NET` as a SPEC: about how Salamence's self-play chose its moves.
 //! `GEN=SPEC`: the positions come from games of SPEC instead of SPEC1's (the same positions for other players from there on).
+//! `SALT=N`: the games to the end take their dice from a stream of their own, apart from those of a run without it.
 //! Resumable: games already in OUT are skipped (their records stay in OUT.pos, in the same order).
 use lab::sal::position;
 use lab::*;
@@ -14,10 +16,19 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
 use vgc::rng::{Rng, Xoshiro};
 use vgc::search::player::{random_preview, Player};
-use vgc::sim::Ctx;
+use vgc::sim::{choice::{Choice, TeamChoice}, Ctx};
 use vgc::state::*;
 
-fn make(s: &str, seed: u64) -> Box<dyn Player> { if s.starts_with("mg:") { Box::new(metagross::player::Mg::new(s, seed)) } else { salamence::player::from_spec(s, seed) } }
+/// `own:NET`: about how Salamence's self-play chose its moves (`gen.rs`, round 8 on): drawn from the mix, 3 searches in 10 of 24 steps on menus of 14, the rest of 6 steps on menus of 8, 4 choices in 100 at random.
+/// Left out: in a fifth of those games one side played a bare policy.
+struct Own { p: [Box<dyn Player>; 2], r: Xoshiro }
+impl Player for Own {
+    fn name(&self) -> String { "own".into() }
+    fn choose(&mut self, b: &Battle, s: usize) -> Choice { if self.r.random(100) < 4 { let l = b.legal_choices(s, false); return l[self.r.random(l.len() as u32) as usize] } let k = (self.r.random(10) >= 3) as usize; self.p[k].choose(b, s) }
+    fn team_preview(&mut self, b: &Battle, s: usize) -> TeamChoice { self.p[0].team_preview(b, s) }
+    fn rng(&mut self) -> &mut Xoshiro { &mut self.r }
+}
+fn make(s: &str, seed: u64) -> Box<dyn Player> { if let Some(n) = s.strip_prefix("own:") { let mut r = Xoshiro::new(seed); return Box::new(Own { p: [("24", "14"), ("6", "8")].map(|(k, m)| salamence::player::from_spec(&format!("sal:{n}:steps={k}:mine={m}:theirs={m}:inner=5:floor=0"), r.next_u64())), r }) } if s.starts_with("mg:") { Box::new(metagross::player::Mg::new(s, seed)) } else { salamence::player::from_spec(s, seed) } }
 fn play(p: &mut [Box<dyn Player>; 2], mut b: Battle, r: &mut Xoshiro, wild: u32, mut kept: Option<&mut Vec<Battle>>) -> f32 {
     let mut gr = Xoshiro::new(r.next_u64()); let mut k = 0;
     while !b.ended && k < 200 {
@@ -57,6 +68,7 @@ fn main() {
                 let mut seen = vec![]; let wild = [0, 10][r.random(2) as usize]; play(&mut p, start, &mut r, wild, Some(&mut seen)); seen.remove(0);
                 if !seen.is_empty() { break seen[r.random(seen.len() as u32) as usize]; }
             };
+            if let Some(x) = std::env::var("SALT").ok().and_then(|x| x.parse::<u64>().ok()) { r = Xoshiro::new((seed ^ (x << 40)).wrapping_mul(1_000_003).wrapping_add(g as u64)) }
             if reps == 0 {
                 let v: Vec<f32> = specs[1..].iter().map(|s| { let mut p = salamence::player::Sal::new(s, r.next_u64()); let f = salamence::search::Search::new(p.net, &mut p.st, p.p.clone(), r.next_u64()).run(&[(1.0, b)], 0, None); f.value }).chain(nets.iter_mut().map(|x| x.value(&b))).collect();
                 writeln!(out.lock().unwrap().0, "{g} {} {}", b.turn, v.iter().map(|x| format!("{x:.5}")).collect::<Vec<_>>().join(" ")).unwrap(); continue;

@@ -1,6 +1,7 @@
-"""values.py T23 V23 [S23]: the networks and searches of V23 (`bin/truth.rs` with REPS 0: r8's search at 100 steps, at one second, then seven networks) against the truth of T23 (the same positions, two players
+"""values.py T23 V23 [S23 [WHO]]: the networks and searches of V23 (`bin/truth.rs` with REPS 0: r8's search at 100 steps, at one second, then seven networks) against the truth of T23 (the same positions, two players
 with 4 games each, 100 steps), all, by turn and paired with r8. S23: the first positions again with 2 games each at 400 steps: how much of the error is only our truth being played by quick searches.
-Squared errors have the dice of the games taken out; percentages are against r8's, 95% intervals from 2,000 redraws of the positions."""
+Squared errors have the dice of the games taken out; percentages are against r8's, 95% intervals from 2,000 redraws of the positions.
+WHO: `bin/who.rs`, which teams a position comes from; then also apart for the 41 development teams that share at most four species with any six the networks learned from (named by Salamence's session)."""
 import sys, math, random
 N = ['r8', 'J0', 'J0.5', 'n122', 'a64', 'b64', 'a128']; C = ['s100', 's1000'] + N; MIX = [('r8', 'n122'), ('r8', 'n122', 'J0'), ('b64', 'n122', 'J0'), ('a128', 'n122', 'J0'), ('b64', 'a128')]
 lo = lambda p: math.log(min(max(p, 1e-4), 1 - 1e-4) / (1 - min(max(p, 1e-4), 1 - 1e-4)))
@@ -30,12 +31,17 @@ def table(X, what, e):
 sq = lambda x, c: (x[2][c] - x[3]) ** 2 - x[4]
 table(X, 'ALL', sq)
 for w in ('turn 1', 'turns 2 to 4', 'turn 5 and later'): table([x for x in X if x[1] == w], w.upper(), sq)
+if len(sys.argv) > 4:
+    FAR = {int(x) - 1 for x in '1 2 3 4 6 7 8 9 11 12 16 19 20 22 24 26 27 30 31 35 38 39 42 49 51 53 54 60 62 63 68 70 73 75 76 84 87 88 90 93 100'.split()}; W = {int(w[0]): (int(w[1]), int(w[2]), w[3]) for w in map(str.split, open(sys.argv[4]))}
+    print(f"teams known for {sum(W[x[0]][2] == '1' for x in X if x[0] in W)} positions")
+    for k, w in ((2, 'BOTH TEAMS FAR FROM THE TRAINING TEAMS'), (1, 'ONE OF THEM'), (0, 'NEITHER')): table([x for x in X if x[0] in W and W[x[0]][2] == '1' and sum(t in FAR for t in W[x[0]][:2]) == k], w, sq)
 if len(sys.argv) > 3:
     U = truth(sys.argv[3], 2); Y = [x for x in X if x[0] in U]
     # the error that both truths see (their dice are apart, so nothing has to be taken out)
     table(Y, 'AGAINST THE 100-STEP GAMES, the positions played again', sq)
     table(Y, 'AGAINST THE 400-STEP GAMES', lambda x, c: (x[2][c] - U[x[0]][2]) ** 2 - U[x[0]][3])
     table(Y, 'WHAT BOTH SEE', lambda x, c: (x[2][c] - x[3]) * (x[2][c] - U[x[0]][2]))
+    table([x for x in Y if x[1] == 'turn 1'], 'WHAT BOTH SEE, turn 1', lambda x, c: (x[2][c] - x[3]) * (x[2][c] - U[x[0]][2]))
     a, b, c = [[f(x) for x in Y] for f in (lambda x: sq(x, 'r8'), lambda x: (x[2]['r8'] - x[3]) * (x[2]['r8'] - U[x[0]][2]), lambda x: (x[3] - U[x[0]][2]) ** 2 - x[4] - U[x[0]][3])]
     z = sorted(1 - sum(b[i] for i in k) / sum(a[i] for i in k) for k in ([rnd.randrange(len(Y)) for _ in Y] for _ in range(2000)))
     print(f"share of r8's squared error that the 400-step games don't confirm: {100 * (1 - sum(b) / sum(a)):.0f}% [{100 * z[50]:.0f}, {100 * z[1949]:.0f}]; the two truths are {root(sum(c) / len(c)):.1f} points apart, typically")
