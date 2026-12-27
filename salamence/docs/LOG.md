@@ -543,3 +543,6 @@ keep loading what they were tested with. First test: 1,800 pairs against v1.4 in
 (52.4, 51.4, 51.8 and 51.5 for the preview): those were played without the ladder models, mostly from given leads, and each against the network just before it.
 
 The final match on `teams/final2.txt` started at 08:05 UTC: the same 1,200 games as v1.4 (seed `final2`, Dragonite v1.9 and Tyranitar v1.10, 300 pairs each, 2 s / 8 s). Rule (b): at least v1.4's 715 wins, without faults.
+
+**Shared with Garchomp's session** (08:10 UTC), which plans self-play on a larger scale: `c64` and `c128` to train on from, the team pools without names (`train/pool/`), `nets/human.bin`. If that plan is approved, larger self-play is
+theirs and its networks come back here; v1.6 then starts with the preview network on honest first positions, a cheaper wide network and the late rounds against Tyranitar. If not, self-play goes on here in small rounds.
