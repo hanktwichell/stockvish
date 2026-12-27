@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T03:46:38.789Z",
+ "updated": "2026-12-27T03:49:18.654Z",
  "versions": [
   {
    "version": "1.0",
@@ -1231,6 +1231,166 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734939538",
+   "date": "2026-12-27T03:48:12.000Z",
+   "result": "loss",
+   "turns": 11,
+   "version": "metagross-0.2",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1839,
+   "ratingAfter": 1828,
+   "oppRating": 2005,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Delphox",
+    "Sylveon",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734939538",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734939538.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734939538.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734939384",
+   "date": "2026-12-27T03:47:42.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "salamence-1.4",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2087,
+   "ratingAfter": 2061,
+   "oppRating": 1979,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Kingambit",
+    "Staraptor",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Salamence",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734939384",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734939384.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734939384.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734939236",
+   "date": "2026-12-27T03:47:15.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.5",
+   "arm": "erratic",
+   "bot": "Stockvishy",
+   "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+   "teamId": null,
+   "rating": 1916,
+   "ratingAfter": 1941,
+   "oppRating": 2004,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Metagross",
+    "Indeedee-F",
+    "Whimsicott",
+    "Regidrago"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Sylveon",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734939236",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734939236.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734939236.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734938561",
+   "date": "2026-12-27T03:45:05.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "metagross-0.2",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1862,
+   "ratingAfter": 1839,
+   "oppRating": 1805,
+   "opp": "743139e05c",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Farigiraf",
+    "Basculegion",
+    "Sneasler"
+   ],
+   "oppTeam": [
+    "Froslass",
+    "Regice",
+    "Heatran",
+    "Garchomp",
+    "Rillaboom",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Froslass",
+    "Garchomp",
+    "Regice",
+    "Rillaboom"
+   ],
+   "archetype": "Mega Froslass / Heatran / Regice / Rotom-Wash",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734938561",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734938561.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734938561.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734938420",
    "date": "2026-12-27T03:44:40.000Z",
