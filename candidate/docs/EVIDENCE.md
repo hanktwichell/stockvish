@@ -84,7 +84,7 @@ Twins with the same small network, start, seeds and hour of training, 480,000 ga
 - The twin that saw everything, against its starting network: 50.1 ± 0.8 without search, 46.8 ± 3.3 inside the search. The other twin 49.2 ± 1.1 without. No gain found in 480,000 games.
 - A network taught only to beat n122's likeliest move, 360,000 games in 26 minutes: 53.9 ± 0.8 without search on either side, **47.3 ± 3.5 inside the search**. What it learned did not survive. **I ran no league**; that a league of such networks would fail too at our scale (one small network, about an hour each) is my conclusion from this.
 - On record: the 43rd of Metagross's 122 networks still scored 49.2% against the last one (600 games), after a farm of 1.14 million games. Learning from deeper searches 47.0 to 48.9 (800 games each).
-- Published systems that made this work used about a thousand times more: section 13.
+- Published systems that made this work played hundreds to thousands of times more games: section 13. **Corrected on Dec 27:** I had taken that as "out of reach". It is true for games on this machine, not for money (section 13, first row).
 
 ## 7. A better judge of positions
 The judge is the network that says who is winning.
@@ -128,10 +128,11 @@ The judge is the network that says who is winning.
 
 | Work | What it says | What it means here |
 |---|---|---|
+| A hobby bot for our own game (Smogon forum, Oct 2026; self-reported, read through a web reader) | 8.7 million weights, about 330 million games by results alone, 48 hours on one graphics card (RTX 5090), then a look one turn ahead: first place on its ladder at 1857, another regulation | **added on Dec 27, missing before:** learning from results at that size costs about $67 of rented time if it works the first time. It has never met our engines, so its strength against them is unknown |
 | Poker (Libratus, Pluribus) | near-equilibrium play, then solving again during the hand; exploitation was left out | our searches already do the second part; from general knowledge, not re-read |
 | Diplomacy (Cicero) | planning kept close to a model of how people play | Salamence's ladder model is this idea; from general knowledge, not re-read |
-| Stratego (2511.07312) | strong play from 163 million games, 3,072 GPU-hours | about a thousand times our budget |
+| Stratego (2511.07312) | strong play from 163 million games, 3,072 GPU-hours | about a thousand times the games we could play; about $9,000 of rented time today |
 | Fog-of-war chess, Obscuro (2506.01242) | its evaluation mattered most, limited mixing second | points to the judge, section 7 |
 | StarCraft (AlphaStar) | a league with exploiters, thousands of processor-years | out of reach; not tried here |
 | VGC-Bench (2506.10326) | trained exploiters beat its agents nearly every time | trained Pokémon agents are easy to exploit |
-| PokaiTrainer (2608.29197) | an attacker who sees everything wins 77.7% against likeliest-move play, 52.3% against a mixed player (256 games each) | the same direction as our 57.5 and 51.4 |
+| PokaiTrainer (2608.29197) | an attacker who sees everything wins 77.7% [72, 82] against likeliest-move play, 52.3% [46, 58] against a half-sharpened mix and 49.6% [44, 56] against its full mix (256 games each) | the same direction as our 57.5 and 51.4. **Corrected on Dec 27:** I had called the half-sharpened one "a mixed player" |
