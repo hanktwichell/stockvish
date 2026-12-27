@@ -571,3 +571,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Training on whole games held its gain on the new games (loss 0.37765 to 0.37468).
 - Round 1 of ten started on helper 1 alone, whole games by c64, 600,000, about 4 hours. Alone, ten rounds take about 40 hours: deciding match from the morning of Dec 29. With the draft release about half that from the round helper 2 joins; about 0.6 GB a round, deleted on arrival.
 - To watch: 34 GB of games against 15 GB of memory may slow the training from round 2 on; the builder reports the speed before round 2.
+
+## 2026-12-27 16:12: the aim moves; calendar of the final test
+
+- Builder's report, not checked by me: Tyranitar v1.11 is level with Salamence v1.4 with open sheets (v1.4 at 50.4 ± 2.2) and 3.9 points behind with closed ones; Dragonite plans a version that plays v1.4's moves. Bar 1 gets harder.
+- The final test takes 3.5 to 4.6 days on three machines, 1.1 to 1.5 with six more helpers. With a freeze on Jan 8 the ladder part ends around or after Jan 14: to be settled when the final test goes to the owner (earlier freeze, or six helpers for the test).
+- Round 1 is slower than planned: games ready about 19:10 UTC. Switches' run done about 17:35, one look.
