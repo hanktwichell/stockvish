@@ -623,3 +623,6 @@ the newest 600,000 games. The shards of round 10's first half were deleted for r
 **Rules, set beforehand:** `e64` becomes the battle network if its interval against `c64` is clear of 50% (4,000 games, 48 steps, given leads). `e128` becomes the preview network if its held-out loss on the newest part is lower than `c128`'s and
 v1.5 with it at the preview does not lose to v1.5 (3,600 games, own previews, lower end above 48.5%). v1.6 is what passes, plus the lock repair: against v1.5 in the simulator clear of 50%, then a Showdown match on a freshly drawn locked team set
 that v1.5 plays too.
+
+Garchomp's session has no objection (17:23 UTC). This round starts from `c64`/`c128`, as Garchomp's own training does, so the two are not independent. If a network of this round goes into v1.6, they get the commit; their strength test stays against `c64`.
+From their quick games: 320,000 games gave 51.3% +- 0.6 against the parent (`a64`); 40,000 games made the network worse; games cut down to fewer positions or fields failed.
