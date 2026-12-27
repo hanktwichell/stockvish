@@ -637,3 +637,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence:** builder's 9de9ad5b0 (LOG, pairs.sh, speed.py, join.py), read by me. Fixed ranges, no overlap, both sides of a pair on one machine, arms alternate, joiner prints no score. A machine joins only with 200 identical games and 0.126 to 0.208 s a choice; that band is wide, so depth can differ a little, for both sides alike.
 - **Decision:** accepted; total, arms, rule and single look unchanged. Helpers 3 to 6 created 23:44, setup not confirmed. They join game making at round 4, helper 2 at round 3 if its test has ended. Five machines for games, because from four on training is the limit.
 - **Builder's estimates (UTC):** exploiter test 01:00, switches 05:15 on Dec 28; round 10 about 21:00 on Dec 28; deciding match about 3.5 h on seven machines.
+
+## 2026-12-27 23:47: draft release refused by the cloud sessions
+
+- **Happened (builder's message, its log 6c2e00963):** the first call was refused before any file was sent: "Creating, editing, or deleting releases is not permitted for this session type. (HTTP 403)". Nothing stored.
+- **Correction:** a round is 1.4 GB (22.8 MB a shard), about 1.1 GB of it travelling with five machines, about 8 GB for seven rounds. The 0.6 GB a round given to the owner by me was too low. I also gave the owner new dates before the transfer was tried.
+- **Decision:** helper 1 goes on alone; round 10 about 18:00 UTC on Dec 29, deciding match that evening. A private repository made by the owner only for these files is acceptable if the owner says yes to exactly that and the sessions get access the normal way; one small file first, stop at any refusal.
