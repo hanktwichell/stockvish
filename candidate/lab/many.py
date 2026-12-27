@@ -1,7 +1,7 @@
 """many.py FILE100 [FILE400]: reads `bin/many.rs`. What each switch is worth, in points of win rate, from one regression of a pair's score on (A's switches less B's); the time it costs from the same regression on the logarithm of the seconds a
 choice; 95% intervals from the spread of redrawn pairs. "Corrected" takes off what the extra time alone would buy, at the exchange rate of "a third fewer steps" in the same half and the same redraw. If that control isn't clearly below zero in a half, its rate isn't
 known there: slower switches then pay the dear end of its interval and faster ones get nothing for their time. Rule (LOG.md, Dec 27): the run counts if in the first half a64 (base b64) or a third fewer steps is clearly below zero, neither is clearly above
-it in either half, and neither empty switch is clear of it at 99% in either half; a switch goes on if its corrected gain has its lower end above zero in one half, is above zero in both, and is +0.4 or more on average. Nothing of a first run is quoted. A second run (ONLY=mask) carries bit 29, or its gains can't be corrected.
+it in either half, and neither empty switch is clear of it at 99% in either half; a switch goes on if its corrected gain has its lower end above zero in one half, is above zero in both, and is +0.4 or more on average. Nothing of a first run is quoted. A second run (ONLY=mask) carries bit 29, or its gains can't be corrected, and the empty switches 28 and 30 (99%).
 many.py --sim N: made-up runs of the real size, nothing planted, then +1 on one switch: how often a false one and the true one go on."""
 import os, sys, numpy as np
 N = ['our list 16 for 24', 'their list 10 for 16', 'inner lists 4', 'inner lists 8', 'looks around half as much', 'looks around half as much again', 'new throws half as fast', 'new throws twice as fast', 'two throws of every cell first', 'at most 3 turns deep', 'cheap extra throws', 'a quarter: they play first guesses',
@@ -45,7 +45,7 @@ if sys.argv[1] == '--sim':
 H = []
 for f in sys.argv[1:]:
     X, y, t, w = load(f); H.append(half(X, y, t)); print(f'{f}: {2 * len(w)} games, {np.mean([float(x[4]) for x in w]) / 2:.1f} turns, {np.sum([float(x[6]) + float(x[8]) for x in w]) / 2 / len(w):.2f} s a game')
-go, ok = verdict(H); first = 27 in H[0][5]; print('the controls ' + ('hold' if ok else 'DO NOT HOLD: the run does not count') if first else 'a second run: no control network in it; what counts is a corrected interval clear of zero')
+go, ok = verdict(H); first = 27 in H[0][5]; print('the controls ' + ('hold' if ok else 'DO NOT HOLD: the run does not count') if first else 'a second run: a corrected interval clear of zero counts; the empty switches ' + ('hold' if all(i in H[0][5] and H[0][4][0, i] <= 0 <= H[0][4][1, i] for i in (28, 30)) else 'DO NOT HOLD or are missing: the run does not count'))
 for i in (27, 29):
     if i in H[0][5]: print(f'  {N[i]}: ' + ', '.join(f'{h[0][i, 0]:+.2f} [{h[1][0, i]:+.2f}, {h[1][1, i]:+.2f}]' for h in H) + ('' if i == 27 else '; the rate for time is ' + ', '.join('known' if h[1][1, i] < 0 else 'NOT known (dear end used)' for h in H)))
 print(f'{"":38s}' + ''.join(f'| points{"":14s} time   corrected{"":12s}' for _ in H))
@@ -56,4 +56,4 @@ if first and len(H) == 2:
     for i in sorted(DR):
         w = [1 / ((h[1][1, i] - h[1][0, i]) / 3.92) ** 2 for h in H]; p = [h[0][i, 0] for h in H]; m = np.dot(w, p) / sum(w); d = 1.96 / sum(w) ** .5
         print(f'{N[i]}: both halves together {m:+.2f} [{m - d:+.2f}, {m + d:+.2f}]; the halves ' + ('agree' if abs(p[0] - p[1]) < 1.96 * (1 / w[0] + 1 / w[1]) ** .5 else 'DO NOT AGREE, not to be read together'))
-if first: print('goes on:', ', '.join(N[i] for i in go) or 'nothing', '| mask for the second run, with "a third fewer steps" for the price of time:', f'{sum(1 << i for i in go) | 1 << 29:08x}')
+if first: print('goes on:', ', '.join(N[i] for i in go) or 'nothing', '| mask for the second run, with "a third fewer steps" for the price of time and both empty switches:', f'{sum(1 << i for i in go) | 7 << 28:08x}')

@@ -1,4 +1,13 @@
-# Plan to January 14: self-play on many machines (Dec 27, 08:42 UTC; proposal to the manager, nothing started)
+# Plan to January 14: self-play on many machines (Dec 27)
+
+**Approved by the manager at 08:42 UTC with these changes; where they differ from the text below, they hold:**
+- *Test of training apart:* judged by the share of the gain that is kept (at least 75%, lower end above 50%), 16,000 quick games. Exact rule in the log.
+- *Generations:* the first 6 million games are three times 2 million, each generation played by the network that learned from the ones before; a quick match between them only catches a network that got worse. A new player is what gained three times; 6 million games by one player would test something else.
+- *Kill point:* a first match (8,000 games at one second, both sizes) only picks the network, or stops if the upper end is under +0.5 for both. A second one of 16,000 games on new seeds decides: lower end above 50 (± 0.65).
+- *Switches:* second run on our own new network, with both empty switches in it.
+- *Strength test:* two tries at most; the first at 95%, the second at 99%; the final test's teams are set aside first. One try if the teams don't suffice.
+- *Six more helpers* only after the manager has seen the result of the first two. No more than one or two reading agents at a time.
+- *Salamence* takes nothing from our self-play before our strength test, or January 7 at the latest. It starts no self-play for now; if its own three items run dry it goes back to small rounds from `c64` and `c128`, and tells us first.
 
 **Bad news first.** This is Salamence's engine with more practice, not a new kind of player. My odds that it is shown to be better than v1.5 by January 8 are about 1 in 2, and that it passes bar 1 against v1.5 about 1 in 5. If Salamence takes over what we learn, the bar rises with us and both fall below 1 in 10. All six bars together stay far under 1 in 100.
 

@@ -1561,3 +1561,25 @@ No other change after the trial, apart from faults. `lab/many.py` does all three
 5. A line cut off by a restart can no longer be read as a wild score; the two halves of the drawing switches are pooled and tested for agreement by the reader.
 
 Tried on 400 made-up lines for faults only: under two seconds of one core beside the timed preview check, at 08:41.
+
+## Two helpers: does training in eight parts work? Rule before any number, 08:45 UTC
+
+Approved by the manager at 08:42 UTC; the owner's word for helper sessions is in the entry above. Tools: `lab/swarm/` (`test.sh` runs everything).
+
+**What runs.** Both helpers make the same 350,000 games by `c64` (35 shards of 10,000, seeds 101 to 135; checksums must agree). The first 320,000 are for learning, less a twentieth held out by game; the last 30,000 only for measuring. Both start from `a64`, not `c64`: two steps back there is more to learn, so the share can be measured, and the weights move further, which is harder for averaging.
+- *Together:* 12,000 steps in one place, four processes sharing each batch of 2,048, as Salamence trains.
+- *Apart:* eight parts with 40,000 games each and 1,500 steps each at the same batch size, so the same total work. After every 250 steps the eight changes are pushed to GitHub as 16-bit floats, fetched back and averaged, with the published outer step (Nesterov, 0.7 and 0.9); the last exchange is a plain average. **6 exchanges.** In the real run a generation of 2 million games has about 2,600 steps a part: about 10 exchanges, each part with six times the games. So the test is the harder case.
+- Learning rate, loss and record settings are Salamence's; both ways use one program (`apart.py`).
+
+**Rule.** Gain = the loss of `a64` on who won, less the new network's, on about 46,000 games neither has learned from. Share = gain apart / gain together, intervals from redrawn games.
+- **Works:** share at least 75% and its lower end above 50%, and the match (16,000 games at 48 steps, apart against together, ± 0.65) isn't clearly below 50.
+- **Doesn't work:** share under 50%.
+- **Between:** one repair, an exchange every 100 steps, judged by the same rule. After that it is over.
+- If training together shows no gain itself, the test says nothing, and that is what I report.
+
+**Also measured on both:** free disk, games a second, restarts, and what an hour of a helper session uses.
+**I expect** a share of 85 to 100% and a match near 49.7; 8 in 10 that it works. Not tested: the wide network in parts, and machines that come late.
+
+*From the manager as well:* the second run of the switches also carries both empty switches (99% rule). `many.py` prints them into the mask now.
+
+*Pools:* Salamence's three team pools hold none of the 381 locked or development sixes of Salamence and Metagross (checked by six species; 63 of Metagross's 125 locked sixes share five or more with some pool team).
