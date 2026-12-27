@@ -61,7 +61,8 @@ difference from v1.10's results may come partly from the newer harness.
 ## Metagross v0.2 against Dragonite v1.9, Salamence v1.4 and Tyranitar v1.10
 
 Running since December 26, 2026: Metagross v0.2 (`7c52c5f2`) against the newest version of each other engine, played exactly like the rounds below:
-2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each.
+2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each. Tyranitar v1.11 (`61d36946`) came out while they played, so Metagross also plays it since December 27
+(`metagross7` with open sheets, `metagross8` with closed ones).
 
 Metagross is a fourth engine written from scratch. It is a candidate: it never took its final test, and its development stopped on December 26. It keeps no memory of its opponents, while the
 other three remember it, for a set with open sheets and for the whole match with closed ones. It always plays the move it thinks likeliest to be best. With closed sheets it guesses hidden sets from a book of real
