@@ -1125,3 +1125,35 @@ The odds are my judgement. The ceiling report's "far below 1 in 1,000" was for a
 - **If neither the kind of engine nor the one machine were fixed:** road 4. With a small network it costs only this machine's time, 4 days or more for 330 million games. Tonight's free check speaks against it: half a million such games made a network play worse than its parent. For it speaks one person's bot of this kind: first place on this game's ladder in October by their own account, about $67 of computer time at today's price. It never met ours.
 
 **I'd take road 1**, and with money only the first step of road 3. Road 4 only if the newest Salamence has to be the opponent, and then knowing that it will most likely fail.
+
+## Four points of the manager's on check 1, 04:57 UTC
+
+The manager redid the numbers from the raw file (teams of both sides redrawn at
+once): rule +3.48 [2.7, 4.3] / +3.20 [2.3, 4.2], dumb rule +3.36 [2.5, 4.3] /
++3.12 [2.1, 4.1], whole set +1.08 [0.8, 1.4] / +0.98 [0.7, 1.3]. The pass as a
+lead stands and the dumb rule is the one that goes on. Four limits on it, all
+fair, none of which I had written down:
+
+1. **The control fails in game 3.** Split by game: game 2 -0.09 [-0.9, +0.7] /
+   -0.32 [-1.4, +0.6], game 3 +0.98 [+0.3, +1.7] / +1.06 [+0.1, +1.9]. The split
+   was made after the fact and the rule reads the pooled control, so nothing
+   changes in the verdict. But in game 3 "they lost" means they won game 1 and
+   lost game 2, mostly with the same leads. So either v1.4 undervalues "stays
+   with what won once" (a second lead), or a sharper forecast helps by itself.
+   Only new sets can tell.
+2. **Trust and knowledge are mixed.** The rule and the dumb rule lean on their
+   forecast with 0.9, today's way with 0.5 to 0.9. A repeat needs one more way:
+   today's forecast with 0.9 after a win. What the dumb rule gains over that is
+   what knowing the winner is worth.
+3. **The searches knew the answer.** `sets.rs` sends half of its 300 searches to
+   plans the other side really brought, so the win chances are most exact in
+   just those columns, which helps every way that points there. In play the bot
+   doesn't know where to look. In a repeat the searches go where today's
+   forecast and the rule send them, never to the real plan.
+4. **The habit is our own engines'.** When they did repeat (79%), the dumb rule
+   gains 4.8 / 4.5 points; when they didn't, it loses 2.0 / 2.1. Below about 30%
+   repeats it costs points.
+
+Order from here: first (b), do people have this habit; (a), new sets by engines
+outside the final test, only if (b) holds. The rule for (b) comes next, before
+anything is counted.
