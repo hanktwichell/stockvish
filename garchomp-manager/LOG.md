@@ -366,3 +366,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Checked: reran its script from the raw files, same output; my own calculation gives -15.8% [-22.6, -8.7] and -11.2% [-17.0, -5.5], and on the error both players' games share -20% [-30, -11] and -14% [-22, -7].
 - Not shown: that width beats newer games (a128 against b64 -5% [-12, +3]); any gain for a128 from turn 5 on (-8% [-21, +8]); more wins of any kind.
 - Decision, as fixed beforehand: the drawn-moves check failed, so this means "wait for Salamence v1.5". Its session gets the result for its choice of battle network. The queue goes on: gate, then the preview check by 05:15. The owner had asked to know at once; told him.
+
+## 2026-12-27 04:45: sets of three (check 1) passes as a lead; the gate meets its stop condition
+- Question: our engines keep their leads after a win about nine times in ten. Is knowing it worth points at the next preview? Rule before: 2.5 or more a preview after their win, lower end above 1, both judges.
+- Answer (commit 3725bba6d, 10,800 recorded previews): +3.48 ± 0.69 and +3.20 ± 0.75. The simple rule "same plan after a win, other leads after a loss" gets +3.36 and +3.12, about 1.1 and 1.0 points a game over a set. The builder had expected 0.3 a game.
+- Checked: same output from the raw file; my own calculation +3.48 [2.7, 4.3] and +3.20 [2.3, 4.2]; simple rule +3.36 [2.5, 4.3] and +3.12 [2.1, 4.1].
+- Weak points I found: (1) the control, which should lose, gains in game 3 with both judges (+0.98 [0.3, 1.7], +1.06 [0.1, 1.9]); (2) the new rules also trust the forecast more, so trust and knowledge are mixed; (3) half of the searches were sent to the plans they really brought, which play can't know. All three can flatter the gain.
+- It is a habit of our own older engines; nobody has shown it in people. Estimated win chances, not games won.
+- Decision: a LEAD for best of three and returning opponents, not for beating the four engines. Next, rule first: do people do it (public best-of-three replays, counting only)? Only then new sets.
+- Gate for learning from results: the twin's judge after 480,000 games is no better than after 80,000 (+2% [-2, +6], reproduced) and 23% worse than the network it came from. Stop condition met; the training run goes to the back of the queue, not out. Matches of the two halves still to come.
