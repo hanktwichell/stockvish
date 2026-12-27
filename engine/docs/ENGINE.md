@@ -2021,3 +2021,6 @@ A match against Salamence measures mostly the preview, as both play Salamence's 
 
 **Why v1.9 sometimes fell silent for 7 s: the first pass had no clock (Dec 27).** All four late moves were early turns with many choices. On a quiet machine the pass took 0.5 s at the median but 5.4 s for a turn of 46,656 pairs, with 2 s allowed; with 36 busy programs beside it 5.7 s at the 90th percentile and time-outs.
 Now every pair is tried once until 85% of the time, twice until 60%, and the rest is filled in from row and column: slowest decision 2.05 s quiet, 2.25 s crowded, no time-outs.
+
+**v1.13's last checks (Dec 27).** The clocked first pass with Dragonite's own moves, 1 s a move, against v1.12: 94-106 (47.0 ±7), level within the error, in 1.07 s a decision against 1.28. The final spec (no second preview) against v1.12 at ladder settings: 55-45, with the earlier 65-35 **120-80** (60.0 ±6.8).
+Real Showdown rules, new Team S with book and memory against the heuristic player, lists f01-f24: 24-0, all previews from the book, all 173 moves Salamence's, no fallback, slowest reply 2.0 s. Rust and harness suites pass (81/81).
