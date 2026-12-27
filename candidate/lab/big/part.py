@@ -1,10 +1,10 @@
 """One machine's part of training in parts that share nothing but their weights (DiLoCo, arXiv 2311.08105); made from ../swarm/apart.py, which did the two-helper test: same network, loss, batches, learning rate and outer step (Nesterov 0.7 / 0.9, the last exchange a plain average).
 New here: one machine leads. The others send their change and take the common network the leader publishes, so all always hold the same one; a machine that comes late or starts again goes on from the newest.
 part.py W OUT --init NET.bin --net big:64:2:2 --me K --parts N --src 'p1:1001:1025,p2:2001:2025' --local STEPS --every H --hub "COMMAND" [--need 7 --late 600 --late0 1800]      machine 1 leads; --parts 1 trains alone"""
-import argparse, os, sys, time, glob, subprocess, json
+import argparse, os, sys, time, glob, subprocess, datetime
 import numpy as np, torch
 ap = argparse.ArgumentParser(); ap.add_argument('w'); ap.add_argument('out')
-for k, t, d in (('init', str, None), ('net', str, 'big:64:2:2'), ('parts', int, 8), ('me', int, 1), ('src', str, None), ('late', int, 600), ('late0', int, 1800), ('local', int, 1500), ('every', int, 250), ('hub', str, ''), ('lr', float, 1e-3), ('bs', int, 2048), ('olr', float, .7), ('omom', float, .9), ('seed', int, 0), ('rank', int, -1), ('port', int, 29531), ('need', int, 7)): ap.add_argument('--' + k, type=t, default=d)
+for k, t, d in (('init', str, None), ('net', str, 'big:64:2:2'), ('parts', int, 8), ('me', int, 1), ('src', str, None), ('late', int, 600), ('late0', int, 1800), ('local', int, 1500), ('every', int, 250), ('hub', str, ''), ('lr', float, 1e-3), ('bs', int, 2048), ('olr', float, .7), ('omom', float, .9), ('fade', int, 0), ('watch', int, 1), ('seed', int, 0), ('rank', int, -1), ('port', int, 29531), ('need', int, 7)): ap.add_argument('--' + k, type=t, default=d)
 a = ap.parse_args(); CORES = 4; sys.path[:0] = [a.w + '/sal/salamence/train', os.path.dirname(os.path.abspath(__file__)) + '/../swarm']; from model import Tables, make, batch, losses; from frombin import from_bin
 if a.rank < 0:
     ps = [subprocess.Popen([sys.executable, *sys.argv, '--rank', str(r)], env={**os.environ, 'OMP_NUM_THREADS': '1'}) for r in range(CORES)]
@@ -14,8 +14,8 @@ if a.rank < 0:
         time.sleep(1)
     sys.exit(int(bad or any(p.returncode for p in ps)))
 import torch.distributed as dist
-torch.set_num_threads(1); dist.init_process_group('gloo', init_method=f'tcp://127.0.0.1:{a.port}', rank=a.rank, world_size=CORES)
-T = Tables(a.w + '/tables.json'); X = a.w + '/x'; os.makedirs(X, exist_ok=True); say = lambda *x: a.rank == 0 and print(time.strftime('%H:%M:%S', time.gmtime()), *x, flush=True)
+torch.set_num_threads(1); dist.init_process_group('gloo', timeout=datetime.timedelta(hours=24), init_method=f'tcp://127.0.0.1:{a.port}', rank=a.rank, world_size=CORES)
+T = Tables(a.w + '/tables.json'); X = a.w + '/x'; os.makedirs(X, exist_ok=True); say = lambda *x, **k: a.rank == 0 and print(time.strftime('%H:%M:%S', time.gmtime()), *x, flush=True, **k)
 net = make(T, a.net); from_bin(net, a.init); P = list(net.parameters()); flat = lambda: torch.cat([p.detach().reshape(-1) for p in P]).numpy().astype(np.float32)
 def put(v):
     i = 0
@@ -55,24 +55,43 @@ s = Part(a.me); R = -(-a.local // a.every); name = os.path.basename(a.out); G, M
 st = f'{X}/{name}.state.npz'
 if os.path.exists(st): z = np.load(st); at, G, M = int(z['at']), z['G'], z['M']; say('goes on after exchange', at)
 say(f'{a.parts} parts, {a.local} steps each, {R} exchanges, {len(G)} weights; part {a.me}: {s.n} positions')
-hub = lambda c: subprocess.run(f'{a.hub} {c}', shell=True, check=True, capture_output=True, text=True).stdout
+hub = lambda c: subprocess.run(f'{a.hub} {c}', shell=True, check=True, stdout=subprocess.PIPE, text=True).stdout      # its errors go to our log
 def load():
     z = np.load(st); return int(z['at']), z['G'], z['M']
 def save(at, G, M): np.savez(st + '.tmp.npz', at=at, G=G, M=M); os.replace(st + '.tmp.npz', st)
+# the held-out games (one in 20, no network learns from them): loss of who won, each process on its quarter, always the same positions. After every exchange; three times worse in a row on the leader stops the training (the averaging overshoots), for a person to look at. Networks are judged by games
+def held(n):
+    n.eval(); rng = np.random.default_rng(a.rank); s_ = np.zeros(2)
+    with torch.no_grad():
+        for r, _ in s.src[a.rank::CORES]:
+            g = np.array(r['group']); ix = np.flatnonzero((g * np.uint32(2654435761) >> np.uint32(16)) % 20 == 0)
+            if len(ix): l = losses(n, batch(T, np.array(r[np.sort(rng.choice(ix, min(2048, len(ix)), replace=False))])), 1.0, False)[0]; s_ += l.sum().item(), len(l)
+    return s_
+def score():
+    put(G); z = torch.tensor(held(net)); dist.all_reduce(z); net.train(); return (z[0] / z[1]).item()
+H = [score()]; say(f'held-out loss {H[0]:.5f}')
+if a.rank == 0 and a.me == 1 and a.parts > 1 and at: hub(f'pub {st} {at}') if at < R else hub(f'put {st}')      # stopped between saving and publishing: the others wait for this
+missed = False
 while at < R:
     t0 = time.time(); rnd = at; put(G); v = s.steps(rnd); t1 = time.time(); note = ''
     if a.rank == 0:
         f = f'{X}/{name}.{rnd}.{a.me}.npy'; np.save(f, (flat() - G).astype(np.float16)); alone = a.parts == 1
         if not alone: hub(f'send {f}')
         if a.me == 1:
-            if not alone: note = hub(f'collect {name} {rnd} {a.parts} {min(a.need, a.parts)} {a.late if rnd else a.late0}').strip()
-            got = sorted(glob.glob(f'{X}/{name}.{rnd}.[0-9]*.npy')); D = np.stack([np.load(q).astype(np.float32) for q in got]); assert np.isfinite(D).all(), 'a change is not a number'; size = np.linalg.norm(D, axis=1); D = D.mean(0)
+            if not alone: note = hub(f'collect {name} {rnd} {a.parts} {min(a.need, a.parts)} {(20 if missed else a.late) if rnd else a.late0}').strip()      # who missed the last round isn't waited for a second time
+            got = sorted(glob.glob(f'{X}/{name}.{rnd}.[0-9]*.npy')); missed = len(got) < a.parts; D = np.stack([np.load(q).astype(np.float32) for q in got]); assert np.isfinite(D).all(), 'a change is not a number'; size = np.linalg.norm(D, axis=1); D = D.mean(0)
             if rnd + 1 == R or alone: G = G + D; M = D if M is None else M
-            else: M = D if M is None else a.omom * M + D; G = G + a.olr * (D + a.omom * M)
+            else: m = a.omom * (1 - rnd / R * a.fade); M = D if M is None else m * M + D; G = G + a.olr * (D + m * M)      # --fade 1: the momentum goes down to nothing over the run (../swarm/toy_momentum.py)
             save(rnd + 1, G, M); note += f' {len(got)} parts, sizes ' + ' '.join(f'{x:.2f}' for x in size) + f', of the mean {np.linalg.norm(D):.2f};'
             if not alone: hub(f'pub {st} {rnd + 1}') if rnd + 1 < R else hub(f'put {st}')
         else: hub(f'pull {name} {rnd + 1} {st}')
         for q in glob.glob(f'{X}/{name}.{rnd - 1}.*.npy'): os.remove(q)
     dist.barrier(); at, G, M = load(); h = [None] * CORES; dist.all_gather_object(h, float(np.abs(G).sum())); assert len(set(h)) == 1, 'the four processes hold different networks'
-    say(f'exchange {rnd + 1} of {R}, now at {at}: {note} {t1 - t0:.0f} s of steps, {time.time() - t1:.0f} s of travel; loss {v:.4f}')
-if a.rank == 0: put(G); net.save(a.out + '.bin'); torch.save(net.state_dict(), a.out + '.pt'); say('done', a.out)
+    say(f'exchange {rnd + 1} of {R}, now at {at}: {note} {t1 - t0:.0f} s of steps, {time.time() - t1:.0f} s of travel; loss {v:.4f}', end='; ' if a.rank == 0 else '')
+    H.append(score()); a.rank == 0 and print(f'held-out {H[-1]:.5f}', flush=True)
+    if a.watch and a.me == 1 and at < R and len(H) > 3 and H[-1] > H[-2] > H[-3] > H[-4]:
+        if a.rank == 0: open(f'{X}/{name}.stop', 'w').write('held-out loss worse three exchanges running: ' + ' '.join(f'{x:.5f}' for x in H))
+        dist.barrier(); sys.exit(1)
+put(G)
+if a.rank == 0: net.save(a.out + '.tmp'); os.replace(a.out + '.tmp', a.out + '.bin')
+new = held(net); from_bin(net, a.init); old = held(net); z = torch.tensor([*new, *old]); dist.all_reduce(z); say(f'held-out loss of who won: {z[2] / z[3]:.5f} before, {z[0] / z[1]:.5f} after, {int(z[1])} positions; done {a.out}')

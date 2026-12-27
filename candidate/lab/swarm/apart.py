@@ -6,7 +6,7 @@ Exchange: a part's change goes as 16-bit floats to W/x/ROUND.PART.npy, then `HUB
 import argparse, os, sys, time, glob, subprocess, json
 import numpy as np, torch
 ap = argparse.ArgumentParser(); ap.add_argument('w'); ap.add_argument('out')
-for k, t, d in (('init', str, None), ('net', str, 'big:64:2:2'), ('parts', int, 8), ('mine', str, '0,1,2,3,4,5,6,7'), ('files', str, None), ('shards', str, None), ('local', int, 1500), ('every', int, 250), ('procs', int, 1), ('hub', str, ''), ('lr', float, 1e-3), ('bs', int, 2048), ('olr', float, .7), ('omom', float, .9), ('seed', int, 0), ('rank', int, -1), ('port', int, 29531), ('need', int, 0)): ap.add_argument('--' + k, type=t, default=d)
+for k, t, d in (('init', str, None), ('net', str, 'big:64:2:2'), ('parts', int, 8), ('mine', str, '0,1,2,3,4,5,6,7'), ('files', str, None), ('shards', str, None), ('local', int, 1500), ('every', int, 250), ('procs', int, 1), ('hub', str, ''), ('lr', float, 1e-3), ('bs', int, 2048), ('olr', float, .7), ('omom', float, .9), ('fade', int, 0), ('seed', int, 0), ('rank', int, -1), ('port', int, 29531), ('need', int, 0)): ap.add_argument('--' + k, type=t, default=d)
 a = ap.parse_args(); CORES = 4; sys.path.insert(0, a.w + '/sal/salamence/train'); from model import Tables, make, batch, losses; from frombin import from_bin
 if a.rank < 0:
     ps = [subprocess.Popen([sys.executable, *sys.argv, '--rank', str(r)], env={**os.environ, 'OMP_NUM_THREADS': '1'}) for r in range(CORES)]
@@ -16,7 +16,7 @@ if a.rank < 0:
         time.sleep(1)
     sys.exit(int(bad or any(p.returncode for p in ps)))
 import torch.distributed as dist
-torch.set_num_threads(1); dist.init_process_group('gloo', init_method=f'tcp://127.0.0.1:{a.port}', rank=a.rank, world_size=CORES)
+torch.set_num_threads(1); dist.init_process_group('gloo', timeout=__import__('datetime').timedelta(hours=24), init_method=f'tcp://127.0.0.1:{a.port}', rank=a.rank, world_size=CORES)
 T = Tables(a.w + '/tables.json'); X = a.w + '/x'; os.makedirs(X, exist_ok=True); say = lambda *x: a.rank == 0 and print(time.strftime('%H:%M:%S', time.gmtime()), *x, flush=True)
 net = make(T, a.net); from_bin(net, a.init); P = list(net.parameters()); flat = lambda: torch.cat([p.detach().reshape(-1) for p in P]).numpy().astype(np.float32)
 def put(v):
@@ -67,7 +67,7 @@ for rnd in range(at, R):
     dist.barrier(); got = sorted(glob.glob(f'{X}/{name}.{rnd}.[0-9]*.npy')); got = [f for f in got if not f.endswith('.tmp.npy')]; assert len(got) >= (a.need or a.parts), got
     D = np.mean([np.load(f).astype(np.float32) for f in got], 0)
     if rnd + 1 == R or a.parts == 1: G = G + D      # one part alone: ordinary training, with a stop every H steps
-    else: M = D if M is None else a.omom * M + D; G = G + a.olr * (D + a.omom * M)
+    else: m = a.omom * (1 - rnd / R * a.fade); M = D if M is None else m * M + D; G = G + a.olr * (D + m * M)      # --fade 1: the momentum goes down to nothing over the run (toy_momentum.py)
     h = [None] * CORES; dist.all_gather_object(h, float(np.abs(G).sum())); assert len(set(h)) == 1, 'the four processes hold different networks'
     if a.rank == 0: np.savez(st + '.tmp.npz', at=rnd + 1, G=G, M=D if M is None else M); os.replace(st + '.tmp.npz', st)
     say(f'exchange {rnd + 1} of {R}: {len(got)} parts, {t1 - t0:.0f} s of steps, {time.time() - t1:.0f} s of travel; loss of the last part {v:.4f}, size of the change {np.linalg.norm(D):.3f}')
