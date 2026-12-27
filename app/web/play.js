@@ -146,7 +146,6 @@ const Play = (() => {
       <p class="pl-bubble">${esc(lineFor(b, 'hello') || 'Ready when you are.')}</p>
       <p>${esc(b.bio)}</p>
       ${r.w + r.l + r.t ? `<p class="muted small">You against ${esc(b.name)}: ${score(r)}.</p>` : ''}
-      ${e?.note && b.group === 'engine' ? `<p class="muted small">${esc(e.note)}</p>` : ''}
       <label class="pl-label" for="pl-my-team">Your team</label>
       <select id="pl-my-team"></select>
       <textarea id="pl-paste" rows="6" class="hidden" aria-label="Your team, as a Showdown export" placeholder="Paste a team in Showdown export format"></textarea>
@@ -162,7 +161,8 @@ const Play = (() => {
       <button type="button" class="primary pl-go" id="pl-go">Play</button>
       ${e?.bytes ? `<p class="muted small">Downloads ${mb(e.bytes)} the first time, and thinks on this device.</p>` : ''}
       <div id="pl-load" class="progress hidden" role="status"><div class="bar"></div><span class="label"></span></div>
-      <p id="pl-says" class="error" role="alert"></p>`;
+      <p id="pl-says" class="error" role="alert"></p>
+      ${e?.note && b.group === 'engine' ? `<p class="muted small">${esc(e.note)}</p>` : ''}`;
     const theirs = $('#pl-their-team'), was = set.botTeam[b.id];
     if (own[was]) theirs.value = String(was);
     const showTheirs = () => { $('#pl-their-six').innerHTML = theirs.value !== '' ? sixOf(own[theirs.value].paste).map(chip).join('') : `<span class="muted small">${own.length > 1 ? `One of ${own.length} teams, drawn when you start.` : own.length ? 'You’ll see it at team preview.' : 'A tournament team, drawn when you start.'}</span>`; };
@@ -219,7 +219,7 @@ const Play = (() => {
       if (!mine || mine.team.length < 4) throw new Error('Choose a team of at least four Pokémon first.');
       const own = teamsOf(b), i = $('#pl-their-team').value;
       const theirs = own.length ? (i !== '' ? own[i] : pick(own)) : pick(myTeams().filter(t => /^(event|tested):/.test(t.id)));
-      if (!theirs) throw new Error('This opponent has no team in this regulation.');
+      if (!theirs) throw new Error('There are no teams for the opponent in this regulation. Choose a newer one at the top.');
       const sheets = $('input[name=pl-sheets]:checked').value, best = $('#pl-bo3').checked ? 3 : 1, team = mine.team;
       const [their] = await Promise.all([api('/api/parse-team', { format: S.format, paste: theirs.paste }), loadEngine(b)]);
       if (chosen !== b || !go.isConnected) return;
@@ -274,7 +274,8 @@ const Play = (() => {
           <div class="pl-talk"><p class="pl-bubble hidden" id="pl-bubble"></p></div></div>
         <div id="pl-field"></div>
         <div class="pl-bar mine"><div class="pl-name"><b>You</b> <span id="pl-score" class="small muted"></span><div class="pl-left" id="pl-left-you"></div></div>
-          <div class="pl-tools"><button type="button" class="small" id="pl-back" title="Play your last turn again. The game won’t count then">Take back</button><button type="button" class="small" id="pl-resign">Resign</button><button type="button" class="small" id="pl-leave" title="Your game waits for you">Leave</button></div></div>
+          <div class="pl-tools"><button type="button" class="small" id="pl-hint" title="What Stockvish Dragonite would do in your place. The game won’t count then">Hint</button><button type="button" class="small" id="pl-back"title="Play your last turn again. The game won’t count then">Take back</button><button type="button" class="small" id="pl-resign">Resign</button><button type="button" class="small" id="pl-leave" title="Your game waits for you">Leave</button></div></div>
+        <p id="pl-tip" class="pl-tip hidden" role="status"></p>
         <div id="pl-ask" class="pl-ask" tabindex="-1" role="group" aria-label="Your choice"></div>
         <p id="pl-error" class="error" role="alert"></p>
       </div>
@@ -284,6 +285,7 @@ const Play = (() => {
         <details class="card pl-sheets" id="pl-sheets"><summary><b>Both teams</b></summary><div></div></details>
       </div></div>`;
     $('#pl-leave').addEventListener('click', () => leave(g));
+    $('#pl-hint').addEventListener('click', () => hint(g));
     $('#pl-back').addEventListener('click', () => takeBack(g));
     $('#pl-resign').addEventListener('click', () => resignAsk(g));
     $('#pl-quick').addEventListener('change', e => { set.quick = e.target.checked; write(KEYS.set, set); g.skip?.(); });
@@ -311,6 +313,9 @@ const Play = (() => {
     const over = !!g.view.winner;
     $('#pl-back').disabled = g.busy || !g.record.choices.some(c => c.you);
     $('#pl-resign').disabled = !!g.busy;
+    $('#pl-hint').disabled = !!g.busy || !g.view.needs.you || g.hinting === g.view;
+    if (g.busy || g.hinting !== g.view) $('#pl-tip').classList.add('hidden');
+    $('#pl-hint').classList.toggle('hidden', over || !S.rustAvailable || !fmt()?.champions);
     for (const id of ['#pl-back', '#pl-resign']) $(id).classList.toggle('hidden', over);
   }
 
@@ -326,6 +331,39 @@ const Play = (() => {
     })();
     t.job.catch(() => { /* told when the turn needs it */ }).finally(() => { t.ready = true; });
     return t;
+  }
+
+  /** What the app's own engine would do in your place: it sees what you see. */
+  async function hint(g) {
+    const v = g.hinting = g.view, tip = $('#pl-tip'), here = () => game === g && g.view === v && !g.busy;
+    tools(g);
+    tip.textContent = 'Dragonite is looking…';
+    tip.classList.remove('hidden');
+    try {
+      const r = await askRust(await api('/api/play/hint', { record: g.record }), 0);
+      if (!here()) return;
+      if (r.error || !r.choice) throw new Error(r.error || 'no answer');
+      g.unrated = true;
+      keep(g);
+      const team = /^team\s*(.+)$/.exec(r.choice), name = i => v.preview.you[i - 1]?.species;
+      const said = team ? (n => `Lead ${n.slice(0, 2).join(' and ')}, with ${n.slice(2).join(' and ')} in the back`)((/[\s,]/.test(team[1]) ? team[1].split(/[\s,]+/) : [...team[1]]).map(Number).map(name).slice(0, 4))
+        : r.choice.split(',').map((c, i) => { const o = optionFor(v.options[i] || [], c); return o && o.kind !== 'pass' ? `${o.kind === 'move' ? `${inSlot(v, 'you', i)?.species || 'It'}: ` : ''}${o.label}` : ''; }).filter(Boolean).join(' · ');
+      if (!said) throw new Error('no answer');
+      const win = r.value ?? r.p1_win;
+      tip.innerHTML = `<b>Dragonite would play</b> ${esc(said)}.${typeof win === 'number' && !team ? ` <span class="muted">It gives you ${Math.round(win * 100)}%.</span>` : ''}`;
+    } catch (e) {
+      if (!here()) return;
+      g.hinting = null;
+      tools(g);
+      tip.textContent = `There is no hint this time: ${e.message}`;
+      tip.classList.remove('hidden');
+    }
+  }
+  /** An engine's writing of a choice may leave out a target there is only one of, or put Mega first. */
+  function optionFor(list, choice) {
+    const read = c => { const [kind, n, ...more] = c.trim().split(/\s+/); return { what: `${kind} ${n || ''}`, flag: more.filter(x => !/^-?\d$/.test(x)).join(), target: more.find(x => /^-?\d$/.test(x)) || '' }; };
+    const want = read(choice), fits = list.filter(o => { const h = read(o.choice); return h.what === want.what && h.flag === want.flag; });
+    return fits.find(o => read(o.choice).target === want.target) || (fits.length === 1 ? fits[0] : undefined);
   }
 
   /** Your choice is made, if there was one: with the bot's, the turn happens. */
@@ -426,7 +464,7 @@ const Play = (() => {
   /** On a small screen the field is above the choices: each is brought into view when it's its turn, if it isn't there. */
   function lookAt(box) {
     const at = box.getBoundingClientRect(), top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar')) || 0);
-    if (at.top >= top - 4 && at.top < innerHeight / 3) return;
+    if (at.top >= top - 4 && at.top < (narrow() ? 40 : innerHeight / 3)) return;
     box.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
   }
 

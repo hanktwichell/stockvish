@@ -27,10 +27,10 @@ import { previewPosition, positionLog, priorFromPolicy } from './engine/position
 import { PRIOR_WEIGHTS, type SearchOptions } from './engine/search.ts';
 import { toID, type PokemonSet } from './ps.ts';
 import type { Board } from './engine/types.ts';
-import { showdownLog, viewOf } from './play/game.ts';
+import { engineView, playBattle, showdownLog, viewOf } from './play/game.ts';
 import { BOTS, botOf, engineBots } from './play/cast.ts';
 import { decide, question } from './play/brain.ts';
-import type { BotRating, PlayRecord } from './play/types.ts';
+import type { Bot, BotRating, PlayRecord } from './play/types.ts';
 
 export { loadUsage, listVgcFormats };
 
@@ -462,7 +462,9 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     // An engine nobody has measured here has its Elo from its own ladder.
     for (const e of index) if (typeof e.elo === 'number') rated.set(e.id, { id: e.id, elo: e.elo, margin: e.margin || 0, games: 0, estimate: true });
     for (const r of await botRatings()) rated.set(r.id, r);
-    const bots = [...BOTS, ...engineBots(index)].map(b => ({ ...b, ...(rated.has(b.id) ? { rating: rated.get(b.id) } : {}) }));
+    // A measured bot stands in the group it plays like, whatever it was meant to be.
+    const level = (b: Bot, elo?: number): Bot['group'] => (b.group === 'engine' || elo === undefined ? b.group : elo < 900 ? 'beginner' : elo < 1250 ? 'intermediate' : elo < 1550 ? 'advanced' : 'expert');
+    const bots = [...BOTS, ...engineBots(index)].map(b => ({ ...b, group: level(b, rated.get(b.id)?.elo), ...(rated.has(b.id) ? { rating: rated.get(b.id) } : {}) }));
     // Weakest first; those without a rating stay behind the one before them in the cast.
     let last = -Infinity;
     const order = new Map(bots.map(b => [b.id, last = b.rating?.elo ?? last]));
@@ -472,6 +474,8 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     const record: PlayRecord = playRecord(body.record), factory = await factoryFor(record.format);
     if (p === '/api/play/view') return send(200, viewOf(record, factory));
     if (p === '/api/play/log') return send(200, { log: showdownLog(record, botName(record.bot)) });
+    // A hint: the question for the app's own engine from your chair, with nothing in it that you may not see.
+    if (p === '/api/play/hint') return send(200, { op: 'best', ...engineView(playBattle(record), 0), ms: 1500, top: 3, seed: record.choices.length + 1 });
     if (p === '/api/play/ask') return send(200, await question(botOf(record.bot), record, factory));
     if (p === '/api/play/decide') return send(200, await decide(botOf(record.bot), record, factory, body.reply || undefined));
   }

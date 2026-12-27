@@ -144,6 +144,7 @@ export interface BotDecision { choice: string; /** Why the bot didn't use its en
  *   POST /api/play/view     { record }           PlayView
  *   POST /api/play/ask      { record }           BotQuestion: what to ask the bot's engine at this decision point
  *   POST /api/play/decide   { record, reply? }   BotDecision. The page asks before you have chosen, and never sends your choice.
+ *   POST /api/play/hint     { record }           the question for the app's own engine from your chair (a hint)
  *   POST /api/play/log      { record }           { log }: the battle as a Showdown log, for the replay review
  *
  * In code:

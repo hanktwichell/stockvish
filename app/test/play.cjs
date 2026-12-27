@@ -20,9 +20,12 @@ const at = process.argv.indexOf('--shots'), SHOTS = at > 0 ? path.resolve(proces
     // What the page tells about a choice before the bot has made its own: nothing.
     const asked = [];
     page.on('request', r => { if (/\/api\/play\/(ask|decide)$/.test(r.url())) asked.push(JSON.parse(r.postData()).record); });
+    // The web build answers in the page itself.
+    await page.exposeFunction('sawAsk', r => { asked.push(r); });
+    const listen = () => page.evaluate(() => { const real = window.stockvishApi; if (real) window.stockvishApi = (p, b) => { if (/play\/(ask|decide)$/.test(p)) window.sawAsk(b.record); return real(p, b); }; });
     const shot = name => SHOTS && page.screenshot({ path: path.join(SHOTS, `play-${name}.png`) });
     const sideways = async where => assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), 0, `nothing scrolls sideways: ${where}`);
-    const open = async () => { await page.goto(`${base}/`); await page.waitForFunction(() => document.querySelectorAll('#format option').length, null, { timeout: 60000 }); await page.click('[data-tab=play]'); };
+    const open = async () => { await page.goto(`${base}/`); await page.waitForFunction(() => document.querySelectorAll('#format option').length, null, { timeout: 60000 }); await listen(); await page.click('[data-tab=play]'); };
     const text = sel => page.locator(sel).innerText();
     const waits = () => page.waitForSelector('[data-bring], .pl-move, .pl-ask .pl-switch, .pl-end', { timeout: 60000 });
     /** One tap: the first or a random thing on offer. Says what was asked. */
@@ -143,6 +146,14 @@ const at = process.argv.indexOf('--shots'), SHOTS = at > 0 ? path.resolve(proces
       await bring();
       await page.keyboard.press('Enter');
       await page.waitForSelector('.pl-move', { timeout: 90000 });
+      // A hint is a play you can make, and the game no longer counts.
+      if (await page.locator('#pl-hint:visible').count()) {
+        await page.click('#pl-hint');
+        await page.waitForFunction(() => /would play|no hint/.test(document.querySelector('#pl-tip').textContent), null, { timeout: 60000 });
+        assert.match(await text('#pl-tip'), /Dragonite would play .+: .+\. It gives you \d+%/);
+        console.log('  hint:', await text('#pl-tip'));
+        if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'play-hint.png') });
+      }
       await nextTurn(); await nextTurn();
       const replies = await page.evaluate(() => JSON.parse(localStorage.getItem('vgc.play.game'))?.record.choices.length);
       assert.ok(replies === undefined || replies >= 3, 'the engine answered');
