@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T03:38:43.054Z",
+ "updated": "2026-12-27T03:43:04.894Z",
  "versions": [
   {
    "version": "1.0",
@@ -1231,6 +1231,126 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734936509",
+   "date": "2026-12-27T03:38:17.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "metagross-0.2",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1898,
+   "ratingAfter": 1885,
+   "oppRating": 2017,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Basculegion",
+    "Dragonite"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Sneasler",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734936509",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734936509.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734936509.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734936378",
+   "date": "2026-12-27T03:37:48.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.9",
+   "arm": "ace1",
+   "bot": "StockvishDragonite",
+   "team": "Team S + Basculegion + Regidrago; Dragonite members",
+   "teamId": null,
+   "rating": 2094,
+   "ratingAfter": 2111,
+   "oppRating": 2034,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Staraptor",
+    "Regidrago",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Sylveon",
+    "Basculegion",
+    "Sneasler"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734936378",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734936378.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734936378.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734936119",
+   "date": "2026-12-27T03:36:58.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "metagross-0.2",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1885,
+   "ratingAfter": 1862,
+   "oppRating": 1824,
+   "opp": "743139e05c",
+   "oppBot": true,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Maushold",
+    "Archaludon",
+    "Pelipper",
+    "Dragonite",
+    "Golisopod",
+    "Basculegion"
+   ],
+   "oppBrought": [
+    "Pelipper",
+    "Golisopod",
+    "Archaludon",
+    "Basculegion"
+   ],
+   "archetype": "Mega Dragonite / Archaludon / Basculegion / Pelipper",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734936119",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734936119.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734936119.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734935995",
    "date": "2026-12-27T03:36:34.000Z",
