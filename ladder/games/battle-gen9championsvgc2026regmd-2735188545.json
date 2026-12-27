@@ -1,0 +1,298 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735188545",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-27T19:00:54.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735188545",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+  "ratingBefore": 1553,
+  "ratingAfter": 1534,
+  "preview": [
+   "Metagross",
+   "Sneasler",
+   "Charizard",
+   "Whimsicott",
+   "Indeedee-F",
+   "Regidrago"
+  ],
+  "brought": [
+   "Metagross",
+   "Indeedee-F",
+   "Regidrago",
+   "Sneasler"
+  ],
+  "leads": [
+   "Metagross",
+   "Indeedee-F"
+  ],
+  "revealed": [
+   {
+    "species": "Metagross",
+    "moves": [
+     "Iron Head",
+     "Psychic Fangs",
+     "Stomping Tantrum"
+    ],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Indeedee-F",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw",
+     "Close Combat"
+    ],
+    "item": "Psychic Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1576,
+  "preview": [
+   "Rillaboom",
+   "Incineroar",
+   "Floette-Eternal",
+   "Basculegion",
+   "Sneasler",
+   "Regieleki"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Regieleki",
+   "Basculegion",
+   "Incineroar"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Regieleki"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Moonblast"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regieleki",
+    "moves": [
+     "Electroweb",
+     "Thunderbolt"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Incineroar",
+    "moves": [],
+    "item": null,
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1526",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.702",
+    "oppbring {\"mons\":[{\"name\":\"Rillaboom\",\"lead\":0.378,\"bring\":0.702},{\"name\":\"Incineroar\",\"lead\":0.252,\"bring\":0.567},{\"name\":\"Floette-Eternal\",\"lead\":0.378,\"bring\":0.702},{\"name\":\"Basculegion\",\"lead\":0.268,\"bring\":0.751},{\"name\":\"Sneasler\",\"lead\":0.346,\"bring\":0.576},{\"name\":\"Regieleki\",\"lead\":0.378,\"bring\":0.702}],\"leads\":[{\"lead\":[\"Rillaboom\",\"Sneasler\"],\"p\":0.087},{\"lead\":[\"Sneasler\",\"Regieleki\"],\"p\":0.087},{\"lead\":[\"Floette-Eternal\",\"Sneasler\"],\"p\":0.087},{\"lead\":[\"Rillaboom\",\"Regieleki\"],\"p\":0.087},{\"lead\":[\"Rillaboom\",\"Floette-Eternal\"],\"p\":0.087}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1526",
+     "p": 0.748
+    },
+    {
+     "choice": "team 1625",
+     "p": 0.251
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1 mega, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 33062 rows 61 cols 70 dets 4 value 0.668 time 4236 human 0.812"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1 mega, move 1",
+     "p": 0.621
+    },
+    {
+     "choice": "move 1 1 mega, move 2 2",
+     "p": 0.34
+    },
+    {
+     "choice": "move 1 1 mega, switch 3",
+     "p": 0.039
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 44202 rows 2 cols 2 dets 4 value 0.519 time 2009 human 0.812"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 1, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.902",
+    "sims 39552 rows 55 cols 62 dets 4 value 0.597 time 2039 human 0.812"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.902",
+    "sims 32863 rows 42 cols 20 dets 4 value 0.527 time 2029 human 0.812"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 2 1",
+     "p": 0.971
+    },
+    {
+     "choice": "move 2 2, move 2 1",
+     "p": 0.029
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.902",
+    "sims 30257 rows 42 cols 69 dets 4 value 0.534 time 2021 human 0.812"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.835",
+    "sims 144036 rows 6 cols 16 dets 4 value 0.242 time 2002 human 0.752"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1",
+     "p": 0.997
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
