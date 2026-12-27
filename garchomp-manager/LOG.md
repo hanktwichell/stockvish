@@ -359,3 +359,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Checked: its pooled 47.2 is the mean of 48.7, 46.0, 46.8 and 47.3, but that is three networks in four tests, not four networks. My simulation of the run's rule: true gain nothing, closed 83% and goes on under 1%; one point in both matches, 14% and 10%; two points, goes on 72%.
 - Changes asked: a stop at the gate only moves the run back, since 0.48 million games can't speak for 50 million; "closed" means no money on this evidence, not that the road is closed; equal pay per doubling is an assumption, not generous; explain, if cheap, how much the never-taught slots cost.
 - Decision: gate in the gap after the one-second test, preview check by 05:15, no training run without my OK.
+
+## 2026-12-27 04:20: a better judge survives a one-second search (A3): PASSED, not a Garchomp lever
+- Question: does the wide network's better judgment last once every bot has searched for a second? Rule written before: 11% less squared error than today's network or better, clear of zero, is worth pursuing; under 7% or zero inside argues against.
+- Answer (commit 5e83b560a, 3,000 positions, same second for all): a128 -16% [-23, -9], b64 -11% [-17, -6]. Today's search is 10.1 points off, a128 9.3, b64 9.5. The builder had expected 10%.
+- Checked: reran its script from the raw files, same output; my own calculation gives -15.8% [-22.6, -8.7] and -11.2% [-17.0, -5.5], and on the error both players' games share -20% [-30, -11] and -14% [-22, -7].
+- Not shown: that width beats newer games (a128 against b64 -5% [-12, +3]); any gain for a128 from turn 5 on (-8% [-21, +8]); more wins of any kind.
+- Decision, as fixed beforehand: the drawn-moves check failed, so this means "wait for Salamence v1.5". Its session gets the result for its choice of battle network. The queue goes on: gate, then the preview check by 05:15. The owner had asked to know at once; told him.
