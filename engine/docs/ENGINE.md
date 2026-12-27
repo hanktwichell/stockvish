@@ -1940,4 +1940,7 @@ See the log at the end of this file.
   - **Salamence's `ladder.bin` was a false friend.** On positions rebuilt from the logs it said who won far better than `salamence.bin` (turn 1 log loss 0.624 against 0.646, 6,578 games). Those
     positions hold what the game went on to show. With what is known at preview, on games after it was trained: 0.6657 against 0.6649, no better. Any network judged on such positions, ours too, should be judged again this way.
   - Games between people (19,315 of Reg M-D, 9,602 older ones, open sheets) beside ours made it slightly worse. Holding it close to the start costs a little (1.52 to 1.59% against 1.68 to 1.73%), and so does twice the training (1.54%).
-
+- Dec 27, **a preview book for The Martyrs + Staraptor + Regidrago against the 24 corrected opponent lists** (`data/candidates/book_martyrs.jsonl`, 90% of the games our bots play; made by `previewbook` on our two cloud
+  helpers, 12 lists each). In 600 new games times three seeds a half, against the preview without the network's look: 75.3 to 79.8% (+4.5 ±2.5) on the odd lists, 81.3 to 83.7% (+2.4 ±2.1) on the even ones, about **+3.4 ±1.6**
+  together. The lists are the ones the book was worked out on, played by our own engine: it says the book picks better against those sheets, not how much is left when an opponent plays unlike us. Six games against real Showdown with all of
+  1.10 on (`lk=`, `um`, `book=`): the book was used in all six, no illegal choice, no fallback. Running: base, the look, the book, and the book with the ladder-trained network mixed in (`tools/look/book.py`), all on the same new dice.
