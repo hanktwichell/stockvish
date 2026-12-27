@@ -402,3 +402,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Changes: the base must not use v1.4's network, which may be a frozen opponent (c64 instead); three-way settings drawn as levels; survivors tested again alone, and only those numbers may be quoted; costs in time taken into account; a trial on made-up results and 500 games first.
 - The builder's odds: 60% that something survives the second run, 12% that the bundle passes at one second. A fail there counts as a failed lever.
 - Decision: may start after the preview check (now expected about 09:30), the habits and the count of people's repeats, if the trial behaves.
+
+## 2026-12-27 06:50: quiet check, no question sent
+
+- Preview check: 116 of 600 pairings at 05:48 UTC (48 minutes in), so the end near 09:10 to 09:15 fits. Nothing pushed since, as agreed while it runs.
+- Count (b): 3,979 replays between people from 1,207 players are fetched, nothing counted. The 1,000 matches against our bots come from only 16 players, so that half can't carry a pass; the rule's weight is on the people's half. The older replays overlap by a day with the sets on which v1.4's 0.35 for a lost game was chosen, which can only make v1.4's forecast look better, so it works against a pass.
+- Decision: on track, let it work.
