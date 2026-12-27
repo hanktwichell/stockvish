@@ -556,6 +556,8 @@ The final match on `teams/final2.txt` started at 08:05 UTC: the same 1,200 games
 
 v1.5 minus v1.4 over the same 600 pairs: +1.5 points [-2.0, +5.0], so this match alone does not show v1.5 to be stronger; the simulator does (53.4% +- 1.5). Rule (b): the wins are there (733, 715 needed), "without faults" is not (the illegal answer above, in 1 of 1,200 games). By its wording the rule is not met. Whether v1.5 goes on the ladder all the same is put to the owner. No move took over 3 s. The brief's target (65% against each) is not met.
 
+Looking for the illegal answer: the pair replayed 20 times without it so far. Found on the way, and fixed for v1.6: when only the right-hand Pokémon is replaced, the check of the engine's choices against Showdown's list compared the wrong slots and was dropped (`odd` in the engine's report). Harmless in the captured position, as the engine's own list held only the same switches. This is not the cause of `move 4, move 4`.
+
 **Shared with Garchomp's session** (08:10 UTC), which plans self-play on a larger scale: `c64` and `c128` to train on from, the team pools without names (`train/pool/`), `nets/human.bin`. If that plan is approved, larger self-play is
 theirs and its networks come back here; v1.6 then starts with the preview network on honest first positions, a cheaper wide network and the late rounds against Tyranitar. If not, self-play goes on here in small rounds.
 

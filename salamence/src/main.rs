@@ -121,7 +121,11 @@ impl Table {
         let me = v[0].1.side; let b = v[0].1.battle;
         let text = |c: &Choice| b.choice_string(me, c);
         let opts = self.allowed();
-        let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim); opts.iter().all(|l| (l.len() == 1 && l[0] == "pass") || p.next().map_or(false, |x| l.iter().any(|y| y == x))) };
+        // `choice_string` leaves out the pass of an empty slot on a move, but writes it when replacing
+        let fits = |c: &Choice| -> bool {
+            let s = text(c); let all: Vec<&str> = s.split(", ").map(str::trim).collect(); let full = all.len() == opts.len(); let mut p = all.into_iter();
+            opts.iter().all(|l| (!full && l.len() == 1 && l[0] == "pass") || p.next().map_or(false, |x| l.iter().any(|y| y == x)))
+        };
         let legal = b.legal_choices(me, false);
         let open: Vec<Choice> = legal.iter().filter(|c| fits(c)).copied().collect();
         let odd = open.is_empty();
