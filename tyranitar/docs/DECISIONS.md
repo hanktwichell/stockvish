@@ -152,3 +152,16 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 
 ## 2026-12-27: delete the self-play positions `S/op/tr*.pos` (session)
 - Why: disk space. They were listed as costly to make again; `S/v11/g` and `S/v11/vs` are kept.
+
+## 2026-12-27: a judge of `jE`'s kind goes into v1.13, `jD`'s doesn't (session)
+- Rule, set before looking: only the two neutral judges count (the first engine's, played out); in if their average is above zero and neither is
+  clearly negative.
+- Evidence (9,228 unseen turns, over v1.12's settings): `jE` +0.11 ± 0.15 and +0.16 ± 0.23 points a turn; `jD` -0.08 and -0.07.
+- Not proven: it only makes a candidate. Final recipe (`jS`): `--teach judge.net --init judge.net --share 0.5 --lr 0.0002 --epochs 3` on the ladder,
+  newest (twice), best-of-three and `n5` (three times) positions.
+
+## 2026-12-27: the v1.13 candidate is frozen; its pass rule is v1.12's, announced to the user before results (session)
+- Candidate: new `judge.net`, four refitted ladder networks, `a_long_game` at 3 s. No search code changed; same ladder settings as v1.12.
+- Rule: (1) beats v1.12 at 2 s a move (1,600 games at z >= 2.80, 3,200 at z >= 1.977, not behind in open or hidden), or gains on ladder turns after
+  19:21 UTC Dec 27 by more than the error with no judge clearly against and isn't behind in 800 ladder-setup games; (2) no worse against Salamence
+  and Dragonite on the same games; (3) tests and ladder safety.

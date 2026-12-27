@@ -1,20 +1,20 @@
 # Tyranitar: state
 
-Updated: 2026-12-27 20:06 UTC
+Updated: 2026-12-27 21:20 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC, and v1.13 has started.
-Now: testing a `judge.net` fine-tuned on ladder results. Effort goes to the judge, then teams and spreads.
-Next: read that test; refit the four predictors as standing work.
+The **v1.13 candidate is frozen** (a judge tuned on ladder results, refitted ladder networks) and its pass checks are running; it exists only
+on the session's machine. Next: read the checks; if it passes, port it as 1.13.0 and send it to the Integrator.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
 | v1.12.0 | in play, normal and best-of-three ladders, since 2026-12-27 14:30 UTC | `fb5280ef8`, merged to `main` as `c4cf797ed` | below | see [PLAYER.md](PLAYER.md), v1.12: gain on real ladder turns; 422-378 against v1.11 (not behind; lead within the error); Salamence -3.6 ± 4.1 (-2.9 ± 2.8 with a recheck), Dragonite +0.6 ± 4.0 |
 | v1.11.0 | replaced by v1.12; still the baseline in the matches below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
-| v1.13 | started; working copy `S/exp13/tyra`, **not pushed**; nothing to hand over yet | none | | |
+| v1.13 | frozen candidate, pass checks running; no number until it passes; **not pushed** | none | v1.12's settings; below | replayed ladder turns only, not proven |
 | v1.10.0 | replaced by v1.11 | `c1970a17d` | | 849-751 against v1.9 |
 
 v1.12 ladder settings (`FILE` is the memory file, `.../` the build folder):
@@ -35,52 +35,58 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-**Fine-tuned judges on ladder turns**, on the session's machine, outputs not pushed. In `S/v13`, started 20:05 UTC, about an hour, output `jrep.txt`:
-`./replies_h new/n5.jsonl new/n5.rec ms=200 threads=4 every=1 play=8 'try=A;A,judge=jE.net;A,judge=jD.net'` with `A` = `sharp=50,start=0.9/0.02/0.05/0.01`.
-All `n5` turns; `jE`, `jD` against the built-in `judge.net`. `replies_h` is built from the working copy `S/exp13/head`. No rule for reading it was
-given. Cut off, it starts again.
+On the session's machine: `bash S/v13/queue.sh`, started about 21:18 UTC, outputs not pushed. To restart: `nohup setsid bash S/v13/queue.sh`; finished
+parts are skipped. Read a part only when its marker exists. In order:
 
-**New data** (`S/v13/new`): 1,856 newest ladder games, 07:57 to 19:20 UTC Dec 27, none seen by v1.12's networks (`n5.{jsonl,rec,fea}`, `t13.pk`:
-1,642 games usable, 11,668 decisions). v1.12's predictors hold well on them: moves surprise 1.920, first guess 41.2%; picks 2.934, 26.7%.
+| Part | Games | Marker |
+|---|---|---|
+| Ladder setup against v1.12 (`te40`) | 800, our 15 teams, half open half hidden, 2 s; `S/v13/own`, read with `S/v13/own.py` | `S/v13/own.done` |
+| Salamence v1.0 | arms `P3`, `P3h` against `P2`, `P2h` (v1.12), in `S/v9/sw` | with the next |
+| Dragonite v1.7 | `cand13_*` against `cand_*` (v1.12), 1,000, in `S/v10/d` | `S/v13/crit2.done` |
+| Match against v1.12, 2 s a move | 1,600 (20 parts of 40 open, 20 hidden), `m13`, `m13h` in `S/v11/m` | `S/v13/match.done` |
+| Safety | `S/gateR.sh`, 420 games, log `S/ready/gateR.log` | `S/ready/gateR.done` |
 
-**Where there is room** (done, `S/v13/head.txt`, 3,080 turns, three judges, points of win chance a turn over the same setup):
-- Five times the thinking time (200 to 1000 ms): -0.1 to +0.2, nothing outside the error.
-- Memory of earlier games: 0.0.
-- Knowing the opponent's exact action: +7.0 to +8.5. An upper bound that can't be reached: in the same first-turn position the busiest accounts
-  repeat the same action only 15-38% of the time.
+**Pass rule**, announced to the user before any result (the same as v1.12's):
+1. Either beats v1.12 at 2 s a move (1,600 games at z >= 2.80, 3,200 at z >= 1.977, not behind in open or hidden), or gains on ladder turns played
+   after its training data (after 19:21 UTC Dec 27) by more than the error with no judge clearly against, and isn't behind v1.12 in the 800
+   ladder-setup games.
+2. No worse than v1.12 against Salamence and Dragonite on the same games.
+3. Unit tests and ladder safety.
 
-**Fine-tuned judges** (`tools/train.py` with `--init` and `--teach judge.net`), log loss on the unseen `n5` (12,224 positions, 1,642 games):
-`judge.net` 0.4192; `jA` 0.4163 (-0.0029 ± 0.0022); `jD` (lr 0.0005) 0.4157 (-0.0034 ± 0.0030); `jE` (newest part three times) 0.4158
-(-0.0034 ± 0.0026); trained on the newest part only: no gain. Training positions: `lad.pos` (from `S/lad` g0-g7, `S/lad2` g0-g3, `S/v12` n4) and
-`recent.pos` (the newest part).
+**The candidate:** build `S/cand13`, source `S/exp13/tyra`. From v1.12 it differs in `data/judge.net`, `ladder.net`, `ladder.picks`, `open.net`,
+`open.picks` and `a_long_game`'s 3 s; no search code changed. Same ladder settings as v1.12. sha256:
 
-**Finished:** v1.12's pass checks ([PLAYER.md](PLAYER.md), "v1.12"), and a recheck and cause test of its open-sheet loss against Salamence
-(-4.6 ± 4.0, no single culprit; [DECISIONS.md](DECISIONS.md)). Versus is running 2,000-game matches of v1.12.
+```
+919bbd99e9728e445c1f21a5798556b9b3d61ce0be58909c2ea514ac3fe7ca94  cand13
+1b6223209da1d7867126beee0e363e1efc795416ea7ccee2e03bb144111cbaa9  judge.net
+ba28317c8a4384f68beb4f6b8b6cdc3779cb25d0721e05cde4eb031e1002177b  ladder.net
+65fd426fc0eb57878f21e38b854db19f1558075346aedeb41d65ae7558da6cf5  ladder.picks
+c7c9e216e433631118aa054106bc670cbb1e2e800331871f3a297ee195ac1b47  open.net
+3708a303f65305496978f1c54b3e91404932aad222619c74dcac1e99179fdee1  open.picks
+```
 
-**v1.11's final matches, from Versus** (over v1.10 on the same pairings; part may be the newer harness):
+- **Judge** (`jS.net`): `tools/train.py --teach judge.net --init judge.net --share 0.5 --lr 0.0002 --epochs 3` on `lad.pos`, `recent.pos` twice,
+  `b3.pos` (6,994 best-of-three games), `n5.pos` three times. The same without `n5` (`jG`) scored 0.4157 on `n5` against 0.4192 for v1.12's judge.
+- **Predictors:** all four refitted on rows recomputed with the new judge, with `n5` and 1,787 newer best-of-three games (`S/v13/rows/ship.sh`).
+- **Why this kind of judge** (`S/v13/jrep.txt`, 9,228 unseen turns of 1,633 games, over v1.12's settings; the trial judges, not `jS` itself): `jE`
+  +0.11 ± 0.15 points a turn (first engine's judge), +0.16 ± 0.23 (played out); `jD` -0.08, -0.07.
 
-| against | open sheets | hidden | over v1.10, open / hidden |
-|---|---|---|---|
-| Dragonite v1.9 | 1,170-855 (57.8% ± 2.3) | 1,292-958 (57.4% ± 2.4) | +3.1 ± 2.9 / +5.7 ± 3.0 |
-| Salamence v1.4 | 1,004-1,021 (49.6% ± 2.2) | 1,038-1,212 (46.1% ± 1.9) | +4.5 ± 2.8 / +6.1 ± 2.3 |
-| Metagross v0.2 | 1,038-987 (51.3% ± 2.0) | 1,414-836 (62.8% ± 2.1) | +5.5 ± 2.5 / +5.9 ± 2.6 |
+**Where there is room** (`S/v13/head.txt`): longer thinking and memory of earlier games gain nothing measurable; knowing the opponent's exact action
+would be worth +7.0 to +8.5 points a turn, which can't be reached.
 
-Elo 1934 ± 24 against 1888 ± 22 for v1.10. It is clearly behind only Salamence v1.4 with hidden sheets.
+**Elsewhere:** Versus is running 2,000-game matches of v1.12. v1.11's final matches: ahead of Dragonite v1.9 and Metagross v0.2, about even with
+Salamence v1.4 with open sheets (49.6%), behind it with hidden ones (46.1%).
 
-**Match settings** (Versus's, for v1.10 and v1.11): `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` unset. Versus was asked to use exactly the same for v1.12,
-with `TYR_LADDER` unset, not the ladder's new trust: with `TYR_TURN` unset the trust acts only at preview.
+**Match settings** (Versus's): `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` and `TYR_LADDER` unset, for v1.12 as for v1.10 and v1.11.
 
 ## Next steps: v1.13
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that. Same pass rules
 as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read the judge test (`S/v13/jrep.txt`). No more hunting for small gains against Salamence v1.0; Versus's v1.12 matches decide whether there is a loss.
-2. The judge, then teams and spreads.
-3. Refit the four ladder networks on the newest games (standing work: they go stale in days).
-4. The likeliest pick at preview on best of three, on the ladder (the dropped test was against an engine).
-5. Open sheets against engines.
-
-Dropped from the plan: individual opponents' habits in memory, and longer thinking time (see Running now).
+1. Read the queue's results against the pass rule. Run the unit tests. If it fails: don't send it; tell the owner why.
+2. If it passes: port `S/exp13/tyra` to `tyranitar/` as 1.13.0, merge `main`, test, push, send commit and settings to the Integrator.
+3. Then v1.14, the same way: teams and spreads are next after the judge. Nothing after v1.14 is authorised.
+4. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 
 Also in v1.13, done in the working copy: `a_long_game` in `tests/player.rs` gets 3 s instead of 300 ms; its checks are unchanged.
 
@@ -102,8 +108,8 @@ those measures used, so scores on them no longer count.
 
 | What | Size | To make again |
 |---|---|---|
-| `S/exp13`: **v1.13 working copies, not pushed** (`tyra`; `head` for `replies_h`) | 25 MB | can't be, except by writing them again |
-| `S/v13`: newest games' rows, `lad.pos`, fine-tuned judges `j*.net` | 665 MB | games from public ladder logs; time to remake not recorded |
+| `S/exp13`: **v1.13 candidate source and networks, not pushed** (`tyra`; `head` for `replies_h`); `S/cand13` its build (23 MB) | 25 MB when last measured | source can't be, except by writing it again; networks as above |
+| `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |
 | `S/lad`, `S/lad2`: ladder games as training rows | 1.4 GB, 744 MB | as for `S/v12/g`; time not recorded |
 | `S/v12/g`: training rows (about 18 million numbers) | 1.8 GB | about 15 min: `tools/ladder_decisions.js`, `engine/tools/logs/ingest.js`, `ladder/`'s `decisions` (from `fb5280ef8` on) |
 | `S/v12/pk`: preview rows and fitted picks | 258 MB | about 15 min, the same with `PREVIEW=BOOK.json`, then `picks` and `tools/picks.py` |
