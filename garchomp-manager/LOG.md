@@ -544,3 +544,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Two machines alone make 2 million games in about 5.5 hours, so six more helpers buy about two days; the builder counts what that is worth before the owner is asked.
 - Running since 12:36: do eight times the games help; end about 13:25.
 - Salamence v1.5's final match: 733 of 1,200 won (715 needed), +1.5 points [-2.0, +5.0] against v1.4 on the same games, one illegal answer, so its rule isn't met by its wording. v1.4 stays base and opponent until that is settled.
+
+## 2026-12-27 12:43: two machines first, ten small rounds, games through a draft release
+
+- Builder's count: two machines have 6 million games trained by about noon on Dec 28 and make about 45 million by Jan 4, eight about 230 million; the extra is guessed at half a point. The six matter more for the tests in January (final test about 4 days against 1.3).
+- Decision: start with two if the test of eight times the games allows it. Ten rounds of 600,000 games, 12,000 steps on the newest 1.2 million, instead of three lots of 2 million. Conditions: a round is thrown out only if clearly worse (2,000 games, no evidence of gain); one look after round 5 against c64 that can only stop the run; the kill point stays as written and takes the last network, not the best.
+- Sending: a draft release (seen only by people with write access, never published, files deleted after use). No upload before the owner's yes; asked now.
+- Builder reports that none of the 11,195 teams in these games is in a locked, development or held-out list. Not checked by me.
