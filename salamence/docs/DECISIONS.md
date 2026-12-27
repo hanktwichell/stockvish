@@ -146,3 +146,9 @@ entry that overturns one names it.
 - Why: so that they don't measure against themselves. Reason for giving them the job: reason not given.
 - Reservation: small rounds of our own if the three v1.6 items (preview network on honest first positions, cheaper wide network, late rounds against Tyranitar v1.10) run dry, after telling them. If their test fails, our own rounds go on.
 - Decided: Garchomp's manager; this session agreed.
+
+## D32. v1.6's first two trials, and how they are read (Dec 27, about 09:00)
+- What: after v1.5's final match, (a) the preview network trained on who won ladder games, by Dragonite's recipe (they agreed; source to be named), then (b) `d64`, the narrow network taught by `c128` (share 0.7).
+- Why: (a) the first item of D31's list; (b) the wide network judges better but its cost cancels that out (D26).
+- Rules: (a) "trained" clearly above "as it was" in who won explained, from `c128` (no other pass mark set), then not losing to v1.5 in the simulator with own previews. (b) 95% interval clear of 50% against `c64` over 4,000 games.
+- Decided: session. The owner asked (08:56) to keep going until v1.6 is built and tested.

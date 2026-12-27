@@ -1,11 +1,12 @@
 # Salamence: state
 
-Updated: 2026-12-27 08:43 UTC
+Updated: 2026-12-27 08:59 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. v1.5 (two new networks) beat v1.4 in the simulator
-and is in its final match on the locked teams `teams/final2.txt`. Next: if it passes that too, ask the integrator to put it on the ladder.
+and is in its final match on the locked teams `teams/final2.txt`. Two v1.6 trials are queued behind it on this machine.
+Next: if v1.5 passes, ask the integrator to put it on the ladder.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -14,7 +15,7 @@ same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+
 No spending without the owner's yes. Opponents' names never in the repository. No edits to other projects' folders. Push only to this branch.
 A version number is given only after its tests pass, and never changes.
 
-**Owner's standing requests:** carry v1.5 through tests, ladder and ladder results; report v1.2/v1.3/v1.4 ladder results; keep going through v1.10.
+**Owner's standing requests:** carry v1.5 through tests, ladder and ladder results; report v1.2/v1.3/v1.4 ladder results; keep going through v1.10; keep going until v1.6 is built and tested (08:56 Dec 27).
 The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it passes; from v1.6 ask before each switch.
 
 ## Versions
@@ -52,7 +53,37 @@ python3 match/score.py $O/*/
 ```
   (These fresh-machine commands are put together from the scripts and have not been run as written.)
 
-### 2. Ladder (other machine, run by the integrator)
+### 2. Queued, v1.6 trials (`S/v16.d64.sh`, started 08:58; waits for all 1,200 final games, then runs 2a and 2b in turn)
+A clone at `4a0851814` or later has `train.py --teach`. `W` = an output folder. If the final match dies, this waits for ever; 2b starts even if 2a fails.
+
+**2a. Preview network on who won ladder games** (`S/v16.look.sh`; Dragonite's recipe, used with their leave, source to be named). Their `engine/tools/look/` at `1ac7e1736`
+(`claude/cool-planck-6y2thk`, here in `S/w/look`). `games.tsv`, `ours.txt`, `foes.txt` (16,653 games) are already in `S/w/v16/look`; its README makes them with
+`git archive origin/main ladder | tar -x -C DIR; python3 -I tools/look/games.py DIR/ladder/games.json DIR/ladder/logs $W` (the main commit used is not recorded). Then, from that worktree's `engine/`:
+```
+RUSTFLAGS="-C target-cpu=native" cargo build --release --bin lookcheck
+export VGC_EVAL_WEIGHTS=$PWD/data/candidates/vnet_v16.json VGC_HUMAN=$PWD/data/candidates/human_policy_v16.json
+target/release/lookcheck $W/games.tsv $W/ours.txt $W/foes.txt $W/values.tsv race=64 rec=$W/first.rec    # the script writes v.tmp and renames it
+for n in c128:<salamence>/nets/round10/c128.bin c64:<salamence>/nets/round10/c64.bin r8:<salamence>/nets/salamence.bin; do
+  python3 -B tools/look/train.py $W ${n#*:} $W/look_${n%%:*}.bin > $W/${n%%:*}.log 2>&1; mv $W/late.tsv $W/late.${n%%:*}.tsv; done
+```
+- Output `S/w/v16/look/{c128,c64,r8}.log`, `look_*.bin`, not pushed. `values.tsv` is kept if it exists; the three trainings run again.
+- **To read:** share of who won explained, "as it was" against "trained", from `c128`. No pass mark beyond "trained clearly above as it was" was set beforehand.
+  Whatever comes out must then not lose to v1.5 in the simulator with own previews.
+
+**2b. `d64`: the narrow network taught by `c128`** (share 0.7 of both targets, 12,000 steps from `c64`, shards 7-18). From `salamence/train`:
+```
+D=""; for k in $(seq 7 18); do D="$D $SP/s$k.rec $SP/s$k.rec.val"; done     # SP = S/w/v15t/sp
+python train.py tables.json $W/d64 --data $D --init ../nets/round10/c64.pt --lam 1 --net big:64:2:2 --steps 12000 --lr 1e-3 --every 1500 --threads 4 \
+  --teach big:128:3:4=../nets/round10/c128.pt=0.7
+```
+Then, only if training succeeded, 2,000 pairs (4,000 games) against `c64`, given leads, from `salamence/` (`S/v15.arena.sh d64_c64 ... 2000 9401`):
+```
+O=steps=48:mine=14:theirs=14:inner=5:floor=1; target/release/arena sal:$W/d64.bin:$O sal:nets/round10/c64.bin:$O 2000 4 9401 teams/dev.txt same
+```
+- Output `S/w/v15t/logs/train.d64.log`, `arena.d64_c64.log`; network `S/w/v15t/nets/d64.bin`. None pushed. Training does not resume by itself (`--start`, below).
+- **To read:** 95% interval clear of 50%.
+
+### 3. Ladder (other machine, run by the integrator)
 - v1.2, v1.3, v1.4 shuffled with Team S snow until each has 250 games of the Snow round (v1.2 is done), then Team A Fake Out. Counted from `ladder/games.json` on main,
   games from 11:01:44 Dec 26, read about 08:00 Dec 27 (latest game 07:54):
 
@@ -64,22 +95,23 @@ python3 match/score.py $O/*/
 
 - Not separated yet. No rule for reading it was recorded.
 
-### 3. Other projects
+### 4. Other projects
 - Garchomp's session (`claude/youthful-thompson-ap1qo2`) will send a preview comparison using `c128` and its score on their 3,000 truth positions (mid-morning Dec 27).
 - **Agreed with them 08:43 Dec 27:** larger self-play is Garchomp's job, starting from our `c64`/`c128` (with `train/pool/` and `nets/human.bin`). Their networks come into
   Salamence only after their strength test, by January 7 at the latest, so that they don't measure against themselves. If their test in eight parts fails, they tell us.
 
 ## Next steps
 1. When the final match has all 1,200 games, score it, record it in LOG.md and read it by rule (b).
-2. If v1.5 passes: give it its number, add its section to [HANDOFF.md](HANDOFF.md), message the integrator to put it on the ladder.
-3. Report ladder results of v1.2/v1.3/v1.4 (and v1.5) to the owner.
-4. v1.6 and on, in this order (each needs a freshly drawn locked set from `tools/heldout.py`, played by the older version too):
+2. Read the v1.6 trials (Running now, 2) and record them in LOG.md.
+3. If v1.5 passes: give it its number, add its section to [HANDOFF.md](HANDOFF.md), message the integrator to put it on the ladder.
+4. Report ladder results of v1.2/v1.3/v1.4 (and v1.5) to the owner.
+5. v1.6 and on, in this order (each needs a freshly drawn locked set from `tools/heldout.py`, played by the older version too):
    1. preview network fine-tuned on honest first positions of ladder games (recipe `engine/tools/look/` on `claude/cool-planck-6y2thk`; ask Dragonite's session before using their network);
    2. a cheaper wide network, so battles can use it (`a128` judges 10% [5, 15] better than `b64` at twice the cost). Not tried yet: 8-bit weights, teaching a narrow
       network from the wide one, wide only at the root;
    3. why results against Tyranitar v1.10 fall in later rounds (62.3 to 57.6), and our memory weights.
    - **No self-play of our own for now** (DECISIONS D31). Small rounds only if the three items run dry, after telling Garchomp; if their test fails, our own rounds go on.
-5. Ask the owner before putting v1.6 or later on the ladder.
+6. Ask the owner before putting v1.6 or later on the ladder.
 
 ## Open questions and known faults
 - Target not met; best on the first locked teams about 62%.
