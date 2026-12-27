@@ -2003,3 +2003,6 @@ tournament lists (`tour-field-4`, 64 games a plan, same dice), it is **9.2 ±4.5
 **The new Team S retuned on the teams it really meets: nothing (Dec 27).** `spreadtune`, 80% of the games against `tools/swarm/now`, fast check on new games, 12,000 each: new items and moves (Hypnosis for Freeze-Dry, Ancient Power for Dragon Pulse, Swords Dance for Protect, Roost for Tailwind)
 **-2.15 ±1.05 points**, new spreads on top -0.20 ±1.29. With Dec 26's that makes two retunes and a members round without a gain that held, so the team stays as v1.9 played it (159-91). The tuner's own estimates had promised gains of 0.5 to 1 point a member, all inside their error;
 it takes any expected gain (`sure=0`), which is why its picks can lose.
+
+**Salamence v1.4 beats v1.9 by its moves, more than by its preview (Dec 27).** v1.9 with one part of Salamence's in it, against v1.9 alone, 1 s a move, no memory, 200 games a cell: with its **moves** 58.0% closed, 58.0% open (58.0 ±4.8 together);
+with its **preview** 52.0% closed, 54.0% open (53.0 ±4.9). Next: whether it is our bet on people's habits (weight 0.9 on the people model) that an engine punishes.
