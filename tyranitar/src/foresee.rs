@@ -42,20 +42,80 @@ pub fn features(b: &Battle, c: &Chart, v: &View, s: usize) -> Vec<Row> {
             Act::Pass => {} } }
         f[30] = (aim[0] != NONE && aim[0] == aim[1]) as u8 as f32; f[31] = (b.sides[s].n as usize - b.sides[s].mons[..b.sides[s].n as usize].iter().filter(|m| m.hp == 0).count()) as f32 / 4.0; f }).collect()
 }
+/// Who acts, with what, on whom (or who comes in), for each half of an action, then the field as `s` sees it: both sides' Pokémon,
+/// actives first, and what else holds. Species, items and the like are numbered from 1; 0 is none.
+/// Then for each half what the move does to whom it is aimed at (share of its HP, whether that fells it, whether it comes first) and
+/// whether a foe that comes first can fell the user; and of the four on the field their last move, boosts and status.
+pub const G: usize = 48;
+pub fn who(b: &Battle, v: &View, s: usize) -> Vec<[f32; G]> {
+    let sp = |m: &Mon| m.sp as f32 + 1.0; let at = |p: usize| if b.up(p) { sp(b.m(p)) } else { 0.0 }; let mut f = [0.0f32; G];
+    for (k, t) in [s, 1 - s].into_iter().enumerate() {
+        for i in 0..2 { let p = t * 2 + i; f[6 + 4 * k + i] = at(p); if b.up(p) { f[14 + 2 * k + i] = b.m(p).hp as f32 / b.m(p).stats[0] as f32; } } for (i, z) in b.bench(t).take(2).enumerate() { f[8 + 4 * k + i] = sp(&b.sides[t].mons[z as usize]); }
+        f[18 + k] = b.sides[t].tailwind as f32 / 4.0; }
+    f[20] = b.tr as f32 / 5.0; f[21] = b.weather as u8 as f32; f[22] = b.terrain as u8 as f32; f[23] = (b.turn as f32).min(12.0) / 12.0;
+    let hp = |p: usize| b.m(p).hp as f32 / b.m(p).stats[0] as f32; let first = |p: usize, q: usize| (b.speed(p) > b.speed(q)) != (b.tr > 0);
+    for k in 0..4 { let p = (if k < 2 { s } else { 1 - s }) * 2 + (k & 1); if !b.up(p) { continue; } let m = b.m(p); f[32 + k] = if m.v.last < 4 && m.v.acts > 0 { m.moves[m.v.last as usize] as f32 + 1.0 } else { 0.0 };
+        f[36 + k] = m.v.boosts[0].max(m.v.boosts[2]) as f32 / 2.0; f[40 + k] = m.v.boosts[4] as f32 / 2.0; f[44 + k] = (m.status != 0) as u8 as f32; }
+    let hit = |p: usize, t: usize, z: u8| { let mv = b.mv(p, z); if mv.cat == Cat::Status { 0.0 } else { b.expect(p, t, mv, matches!(mv.target, Target::Foes | Target::AllAdjacent)) as f32 / b.m(t).stats[0] as f32 } };
+    let foes = [(1 - s) * 2, (1 - s) * 2 + 1]; let dmg: [[[f32; 4]; 2]; 2] = std::array::from_fn(|i| std::array::from_fn(|k| std::array::from_fn(|z| if b.up(s * 2 + i) && b.up(foes[k]) && z < b.m(s * 2 + i).nm as usize { hit(s * 2 + i, foes[k], z as u8) } else { 0.0 })));
+    for i in 0..2 { let u = s * 2 + i; if b.up(u) { f[24 + 4 * i + 3] = foes.iter().any(|&q| b.up(q) && first(q, u) && (0..b.m(q).nm).any(|z| hit(q, u, z) >= hp(u))) as u8 as f32; } }
+    v.js[s].iter().map(|(j, _)| { let mut f = f; for i in 0..2 { let u = s * 2 + i; if b.up(u) { f[3 * i] = at(u); f[3 * i + 1] = b.m(u).item_ix as f32 + 1.0; }
+        f[3 * i + 2] = match j[i] { Act::Switch(z) => sp(&b.sides[s].mons[z as usize]), Act::Move { target, .. } if (target as usize) < 4 => at(target as usize), _ => 0.0 };
+        if let Act::Move { slot, target, .. } = j[i] { if b.up(u) && slot < 4 { let hits: Vec<usize> = foes.iter().copied().filter(|&q| b.up(q) && (target as usize >= 4 || target as usize == q || matches!(b.mv(u, slot).target, Target::Foes | Target::AllAdjacent))).collect();
+            for q in hits { let d = dmg[i][q & 1][slot as usize]; if d >= f[24 + 4 * i] { f[24 + 4 * i] = d.min(2.0); f[25 + 4 * i] = (d >= hp(q)) as u8 as f32; f[26 + 4 * i] = first(u, q) as u8 as f32; } } } } } f }).collect()
+}
 /// hidden units, and numbers learned for each move
 pub const H: usize = 48; pub const E: usize = 8;
 /// Two hidden layers over one action's features, the average action's and what is learned of its moves
-pub struct Reader { mean: [f32; F], scale: [f32; F], w0: Vec<[f32; H]>, b0: [f32; H], w1: Vec<[f32; H]>, b1: [f32; H], w2: [f32; H], moves: Vec<[f32; E + 1]> }
+pub struct Plain { mean: [f32; F], scale: [f32; F], w0: Vec<[f32; H]>, b0: [f32; H], w1: Vec<[f32; H]>, b1: [f32; H], w2: [f32; H], moves: Vec<[f32; E + 1]> }
+/// One kind of player's habits: a small network, or one that also knows the Pokémon
+pub enum Reader { Plain(Plain), Knows(Knows) }
 impl Reader {
-    pub fn load(raw: &[u8]) -> Reader { let mut it = raw.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])); fn row<const N: usize>(it: &mut dyn Iterator<Item = f32>) -> [f32; N] { std::array::from_fn(|_| it.next().expect("file too short")) }
-        let mut r = Reader { mean: row(&mut it), scale: row(&mut it), w0: (0..2 * F + E).map(|_| row(&mut it)).collect(), b0: row(&mut it), w1: (0..H).map(|_| row(&mut it)).collect(), b1: row(&mut it), w2: row(&mut it), moves: (0..dex().moves.len() + 1).map(|_| row(&mut it)).collect() }; // what never changed in the games it learned from says nothing
+    pub fn load(raw: &[u8]) -> Reader { if raw[..4] == KNOWS.to_le_bytes() { Reader::Knows(Knows::load(raw)) } else { Reader::Plain(Plain::load(raw)) } }
+    pub fn read(&self, f: &[Row], g: &[[f32; G]]) -> Vec<f32> { match self { Reader::Plain(r) => r.read(f), Reader::Knows(r) => r.read(f, g) } }
+    pub fn knows(&self) -> bool { matches!(self, Reader::Knows(_)) }
+}
+impl Plain {
+    fn load(raw: &[u8]) -> Plain { let mut it = raw.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])); fn row<const N: usize>(it: &mut dyn Iterator<Item = f32>) -> [f32; N] { std::array::from_fn(|_| it.next().expect("file too short")) }
+        let mut r = Plain { mean: row(&mut it), scale: row(&mut it), w0: (0..2 * F + E).map(|_| row(&mut it)).collect(), b0: row(&mut it), w1: (0..H).map(|_| row(&mut it)).collect(), b1: row(&mut it), w2: row(&mut it), moves: (0..dex().moves.len() + 1).map(|_| row(&mut it)).collect() }; // what never changed in the games it learned from says nothing
         for i in 0..F { if r.scale[i] >= 99.0 { r.scale[i] = 0.0; } } assert!(it.next().is_none(), "file too long: fitted with another list of moves?"); r }
-    pub fn read(&self, f: &[Row]) -> Vec<f32> {
+    fn read(&self, f: &[Row]) -> Vec<f32> {
         let z: Vec<[f32; F]> = f.iter().map(|x| std::array::from_fn(|i| (x[i] - self.mean[i]) * self.scale[i])).collect(); let mid: [f32; F] = std::array::from_fn(|i| z.iter().map(|x| x[i]).sum::<f32>() / z.len() as f32);
         let mut base = self.b0; for i in 0..F { for k in 0..H { base[k] += mid[i] * self.w0[F + i][k]; } }
         let l: Vec<f32> = z.iter().zip(f).map(|(x, r)| { let mut h = base; for i in 0..F { for k in 0..H { h[k] += x[i] * self.w0[i][k]; } } let mut own = 0.0;
             for m in &r[F..] { if *m > 0.0 { let m = &self.moves[*m as usize]; own += m[E]; for i in 0..E { for k in 0..H { h[k] += m[i] * self.w0[2 * F + i][k]; } } } }
             let mut g = self.b1; for i in 0..H { let v = h[i].max(0.0); if v > 0.0 { for k in 0..H { g[k] += v * self.w1[i][k]; } } } own + (0..H).map(|k| g[k].max(0.0) * self.w2[k]).sum::<f32>() }).collect();
+        let top = l.iter().cloned().fold(f32::MIN, f32::max); let e: Vec<f32> = l.iter().map(|x| (x - top).exp()).collect(); let t: f32 = e.iter().sum(); e.into_iter().map(|x| x / t).collect()
+    }
+}
+/// The larger network (`tools/knows.py`): it also knows who acts, on whom and what is on the field, see `who`
+pub struct Knows { h: usize, e: usize, mean: Vec<f32>, scale: Vec<f32>, sp: Vec<f32>, it: Vec<f32>, mv: Vec<f32>, mb: Vec<f32>, hf: Lin, ctx: Lin, a: Lin, b: Lin, c: Lin }
+struct Lin { w: Vec<f32>, b: Vec<f32>, n: usize }
+impl Lin {   // weights by input, so that the inner loop runs over the outputs
+    fn add(&self, at: usize, x: &[f32], out: &mut [f32]) { for (i, v) in x.iter().enumerate() { if *v != 0.0 { for (o, w) in out.iter_mut().zip(&self.w[(at + i) * self.n..][..self.n]) { *o += v * w; } } } }
+}
+pub const KNOWS: u32 = 0x574E_4B31;
+const P: usize = F + 8; const NUM: usize = 30;
+impl Knows {
+    fn load(raw: &[u8]) -> Knows {
+        let v: Vec<f32> = raw.chunks_exact(4).map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect(); let (h, e) = (v[1].to_bits() as usize, v[2].to_bits() as usize); let d = dex(); let mut at = 3;
+        let mut take = |n: usize| { let q = v[at..at + n].to_vec(); at += n; q }; let (sp, it, mv) = (d.species.len() + 1, d.items.len() + 1, d.moves.len() + 1);
+        let (mean, scale) = (take(F), take(F)); let (sp, it, mb) = (take(sp * e), take(it * e), take(mv)); let mv = take(mv * e);
+        let mut lin = |i: usize, n: usize| Lin { w: take(i * n), b: take(n), n }; let k = Knows { h, e, mean, scale, sp, it, mv, mb, hf: lin(4 * e, h), ctx: lin(6 * e + NUM, h), a: lin(2 * P, h), b: lin(h, h), c: lin(h, 1) };
+        assert!(at == v.len(), "file too long: fitted with another list of species, items or moves?"); k }
+    fn read(&self, f: &[Row], g: &[[f32; G]]) -> Vec<f32> {
+        let (h, e) = (self.h, self.e); let id = |x: f32| if x > 5000.0 { 0 } else { x as usize }; let of = |t: &[f32], i: usize| -> Vec<f32> { t[i * e..(i + 1) * e].to_vec() };
+        let z: Vec<[f32; P]> = f.iter().zip(g).map(|(x, w)| std::array::from_fn(|i| if i < F { (x[i] - self.mean[i]) * self.scale[i] } else { w[24 + i - F] * 2.0 - 0.5 })).collect(); let mid: [f32; P] = std::array::from_fn(|i| z.iter().map(|x| x[i]).sum::<f32>() / z.len() as f32);
+        let mut base: Vec<f32> = self.a.b.iter().zip(&self.ctx.b).map(|(x, y)| x + y).collect(); self.a.add(P, &mid, &mut base);
+        let w = &g[0]; let mut num = Vec::with_capacity(6 * e + NUM); num.extend(&w[14..21]); num.push(w[23]); num.extend(&w[36..48]); for k in [w[21], w[22]] { num.extend((0..5).map(|i| (i as f32 == k) as u8 as f32)); }
+        for k in 0..4 { let (x, y) = (id(w[6 + 2 * k]) * e, id(w[7 + 2 * k]) * e); num.extend((0..e).map(|i| self.sp[x + i] + self.sp[y + i])); } for k in 0..2 { let (x, y) = (id(w[32 + 2 * k]) * e, id(w[33 + 2 * k]) * e); num.extend((0..e).map(|i| self.mv[x + i] + self.mv[y + i])); } self.ctx.add(0, &num, &mut base);
+        // the same half of an action comes back in many
+        let mut half: Vec<([usize; 4], Vec<f32>)> = vec![];
+        let l: Vec<f32> = z.iter().zip(f).zip(g).map(|((x, r), w)| { let mut u = base.clone(); self.a.add(0, x, &mut u); let mut own = self.c.b[0];
+            for i in 0..2 { let k = [id(r[F + i]), id(w[3 * i]), id(w[3 * i + 1]), id(w[3 * i + 2])]; own += self.mb[k[0]];
+                let q = match half.iter().position(|y| y.0 == k) { Some(q) => q, None => { let mut o = self.hf.b.clone(); let mut x = of(&self.mv, k[0]); x.extend(of(&self.sp, k[1])); x.extend(of(&self.it, k[2])); x.extend(of(&self.sp, k[3])); self.hf.add(0, &x, &mut o); o.iter_mut().for_each(|v| *v = v.max(0.0)); half.push((k, o)); half.len() - 1 } };
+                for (a, b) in u.iter_mut().zip(&half[q].1) { *a += b; } }
+            u.iter_mut().for_each(|v| *v = v.max(0.0)); let mut t = self.b.b.clone(); self.b.add(0, &u, &mut t); own + (0..h).map(|k| (u[k] + t[k].max(0.0)) * self.c.w[k]).sum::<f32>() }).collect();
         let top = l.iter().cloned().fold(f32::MIN, f32::max); let e: Vec<f32> = l.iter().map(|x| (x - top).exp()).collect(); let t: f32 = e.iter().sum(); e.into_iter().map(|x| x / t).collect()
     }
 }
@@ -67,7 +127,7 @@ pub type Guess = (Joint, [f32; KINDS]);
 /// What `side` might do here, by each kind of player
 pub fn expect<J: Judge + ?Sized>(r: &[Reader], judge: &J, c: &Chart, b: &Battle, side: usize) -> Vec<Guess> {
     let v = view(judge, c, b, side); let f = features(b, c, &v, side); let mut out: Vec<Guess> = v.js[side].iter().zip(sensible(&f)).map(|(j, e)| { let mut q = [0.0; KINDS]; q[KINDS - 1] = e; (j.0, q) }).collect();
-    for (k, r) in r.iter().enumerate() { for (o, p) in out.iter_mut().zip(r.read(&f)) { o.1[k] = p; } } out
+    let g = if r.iter().any(|r| r.knows()) { who(b, &v, side) } else { vec![] }; for (k, r) in r.iter().enumerate() { for (o, p) in out.iter_mut().zip(r.read(&f, &g)) { o.1[k] = p; } } out
 }
 /// A player nobody has studied: part balanced play, part whatever does well against it, part anything
 pub fn sensible(f: &[Row]) -> Vec<f32> { let w: Vec<f32> = f.iter().map(|x| (2.0 * x[0]).exp()).collect(); let t: f32 = w.iter().sum(); f.iter().zip(w).map(|(x, w)| 0.5 * x[9] + 0.35 * w / t + 0.15 / f.len() as f32).collect() }

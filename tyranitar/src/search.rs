@@ -26,14 +26,15 @@ pub struct Limits { pub time: Duration, pub nodes: usize, /// actions a side in 
     pub hold: usize, /// how much better, in win chance, holding it back has to look
     pub shy: f32, /// the best few of our actions played on at the end, see `Race`
     pub race: Race, /// at preview, how slowly what the searches change spreads to plans alike; 0: not at all
-    pub alike: f32 }
+    pub alike: f32, /// in a game as good as decided, what all the HP left on one side is worth, so that the winner gets on with it; 0: nothing
+    pub press: f32 }
 /// The last `share` of a turn's time plays our `keep` best actions on against the same expected replies with the same dice: `turns` more turns
 /// as the fast pilot plays them, then the evaluation (or the result). `weight` is how far to go from the search's differences to the race's
 #[derive(Clone, Copy, Debug, PartialEq)] pub struct Race { pub share: f32, pub turns: u8, pub keep: usize, pub weight: f32 }
 pub const NO_RACE: Race = Race { share: 0.0, turns: 0, keep: 6, weight: 1.0 };
 /// so many games of a race count as much as the search does
 const DOUBT: f32 = 60.0;
-pub const LIMITS: Limits = Limits { time: Duration::from_millis(2000), nodes: usize::MAX, root: 24, one: 5, joint: 8, trust: 0.5, widen: 0.6, explore: 0.1, hold: 0, shy: 0.0, race: NO_RACE, alike: 30.0 };
+pub const LIMITS: Limits = Limits { time: Duration::from_millis(2000), nodes: usize::MAX, root: 24, one: 5, joint: 8, trust: 0.5, widen: 0.6, explore: 0.1, hold: 0, shy: 0.0, race: NO_RACE, alike: 30.0, press: 0.05 };
 
 struct Node { b: Battle, js: [Vec<Joint>; 2], fixed: Vec<f32>, val: Vec<f32>, n: Vec<u32>, kids: Vec<Vec<u32>>, p: [Vec<f32>; 2], v: f32, visits: u32, since: u32 }
 
@@ -82,7 +83,11 @@ impl<'a, J: Judge> Search<'a, J> {
     fn ahead(&mut self, b: &Battle, x: &Joint, y: &Joint) -> f32 { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(self.c)); self.sims += 1; self.score(&g) }
     /// The same at a glance, see `Judge::brief`
     fn glance(&mut self, b: &Battle, x: &Joint, y: &Joint) -> f32 { let mut g = *b; g.dice = Dice::Fixed(0.5); g.play_turn([x[0], x[1], y[0], y[1]], &mut Bench(self.c)); self.sims += 1; if g.over() { self.score(&g) } else { self.judge.brief(&g, self.c) } }
-    fn score(&self, g: &Battle) -> f32 { if g.over() { if g.winner == 0 { 1.0 } else if g.winner == 1 { 0.0 } else { 0.5 } } else { self.judge.value(g, self.c) } }
+    fn score(&self, g: &Battle) -> f32 {
+        let e = self.lim.press; if g.over() { return if g.winner == 0 { 1.0 + e } else if g.winner == 1 { -e } else { 0.5 }; }
+        let v = self.judge.value(g, self.c); if e == 0.0 { return v; }
+        let left = |s: usize| -> f32 { g.sides[s].mons.iter().map(|m| m.hp as f32 / (m.stats[0] as f32).max(1.0)).sum::<f32>() / 4.0 }; v + e * (2.0 * v - 1.0).powi(8) * (left(0) - left(1))
+    }
     /// A side's `keep` best joint actions: by the value against the other side's likeliest action and its best answers
     fn narrow(&mut self, b: &Battle, j: &mut [Vec<(Joint, f32)>; 2], keep: usize, fast: bool) {
         if j[0].len() <= keep && j[1].len() <= keep { return; }
