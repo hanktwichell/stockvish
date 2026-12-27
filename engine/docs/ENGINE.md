@@ -1944,3 +1944,20 @@ See the log at the end of this file.
   helpers, 12 lists each). In 600 new games times three seeds a half, against the preview without the network's look: 75.3 to 79.8% (+4.5 ±2.5) on the odd lists, 81.3 to 83.7% (+2.4 ±2.1) on the even ones, about **+3.4 ±1.6**
   together. The lists are the ones the book was worked out on, played by our own engine: it says the book picks better against those sheets, not how much is left when an opponent plays unlike us. Six games against real Showdown with all of
   1.10 on (`lk=`, `um`, `book=`): the book was used in all six, no illegal choice, no fallback. Running: base, the look, the book, and the book with the ladder-trained network mixed in (`tools/look/book.py`), all on the same new dice.
+- Dec 27, **team preview's race, judged by who really won: Salamence's policy should play its games, for 3 turns, not our two people models for 6** (v1.12 candidate: `rc=3:pm=0,0,1@data/candidates/salamence_net.bin`).
+  16,265 ladder games of all our bots, 1,484 pairs of teams; how much of who won, between games of the same two teams, does a race of 64 games a plan explain? (`lookcheck stops=1,2,3,4,6,10,40 leaf=FILE`, `tools/look/weigh.py`.)
+
+  | The race's games, then our evaluation | alone, all games | alone, since Dec 25 | beside the ladder-trained network |
+  |---|---|---|---|
+  | as on the ladder now: both people models (`rh=`), 6 turns | 1.05% | 0.71% | 1.65% |
+  | `human_policy_v16` alone, 6 turns | 1.31% | | 1.73% |
+  | the same, 3 turns | 1.50% | 1.07% | 1.79% |
+  | Salamence's policy, 6 turns | 1.66% | | 1.93% |
+  | **Salamence's policy, 3 turns** | **1.97%** | **1.61%** | **2.12%** |
+  | greedy players, 6 turns | 0.27% | | 1.54% |
+
+  Against today's: +0.92 [0.52, 1.29] alone, +0.47 [0.18, 0.82] beside the network. Two turns do as well as three; played to the end 1.40%. Its probabilities squared (`power=2`) or the evaluation choosing who comes in for a
+  fainted Pokémon (`send=1`, today at random) change nothing (2.00%, 2.00%); Salamence's own win chance in place of our evaluation after three turns 1.91%. The older people model beside the new one (`rh=`), taken in
+  v1.6 on simulated judges that disagreed, costs a quarter. Beside this race the trained network's best share falls from 0.55 to about 0.3. That policy gained nothing in the move search (`pm=REPLY,PLAY`): there the games go on
+  from a position the search already knows well. Next: that it does no harm in simulated games on new dice.
+

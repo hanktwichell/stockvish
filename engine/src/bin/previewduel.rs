@@ -4,7 +4,7 @@
 //!   previewduel TEAMS.txt THEIRS.txt try=SETTING try=SETTING ... leads=FILE out=FILE.jsonl [player=SPEC] [opp=SPEC] [rh=FILE] [games=64] [race=32000]
 //!               [from=0] [n=999] [threads=4] [seed=1]
 //!
-//! SETTING: `base` (Dragonite's race as it is), or parts joined by `+`: `lk=W/FILE` (the network's look), `pm=REPLY,PLAY,PREVIEW@FILE` (its policy in the race's
+//! SETTING: `base` (Dragonite's race as it is), or parts joined by `+`: `rc=TURNS` (its games' length; 6), `lk=W/FILE` (the network's look), `pm=REPLY,PLAY,PREVIEW@FILE` (its policy in the race's
 //! games), `book=BOOK.jsonl` (what `previewbook` found, where it knows the pair). The first is what the others are measured against. Each line of the output is one
 //! team against one opponent: `{"team", "foe", "met", "w": settings, "pick", "plans", "res": each plan's games}`; pairs already there are skipped, and the
 //! opponents met most come first. The end prints each setting's gain over the first, weighted as met and evenly, in points of win chance.
@@ -15,7 +15,7 @@ use std::sync::Mutex;
 use vgc::rng::Xoshiro;
 use vgc::search::human::HumanModel;
 use vgc::search::player::from_spec;
-use vgc::search::preview::{own_plans, parse_look, real_pick, seen, Look, PreviewHistory, PREVIEW_LOOK};
+use vgc::search::preview::{own_plans, parse_look, parse_race, real_pick, seen, Look, PreviewHistory, Race, PREVIEW_LOOK, PREVIEW_RACE};
 use vgc::search::salnet::{parse_mix, Mix, MIX};
 use vgc::sim::choice::TeamChoice;
 use vgc::sim::Ctx;
@@ -24,6 +24,7 @@ use vgc::team::{parse_team_file, PokemonSet};
 
 #[derive(Default)]
 struct Setting {
+    race: Option<Race>,
     look: Option<Look>,
     mix: Option<Mix>,
     book: HashMap<(String, String), [u8; 4]>,
@@ -33,6 +34,7 @@ fn setting(s: &str) -> Setting {
     let mut r = Setting::default();
     for p in s.split('+') {
         match p.split_once('=') {
+            Some(("rc", v)) => r.race = Some(parse_race(v).expect("rc=TURNS")),
             Some(("lk", v)) => r.look = Some(parse_look(v).expect("lk=W/FILE")),
             Some(("pm", v)) => r.mix = Some(parse_mix(v).expect("pm=REPLY,PLAY,PREVIEW@FILE")),
             Some(("book", f)) => {
@@ -41,7 +43,7 @@ fn setting(s: &str) -> Setting {
                     r.book.insert((v["team"].as_str().unwrap().into(), v["foe"].as_str().unwrap().into()), serde_json::from_value(v["plan"].clone()).unwrap());
                 }
             }
-            _ => assert!(p == "base", "try={s}: base, lk=, pm= or book="),
+            _ => assert!(p == "base", "try={s}: base, rc=, lk=, pm= or book="),
         }
     }
     r
@@ -68,9 +70,11 @@ fn pick(s: &Setting, names: &(String, String), b: &Battle, race: u64, seed: u64,
     if let Some(p) = s.book.get(names) {
         return *p;
     }
+    PREVIEW_RACE.with(|c| c.set(s.race));
     PREVIEW_LOOK.with(|c| c.set(s.look));
     MIX.with(|c| c.set(s.mix));
     let p = own_plans(b, race, seed, Some(hist), human2);
+    PREVIEW_RACE.with(|c| c.set(None));
     PREVIEW_LOOK.with(|c| c.set(None));
     MIX.with(|c| c.set(None));
     p.iter().max_by(|a, b| a.1.partial_cmp(&b.1).unwrap()).unwrap().0 .0
