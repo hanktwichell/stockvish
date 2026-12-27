@@ -1,0 +1,291 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734706656",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T15:55:20.000Z",
+ "version": "1.5",
+ "arm": "erratic",
+ "result": "loss",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734706656",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1893,
+  "ratingAfter": 1865,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Dragonite",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Psychic",
+     "Protect"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects",
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1742,
+  "preview": [
+   "Farigiraf",
+   "Golisopod",
+   "Primarina",
+   "Regidrago",
+   "Sneasler",
+   "Torkoal"
+  ],
+  "brought": [
+   "Regidrago",
+   "Sneasler",
+   "Torkoal",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Regidrago",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Torkoal",
+    "moves": [
+     "Heat Wave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Thunderbolt"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=erratic:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2513",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.524",
+    "oppbring {\"mons\":[{\"name\":\"Farigiraf\",\"lead\":0.470,\"bring\":0.716},{\"name\":\"Golisopod\",\"lead\":0.367,\"bring\":0.675},{\"name\":\"Primarina\",\"lead\":0.214,\"bring\":0.763},{\"name\":\"Regidrago\",\"lead\":0.452,\"bring\":0.641},{\"name\":\"Sneasler\",\"lead\":0.311,\"bring\":0.467},{\"name\":\"Torkoal\",\"lead\":0.186,\"bring\":0.739}],\"leads\":[{\"lead\":[\"Farigiraf\",\"Regidrago\"],\"p\":0.153},{\"lead\":[\"Farigiraf\",\"Golisopod\"],\"p\":0.121},{\"lead\":[\"Golisopod\",\"Regidrago\"],\"p\":0.114},{\"lead\":[\"Farigiraf\",\"Sneasler\"],\"p\":0.093},{\"lead\":[\"Regidrago\",\"Sneasler\"],\"p\":0.072}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2513",
+     "p": 0.999
+    }
+   ],
+   "memory": 11
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2, move 3 mega",
+   "engine": true,
+   "info": [
+    "sims 85366 rows 47 cols 70 dets 4 value 0.660 time 2065 human 0.841"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 mega",
+     "p": 0.428
+    },
+    {
+     "choice": "move 1 1, move 2 1 mega",
+     "p": 0.375
+    },
+    {
+     "choice": "move 1 2, move 2 1 mega",
+     "p": 0.147
+    },
+    {
+     "choice": "move 2, move 1 mega",
+     "p": 0.045
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 142588 rows 2 cols 1 dets 4 value 0.273 time 2010 human 0.841"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.935",
+    "sims 98800 rows 47 cols 16 dets 4 value 0.137 time 2008 human 0.841"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.898
+    },
+    {
+     "choice": "move 2, move 4",
+     "p": 0.102
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.993",
+    "sims 102313 rows 39 cols 16 dets 4 value 0.130 time 2015 human 0.894"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 0.389
+    },
+    {
+     "choice": "move 2, switch 3",
+     "p": 0.38
+    },
+    {
+     "choice": "move 2, move 4",
+     "p": 0.229
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.993",
+    "sims 101965 rows 40 cols 30 dets 4 value 0.120 time 2005 human 0.894"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

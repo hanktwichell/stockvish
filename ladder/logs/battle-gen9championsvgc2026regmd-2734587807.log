@@ -1,0 +1,167 @@
+|t:|1798271597
+|gametype|doubles
+|player|p1|StockvishSalamence|1|2037
+|player|p2|Opponent|170|2288
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Charizard, L50, M|
+|teampreview|4
+|
+|t:|1798271611
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|1
+|
+|t:|1798271614
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|40/100
+|move|p2a: Regidrago|Draco Meteor|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Raichu
+|move|p2b: Charizard|Weather Ball|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798271615
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|2
+|
+|t:|1798271618
+|move|p2a: Regidrago|Draco Meteor|p1b: Ceruledge
+|-damage|p1b: Ceruledge|83/150
+|-unboost|p2a: Regidrago|spa|2
+|move|p1a: Ninetales|Encore|p2b: Charizard
+|-start|p2b: Charizard|Encore
+|move|p2b: Charizard|Weather Ball|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|51/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|88/150|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|69/100
+|-heal|p1b: Ceruledge|114/150|[from] drain|[of] p2b: Charizard
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798271622
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Regidrago|Draco Meteor|p1b: Ceruledge
+|-damage|p1b: Ceruledge|74/150
+|-unboost|p2a: Regidrago|spa|2
+|move|p1a: Ninetales|Freeze-Dry|p2b: Farigiraf
+|-damage|p2b: Farigiraf|71/100
+|move|p1b: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-damage|p2b: Farigiraf|33/100
+|-heal|p1b: Ceruledge|117/150|[from] drain|[of] p2b: Farigiraf
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|58/100|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798271625
+|move|p2a: Regidrago|Draco Meteor|p1b: Ceruledge
+|-damage|p1b: Ceruledge|83/150
+|move|p1a: Ninetales|Freeze-Dry|p2b: Farigiraf
+|-damage|p2b: Farigiraf|28/100
+|move|p1b: Ceruledge|Bitter Blade|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|12/100
+|-heal|p1b: Ceruledge|121/150|[from] drain|[of] p2a: Regidrago
+|move|p2b: Farigiraf|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|66/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798271628
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|69/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Ninetales|Blizzard|p2a: Charizard|[spread] 
+|-activate|p2b: Farigiraf|move: Protect
+|-miss|p1b: Ninetales|p2a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798271630
+|switch|p2b: Regidrago|Regidrago, L50|12/100
+|move|p1a: Ceruledge|Ally Switch||[still]
+|-fail|p1a: Ceruledge
+|move|p1b: Ninetales|Blizzard|p2a: Charizard|[spread] p2a,p2b
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Charizard|34/100
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Charizard|Scorching Sands|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798271630
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|7
+|
+|t:|1798271633
+|switch|p2a: Farigiraf|Farigiraf, L50, M|28/100
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798271635
+|move|p2b: Sneasler|Dire Claw|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Opponent

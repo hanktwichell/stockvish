@@ -1,0 +1,190 @@
+|t:|1798268589
+|gametype|doubles
+|player|p1|Stockvishy|266|1879
+|player|p2|Opponent|2|1780
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798268598
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|1
+|
+|t:|1798268600
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p2a: Froslass|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Basculegion|162/210
+|-damage|p1b: Dragonite|54/168
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Basculegion|Last Respects|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|36/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798268603
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Primarina
+|-damage|p2b: Primarina|45/100
+|move|p2b: Primarina|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798268605
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798268607
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798268608
+|switch|p2a: Regieleki|Regieleki, L50|100/100
+|turn|4
+|
+|t:|1798268611
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798268612
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|5
+|
+|t:|1798268614
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|122/155
+|move|p2a: Regieleki|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|cant|p1b: Sneasler|flinch
+|
+|-weather|none
+|-heal|p1b: Sneasler|131/155|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798268615
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798268618
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Regieleki|Thunderbolt|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|52/100
+|
+|-heal|p1b: Sneasler|140/155|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|57/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798268620
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|94/155
+|move|p2a: Regieleki|Thunderbolt|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Regieleki
+|-damage|p2a: Regieleki|32/100
+|
+|-heal|p2a: Regieleki|39/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|63/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798268622
+|move|p1a: Kingambit|Sucker Punch|p2a: Regieleki
+|-damage|p2a: Regieleki|0 fnt
+|faint|p2a: Regieleki
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|111/207
+|
+|-heal|p2b: Rillaboom|69/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|123/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798268624
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|31/207
+|move|p1a: Kingambit|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|28/100
+|
+|-heal|p2b: Rillaboom|34/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|43/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798268626
+|move|p1a: Kingambit|Sucker Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Stockvishy

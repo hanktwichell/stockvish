@@ -1,0 +1,125 @@
+|t:|1798247903
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1783
+|player|p2|Opponent|170|1726
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798247924
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798247947
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p2b: Basculegion|Flip Turn|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|t:|1798247947
+|switch|p2b: Regidrago|Regidrago, L50|100/100|[from] Flip Turn
+|
+|upkeep
+|
+|t:|1798247948
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798247969
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Dragonite|Heat Wave|p2b: Regidrago|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|50/100g
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|5/100
+|
+|-heal|p2a: Rillaboom|11/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798247985
+|move|p2a: Rillaboom|Fake Out|p1a: Dragonite
+|-damage|p1a: Dragonite|155/168
+|move|p1b: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|65/100
+|cant|p1a: Dragonite|flinch
+|move|p2b: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Dragonite|0 fnt
+|-damage|p1b: Kingambit|134/207
+|faint|p1a: Dragonite
+|-damage|p2b: Regidrago|56/100|[from] item: Life Orb
+|
+|-heal|p2a: Rillaboom|16/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|62/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|146/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798247986
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798247991
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Regidrago|52/100|[from] item: Life Orb
+|
+|-heal|p2a: Rillaboom|22/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|58/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798247993
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|12/210
+|move|p1a: Basculegion|Liquidation|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Regidrago|Dragon Energy|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Regidrago|48/100|[from] item: Life Orb
+|
+|win|Opponent

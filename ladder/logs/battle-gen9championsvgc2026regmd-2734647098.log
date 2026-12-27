@@ -1,0 +1,158 @@
+|t:|1798288087
+|gametype|doubles
+|player|p1|Stockvishy|266|1867
+|player|p2|Opponent|102|1760
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798288095
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798288123
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p1a: Ninetales|Freeze-Dry|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|95/100
+|move|p1b: Glimmora|Earth Power|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|25/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798288142
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Farigiraf|Psychic|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|28/160
+|move|p2a: Heatran|Heat Wave|p1a: Ninetales|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798288144
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798288162
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p2b: Farigiraf|Psychic|p1a: Ninetales
+|-damage|p1a: Ninetales|90/150
+|move|p1a: Ninetales|Blizzard|p2b: Farigiraf
+|-damage|p2b: Farigiraf|59/100
+|-status|p2b: Farigiraf|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798288162
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798288170
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|cant|p2b: Farigiraf|frz
+|move|p2a: Basculegion|Last Respects|p1a: Staraptor
+|-immune|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798288181
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|cant|p2b: Farigiraf|frz
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-damage|p2a: Staraptor|50/100g
+|-damage|p1a: Staraptor|161/189|[from] Recoil
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798288181
+|switch|p2b: Basculegion|Basculegion, L50, M|1/100
+|turn|6
+|
+|t:|1798288185
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Staraptor|132/189|[from] Recoil
+|
+|upkeep
+|turn|7
+|
+|t:|1798288188
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Stockvishy

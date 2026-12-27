@@ -1,0 +1,186 @@
+|t:|1798295880
+|gametype|doubles
+|player|p1|Stockvishy|266|1777
+|player|p2|Opponent|102|1858
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798295889
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798295892
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Incineroar|Fake Out|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|93/100
+|cant|p2a: Excadrill|flinch
+|move|p1a: Floette|Moonblast|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Floette|163/173|[from] Sandstorm
+|-damage|p1b: Incineroar|162/172|[from] Sandstorm
+|upkeep
+|
+|t:|1798295896
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|2
+|
+|t:|1798295899
+|move|p2a: Excadrill|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|18/172
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|61/172|[from] item: Sitrus Berry
+|move|p1a: Floette|Dazzling Gleam|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-resisted|p2b: Gholdengo|1
+|-crit|p2b: Gholdengo
+|-damage|p2a: Excadrill|56/100
+|-damage|p2b: Gholdengo|63/100
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Incineroar|Parting Shot|p2a: Excadrill
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2a: Excadrill|spa|1
+|
+|t:|1798295901
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207|[from] Parting Shot
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Floette|153/173|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798295907
+|switch|p1a: Incineroar|Incineroar, L50, M|61/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|move|p2a: Excadrill|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|133/207
+|move|p2b: Gholdengo|Make It Rain|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Incineroar|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Incineroar|0 fnt
+|-damage|p1b: Kingambit|19/207
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Incineroar
+|-damage|p2b: Gholdengo|53/100|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1b: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798295910
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Floette|Floette-Mega, L50, F|153/173
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Floette|atk|1
+|-ability|p1b: Floette|Fairy Aura
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798295912
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|49/100
+|cant|p2a: Excadrill|flinch
+|move|p1b: Floette|Moonblast|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|94/100|[from] Sandstorm
+|-damage|p1b: Floette|143/173|[from] Sandstorm
+|-damage|p1a: Rillaboom|192/204|[from] Sandstorm
+|-heal|p2a: Excadrill|55/100|[from] Grassy Terrain
+|-heal|p1b: Floette|153/173|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798295914
+|move|p1a: Rillaboom|Grassy Glide|p2a: Excadrill
+|-damage|p2a: Excadrill|17/100
+|move|p2a: Excadrill|Iron Head|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|85/173
+|move|p2b: Staraptor|Brave Bird|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2b: Staraptor|79/100|[from] Recoil
+|
+|-weather|none
+|-heal|p2a: Excadrill|23/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798295917
+|move|p1a: Rillaboom|Grassy Glide|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|6/204
+|-damage|p2b: Staraptor|44/100|[from] Recoil
+|
+|-heal|p1a: Rillaboom|18/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798295920
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Rillaboom
+|
+|win|Opponent

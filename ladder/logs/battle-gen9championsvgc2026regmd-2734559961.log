@@ -1,0 +1,201 @@
+|t:|1798264444
+|gametype|doubles
+|player|p1|Opponent|102|1828
+|player|p2|StockvishMetagross|265|1857
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798264451
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kommo-o|Kommo-o, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798264475
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Kommo-o
+|-resisted|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|62/100
+|-status|p1a: Kommo-o|par
+|move|p1b: Rillaboom|Wood Hammer|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Rillaboom|78/100|[from] Recoil
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1a: Kommo-o|Clangorous Soul|p1a: Kommo-o
+|-boost|p1a: Kommo-o|atk|1
+|-boost|p1a: Kommo-o|def|1
+|-boost|p1a: Kommo-o|spa|1
+|-boost|p1a: Kommo-o|spd|1
+|-boost|p1a: Kommo-o|spe|1
+|-damage|p1a: Kommo-o|30/100 par
+|
+|-heal|p1b: Rillaboom|84/100|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|36/100 par|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|42/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798264476
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|turn|2
+|
+|t:|1798264504
+|move|p2b: Rillaboom|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|70/100
+|cant|p1b: Rillaboom|flinch
+|move|p2a: Annihilape|Drain Punch|p1a: Kommo-o
+|-damage|p1a: Kommo-o|8/100 par
+|move|p1a: Kommo-o|Clanging Scales|p2b: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Annihilape|96/187
+|-damage|p2b: Rillaboom|122/204
+|-unboost|p1a: Kommo-o|def|1
+|
+|-heal|p1b: Rillaboom|76/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|107/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|134/204|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|14/100 par|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|20/100y par|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798264522
+|move|p1a: Kommo-o|Protect|p1a: Kommo-o
+|-singleturn|p1a: Kommo-o|Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-damage|p1b: Rillaboom|59/100|[from] Recoil
+|move|p2b: Rillaboom|Wood Hammer|p1a: Kommo-o
+|-activate|p1a: Kommo-o|move: Protect
+|
+|-heal|p1b: Rillaboom|65/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|146/204|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|26/100 par|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|33/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798264522
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798264528
+|move|p1b: Rillaboom|U-turn|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|62/204
+|
+|t:|1798264529
+|switch|p1b: Primarina|Primarina, L50, F|100/100|[from] U-turn
+|-enditem|p1b: Primarina|Grassy Seed
+|-boost|p1b: Primarina|def|1|[from] item: Grassy Seed
+|move|p2b: Rillaboom|High Horsepower|p1a: Kommo-o
+|-damage|p1a: Kommo-o|0 fnt
+|faint|p1a: Kommo-o
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|78/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|74/204|[from] Grassy Terrain
+|-heal|p1b: Primarina|84/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798264530
+|switch|p1a: Rillaboom|Rillaboom, L50, F|65/100
+|turn|5
+|
+|t:|1798264536
+|move|p1a: Rillaboom|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|48/204
+|cant|p2b: Rillaboom|flinch
+|move|p1b: Primarina|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|1/100
+|-damage|p2a: Kingambit|179/207|[from] item: Life Orb
+|
+|-heal|p1a: Rillaboom|6/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|90/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|191/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798264538
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|upkeep
+|turn|7
+|
+|t:|1798264540
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2a: Kingambit|Sucker Punch|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|-damage|p2a: Kingambit|171/207|[from] item: Life Orb
+|move|p1b: Primarina|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|39/207
+|
+|upkeep
+|
+|t:|1798264541
+|switch|p1a: Rillaboom|Rillaboom, L50, F|6/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1798264543
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p1a: Rillaboom|12/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|97/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|51/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798264545
+|move|p1a: Rillaboom|Grassy Glide|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|25/207
+|move|p1b: Primarina|Hyper Voice|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

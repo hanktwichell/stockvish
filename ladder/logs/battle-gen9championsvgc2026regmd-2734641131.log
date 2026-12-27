@@ -1,0 +1,210 @@
+|t:|1798286624
+|gametype|doubles
+|player|p1|Opponent|170|1720
+|player|p2|Stockvishy|266|1825
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798286633
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Volcarona|Volcarona, L50, F|192/192
+|switch|p2b: Farigiraf|Farigiraf, L50, M|226/226
+|turn|1
+|
+|t:|1798286635
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Volcarona|Struggle Bug|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Froslass|94/100
+|-damage|p1b: Primarina|94/100
+|-unboost|p1a: Froslass|spa|1
+|-unboost|p1b: Primarina|spa|1
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798286637
+|move|p1b: Primarina|Hyper Voice|p2a: Volcarona|[spread] p2a,p2b
+|-supereffective|p2a: Volcarona|1
+|-damage|p2a: Volcarona|100/192
+|-damage|p2b: Farigiraf|172/226
+|move|p2a: Volcarona|Struggle Bug|p1b: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Froslass|88/100
+|-damage|p1b: Primarina|87/100
+|-unboost|p1a: Froslass|spa|1
+|-unboost|p1b: Primarina|spa|1
+|move|p1a: Froslass|Shadow Ball|p2a: Volcarona
+|-crit|p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|faint|p2a: Volcarona
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798286640
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798286643
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|26/100
+|move|p1b: Primarina|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|191/210
+|-damage|p2b: Farigiraf|132/226
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Farigiraf|146/226|[from] Grassy Terrain
+|-heal|p2a: Basculegion|204/210|[from] Grassy Terrain
+|-heal|p1b: Primarina|31/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798286646
+|switch|p1b: Froslass|Froslass-Mega, L50, F|88/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|82/100
+|move|p1a: Rillaboom|Wood Hammer|p2b: Farigiraf
+|-damage|p2b: Farigiraf|10/226
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|66/226|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|60/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Farigiraf|80/226|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|66/100|[from] Grassy Terrain
+|-heal|p1b: Froslass|93/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798286648
+|move|p2a: Kingambit|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|37/100
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|20/100y
+|cant|p1a: Rillaboom|flinch
+|move|p1b: Froslass|Blizzard|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|165/207
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|-weather|none
+|-heal|p2a: Kingambit|177/207|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|26/100|[from] Grassy Terrain
+|-heal|p1b: Froslass|99/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798286650
+|switch|p2b: Basculegion|Basculegion, L50, M|204/210
+|turn|6
+|
+|t:|1798286652
+|switch|p1b: Primarina|Primarina, L50, F|31/100
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|42/210
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-heal|p2a: Kingambit|189/207|[from] Grassy Terrain
+|-heal|p2b: Basculegion|55/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798286654
+|switch|p1b: Froslass|Froslass-Mega, L50, F|99/100
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|7
+|
+|t:|1798286657
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Kingambit|Iron Head|p1b: Froslass
+|-activate|p1b: Froslass|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Kingambit|201/207|[from] Grassy Terrain
+|-heal|p2b: Basculegion|68/210|[from] Grassy Terrain
+|-heal|p1b: Froslass|100/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798286661
+|move|p2b: Basculegion|Aqua Jet|p1b: Froslass
+|-damage|p1b: Froslass|72/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798286663
+|move|p1a: Sneasler|Acrobatics|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

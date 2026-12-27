@@ -1,0 +1,172 @@
+|t:|1798264268
+|gametype|doubles
+|player|p1|Opponent|102|1795
+|player|p2|StockvishMetagross|265|1841
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798264288
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798264310
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Raichu|Fake Out|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Kingambit|Brick Break|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798264333
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Heatran|Substitute|p1b: Heatran
+|-start|p1b: Heatran|Substitute
+|-damage|p1b: Heatran|75/100
+|
+|-heal|p1b: Heatran|81/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798264357
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Focus Blast|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-end|p1b: Heatran|Substitute
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|move|p1a: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Rillaboom|78/100|[from] Recoil
+|move|p1b: Heatran|Heat Wave|p2b: Annihilape
+|-damage|p2b: Annihilape|111/187
+|
+|-heal|p2b: Annihilape|122/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|84/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|87/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798264357
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798264371
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Annihilape|Drain Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|23/100
+|-heal|p2b: Annihilape|185/187|[from] drain|[of] p1a: Rillaboom
+|move|p1a: Rillaboom|Wood Hammer|p2b: Annihilape
+|-damage|p2b: Annihilape|85/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|131/187|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|7/100|[from] Recoil
+|move|p1b: Heatran|Heat Wave|p2b: Annihilape|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Annihilape|73/187
+|
+|-heal|p2b: Annihilape|84/187|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|13/100|[from] Grassy Terrain
+|-heal|p1b: Heatran|93/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798264379
+|move|p1a: Rillaboom|Grassy Glide|p2b: Annihilape
+|-damage|p2b: Annihilape|32/187
+|move|p2b: Annihilape|Drain Punch|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-heal|p2b: Annihilape|46/187|[from] drain|[of] p1a: Rillaboom
+|faint|p1a: Rillaboom
+|move|p1b: Heatran|Heat Wave|p2b: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|49/207
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Heatran
+|-damage|p1b: Heatran|41/100
+|-damage|p2a: Kingambit|29/207|[from] item: Life Orb
+|
+|-heal|p1b: Heatran|47/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|41/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798264380
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798264386
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Rillaboom|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|43/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|65/100
+|-damage|p2a: Kingambit|21/207|[from] item: Life Orb
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Kingambit
+|cant|p1b: Heatran|flinch
+|
+|-heal|p1b: Heatran|49/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798264388
+|move|p1a: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|10/204
+|-damage|p1a: Staraptor|31/100|[from] Recoil
+|move|p1b: Heatran|Earth Power|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|win|Opponent

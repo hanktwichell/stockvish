@@ -1,0 +1,202 @@
+|t:|1798280250
+|gametype|doubles
+|player|p1|Stockvishy|266|1847
+|player|p2|Opponent|102|1904
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798280258
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-fail|p1b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1b: Dragonite
+|turn|1
+|
+|t:|1798280278
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|7/207
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Kingambit|Iron Head|p2a: Staraptor
+|-damage|p2a: Staraptor|58/100
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798280291
+|move|p1b: Dragonite|Heat Wave|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Staraptor|39/100
+|-damage|p2b: Gholdengo|43/100
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p2b: Gholdengo|Make It Rain|p1b: Dragonite
+|-damage|p1b: Dragonite|60/168
+|-unboost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1798280293
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798280304
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|move|p1b: Dragonite|Heat Wave|p2b: Incineroar|[spread] p2b
+|-miss|p1b: Dragonite|p2a: Staraptor
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|86/100
+|move|p1a: Basculegion|Liquidation|p2a: Staraptor
+|-damage|p2a: Staraptor|20/100y
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|70/100
+|-singleturn|p2a: Staraptor|move: Roost
+|
+|upkeep
+|turn|4
+|
+|t:|1798280309
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|move|p2b: Incineroar|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|124/155
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|19/100
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|44/100|[from] item: Sitrus Berry
+|move|p2a: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|42/155
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798280314
+|switch|p2b: Gholdengo|Gholdengo, L50|43/100
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|47/100
+|-status|p2a: Staraptor|psn
+|-damage|p1b: Sneasler|27/155|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Sneasler
+|move|p1a: Basculegion|Liquidation|p2b: Gholdengo
+|-damage|p2b: Gholdengo|5/100
+|-unboost|p2b: Gholdengo|def|1
+|
+|-damage|p2a: Staraptor|35/100 psn|[from] psn
+|upkeep
+|
+|t:|1798280315
+|switch|p1b: Dragonite|Dragonite-Mega, L50, M|60/168
+|turn|6
+|
+|t:|1798280317
+|move|p2a: Staraptor|Brave Bird|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|-damage|p2a: Staraptor|25/100 psn|[from] Recoil
+|move|p2b: Gholdengo|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|12/210
+|move|p1a: Basculegion|Last Respects|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-damage|p2a: Staraptor|12/100 psn|[from] psn
+|upkeep
+|
+|t:|1798280318
+|switch|p2b: Incineroar|Incineroar, L50, F|44/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|turn|7
+|
+|t:|1798280320
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|62/100 psn
+|-singleturn|p2a: Staraptor|move: Roost
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|-damage|p2a: Staraptor|50/100y psn|[from] psn
+|upkeep
+|
+|t:|1798280320
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|8
+|
+|t:|1798280322
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-damage|p2a: Staraptor|37/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798280324
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|87/100 psn
+|-singleturn|p2a: Staraptor|move: Roost
+|move|p2b: Regidrago|Dragon Energy|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|
+|win|Opponent

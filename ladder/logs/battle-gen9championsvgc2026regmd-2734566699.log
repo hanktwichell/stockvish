@@ -1,0 +1,169 @@
+|t:|1798266114
+|gametype|doubles
+|player|p1|Opponent|170|2113
+|player|p2|StockvishDragonite|170|2265
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798266122
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798266125
+|move|p2b: Kingambit|Sucker Punch|p1b: Charizard
+|-damage|p1b: Charizard|45/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Kingambit|133/207
+|faint|p2a: Regidrago
+|move|p1b: Charizard|Heat Wave|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798266127
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|2
+|
+|t:|1798266129
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Basculegion|[spread] 
+|-activate|p2b: Basculegion|move: Protect
+|-immune|p2a: Ninetales
+|move|p2a: Ninetales|Blizzard|p1b: Charizard|[spread] p1a
+|-activate|p1b: Charizard|move: Protect
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|21/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798266132
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2a: Ninetales|Encore|p1b: Charizard
+|-start|p1b: Charizard|Encore
+|move|p1b: Charizard|Protect||[still]
+|-fail|p1b: Charizard
+|move|p2b: Basculegion|Liquidation|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798266133
+|switch|p1b: Regidrago|Regidrago, L50|21/100
+|turn|4
+|
+|t:|1798266135
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Regidrago|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798266135
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|turn|5
+|
+|t:|1798266138
+|move|p2b: Basculegion|Aqua Jet|p1b: Garchomp
+|-damage|p1b: Garchomp|87/100
+|-damage|p2b: Basculegion|171/195|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p1a: Whimsicott|Encore|p2b: Basculegion
+|-start|p2b: Basculegion|Encore
+|move|p2a: Ninetales|Freeze-Dry|p1b: Garchomp
+|-supereffective|p1b: Garchomp|2
+|-damage|p1b: Garchomp|2/100
+|move|p1b: Garchomp|Poison Jab|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|13/149
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798266140
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Basculegion|147/195|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|move|p2a: Ninetales|Freeze-Dry|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798266142
+|move|p2b: Basculegion|Aqua Jet|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|88/100
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Ninetales|Freeze-Dry|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|13/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798266144
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Whimsicott|Encore|p1: Garchomp|[notarget]
+|-fail|p1a: Whimsicott
+|move|p2b: Basculegion|Aqua Jet|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|StockvishDragonite

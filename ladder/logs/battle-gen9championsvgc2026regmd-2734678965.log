@@ -1,0 +1,203 @@
+|t:|1798295236
+|gametype|doubles
+|player|p1|Opponent|102|1939
+|player|p2|StockvishSalamence|1|2217
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798295257
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798295285
+|detailschange|p1a: Gengar|Gengar-Mega, L50, M
+|-mega|p1a: Gengar|Gengar|Gengarite
+|move|p2b: Raichu|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|92/100
+|cant|p1b: Rillaboom|flinch
+|move|p2a: Ninetales|Blizzard|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Gengar|67/100
+|-damage|p1b: Rillaboom|33/100
+|move|p1a: Gengar|Sludge Bomb|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Gengar|73/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|39/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798295286
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|2
+|
+|t:|1798295305
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Gengar|Shadow Ball|p2a: Glimmora
+|-damage|p2a: Glimmora|69/160
+|move|p2a: Glimmora|Earth Power|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-damage|p1a: Gengar|10/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Gengar|16/100|[from] Grassy Terrain
+|-heal|p2a: Glimmora|79/160|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|45/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798295324
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1b: Rillaboom|Grassy Glide|p2b: Raichu
+|-damage|p2b: Raichu|35/137
+|move|p2b: Raichu|Zap Cannon|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|move|p2a: Glimmora|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|43/137|[from] Grassy Terrain
+|-heal|p2a: Glimmora|89/160|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798295325
+|switch|p1a: Kommo-o|Kommo-o, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|-enditem|p1b: Primarina|Grassy Seed
+|-boost|p1b: Primarina|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798295328
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Kommo-o
+|-resisted|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|58/100
+|-status|p1a: Kommo-o|par
+|move|p1a: Kommo-o|Clanging Scales|p2b: Raichu|[spread] p2b
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-unboost|p1a: Kommo-o|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Glimmora|99/160|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|64/100 par|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|70/100 par|[from] item: Leftovers
+|upkeep
+|
+|t:|1798295328
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|5
+|
+|t:|1798295332
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|7/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|cant|p1a: Kommo-o|par
+|
+|-weather|none
+|-heal|p2a: Glimmora|109/160|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|76/100 par|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|83/100 par|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798295335
+|move|p1a: Kommo-o|Protect|p1a: Kommo-o
+|-singleturn|p1a: Kommo-o|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Kommo-o
+|-activate|p1a: Kommo-o|move: Protect
+|move|p2a: Glimmora|Sludge Bomb|p1a: Kommo-o
+|-activate|p1a: Kommo-o|move: Protect
+|
+|-heal|p1a: Kommo-o|89/100 par|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798295337
+|move|p2a: Glimmora|Sludge Bomb|p1a: Kommo-o
+|-damage|p1a: Kommo-o|40/100 par
+|move|p2b: Ceruledge|Bitter Blade|p1a: Kommo-o
+|-resisted|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|3/100 par
+|move|p1a: Kommo-o|Clanging Scales|p2b: Ceruledge|[spread] p2a,p2b
+|-damage|p2a: Glimmora|34/160
+|-damage|p2b: Ceruledge|90/150
+|-unboost|p1a: Kommo-o|def|1
+|
+|-heal|p1a: Kommo-o|10/100 par|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798295339
+|move|p1a: Kommo-o|Protect|p1a: Kommo-o
+|-singleturn|p1a: Kommo-o|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Kommo-o
+|-activate|p1a: Kommo-o|move: Protect
+|move|p2a: Glimmora|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-heal|p1a: Kommo-o|16/100 par|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798295341
+|move|p1a: Kommo-o|Protect|p1a: Kommo-o
+|-singleturn|p1a: Kommo-o|Protect
+|move|p2a: Glimmora|Earth Power|p1a: Kommo-o
+|-activate|p1a: Kommo-o|move: Protect
+|
+|-heal|p1a: Kommo-o|22/100 par|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798295343
+|move|p2a: Glimmora|Earth Power|p1a: Kommo-o
+|-damage|p1a: Kommo-o|0 fnt
+|faint|p1a: Kommo-o
+|
+|win|StockvishSalamence

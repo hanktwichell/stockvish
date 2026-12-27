@@ -1,0 +1,164 @@
+|t:|1798250587
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1826
+|player|p2|Opponent|102|1726
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798250595
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798250598
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Sneasler|Close Combat|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Tyranitar
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Milotic|Ice Beam|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|186/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|146/155|[from] Sandstorm
+|-damage|p2b: Milotic|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798250600
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|turn|2
+|
+|t:|1798250603
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Sucker Punch|p2b: Milotic
+|-damage|p2b: Milotic|40/100
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|65/100|[from] item: Sitrus Berry
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|71/100
+|-status|p2a: Staraptor|par
+|move|p2b: Milotic|Scald|p1a: Kingambit
+|-damage|p1a: Kingambit|128/207
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|137/155|[from] Sandstorm
+|-damage|p2b: Milotic|59/100|[from] Sandstorm
+|-damage|p2a: Staraptor|65/100 par|[from] Sandstorm
+|upkeep
+|
+|t:|1798250605
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798250607
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|46/100 par
+|move|p1a: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|128/155|[from] Sandstorm
+|-damage|p2a: Staraptor|40/100 par|[from] Sandstorm
+|-damage|p1a: Basculegion|197/210|[from] Sandstorm
+|upkeep
+|
+|t:|1798250609
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1798250611
+|move|p1a: Basculegion|Aqua Jet|p2b: Gholdengo
+|-damage|p2b: Gholdengo|75/100
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|21/100 par
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|cant|p2a: Staraptor|par
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|119/155|[from] Sandstorm
+|-damage|p2a: Staraptor|15/100 par|[from] Sandstorm
+|-damage|p1a: Basculegion|184/210|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798250615
+|cant|p2a: Staraptor|par
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Gholdengo|Shadow Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Gholdengo|66/100|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|
+|t:|1798250616
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|turn|6
+|
+|t:|1798250619
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Basculegion|Aqua Jet|p2b: Gholdengo
+|-damage|p2b: Gholdengo|41/100
+|move|p2b: Gholdengo|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Gholdengo|32/100|[from] item: Life Orb
+|move|p1b: Dragonite|Heat Wave|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|win|StockvishMetagross

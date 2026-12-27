@@ -1,0 +1,188 @@
+|t:|1798290222
+|gametype|doubles
+|player|p1|Stockvishy|266|1838
+|player|p2|Opponent|102|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kommo-o, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798290242
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798290269
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Raichu|Fake Out|p1b: Glimmora
+|-resisted|p1b: Glimmora|1
+|-damage|p1b: Glimmora|154/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2a: Gengar|Shadow Ball|p1b: Glimmora
+|-crit|p1b: Glimmora
+|-damage|p1b: Glimmora|1/160
+|cant|p1b: Glimmora|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798290297
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Raichu|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-damage|p2a: Gengar|63/100
+|move|p2a: Gengar|Sludge Bomb|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Glimmora|Earth Power|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|faint|p2a: Gengar
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798290299
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Kommo-o|Kommo-o, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kommo-o|atk|1
+|-unboost|p2b: Raichu|atk|1
+|-status|p2a: Kommo-o|psn
+|turn|3
+|
+|t:|1798290328
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|-status|p2a: Incineroar|psn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Close Combat|p2b: Raichu
+|-damage|p2b: Raichu|43/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p2b: Raichu|Zap Cannon|p1a: Staraptor|[miss]
+|-miss|p2b: Raichu|p1a: Staraptor
+|move|p1b: Glimmora|Sludge Bomb|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Incineroar|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1798290330
+|switch|p2b: Kommo-o|Kommo-o, L50, F|100/100 psn
+|turn|4
+|
+|t:|1798290337
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Incineroar|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|176/189
+|cant|p1a: Staraptor|flinch
+|move|p2b: Kommo-o|Clangorous Soul|p2b: Kommo-o
+|-boost|p2b: Kommo-o|atk|1
+|-boost|p2b: Kommo-o|def|1
+|-boost|p2b: Kommo-o|spa|1
+|-boost|p2b: Kommo-o|spd|1
+|-boost|p2b: Kommo-o|spe|1
+|-damage|p2b: Kommo-o|67/100 psn
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Kommo-o|73/100 psn|[from] item: Leftovers
+|-damage|p2b: Kommo-o|61/100 psn|[from] psn
+|-damage|p2a: Incineroar|75/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798290343
+|move|p2b: Kommo-o|Clanging Scales|p1a: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Staraptor|110/189
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|-unboost|p2b: Kommo-o|def|1
+|move|p1a: Staraptor|Brave Bird|p2b: Kommo-o
+|-supereffective|p2b: Kommo-o|1
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|-damage|p1a: Staraptor|78/189|[from] Recoil
+|move|p2a: Incineroar|Flare Blitz|p1a: Staraptor
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Incineroar|62/100 psn|[from] Recoil
+|
+|-weather|none
+|-damage|p2a: Incineroar|49/100 psn|[from] psn
+|upkeep
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|74/100 psn|[from] item: Sitrus Berry
+|
+|t:|1798290345
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798290347
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Incineroar|Flare Blitz|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-damage|p2a: Incineroar|62/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798290350
+|move|p2a: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|67/207
+|-damage|p2a: Incineroar|39/100 psn|[from] Recoil
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|15/100 psn
+|
+|-damage|p2a: Incineroar|2/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798290352
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Incineroar|Flare Blitz|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-damage|p2a: Incineroar|0 fnt|[from] psn
+|faint|p2a: Incineroar
+|
+|win|Stockvishy

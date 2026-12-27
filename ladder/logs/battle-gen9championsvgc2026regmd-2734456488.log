@@ -1,0 +1,194 @@
+|t:|1798243908
+|gametype|doubles
+|player|p1|Stockvishy|266|1761
+|player|p2|Opponent|170|1797
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798243923
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798243940
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2a: Rillaboom|Grassy Glide||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2a: Rillaboom
+|move|p2b: Basculegion|Wave Crash|p1b: Farigiraf
+|-damage|p1b: Farigiraf|80/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|136/224|[from] item: Sitrus Berry
+|-damage|p2b: Basculegion|75/100|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-heal|p1b: Farigiraf|150/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798243941
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|turn|2
+|
+|t:|1798243961
+|move|p1b: Farigiraf|Helping Hand|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|-damage|p2a: Rillaboom|65/100|[from] Recoil
+|move|p1a: Basculegion|Liquidation|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|
+|-heal|p2a: Rillaboom|71/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|14/210|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|164/224|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798243978
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p1a: Basculegion|Aqua Jet|p2b: Floette
+|-damage|p2b: Floette|68/100
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|move|p2a: Rillaboom|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|178/224|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|77/100|[from] Grassy Terrain
+|-heal|p2b: Floette|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798243980
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798243988
+|switch|p2b: Volcarona|Volcarona, L50, F|100/100
+|move|p1a: Kingambit|Iron Head|p2b: Volcarona
+|-resisted|p2b: Volcarona|1
+|-damage|p2b: Volcarona|71/100
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|53/100
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit|[miss]
+|-miss|p2a: Rillaboom|p1a: Kingambit
+|
+|-heal|p1b: Farigiraf|192/224|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|59/100|[from] Grassy Terrain
+|-heal|p2b: Volcarona|78/100|[from] Grassy Terrain
+|-heal|p2b: Volcarona|84/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798243995
+|move|p2b: Volcarona|Protect|p2b: Volcarona
+|-singleturn|p2b: Volcarona|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Volcarona
+|-activate|p2b: Volcarona|move: Protect
+|move|p1b: Farigiraf|Psychic|p2b: Volcarona
+|-activate|p2b: Volcarona|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|101/207
+|
+|-heal|p1a: Kingambit|113/207|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|206/224|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|65/100|[from] Grassy Terrain
+|-heal|p2b: Volcarona|90/100|[from] Grassy Terrain
+|-heal|p2b: Volcarona|96/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798244005
+|move|p1a: Kingambit|Iron Head|p2a: Rillaboom
+|-damage|p2a: Rillaboom|23/100
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Volcarona|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Farigiraf|148/224
+|faint|p1a: Kingambit
+|
+|-heal|p2b: Volcarona|100/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798244007
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Floette|Floette-Mega, L50, F|74/100
+|-ability|p2a: Floette|Fairy Aura
+|turn|7
+|
+|t:|1798244012
+|move|p1b: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|49/100
+|-unboost|p2a: Floette|spd|1
+|move|p2b: Volcarona|Quiver Dance|p2b: Volcarona
+|-boost|p2b: Volcarona|spa|1
+|-boost|p2b: Volcarona|spd|1
+|-boost|p2b: Volcarona|spe|1
+|move|p2a: Floette|Moonblast|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798244015
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Volcarona|Struggle Bug|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p2a: Floette|Moonblast|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798244017
+|move|p2b: Volcarona|Struggle Bug|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|28/224
+|-unboost|p1b: Farigiraf|spa|1
+|move|p2a: Floette|Moonblast|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|Opponent

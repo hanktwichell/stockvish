@@ -1,0 +1,166 @@
+|t:|1798284914
+|gametype|doubles
+|player|p1|Opponent|170|2267
+|player|p2|StockvishSalamence|1|2224
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Registeel, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798284947
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798284951
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|135/207
+|move|p1b: Metagross|Iron Head|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|8/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798284954
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-enditem|p1a: Indeedee|Psychic Seed
+|-boost|p1a: Indeedee|spd|1|[from] item: Psychic Seed
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Metagross|Iron Head|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|90/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798284956
+|move|p1a: Indeedee|Protect|p1a: Indeedee
+|-singleturn|p1a: Indeedee|Protect
+|move|p1b: Metagross|Psychic Fangs|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Kingambit|Iron Head|p1b: Metagross
+|-resisted|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798284958
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|turn|4
+|
+|t:|1798284961
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|move|p1b: Basculegion|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|39/207
+|-damage|p1b: Basculegion|84/100|[from] Recoil
+|-damage|p1b: Basculegion|74/100|[from] item: Life Orb
+|move|p1a: Indeedee|Psychic|p2a: Staraptor
+|-damage|p2a: Staraptor|89/189
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798284961
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798284964
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Kingambit|[spread] 
+|-activate|p2b: Kingambit|move: Protect
+|-immune|p2a: Ninetales
+|move|p1a: Indeedee|Psychic|p2a: Ninetales
+|-damage|p2a: Ninetales|81/150
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798284966
+|switch|p2b: Staraptor|Staraptor, L50, F|89/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Indeedee|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|move|p1b: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Ninetales|Freeze-Dry|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|30/100
+|move|p1a: Indeedee|Psychic|p2a: Ninetales
+|-damage|p2a: Ninetales|12/150
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798284967
+|switch|p2b: Kingambit|Kingambit, L50, M|39/207
+|turn|7
+|
+|t:|1798284969
+|move|p1b: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2b
+|-immune|p2a: Ninetales
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|16/207
+|move|p2a: Ninetales|Freeze-Dry|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Indeedee|Psychic|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Indeedee
+|-supereffective|p1a: Indeedee|1
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|win|StockvishSalamence

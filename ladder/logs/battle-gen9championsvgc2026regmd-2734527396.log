@@ -1,0 +1,146 @@
+|t:|1798257421
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1882
+|player|p2|Opponent|102|2033
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798257428
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798257430
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Basculegion|Liquidation|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798257431
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Basculegion|Liquidation|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798257432
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798257436
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|move|p1a: Rillaboom|Fake Out|p2b: Sylveon
+|-damage|p2b: Sylveon|85/100
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|75/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Sylveon
+|-resisted|p2b: Sylveon|1
+|-damage|p2b: Sylveon|55/100
+|-damage|p1b: Kingambit|55/207|[from] item: Life Orb
+|
+|-heal|p2b: Sylveon|61/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|67/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798257439
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Rillaboom|High Horsepower|p2a: Salamence
+|-immune|p2a: Salamence
+|move|p2b: Sylveon|Hyper Voice|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-damage|p1a: Rillaboom|134/204
+|
+|-heal|p1a: Rillaboom|146/204|[from] Grassy Terrain
+|-heal|p2b: Sylveon|67/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|79/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798257440
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Rillaboom|Grassy Glide|p2b: Sylveon
+|-damage|p2b: Sylveon|42/100
+|move|p1b: Kingambit|Sucker Punch|p2b: Sylveon
+|-resisted|p2b: Sylveon|1
+|-damage|p2b: Sylveon|3/100
+|-damage|p1b: Kingambit|59/207|[from] item: Life Orb
+|move|p2a: Salamence|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|24/204
+|-damage|p1b: Kingambit|20/207
+|move|p2b: Sylveon|Hyper Voice|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Rillaboom
+|faint|p1b: Kingambit
+|
+|-heal|p2b: Sylveon|9/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798257441
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|6
+|
+|t:|1798257444
+|move|p2a: Salamence|Draco Meteor|p1a: Arcanine
+|-damage|p1a: Arcanine|60/202
+|-unboost|p2a: Salamence|spa|2
+|move|p1a: Arcanine|Head Smash|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p2b: Sylveon|Hyper Voice|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|win|Opponent

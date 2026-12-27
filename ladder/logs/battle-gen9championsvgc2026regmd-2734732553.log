@@ -1,0 +1,221 @@
+|t:|1798305104
+|gametype|doubles
+|player|p1|Opponent|170|1721
+|player|p2|StockvishTyranitar|170|1882
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798305112
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798305114
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Sneasler|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|161/172
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|49/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|cant|p2a: Dragonite|flinch
+|move|p1b: Dondozo|Order Up|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|85/172
+|
+|upkeep
+|turn|2
+|
+|t:|1798305117
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Dondozo|Order Up|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Dondozo
+|-crit|p1b: Dondozo
+|-damage|p1b: Dondozo|28/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|-heal|p1b: Dondozo|35/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798305119
+|move|p1b: Dondozo|Order Up|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-boost|p1b: Dondozo|atk|1
+|move|p2b: Sneasler|Dire Claw|p1b: Dondozo
+|-damage|p1b: Dondozo|20/100r
+|
+|-heal|p1b: Dondozo|26/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798305121
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798305123
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|32/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798305125
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|move|p2a: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|17/100
+|move|p1b: Dondozo|Earthquake|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|27/207
+|-damage|p2b: Basculegion|63/197
+|
+|-heal|p1b: Dondozo|23/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798305127
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-heal|p1b: Dondozo|29/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798305129
+|move|p2a: Kingambit|Sucker Punch|p1b: Dondozo
+|-damage|p1b: Dondozo|16/100
+|move|p1b: Dondozo|Earthquake|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Kingambit
+|faint|p2b: Basculegion
+|
+|-heal|p1b: Dondozo|22/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798305132
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|8
+|
+|t:|1798305134
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|28/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798305136
+|move|p1b: Dondozo|Protect||[still]
+|-fail|p1b: Dondozo
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-damage|p1b: Dondozo|14/100
+|
+|-heal|p1b: Dondozo|20/100y|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798305138
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|27/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798305140
+|move|p1b: Dondozo|Protect||[still]
+|-fail|p1b: Dondozo
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-damage|p1b: Dondozo|11/100
+|
+|-heal|p1b: Dondozo|17/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798305142
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-heal|p1b: Dondozo|23/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798305144
+|move|p1b: Dondozo|Protect||[still]
+|-fail|p1b: Dondozo
+|move|p2a: Sneasler|Dire Claw|p1b: Dondozo
+|-damage|p1b: Dondozo|7/100
+|
+|-heal|p1b: Dondozo|13/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798305146
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Dondozo|Earthquake|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-heal|p1b: Dondozo|20/100r|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798305149
+|move|p1b: Dondozo|Earthquake|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

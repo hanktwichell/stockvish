@@ -9,8 +9,7 @@ license = "AGPL-3.0-only"
 crate-type = ["cdylib"]
 
 [dependencies]
-# A copy of ../../salamence with the few changes WebAssembly needs, made by scripts/build-salamence.ts.
-salamence = { path = "vendor" }
+salamence = { path = "../../salamence" }
 vgc = { path = "../../engine" }
 serde_json = "1"
 

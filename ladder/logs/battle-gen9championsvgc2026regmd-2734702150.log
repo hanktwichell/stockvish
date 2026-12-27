@@ -1,0 +1,117 @@
+|t:|1798299713
+|gametype|doubles
+|player|p1|Opponent|102|1824
+|player|p2|Stockvishy|266|1733
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798299736
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Floette|atk|1
+|-block|p2b: Rillaboom|ability: Flower Veil|[of] p2a: Floette
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798299761
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Staraptor|61/100|[from] Recoil
+|move|p2a: Floette|Dazzling Gleam|p1a: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|-damage|p1b: Farigiraf|58/100
+|faint|p1a: Staraptor
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|64/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798299763
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798299774
+|move|p1b: Farigiraf|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|34/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Farigiraf|22/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|47/100|[from] item: Sitrus Berry
+|faint|p1a: Regidrago
+|
+|-heal|p2b: Kingambit|199/207|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|54/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798299774
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798299781
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-damage|p2b: Kingambit|179/207|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1b: Farigiraf|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-heal|p2b: Kingambit|191/207|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|60/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798299783
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|move|p1b: Farigiraf|Protect||[still]
+|-fail|p1b: Farigiraf
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Kingambit|171/207|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,194 @@
+|t:|1798309498
+|gametype|doubles
+|player|p1|Stockvishy|266|1670
+|player|p2|Opponent|102|1565
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798309506
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798309508
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Heat Wave|p2a: Tyranitar|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Tyranitar|90/100
+|-damage|p2b: Gholdengo|48/100
+|-status|p2a: Tyranitar|brn
+|-status|p2b: Gholdengo|brn
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1a: Milotic|Scald|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|49/100 brn
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|158/168|[from] Sandstorm
+|-damage|p1a: Milotic|190/202|[from] Sandstorm
+|-damage|p2a: Tyranitar|43/100 brn|[from] brn
+|-damage|p2b: Gholdengo|42/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798309514
+|move|p2a: Tyranitar|Rock Slide|p1a: Milotic|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Milotic|157/202
+|-damage|p1b: Dragonite|89/168
+|cant|p1b: Dragonite|flinch
+|move|p2b: Gholdengo|Shadow Ball|p1a: Milotic
+|-damage|p1a: Milotic|15/202
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|65/202|[from] item: Sitrus Berry
+|-damage|p2b: Gholdengo|32/100 brn|[from] item: Life Orb
+|move|p1a: Milotic|Scald|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|79/168|[from] Sandstorm
+|-damage|p1a: Milotic|53/202|[from] Sandstorm
+|-damage|p2b: Gholdengo|26/100 brn|[from] brn
+|upkeep
+|
+|t:|1798309516
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-unboost|p1b: Dragonite|atk|1
+|turn|3
+|
+|t:|1798309518
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Gholdengo|Make It Rain|p1b: Dragonite|[spread] p1b
+|-activate|p1a: Milotic|move: Protect
+|-damage|p1b: Dragonite|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Dragonite
+|-damage|p2b: Gholdengo|17/100 brn|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|94/100|[from] Sandstorm
+|-damage|p1a: Milotic|41/202|[from] Sandstorm
+|-damage|p2b: Gholdengo|11/100 brn|[from] brn
+|upkeep
+|
+|t:|1798309520
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798309522
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|79/100
+|cant|p2a: Staraptor|flinch
+|move|p2b: Gholdengo|Shadow Ball|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-damage|p2b: Gholdengo|2/100 brn|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|74/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2b: Gholdengo|7/100 brn|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|207/207|[from] Grassy Terrain
+|-damage|p2b: Gholdengo|2/100 brn|[from] brn
+|upkeep
+|
+|t:|1798309522
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798309525
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Staraptor|98/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sinistcha
+|-resisted|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|81/100
+|-damage|p1b: Rillaboom|173/207|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|none
+|-heal|p2b: Sinistcha|87/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|185/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798309527
+|move|p1b: Rillaboom|Grassy Glide|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|75/100
+|move|p2a: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Staraptor|42/100|[from] Recoil
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|18/210
+|-heal|p2b: Sinistcha|100/100|[from] drain|[of] p1a: Basculegion
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-heal|p1a: Basculegion|31/210|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798309528
+|switch|p2a: Gholdengo|Gholdengo, L50|2/100 brn
+|turn|7
+|
+|t:|1798309530
+|move|p2b: Sinistcha|Rage Powder|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|move: Rage Powder
+|move|p2a: Gholdengo|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p2a: Gholdengo
+|
+|win|Opponent

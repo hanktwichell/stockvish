@@ -1,0 +1,137 @@
+|t:|1798283685
+|gametype|doubles
+|player|p1|Opponent|101|1820
+|player|p2|Stockvishy|266|1793
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798283694
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Volcarona|Volcarona, L50, F|192/192
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798283697
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Kangaskhan|Fake Out|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p2a: Volcarona|Struggle Bug|p1b: Sylveon|[spread] p1a,p1b
+|-resisted|p1b: Sylveon|1
+|-damage|p1a: Kangaskhan|80/100
+|-damage|p1b: Sylveon|93/100
+|-unboost|p1a: Kangaskhan|spa|1
+|-unboost|p1b: Sylveon|spa|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798283701
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2b: Dragonite|Heat Wave|p1a: Kangaskhan|[spread] p1a,p1b
+|-damage|p1a: Kangaskhan|55/100
+|-damage|p1b: Sylveon|70/100
+|move|p2a: Volcarona|Struggle Bug|p1b: Sylveon|[spread] p1a,p1b
+|-resisted|p1b: Sylveon|1
+|-damage|p1a: Kangaskhan|39/100
+|-damage|p1b: Sylveon|64/100
+|-unboost|p1a: Kangaskhan|spa|1
+|-unboost|p1b: Sylveon|spa|1
+|move|p1a: Kangaskhan|Double-Edge|p2a: Volcarona
+|-damage|p2a: Volcarona|30/192
+|-damage|p1a: Kangaskhan|22/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|-damage|p1a: Kangaskhan|6/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|-status|p1a: Kangaskhan|brn|[from] ability: Flame Body|[of] p2a: Volcarona
+|faint|p2a: Volcarona
+|-hitcount|p2: Volcarona|2
+|-damage|p1a: Kangaskhan|0 fnt|[from] Recoil
+|faint|p1a: Kangaskhan
+|move|p1b: Sylveon|Hyper Voice|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|33/168
+|
+|upkeep
+|
+|t:|1798283703
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798283706
+|move|p1b: Sylveon|Quick Attack|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|27/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|52/100|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798283706
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798283708
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Torkoal
+|-damage|p1a: Torkoal|61/100
+|move|p1b: Sylveon|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Kingambit|165/207
+|-damage|p2b: Basculegion|161/210
+|move|p2b: Basculegion|Last Respects|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798283708
+|switch|p1b: Farigiraf|Farigiraf, L50, M|52/100
+|turn|5
+|
+|t:|1798283711
+|move|p1a: Torkoal|Eruption|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Basculegion|95/210
+|faint|p2a: Kingambit
+|move|p1b: Farigiraf|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

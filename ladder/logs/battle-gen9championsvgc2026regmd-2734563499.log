@@ -1,0 +1,192 @@
+|t:|1798265324
+|gametype|doubles
+|player|p1|Stockvishy|266|1787
+|player|p2|Opponent|102|1760
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798265344
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798265371
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Rillaboom|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|101/137
+|cant|p1a: Raichu|flinch
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Arcanine|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|20/100y
+|-status|p2b: Rillaboom|brn
+|
+|-heal|p2b: Rillaboom|26/100 brn|[from] Grassy Terrain
+|-heal|p1a: Raichu|109/137|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|20/100y brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798265389
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Annihilape|Annihilape, L50, F|187/187
+|move|p2a: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|95/204
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-heal|p1a: Rillaboom|107/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798265411
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Heatran|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Annihilape|126/187
+|faint|p1a: Rillaboom
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|-heal|p1b: Annihilape|137/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798265413
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|109/137
+|turn|4
+|
+|t:|1798265423
+|move|p1a: Raichu|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|94/100
+|cant|p2a: Staraptor|flinch
+|move|p2b: Heatran|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Annihilape|Drain Punch|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|3/100
+|-heal|p1b: Annihilape|187/187|[from] drain|[of] p2b: Heatran
+|
+|-heal|p2b: Heatran|9/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798265423
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|5
+|
+|t:|1798265430
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|move|p2b: Heatran|Heat Wave|p1b: Annihilape|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-crit|p1b: Annihilape
+|-damage|p1b: Annihilape|97/187
+|
+|-heal|p1b: Annihilape|108/187|[from] Grassy Terrain
+|-heal|p2b: Heatran|15/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798265436
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Heatran|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/202
+|move|p1a: Arcanine|Flare Blitz|p2a: Staraptor
+|-damage|p2a: Staraptor|52/100
+|move|p1b: Annihilape|Drain Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|28/100
+|-heal|p1b: Annihilape|131/187|[from] drain|[of] p2a: Staraptor
+|
+|upkeep
+|turn|7
+|
+|t:|1798265441
+|move|p1a: Arcanine|Extreme Speed|p2a: Staraptor
+|-damage|p2a: Staraptor|10/100
+|move|p2a: Staraptor|Close Combat|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Arcanine
+|move|p2b: Heatran|Earth Power|p1b: Annihilape
+|-damage|p1b: Annihilape|79/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|125/187|[from] item: Sitrus Berry
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|upkeep
+|turn|8
+|
+|t:|1798265444
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p2b: Heatran|Earth Power|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798265448
+|move|p2a: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|35/187
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Heatran|Heat Wave|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|
+|win|Opponent

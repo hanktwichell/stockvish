@@ -1,0 +1,169 @@
+|t:|1798306343
+|gametype|doubles
+|player|p1|Stockvishy|266|1742
+|player|p2|Opponent|169|1696
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798306351
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798306353
+|move|p1a: Sneasler|Close Combat|p2b: Regidrago
+|-damage|p2b: Regidrago|26/100
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2b: Regidrago|Dragon Energy|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Sneasler|113/155
+|-damage|p1b: Indeedee|140/177
+|move|p1b: Indeedee|Psychic|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798306355
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798306358
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Indeedee|Helping Hand|p1a: Charizard
+|-singleturn|p1a: Charizard|Helping Hand|[of] p1b: Indeedee
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Charizard|Heat Wave|p2b: Golisopod|[spread] p2a
+|-activate|p2b: Golisopod|move: Protect
+|-damage|p2a: Farigiraf|12/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|37/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798306361
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2a: Farigiraf|Thunderbolt|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|81/155
+|move|p1a: Charizard|Weather Ball|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|56/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Primarina|62/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798306363
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Farigiraf|Thunderbolt|p1b: Indeedee
+|-damage|p1b: Indeedee|102/177
+|move|p2b: Primarina|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|25/155
+|-damage|p1b: Indeedee|74/177
+|move|p1a: Charizard|Heat Wave|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Primarina|34/100
+|faint|p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Primarina|40/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798306364
+|switch|p2a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|5
+|
+|t:|1798306366
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Golisopod|Leech Life|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2a: Golisopod|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p2b: Primarina|Hyper Voice|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Primarina|46/100|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798306368
+|switch|p1a: Whimsicott|Whimsicott, L50, F|137/137
+|turn|6
+|
+|t:|1798306370
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Golisopod|Leech Life|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p2b: Primarina|Moonblast|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-weather|none
+|-heal|p2b: Primarina|52/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798306373
+|move|p1a: Whimsicott|Moonblast|p2b: Primarina
+|-damage|p2b: Primarina|19/100
+|move|p2b: Primarina|Hyper Voice|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|79/137
+|move|p2a: Golisopod|Leech Life|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|-heal|p2a: Golisopod|100/100|[from] drain|[of] p1a: Whimsicott
+|faint|p1a: Whimsicott
+|
+|win|Opponent

@@ -1,0 +1,260 @@
+|t:|1798298986
+|gametype|doubles
+|player|p1|Opponent|169|1873
+|player|p2|StockvishSalamence|1|2192
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798298994
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Archaludon|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798298996
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Archaludon|Flash Cannon|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|123/150
+|move|p1a: Pelipper|Weather Ball|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798298998
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|move|p2b: Staraptor|Close Combat|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|move|p1a: Pelipper|Hurricane|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|15/189
+|-start|p2b: Staraptor|confusion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798299000
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|-activate|p2b: Staraptor|confusion
+|-damage|p2b: Staraptor|0 fnt|[from] confusion
+|faint|p2b: Staraptor
+|move|p2a: Ninetales|Blizzard|p1b: Sinistcha|[spread] p1b
+|-activate|p1a: Pelipper|move: Protect
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|21/100
+|move|p1b: Sinistcha|Matcha Gotcha|p2a: Ninetales
+|-damage|p2a: Ninetales|92/150
+|-heal|p1b: Sinistcha|37/100|[from] drain|[of] p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798299001
+|switch|p2b: Ceruledge|Ceruledge, L50, M|123/150
+|turn|4
+|
+|t:|1798299003
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Golisopod
+|-crit|p1a: Golisopod
+|-damage|p1a: Golisopod|45/100
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1a: Golisopod
+|-activate|p1a: Golisopod|ability: Emergency Exit
+|
+|t:|1798299003
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798299005
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|92/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Archaludon|Aura Sphere|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Pelipper|Weather Ball|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798299007
+|move|p2a: Kingambit|Sucker Punch|p1b: Archaludon
+|-damage|p1b: Archaludon|64/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2b: Ninetales|Encore|p1b: Archaludon
+|-start|p1b: Archaludon|Encore
+|move|p1b: Archaludon|Aura Sphere|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|39/207
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798299010
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Archaludon|Aura Sphere|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Pelipper|Hurricane|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798299012
+|move|p2a: Kingambit|Sucker Punch|p1b: Archaludon
+|-damage|p1b: Archaludon|41/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1b: Archaludon|Aura Sphere|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Pelipper|Hurricane|p2b: Ninetales
+|-damage|p2b: Ninetales|22/150
+|move|p2b: Ninetales|Blizzard|p1b: Archaludon|[spread] p1a,p1b
+|-damage|p1a: Pelipper|50/100g
+|-damage|p1b: Archaludon|15/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-end|p1b: Archaludon|Encore
+|upkeep
+|
+|t:|1798299012
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|9
+|
+|t:|1798299014
+|switch|p1a: Sinistcha|Sinistcha, L50|37/100
+|-heal|p1b: Archaludon|40/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Archaludon|Flash Cannon|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1b: Archaludon
+|-damage|p1b: Archaludon|26/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798299016
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2a: Ninetales|Blizzard|p1b: Archaludon|[spread] p1a
+|-miss|p2a: Ninetales|p1b: Archaludon
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|move|p1b: Archaludon|Flash Cannon|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|125/150
+|
+|upkeep
+|
+|t:|1798299017
+|switch|p1a: Pelipper|Pelipper, L50, F|50/100g
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|11
+|
+|t:|1798299019
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Archaludon
+|-damage|p1b: Archaludon|21/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Ninetales|Blizzard|p1a: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Pelipper|5/100
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Pelipper|Weather Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798299019
+|switch|p1b: Golisopod|Golisopod, L50, F|45/100
+|turn|12
+|
+|t:|1798299021
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Ninetales|Encore|p1b: Golisopod
+|-start|p1b: Golisopod|Encore
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|13
+|
+|t:|1798299023
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Pelipper|Hurricane|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent

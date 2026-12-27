@@ -1,0 +1,160 @@
+|t:|1798282876
+|gametype|doubles
+|player|p1|StockvishMetagross|265|2087
+|player|p2|Opponent|170|2280
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Registeel, L50|
+|teampreview|4
+|
+|t:|1798282884
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-fail|p2b: Metagross|unboost|[from] ability: Clear Body|[of] p2b: Metagross
+|turn|1
+|
+|t:|1798282888
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Staraptor|move: Protect
+|move|p2b: Metagross|Iron Head|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798282891
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-immune|p1b: Ninetales
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|131/207
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798282894
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-immune|p1b: Ninetales
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|58/207
+|move|p2b: Metagross|Iron Head|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-crit|p2b: Metagross
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798282895
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor-Mega, L50, F|189/189
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2b: Indeedee|Psychic Seed
+|-boost|p2b: Indeedee|spd|1|[from] item: Psychic Seed
+|turn|4
+|
+|t:|1798282898
+|move|p2b: Indeedee|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Indeedee
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798282900
+|move|p2b: Indeedee|Helping Hand|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1a: Kingambit
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798282902
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|turn|6
+|
+|t:|1798282904
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Indeedee|Psychic|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798282906
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p1a: Glimmora|Sludge Bomb|p2a: Regidrago
+|-damage|p2a: Regidrago|42/100
+|-status|p2a: Regidrago|psn
+|move|p2b: Indeedee|Psychic|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|14/160
+|
+|-damage|p2a: Regidrago|30/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798282908
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Regidrago|Dragon Pulse|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|win|Opponent

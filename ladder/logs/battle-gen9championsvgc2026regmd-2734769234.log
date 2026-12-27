@@ -1,0 +1,222 @@
+|t:|1798311237
+|gametype|doubles
+|player|p1|Opponent|265|1740
+|player|p2|Stockvishy|266|1685
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Farigiraf, L50, F|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798311245
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Delphox|Delphox, L50, M|160/160
+|switch|p2b: Torkoal|Torkoal, L50, M|177/177
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Torkoal|atk|1
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|1
+|
+|t:|1798311262
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Delphox|Psyshock|p1b: Regidrago
+|-damage|p1b: Regidrago|53/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2b: Torkoal|[spread] p2a,p2b
+|-damage|p2a: Delphox|84/160
+|-damage|p2b: Torkoal|50/177
+|move|p2b: Torkoal|Weather Ball|p1a: Staraptor
+|-damage|p1a: Staraptor|24/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798311272
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2b: Torkoal|Protect|p2b: Torkoal
+|-singleturn|p2b: Torkoal|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Torkoal|[spread] p2a
+|-activate|p2b: Torkoal|move: Protect
+|-damage|p2a: Delphox|6/160
+|move|p2a: Delphox|Heat Wave|p1b: Regidrago|[spread] p1b
+|-start|p1a: Heatran|ability: Flash Fire
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|17/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798311281
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Delphox|[spread] p2b
+|-activate|p2a: Delphox|move: Protect
+|-damage|p2b: Torkoal|8/177
+|move|p1a: Heatran|Heat Wave|p2a: Delphox|[spread] p2b
+|-activate|p2a: Delphox|move: Protect
+|-resisted|p2b: Torkoal|1
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798311283
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798311290
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Sneasler|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|92/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|189/207
+|-damage|p2b: Sneasler|118/155
+|cant|p1a: Heatran|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798311296
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Close Combat|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|69/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798311302
+|switch|p1b: Staraptor|Staraptor-Mega, L50, F|24/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Poison Jab|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|upkeep
+|
+|t:|1798311303
+|switch|p1a: Heatran|Heatran, L50, F|92/100
+|turn|7
+|
+|t:|1798311306
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1798311310
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Heatran|Heat Wave|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|33/207
+|
+|upkeep
+|turn|9
+|
+|t:|1798311312
+|switch|p2b: Delphox|Delphox-Mega, L50, M|6/160
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-crit|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|-damage|p2a: Kingambit|13/207|[from] item: Life Orb
+|move|p1a: Heatran|Heat Wave|p2a: Kingambit|[spread] p2b
+|-miss|p1a: Heatran|p2a: Kingambit
+|-resisted|p2b: Delphox|1
+|-crit|p2b: Delphox
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|
+|upkeep
+|
+|t:|1798311313
+|switch|p2b: Sneasler|Sneasler, L50, F|118/155
+|switch|p1b: Regidrago|Regidrago, L50|17/100
+|turn|10
+|
+|t:|1798311316
+|move|p2b: Sneasler|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|85/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2a: Kingambit
+|cant|p1a: Heatran|flinch
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798311318
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798311321
+|move|p2b: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Heatran
+|
+|win|Stockvishy

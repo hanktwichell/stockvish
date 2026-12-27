@@ -1,0 +1,162 @@
+|t:|1798320401
+|gametype|doubles
+|player|p1|Stockvishy|170|1623
+|player|p2|Opponent|265|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798320409
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798320437
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|126/226
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Ninetales|Aurora Veil|p2b: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798320464
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Dragonite|Heat Wave|p2b: Ninetales|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|62/100
+|move|p2b: Ninetales|Blizzard|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|2
+|-damage|p1a: Farigiraf|72/226
+|-damage|p1b: Dragonite|102/168
+|-status|p1b: Dragonite|frz
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|128/226|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798320488
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Volcarona|Volcarona, L50, M|192/192
+|move|p2b: Ninetales|Blizzard|p1b: Volcarona|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Volcarona|1
+|-damage|p1a: Basculegion|183/210
+|-damage|p1b: Volcarona|170/192
+|move|p2a: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798320499
+|move|p1b: Volcarona|Rage Powder|p1b: Volcarona
+|-singleturn|p1b: Volcarona|move: Rage Powder
+|move|p1a: Basculegion|Liquidation|p2b: Ninetales
+|-damage|p2b: Ninetales|27/100
+|move|p2b: Ninetales|Freeze-Dry|p1b: Volcarona
+|-resisted|p1b: Volcarona|1
+|-damage|p1b: Volcarona|152/192
+|move|p2a: Staraptor|Brave Bird|p1b: Volcarona
+|-supereffective|p1b: Volcarona|1
+|-damage|p1b: Volcarona|0 fnt
+|-damage|p2a: Staraptor|83/100|[from] item: Rocky Helmet|[of] p1b: Volcarona
+|faint|p1b: Volcarona
+|-damage|p2a: Staraptor|54/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798320501
+|switch|p1b: Farigiraf|Farigiraf, L50, M|128/226
+|turn|5
+|
+|t:|1798320506
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Farigiraf|Thunderbolt|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798320507
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798320511
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798320511
+|switch|p1b: Dragonite|Dragonite-Mega, L50, M|102/168 frz
+|turn|7
+|
+|t:|1798320514
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|59/210
+|-damage|p2a: Staraptor|30/100|[from] Recoil
+|cant|p1b: Dragonite|frz
+|move|p2b: Regidrago|Dragon Energy|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1a: Basculegion
+|faint|p1b: Dragonite
+|
+|win|Opponent

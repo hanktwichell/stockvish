@@ -1,0 +1,191 @@
+|t:|1798298098
+|gametype|doubles
+|player|p1|Opponent|169|1789
+|player|p2|Stockvishy|266|1662
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri-Droopy, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Mimikyu, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798298107
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Delphox|Delphox, L50, F|100/100
+|switch|p2a: Archaludon|Archaludon, L50, F|196/196
+|switch|p2b: Pelipper|Pelipper, L50, F|166/166
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798298112
+|move|p1a: Rillaboom|Fake Out|p2b: Pelipper
+|-damage|p2b: Pelipper|143/166
+|move|p1b: Delphox|Psychic|p2b: Pelipper
+|-damage|p2b: Pelipper|64/166
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Delphox
+|-damage|p1b: Delphox|37/100
+|cant|p2b: Pelipper|flinch
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Delphox|43/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798298117
+|move|p1b: Delphox|Psychic|p2b: Pelipper
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|move|p1a: Rillaboom|High Horsepower|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|116/196
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Electro Shot||[still]
+|-prepare|p2a: Archaludon|Electro Shot
+|-boost|p2a: Archaludon|spa|1
+|-anim|p2a: Archaludon|Electro Shot|p1b: Delphox
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Archaludon|128/196|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798298120
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|182/182
+|turn|3
+|
+|t:|1798298124
+|switch|p1a: Tatsugiri|Tatsugiri-Droopy, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Dondozo|Body Press|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p2b: Golisopod|Leech Life|p1b: Dondozo
+|-damage|p1b: Dondozo|84/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Dondozo|90/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|96/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798298124
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798298127
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Golisopod|Leech Life|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Dondozo|100/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798298130
+|move|p2a: Basculegion|Last Respects|p1b: Dondozo
+|-damage|p1b: Dondozo|74/100
+|move|p1b: Dondozo|Order Up|p2a: Basculegion
+|-damage|p2a: Basculegion|109/195
+|-boost|p1b: Dondozo|def|1
+|move|p2b: Golisopod|Leech Life|p1b: Dondozo
+|-damage|p1b: Dondozo|61/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Basculegion|121/195|[from] Grassy Terrain
+|-heal|p1b: Dondozo|67/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|73/100|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798298133
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|move|p2b: Golisopod|Leech Life|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Dondozo|79/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798298136
+|move|p2a: Basculegion|Last Respects|p1b: Dondozo
+|-crit|p1b: Dondozo
+|-damage|p1b: Dondozo|6/100
+|move|p1b: Dondozo|Wave Crash|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Dondozo|0 fnt|[from] Recoil
+|faint|p1b: Dondozo
+|move|p2b: Golisopod|Leech Life|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798298136
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1798298138
+|move|p1a: Rillaboom|Fake Out|p2b: Golisopod
+|-resisted|p2b: Golisopod|1
+|-damage|p2b: Golisopod|175/182
+|cant|p2b: Golisopod|flinch
+|
+|-weather|none
+|-heal|p2b: Golisopod|182/182|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798298141
+|move|p1a: Rillaboom|High Horsepower|p2b: Golisopod
+|-damage|p2b: Golisopod|145/182
+|move|p2b: Golisopod|Leech Life|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-heal|p2b: Golisopod|182/182|[from] drain|[of] p1a: Rillaboom
+|faint|p1a: Rillaboom
+|
+|win|Stockvishy

@@ -1,0 +1,160 @@
+|t:|1798273365
+|gametype|doubles
+|player|p1|Stockvishy|266|1804
+|player|p2|Opponent|102|1913
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798273375
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798273398
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Focus Blast|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|96/202
+|move|p1b: Sneasler|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|1/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|-heal|p2a: Raichu|6/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|108/202|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798273416
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sneasler|Gunk Shot|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Basculegion|Flip Turn|p1b: Sneasler
+|-damage|p1b: Sneasler|87/155
+|
+|t:|1798273416
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100|[from] Flip Turn
+|
+|-heal|p1b: Sneasler|96/155|[from] Grassy Terrain
+|-heal|p2a: Raichu|12/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798273433
+|move|p2b: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|196/207
+|cant|p1a: Kingambit|flinch
+|move|p1b: Sneasler|Gunk Shot|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p1b: Sneasler|105/155|[from] Grassy Terrain
+|-heal|p2a: Raichu|18/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798273435
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798273440
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Sneasler|Rock Tomb|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Basculegion|Last Respects|p2b: Floette
+|-damage|p2b: Floette|18/100
+|move|p2b: Floette|Dazzling Gleam|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Basculegion|135/195
+|-damage|p1b: Sneasler|51/155
+|
+|-heal|p1b: Sneasler|60/155|[from] Grassy Terrain
+|-heal|p2a: Raichu|24/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|147/195|[from] Grassy Terrain
+|-heal|p2b: Floette|24/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798273447
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Basculegion|Aqua Jet|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p1b: Sneasler|Rock Tomb|p2a: Basculegion
+|-damage|p2a: Basculegion|72/100
+|-unboost|p2a: Basculegion|spe|1
+|
+|-heal|p1b: Sneasler|69/155|[from] Grassy Terrain
+|-heal|p1a: Basculegion|159/195|[from] Grassy Terrain
+|-heal|p2a: Basculegion|78/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798273448
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|24/100
+|turn|6
+|
+|t:|1798273452
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Basculegion|Aqua Jet|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798273454
+|switch|p1b: Incineroar|Incineroar, L50, M|108/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|move|p2a: Basculegion|Aqua Jet|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|36/202
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Stockvishy

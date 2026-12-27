@@ -14,8 +14,9 @@
 //            (`turnFromLog`); for `habits` t2: turn 2's, h: what each Pokémon chose from turn 2 on (`habitsFrom`)
 // The file is a JSON object; it holds player names, so it belongs with the ladder's local logs, never in the repo.
 //
-//   node harness/opp_memory.js build OUT.json GAME.json...   builds a memory from the ladder client's game files
-//                                                            (each with {opponent, side, result, log}); with
+//   node harness/opp_memory.js build OUT.json GAME.json|DIR...   builds a memory from the ladder client's game files
+//                                                            (a folder's in the order of their room numbers;
+//                                                            each with {opponent, side, result, log}); with
 //                                                            --belief=OLD.json, the beliefs of an earlier memory
 //                                                            (the game files don't hold them)
 //                                                            and with --teams=FILE|DIR[,...], the teams we played by the
@@ -340,10 +341,12 @@ class OppMemory {
     this.alone(() => { this.mtime = 0; this.reload(); this.add(...game); this.save(); });
   }
 
-  /** Whether a game is in it already, by its room. */
+  /** Whether a game is in it already, by its room; one older than all of a full `recent` counts as in it. */
   has(name, facts, room) {
-    const e = facts && this.data[keyOf(name, facts.preview)];
-    return !!(room && e && (e.recent || []).some(g => g.r === roomId(room)));
+    const e = facts && this.data[keyOf(name, facts.preview)], recent = e && e.recent || [];
+    if (!room || !recent.length) return false;
+    const r = roomId(room);
+    return recent.some(g => g.r === r) || recent.length >= RECENT && +recent[0].r > +r;
   }
 
   add(name, facts, ours, won, belief, by, room) {
@@ -359,7 +362,10 @@ class OppMemory {
       Object.assign(g, {tl: facts.dexLeads, ol: ours.dexLeads, t1: facts.opening, t2: facts.turn2});
     }
     if (facts.habits && Object.keys(facts.habits).length) g.h = facts.habits;
-    (e.recent ||= []).push(g);
+    const recent = e.recent ||= [];
+    let at = recent.length;   // another bot's game may come in late
+    while (at && +recent[at - 1].r > +g.r) at--;
+    recent.splice(at, 0, g);
     if (e.recent.length > RECENT) e.recent = e.recent.slice(-RECENT);
     if (pair) {
       const lk = pair;
@@ -447,14 +453,18 @@ function main() {
   }
   const old = args.find(a => a.startsWith('--belief='));
   const pastes = args.find(a => a.startsWith('--teams='));
-  const [cmd, out, ...files] = args.filter(a => a !== old && a !== pastes);
+  const [cmd, out, ...paths] = args.filter(a => a !== old && a !== pastes);
   if (cmd !== 'build' || !out) {
-    console.error('usage: node harness/opp_memory.js build OUT.json GAME.json... [--teams=FILE|DIR,...]');
+    console.error('usage: node harness/opp_memory.js build OUT.json GAME.json|DIR... [--teams=FILE|DIR,...]');
     process.exit(2);
   }
+  const number = f => +(/(\d+)\.json$/.exec(f) || [])[1] || 0;   // Showdown's room numbers follow time
+  const files = paths.flatMap(f => fs.statSync(f).isDirectory()
+    ? fs.readdirSync(f).filter(x => x.endsWith('.json')).sort((a, b) => number(a) - number(b)).map(x => path.join(f, x)) : [f]);
   const mem = new OppMemory(out);
-  const teams = new Map();
-  if (pastes) for (const p of pastes.slice(8).split(',')) for (const t of require('./lib/teams').loadTeams(p)) teams.set(t.name, t.sets);
+  const teams = new Map(), unknown = new Map();   // (the site drops the "Stockvish/" of a team's name)
+  const plain = name => String(name || '').replace(/^Stockvish\//, '');
+  if (pastes) for (const p of pastes.slice(8).split(',')) for (const t of require('./lib/teams').loadTeams(p)) teams.set(plain(t.name), t.sets);
   const {Inference} = pastes ? require('./infer') : {};
   const book = pastes ? require('./team_prior').teamBook() : null;
   const later = new Map();   // pairing -> games still to come, for the last 30
@@ -474,7 +484,8 @@ function main() {
     const facts = factsFromLog(lines, foe);
     const mine = factsFromLog(lines, g.side);
     if (mem.has(g.opponent || '', facts, g.room)) { if (pastes) later.set(pairing(g), later.get(pairing(g)) - 1); continue; }
-    const k = pastes && pairing(g), team = teams.get(g.teamName);
+    const k = pastes && pairing(g), team = teams.get(plain(g.teamName));
+    if (pastes && !team) unknown.set(plain(g.teamName), (unknown.get(plain(g.teamName)) || 0) + 1);
     if (pastes) later.set(k, later.get(k) - 1);
     if (team && facts && later.get(k) < 30 && (later.get(k) > 0 || mem.data[k])) {   // (a team met once: not worth it)
       const inf = new Inference({side: g.side, team, memory: mem.data[k] || null, book});
@@ -502,6 +513,7 @@ function main() {
     for (const [k, e] of Object.entries(mem.data)) if (was[k] && typeof was[k].belief === 'number') e.belief = was[k].belief;
   }
   console.error(`${n} games${pastes ? ` (${read} read for what they say of sets)` : ''}, ${Object.keys(mem.data).length} opponents with their teams`);
+  for (const [name, k] of unknown) console.error(`  no team "${name}" in --teams: its ${k} games say nothing of sets`);
 }
 
 if (require.main === module) main();

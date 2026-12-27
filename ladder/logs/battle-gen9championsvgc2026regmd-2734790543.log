@@ -1,0 +1,163 @@
+|t:|1798314866
+|gametype|doubles
+|player|p1|Opponent|102|1828
+|player|p2|Stockvishy|266|1739
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798314887
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798314913
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Rillaboom|Grassy Glide|p1b: Pelipper
+|-damage|p1b: Pelipper|67/100
+|move|p2a: Raichu|Focus Blast|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|34/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|59/100|[from] item: Sitrus Berry
+|move|p1a: Sinistcha|Matcha Gotcha|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Raichu|65/137
+|-damage|p2b: Rillaboom|183/207
+|-status|p2b: Rillaboom|brn
+|move|p1b: Pelipper|Weather Ball|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|195/207 brn|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|183/207 brn|[from] brn
+|upkeep
+|
+|t:|1798314915
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|turn|2
+|
+|t:|1798314941
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Archaludon
+|-resisted|p1b: Archaludon|2
+|-damage|p1b: Archaludon|95/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2b: Rillaboom|180/207 brn|[from] Recoil
+|move|p2a: Heatran|Flash Cannon|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|81/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|192/207 brn|[from] Grassy Terrain
+|-heal|p1b: Archaludon|87/100|[from] Grassy Terrain
+|-damage|p2b: Rillaboom|180/207 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798314960
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|94/100
+|move|p1a: Staraptor|Brave Bird|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|-damage|p1a: Staraptor|62/100|[from] Recoil
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|93/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798314960
+|switch|p2b: Primarina|Primarina, L50, M|187/187
+|turn|4
+|
+|t:|1798314963
+|move|p1a: Staraptor|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|12/198
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Heatran|Flash Cannon|p1a: Staraptor
+|-damage|p1a: Staraptor|30/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|99/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|24/198|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798314965
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1a: Staraptor|55/100|[from] ability: Hospitality|[of] p1b: Sinistcha
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-weather|none
+|-heal|p2a: Heatran|36/198|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798314968
+|switch|p1b: Archaludon|Archaludon, L50, F|99/100
+|move|p1a: Staraptor|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-crit|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Heatran
+|
+|win|Opponent

@@ -1,0 +1,167 @@
+|t:|1798272818
+|gametype|doubles
+|player|p1|Stockvishy|266|1805
+|player|p2|Opponent|102|1807
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Archaludon, L50, F|
+|teampreview|4
+|
+|t:|1798272837
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798272865
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|39/100
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p2a: Archaludon|Draco Meteor|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798272892
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Raichu|Zap Cannon|p2b: Kingambit
+|-damage|p2b: Kingambit|29/100
+|-status|p2b: Kingambit|par
+|move|p1a: Annihilape|Drain Punch|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Archaludon|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Archaludon|spa|2
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798272894
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Annihilape|atk|1
+|-ability|p1a: Annihilape|Defiant|boost
+|-boost|p1a: Annihilape|atk|2
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798272909
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|
+|t:|1798272909
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798272914
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Annihilape|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|59/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|105/187|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Rage Fist|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798272919
+|move|p1b: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|45/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Annihilape|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Annihilape|0 fnt
+|-damage|p1b: Kingambit|146/207
+|faint|p1a: Annihilape
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798272921
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798272923
+|move|p1a: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|87/100
+|move|p2a: Sneasler|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|104/204
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|cant|p2b: Salamence|flinch
+|
+|-heal|p2a: Sneasler|51/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|116/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798272926
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Salamence|Hyper Voice|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

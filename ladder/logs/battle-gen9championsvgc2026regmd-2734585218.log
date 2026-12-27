@@ -1,0 +1,173 @@
+|t:|1798270887
+|gametype|doubles
+|player|p1|Opponent|101|1832
+|player|p2|Stockvishy|266|1817
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798270895
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-fail|p1a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1a: Kangaskhan
+|-unboost|p1b: Farigiraf|atk|1
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1a: Kangaskhan
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798270900
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Fake Out|p2b: Salamence
+|-crit|p2b: Salamence
+|-damage|p2b: Salamence|118/172
+|-damage|p2b: Salamence|111/172
+|-hitcount|p2b: Salamence|2
+|cant|p2b: Salamence|flinch
+|move|p2a: Incineroar|Throat Chop|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|33/100
+|-start|p1b: Farigiraf|Throat Chop|[silent]
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|58/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798270905
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|move|p2a: Incineroar|Flare Blitz|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|50/100g
+|-damage|p2a: Incineroar|167/202|[from] Recoil
+|move|p1a: Kangaskhan|Double-Edge|p2b: Salamence
+|-damage|p2b: Salamence|11/172
+|-crit|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|-hitcount|p2: Salamence|2
+|-damage|p1a: Kangaskhan|33/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798270907
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798270910
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|move|p1b: Sylveon|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Incineroar|116/202
+|-damage|p2b: Kingambit|116/207
+|move|p2a: Incineroar|Flare Blitz|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|-damage|p2a: Incineroar|93/202|[from] Recoil
+|
+|upkeep
+|
+|t:|1798270911
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|4
+|
+|t:|1798270914
+|move|p2b: Kingambit|Sucker Punch|p1a: Torkoal
+|-damage|p1a: Torkoal|14/100
+|-damage|p2b: Kingambit|96/207|[from] item: Life Orb
+|move|p1a: Torkoal|Eruption|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Incineroar|83/202
+|-damage|p2b: Kingambit|30/207
+|move|p1b: Sylveon|Hyper Voice|p2a: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Incineroar|29/202
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Incineroar|Throat Chop|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798270916
+|switch|p1a: Farigiraf|Farigiraf, L50, M|58/100
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|5
+|
+|t:|1798270919
+|move|p1a: Farigiraf|Helping Hand|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Helping Hand|[of] p1a: Farigiraf
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Incineroar|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798270921
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798270923
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798270925
+|move|p1b: Sylveon|Hyper Voice|p2b: Basculegion
+|-damage|p2b: Basculegion|72/195
+|move|p1a: Farigiraf|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

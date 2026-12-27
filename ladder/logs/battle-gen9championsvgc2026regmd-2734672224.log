@@ -1,0 +1,332 @@
+|t:|1798293827
+|gametype|doubles
+|player|p1|Stockvishy|266|1798
+|player|p2|Opponent|102|1710
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798293835
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798293838
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1a: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|25/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798293840
+|switch|p1a: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|move|p1b: Basculegion|Wave Crash|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Basculegion|133/195|[from] Recoil
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798293841
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|3
+|
+|t:|1798293843
+|switch|p1a: Golisopod|Golisopod, L50, F|182/182
+|move|p2a: Staraptor|Close Combat|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|143/182
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Tyranitar|Knock Off|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|-enditem|p1b: Basculegion|Choice Band|[from] move: Knock Off|[of] p2b: Tyranitar
+|faint|p1b: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|20/100y|[from] Sandstorm
+|-damage|p1a: Golisopod|132/182|[from] Sandstorm
+|upkeep
+|
+|t:|1798293845
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|turn|4
+|
+|t:|1798293848
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|38/224
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|94/224|[from] item: Sitrus Berry
+|move|p2b: Tyranitar|Knock Off|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p1a: Golisopod|Leech Life|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|-heal|p1a: Golisopod|182/182|[from] drain|[of] p2b: Tyranitar
+|faint|p2b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|14/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798293848
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|-heal|p2a: Staraptor|39/100|[from] ability: Hospitality|[of] p2b: Sinistcha
+|turn|5
+|
+|t:|1798293850
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|173/182
+|-damage|p1b: Pelipper|118/166
+|-status|p1b: Pelipper|brn
+|move|p1b: Pelipper|Hurricane|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Golisopod|Iron Head|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-damage|p1b: Pelipper|108/166 brn|[from] brn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798293853
+|move|p2a: Staraptor|Brave Bird|p1b: Pelipper
+|-damage|p1b: Pelipper|24/166 brn
+|-damage|p2a: Staraptor|24/100|[from] Recoil
+|move|p1b: Pelipper|Hurricane|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Pelipper|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|164/182
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Golisopod|Iron Head|p2b: Sinistcha
+|-damage|p2b: Sinistcha|48/100
+|-damage|p1a: Golisopod|134/182|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798293857
+|move|p2b: Sinistcha|Strength Sap|p1a: Golisopod
+|-unboost|p1a: Golisopod|atk|1
+|-heal|p2b: Sinistcha|100/100
+|move|p1a: Golisopod|Leech Life|p2b: Sinistcha
+|-damage|p2b: Sinistcha|63/100
+|-heal|p1a: Golisopod|166/182|[from] drain|[of] p2b: Sinistcha
+|-damage|p1a: Golisopod|136/182|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798293859
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Sinistcha|Strength Sap|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798293861
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Sinistcha|Strength Sap|p1a: Golisopod
+|-unboost|p1a: Golisopod|atk|1
+|-heal|p2b: Sinistcha|100/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798293865
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798293867
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|123/182
+|move|p1a: Golisopod|Leech Life|p2b: Sinistcha
+|-damage|p2b: Sinistcha|72/100
+|-heal|p1a: Golisopod|147/182|[from] drain|[of] p2b: Sinistcha
+|-damage|p1a: Golisopod|117/182|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798293869
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Sinistcha|Strength Sap|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|13
+|
+|t:|1798293872
+|move|p2b: Sinistcha|Strength Sap|p1a: Golisopod
+|-unboost|p1a: Golisopod|atk|1
+|-heal|p2b: Sinistcha|100/100
+|move|p1a: Golisopod|Leech Life|p2b: Sinistcha
+|-damage|p2b: Sinistcha|77/100
+|-heal|p1a: Golisopod|137/182|[from] drain|[of] p2b: Sinistcha
+|-damage|p1a: Golisopod|107/182|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|
+|upkeep
+|turn|14
+|
+|t:|1798293874
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|15
+|
+|t:|1798293878
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|95/182
+|-heal|p2b: Sinistcha|80/100|[from] drain|[of] p1a: Golisopod
+|move|p1a: Golisopod|Leech Life|p2b: Sinistcha
+|-damage|p2b: Sinistcha|58/100
+|-heal|p1a: Golisopod|115/182|[from] drain|[of] p2b: Sinistcha
+|-damage|p1a: Golisopod|85/182|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|
+|upkeep
+|turn|16
+|
+|t:|1798293880
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Sinistcha|Strength Sap|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|17
+|
+|t:|1798293882
+|move|p2b: Sinistcha|Strength Sap|p1a: Golisopod
+|-unboost|p1a: Golisopod|atk|1
+|-heal|p2b: Sinistcha|100/100
+|move|p1a: Golisopod|Leech Life|p2b: Sinistcha
+|-damage|p2b: Sinistcha|82/100
+|-heal|p1a: Golisopod|100/182|[from] drain|[of] p2b: Sinistcha
+|-damage|p1a: Golisopod|70/182|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|
+|upkeep
+|turn|18
+|
+|t:|1798293885
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|19
+|
+|t:|1798293887
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|58/182
+|-heal|p2b: Sinistcha|86/100|[from] drain|[of] p1a: Golisopod
+|move|p1a: Golisopod|Leech Life|p2b: Sinistcha
+|-damage|p2b: Sinistcha|68/100
+|-heal|p1a: Golisopod|74/182|[from] drain|[of] p2b: Sinistcha
+|-damage|p1a: Golisopod|44/182|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|
+|upkeep
+|turn|20
+|
+|t:|1798293892
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|32/182
+|-heal|p2b: Sinistcha|72/100|[from] drain|[of] p1a: Golisopod
+|move|p1a: Golisopod|Leech Life|p2b: Sinistcha
+|-damage|p2b: Sinistcha|52/100
+|-heal|p1a: Golisopod|49/182|[from] drain|[of] p2b: Sinistcha
+|-damage|p1a: Golisopod|19/182|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|
+|upkeep
+|turn|21
+|
+|t:|1798293895
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Golisopod
+|-resisted|p1a: Golisopod|2
+|-damage|p1a: Golisopod|6/182
+|-heal|p2b: Sinistcha|56/100|[from] drain|[of] p1a: Golisopod
+|move|p1a: Golisopod|Leech Life|p2b: Sinistcha
+|-damage|p2b: Sinistcha|37/100
+|-heal|p1a: Golisopod|23/182|[from] drain|[of] p2b: Sinistcha
+|-damage|p1a: Golisopod|0 fnt|[from] item: Rocky Helmet|[of] p2b: Sinistcha
+|faint|p1a: Golisopod
+|
+|win|Opponent

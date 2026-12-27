@@ -23,6 +23,8 @@ for (let a = 0; a < 6; a++) for (let b = a + 1; b < 6; b++) for (let c = 0; c < 
 const ROUNDS: [number, number][] = [[90, 8], [40, 16], [16, 32], [6, 80]];
 /** Closed sheets: guesses at their team, taking turns. */
 const GUESSES = 16;
+/** And how many teams stand for an open sheet's likely stat points. */
+const LIKELY = 8;
 /** Games' worth of trust in what a plan's leads and backs do in the other plans. */
 const PRIOR = 24;
 
@@ -60,6 +62,18 @@ export function planWeights(policy: [string, number, ...unknown[]][] | undefined
   return w.some(x => x > 0) ? w : w.fill(1);
 }
 
+/** An open sheet's team: with what a match has given away about its stat points, several teams that share them out by their weights. */
+export function likelyTeams(theirs: PokemonSet[], seed = 1): PokemonSet[][] {
+  if (!theirs.some(s => (s.spreads?.length || 0) > 1)) return [theirs];
+  const rng = makeRng(seed * 100 + 57), shift = theirs.map(() => rng()), step = theirs.map(() => [1, 3, 5, 7][Math.floor(rng() * 4)]);
+  return Array.from({ length: LIKELY }, (_, g) => theirs.map((s, i) => {
+    if (!s.spreads?.length) return s;
+    // Each Pokémon goes through its spreads in its own order, so every one comes up as often as it should.
+    let left = ((g * step[i]) % LIKELY + shift[i]) / LIKELY;
+    return { ...s, evs: (s.spreads.find(x => (left -= x.w) < 0) || s.spreads[0]).evs };
+  }));
+}
+
 export interface QuickPreview {
   /** Best first. Win chance in %, scaled to real battles. */
   picks: { lead: string[]; back: string[]; winChance: number; games: number }[];
@@ -92,7 +106,7 @@ export async function quickPreview(factory: SetFactory, mine: PokemonSet[], thei
       return s;
     });
   };
-  const teams = closed ? Array.from({ length: GUESSES }, (_, g) => exportTeam(guess(g))) : [exportTeam(theirs.map(s => completeSet(s, factory)))];
+  const teams = closed ? Array.from({ length: GUESSES }, (_, g) => exportTeam(guess(g))) : likelyTeams(theirs, seed).map(t => exportTeam(t.map(s => completeSet(s, factory))));
   const a = exportTeam(mine.map(s => completeSet(s, factory))), weights = learnPicks(planWeights(policy), species, opts.seen || []);
   const sum = new Array<number>(PLANS.length).fill(0), count = new Array<number>(PLANS.length).fill(0);
   const mineAt = (names: string[] = []) => names.map(n => mine.findIndex(s => toID(s.species) === toID(n))).sort((x, y) => x - y);

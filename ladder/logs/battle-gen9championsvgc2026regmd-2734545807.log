@@ -1,0 +1,162 @@
+|t:|1798261250
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1778
+|player|p2|Opponent|102|1637
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798261257
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798261260
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Excadrill|High Horsepower|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Tyranitar|Rock Slide|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|179/207
+|move|p1b: Kingambit|Brick Break|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|2
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|-damage|p1b: Kingambit|159/207|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798261262
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798261264
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|87/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|81/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|192/204|[from] Sandstorm
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|171/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798261266
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p1a: Rillaboom|Wood Hammer|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|75/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|192/204|[from] Sandstorm
+|-heal|p1a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1b: Kingambit|183/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798261268
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Gholdengo|atk|1
+|-boost|p2b: Staraptor|atk|1
+|move|p1b: Kingambit|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1b: Kingambit|163/207|[from] item: Life Orb
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|69/100|[from] Sandstorm
+|-damage|p1a: Salamence|162/172|[from] Sandstorm
+|upkeep
+|
+|t:|1798261268
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|turn|5
+|
+|t:|1798261271
+|move|p1b: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|60/100
+|move|p2a: Excadrill|Rock Slide|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|68/172
+|-damage|p1b: Rillaboom|162/204
+|cant|p2b: Staraptor|flinch
+|cant|p1a: Salamence|flinch
+|
+|-weather|none
+|-heal|p1b: Rillaboom|174/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798261273
+|move|p1b: Rillaboom|Grassy Glide|p2a: Excadrill
+|-damage|p2a: Excadrill|42/100
+|move|p2b: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Staraptor|30/100|[from] Recoil
+|move|p1a: Salamence|Hyper Voice|p2a: Excadrill|[spread] p2a,p2b
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|27/100
+|-damage|p2b: Staraptor|16/100
+|move|p2a: Excadrill|Rock Slide|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|Opponent

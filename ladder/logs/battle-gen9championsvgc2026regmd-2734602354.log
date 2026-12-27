@@ -1,0 +1,147 @@
+|t:|1798275785
+|gametype|doubles
+|player|p1|Opponent|102|1854
+|player|p2|Stockvishy|266|1849
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798275793
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798275816
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1a: Pelipper
+|-resisted|p1a: Pelipper|1
+|-damage|p1a: Pelipper|70/100
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Sinistcha|Matcha Gotcha|p2b: Raichu|[spread] p2a,p2b
+|-crit|p2b: Raichu
+|-damage|p2a: Annihilape|153/187
+|-damage|p2b: Raichu|58/137
+|move|p1a: Pelipper|Weather Ball|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798275818
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|2
+|
+|t:|1798275831
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p2b: Arcanine|Head Smash|p1b: Sinistcha
+|-crit|p1b: Sinistcha
+|-damage|p1b: Sinistcha|8/100
+|-damage|p2b: Arcanine|169/202|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|move|p1a: Pelipper|Hurricane|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|25/187
+|-start|p2a: Annihilape|confusion
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|71/187|[from] item: Sitrus Berry
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798275847
+|move|p1b: Sinistcha|Rage Powder|p1b: Sinistcha
+|-singleturn|p1b: Sinistcha|move: Rage Powder
+|-activate|p2a: Annihilape|confusion
+|move|p2a: Annihilape|Drain Punch|p1b: Sinistcha
+|-immune|p1b: Sinistcha
+|move|p2b: Arcanine|Head Smash|p1b: Sinistcha
+|-damage|p1b: Sinistcha|0 fnt
+|-damage|p2b: Arcanine|136/202|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|faint|p1b: Sinistcha
+|move|p1a: Pelipper|Hurricane|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798275848
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|turn|4
+|
+|t:|1798275853
+|move|p1a: Pelipper|Protect|p1a: Pelipper
+|-singleturn|p1a: Pelipper|Protect
+|move|p2b: Arcanine|Head Smash|p1a: Pelipper
+|-activate|p1a: Pelipper|move: Protect
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|104/207
+|move|p2a: Kingambit|Brick Break|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|49/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Kingambit|84/207|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798275856
+|move|p2b: Arcanine|Head Smash|p1a: Pelipper|[miss]
+|-miss|p2b: Arcanine|p1a: Pelipper
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798275858
+|move|p1b: Archaludon|Flash Cannon|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent

@@ -1,0 +1,160 @@
+|t:|1798251233
+|gametype|doubles
+|player|p1|Opponent|266|2081
+|player|p2|StockvishDragonite|170|1936
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798251241
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1798251253
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|35/100
+|-damage|p2b: Staraptor|152/192|[from] Recoil
+|move|p1a: Primarina|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-heal|p1a: Primarina|41/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798251255
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798251310
+|move|p2b: Basculegion|Aqua Jet|p1b: Raichu
+|-damage|p1b: Raichu|50/100g
+|move|p2a: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p1a: Primarina|47/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798251365
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798251420
+|switch|p2a: Ceruledge|Ceruledge, L50, F|178/178
+|move|p1b: Sneasler|Acrobatics|p2b: Basculegion
+|-damage|p2b: Basculegion|139/195
+|move|p2b: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|upkeep
+|
+|t:|1798251475
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798251530
+|move|p1a: Rillaboom|Fake Out|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p2b: Basculegion|Aqua Jet|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|88/100
+|move|p1b: Sneasler|Acrobatics|p2b: Basculegion
+|-damage|p2b: Basculegion|29/195
+|move|p2a: Ceruledge|Bitter Blade|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|1/100
+|
+|-heal|p2b: Basculegion|41/195|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|7/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798251585
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|139/178
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Sneasler|Acrobatics|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-heal|p2b: Basculegion|53/195|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|150/178|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798251611
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p2a: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|47/100
+|-heal|p2a: Ceruledge|178/178|[from] drain|[of] p1b: Sneasler
+|
+|-heal|p1b: Sneasler|53/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798251614
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Sneasler
+|-damage|p1b: Sneasler|28/100
+|move|p1b: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|
+|-heal|p1b: Sneasler|33/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798251616
+|switch|p2b: Basculegion|Basculegion, L50, M|53/195
+|move|p1b: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p2a: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|StockvishDragonite

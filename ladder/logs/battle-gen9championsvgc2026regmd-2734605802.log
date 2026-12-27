@@ -1,0 +1,156 @@
+|t:|1798276832
+|gametype|doubles
+|player|p1|Opponent|102|1801
+|player|p2|Stockvishy|266|1830
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798276840
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798276861
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|55/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2b: Salamence|[spread] p2a
+|-activate|p2b: Salamence|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|132/207
+|-damage|p1b: Regidrago|45/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798276874
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2a: Kingambit
+|move|p1b: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Salamence|1
+|-damage|p2a: Kingambit|89/207
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|-damage|p1b: Regidrago|36/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798276876
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|3
+|
+|t:|1798276886
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Regidrago|26/100|[from] item: Life Orb
+|move|p2b: Incineroar|Throat Chop|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798276887
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|4
+|
+|t:|1798276890
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/195
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Incineroar|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Incineroar|134/202|[from] Recoil
+|
+|-heal|p2b: Incineroar|146/202|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798276892
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|5
+|
+|t:|1798276894
+|move|p1a: Farigiraf|Helping Hand|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Whimsicott|Moonblast|p2b: Incineroar
+|-damage|p2b: Incineroar|77/202
+|move|p2b: Incineroar|Throat Chop|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|71/100
+|-start|p1b: Whimsicott|Throat Chop|[silent]
+|
+|-heal|p1b: Whimsicott|77/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|89/202|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798276898
+|move|p1a: Farigiraf|Helping Hand|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Whimsicott|Moonblast|p2b: Incineroar
+|-damage|p2b: Incineroar|26/202
+|move|p2b: Incineroar|Throat Chop|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-crit|p1b: Whimsicott
+|-damage|p1b: Whimsicott|28/100
+|
+|-heal|p1b: Whimsicott|34/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|38/202|[from] Grassy Terrain
+|-end|p1b: Whimsicott|Throat Chop|[silent]
+|upkeep
+|turn|7
+|
+|t:|1798276900
+|move|p1b: Whimsicott|Moonblast|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Opponent

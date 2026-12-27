@@ -1,0 +1,161 @@
+|t:|1798300827
+|gametype|doubles
+|player|p1|Stockvishy|266|1806
+|player|p2|Opponent|169|1771
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798300835
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, M|182/182
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Torkoal|Torkoal, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|1
+|
+|t:|1798300837
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2a: Regidrago|Dragon Energy|p1b: Pelipper|[spread] 
+|-activate|p1a: Golisopod|move: Wide Guard
+|-activate|p1b: Pelipper|move: Wide Guard
+|move|p1a: Golisopod|Iron Head|p2a: Regidrago
+|-damage|p2a: Regidrago|32/100
+|move|p2b: Torkoal|Overheat|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|-unboost|p2b: Torkoal|spa|2
+|faint|p1a: Golisopod
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798300839
+|switch|p1a: Archaludon|Archaludon, L50, M|196/196
+|turn|2
+|
+|t:|1798300843
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Archaludon|Dragon Pulse|p2a: Golisopod
+|-damage|p2a: Golisopod|60/100
+|move|p1b: Pelipper|Hurricane|p2a: Golisopod
+|-supereffective|p2a: Golisopod|1
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798300844
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|turn|3
+|
+|t:|1798300847
+|move|p2b: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|34/196
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2b: Sneasler
+|-damage|p2b: Sneasler|27/100
+|move|p1b: Pelipper|Weather Ball|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Torkoal|Weather Ball|p1b: Pelipper
+|-resisted|p1b: Pelipper|1
+|-damage|p1b: Pelipper|95/166
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798300847
+|switch|p2b: Regidrago|Regidrago, L50|32/100
+|turn|4
+|
+|t:|1798300849
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2b: Regidrago|Dragon Pulse|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p2a: Torkoal|Overheat|p1b: Pelipper|[miss]
+|-miss|p2a: Torkoal|p1b: Pelipper
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798300850
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|5
+|
+|t:|1798300852
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2b: Regidrago|Dragon Pulse|p1a: Basculegion
+|-damage|p1a: Basculegion|60/195
+|move|p1a: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Torkoal|Weather Ball|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798300854
+|move|p1b: Pelipper|Hurricane|p2a: Torkoal
+|-damage|p2a: Torkoal|53/100
+|-start|p2a: Torkoal|confusion
+|-activate|p2a: Torkoal|confusion
+|move|p2a: Torkoal|Weather Ball|p1b: Pelipper
+|-damage|p1b: Pelipper|68/166
+|
+|upkeep
+|turn|7
+|
+|t:|1798300859
+|move|p1b: Pelipper|Hurricane|p2a: Torkoal
+|-damage|p2a: Torkoal|2/100
+|-end|p2a: Torkoal|confusion
+|move|p2a: Torkoal|Weather Ball|p1b: Pelipper
+|-damage|p1b: Pelipper|39/166
+|
+|upkeep
+|turn|8
+|
+|t:|1798300861
+|move|p1b: Pelipper|Weather Ball|p2a: Torkoal
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|win|Stockvishy

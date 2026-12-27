@@ -1,0 +1,157 @@
+|t:|1798273035
+|gametype|doubles
+|player|p1|Opponent|1|1716
+|player|p2|Stockvishy|266|1812
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798273043
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798273054
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Gholdengo|Make It Rain|p2a: Dragonite|[spread] p2a,p2b
+|-damage|p2a: Dragonite|113/168
+|-damage|p2b: Sneasler|2/155
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798273064
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|move|p1a: Arcanine|Extreme Speed|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Heat Wave|p1b: Milotic|[spread] p1b
+|-miss|p2a: Dragonite|p1a: Arcanine
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|90/100
+|
+|upkeep
+|
+|t:|1798273067
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798273076
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Dragonite|Dragon Pulse|p1b: Milotic
+|-damage|p1b: Milotic|56/100
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|upkeep
+|
+|t:|1798273077
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798273086
+|move|p2b: Basculegion|Aqua Jet|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/100
+|move|p2a: Dragonite|Heat Wave|p1a: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|2
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Kingambit|42/100
+|faint|p1a: Arcanine
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798273087
+|switch|p1a: Gholdengo|Gholdengo, L50|90/100
+|turn|5
+|
+|t:|1798273095
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Dragonite|Heat Wave|p1a: Gholdengo|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|23/100
+|move|p1a: Gholdengo|Make It Rain|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|18/168
+|-damage|p2b: Kingambit|142/207
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|13/100|[from] item: Life Orb
+|
+|upkeep
+|turn|6
+|
+|t:|1798273101
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Gholdengo|Make It Rain|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Kingambit|110/207
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Dragonite
+|-damage|p1a: Gholdengo|3/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798273101
+|switch|p2a: Basculegion|Basculegion, L50, M|1/210
+|turn|7
+|
+|t:|1798273106
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Kingambit|Iron Head|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|win|Stockvishy

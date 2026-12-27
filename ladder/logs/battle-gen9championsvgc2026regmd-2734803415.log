@@ -1,0 +1,133 @@
+|t:|1798318373
+|gametype|doubles
+|player|p1|Opponent|265|1731
+|player|p2|Stockvishy|170|1644
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798318396
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|turn|1
+|
+|t:|1798318418
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|detailschange|p1b: Heatran|Heatran-Mega, L50, F
+|-mega|p1b: Heatran|Heatran|Heatranite
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Metagross|Stomping Tantrum|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798318419
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|2
+|
+|t:|1798318433
+|move|p1a: Whimsicott|Moonblast|p2b: Whimsicott
+|-damage|p2b: Whimsicott|59/137
+|move|p2b: Whimsicott|Moonblast|p1a: Whimsicott
+|-damage|p1a: Whimsicott|42/100
+|move|p2a: Metagross|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798318433
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798318444
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Regidrago
+|-damage|p2b: Regidrago|181/277
+|move|p1a: Regidrago|Dragon Energy|p2a: Metagross|[spread] p2b
+|-activate|p2a: Metagross|move: Protect
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798318446
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798318450
+|move|p1b: Farigiraf|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regidrago|Earth Power|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|-damage|p1a: Regidrago|80/100|[from] item: Life Orb
+|
+|-sideend|p2: Stockvishy|move: Tailwind
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798318450
+|switch|p2a: Whimsicott|Whimsicott, L50, M|59/137
+|turn|5
+|
+|t:|1798318452
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Whimsicott|[spread] p2b
+|-activate|p2a: Whimsicott|move: Protect
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1a: Regidrago|70/100|[from] item: Life Orb
+|
+|upkeep
+|turn|6
+|
+|t:|1798318454
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|Opponent

@@ -1,0 +1,154 @@
+|t:|1798266823
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1852
+|player|p2|Opponent|101|1792
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798266830
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Tatsugiri|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798266832
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p1a: Salamence|Hyper Voice|p2b: Tatsugiri|[spread] p2a,p2b
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|43/100
+|-damage|p2b: Tatsugiri|69/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|67/100|[from] item: Sitrus Berry
+|move|p2b: Tatsugiri|Draco Meteor|p1b: Rillaboom
+|-damage|p1b: Rillaboom|41/204
+|-unboost|p2b: Tatsugiri|spa|2
+|move|p1b: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|8/100
+|-damage|p1b: Rillaboom|0 fnt|[from] Recoil
+|faint|p1b: Rillaboom
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p2a: Farigiraf|14/100|[from] Grassy Terrain
+|-heal|p2b: Tatsugiri|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798266833
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|2
+|
+|t:|1798266834
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Tatsugiri|Baton Pass|p2b: Tatsugiri
+|
+|t:|1798266835
+|switch|p2b: Torkoal|Torkoal, L50, M|100/100|[from] Baton Pass
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798266837
+|switch|p1b: Salamence|Salamence-Mega, L50, F|172/172
+|move|p2b: Torkoal|Earth Power|p1b: Salamence
+|-immune|p1b: Salamence
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Torkoal
+|-damage|p2b: Torkoal|51/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Kingambit|94/207
+|-damage|p1b: Salamence|2/172
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Torkoal|57/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|106/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798266840
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Torkoal|Earth Power|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2a: Sylveon|Hyper Voice|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Salamence|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Torkoal|63/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|118/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798266841
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Torkoal|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|16/207
+|move|p2a: Sylveon|Hyper Voice|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1b: Salamence|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Salamence|0 fnt
+|faint|p1a: Kingambit
+|faint|p1b: Salamence
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Torkoal|70/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798266843
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|6
+|
+|t:|1798266845
+|move|p1a: Arcanine|Head Smash|p2a: Sylveon
+|-damage|p2a: Sylveon|22/100
+|move|p2a: Sylveon|Hyper Voice|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|141/202
+|move|p2b: Torkoal|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|win|Opponent

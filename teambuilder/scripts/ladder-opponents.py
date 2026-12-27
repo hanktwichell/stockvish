@@ -101,7 +101,7 @@ def build(prev, games):
         if not ability and 'Trace' in legal and s['ability']:
             ability = 'Trace'  # only abilities it cannot have were seen: it copied ours
         if not ability:
-            ability = next((abil_name(a) for a, _ in u.get('abilities', []) if abil_name(a) in legal), None) or sorted(legal)[0]
+            ability = next((abil_name(a) for a, _ in u.get('abilities', []) if abil_name(a) in legal), None) or (sorted(legal) or ['?'])[0]
         moves = [m for m, _ in s['moves'].most_common(4)]
         for m, _ in u.get('moves', []):
             if len(moves) >= 4: break

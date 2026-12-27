@@ -1,0 +1,164 @@
+|t:|1798264256
+|gametype|doubles
+|player|p1|Opponent|101|1853
+|player|p2|Stockvishy|266|1834
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798264265
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798264272
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Raichu|Zap Cannon|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|42/100
+|-status|p1a: Kangaskhan|par
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|3/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|28/100|[from] item: Sitrus Berry
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Kangaskhan|spe|1
+|faint|p2b: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798264275
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|2
+|
+|t:|1798264282
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Annihilape
+|-immune|p2b: Annihilape
+|move|p2a: Raichu|Zap Cannon|p1b: Sylveon
+|-damage|p1b: Sylveon|50/100g
+|-status|p1b: Sylveon|par
+|
+|upkeep
+|turn|3
+|
+|t:|1798264289
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|cant|p1b: Sylveon|par
+|cant|p1a: Kangaskhan|par
+|move|p2b: Annihilape|Rage Fist|p1b: Sylveon
+|-damage|p1b: Sylveon|25/100 par
+|
+|upkeep
+|turn|4
+|
+|t:|1798264295
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|move|p1b: Sylveon|Yawn|p2b: Annihilape
+|-start|p2b: Annihilape|move: Yawn|[of] p1b: Sylveon
+|move|p1a: Kangaskhan|Hammer Arm|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|42/202
+|-unboost|p1a: Kangaskhan|spe|1
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|4/202
+|-unboost|p1a: Kangaskhan|spe|1
+|-hitcount|p2a: Arcanine|2
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|upkeep
+|turn|5
+|
+|t:|1798264301
+|switch|p1b: Farigiraf|Farigiraf, L50, F|28/100
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|137/137
+|move|p2a: Arcanine|Extreme Speed||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Extreme Speed|[of] p2a: Arcanine
+|move|p1a: Kangaskhan|Hammer Arm|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|-unboost|p1a: Kangaskhan|spe|1
+|faint|p2a: Arcanine
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798264301
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|turn|6
+|
+|t:|1798264306
+|cant|p1a: Kangaskhan|par
+|move|p2b: Raichu|Zap Cannon|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|move|p2a: Annihilape|Drain Punch|p1b: Farigiraf
+|-damage|p1b: Farigiraf|1/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798264308
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|7
+|
+|t:|1798264312
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Torkoal|Eruption|p2b: Raichu|[spread] 
+|-activate|p2a: Annihilape|move: Protect
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Farigiraf|Psychic Noise|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798264314
+|move|p1b: Farigiraf|Helping Hand|p1a: Torkoal
+|-singleturn|p1a: Torkoal|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Torkoal|Eruption|p2a: Annihilape|[spread] p2a,p2b
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Annihilape
+|faint|p2b: Raichu
+|
+|win|Opponent

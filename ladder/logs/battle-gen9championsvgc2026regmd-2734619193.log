@@ -1,0 +1,216 @@
+|t:|1798280700
+|gametype|doubles
+|player|p1|Stockvishy|266|1795
+|player|p2|Opponent|102|1900
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798280720
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798280736
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Rillaboom|Fake Out|p1b: Dragonite
+|-damage|p1b: Dragonite|156/168
+|move|p2a: Whimsicott|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|58/168
+|-unboost|p1b: Dragonite|spa|1
+|cant|p1b: Dragonite|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798280753
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|move|p1b: Dragonite|Heat Wave|p2a: Whimsicott|[spread] p2b
+|-activate|p2a: Whimsicott|move: Protect
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|90/100
+|
+|-heal|p2b: Regidrago|97/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798280771
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1a: Milotic|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Milotic|50/202
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|100/202|[from] item: Sitrus Berry
+|-damage|p2b: Regidrago|87/100|[from] item: Life Orb
+|
+|-heal|p2b: Regidrago|93/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|112/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798280776
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2a: Whimsicott|Encore||[still]
+|-fail|p2a: Whimsicott
+|move|p2b: Regidrago|Draco Meteor|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-heal|p2b: Regidrago|99/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|124/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798280783
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Rillaboom|Fake Out|p2b: Regidrago
+|-damage|p2b: Regidrago|85/100
+|move|p2a: Whimsicott|Moonblast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|131/207
+|cant|p2b: Regidrago|flinch
+|
+|-heal|p2b: Regidrago|92/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|143/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798280789
+|switch|p1b: Milotic|Milotic, L50, M|124/202
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Whimsicott|Moonblast|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2b: Regidrago|82/100|[from] item: Life Orb
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798280791
+|switch|p1b: Dragonite|Dragonite-Mega, L50, M|58/168
+|turn|7
+|
+|t:|1798280796
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Basculegion|11/210
+|-damage|p2b: Regidrago|72/100|[from] item: Life Orb
+|move|p1a: Basculegion|Last Respects|p2b: Regidrago
+|-damage|p2b: Regidrago|16/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798280799
+|switch|p1b: Rillaboom|Rillaboom, L50, M|143/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|59/207
+|move|p2b: Regidrago|Earth Power|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-heal|p2b: Regidrago|22/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|24/210|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|71/207|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798280804
+|switch|p1a: Dragonite|Dragonite-Mega, L50, M|58/168
+|move|p1b: Rillaboom|Fake Out|p2a: Whimsicott
+|-damage|p2a: Whimsicott|77/100
+|cant|p2a: Whimsicott|flinch
+|move|p2b: Regidrago|Dragon Energy|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|-damage|p1b: Rillaboom|13/207
+|faint|p1a: Dragonite
+|-damage|p2b: Regidrago|12/100|[from] item: Life Orb
+|
+|-heal|p2a: Whimsicott|83/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|18/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|25/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798280804
+|switch|p1a: Basculegion|Basculegion, L50, M|24/210
+|turn|10
+|
+|t:|1798280806
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Whimsicott|Encore|p1b: Rillaboom
+|-start|p1b: Rillaboom|Encore
+|move|p1b: Rillaboom|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p1b: Rillaboom
+|move|p2b: Regidrago|Dragon Energy|p1a: Basculegion|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2b: Regidrago|9/100|[from] item: Life Orb
+|
+|-heal|p2a: Whimsicott|89/100|[from] Grassy Terrain
+|-heal|p2b: Regidrago|15/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|37/210|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798280808
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Basculegion|Aqua Jet|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|4/100
+|move|p2b: Regidrago|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|
+|win|Opponent

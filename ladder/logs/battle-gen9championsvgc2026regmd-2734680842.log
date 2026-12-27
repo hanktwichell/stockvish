@@ -1,0 +1,184 @@
+|t:|1798295623
+|gametype|doubles
+|player|p1|Stockvishy|266|1746
+|player|p2|Opponent|102|1803
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798295631
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|167/167
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798295635
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Sneasler|Gunk Shot|p2a: Milotic
+|-damage|p2a: Milotic|32/100
+|-status|p2a: Milotic|psn
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|57/100 psn|[from] item: Sitrus Berry
+|move|p1a: Raichu|Zap Cannon|p2b: Excadrill
+|-immune|p2b: Excadrill
+|move|p2a: Milotic|Icy Wind|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|146/167
+|-damage|p1b: Sneasler|135/155
+|-unboost|p1a: Raichu|spe|1
+|-unboost|p1b: Sneasler|spe|1
+|
+|-damage|p2a: Milotic|45/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798295637
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Sneasler|Rock Tomb|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p1a: Raichu|Focus Blast|p2b: Excadrill
+|-activate|p2b: Excadrill|move: Protect
+|move|p2a: Milotic|Icy Wind|p1a: Raichu|[spread] p1a,p1b
+|-damage|p1a: Raichu|123/167
+|-damage|p1b: Sneasler|113/155
+|-unboost|p1a: Raichu|spe|1
+|-unboost|p1b: Sneasler|spe|1
+|
+|-damage|p2a: Milotic|32/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798295639
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|move|p1b: Sneasler|Rock Tomb|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|89/100
+|-unboost|p2b: Gholdengo|spe|1
+|move|p2a: Milotic|Scald|p1a: Raichu
+|-damage|p1a: Raichu|60/167
+|-status|p1a: Raichu|brn
+|move|p1a: Raichu|Focus Blast|p2b: Gholdengo
+|-immune|p2b: Gholdengo
+|
+|-damage|p2a: Milotic|20/100y psn|[from] psn
+|-damage|p1a: Raichu|50/167 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798295641
+|move|p1b: Sneasler|Close Combat|p2a: Milotic
+|-crit|p2a: Milotic
+|-damage|p2a: Milotic|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Milotic
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|34/100
+|-status|p2b: Gholdengo|par
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-damage|p1a: Raichu|40/167 brn|[from] brn
+|upkeep
+|
+|t:|1798295642
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|5
+|
+|t:|1798295644
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Raichu
+|move|p1b: Sneasler|Gunk Shot|p2a: Staraptor
+|-damage|p2a: Staraptor|72/100
+|move|p2b: Gholdengo|Make It Rain|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Sneasler
+|-damage|p2b: Gholdengo|24/100 par|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798295646
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798295648
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/195
+|-damage|p2b: Gholdengo|15/100 par|[from] item: Life Orb
+|
+|upkeep
+|turn|7
+|
+|t:|1798295650
+|move|p1b: Kingambit|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|12/100
+|
+|upkeep
+|
+|t:|1798295650
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|turn|8
+|
+|t:|1798295652
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Staraptor|11/100|[from] Recoil
+|
+|win|Opponent

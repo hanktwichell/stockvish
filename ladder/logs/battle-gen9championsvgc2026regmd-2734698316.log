@@ -1,0 +1,165 @@
+|t:|1798299004
+|gametype|doubles
+|player|p1|Stockvishy|266|1843
+|player|p2|Opponent|169|1741
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Kingambit, L50, M, shiny|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798299012
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|182/182
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798299015
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Incineroar|Fake Out|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|176/182
+|move|p2b: Floette|Dazzling Gleam|p1a: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|137/182
+|-damage|p1b: Pelipper|73/166
+|move|p1b: Pelipper|Weather Ball|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|cant|p1a: Golisopod|flinch
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798299016
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798299019
+|switch|p1a: Archaludon|Archaludon, L50, M|197/197
+|move|p2a: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|29/197
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2b: Floette|Moonblast|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|41/197|[from] item: Leftovers
+|upkeep
+|
+|t:|1798299021
+|switch|p1b: Golisopod|Golisopod-Mega, L50, F|137/182
+|turn|3
+|
+|t:|1798299023
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Floette|Dazzling Gleam|p1a: Archaludon|[spread] p1a
+|-activate|p1b: Golisopod|move: Protect
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798299024
+|switch|p1a: Garchomp|Garchomp, L50, F|185/185
+|turn|4
+|
+|t:|1798299026
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|64/182
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Floette|Dazzling Gleam|p1b: Golisopod|[spread] p1b
+|-activate|p1a: Garchomp|move: Protect
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|28/182
+|move|p1b: Golisopod|Iron Head|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798299028
+|switch|p2b: Kingambit|Kingambit, L50, M, shiny|100/100
+|turn|5
+|
+|t:|1798299030
+|move|p2a: Sneasler|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Golisopod
+|move|p1a: Garchomp|Dragon Claw|p2a: Sneasler
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Garchomp
+|-damage|p1a: Garchomp|71/185
+|-damage|p2b: Kingambit|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-damage|p2b: Kingambit|78/100|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798299033
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798299036
+|move|p2a: Sneasler|Close Combat|p1a: Garchomp
+|-crit|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-damage|p2a: Sneasler|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|faint|p2a: Sneasler
+|
+|win|Opponent

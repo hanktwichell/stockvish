@@ -1,0 +1,194 @@
+|t:|1798285327
+|gametype|doubles
+|player|p1|Stockvishy|266|1921
+|player|p2|Opponent|102|1857
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798285350
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Primarina|Primarina, L50, F|187/187
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|1
+|
+|t:|1798285366
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|129/187
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Regidrago|Dragon Energy|p1b: Primarina|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-immune|p1b: Primarina
+|move|p1b: Primarina|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|26/100
+|
+|-heal|p1b: Primarina|140/187|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798285378
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|57/100
+|-status|p2b: Regidrago|par
+|move|p1b: Primarina|Moonblast|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Primarina|[spread] p1a
+|-immune|p1b: Primarina
+|-damage|p1a: Raichu|26/137
+|
+|-heal|p1b: Primarina|151/187|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798285396
+|move|p1a: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Primarina|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-heal|p1b: Primarina|162/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798285398
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798285402
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Primarina|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|34/100
+|
+|-heal|p1b: Primarina|173/187|[from] item: Leftovers
+|upkeep
+|
+|t:|1798285404
+|switch|p1a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798285408
+|move|p2b: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Rillaboom|Wood Hammer|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Rillaboom|185/207|[from] Recoil
+|move|p2a: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|134/207
+|
+|-heal|p1a: Rillaboom|146/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798285408
+|switch|p1b: Heatran|Heatran, L50, F|198/198
+|turn|6
+|
+|t:|1798285410
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p1b: Heatran|Heat Wave|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|-heal|p1a: Rillaboom|158/207|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798285413
+|move|p2a: Farigiraf|Protect||[still]
+|-fail|p2a: Farigiraf
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-damage|p2a: Farigiraf|16/100
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|41/100|[from] item: Sitrus Berry
+|-damage|p1a: Rillaboom|97/207|[from] Recoil
+|move|p1b: Heatran|Flash Cannon|p2a: Farigiraf
+|-damage|p2a: Farigiraf|3/100
+|
+|-heal|p1a: Rillaboom|109/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|9/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798285416
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|-heal|p1a: Rillaboom|121/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|15/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798285418
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p1b: Heatran|Earth Power|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|-heal|p1a: Rillaboom|133/207|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|21/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798285421
+|move|p2a: Farigiraf|Protect||[still]
+|-fail|p2a: Farigiraf
+|move|p1a: Rillaboom|High Horsepower|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Stockvishy

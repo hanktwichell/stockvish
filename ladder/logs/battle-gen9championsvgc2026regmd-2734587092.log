@@ -1,0 +1,135 @@
+|t:|1798271409
+|gametype|doubles
+|player|p1|Opponent|101|1847
+|player|p2|Stockvishy|266|1909
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798271417
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Tatsugiri|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798271423
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2a: Salamence|Hyper Voice|p1a: Farigiraf|[spread] p1a,p1b
+|-crit|p1b: Tatsugiri
+|-damage|p1a: Farigiraf|61/100
+|-damage|p1b: Tatsugiri|50/100g
+|move|p1b: Tatsugiri|Draco Meteor|p2b: Rillaboom
+|-damage|p2b: Rillaboom|56/204
+|-unboost|p1b: Tatsugiri|spa|2
+|move|p2b: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|4/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|29/100|[from] item: Sitrus Berry
+|-damage|p2b: Rillaboom|13/204|[from] Recoil
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1a: Farigiraf|35/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|25/204|[from] Grassy Terrain
+|-heal|p1b: Tatsugiri|56/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798271429
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|move|p1a: Farigiraf|Psychic Noise|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Salamence|Hyper Voice|p1b: Sylveon|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Sylveon|71/100
+|faint|p1a: Farigiraf
+|
+|-heal|p1b: Sylveon|77/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798271431
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|3
+|
+|t:|1798271436
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Torkoal|Earth Power|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Arcanine|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Sylveon|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798271436
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798271438
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Torkoal|Earth Power|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|move|p1b: Sylveon|Hyper Voice|p2b: Arcanine|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Sylveon|89/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798271441
+|move|p1a: Torkoal|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|41/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Sylveon
+|-resisted|p1b: Sylveon|1
+|-damage|p1b: Sylveon|54/100
+|-damage|p2a: Kingambit|21/207|[from] item: Life Orb
+|move|p1b: Sylveon|Hyper Voice|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

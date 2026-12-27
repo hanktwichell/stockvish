@@ -1,0 +1,200 @@
+|t:|1798307673
+|gametype|doubles
+|player|p1|Stockvishy|266|1839
+|player|p2|Opponent|102|1795
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798307693
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p1b: Dragapult|Dragapult, L50, M|165/165
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-fail|p1b: Dragapult|unboost|[from] ability: Clear Body|[of] p1b: Dragapult
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798307723
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Dragapult|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|21/100
+|-unboost|p1b: Dragapult|spa|2
+|-damage|p1b: Dragapult|149/165|[from] item: Life Orb
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Rillaboom|Wood Hammer|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|76/100
+|-damage|p1a: Rillaboom|189/204|[from] Recoil
+|
+|-heal|p2b: Gholdengo|82/100|[from] Grassy Terrain
+|-heal|p1b: Dragapult|159/165|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|201/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798307745
+|switch|p1b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|98/204
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Gholdengo|Shadow Ball|p1b: Sneasler
+|-damage|p1b: Sneasler|77/187
+|-damage|p2b: Gholdengo|72/100|[from] item: Life Orb
+|move|p1a: Rillaboom|High Horsepower|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|30/100
+|
+|-heal|p1b: Sneasler|88/187|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|35/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|110/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798307763
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|8/204
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Gholdengo|Shadow Ball|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Gholdengo|26/100|[from] item: Life Orb
+|
+|-heal|p1b: Sneasler|99/187|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|32/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798307766
+|switch|p1a: Dragapult|Dragapult, L50, M|159/165
+|turn|4
+|
+|t:|1798307773
+|move|p1a: Dragapult|Protect|p1a: Dragapult
+|-singleturn|p1a: Dragapult|Protect
+|move|p2a: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Staraptor|3/100|[from] Recoil
+|move|p2b: Gholdengo|Make It Rain|p1a: Dragapult
+|-activate|p1a: Dragapult|move: Protect
+|
+|-heal|p2b: Gholdengo|38/100|[from] Grassy Terrain
+|-heal|p1a: Dragapult|165/165|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798307774
+|switch|p1b: Garchomp|Garchomp, L50, M|183/183
+|turn|5
+|
+|t:|1798307778
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Garchomp|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1a: Dragapult|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1a: Dragapult|149/165|[from] item: Life Orb
+|
+|-heal|p1a: Dragapult|159/165|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798307779
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798307782
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Rillaboom|Fake Out|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p1a: Dragapult|Shadow Ball|p2a: Primarina
+|-damage|p2a: Primarina|62/100
+|-damage|p1a: Dragapult|143/165|[from] item: Life Orb
+|move|p2a: Primarina|Moonblast|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|-heal|p2a: Primarina|68/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|75/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798307784
+|move|p2b: Rillaboom|Grassy Glide|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|144/183
+|move|p1b: Garchomp|Earth Power|p2a: Primarina
+|-damage|p2a: Primarina|43/100
+|move|p2a: Primarina|Hyper Voice|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|105/183
+|
+|-heal|p2a: Primarina|49/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|55/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798307787
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2a: Primarina|Moonblast|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-heal|p2a: Primarina|61/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|68/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798307789
+|move|p2b: Rillaboom|Grassy Glide|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|72/183
+|move|p1b: Garchomp|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|71/100
+|move|p2a: Primarina|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|win|Opponent

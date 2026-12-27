@@ -1,0 +1,115 @@
+|t:|1798247945
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1799
+|player|p2|Opponent|1|1702
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798247952
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|1
+|
+|t:|1798247955
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Arcanine|Head Smash|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|53/168
+|move|p1a: Dragonite|Heat Wave|p2a: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|2
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Arcanine|90/100
+|-damage|p2b: Gholdengo|30/100
+|move|p2b: Gholdengo|Make It Rain|p1a: Dragonite|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Dragonite|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Dragonite
+|-damage|p2b: Gholdengo|20/100y|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798247956
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798247959
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|59/100
+|move|p1b: Sneasler|Close Combat|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798247961
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Basculegion|Aqua Jet|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|34/155
+|-status|p1b: Sneasler|par
+|move|p1b: Sneasler|Dire Claw|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798247961
+|switch|p2b: Gholdengo|Gholdengo, L50|20/100y
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798247963
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|5
+|
+|t:|1798247964
+|move|p1a: Basculegion|Aqua Jet|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1b: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishMetagross

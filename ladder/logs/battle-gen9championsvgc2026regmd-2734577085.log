@@ -1,0 +1,170 @@
+|t:|1798268731
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1784
+|player|p2|Opponent|102|1820
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kommo-o, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798268743
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|turn|1
+|
+|t:|1798268770
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2a: Gengar|Gengar-Mega, L50, F
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2b: Raichu|Fake Out|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|154/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2a: Gengar|Shadow Ball|p1a: Glimmora
+|-damage|p1a: Glimmora|55/160
+|-unboost|p1a: Glimmora|spd|1
+|cant|p1a: Glimmora|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798268798
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Raichu|Focus Blast|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798268798
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|turn|3
+|
+|t:|1798268826
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-status|p2a: Rillaboom|psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Raichu|Fake Out|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|44/100 psn
+|
+|-heal|p2a: Rillaboom|50/100g psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|38/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798268835
+|switch|p2b: Gengar|Gengar-Mega, L50, F|100/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2b: Gengar
+|switch|p2a: Kommo-o|Kommo-o, L50, M|100/100
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|
+|upkeep
+|turn|5
+|
+|t:|1798268841
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Raichu|Focus Blast|p2a: Kommo-o
+|-damage|p2a: Kommo-o|51/100
+|-unboost|p2a: Kommo-o|spd|1
+|move|p2a: Kommo-o|Clangorous Soul|p2a: Kommo-o
+|-boost|p2a: Kommo-o|atk|1
+|-boost|p2a: Kommo-o|def|1
+|-boost|p2a: Kommo-o|spa|1
+|-boost|p2a: Kommo-o|spd|1
+|-boost|p2a: Kommo-o|spe|1
+|-damage|p2a: Kommo-o|19/100
+|
+|-heal|p2a: Kommo-o|25/100|[from] Grassy Terrain
+|-heal|p2a: Kommo-o|31/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798268848
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Kommo-o|Aura Sphere|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Raichu|Focus Blast|p2a: Kommo-o
+|-damage|p2a: Kommo-o|0 fnt
+|faint|p2a: Kommo-o
+|
+|upkeep
+|
+|t:|1798268849
+|switch|p2a: Gengar|Gengar-Mega, L50, F|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|7
+|
+|t:|1798268855
+|move|p2b: Raichu|Fake Out|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|101/137
+|cant|p1a: Raichu|flinch
+|move|p1b: Ninetales|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Gengar|65/100
+|-damage|p2b: Raichu|47/100
+|move|p2a: Gengar|Sludge Bomb|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Raichu|54/100|[from] Grassy Terrain
+|-heal|p2a: Gengar|71/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798268857
+|switch|p2b: Rillaboom|Rillaboom, L50, M|38/100 psn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Ninetales|Blizzard|p2a: Gengar|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Gengar|37/100
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Gengar|Sludge Bomb|p1b: Ninetales
+|-supereffective|p1b: Ninetales|1
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|win|Opponent

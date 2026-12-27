@@ -1,0 +1,135 @@
+|t:|1798309104
+|gametype|doubles
+|player|p1|Opponent|102|1806
+|player|p2|StockvishTyranitar|170|1942
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798309112
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|switch|p2b: Dragonite|Dragonite, L50, F|172/172
+|turn|1
+|
+|t:|1798309119
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Kangaskhan|Fake Out|p2a: Volcarona
+|-damage|p2a: Volcarona|155/192
+|-damage|p1a: Kangaskhan|83/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|move|p2b: Dragonite|Heat Wave|p1a: Kangaskhan|[spread] p1b
+|-miss|p2b: Dragonite|p1a: Kangaskhan
+|-damage|p1b: Sylveon|77/100
+|cant|p2a: Volcarona|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798309125
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Volcarona|Struggle Bug|p1a: Kangaskhan|[spread] p1a,p1b
+|-resisted|p1b: Sylveon|1
+|-damage|p1a: Kangaskhan|70/100
+|-damage|p1b: Sylveon|71/100
+|-unboost|p1a: Kangaskhan|spa|1
+|-unboost|p1b: Sylveon|spa|1
+|move|p1a: Kangaskhan|Double-Edge|p2a: Volcarona
+|-damage|p2a: Volcarona|26/192
+|-damage|p1a: Kangaskhan|53/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|-damage|p1a: Kangaskhan|37/100|[from] item: Rocky Helmet|[of] p2a: Volcarona
+|faint|p2a: Volcarona
+|-hitcount|p2: Volcarona|2
+|-damage|p1a: Kangaskhan|13/100|[from] Recoil
+|move|p1b: Sylveon|Hyper Voice|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|upkeep
+|
+|t:|1798309128
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798309132
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|move|p2a: Kingambit|Iron Head|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|
+|t:|1798309133
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|4
+|
+|t:|1798309136
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Dragonite|Dragon Pulse|p1a: Torkoal
+|-damage|p1a: Torkoal|36/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798309136
+|switch|p1a: Sylveon|Sylveon, L50, F|71/100
+|turn|5
+|
+|t:|1798309139
+|move|p2b: Dragonite|Heat Wave|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Sylveon|37/100
+|-damage|p1b: Farigiraf|56/100
+|move|p1a: Sylveon|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|123/207
+|-damage|p2b: Dragonite|105/172
+|move|p2a: Kingambit|Iron Head|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798309141
+|switch|p2b: Basculegion|Basculegion, L50, M|197/197
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|StockvishTyranitar

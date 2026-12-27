@@ -1,0 +1,192 @@
+|t:|1798266293
+|gametype|doubles
+|player|p1|Stockvishy|266|1801
+|player|p2|Opponent|102|1870
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Kommo-o, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798266313
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Primarina|Grassy Seed
+|-boost|p2a: Primarina|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798266341
+|move|p2b: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|196/207
+|move|p1b: Sneasler|Gunk Shot|p2a: Primarina|[miss]
+|-miss|p1b: Sneasler|p2a: Primarina
+|move|p2a: Primarina|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Kingambit|136/207
+|-damage|p1b: Sneasler|86/155
+|cant|p1a: Kingambit|flinch
+|
+|-heal|p1b: Sneasler|95/155|[from] Grassy Terrain
+|-heal|p1a: Kingambit|148/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798266365
+|switch|p2b: Kommo-o|Kommo-o, L50, M|100/100
+|move|p1b: Sneasler|Gunk Shot|p2b: Kommo-o
+|-damage|p2b: Kommo-o|32/100
+|move|p2a: Primarina|Moonblast|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-heal|p2b: Kommo-o|38/100|[from] Grassy Terrain
+|-heal|p2b: Kommo-o|45/100|[from] item: Leftovers
+|-heal|p1a: Kingambit|160/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798266368
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798266385
+|move|p1b: Basculegion|Last Respects|p2b: Kommo-o
+|-damage|p2b: Kommo-o|0 fnt
+|faint|p2b: Kommo-o
+|move|p2a: Primarina|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|66/207
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|
+|-heal|p1a: Kingambit|78/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798266385
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|4
+|
+|t:|1798266390
+|move|p2b: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|67/207
+|cant|p1a: Kingambit|flinch
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-damage|p2a: Primarina|55/100
+|move|p2a: Primarina|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1b: Basculegion|1
+|-damage|p1a: Kingambit|6/207
+|-damage|p1b: Basculegion|157/195
+|
+|-heal|p1b: Basculegion|169/195|[from] Grassy Terrain
+|-heal|p2a: Primarina|61/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|18/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798266398
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Primarina|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2a: Primarina|68/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|30/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798266403
+|switch|p2b: Gengar|Gengar, L50, M|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Kingambit|Sucker Punch|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|13/100
+|-damage|p1a: Kingambit|10/207|[from] item: Life Orb
+|move|p1b: Salamence|Hyper Voice|p2b: Gengar|[spread] p2a,p2b
+|-damage|p2a: Primarina|0 fnt
+|-damage|p2b: Gengar|59/100
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1798266404
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|7
+|
+|t:|1798266409
+|detailschange|p2b: Gengar|Gengar-Mega, L50, M
+|-mega|p2b: Gengar|Gengar|Gengarite
+|move|p2a: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|38/100
+|-damage|p2b: Gengar|25/100
+|move|p2b: Gengar|Sludge Bomb|p1b: Salamence
+|-damage|p1b: Salamence|63/172
+|
+|-heal|p2b: Gengar|31/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|43/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798266409
+|switch|p1a: Basculegion|Basculegion, L50, M|169/195
+|turn|8
+|
+|t:|1798266411
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Gengar|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p2b: Gengar|37/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|181/195|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798266413
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Basculegion|Liquidation|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|
+|win|Stockvishy

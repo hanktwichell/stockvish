@@ -1,0 +1,145 @@
+|t:|1798266308
+|gametype|doubles
+|player|p1|Stockvishy|266|1819
+|player|p2|Opponent|101|1764
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798266316
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798266319
+|move|p2a: Kangaskhan|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|192/207
+|move|p1b: Sneasler|Close Combat|p2a: Kangaskhan
+|-supereffective|p2a: Kangaskhan|1
+|-damage|p2a: Kangaskhan|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kangaskhan
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|cant|p1a: Kingambit|flinch
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798266319
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|2
+|
+|t:|1798266322
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Torkoal|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|move|p2a: Torkoal|Eruption|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Basculegion|68/195
+|-damage|p1b: Incineroar|136/202
+|move|p2b: Farigiraf|Psychic Noise|p1b: Incineroar
+|-immune|p1b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798266324
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Torkoal|Eruption|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Basculegion|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|63/202
+|move|p1b: Incineroar|Snarl|p2b: Sylveon|[spread] p2a,p2b
+|-resisted|p2b: Sylveon|1
+|-damage|p2a: Torkoal|85/100
+|-damage|p2b: Sylveon|96/100
+|-unboost|p2a: Torkoal|spa|1
+|-unboost|p2b: Sylveon|spa|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798266326
+|move|p1a: Basculegion|Aqua Jet|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|65/100
+|move|p2a: Torkoal|Eruption|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Basculegion|17/195
+|-damage|p1b: Incineroar|33/202
+|move|p2b: Sylveon|Hyper Voice|p1b: Incineroar|[spread] p1a,p1b
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1a: Basculegion
+|faint|p1b: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798266328
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p1a: Kingambit|Kingambit, L50, M|192/207
+|turn|5
+|
+|t:|1798266331
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1a: Kingambit
+|move|p2a: Torkoal|Eruption|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Sneasler|50/155
+|faint|p1a: Kingambit
+|move|p1b: Sneasler|Gunk Shot|p2b: Farigiraf
+|-damage|p2b: Farigiraf|52/100
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798266333
+|move|p1b: Sneasler|Gunk Shot|p2a: Torkoal
+|-damage|p2a: Torkoal|7/100
+|move|p2b: Farigiraf|Thunderbolt|p1b: Sneasler
+|-damage|p1b: Sneasler|2/155
+|move|p2a: Torkoal|Eruption|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Opponent

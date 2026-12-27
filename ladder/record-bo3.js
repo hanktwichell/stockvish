@@ -41,5 +41,13 @@ for (const f of files.filter(f => f.startsWith('game-bestof'))) {
     games: gs.map(g => ({result: g.result, turns: g.turns, ourBrought: brought(g.log || [], g.side), oppBrought: brought(g.log || [], g.side === 'p1' ? 'p2' : 'p1'), openSheets: !!g.ots, replay: g.room === open(g.room) && g.replay || null}))});
 }
 matches.sort((a, b) => b.date.localeCompare(a.date));
+(async () => {
+// the opponent's archetype, matched as build-index.mjs does for the other ladder; without the event lists the matches are still recorded
+try {
+  const {loadEvents, assignArchetypes, matchArchetype} = await import('../teambuilder/src/forecast.mjs');
+  const arch = assignArchetypes(loadEvents(path.join(__dirname, '..', 'teambuilder', 'meta', 'events'))), known = new Map();
+  for (const m of matches) { const k = m.oppTeam.join('|'); if (!known.has(k)) known.set(k, m.oppTeam.length ? matchArchetype(arch, m.oppTeam) : null); m.archetype = known.get(k) ? known.get(k).name : null; }
+} catch (e) { console.error('no archetypes: ' + e.message); }
 fs.writeFileSync(out, JSON.stringify({about: 'Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.', updated: new Date().toISOString(), matches}, null, 1) + '\n');
 console.log(`recorded ${matches.length} best-of-three matches`);
+})();

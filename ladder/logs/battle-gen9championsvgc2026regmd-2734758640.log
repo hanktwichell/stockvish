@@ -1,0 +1,151 @@
+|t:|1798309448
+|gametype|doubles
+|player|p1|Opponent|265|1837
+|player|p2|Stockvishy|266|1684
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798309456
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Delphox|Delphox, L50, F|160/160
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798309464
+|detailschange|p2a: Delphox|Delphox-Mega, L50, F
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2a: Delphox|Nasty Plot|p2a: Delphox
+|-boost|p2a: Delphox|spa|2
+|move|p1b: Staraptor|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|49/155
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798309471
+|move|p2a: Delphox|Psyshock|p1a: Regidrago
+|-damage|p1a: Regidrago|2/100
+|move|p2b: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Regidrago
+|move|p1b: Staraptor|Brave Bird|p2a: Delphox
+|-damage|p2a: Delphox|42/160
+|-damage|p1b: Staraptor|79/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798309472
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|turn|3
+|
+|t:|1798309477
+|switch|p2b: Farigiraf|Farigiraf, L50, F|226/226
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Staraptor|Close Combat|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Delphox
+|
+|upkeep
+|
+|t:|1798309479
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798309484
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Whimsicott|Charm|p1b: Staraptor
+|-boost|p1b: Staraptor|atk|2
+|move|p1b: Staraptor|Close Combat|p2b: Farigiraf
+|-damage|p2b: Farigiraf|43/226
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|99/226|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|5
+|
+|t:|1798309489
+|move|p2a: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|56/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Farigiraf|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|28/100
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Kingambit
+|move|p1a: Whimsicott|Moonblast|p2b: Farigiraf
+|-damage|p2b: Farigiraf|26/226
+|-unboost|p2b: Farigiraf|spa|1
+|
+|upkeep
+|
+|t:|1798309489
+|switch|p2a: Sneasler|Sneasler, L50, M|49/155
+|turn|6
+|
+|t:|1798309491
+|move|p2b: Farigiraf|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|14/100
+|-boost|p1b: Staraptor|spd|1
+|move|p2a: Sneasler|Poison Jab|p1b: Staraptor
+|-damage|p1b: Staraptor|1/100
+|-status|p1b: Staraptor|psn
+|move|p1b: Staraptor|Close Combat|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2b: Farigiraf
+|move|p1a: Whimsicott|Moonblast|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

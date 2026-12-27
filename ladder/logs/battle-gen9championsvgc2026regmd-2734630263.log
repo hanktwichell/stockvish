@@ -1,0 +1,155 @@
+|t:|1798283719
+|gametype|doubles
+|player|p1|Opponent|102|1758
+|player|p2|Stockvishy|266|1819
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798283727
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798283730
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Dragon Pulse|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|71/100
+|move|p2a: Indeedee|Psychic|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|86/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798283734
+|move|p2a: Indeedee|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Indeedee
+|move|p2b: Dragonite|Heat Wave|p1a: Archaludon|[spread] p1a,p1b
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Archaludon|53/100
+|-damage|p1b: Kingambit|0 fnt
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|faint|p1b: Kingambit
+|move|p1a: Archaludon|Snarl|p2a: Indeedee|[spread] p2a,p2b
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|135/177
+|-damage|p2b: Dragonite|159/168
+|-unboost|p2a: Indeedee|spa|1
+|-unboost|p2b: Dragonite|spa|1
+|
+|upkeep
+|
+|t:|1798283734
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|3
+|
+|t:|1798283737
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Archaludon|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|25/155
+|-unboost|p1a: Archaludon|spa|2
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|upkeep
+|turn|4
+|
+|t:|1798283740
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p2a: Indeedee|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|70/100
+|move|p1a: Archaludon|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1a: Archaludon|spa|2
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798283743
+|switch|p2b: Dragonite|Dragonite-Mega, L50, F|159/168
+|turn|5
+|
+|t:|1798283746
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Indeedee|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Dragonite|Dragon Pulse|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798283747
+|switch|p1a: Archaludon|Archaludon, L50, M|53/100
+|turn|6
+|
+|t:|1798283750
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Archaludon|Draco Meteor|p2a: Indeedee
+|-damage|p2a: Indeedee|42/177
+|-unboost|p1a: Archaludon|spa|2
+|move|p2b: Dragonite|Dragon Pulse|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|upkeep
+|turn|7
+|
+|t:|1798283753
+|move|p2a: Indeedee|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Archaludon|Draco Meteor|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|61/168
+|-unboost|p1a: Archaludon|spa|2
+|move|p2b: Dragonite|Dragon Pulse|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|win|Stockvishy
