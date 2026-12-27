@@ -1723,3 +1723,15 @@ The switches' run shared the machine with trials during pairs 0 to 2,900 and 3,2
 ## The owner's word on the six other helpers, 10:47 UTC
 "keep cooking, start the other six when the test passes" (to the builder directly). So the six start as soon as the two-helper test passes by the rule written at 08:45 (share kept at least 75% with its lower end above 50%, quick games not clearly below 50), without waiting for a further yes. The one repair (fading momentum, same marks) counts as the test too. If neither passes, no more helpers.
 What stays: never more than eight running, unusable machines swapped one after another, at most 14 opened. The six begin with their games of lot 1, which don't depend on how the training averages; helpers 1 and 2 first do the fading run and then join. The manager checks the raw files meanwhile, and can stop the run before the first training if the reading was wrong.
+
+
+## Two-helper test: BETWEEN, not passed (share kept 61% [46, 75]), both machines done 12:05, read 12:06 UTC
+One look. Raw files, networks, training logs and both checksum lists in `results/phase1/swarm/`; command `test.sh ROLE W MYBRANCH OTHERBRANCH`.
+- **Same games:** all 35 shards of 10,000 identical on both machines.
+- **Loss on 46,018 games no network learned from:** parent 0.38117, trained in one place 0.37832 (gain 0.00285 [0.00226, 0.00347]), in eight parts 0.37942 (gain 0.00175 [0.00114, 0.00236]). **Share kept 61% [46, 75].** Asked: at least 75% with the lower end above 50%. Below 50% would have been "doesn't work".
+- **16,000 quick games, apart against together: 49.70 ± 0.64%** (both seeds 49.7). Not clearly below 50: that condition is met. In play the difference is at most a point.
+- **Expected:** 85 to 100%, eight in ten that it works. After the reader's finding 60 to 95%. Happened: the bottom of that.
+- **By the rule: the one repair**, fading momentum, same games, same marks. Both helpers were told at 12:07; about 45 minutes. **The six other helpers don't start yet.** If the repair misses the marks too, training apart is dropped in this form and no more helpers start for it.
+- **Did the loss rise at first?** (manager's question) Not visible: the logs only hold the training loss of the last part, 0.3641 / 0.3629 / 0.3606 / 0.3593 / 0.3584 / 0.3576 over the six exchanges, falling throughout, without the parent's value on those games beside it.
+- **Measured for a bigger run:** self-play 51 games a second a machine (350,000 in 1 h 55), 27 kB a game (9.5 GB), a training step 0.155 s with four processes on one batch at a time in parts and 0.153 s in one place (planned: 0.25), an exchange 4 s. No restart. Usage: read below when known.
+Belief now: the repair passes 45%.
