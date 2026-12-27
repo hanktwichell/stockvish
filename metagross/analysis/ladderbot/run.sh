@@ -15,4 +15,6 @@ want memall && MS=2000 PV=1000 MG_SPEC=mem=MEM:bk:own: MG_SET=$B:steps=400:past=
 # the same at full time (2 s, 8 s preview), new pairs; about 70 minutes for 150 pairs, run again with a larger FULL to go on
 want memsets_full && SEED=bot2 MS=2000 PV=8000 MG_SPEC=mem=MEM: MG_SET=$B:recall=1 MG2_SET=$B bash match/mg.sh $W mg mg2 ${FULL:-300} $OUT/memsets_full 2 > $OUT/memsets_full.txt 2>&1
 want memall_full && SEED=bot2 MS=2000 PV=8000 MG_SPEC=mem=MEM:bk:own: MG_SET=$B:past=1:own=1:recall=1 MG2_SET=$B bash match/mg.sh $W mg mg2 ${FULL:-300} $OUT/memall_full 2 > $OUT/memall_full.txt 2>&1
+# no harm against strangers: the whole of memall on the ordinary teams, emptied every pair (the second game of a pair is another six, so nothing is ever remembered), 400 steps
+want strangers && FIRST= LOGS= TEAMS=$M/teams/dev.txt SEED=str1 BLOCK=1 MS=2000 PV=1000 MG_SPEC=mem=MEM:bk:own: MG_SET=$B:steps=400:past=1:own=1:recall=1 MG2_SET=$B:steps=400 bash match/mg.sh $W mg mg2 600 $OUT/strangers 4 > $OUT/strangers.txt 2>&1
 true
