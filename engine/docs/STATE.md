@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-27 09:22 UTC
+Updated: 2026-12-27 09:48 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -22,7 +22,7 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 1. **New Team S's book: pages for its other regulars** (this machine, since 08:48 UTC Dec 27). First f04, f14, f16, `PREVIEWS=tools/swarm/now/previews-team-s.json SEEDS="6301 6302 6303" G=600 tools/swarm/book.sh DIR data/teams_dragonite_compare.txt 'Team S + Basculegion + Regidrago; Dragonite members' f04 f14 f16`;
-   then f13, f15, f17 to f24 with `SEEDS="6201 6202 6203"`. About 10 minutes a page and 20 a check seed on 4 cores; it resumes with the same command. Not pushed until read. The three pages of the first job are made; its check seeds run.
+   then f13, f15, f17 to f24 with `SEEDS="6201 6202 6203"`. About 10 minutes a page and 20 a check seed on 4 cores; it resumes with the same command. Not pushed until read. **First job done:** +12.0 ±2.7 points over v1.9's preview on new dice (f04 +27.7 ±5.3, f14 +5.3 ±3.4, f16 +4.2 ±5.8; 1,800 games); its pages are in the book. The second job runs.
    - Rule: the pages go into `data/candidates/book_team_s.jsonl` (f04's replaces the present one) unless their check is worse than v1.9's preview beyond the error.
    - Straight after it: one fixed opening for the new Team S (Kingambit + Ceruledge in front, Basculegion + Staraptor behind) against v1.12's preview on the 36 lists of `teambuilder/meta/tour-field-4`, `previewduel`, 64 games a plan, seed 71.
      The Teams session found it 5 to 7 points better than v1.9's own choice on 16 common teams. If it holds, the opening becomes a candidate the preview always looks at (v1.13), not a rule.
