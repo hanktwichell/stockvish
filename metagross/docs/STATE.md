@@ -1,12 +1,12 @@
 # Metagross: state
 
-Updated: 2026-12-27 08:00 UTC
+Updated: 2026-12-27 08:56 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
 Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from scratch; it shares only the simulator and the match tools.
-v0.2 is on the ladder; it has not passed its final test (`FINAL_TEST.md`), so there is no v1.0. A v0.3 candidate (opponent memory, closed
-sheets only) waits for the owner's yes to the integrator. Now running: whether opponent memory helps against Salamence v1.1, then v1.2 and v1.3.
+v0.3 (opponent memory, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
+is no v1.0. Now running: whether opponent memory helps against Salamence v1.1, then v1.2 and v1.3.
 Next after that: a stronger network.
 
 ## Versions
@@ -15,15 +15,15 @@ Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd590
 | Version | State | Commit | Settings, network | Evidence |
 |---|---|---|---|---|
 | v0.1 | replaced | `5950260a2` | n76 (that commit's `nets/metagross.bin`, sha256 `18508c494433755a99973e457ae4f0a5ce013b2ee6aebaf871a540ab0df0ea2c`) | first ladder test; `LOG.md` Dec 25 and Dec 26 |
-| v0.2 | in play on the ladder; best of three too | `7c52c5f27` | n122, likeliest move (floor=1), 2 s a move, no memory | first round 147-103 with Team S; `LOG.md`. Has the Commander fault (below) |
-| v0.3 candidate | proposed, not on the ladder | `54f7c92e6` | n122; closed sheets only: `MG_SET=belief=1:blind=0.3:past=1:own=1:recall=1`, harness `mem=FILE:bk:own:`, its own memory file, starting empty; best of three stays on v0.2 | memory results below; [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8112121566) |
+| v0.2 | in play in best of three; replaced by v0.3 on the normal ladder | `7c52c5f27` | n122, likeliest move (floor=1), 2 s a move, no memory | first round 147-103 with Team S; `LOG.md`. Has the Commander fault (below) |
+| v0.3 | in play on the normal ladder since 07:40 UTC Dec 27 | `54f7c92e6` | n122; closed sheets only: `MG_SET=belief=1:blind=0.3:past=1:own=1:recall=1`, harness `mem=FILE:bk:own:`, its own memory file, starting empty; best of three stays on v0.2 | memory results below; [PR 3 comment](https://github.com/hanktwichell/stockvish/pull/3#issuecomment-8112121566) |
 | v1.0 | does not exist | - | passing `FINAL_TEST.md`, never run | - |
 
 v0.x are ladder builds. "A candidate, not a version" in `../README.md` means the final test has not been passed.
 
-v0.3: the owner said yes to posting it. The integrator rehearsed it on Dec 27 at 05:15 UTC (19 tests pass, 12-2 in 14 practice games, memory
-file written and read properly; as the session reports it, not recorded in this folder) and is asking the owner. It waits for the owner's yes to
-the integrator directly.
+v0.3: approved by the owner, rehearsed by the integrator, on StockvishMetagross with Team S for 250 games, to compare with v0.2's 147-103. It runs in
+Dragonite v1.9's ladder program: the older one saves swapped items as the opponent's own, and `recall=1` treats remembered items as certain
+(integrator, [PR 3](https://github.com/hanktwichell/stockvish/pull/3), 08:08 UTC Dec 27). They post the result at 250 games.
 
 ## Running now
 **Does opponent memory help against Salamence on closed sheets?** v1.1, then v1.2, then v1.3.
@@ -32,7 +32,7 @@ reads the last as Salamence's v1.1, v1.2, v1.3 and told the owner so. If Metagro
 Salamence v1.1 keeps no memory of us; v1.2 and v1.3 do, so they are nearer the ladder.
 
 - Command, from `metagross/`: `bash results/memory/run_sal.sh s11 112`; run again until both arms hold 300 pairs, then `s12`, then `s13`.
-  The current stretch was started with the same script under its older name (`run_s11.sh 114`), same output folder.
+  The last stretch for v1.1 started 08:41 UTC with 940 games done.
 - Build s12 and s13 first, **between stretches, not during one**, from the repository root:
   `bash versus/setup.sh /home/user/w s12=975289046a0cd40dec4df01e518f55f2ff977da2 s13=c281c101944afd7d0ad973a315e079b50c87b5c4`.
   They were not built at the time of writing. Their settings are in `../match/mg.sh`, taken from `salamence/docs/HANDOFF.md` on `main`.
@@ -53,7 +53,7 @@ Salamence v1.1 keeps no memory of us; v1.2 and v1.3 do, so they are nearer the l
 3. A stronger network, aimed at Salamence with open sheets. Search time and search settings gave nothing: these engines are limited by their networks.
 4. Smaller: re-measure `blind=0.3` at full time (the integrator's suggestion); memory on open sheets; the four memory parts apart.
 
-Waiting on others: v0.3 (the owner's yes to the integrator); the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).
+Waiting on others: v0.3's first 250 ladder games (the integrator posts them); the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).
 The integrator is reached through pull request 3.
 
 ## Where the evidence stands
