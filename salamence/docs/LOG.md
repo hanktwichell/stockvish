@@ -613,3 +613,5 @@ Against Tyranitar v1.10 it was 60.0% and 54.9%: Tyranitar has closed about six o
 **Dragonite v1.13's candidate plays Salamence v1.4's moves** (reported by Dragonite's session, 15:31 UTC): Dragonite v1.12's preview with v1.4's moves beat v1.12 59.0% +- 4.8 and was level with Salamence v1.4 (49.3% +- 4.9; 400 games each, 1 s a move). Matches between the two will then measure mostly the preview.
 
 **Preview trial, second half, `c128` trained: failed** (16:29 UTC). v1.5 with it at the preview against v1.5: 46.9% +- 1.4 (3,600 games, own previews, seed 9501); the mark was a lower end above 48.5%. Trained on who won ladder games, it explains those slightly better and plays clearly worse against an engine. `look64` plays next, same test and mark.
+
+**Preview trial, `c64` trained (`look64`): failed** (17:21 UTC). 46.9% +- 1.5 against v1.5 (3,600 games, same test and mark). Learning the preview from who won ladder games makes it worse against an engine, from either network. All three v1.6 trials have failed; what is left of v1.6 is the repair of the lock check, which is no gain in strength and gets no number by itself.
