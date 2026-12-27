@@ -8,10 +8,10 @@ cp $S/bo3/stockvish{dragonite,tyranitar,salamence,metagross}.json $D/bo3/
 cp $S/ditto/current.json $D/ditto-current.json
 cp $S/teamfiles/*.txt $D/teamfiles/
 cp $S/{grid-next,shared-links,arms}.js $S/{fix-mem-loop,shared-mem-loop,crashwatch,snapshot-setup}.sh $D/ 2>/dev/null
-cp $S/{t111,t112,mg03,sal14,sal15}-{setup.js,switch.sh} $S/d11{2,3}-setup.js $S/ditto12-switch.sh $S/sal12-bo3.sh $S/d19s-bo3-{setup.js,switch.sh} $D/switch/ 2>/dev/null
+cp $S/{t111,t112,mg03,sal14,sal15}-{setup.js,switch.sh} $S/d11{2,3}-setup.js $S/ditto12-switch.sh $S/sal12-bo3.sh $S/d19s-bo3-{setup.js,switch.sh} $S/d113-bo3-{setup.js,switch.sh} $D/switch/ 2>/dev/null
 for e in salamence-v1.2 salamence-v1.3 salamence-v1.4 salamence-v1.5 metagross-v0.2 metagross-v0.3; do cp $S/$e/engine.sh $D/engines/$e.sh; done
 cp $S/metagross-v0.2/engine-ots.sh $D/engines/metagross-v0.2-ots.sh
-cp $S/salamence-v1.4/mover.sh $D/engines/salamence-v1.4-mover.sh; cp $S/v11{2,3}.json $D/
+cp $S/salamence-v1.4/mover.sh $D/engines/salamence-v1.4-mover.sh; cp $S/v11{2,3}.json $S/v113-bo3.json $D/
 for v in v1.5 v1.7 v1.8 ditto/ditto-v1.1 ditto/ditto-singles-0.1 ditto/ditto-singles-1.1; do
   git -C $S/$v diff -- engine/harness > $D/patches/$(basename $v).patch.tmp && mv $D/patches/$(basename $v).patch.tmp $D/patches/$(basename $v).patch; done
 exit 0

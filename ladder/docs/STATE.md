@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 21:35 UTC
+Updated: 2026-12-27 22:10 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -44,6 +44,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Site refresher**: another session that updates the site's figures and pushes to `main` too. That is why `sync-main.sh` runs every minute here.
 
 - **Salamence v1.5, held back** (owner's yes, Dec 27, 20:13 UTC, to replace v1.4 with it; built from `79534031b`, merged as `139f3bc0b`): this machine's processor has no AMX, so its wide preview network (`pvnet=own`) leaves no time for the preview's searches: 0 to 17, against v1.4's 45 to 55 on the same positions and 48 to 56 without the wide network. Its session has to choose and test a remedy without AMX; a changed setting needs the owner's yes. Then run `sal15-switch.sh` (`setup/switch/`): Team S Snow, 250 games, shuffled with v1.3, in v1.4's place. Never give it a team with a Zoroark.
+
+- **Dragonite v1.13 takes over best of three** from v1.9 with the same team after v1.9's first 150 matches with it (owner's yes, Dec 27, 22:00 UTC; at the pace so far that takes about nine hours). `d113-bo3-switch.sh` waits for that and switches by itself (log `$S/d113-bo3-switch.log`; restart it after a container restart; call it off with `touch $S/STOP-d113-bo3`). Settings: `setup/v113-bo3.json`. Practice on a local server: 12 open-sheet games, no faults. After the switch: check that Salamence chooses the moves (info lines start with "worlds"), and send v1.9's record to the Dragonite session.
 
 ## Next steps
 1. Repeat the combined-bot test on newer games (see above).
