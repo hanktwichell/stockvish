@@ -31,6 +31,9 @@ current.
 - **Read across folders freely.** Depend on another project through its documented interface (below), not through its
   internals.
 
+**Handing over:** every project keeps `docs/STATE.md` and `docs/DECISIONS.md` in its folder, so that a new session or account can
+continue at any time. [`HANDOFF.md`](HANDOFF.md) has the list, the rules and how to take over.
+
 ## Version numbers
 
 The owner's rule from Dec 23, 2026. Every engine has its own model name (Dragonite, Tyranitar, Salamence, Ditto, Metagross) and its own numbers.

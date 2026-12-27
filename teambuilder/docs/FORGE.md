@@ -552,6 +552,22 @@ No single change is proven worse, but none is better, and all of them together a
 
 The Dragonite session's test puts them ahead of it. The next section explains why.
 
+**The pick with Sneasler instead of Annihilape, on fresh lists (Dec 27).** The six with Sneasler won 156 of 218 real matches (53 of 84 without its main player), so we tested two versions on two fields, 500 games a team each, Dragonite v1.9, opponents choosing like people. `people` is the set as people play it; `herb` has White Herb.
+
+| Team | 36 lists of Dec 22-26 (`tour-field-4`, seed 9125) | 48 lists (`tour-field-3`, seed 9123) | Mean |
+|---|---|---|---|
+| Pick, Sneasler with White Herb | 76.4 | 72.3 | 74.4 ± 1.4 |
+| New Team S (Basculegion, Regidrago) | 74.1 | | |
+| Pick, Sneasler as people play it | 70.9 | 77.1 | 74.0 ± 1.4 |
+| **Pick as it is** | 72.1 | 75.7 | 73.9 ± 1.4 |
+| The Martyrs + Staraptor + Regidrago | 69.2 | | |
+
+No version beats the pick: each Sneasler version is ahead on one field and behind on the other, and the means are level. The pick stays. New Team S is level with the pick on tournament lists nobody tuned on (+2.0 ± 2.8); the model of real matches between people still prefers the pick (61.8 to 52.0). `results/engine/fresh-field.md`, `fresh-field-3.md`.
+
+**The simulator sees the Martyrs' bad matchup (Dec 27).** On the ladder they are 12-20 against one bot's Basculegion / Delphox / Kingambit / Salamence / Sneasler / Sylveon and 9-2 against everyone else. 300 simulated games each against that list (`meta/ladder-field-2/f14*`), with the fours the bot really brings against them, Dragonite v1.9 at full strength, seed 61: the Martyrs win 25.0 ± 4.9%, the new Team S 72.0 ± 5.1%. So a search can repair this matchup. Next: forge from the Martyrs with that list weighted up, after the guide games.
+
+**New Team S does better with Kingambit + Ceruledge in front than with Regidrago (Dec 27, for its guide).** Four candidate openings against the 16 common tournament teams of `guides/meta`, 16 fresh games each (256 an opening), `search:50` on both sides, weighted by how common the opponent is: Kingambit + Ceruledge with Basculegion + Staraptor 79.0%, Regidrago + Staraptor with Basculegion + Kingambit 68.3%, Regidrago + Kingambit with Basculegion + Staraptor 67.3%, Kingambit + Staraptor with Basculegion + Regidrago 63.8%, the engine's own choice 72.2% (all ± 3.0). Its weak spot is rain (5 of 16). The engine picks that opening rarely, on the ladder too, so its preview choice may be costing this team games. That is one for the Dragonite session.
+
 ## Who chooses the four matters more than the engine's version (Dec 26)
 
 The Dragonite session's team test (`engine/tools/swarm/confirm.sh`) had our side draw its four from the human preview model (`pv=h`). Our bots on the ladder search for the best four instead, and so do the tests on this page. Both sessions found this on their own. Here are both ways on the current engine (v1.9's search and networks, `search:50`), against the 44 lists of `tour-field-2`, whose four are always drawn from the human model. 506 games per cell, same seed (`v19-check.md`, `v19-preview.md`):
@@ -656,3 +672,20 @@ The ladder version's 77.5 was the best of several, so the first row probably fla
 The new Team S's ladder rating does not rest on that bot alone: against it 55-44 (its average rating 2217), against everyone else 36-6. A plain performance rating is about the same either way (2258 ± 36 and 2264 ± 78, without the correction for the ladder's rise).
 
 **Corrected ladder lists: `meta/ladder-field-2`.** 60 teams met since Dec 26 02:00 UTC (98.8% of 2,074 games), from the Dragonite session (`engine/tools/swarm/now`, commit fd0e23edc). Items that showed are certain; the others are the likeliest from damage, speed and turn order in up to 60 of our games. On these lists the new Team S beats the strong bot's four teams 62.4% of the time in their simulator, against 55.6 ± 9.8% on the ladder, so most of the error is gone. `forge.mjs` now uses these lists by default. Older results on `ladder-field` are not comparable with new ones.
+
+**The leading teams on the corrected ladder lists (Dec 26, the Dragonite session's run).** 2,000 games a team over ten seeds against the 60 lists of `ladder-field-2`, Dragonite choosing our four, the opponents bringing the fours they really brought. Its table is at the end of `engine/docs/ENGINE.md` on its branch. The other side is played by our own engine, so read the order, not the percentages.
+
+| Team | Won | Behind the Martyrs |
+|---|---|---|
+| The Martyrs + Staraptor + Regidrago | 76.0% | |
+| New Team S (Basculegion, Regidrago) | 72.6% | 3.5 ± 2.6 |
+| Ladder list 5438 | 70.2% | 5.8 ± 1.7 |
+| Ladder list 7264 | 69.8% | 6.2 ± 3.2 |
+| Team S, Dragonite's spreads | 68.8% | 7.2 ± 3.1 |
+| Team A with Fake Out | 67.0% | 9.1 ± 4.2 |
+| Floette Goodstuff, retuned sets | 66.2% | 9.9 ± 3.2 |
+| Team A with Fake Out, retuned | 64.1% | 11.9 ± 2.6 |
+
+So the two newest teams stay on top with the hidden items corrected, and the Martyrs' lead over the new Team S is not settled. On tournament teams the two were level (76.7 and 77.5, both ± 2, `tour-field-3`). The tournament pick was not in this run.
+
+**The new Team S finished its ladder round (Dec 27): 159-91 on Dragonite v1.9, rating 2118 ± 27, the highest of any round.** The next best is Team S with Tyranitar's spreads, 2002 ± 30 on Tyranitar v1.9. Engine, team and shared memory all changed since the older rounds, so the gap is not the team's alone. The second half was weaker than the first (91-50, then 68-41, partly against lower-rated opponents). Plain performance rating, without the correction for the ladder's rise: 2258 ± 36 against the bot that played 99 of the games, 2108 ± 31 against everyone else (104-47). So the earlier statement that the rating is the same with and without that bot no longer holds: it is lower without it, and still the best we have. The Martyrs' round began just before 05:00 UTC on Dec 27 with the same engine, settings and memory.

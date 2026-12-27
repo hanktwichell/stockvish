@@ -2,6 +2,8 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
+- [Tyranitar v1.11 against Dragonite v1.9 and Salamence v1.4](#tyranitar-v111-against-dragonite-v19-and-salamence-v14), with open sheets (`tyranitar13`, `tyranitar14`) and closed ones
+  (`tyranitar15`, `tyranitar16`), each in `results/` and with a page of the same name
 - [Metagross v0.2 against Dragonite v1.9, Salamence v1.4 and Tyranitar v1.10](#metagross-v02-against-dragonite-v19-salamence-v14-and-tyranitar-v110), with open sheets (`metagross1`, `metagross2`,
   `metagross3`) and closed ones (`metagross4`, `metagross5`, `metagross6`), each in `results/` and with a page of the same name
 - [Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10](#salamence-v14-against-dragonite-v19-and-tyranitar-v110), with open sheets (`salamence19`, `salamence20`) and closed ones
@@ -47,10 +49,20 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Tyranitar v1.11 against Dragonite v1.9 and Salamence v1.4
+
+Running since December 27, 2026: Tyranitar v1.11 (`61d36946`) against the newest versions of the other two, played exactly like the rounds below:
+2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each. Dragonite v1.9 against Salamence v1.4 is two rounds below.
+
+Tyranitar v1.11 always plays the action it thinks likeliest to be best, doesn't count on its predictions of the opponent during turns (on the ladder it still does), judges positions with a larger network and
+finishes a turn correctly after a switch in the middle of it. It beat v1.10 888-712 in its own test. It plays through the harness of its own commit, as its session asked; v1.10 played through v1.9's, so a
+difference from v1.10's results may come partly from the newer harness.
+
 ## Metagross v0.2 against Dragonite v1.9, Salamence v1.4 and Tyranitar v1.10
 
 Running since December 26, 2026: Metagross v0.2 (`7c52c5f2`) against the newest version of each other engine, played exactly like the rounds below:
-2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each.
+2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each. Tyranitar v1.11 (`61d36946`) came out while they played, so Metagross also plays it since December 27
+(`metagross7` with open sheets, `metagross8` with closed ones).
 
 Metagross is a fourth engine written from scratch. It is a candidate: it never took its final test, and its development stopped on December 26. It keeps no memory of its opponents, while the
 other three remember it, for a set with open sheets and for the whole match with closed ones. It always plays the move it thinks likeliest to be best. With closed sheets it guesses hidden sets from a book of real

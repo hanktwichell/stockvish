@@ -640,10 +640,11 @@ pub fn heuristic_preview(b: &Battle, side: usize, rng: &mut Xoshiro) -> TeamChoi
     TeamChoice(pick)
 }
 
-/// The plans Dragonite would pick between at preview for side 0 of `b`, and their shares: its race (`rc=6`) for `ms` on one thread against what
+/// The plans Dragonite would pick between at preview for side 0 of `b`, and their shares: its race (`rc=6`, or `PREVIEW_RACE`'s) for `ms` on one thread against what
 /// `hist` and the human model expect of the other side. For the tools that play many games between the same teams (`own=MS`).
 pub fn own_plans(b: &Battle, ms: u64, seed: u64, hist: Option<&PreviewHistory>, human2: Option<&'static super::human::HumanModel>) -> Vec<(TeamChoice, f32)> {
-    let race = PREVIEW_RACE.with(|c| c.replace(parse_race("6")));
+    let race = PREVIEW_RACE.with(|c| c.get());
+    PREVIEW_RACE.with(|c| c.set(race.or(parse_race("6"))));
     let two = RACE_HUMAN2.with(|c| c.replace(human2));
     let old = OPP_PREVIEW_HISTORY.with(|x| x.replace(hist.cloned()));
     let r = preview_search(b, 0, ms, 1, seed, 3, 0.9);

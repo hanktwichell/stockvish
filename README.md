@@ -31,6 +31,7 @@ before you run anything.
 | [`desktop/`](desktop) | **Stockvish for desktop** | The app for macOS, Windows and Linux, with the engine running natively and your teams, notes and replays as files. | Rust and JavaScript |
 
 How they fit together, who owns what and how changes reach `main`: [`docs/WORKING_TOGETHER.md`](docs/WORKING_TOGETHER.md).
+Where each project stands and how to continue one: [`docs/HANDOFF.md`](docs/HANDOFF.md).
 
 ## Quick start
 

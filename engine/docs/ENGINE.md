@@ -1929,3 +1929,46 @@ See the log at the end of this file.
   | the two new runs | 220 (100) | **+1.68 ±1.04** | **+1.31 ±0.79** |
 
   Both teams gain alike (+1.8, +1.6). Weight 0.8 changed far more plans (86 of 120) for no more (+0.81 ±1.81). In for 1.10. The same network in the move race gave nothing (Dec 26): a preview's six turns played on leave much more unsaid than a move's four.
+- Dec 27, Salamence's policy in the move search (`pm=REPLY,PLAY`): **no gain, dropped for moves**. 2,128 ladder turns, 1 s a move, points of win chance a move against v1.10's search. Judged by games
+  people's model and Salamence's policy play half and half: 0.3 of it in the expected reply +0.09 ±0.41, half of it in the games played on -0.16 ±0.36, both -0.36 ±0.46; judged by people's model alone
+  +0.11, -0.49 ±0.38 and -0.61 ±0.46. It predicts opponents better (log loss 2.23 to 2.09), but not in a way that changes a move for the better. Stopped halfway of 4,200 turns by looking at these numbers; the first
+  setting could still be worth up to 0.5, the others less. The option stays, off.
+- Dec 27, **a preview network trained on our own ladder games** (`tools/look/`, `data/candidates/look_v111.bin`). 16,265 games of all our bots against 84 known sixes, our four and leads, their leads, their
+  back drawn from what they usually bring; Salamence's network trained on for 400 steps (four runs averaged). Tested on the last four days, each by networks that had seen only the days before, on
+  9,778 games. Between games of the same two teams, a unit of log odds of the network is worth 5.7 ±1.4 points of real win chance beside the race's 5.5 ±2.4, and the two explain 1.70% of who won
+  (race alone 0.96%, with Salamence's network 1.19%). Better on Dec 25 and 26, about level on Dec 24 (1.69 to 1.80%) and Dec 27 (296 games).
+  - **Salamence's `ladder.bin` was a false friend.** On positions rebuilt from the logs it said who won far better than `salamence.bin` (turn 1 log loss 0.624 against 0.646, 6,578 games). Those
+    positions hold what the game went on to show. With what is known at preview, on games after it was trained: 0.6657 against 0.6649, no better. Any network judged on such positions, ours too, should be judged again this way.
+  - Games between people (19,315 of Reg M-D, 9,602 older ones, open sheets) beside ours made it slightly worse. Holding it close to the start costs a little (1.52 to 1.59% against 1.68 to 1.73%), and so does twice the training (1.54%).
+- Dec 27, **a preview book for The Martyrs + Staraptor + Regidrago against the 24 corrected opponent lists** (`data/candidates/book_martyrs.jsonl`, 90% of the games our bots play; made by `previewbook` on our two cloud
+  helpers, 12 lists each). In 600 new games times three seeds a half, against the preview without the network's look: 75.3 to 79.8% (+4.5 ±2.5) on the odd lists, 81.3 to 83.7% (+2.4 ±2.1) on the even ones, about **+3.4 ±1.6**
+  together. The lists are the ones the book was worked out on, played by our own engine: it says the book picks better against those sheets, not how much is left when an opponent plays unlike us. Six games against real Showdown with all of
+  1.10 on (`lk=`, `um`, `book=`): the book was used in all six, no illegal choice, no fallback. Running: base, the look, the book, and the book with the ladder-trained network mixed in (`tools/look/book.py`), all on the same new dice.
+- Dec 27, **both preview networks once more, simulated, on new dice** (The Martyrs + Staraptor + Regidrago and new Team S against lists f01-f24, 48 pairings, 128 games a plan, a helper machine), points of win chance over v1.9's preview, as met / evenly:
+  Salamence's at 0.45 (v1.10) +0.43 ±1.08 / +1.42 ±2.27, the ladder-trained one at 0.55 (v1.11) -0.03 ±1.81 / +0.63 ±2.59. Neither is beyond the error here. With the 220 pairings before, v1.10's stands at about +1.0 ±0.6 / +1.6 ±1.0.
+  For v1.11 the simulation says only that it does no clear harm (The Martyrs, as met: -1.95 ±2.22); what speaks for it is who won on the ladder.
+- Dec 27, **a book page has to know how they play against that team of ours.** The Martyrs' first 43 ladder games with v1.9 went 21-22: 12-20 against one regular's Basculegion/Delphox/Kingambit/Salamence/Sneasler/Sylveon, 9-2 against
+  everyone else. The book's page took that regular's picks over its games with all our teams (Delphox in 29%, Kingambit in 57% of them); against The Martyrs it brought the same four (Basculegion, Salamence, Sneasler, Sylveon) nearly every time.
+  v1.9's own preview knows that (the memory counts games against our six eight times), and put the matchup at 41-49% itself. `tools/swarm/our_previews.py` makes the previews for one team of ours, `PREVIEWS=` gives them to `book.sh`; new Team S's
+  regulars differ most in list f04 (0.31 of a four), f14 and f16. Pages now carry what they assumed (`brought`), and the player leaves a page alone when the last 20 games against our six are more than 0.2 of a four away from it
+  (`bookPage`). The 0.2 is a choice, not a fit. The affected pages are being made again.
+- Dec 27, **team preview's race, judged by who really won: Salamence's policy should play its games, for 3 turns, not our two people models for 6** (v1.12 candidate: `rc=3:pm=0,0,1@data/candidates/salamence_net.bin`).
+  16,265 ladder games of all our bots, 1,484 pairs of teams; how much of who won, between games of the same two teams, does a race of 64 games a plan explain? (`lookcheck stops=1,2,3,4,6,10,40 leaf=FILE`, `tools/look/weigh.py`.)
+
+  | The race's games, then our evaluation | alone, all games | alone, since Dec 25 | beside the ladder-trained network |
+  |---|---|---|---|
+  | as on the ladder now: both people models (`rh=`), 6 turns | 1.05% | 0.71% | 1.65% |
+  | `human_policy_v16` alone, 6 turns | 1.31% | | 1.73% |
+  | the same, 3 turns | 1.50% | 1.07% | 1.79% |
+  | Salamence's policy, 6 turns | 1.66% | | 1.93% |
+  | **Salamence's policy, 3 turns** | **1.97%** | **1.61%** | **2.12%** |
+  | half Salamence's policy, half people model, 3 turns (`send=1`) | 1.78% | | 1.91% |
+  | people model with its probabilities squared, 3 turns (`power=2`) | 1.64% | | 1.93% |
+  | greedy players, 6 turns | 0.27% | | 1.54% |
+
+  Against today's: +0.92 [0.52, 1.29] alone, +0.47 [0.18, 0.82] beside the network. Two turns do as well as three; played to the end 1.40%. Its probabilities squared (`power=2`) or the evaluation choosing who comes in for a
+  fainted Pokémon (`send=1`, today at random) change nothing (2.00%, 2.00%; both together 2.02-2.05%). Mixing the people model in
+  loses 0.21 [0.03, 0.45] beside the network, so the policy plays alone; Salamence's own win chance in place of our evaluation after three turns 1.91%. The older people model beside the new one (`rh=`), taken in
+  v1.6 on simulated judges that disagreed, costs a fifth. Beside this race the trained network's best share falls from 0.55 to about 0.3. That policy gained nothing in the move search (`pm=REPLY,PLAY`): there the games go on
+  from a position the search already knows well. Next: that it does no harm in simulated games on new dice.
+

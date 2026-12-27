@@ -1,10 +1,12 @@
 // pilot.cjs: Ditto singles as a player of the ladder client (engine/harness/ladder.js), which takes players from outside through $PILOTS_MODULE:
 //   PILOTS_MODULE=$PWD/ditto/singles/tools/pilot.cjs node engine/harness/ladder.js --format gen9randombattle --player pilot:mcts:steer=0.25:net=FILE:ms=2000 ...
 // $DITTO_SINGLES: the program `play` (default: this folder's own build). One program a game; another takes over if it dies. A new program deals its
-// guesses for some seconds, so one is always kept ready beforehand.
+// guesses for some seconds the first time (they are kept beside the program from then on), and one is always kept ready beforehand. Without an answer twice
+// over, Showdown's own `default` is sent.
 'use strict';
-const { spawn } = require('child_process'); const path = require('path'); const readline = require('readline');
+const { spawn } = require('child_process'); const fs = require('fs'); const path = require('path'); const readline = require('readline');
 const BIN = process.env.DITTO_SINGLES || path.join(__dirname, '..', 'target', 'release', 'play');
+const VERSION = fs.readFileSync(path.join(__dirname, '..', 'VERSION'), 'utf8').trim();   // of the engine that plays: raised only when a version has passed its tests
 const spare = new Map();
 const run = spec => { const p = spawn(BIN, [spec], { stdio: ['pipe', 'pipe', 'pipe'] }); p.said = 0; p.on('error', () => {}); p.stdin.on('error', () => {}); return p; };
 const hold = (p, f) => { for (const x of [p, p.stdin, p.stdout, p.stderr]) if (x && x[f]) x[f](); };   // a spare one does not keep the client from ending
@@ -24,13 +26,13 @@ exports.makePilot = spec => {
   });
   warm(spec);
   return {
-    name: 'ditto-singles', stats,
+    name: `ditto-singles-${VERSION}`, stats,
     async startGame() { if (c && c.said) { c.stdin.write('>new\n'); c.said = 0; } },
     async choose(req, ctx) {
       stats.decisions++; if (ctx.error) { stats.refused++; }
       const t = Date.now(); let a = await ask(ctx, req); if (a === null) a = await ask(ctx, req); const took = Date.now() - t; stats.slowest = Math.max(stats.slowest, took);
       await new Promise(r => setTimeout(r, 5)); (ctx.memo.thinking ||= []).push({ info: [why], answer: a, ms: took, error: ctx.error || undefined });
-      if (!a || a === 'default') { stats.fallbacks++; if (!a) throw new Error('the engine gave no answer'); } else stats.engine++;
+      if (!a || a === 'default') { stats.fallbacks++; if (!a) { ctx.memo.thinking[ctx.memo.thinking.length - 1].answer = 'default'; return 'default'; } } else stats.engine++;
       return a;
     },
     async close() { const p = c; c = null; if (p) p.stdin.end(); },
