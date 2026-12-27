@@ -1,0 +1,184 @@
+|t:|1798381750
+|gametype|doubles
+|player|p1|Opponent|170|1597
+|player|p2|Stockvishy|170|1619
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Gardevoir, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798381759
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798381762
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Pelipper
+|-damage|p1a: Pelipper|13/100
+|-damage|p2b: Rillaboom|157/204|[from] Recoil
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|169/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798381766
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Raichu|Zap Cannon|p1b: Golisopod
+|-damage|p1b: Golisopod|40/100
+|-status|p1b: Golisopod|par
+|move|p2b: Rillaboom|High Horsepower|p1b: Golisopod
+|-damage|p1b: Golisopod|19/100 par
+|move|p1b: Golisopod|Leech Life|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|-heal|p1b: Golisopod|65/100 par|[from] drain|[of] p2b: Rillaboom
+|faint|p2b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Golisopod|71/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798381768
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|3
+|
+|t:|1798381772
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Arcanine
+|-damage|p2b: Arcanine|78/202
+|move|p2a: Raichu|Focus Blast|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|move|p2b: Arcanine|Flare Blitz|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Arcanine|90/202|[from] Grassy Terrain
+|-heal|p1b: Golisopod|78/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798381772
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798381774
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Basculegion|Flip Turn|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p1b: Golisopod|Leech Life|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Arcanine|102/202|[from] Grassy Terrain
+|-heal|p1b: Golisopod|84/100 par|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798381776
+|move|p1a: Basculegion|Flip Turn|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|t:|1798381776
+|switch|p1a: Pelipper|Pelipper, L50, M|13/100|[from] Flip Turn
+|move|p2a: Raichu|Zap Cannon|p1a: Pelipper
+|-supereffective|p1a: Pelipper|2
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|move|p1b: Golisopod|Leech Life|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-heal|p1b: Golisopod|100/100 par|[from] drain|[of] p2a: Raichu
+|faint|p2a: Raichu
+|
+|-weather|none
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798381778
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798381781
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|167/207
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|cant|p1b: Golisopod|par
+|
+|upkeep
+|turn|7
+|
+|t:|1798381783
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|127/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Kingambit|107/207|[from] item: Life Orb
+|move|p1b: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|5/207
+|
+|upkeep
+|turn|8
+|
+|t:|1798381785
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Golisopod|Iron Head|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798381787
+|move|p2a: Kingambit|Sucker Punch|p1b: Golisopod
+|-damage|p1b: Golisopod|65/100 par
+|-damage|p2a: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2a: Kingambit
+|
+|win|Opponent

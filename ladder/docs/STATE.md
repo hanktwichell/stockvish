@@ -1,11 +1,11 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 13:25 UTC
+Updated: 2026-12-27 14:42 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
 This session tests each project's branch, merges it into `main` (which is served as the website), and keeps every bot playing on Pokémon Showdown day and night. Six bot accounts are playing.
-Being tested now: the App's Play tab, Tyranitar v1.12 and Dragonite v1.12. The answers for the second part of the "combined bot" test are in; it still has to be scored.
+The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Being tested now: Dragonite v1.12. The answers for the second part of the "combined bot" test are in; it still has to be scored.
 
 ## Versions in play
 "Normal" is the Reg M-D best-of-one ladder; "Bo3" is Reg M-D best of three (one match at a time). Counts are from about 13:20 UTC; live ones are on the [ladder page](https://hanktwichell.github.io/stockvish/ladder/) and in `ladder/games.json`.
@@ -13,7 +13,7 @@ Being tested now: the App's Play tab, Tyranitar v1.12 and Dragonite v1.12. The a
 | Account | Normal ladder | Bo3 |
 |---|---|---|
 | StockvishDragonite | Dragonite v1.9 (`1d1c9eba4`), cautious, The Martyrs + Staraptor + Regidrago: 72-71 of 250 | v1.9, greedy, Team A |
-| StockvishTyranitar | Tyranitar v1.11 (`61d36946a`), Team A-Volcarona with Tyranitar's spreads: 68-53 of 250 | v1.11, Team S with Tyranitar's spreads |
+| StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27, Team A-Volcarona with Tyranitar's spreads, 250 games; v1.11 (`61d36946a`) stopped at about 80-65 with it | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
 | StockvishSalamence | v1.3 (`c281c1019`) 104-62 and v1.4 (`a2f16218e`) 59-39, shuffled in one round with Team S, 250 each. v1.2 finished 145-105 | v1.2 (`975289046`), Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`) |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Team S, memory of opponents on: 45-22 of 250 | v0.2 (`7c52c5f27`), Team S |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.1 (`df56bfe21`) since 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
@@ -28,7 +28,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 
 - **Ladder rounds**, 250 games each, one team and play style at a time (`ace.sh`). The order is in `scripts/ladder/setup/ace-queue.json`. They are cut off safely: counts come from the game files.
   - Dragonite: The Martyrs, then **v1.12** with Team S + Basculegion + Regidrago, cautious, 250 games (owner's yes, Dec 27; frozen at `c4dcef458`, being built and tested; `setup/switch/d112-setup.js` makes the change between two rounds and gives the ladder back to v1.9 afterwards), then v1.9 with Team S and Dragonite spreads. Compare with Team S + Basculegion + Regidrago, 159-91, performance 2116 ± 79, its best round.
-  - Tyranitar v1.11: this team against v1.10's 100-69 with it, then Team S against v1.9's 175-75.
+  - Tyranitar v1.12: this team against v1.11's 80-65 and v1.10's 100-69 with it, then Team S against v1.9's 175-75.
   - Salamence: whichever of v1.3 and v1.4 did better goes on with Team A Fake Out; v1.4 if it is close.
   - Metagross v0.3: Team S against v0.2's 147-103.
   - How to compare: `scripts/ladder/perfrel.py` (each round against Dragonite v1.5 in the same hours), because the shown ratings of the whole pool drift. A 250-game round has a 95% range of about ± 50 Elo by itself and ± 75 as a difference.
@@ -39,8 +39,6 @@ All on this session's machine. Raw games are only there; results are pushed at e
   - Second part: the other 3,867 positions, and Tyranitar with 2,000 ms, because a combined bot costs four times the computing. All answers were in by Dec 27, about 12:00 UTC, with no failures. Still to do: the judge (`asked rowsb.jsonl ms=20 threads=2`, about 13 minutes in one go; stopping it halfway ends it) and `score.py`.
   - Rule, set before it started: on the new positions alone, the average must beat **both** Tyranitar v1.11 and Tyranitar with four times the time (mean of the two judges, 95% range by game above zero). Then propose building it; that needs the owner's yes. Otherwise drop it.
   - Scripts, in `scripts/ladder/council/`: `ask.js` and `rows.js` (first part), `ask2.js` with `FROM=2000` and `rows2.js` (second part), then Tyranitar's `asked` tool as judge, then `score.py`. The input positions and the answers are only on this machine; if they are lost, start again from the ladder games.
-- **Tyranitar v1.12** (`fb5280ef8`): tests and builds, then practice games, then both ladders. New settings: `TYR_TRUST=0.9/0.02/0.05/0.95`, and `TYR_LADDER=open` in best of three. Switch: `setup/switch/t112-*`.
-- **App's Play tab** (`04dc75af5` and `3e0941d6c`): its browser tests are run again with longer limits, because the busy machine made some run out of time.
 - **Matches between engines** are the Versus project's; see `versus/docs/STATE.md`.
 - **Site refresher**: another session that updates the site's figures and pushes to `main` too. That is why `sync-main.sh` runs every minute here.
 
@@ -48,7 +46,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 1. Score the second part of the combined-bot test and tell the owner.
    After that, the result goes into `DECISIONS.md`.
 2. Send each round's result to its project at 250 games.
-3. Merge and switch versions **already approved** by the owner, once they pass: Dragonite v1.12 (one round, see above), Tyranitar v1.12 and v1.13 (both ladders), Salamence v1.5 (normal), new Ditto versions (singles and doubles).
+3. Merge and switch versions **already approved** by the owner, once they pass: Dragonite v1.12 (one round, see above), Tyranitar v1.13 (both ladders), Salamence v1.5 (normal), new Ditto versions (singles and doubles).
 4. Merge the Versus project's final match results; refit the ratings with `versus/elo.py`.
 5. Garchomp may play on Stockvish Bot as a candidate before its long final test. Waiting for its manager.
 6. Start Stockvish 1.0 when its bot rank appears (`https://pokemonshowdown.com/users/stockvish10.json`, group 10).
@@ -58,6 +56,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 
 ## Open questions and known faults
 - Heavy work beside the live bots makes the busiest one (Stockvishy, 10 games at once) answer late now and then. `nice` alone doesn't help between programs started separately, because the kernel shares the processor by session group: also write 19 to `/proc/self/autogroup` of the test's own session.
+- Results saves read every game (a minute of processor time). Since Dec 27 all bots share one save in ten minutes, at low priority; before that five loops did it separately.
+- Tests that measure clock time fail when run at the lowest priority beside the bots (Tyranitar's `a_long_game`, the App's `think`, `watch` and `play-engines`). Repeat them at normal priority, or ask the project to run them on its own machine.
 - Finding opponents, not computing, limits the number of games. Our accounts with close ratings take turns searching so that they don't meet; waits of ten minutes are normal.
 - The live Reg M-D clients lack a fix for Showdown's message limit; it comes with their next versions. Not urgent.
 - Items an opponent only got by a swap were saved as its own by clients before v1.9. `fix-mem-loop.sh` corrects the live files every 3 hours.
