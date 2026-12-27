@@ -222,6 +222,19 @@ On 15 of the ladder's Reg M-D games, 15 of 15 turns held up in the second look. 
 - **Each game counts by itself** toward habits and accuracy, and its turns are the same puzzles as from a review of that game alone.
 - **Who is who.** Showdown's games go by the player's name. In a video, the games next to the one shown belong to the match while both teams still fit: six Pokémon a side at most, two or more seen in both games. If the teams fit better crossed, the players have changed places, and the side you chose follows them.
 
+## Playing against the bots
+
+The Play tab (`src/play/`, `web/play.js`). `src/play/types.ts` holds what its parts share.
+
+- **A game is its record:** seed, both teams and every choice. The battle is played again from it for each question. That makes reloading, taking back and reviewing free, and keeps the server and the web build without any state to lose.
+- **Nobody sees more than a player would.** The page's view of the bot's side is built from the log as you saw it. The bot gets your record without your pending choice, and works from its own picture of your side: what it has seen, and likely sets for the rest. Tests change hidden things and check that neither the view nor the decision changes.
+- **A character is a mind and a style.** The mind says what plays are worth: a fast rule-based player, or one of our engines. `fog` blurs how well it tells plays apart, `blunder` makes it miss altogether. The style adds to a play's worth for what the play does (damage, Protect, switching, speed control, favourite moves), in win chance. So a strong bot can have a clear character, and a weak one loses for a reason you can learn to use.
+- **Engines play untouched.** A version is built from its own commit with its own networks and settings, and never stands in for another. What differs from the ladder (one thread, less time, no memory of opponents) is written beside it.
+- **Ratings are measured,** on the scale of the engines' own matches (`scripts/rate-bots.ts`). The engines keep their published Elo, though a browser gives them less time than they had. The page groups bots by the measured rating, not by the one they were meant to have.
+- **Assisted games don't count:** taking a turn back or asking for a hint keeps the game going without a trophy at the end.
+- **Downloads.** The versions share networks and code as separate compressed files. None is fetched until its bot is picked, and none is part of the offline install.
+- **The characters are our own.** No characters from the games, no real players. The avatars are drawn by `scripts/art/bots.py`.
+
 ## The Coach tab
 
 `web/coach.js`: one thing to do next, and one place to start reviewing, training and preparing.

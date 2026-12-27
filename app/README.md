@@ -90,6 +90,19 @@ Each result shows:
 
 **Test against** picks who the simulated games are against: the field forecast for the next major (real teams with their real sets, the default where there is one), or recent top cuts and teams drawn from usage.
 
+### Play
+
+Play whole battles against bots with a character of their own, or against the versions of our engines, on one difficulty scale. For Champions regulations.
+
+1. **Choose an opponent.** Slide to your level or pick anyone from the gallery. Each bot has a way of playing, teams that go with it, and a weakness its description hints at. A trophy marks the ones you've beaten.
+2. **Choose your team** (yours, a saved one, a tournament list, or paste one), open or closed sheets, one game or a best-of-three.
+3. **Battle.** Click, tap or use the number keys. The bot decides before it could know your move, and never sees anything a player in its place couldn't.
+   - **Hint** shows what Dragonite would play in your place. **Take back** plays your last turn again. A game with either doesn't count.
+   - Reload or close the tab: your game waits for you.
+4. **Afterwards** review the game, play again, or go on to a slightly stronger bot.
+
+The ratings of the bots come from games among themselves and against our engines; the engines' own come from their matches. An engine (1 to 4 MB) is downloaded when you first pick it, or a bot that thinks with it, and works offline from then on.
+
 ### Coach
 
 One thing to do next, and one place to start:
@@ -248,6 +261,8 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 | Team preview, quick games | `src/engine/quick-preview.ts` | Champions regulations: races all 90 of your picks over the same fast games against the opponent's likely ones. |
 | Coach tab | `web/coach.js` | What to do next, the opening book, puzzles and habits. |
 | Guided review | `src/engine/guided.ts`, `web/watch-coach.js` | A review's costliest turns, or a watched match's, searched again for longer, as questions with the answer hidden. |
+| Play | `src/play/`, `web/play.js` | Battles against the bots. `game.ts` and `view.ts`: the battle and what you may see of it; `brain.ts`, `think.ts`, `style.ts`: what a bot does; `cast.ts`: who they are. `npx tsx scripts/rate-bots.ts` measures them. |
+| Engine versions | `scripts/build-versions.ts`, `engines-src/`, `web/engines/`, `web/play-engines.js` | Every version of our engines that can be built for the browser, each from its own commit with its own networks. Needs Rust. |
 | Why this lead | `src/engine/lead-coach.ts` | Explains a bring and lead: quick games against each of their likely leads, then the same games without one part of the lead at a time. |
 | Team finder | `src/engine/teamfinder.ts` | Models the metagame as recent tournament top cuts plus usage- and teammate-weighted teams, then starts from tournament and usage-built teams and improves the best by changing one member at a time. Simulated games against the metagame and the Pokémon's tournament records decide every step. |
 | Fast games | `games/`, `src/engine/fast-games.ts` | The finder's and team preview's games in Champions regulations: [Tyranitar](../tyranitar)'s battles and quick pilots, built to `web/games.wasm` (`node scripts/build-games.mjs` after changing either; needs Rust with the `wasm32-unknown-unknown` target). |
@@ -269,6 +284,8 @@ The spectator's screen (broadcasts and watched battles) is read best. Your own s
 - how a watched game ended: 16 simulated games, also with lines misread and missing, which may be left open but never given to the wrong side
 - the hits and turn orders read off a watched match: eight simulated matches, also with lines missing, where nearly none may be impossible with the real stat points
 - move marks and player-review mistake classification
+- playing against the bots: hundreds of whole games, that nothing hidden reaches the page or the bot, that every team is legal, and that each bot plays the way its description says
+- the engine versions: each loads and answers with moves that can be made
 - board effects
 - the opponent's likely stat points: that every hit and turn order is read right, and that they reach the engines
 - Revival Blessing: whom it brings back, and that it works once a game
