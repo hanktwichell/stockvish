@@ -135,3 +135,8 @@ entry that overturns one names it.
 ## D29. When v1.5 goes to the ladder, and later switches (Dec 27)
 - What: v1.5 may go on the ladder if it passes its tests; from v1.6 the session asks before each switch. Only the integrator runs ladder accounts.
 - Why: reason not given. Decided: owner (v1.5, accounts); the session said it will ask from v1.6 on.
+
+## D30. v1.5 passed rule (a) and goes to the final match (Dec 27, 08:05)
+- What: the final match of D23 rule (b) started on `teams/final2.txt`.
+- Why: rule (a) holds. Evidence: 53.4% ± 1.5 against v1.4 in the simulator, 3,600 games, full release settings and own previews.
+- Note: less than the gains of the steps before it would add up to (those had no ladder models, mostly given leads). Decided: session.

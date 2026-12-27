@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2026-12-27 08:02 UTC
+Updated: 2026-12-27 08:06 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
-A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. v1.5 (two new networks) is frozen and in its
-first test. Next: if that test passes, the final match on the locked teams `teams/final2.txt`. Then, if both pass, ask the integrator to put it on the ladder.
+A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. v1.5 (two new networks) beat v1.4 in the simulator
+and is in its final match on the locked teams `teams/final2.txt`. Next: if it passes that too, ask the integrator to put it on the ladder.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -20,7 +20,7 @@ The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it p
 ## Versions
 | Version | State | Build from | Settings, network files (sha256 start) | Evidence |
 |---|---|---|---|---|
-| v1.5 | candidate, under test | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | not yet |
+| v1.5 | candidate, in the final match | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | rule (a) holds: 53.4% ± 1.5 v v1.4 (3,600 simulator games); (b) not read |
 | v1.4 | on the ladder | `a2f16218e` | `SAL_SET` below without `pvnet`; `salamence.bin` 718ef566, `ladder.bin` 85158684, `habit.json` 71f3b2e9 | level with v1.3 against engines |
 | v1.3, v1.2 | on the ladder (mixed) | `c281c1019`, `975289046` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
 | v1.1, v1.0 | replaced | `58886938b`, main `a23de0de` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
@@ -31,22 +31,14 @@ Player spec and the shared memory: [HANDOFF.md](HANDOFF.md), v1.4. `nets/` are f
 ## Running now
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 
-### 1. Simulator match, v1.5 against v1.4 (rule (a))
-- Frozen source `79534031b`. This machine, 4 threads, started about 07:13 Dec 27, expected end about 08:15. **No result at the time of writing.**
-- From a clone at `79534031b` (`S/v15.build.sh` does the same):
-```
-cd salamence && RUSTFLAGS="-C target-cpu=native" cargo build --release --bins
-Q="steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pv=1500"
-target/release/arena sal:nets/v15-battle.bin:pvnet=own:$Q sal:nets/salamence.bin:$Q 1800 4 9301 teams/dev.txt
-```
-- Output: `S/w/v15t/logs/arena.v15_v14.9301.log`, one line at the end (no partial output, does not resume). Not pushed; put the line in LOG.md.
-- **Rule (set 20:07 Dec 26):** v1.5's 95% interval clear of 50%. If not, v1.4 stays on the ladder.
-
-### 2. Not started: final match on `teams/final2.txt` (rule (b)), right after 1 if (a) holds
-- **Rule:** at least v1.4's 715 wins of the same 1,200 games (Dragonite v1.9 362, Tyranitar v1.10 353; `match/results/v1.4/fresh/`), without faults. Failing it, v1.4 stays.
+### 1. Final match on `teams/final2.txt`, v1.5 (rule (b))
+- Started 08:05 Dec 27 on this machine, expected end about 12:30. First games ran without faults. Output `S/w/v15/final2`, not pushed.
+- **Rule:** at least v1.4's 715 wins of the same 1,200 games (Dragonite v1.9 362, Tyranitar v1.10 353; `match/results/v1.4/fresh/`), without faults.
+  **Don't read it before all 1,200 are played.** Failing it, v1.4 stays on the ladder.
+- Partial score (for progress, not for the decision): `python3 -I S/f2.score.py S/w/v15/final2 dragonite19 tyranitar110`
 - On this machine: `S/v15.final2.sh "learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own" 6 dragonite19 tyranitar110`
   (engine built from `79534031b` in `S/w/v15rel`; harness and `match/sal.sh` of commit `69a46be70` in `S/w/arena`; output `S/w/v15/final2`).
-- About 4.5 hours; two processes fill the 4 cores, run nothing heavy beside it. Resumes when started again. Stop between matches: create `S/v15.stop`.
+- Two processes fill the 4 cores, run nothing heavy beside it. Resumes when started again with the same command. Stop between matches: create `S/v15.stop`.
 - On a new machine: make `W` with `versus/setup.sh` (from the repository root), check out `69a46be70` and `79534031b` in two more worktrees, build the second, then:
 ```
 versus/setup.sh $W v15=059d7bc36c81a482229018bb58fb8d8dcbb82f7b d19=1d1c9eba4656e7d620798c23b54cafa4b4b3e822 \
@@ -60,8 +52,8 @@ python3 match/score.py $O/*/
 ```
   (These fresh-machine commands are put together from the scripts and have not been run as written.)
 
-### 3. Ladder (other machine, run by the integrator)
-- v1.2, v1.3, v1.4 shuffled with Team S snow until each has 250 games, then Team A Fake Out. Counted from `ladder/games.json` on main,
+### 2. Ladder (other machine, run by the integrator)
+- v1.2, v1.3, v1.4 shuffled with Team S snow until each has 250 games of the Snow round (v1.2 is done), then Team A Fake Out. Counted from `ladder/games.json` on main,
   games from 11:01:44 Dec 26, read about 08:00 Dec 27 (latest game 07:54):
 
 | Version | Won of played since | Expected by rating | Whole round so far |
@@ -72,11 +64,11 @@ python3 match/score.py $O/*/
 
 - Not separated yet. No rule for reading it was recorded.
 
-### 4. Other projects
+### 3. Other projects
 - Garchomp's session (`claude/youthful-thompson-ap1qo2`) will send a preview comparison using `c128` and its score on their 3,000 truth positions (mid-morning Dec 27).
 
 ## Next steps
-1. Read match 1; record it in LOG.md; if (a) holds, run match 2 and read it by rule (b).
+1. When the final match has all 1,200 games, score it, record it in LOG.md and read it by rule (b).
 2. If v1.5 passes: give it its number, add its section to [HANDOFF.md](HANDOFF.md), message the integrator to put it on the ladder.
 3. Report ladder results of v1.2/v1.3/v1.4 (and v1.5) to the owner.
 4. v1.6 and on (candidates, each needs a freshly drawn locked set from `tools/heldout.py`, played by the older version too):
@@ -96,7 +88,7 @@ python3 match/score.py $O/*/
 | What | Size | How to remake |
 |---|---|---|
 | `S/w/v15t/sp/s1..s18.rec(.val)`: self-play, 50,000 games a shard (s1-s6 by r8, s7-s12 by `a64`, s13-s18 by `b64`) | 24 GB | `bin/gen`, command below; about 20 min a shard on 4 cores, about 6 h in all |
-| `.pt` checkpoints in `S/w/v15t/nets` and `S/data/nets` (r8, `human`, ...), needed to carry training on | 1-3 MB each | retrain; without the older data the early ones can't be made identically |
+| `.pt` checkpoints in `S/w/v15t/nets` and `S/data/nets` (r8, `human`, ...), needed to carry training on (`c64.pt` and `c128.pt` are pushed in `nets/round10/`, the others are not) | 1-3 MB each | retrain; without the older data the early ones can't be made identically |
 | `S/data/nets/human.bin` (from games between people, `other=` in self-play) | under 1 MB | `bin/human` + `train/train.py` on VGC-Bench logs; hours |
 | `S/data` human logs and records | 5 GB | download the VGC-Bench logs again, then `engine/tools/logs/` and `bin/human` (`S/data/ing.sh`) |
 | `S/data/train_all.txt`: 9,552 teams (9,349 ladder, the rest from the generator), 592,086 lines. Its headers hold people's names: don't commit it | 9 MB | exact command not recorded |
@@ -108,7 +100,7 @@ python3 match/score.py $O/*/
 | `S/py/venv`: PyTorch 2.16.0 CPU, numpy 2.5.5 | 1 GB | `python3 -m venv`, `pip install torch numpy` |
 | Scripts `S/*.sh`, `S/*.py` | small | not needed: `v15.gen.sh`, `v15.train.sh`, `v15.arena.sh`, `v15.build.sh`, `v15.final2.sh` are written out here; `v15.chain/after/c128*/stop6/wait` only sequence them; `lad.v.sh`, `lad.mix.py` count ladder games; `ens.py` compares networks' held-out loss |
 
-The networks of round 10 are pushed (`nets/round10/`). The data for the ladder models and the live memory files are not in the repository (names).
+The networks of round 10 are pushed (`nets/round10/`, with the weights of `c64` and `c128`). The data for the ladder models and the live memory files are not in the repository (names).
 
 ## How to work on it
 From `salamence/`. CPU only; 4 cores; AMX makes the network several times faster. Rust 1.97, Node 22.
