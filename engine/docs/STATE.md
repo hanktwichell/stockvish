@@ -5,7 +5,7 @@ Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a d
 
 ## In short
 Dragonite is Stockvish's main engine for VGC doubles: a Rust simulator and search (`src/`), and a Node harness that plays on Showdown (`harness/`). **v1.9** is frozen and on the ladder; v1.10 to v1.12 are candidates, all about
-team preview. The owner's standing request (Dec 27): keep developing to v1.15, one tested improvement a version. Next step: finish the new Team S's book and freeze v1.12, which holds all three, once the owner says it may play.
+team preview. The owner's standing request (Dec 27): keep developing to v1.15, one tested improvement a version. Next step: finish the new Team S's book and freeze v1.12, which holds all three; the owner has approved its ladder round.
 
 ## Versions
 | Version | State | Commit | Settings | Evidence |
@@ -25,15 +25,15 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
    then f13, f15, f17 to f24 with `SEEDS="6201 6202 6203"`. About 10 minutes a page and 20 a check seed on 4 cores; it resumes with the same command. Not pushed until read.
    - Rule: the pages go into `data/candidates/book_team_s.jsonl` (f04's replaces the present one) unless their check is worse than v1.9's preview beyond the error.
 2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.9 with The Martyrs + Staraptor + Regidrago for 250 games (owner's yes), 21-22 after 43: 12-20 against one regular's team (f14), 9-2 otherwise. v1.9 on best of three with Team A, to compare with v1.8's 407-238.
-   Queued after The Martyrs: v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
+   Queued after The Martyrs: v1.12 with the new Team S (owner's yes, 250 games), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
 3. **The Teams session** searches changes to The Martyrs + Staraptor + Regidrago (agreed Dec 27); the new Team S is this session's.
 
 The owner wants this work in one session (Dec 27): no helper sessions.
 
 ## Next steps
 1. Read run 1 and put its pages into `book_team_s.jsonl`.
-2. Freeze v1.12 with v1.10's and v1.11's parts in it (all their tests are done, see ENGINE.md, Dec 27): both full test suites, `VERSION` in `src/bin/engine.rs`, commit. **Waits on the owner's yes** to play. Proposed: the new Team S, the same team as v1.9's 159-91, so that only the version differs.
-3. After a yes, send the integrator the commit, the exact spec and the results; the integrator freezes it. Spec: v1.9's with `rc=3:pm=0,0,1@data/candidates/salamence_net.bin:lk=0.3/data/candidates/look_v111.bin:um:book=data/candidates/book_team_s.jsonl` instead of `rc=6:rh=...`.
+2. Freeze v1.12 with v1.10's and v1.11's parts in it (all their tests are done, see ENGINE.md, Dec 27): both full test suites, `VERSION` in `src/bin/engine.rs`, commit. **The owner said yes (Dec 27)**: 250 normal-ladder games after The Martyrs' round, with the new Team S, cautious, the same team as v1.9's 159-91, so that only the version differs.
+3. Send the integrator the commit, the exact spec and the results; the integrator freezes it. Spec: v1.9's with `rc=3:pm=0,0,1@data/candidates/salamence_net.bin:lk=0.3/data/candidates/look_v111.bin:um:book=data/candidates/book_team_s.jsonl` instead of `rc=6:rh=...`.
 4. v1.13: retune the new Team S against `tools/swarm/now` with `previews-team-s.json` (`tools/swarm/tune.sh`), checked on lists it hasn't seen (`teambuilder/meta/tour-field-4` on `claude/bold-rubin-02so0h`). A retuned team is proposed only when a second run on new games agrees.
 5. v1.14: best of three, what game 1 showed used in preview and book for games 2 and 3. v1.15: the time per move and everything above retuned together. The full table: [STATUS.md](STATUS.md), "The way to v1.15".
 6. Which part of Salamence v1.4 beats v1.9 (62.8% closed, 59.5% open sheets): swap its preview or its moves into Dragonite, one at a time. Promised to the Versus session.
