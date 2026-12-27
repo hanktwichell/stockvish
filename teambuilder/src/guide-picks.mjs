@@ -28,3 +28,17 @@ export function fit(games) {
 	const rate = (pick, opp) => idx(pick, opps.indexOf(opp)).reduce((s, [i, u]) => s + u * w[i], 0);
 	return { opps, rate, best: opp => allPicks().map(pick => ({ pick, est: rate(pick, opp) })).sort((a, z) => z.est - a.est) };
 }
+
+// From one line of `scripts/guide-picks.mjs --pack`: for each opponent the openings, best first, with an estimate that weighs the
+// model of the first pass (its error is about 8 points) with the fresh games of the second.
+export function openings(pack) {
+	const G = Object.entries(pack.first).flatMap(([opp, P]) => Object.entries(P).flatMap(([pick, [w, n]]) => Array.from({ length: n }, (_, i) => ({ opp, pick, won: i < w ? 1 : 0 }))));
+	const m = fit(G), PRIOR = 0.08 ** 2, out = {};
+	for (const opp of m.opps) out[opp] = m.best(opp).map(({ pick, est }) => {
+		const e = Math.min(0.95, Math.max(0.05, est)), [w, n] = pack.confirm[opp]?.[pick] ?? [0, 0], v = 1 / (1 / PRIOR + n / 0.25);
+		return { pick, win: 100 * v * (e / PRIOR + w / 0.25), margin: 100 * Math.sqrt(v), fresh: [w, n] };
+	}).sort((a, b) => b.win - a.win);
+	return out;
+}
+// Openings confirmed on fresh games come first: the best of 90 untested estimates is mostly the luckiest one.
+export const bestOpenings = (list, need = 1) => { const f = list.filter(x => x.fresh[1] >= need); return f.length ? f : list; };
