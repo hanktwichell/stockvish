@@ -676,3 +676,5 @@ This is the second comparison with v1.4 for the ladder machine (the first: 51.1%
 **The wide network in battle at equal search size:** `e128` against `c64` **52.4% +- 1.3** (4,000 games, 48 steps, seed 9601). So a wide network as fast as the narrow one would be worth about 2.4 points in battles; at present it takes twice the time and that is lost again (49.3 +- 2.2 at equal time, `c128`). 8-bit weights are the next idea after v1.6; the ladder machine has VNNI.
 
 Rule 1's test started at 22:55 UTC with 35 searches against v1.4's 50, no count from the ladder machine being in yet. If its count turns out below 35, the test is played again at that number.
+
+**The count from the ladder machine** (22:58 UTC; six recorded previews, two runs each, ladder games running beside it): the new preview 14 to 57 searches, mean 28; v1.4 33 to 57, mean 45. Both networks were used in all twelve. So rule 1's test was stopped after three minutes, before any result was seen, and started again with 28 against 45, same seed.
