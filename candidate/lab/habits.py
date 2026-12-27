@@ -3,7 +3,7 @@ whole runs of 100 games, as a run shares what the reader learned; the wider deci
 import sys, glob, math, re, collections
 P = collections.defaultdict(dict)
 for f in glob.glob(sys.argv[1] + '/*.txt'):
-    m = re.match(r'.*/(base|read)\.(\d)\.(\d)\.txt$', f)
+    m = re.match(r'.*/(base|read)\.(\d)\.(\d+)\.txt$', f)
     if not m: continue
     for l in open(f):
         if l[0] != '#': w = l.split(); P[m[1]][int(m[2]), int(m[3]), int(w[0])] = float(w[1])

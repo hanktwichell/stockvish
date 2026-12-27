@@ -1282,3 +1282,98 @@ mean: two fifths of all the room there is (5.4).
 
 The one-second truth test of c128 against c64 is dropped: Salamence plays the
 match itself.
+
+## Two points of the rule for (b) made exact, before any real preview was counted, 05:09 UTC
+
+- **What decides:** the count by preview, with intervals from redrawing players.
+  With every player counting the same, the three estimates must be past the same
+  marks too, or (b) does not hold. E uses v1.4's own chance, the second condition
+  its corrected one.
+- **Tools:** `lab/people_prep.py`, `lab/src/bin/people.rs`, `lab/people.py`. The
+  last was tried on made-up players only (keep the plan 40% of the time, with a
+  spread of 20 points between them): it finds 45% kept, chance included, and a
+  spread of 22 [18, 26].
+
+Seen while fetching: of the newest 9,000 replays listed, 6,374 have a bot in
+them, nearly all ours. The replays of people against people therefore reach
+back to before Dec 24. The 0.35 for a lost game was chosen on sets of that time,
+which helps v1.4's forecast a little if at all (one number from 9,000 sets).
+
+## Proposal: how far is the move we play from the best one? 05:09 UTC. Nothing started
+
+The manager asked what could be a better use of a free machine than the training
+run. My answer is a measurement that five generations haven't made, and that the
+owner's prompt asks for ("measure how close that is, and tell me what is still
+open").
+
+**What is missing.** We know how far our judges are from the truth about a
+*position* (r8 14.8 points, 10.1 after a second of search). A bot doesn't choose
+positions, it chooses moves. A judge that is 10 points too high on every move of
+a turn plays perfectly; one that is 2 points off between two moves loses a game
+now and then. So the number that decides strength was never measured, and it may
+explain why better judges buy so little (0.05 ± 0.055 points for each 1% of
+squared error; a judge 23% worse cost 0.5 ± 1.8). On record are only choices
+judged by long searches (which share our mistakes) and Dragonite's settings
+judged by quick games against people's replies.
+
+**The check.** 600 turns from strong games on the development teams, new seed.
+On each, v1.4's search thinks for a second. Its likeliest move, the next three
+and the best of the network's first guesses that isn't among them are each played
+64 times, against the same replies of the other side and with the same dice, and
+the games go on to the end with both sides searching (100 steps). The other side's
+replies come from eight searches of its own, half of them by an older engine
+(Metagross's n76). None of the frozen Metagross.
+
+**It answers three questions:**
+1. *The room.* How much better the best of the five is than the one we play,
+   with the luck of the draw taken out (from two halves of the games, so that the
+   best of five noisy numbers doesn't flatter). Times the turns of a game this is
+   an upper mark for everything that better judges, first guesses and searches can
+   bring at our lists of moves.
+2. *A last step.* Does something known at the time (its share, its value, the
+   first guess, whether it protects, switches, Mega Evolves, puts both attacks on
+   one target, is it turn 1, are we ahead) tell which move is really better? If so,
+   a small learned correction on top of the search is a lever that needs no new
+   network and works in any of them. Twelve features, named beforehand, fitted and
+   read on different turns.
+3. *Free mixing.* Is there a kind of turn on which the second move is as good as
+   the first? Today drawing costs 4 to 9 points against engines, and always
+   playing the likeliest loses 57.5 to 42.5 against a copy (bar 2). Nobody has
+   looked turn by turn where the cost sits.
+
+**And it stays useful:** the same turns grade every later network or search by the
+moves it picks, in minutes, without a match. That helps Salamence's road too, if
+the owner takes it.
+
+**Rules, before any of it:**
+- *Correction:* goes on to a match if it gains 0.3 points a turn or more on turns
+  it wasn't fitted on, lower end above zero (about 2 points a game). Otherwise
+  dropped.
+- *Free mixing:* a lead for bar 2 if some kind of turn, at least a fifth of all,
+  has a second move that costs under 0.3 points with the upper end under 1.0.
+- *Room:* no pass or fail. If its upper end is under 0.5 points a turn, better
+  move choice is closed as a road to bar 1, whatever the network, and I say so to
+  the owner.
+
+**Expected.** The five differ by about 3 points of true win chance (one standard
+deviation) beyond what the search says; the room is 1 to 2 points a turn, part of
+it only because the other side's replies are known on average. The second move
+costs 1 to 2 points. Correction 10% to pass, free mixing 20%, a number for the
+room that can be used 80%.
+
+**Precision.** About ± 0.3 points on the mean cost of the second move, enough to
+see a spread between moves of 2 points or more.
+
+**Cost.** About 25 core hours, so 6 to 7 hours of the machine, resumable, not
+timed except for our own one-second searches. A trial of 30 turns first, for
+faults and speed only.
+
+**What speaks against it.** Dragonite found on people's turns that a better guess
+or ten times the time only moves choices between near-ties. And a correction
+learned from games of our own engines may only correct them.
+
+**Next to it, the alternatives I looked at:** the training run (4 hours and two
+matches of 4,000 games; about 1 in 20 and it only buys the right to spend money);
+playouts in place of the judge (closed on Dec 26); taking the dice out of match
+scores (tried: worth 1.3 times the games); several networks averaged (52.7 ± 3.4
+for three times the cost); reading engines in battle (your no stands).
