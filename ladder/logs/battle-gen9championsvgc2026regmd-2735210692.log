@@ -1,0 +1,167 @@
+|t:|1798401580
+|gametype|doubles
+|player|p1|Opponent|170|1769
+|player|p2|StockvishDragonite|102|1986
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798401589
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798401593
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Basculegion|Ice Beam|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|89/277
+|move|p2a: Regidrago|Dragon Energy|p1a: Pelipper|[spread] p1a,p1b
+|-damage|p1a: Pelipper|59/100
+|-damage|p1b: Basculegion|72/100
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p1a: Pelipper|Tailwind|p1a: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798401596
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Basculegion|Muddy Water|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Kingambit|104/207
+|move|p1a: Pelipper|Hurricane|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798401598
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1a: Pelipper
+|-damage|p1a: Pelipper|0 fnt
+|faint|p1a: Pelipper
+|-damage|p2b: Staraptor|165/192|[from] Recoil
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798401599
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|4
+|
+|t:|1798401602
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|65/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Golisopod|Leech Life|p2a: Kingambit
+|-damage|p2a: Kingambit|4/207
+|-heal|p1a: Golisopod|92/100|[from] drain|[of] p2a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798401603
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|turn|5
+|
+|t:|1798401605
+|move|p2a: Kingambit|Sucker Punch|p1a: Golisopod
+|-damage|p1a: Golisopod|65/100
+|move|p2b: Staraptor|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|32/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|-anim|p1b: Archaludon|Electro Shot|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1a: Golisopod|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798401608
+|switch|p2b: Regidrago|Regidrago, L50|89/277
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798401610
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2b: Regidrago|Earth Power|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p1b: Archaludon|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798401612
+|move|p1a: Golisopod|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|13/195
+|move|p2a: Basculegion|Last Respects|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|move|p1b: Archaludon|Dragon Pulse|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

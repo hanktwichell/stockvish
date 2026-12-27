@@ -1,0 +1,157 @@
+|t:|1798391601
+|gametype|doubles
+|player|p1|Opponent|169|1857
+|player|p2|Stockvishy|170|1771
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798391615
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1798391621
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Annihilape|Drain Punch|p1a: Sylveon
+|-resisted|p1a: Sylveon|1
+|-damage|p1a: Sylveon|81/100
+|move|p1a: Sylveon|Hyper Voice|p2b: Raichu|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|35/187
+|-damage|p2b: Raichu|31/137
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|81/187|[from] item: Sitrus Berry
+|
+|upkeep
+|
+|t:|1798391633
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Raichu|atk|1
+|turn|2
+|
+|t:|1798391655
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Sylveon|Quick Attack|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p1b: Salamence|Hyper Voice|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|upkeep
+|
+|t:|1798391657
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1798391662
+|move|p1b: Salamence|Hyper Voice|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Arcanine|159/202
+|faint|p2a: Annihilape
+|move|p2b: Arcanine|Head Smash|p1a: Sylveon
+|-damage|p1a: Sylveon|7/100
+|move|p1a: Sylveon|Hyper Voice|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|99/202
+|
+|upkeep
+|
+|t:|1798391662
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798391671
+|move|p1a: Sylveon|Quick Attack|p2a: Kingambit
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|176/207
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Salamence|Draco Meteor|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2b: Arcanine
+|
+|upkeep
+|turn|5
+|
+|t:|1798391673
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Salamence|Hyper Voice|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|151/207
+|move|p1a: Sylveon|Yawn|p2a: Kingambit
+|-start|p2a: Kingambit|move: Yawn|[of] p1a: Sylveon
+|
+|upkeep
+|turn|6
+|
+|t:|1798391676
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Sylveon|Hyper Voice|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-end|p2a: Kingambit|move: Yawn|[silent]
+|-status|p2a: Kingambit|slp
+|upkeep
+|turn|7
+|
+|t:|1798391679
+|move|p1b: Salamence|Hyper Voice|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|124/207 slp
+|move|p1a: Sylveon|Hyper Voice|p2a: Kingambit
+|-damage|p2a: Kingambit|4/207 slp
+|cant|p2a: Kingambit|slp
+|
+|upkeep
+|turn|8
+|
+|t:|1798391682
+|move|p1a: Sylveon|Detect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p1b: Salamence|Draco Meteor|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2a: Kingambit
+|
+|win|Opponent

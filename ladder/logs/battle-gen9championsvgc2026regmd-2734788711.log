@@ -1,0 +1,232 @@
+|t:|1798314533
+|gametype|doubles
+|player|p1|Opponent|266|2033
+|player|p2|StockvishMetagross|265|1982
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798314544
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798314548
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Raichu|Fake Out|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|2
+|
+|t:|1798314550
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Delphox|Encore|p2a: Raichu
+|-start|p2a: Raichu|Encore
+|move|p2a: Raichu|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2a: Raichu
+|move|p1b: Sylveon|Hyper Voice|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Raichu|46/137
+|
+|upkeep
+|turn|3
+|
+|t:|1798314555
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1a: Delphox|Encore||[still]
+|-fail|p1a: Delphox
+|move|p1b: Sylveon|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Staraptor|75/189
+|-damage|p2b: Ceruledge|116/150
+|
+|upkeep
+|turn|4
+|
+|t:|1798314558
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Delphox|Psychic|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|45/100
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1b: Sylveon
+|move|p1b: Sylveon|Yawn|p2b: Ceruledge
+|-start|p2b: Ceruledge|move: Yawn|[of] p1b: Sylveon
+|
+|upkeep
+|turn|5
+|
+|t:|1798314560
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Delphox
+|-activate|p1a: Delphox|move: Protect
+|
+|-end|p2b: Ceruledge|move: Yawn|[silent]
+|-status|p2b: Ceruledge|slp
+|upkeep
+|
+|t:|1798314560
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|turn|6
+|
+|t:|1798314563
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|75/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798314567
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150 slp
+|move|p1b: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|23/189|[from] Recoil
+|move|p1a: Basculegion|Liquidation|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|upkeep
+|
+|t:|1798314567
+|switch|p1b: Delphox|Delphox-Mega, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|8
+|
+|t:|1798314570
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Delphox|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|
+|upkeep
+|turn|9
+|
+|t:|1798314572
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|46/137
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1a: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Delphox|Encore|p2b: Staraptor
+|-start|p2b: Staraptor|Encore
+|
+|upkeep
+|
+|t:|1798314572
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|10
+|
+|t:|1798314574
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|155/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|
+|upkeep
+|turn|11
+|
+|t:|1798314577
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1b: Delphox|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|move|p1a: Basculegion|Liquidation|p2a: Kingambit
+|-damage|p2a: Kingambit|91/207
+|-unboost|p2a: Kingambit|def|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|
+|upkeep
+|turn|12
+|
+|t:|1798314579
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-end|p2b: Staraptor|Encore
+|upkeep
+|turn|13
+|
+|t:|1798314581
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

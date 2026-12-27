@@ -1,0 +1,214 @@
+|t:|1798386850
+|gametype|doubles
+|player|p1|Opponent|1|1836
+|player|p2|StockvishTyranitar|265|1916
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798386920
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: arcaninehisui|Arcanine-Hisui, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798386935
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|65/100
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: arcaninehisui|Flare Blitz|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|149/172
+|move|p2a: Dragonite|Dragon Pulse|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1798386951
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|2
+|
+|t:|1798386966
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: arcaninehisui|Flare Blitz|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Primarina|Moonblast|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|upkeep
+|
+|t:|1798386967
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|3
+|
+|t:|1798386982
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|switch|p2b: Farigiraf|Farigiraf, L50, M|227/227
+|move|p2a: Basculegion|Aqua Jet|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|87/100
+|move|p1b: Primarina|Moonblast|p2b: Farigiraf
+|-damage|p2b: Farigiraf|131/227
+|
+|-heal|p1a: Rillaboom|93/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|145/227|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798386998
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-damage|p2b: Farigiraf|84/227
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|140/227|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|68/100
+|
+|-heal|p1a: Rillaboom|74/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|154/227|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798387013
+|switch|p1a: arcaninehisui|Arcanine-Hisui, L50, F|100/100
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Basculegion|Last Respects|p1a: arcaninehisui
+|-enditem|p1a: arcaninehisui|Focus Sash
+|-damage|p1a: arcaninehisui|1/100
+|move|p1b: Primarina|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|100/197
+|
+|-heal|p1a: arcaninehisui|6/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|112/197|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|168/227|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798387028
+|move|p1a: arcaninehisui|Protect|p1a: arcaninehisui
+|-singleturn|p1a: arcaninehisui|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2b: Farigiraf|Thunderbolt|p1a: arcaninehisui
+|-activate|p1a: arcaninehisui|move: Protect
+|
+|-heal|p1a: arcaninehisui|12/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|124/197|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|182/227|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798387043
+|switch|p1a: Rillaboom|Rillaboom, L50, M|74/100
+|move|p2a: Basculegion|Aqua Jet|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|60/100
+|move|p2b: Farigiraf|Psychic|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|22/100
+|move|p1b: Primarina|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|36/197
+|
+|-heal|p1a: Rillaboom|28/100|[from] Grassy Terrain
+|-heal|p2a: Basculegion|48/197|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|196/227|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798387058
+|move|p1a: Rillaboom|Wood Hammer|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Rillaboom|20/100y|[from] Recoil
+|move|p2b: Farigiraf|Thunderbolt|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|62/100
+|move|p1b: Primarina|Hyper Voice|p2b: Farigiraf
+|-damage|p2b: Farigiraf|111/227
+|
+|-heal|p1b: Primarina|68/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798387060
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|9
+|
+|t:|1798387075
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Farigiraf|Thunderbolt|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|-heal|p1b: Primarina|74/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798387076
+|switch|p1a: arcaninehisui|Arcanine-Hisui, L50, F|12/100
+|turn|10
+|
+|t:|1798387091
+|move|p1b: Primarina|Protect||[still]
+|-fail|p1b: Primarina
+|move|p2a: Sneasler|Dire Claw|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: arcaninehisui|Head Smash|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|turn|11
+|
+|t:|1798387106
+|move|p2a: Sneasler|Dire Claw|p1a: arcaninehisui
+|-resisted|p1a: arcaninehisui|1
+|-damage|p1a: arcaninehisui|0 fnt
+|faint|p1a: arcaninehisui
+|
+|win|StockvishTyranitar

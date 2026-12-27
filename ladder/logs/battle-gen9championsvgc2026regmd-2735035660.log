@@ -1,0 +1,157 @@
+|t:|1798367566
+|gametype|doubles
+|player|p1|Opponent|265|1632
+|player|p2|Stockvishy|170|1738
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798367593
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798367603
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|109/226
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|165/226|[from] item: Sitrus Berry
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798367613
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|60/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Farigiraf|47/226
+|-damage|p2b: Dragonite|89/168
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798367614
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|3
+|
+|t:|1798367624
+|move|p2a: Farigiraf|Psychic|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|41/100
+|move|p1b: Heatran|Power Gem|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|13/168
+|move|p2b: Dragonite|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|
+|t:|1798367625
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|4
+|
+|t:|1798367635
+|move|p2a: Farigiraf|Psychic|p1a: Ninetales
+|-damage|p1a: Ninetales|65/100
+|move|p1b: Heatran|Flash Cannon|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1a: Ninetales|Hypnosis|p2a: Farigiraf
+|-status|p2a: Farigiraf|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798367637
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798367643
+|cant|p2a: Farigiraf|slp
+|move|p1b: Heatran|Earth Power|p2b: Basculegion
+|-damage|p2b: Basculegion|135/210
+|move|p2b: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|13/100
+|move|p1a: Ninetales|Freeze-Dry|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|31/210
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798367653
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Basculegion|Aqua Jet|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Kingambit|177/207
+|-damage|p2b: Basculegion|1/210
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798367662
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Kingambit|146/207
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Iron Head|p1a: Ninetales
+|-supereffective|p1a: Ninetales|2
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|win|Stockvishy

@@ -1,0 +1,181 @@
+|t:|1798347883
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2127
+|player|p2|Opponent|2|2030
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798347892
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798347894
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|227/277
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|cant|p1a: Regidrago|flinch
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798347897
+|switch|p1a: Basculegion|Basculegion, L50, M|227/227
+|move|p1b: Whimsicott|Encore|p2a: Salamence
+|-start|p2a: Salamence|Encore
+|move|p2a: Salamence|Tailwind||[still]
+|-fail|p2a: Salamence
+|move|p2b: Sneasler|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|
+|upkeep
+|turn|3
+|
+|t:|1798347899
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Sneasler|Gunk Shot|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|2
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/137
+|move|p1b: Whimsicott|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|51/100
+|move|p1a: Basculegion|Wave Crash|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|40/100
+|-damage|p1a: Basculegion|188/227|[from] Recoil
+|
+|upkeep
+|turn|4
+|
+|t:|1798347903
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Sneasler|Gunk Shot|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|98/227
+|move|p2a: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798347905
+|switch|p1a: Regidrago|Regidrago, L50|227/277
+|turn|5
+|
+|t:|1798347907
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1a: Regidrago|Dragon Energy|p2b: Sylveon|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-immune|p2b: Sylveon
+|
+|upkeep
+|turn|6
+|
+|t:|1798347909
+|switch|p2a: Sneasler|Sneasler, L50, M|51/100
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2b: Sylveon|Hyper Voice|p1b: Whimsicott|[spread] 
+|-activate|p1a: Regidrago|move: Protect
+|-activate|p1b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798347912
+|switch|p1a: Kingambit|Kingambit, L50, M|193/193
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen1|[silent]
+|move|p1b: Whimsicott|Moonblast|p2b: Sylveon
+|-damage|p2b: Sylveon|68/100
+|move|p2a: Sneasler|Close Combat|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Whimsicott
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit
+|-damage|p1a: Kingambit|90/193
+|
+|upkeep
+|
+|t:|1798347913
+|switch|p1b: Regidrago|Regidrago, L50|227/277
+|turn|8
+|
+|t:|1798347915
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Regidrago|move: Protect
+|
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798347917
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-end|p1a: Kingambit|fallen1|[silent]
+|move|p1b: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a
+|-immune|p2b: Sylveon
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Regidrago|200/277|[from] item: Life Orb
+|move|p2b: Sylveon|Hyper Voice|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|win|Opponent

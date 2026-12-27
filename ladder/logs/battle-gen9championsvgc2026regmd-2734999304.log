@@ -1,0 +1,151 @@
+|t:|1798357034
+|gametype|doubles
+|player|p1|Opponent|170|1586
+|player|p2|Stockvishy|170|1674
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798357043
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798357045
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Arcanine|[spread] 
+|-activate|p1a: Arcanine|move: Protect
+|-miss|p2b: Dragonite|p1b: Gholdengo
+|move|p1b: Gholdengo|Shadow Ball|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/210
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798357047
+|move|p2a: Basculegion|Aqua Jet|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/100
+|move|p1a: Arcanine|Head Smash|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|47/168
+|move|p2b: Dragonite|Heat Wave|p1a: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|2
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Gholdengo|23/100
+|faint|p1a: Arcanine
+|move|p1b: Gholdengo|Make It Rain|p2a: Basculegion|[spread] p2a
+|-miss|p1b: Gholdengo|p2b: Dragonite
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Basculegion
+|-damage|p1b: Gholdengo|13/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798357049
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|3
+|
+|t:|1798357052
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Brave Bird|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-damage|p1a: Staraptor|91/100|[from] Recoil
+|move|p2a: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|59/100
+|-status|p1a: Staraptor|slp
+|move|p1b: Gholdengo|Make It Rain|p2a: Sneasler
+|-damage|p2a: Sneasler|54/155
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|3/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798357052
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798357054
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Sneasler|Dire Claw|p1a: Kingambit
+|-immune|p1a: Kingambit
+|move|p1b: Gholdengo|Make It Rain|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Sneasler|10/155
+|-damage|p2b: Kingambit|186/207
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|0 fnt|[from] item: Life Orb
+|faint|p1b: Gholdengo
+|move|p2b: Kingambit|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|82/100
+|
+|upkeep
+|
+|t:|1798357054
+|switch|p1b: Staraptor|Staraptor-Mega, L50, M|59/100 slp
+|turn|5
+|
+|t:|1798357057
+|cant|p1b: Staraptor|slp
+|move|p2a: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|27/100 slp
+|move|p2b: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|turn|6
+|
+|t:|1798357059
+|move|p1a: Kingambit|Swords Dance|p1a: Kingambit
+|-boost|p1a: Kingambit|atk|2
+|move|p2b: Kingambit|Low Kick|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Stockvishy

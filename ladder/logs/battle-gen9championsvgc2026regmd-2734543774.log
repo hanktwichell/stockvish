@@ -1,0 +1,148 @@
+|t:|1798260811
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1826
+|player|p2|Opponent|102|1692
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798260818
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798260821
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Excadrill|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Sucker Punch|p2a: Excadrill
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p2a: Excadrill|High Horsepower|p1a: Salamence
+|-immune|p1a: Salamence
+|
+|upkeep
+|
+|t:|1798260821
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|turn|2
+|
+|t:|1798260823
+|switch|p2b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|move|p1b: Raichu|Fake Out|p2a: Excadrill
+|-resisted|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Raichu|129/137|[from] Sandstorm
+|-damage|p1a: Salamence|162/172|[from] Sandstorm
+|upkeep
+|
+|t:|1798260826
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|3
+|
+|t:|1798260828
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Focus Blast|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|2
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Raichu|121/137|[from] Sandstorm
+|upkeep
+|
+|t:|1798260828
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|100/100
+|turn|4
+|
+|t:|1798260830
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Raichu|113/137|[from] Sandstorm
+|-damage|p2b: Staraptor|94/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798260831
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Gholdengo|Protect||[still]
+|-fail|p2a: Gholdengo
+|move|p1b: Raichu|Zap Cannon|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-crit|p2a: Gholdengo
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Raichu|105/137|[from] Sandstorm
+|-damage|p2b: Staraptor|88/100|[from] Sandstorm
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798260834
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1b: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|StockvishMetagross

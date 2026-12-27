@@ -1,0 +1,757 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734908823",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-27T02:08:36.000Z",
+ "version": "salamence-1.2",
+ "arm": "ace1",
+ "result": "loss",
+ "turns": 15,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734908823",
+ "us": {
+  "name": "StockvishSalamence",
+  "side": "p1",
+  "team": "Recommended S (ladder Snow)",
+  "ratingBefore": 2204,
+  "ratingAfter": 2173,
+  "preview": [
+   "Ninetales-Alola",
+   "Glimmora",
+   "Raichu",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Kingambit",
+   "Ceruledge",
+   "Ninetales-Alola",
+   "Staraptor"
+  ],
+  "leads": [
+   "Kingambit",
+   "Ceruledge"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Protect",
+     "Sucker Punch",
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Bitter Blade",
+     "Ally Switch"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Tailwind",
+     "Brave Bird",
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1983,
+  "preview": [
+   "Basculegion",
+   "Delphox",
+   "Kingambit",
+   "Salamence",
+   "Sneasler",
+   "Sylveon"
+  ],
+  "brought": [
+   "Delphox",
+   "Sneasler",
+   "Salamence",
+   "Basculegion"
+  ],
+  "leads": [
+   "Delphox",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Delphox",
+    "moves": [
+     "Psychic",
+     "Encore"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Protect",
+     "Close Combat",
+     "Fake Out"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Hyper Voice",
+     "Protect",
+     "Draco Meteor"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Aqua Jet",
+     "Liquidation",
+     "Protect",
+     "Last Respects"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7200:ad:mem=mem-salamence-v1.2.json:mw=0.9/4:own:op:bk:tp=teams_md.json:path=salamence-v1.2/salamence-engine",
+  "decisions": 18,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4516",
+   "engine": true,
+   "info": [
+    "worlds 4 searches 145 value 0.711"
+   ],
+   "policy": [
+    {
+     "choice": "team 4516",
+     "p": 1
+    }
+   ],
+   "memory": 49
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4, move 2 2",
+   "engine": true,
+   "info": [
+    "sims 40102 steps 1348 worlds 5 depth 1.5 value 0.621"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.357,
+     "v": 0.621
+    },
+    {
+     "choice": "move 4, move 2 1",
+     "p": 0.325,
+     "v": 0.621
+    },
+    {
+     "choice": "move 3 1, move 2 2",
+     "p": 0.209,
+     "v": 0.621
+    },
+    {
+     "choice": "move 3 1, move 1",
+     "p": 0.088,
+     "v": 0.621
+    },
+    {
+     "choice": "move 4, switch 4",
+     "p": 0.019,
+     "v": 0.618
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 43737 steps 1656 worlds 5 depth 1.6 value 0.422"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1",
+     "p": 0.7,
+     "v": 0.422
+    },
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.133,
+     "v": 0.422
+    },
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.088,
+     "v": 0.422
+    },
+    {
+     "choice": "switch 3, move 3 1",
+     "p": 0.079,
+     "v": 0.422
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 38925 steps 1636 worlds 4 depth 1.7 value 0.762"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.509,
+     "v": 0.763
+    },
+    {
+     "choice": "switch 3, move 1 2",
+     "p": 0.389,
+     "v": 0.762
+    },
+    {
+     "choice": "switch 3, move 3 1",
+     "p": 0.082,
+     "v": 0.762
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.019,
+     "v": 0.762
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 59548 steps 2708 worlds 5 depth 1.7 value 0.696"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.329,
+     "v": 0.696
+    },
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 0.288,
+     "v": 0.696
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.189,
+     "v": 0.696
+    },
+    {
+     "choice": "move 4, move 1 2",
+     "p": 0.149,
+     "v": 0.696
+    },
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.045,
+     "v": 0.696
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 58002 steps 2252 worlds 5 depth 1.9 value 0.725"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.938,
+     "v": 0.725
+    },
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.061,
+     "v": 0.725
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 63625 steps 2508 worlds 6 depth 1.8 value 0.781"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.459,
+     "v": 0.781
+    },
+    {
+     "choice": "switch 4, move 1 2",
+     "p": 0.389,
+     "v": 0.781
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.079,
+     "v": 0.781
+    },
+    {
+     "choice": "switch 3, move 1 1",
+     "p": 0.072,
+     "v": 0.781
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 7,
+   "preview": false,
+   "choice": "switch 4, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 46805 steps 1872 worlds 4 depth 1.8 value 0.759"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1 2",
+     "p": 0.656,
+     "v": 0.759
+    },
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.227,
+     "v": 0.759
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.116,
+     "v": 0.759
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 8,
+   "preview": false,
+   "choice": "move 2 mega, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 62437 steps 2556 worlds 3 depth 1.7 value 0.802"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 mega, move 4",
+     "p": 0.438,
+     "v": 0.802
+    },
+    {
+     "choice": "move 3 2 mega, move 3 1",
+     "p": 0.206,
+     "v": 0.802
+    },
+    {
+     "choice": "move 2 mega, move 1 2",
+     "p": 0.186,
+     "v": 0.802
+    },
+    {
+     "choice": "move 2 mega, move 3 1",
+     "p": 0.17,
+     "v": 0.802
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 9,
+   "preview": false,
+   "choice": "move 3 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 55908 steps 2612 worlds 5 depth 1.8 value 0.827"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 3 1",
+     "p": 0.793,
+     "v": 0.827
+    },
+    {
+     "choice": "switch 3, move 1 2",
+     "p": 0.116,
+     "v": 0.827
+    },
+    {
+     "choice": "switch 3, move 1 1",
+     "p": 0.068,
+     "v": 0.827
+    },
+    {
+     "choice": "move 3 2, move 1 1",
+     "p": 0.023,
+     "v": 0.827
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 10,
+   "preview": false,
+   "choice": "move 1 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 51365 steps 1824 worlds 3 depth 2.1 value 0.851"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 0.934,
+     "v": 0.851
+    },
+    {
+     "choice": "move 1 2, move 4",
+     "p": 0.059,
+     "v": 0.85
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 11,
+   "preview": false,
+   "choice": "move 3 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 69842 steps 3420 worlds 5 depth 1.7 value 0.770"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 3 1",
+     "p": 0.602,
+     "v": 0.77
+    },
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.15,
+     "v": 0.77
+    },
+    {
+     "choice": "switch 3, move 1 2",
+     "p": 0.145,
+     "v": 0.77
+    },
+    {
+     "choice": "switch 3, move 3 2",
+     "p": 0.084,
+     "v": 0.769
+    },
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 0.01,
+     "v": 0.769
+    },
+    {
+     "choice": "move 3 2, move 1 1",
+     "p": 0.006,
+     "v": 0.758
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 12,
+   "preview": false,
+   "choice": "move 3 1, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 76248 steps 2976 worlds 3 depth 1.8 value 0.737"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 4",
+     "p": 0.276,
+     "v": 0.737
+    },
+    {
+     "choice": "move 3 2, move 4",
+     "p": 0.251,
+     "v": 0.737
+    },
+    {
+     "choice": "move 2, move 4",
+     "p": 0.25,
+     "v": 0.737
+    },
+    {
+     "choice": "move 4, move 1 2",
+     "p": 0.12,
+     "v": 0.737
+    },
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.049,
+     "v": 0.737
+    },
+    {
+     "choice": "switch 3, move 3 2",
+     "p": 0.046,
+     "v": 0.737
+    },
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 0.006,
+     "v": 0.734
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 12,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 13072 steps 432 worlds 3 depth 2.0 value 0.767"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1,
+     "v": 0.767
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 13,
+   "preview": false,
+   "choice": "move 1, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 62382 steps 2556 worlds 4 depth 1.7 value 0.487"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.339,
+     "v": 0.488
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.306,
+     "v": 0.487
+    },
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.158,
+     "v": 0.487
+    },
+    {
+     "choice": "move 3 2, move 2 1",
+     "p": 0.105,
+     "v": 0.487
+    },
+    {
+     "choice": "move 3 2, move 1 1",
+     "p": 0.091,
+     "v": 0.487
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 14,
+   "preview": false,
+   "choice": "move 1 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 124199 steps 5340 worlds 5 depth 1.8 value 0.294"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 1",
+     "p": 0.31,
+     "v": 0.295
+    },
+    {
+     "choice": "move 1 1, move 1",
+     "p": 0.248,
+     "v": 0.294
+    },
+    {
+     "choice": "move 3 2, move 3 2",
+     "p": 0.164,
+     "v": 0.294
+    },
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 0.111,
+     "v": 0.294
+    },
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.093,
+     "v": 0.294
+    },
+    {
+     "choice": "move 4, move 3 2",
+     "p": 0.031,
+     "v": 0.293
+    },
+    {
+     "choice": "switch 4, move 3 2",
+     "p": 0.016,
+     "v": 0.293
+    },
+    {
+     "choice": "move 1 1, move 3 2",
+     "p": 0.01,
+     "v": 0.293
+    },
+    {
+     "choice": "move 4, switch 4",
+     "p": 0.007,
+     "v": 0.29
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 14,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 15,
+   "preview": false,
+   "choice": "move 2 2, pass",
+   "engine": true,
+   "info": [
+    "belief 0.250",
+    "sims 149705 steps 39232 worlds 3 depth 0.7 value 0.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2",
+     "p": 0.373,
+     "v": 0
+    },
+    {
+     "choice": "move 4",
+     "p": 0.216,
+     "v": 0
+    },
+    {
+     "choice": "move 2 1",
+     "p": 0.166,
+     "v": 0
+    },
+    {
+     "choice": "move 1",
+     "p": 0.166,
+     "v": 0
+    },
+    {
+     "choice": "move 3 1",
+     "p": 0.05,
+     "v": 0
+    },
+    {
+     "choice": "move 3 2",
+     "p": 0.028,
+     "v": 0
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

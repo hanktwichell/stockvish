@@ -1,0 +1,173 @@
+|t:|1798384177
+|gametype|doubles
+|player|p1|Opponent|miku-ground|2000
+|player|p2|StockvishDragonite|102|1976
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Volcarona, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798384258
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Heatran|Heatran, L50, M|198/198
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798384287
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1b: Floette|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|77/227
+|move|p2b: Basculegion|Wave Crash|p1b: Floette
+|-damage|p1b: Floette|11/100
+|-damage|p2b: Basculegion|26/227|[from] Recoil
+|move|p1a: Rillaboom|High Horsepower|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|86/198
+|move|p2a: Heatran|Flash Cannon|p1b: Floette
+|-supereffective|p1b: Floette|1
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-heal|p2b: Basculegion|40/227|[from] Grassy Terrain
+|-heal|p2a: Heatran|98/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798384289
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798384308
+|switch|p2a: Kingambit|Kingambit, L50, M|193/193
+|move|p2b: Basculegion|Aqua Jet|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|82/100
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|93/193
+|
+|-heal|p1b: Basculegion|88/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|105/193|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798384311
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|3
+|
+|t:|1798384328
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|65/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|29/193
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-heal|p2a: Kingambit|41/193|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798384329
+|switch|p1a: Basculegion|Basculegion, L50, M|88/100
+|turn|4
+|
+|t:|1798384348
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Incineroar|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p1a: Basculegion|94/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|53/193|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798384372
+|move|p2a: Kingambit|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|23/100
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|81/189
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Staraptor|66/189|[from] Recoil
+|move|p1b: Incineroar|Flare Blitz|p2b: Staraptor
+|-damage|p2b: Staraptor|9/189
+|-damage|p1b: Incineroar|90/100|[from] Recoil
+|
+|-heal|p1b: Incineroar|96/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|65/193|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798384378
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|35/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|60/100|[from] item: Sitrus Berry
+|move|p1b: Incineroar|Flare Blitz|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798384381
+|switch|p2a: Heatran|Heatran, L50, M|98/198
+|move|p2b: Staraptor|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Incineroar
+|
+|win|StockvishDragonite

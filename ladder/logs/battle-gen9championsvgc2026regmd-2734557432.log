@@ -1,0 +1,182 @@
+|t:|1798263835
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1833
+|player|p2|Opponent|101|1852
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, F|
+|teampreview|4
+|
+|t:|1798263842
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798263845
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kangaskhan|Hammer Arm|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Kangaskhan|spe|1
+|faint|p1b: Kingambit
+|move|p1a: Arcanine|Flare Blitz|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|43/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798263846
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Kangaskhan|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|turn|2
+|
+|t:|1798263849
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Kangaskhan|Hammer Arm|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Kangaskhan|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|11/100
+|-damage|p2b: Sylveon|72/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798263852
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p1a: Arcanine|Extreme Speed|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|0 fnt
+|faint|p2a: Kangaskhan
+|move|p2b: Sylveon|Hyper Voice|p1a: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|157/202
+|-damage|p1b: Rillaboom|131/204
+|
+|-heal|p2b: Sylveon|78/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|143/204|[from] Grassy Terrain
+|-heal|p1a: Arcanine|169/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798263853
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|4
+|
+|t:|1798263856
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Rillaboom|Fake Out||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Rillaboom
+|move|p2a: Torkoal|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Rillaboom|155/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798263856
+|switch|p1a: Salamence|Salamence-Mega, L50, M|172/172
+|turn|5
+|
+|t:|1798263859
+|move|p2a: Torkoal|Earth Power|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|122/204
+|-unboost|p1b: Rillaboom|spd|1
+|move|p2b: Farigiraf|Psychic Noise|p1b: Rillaboom
+|-damage|p1b: Rillaboom|50/204
+|-start|p1b: Rillaboom|move: Heal Block
+|move|p1b: Rillaboom|Wood Hammer|p2a: Torkoal
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|66/100
+|-damage|p1b: Rillaboom|30/204|[from] Recoil
+|move|p1a: Salamence|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Torkoal|16/100
+|-damage|p2b: Farigiraf|57/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Torkoal|22/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|63/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798263861
+|move|p1a: Salamence|Draco Meteor|p2b: Farigiraf
+|-damage|p2b: Farigiraf|3/100
+|-unboost|p1a: Salamence|spa|2
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|27/100|[from] item: Sitrus Berry
+|move|p1b: Rillaboom|High Horsepower|p2b: Farigiraf
+|-damage|p2b: Farigiraf|1/100
+|move|p2a: Torkoal|Earth Power|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Torkoal|28/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|7/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798263863
+|move|p2a: Torkoal|Earth Power|p1a: Salamence
+|-immune|p1a: Salamence
+|move|p2b: Farigiraf|Psychic Noise|p1a: Salamence
+|-damage|p1a: Salamence|111/172
+|-start|p1a: Salamence|move: Heal Block
+|move|p1a: Salamence|Draco Meteor|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Torkoal|35/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798263863
+|switch|p2b: Sylveon|Sylveon, L50, F|78/100
+|turn|8
+|
+|t:|1798263866
+|move|p2a: Torkoal|Earth Power|p1a: Salamence
+|-immune|p1a: Salamence
+|move|p2b: Sylveon|Hyper Voice|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|Opponent

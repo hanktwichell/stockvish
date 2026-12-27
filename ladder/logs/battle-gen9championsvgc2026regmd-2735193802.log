@@ -1,0 +1,165 @@
+|t:|1798398904
+|gametype|doubles
+|player|p1|Stockvishy|170|1733
+|player|p2|Opponent|169|1546
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Scovillain, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798398934
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1798398954
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2b: Garchomp|[spread] p2b
+|-miss|p1a: Charizard|p2a: Froslass
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|57/100
+|move|p2b: Garchomp|Rock Slide|p1b: Whimsicott|[spread] p1a
+|-miss|p2b: Garchomp|p1b: Whimsicott
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p2a: Froslass|Shadow Ball|p1b: Whimsicott
+|-damage|p1b: Whimsicott|35/137
+|-unboost|p1b: Whimsicott|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798398956
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798398976
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|63/100
+|move|p1a: Sneasler|Rock Tomb|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|55/100
+|-unboost|p2a: Kingambit|spe|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798399003
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|75/100
+|move|p2b: Basculegion|Liquidation|p1a: Sneasler
+|-damage|p1a: Sneasler|83/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798399030
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Indeedee|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|34/100
+|move|p2b: Basculegion|Liquidation|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798399041
+|switch|p1a: Whimsicott|Whimsicott, L50, F|35/137
+|switch|p2a: Froslass|Froslass-Mega, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|5
+|
+|t:|1798399045
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Froslass|Blizzard|p1b: Indeedee|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-damage|p1b: Indeedee|89/177
+|move|p1b: Indeedee|Psychic|p2a: Froslass
+|-crit|p2a: Froslass
+|-damage|p2a: Froslass|31/100
+|-unboost|p2a: Froslass|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798399049
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Indeedee|Psychic|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Basculegion|Liquidation|p1b: Indeedee
+|-damage|p1b: Indeedee|7/177
+|-unboost|p1b: Indeedee|def|1
+|-damage|p2b: Basculegion|18/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798399050
+|switch|p2a: Garchomp|Garchomp, L50, M|57/100
+|turn|7
+|
+|t:|1798399077
+|move|p1a: Whimsicott|Moonblast|p2a: Garchomp
+|-supereffective|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p1b: Indeedee|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Stockvishy

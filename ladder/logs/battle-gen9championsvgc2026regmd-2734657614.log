@@ -1,0 +1,202 @@
+|t:|1798290610
+|gametype|doubles
+|player|p1|Stockvishy|266|1839
+|player|p2|Opponent|101|1723
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798290619
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|177/177
+|switch|p1b: Rillaboom|Rillaboom, L50, F|199/199
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798290622
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Kangaskhan|Fake Out|p1b: Rillaboom
+|-damage|p1b: Rillaboom|159/199
+|move|p1a: Froslass|Blizzard|p2a: Kangaskhan|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|61/100
+|-damage|p2b: Farigiraf|62/100
+|cant|p1b: Rillaboom|flinch
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Farigiraf|69/100|[from] Grassy Terrain
+|-heal|p2a: Kangaskhan|67/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|171/199|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798290625
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p2b: Farigiraf|Psychic Noise|p1b: Rillaboom
+|-damage|p1b: Rillaboom|105/199
+|-start|p1b: Rillaboom|move: Heal Block
+|move|p1b: Rillaboom|Wood Hammer|p2a: Torkoal
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|61/100
+|-damage|p1b: Rillaboom|83/199|[from] Recoil
+|move|p1a: Froslass|Aurora Veil||[still]
+|-fail|p1a: Froslass
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Torkoal|67/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|75/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798290629
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Torkoal|Earth Power|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|39/199
+|move|p2b: Farigiraf|Psychic Noise|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Torkoal|74/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|81/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798290631
+|switch|p1b: Heatran|Heatran, L50, M|168/168
+|turn|4
+|
+|t:|1798290634
+|move|p2b: Farigiraf|Helping Hand|p2a: Torkoal
+|-singleturn|p2a: Torkoal|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Torkoal|Earth Power|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Froslass|Shadow Ball|p2a: Torkoal
+|-damage|p2a: Torkoal|26/100
+|-unboost|p2a: Torkoal|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Torkoal|32/100|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|87/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798290637
+|move|p2b: Farigiraf|Helping Hand|p2a: Torkoal
+|-singleturn|p2a: Torkoal|Helping Hand|[of] p2b: Farigiraf
+|move|p2a: Torkoal|Earth Power|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-enditem|p1b: Heatran|Shuca Berry|[eat]
+|-enditem|p1b: Heatran|Shuca Berry|[weaken]
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p1a: Froslass|Blizzard|p2a: Torkoal|[spread] p2a
+|-miss|p1a: Froslass|p2b: Farigiraf
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Farigiraf|93/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798290637
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|67/100
+|turn|6
+|
+|t:|1798290639
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kangaskhan|Sucker Punch|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|51/177
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|23/177
+|-hitcount|p1a: Froslass|2
+|move|p1b: Basculegion|Wave Crash|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|34/100
+|-damage|p1b: Basculegion|174/197|[from] Recoil
+|move|p1a: Froslass|Blizzard|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|4/100
+|-damage|p2b: Farigiraf|58/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798290642
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Kangaskhan|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|32/197
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-hitcount|p1: Basculegion|2
+|move|p2b: Farigiraf|Thunderbolt|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798290645
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|move|p2a: Kangaskhan|Hammer Arm|p1a: Froslass
+|-immune|p1a: Froslass
+|move|p1a: Froslass|Blizzard|p2a: Kangaskhan|[spread] p2b
+|-miss|p1a: Froslass|p2a: Kangaskhan
+|-damage|p2b: Sylveon|72/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798290647
+|switch|p2a: Farigiraf|Farigiraf, L50, M|58/100
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798290649
+|switch|p2a: Kangaskhan|Kangaskhan-Mega, L50, F|4/100
+|move|p2b: Sylveon|Quick Attack|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|win|Opponent

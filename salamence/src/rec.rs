@@ -27,16 +27,41 @@ pub struct Target<'a> {
     pub alive: [u8; 8],
 }
 
+/// Bytes of a record without choices: the position and the tail of a full one.
+pub const LITE: usize = 8 * (7 * 2 + NS + ND) + 2 * NF + 34;
+
+/// A record that teaches the win chance alone, five times smaller: as `write`, without options and mixes.
+pub fn write_lite(b: &Battle, t: &Target, w: &mut impl Write) -> std::io::Result<()> {
+    let mut cards: Cards<()> = Cards::new();
+    let s = snap(b, &mut cards, |_| ());
+    let mut o: Vec<u8> = Vec::with_capacity(LITE);
+    head(b, &s, &mut o);
+    o.extend([0; 4]); o.extend([255; 4]);
+    tail(b, t, &mut o);
+    assert!(o.len() == LITE);
+    w.write_all(&o)
+}
+
+fn head(b: &Battle, s: &Snap, o: &mut Vec<u8>) {
+    for sd in 0..2 { for i in 0..4 { let v: [u16; 7] = if s.at[sd][i] == EMPTY { [0; 7] } else { let m = &b.sides[sd].mons[s.at[sd][i] as usize]; let mut x = [m.species + 1, m.item, m.ability, 0, 0, 0, 0]; for k in 0..m.nmoves as usize { x[3 + k] = m.moves[k] + 1 } x }; for x in v { o.extend(x.to_le_bytes()) } } }
+    for sd in 0..2 { for i in 0..4 { let mut f = [0.0; NS]; if s.at[sd][i] != EMPTY { static_feats(&b.sides[sd].mons[s.at[sd][i] as usize], &mut f) } o.extend(f.map(q)); } }
+    for sd in 0..2 { for i in 0..4 { o.extend(s.dynf[sd][i].map(q)) } }
+    for sd in 0..2 { let mut f = [0.0; NF]; field_feats(b, sd, &mut f); o.extend(f.map(q)); }
+}
+
+fn tail(b: &Battle, t: &Target, o: &mut Vec<u8>) {
+    o.extend(t.alive);
+    o.extend(t.value.to_le_bytes()); o.extend(t.outcome.to_le_bytes()); o.extend(t.weight.to_le_bytes()); o.extend(t.group.to_le_bytes());
+    o.push(t.turn); o.push((b.request == RequestKind::Switch) as u8);
+}
+
 /// Layout: ids u16 [8][7], static i8 [8][NS], dyn i8 [8][ND], field i8 [2][NF], then per side: per slot MAXO options
 /// × (NO i8, move u16, target u8), then per side MAXT × (slot0 u8, slot1 u8, weight u16), per side 4 × ... , tail.
 pub fn write(b: &Battle, t: &Target, w: &mut impl Write) -> std::io::Result<bool> {
     let mut cards: Cards<()> = Cards::new();
     let s = snap(b, &mut cards, |_| ());
     let mut o: Vec<u8> = Vec::with_capacity(SIZE);
-    for sd in 0..2 { for i in 0..4 { let v: [u16; 7] = if s.at[sd][i] == EMPTY { [0; 7] } else { let m = &b.sides[sd].mons[s.at[sd][i] as usize]; let mut x = [m.species + 1, m.item, m.ability, 0, 0, 0, 0]; for k in 0..m.nmoves as usize { x[3 + k] = m.moves[k] + 1 } x }; for x in v { o.extend(x.to_le_bytes()) } } }
-    for sd in 0..2 { for i in 0..4 { let mut f = [0.0; NS]; if s.at[sd][i] != EMPTY { static_feats(&b.sides[sd].mons[s.at[sd][i] as usize], &mut f) } o.extend(f.map(q)); } }
-    for sd in 0..2 { for i in 0..4 { o.extend(s.dynf[sd][i].map(q)) } }
-    for sd in 0..2 { let mut f = [0.0; NF]; field_feats(b, sd, &mut f); o.extend(f.map(q)); }
+    head(b, &s, &mut o);
     let mut nopt = [[0u8; 2]; 2];
     let mut known = [[255u8; 2]; 2];
     let mut opts: [[Vec<SlotChoice>; 2]; 2] = Default::default();
@@ -65,9 +90,7 @@ pub fn write(b: &Battle, t: &Target, w: &mut impl Write) -> std::io::Result<bool
     // tail
     for sd in 0..2 { o.extend(nopt[sd]); }
     for sd in 0..2 { o.extend(known[sd]); }
-    o.extend(t.alive);
-    o.extend(t.value.to_le_bytes()); o.extend(t.outcome.to_le_bytes()); o.extend(t.weight.to_le_bytes()); o.extend(t.group.to_le_bytes());
-    o.push(t.turn); o.push((b.request == RequestKind::Switch) as u8);
+    tail(b, t, &mut o);
     // bits: slots whose switches clash or megas clash are worked out in training from the options themselves
     while o.len() < SIZE { o.push(0) }
     assert!(o.len() == SIZE, "record of {} bytes, not {}", o.len(), SIZE);

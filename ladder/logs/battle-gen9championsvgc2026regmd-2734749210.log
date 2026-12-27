@@ -1,0 +1,248 @@
+|t:|1798307889
+|gametype|doubles
+|player|p1|Stockvishy|266|1789
+|player|p2|Opponent|1|1610
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798307897
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Politoed|Politoed, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Politoed|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798307900
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|move|p1a: Incineroar|Flare Blitz|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798307902
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Incineroar|Parting Shot|p2b: Golisopod
+|-unboost|p2b: Golisopod|atk|1
+|-unboost|p2b: Golisopod|spa|1
+|
+|t:|1798307905
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173|[from] Parting Shot
+|move|p2a: Rillaboom|High Horsepower|p1a: Floette
+|-damage|p1a: Floette|92/173
+|move|p2b: Golisopod|Leech Life|p1b: Sneasler
+|-resisted|p1b: Sneasler|2
+|-damage|p1b: Sneasler|173/187
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Sneasler|184/187|[from] Grassy Terrain
+|-heal|p1a: Floette|102/173|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798307907
+|switch|p1a: Incineroar|Incineroar, L50, F|172/172
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|switch|p2b: Annihilape|Annihilape, L50, F|100/100
+|move|p2a: Rillaboom|Grassy Glide|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|142/172
+|move|p1b: Sneasler|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|37/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1a: Incineroar|152/172|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|42/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798307909
+|switch|p2a: Golisopod|Golisopod-Mega, L50, M|100/100
+|move|p1b: Sneasler|Rock Slide|p2a: Golisopod|[spread] p2a,p2b
+|-resisted|p2b: Annihilape|1
+|-damage|p2a: Golisopod|86/100
+|-damage|p2b: Annihilape|89/100
+|move|p1a: Incineroar|Parting Shot|p2a: Golisopod
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2a: Golisopod|spa|1
+|
+|t:|1798307912
+|switch|p1a: Floette|Floette-Eternal, L50, F|102/173|[from] Parting Shot
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Floette|112/173|[from] Grassy Terrain
+|-heal|p2b: Annihilape|95/100|[from] Grassy Terrain
+|-heal|p2a: Golisopod|92/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798307914
+|switch|p1b: Incineroar|Incineroar, L50, F|152/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Moonblast|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|move|p2a: Golisopod|Iron Head|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-weather|none
+|-heal|p1b: Incineroar|162/172|[from] Grassy Terrain
+|-heal|p2a: Golisopod|98/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798307916
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2b: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798307919
+|switch|p2b: Rillaboom|Rillaboom, L50, F|42/100
+|move|p1a: Rillaboom|Grassy Glide|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|23/100
+|move|p1b: Incineroar|Throat Chop|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Golisopod|Leech Life|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|70/204
+|-heal|p2a: Golisopod|100/100|[from] drain|[of] p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Incineroar|172/172|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|82/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798307919
+|switch|p2b: Politoed|Politoed, L50, M|100/100
+|turn|7
+|
+|t:|1798307921
+|move|p2b: Politoed|Weather Ball|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Rillaboom|Wood Hammer|p2b: Politoed
+|-supereffective|p2b: Politoed|1
+|-damage|p2b: Politoed|0 fnt
+|faint|p2b: Politoed
+|-damage|p1a: Rillaboom|27/204|[from] Recoil
+|move|p2a: Golisopod|Leech Life|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798307924
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|turn|8
+|
+|t:|1798307926
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Golisopod|Iron Head|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798307929
+|move|p1a: Sneasler|Rock Slide|p2a: Golisopod
+|-damage|p2a: Golisopod|82/100
+|move|p2a: Golisopod|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|102/187
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Sneasler|113/187|[from] Grassy Terrain
+|-heal|p2a: Golisopod|88/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798307931
+|move|p1a: Sneasler|Rock Slide|p2a: Golisopod
+|-damage|p2a: Golisopod|70/100
+|move|p2a: Golisopod|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|28/187
+|
+|-weather|none
+|-heal|p1a: Sneasler|39/187|[from] Grassy Terrain
+|-heal|p2a: Golisopod|76/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798307933
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Golisopod|Iron Head|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798307935
+|move|p1a: Sneasler|Rock Slide|p2a: Golisopod
+|-damage|p2a: Golisopod|58/100
+|move|p2a: Golisopod|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Opponent

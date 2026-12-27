@@ -32,6 +32,7 @@ const redirect = {
   name: 'redirect',
   setup(b) {
     b.onResolve({filter: /(^|\/)lib\/sd$/}, () => ({path: path.join(__dirname, 'src/sd_shim.js')}));
+    b.onResolve({filter: /(^|\/)random_sets$/}, () => ({path: path.join(__dirname, 'src/random_sets_shim.js')}));
     b.onResolve({filter: /data\/dex\.json$/}, () => ({path: SLIM}));
     b.onResolve({filter: /^\.\/infer$/}, a => ({path: a.path, namespace: 'empty'}));
     b.onResolve({filter: /(^|\/)lib\/replay$/}, a => ({path: a.path, namespace: 'empty'}));
