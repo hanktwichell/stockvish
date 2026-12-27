@@ -128,6 +128,8 @@ async function init() {
   });
   Watch.init();
   Coach.init();
+  Guide.init();
+  Play.init();
   $('#my-paste').addEventListener('input', debounce(() => { localStorage.setItem('vgc.myPaste', $('#my-paste').value); parseMine(); }, 400));
   $('#my-saved').addEventListener('change', loadSavedTeam);
   $('#my-save').addEventListener('click', saveTeam);
@@ -205,7 +207,8 @@ function showTab(name) {
   $('#think-field').classList.toggle('hidden', name !== 'battle');
   if (name === 'meta') Meta.show();
   if (name === 'fair') Fair.show();
-  if (name === 'coach') Coach.render();
+  if (name === 'coach') { Guide.stale(); Coach.render(); }
+  if (name === 'play') Play.show();
 }
 
 async function loadSpecies() {
@@ -1554,9 +1557,10 @@ function leadCoachHtml(r) {
       ${helps.map(x => `<li>${part(x)} is a reason: with ${esc(x.instead)} instead, you win ${x.worth} points less often in these games (±${x.margin}).</li>`).join('')}
       ${o?.clear ? (o.gain > 0 ? `<li>The same four led any other way does worse. The next best, ${pair(o.lead)}, wins ${o.gain} points less often (±${o.margin}).</li>` : `<li>The same four does better led by <b>${pair(o.lead)}</b>: ${-o.gain} points more (±${o.margin}).</li>`) : o ? `<li>Leading the same four with ${pair(o.lead)} is about as good.</li>` : ''}
       ${hurts.map(x => `<li>${part(x)} isn't helping here: with ${esc(x.instead)} instead, you win ${-x.worth} points more often (±${x.margin}).</li>`).join('')}
+      ${r.points ? `<li>These games count on the stat points your set so far has given away for ${r.points.who.map(esc).join(', ')}. ${r.points.clear ? `They make this lead ${r.points.gain > 0 ? 'better' : 'worse'}: you win ${Math.abs(r.points.gain)} points ${r.points.gain > 0 ? 'more' : 'less'} often than against the usual ones (±${r.points.margin}).` : 'Against the usual ones this lead does about as well.'}</li>` : ''}
       ${unsure.length ? `<li class="muted">No clear difference without ${unsure.map(x => `${esc(x.who)}'s ${esc(x.what)}`).join(', ')}.</li>` : ''}
     </ul>
-    <p class="muted small">From ${r.games.toLocaleString()} quick games in ${(r.ms / 1000).toFixed(1)}s, scaled to real battles. The leads shown are ${r.covered}% of what they're likely to open with. The quick games' players look one turn ahead, so they can undervalue plans that pay off later. Damage is each Pokémon's best attack at full HP${S.sheets === 'closed' ? ', against their likeliest sets' : ''}.</p>
+    <p class="muted small">From ${r.games.toLocaleString()} quick games in ${(r.ms / 1000).toFixed(1)}s, scaled to real battles. The leads shown are ${r.covered}% of what they're likely to open with. The quick games' players look one turn ahead, so they can undervalue plans that pay off later. Damage is each Pokémon's best attack at full HP${S.sheets === 'closed' ? ', against their likeliest sets' : r.points ? ', against the middle of their likely stat points' : ''}.</p>
   </div>`;
 }
 
