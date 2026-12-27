@@ -1024,7 +1024,8 @@ r8 (again, new dice), `b64` and `a128`, one second a move each on the 3,000 posi
 - **Wide against narrow directly, after a second** (not in the rule, `lab/wide_narrow.py`): `a128` -5% [-12, +3] against `b64`, on turn 1 -8% [-19, +2]. Not shown. Standing still it was -10% [-15, -5]. The two networks' answers averaged: -3% [-7, +1] against `a128` alone, not shown either.
 - A yardstick: r8 itself gets about 10% better between 100 steps and one second. The new networks bring as much or more at the same second.
 - **What it doesn't say:** that any game is won more often. It is the win chance after thinking, not the move played. `J0.5` judged 11% better standing still and its match showed nothing (51.1 ± 2.0).
-- Weak points: on Metagross's games alone `a128`'s lead is under the 11% of the rule; the 400-step games are few and their intervals wide.
+- Weak points: on Metagross's games alone `a128`'s lead is under the 11% of the rule; from turn 5 on nothing is shown for it (-8% [-21, +8]); the 400-step games are few and their intervals wide.
+- `a128` learned from 300,000 games, `b64` from 600,000, so the two aren't a fair pair for width. `b64`'s 11% is what newer games bring; what width adds at equal time is open. **`c128` against `c64`** is the fair pair: the same one-second test, after the preview check. Checked by the manager's own calculation: -15.8% [-23, -9] and -11.2% [-17, -6].
 
 **By the manager's earlier ruling:** a judge that survives while C doesn't pass means "wait for Salamence v1.5", not a lever of Garchomp's own. The preview check goes on as planned. My own expectation of v1.5 rises: that its networks bring something at full time was a guess until now, and is now likely, though not shown in games.
 
