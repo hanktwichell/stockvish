@@ -112,7 +112,7 @@ fn main() {
         let say = match cmd {
             "vgc" => "id name Stockvish Tyranitar\nvgcok".to_string(), "isready" => "readyok".into(), "quit" => break, "" => continue,
             "position" | "teampreview" => match serde_json::from_str::<Value>(&rest[..rest.rfind('}').map_or(rest.len(), |i| i + 1)]) {
-                Ok(v) => { t.state = v; if cmd == "position" { continue; } let n = t.worlds.min(6); t.preview(arg(&words, "movetime", 3000), n).unwrap_or_else(|e| format!("info error {e}\nbestmove default")) }
+                Ok(mut v) => { convert::someone_stands(&mut v); t.state = v; if cmd == "position" { continue; } let n = t.worlds.min(6); t.preview(arg(&words, "movetime", 3000), n).unwrap_or_else(|e| format!("info error {e}\nbestmove default")) }
                 Err(e) => { t.state = Value::Null; format!("info error {e}") } },
             "go" => { let n = arg(&words, "dets", t.worlds); let game: String = arg(&words, "game", "one".to_string()); t.go(arg(&words, "movetime", 1000), n.max(1), &game, arg(&words, "belief", 0.0)).unwrap_or_else(|e| format!("info error {e}\nbestmove default")) }
             "oppdid" => { let mut w: Vec<&str> = rest.split_whitespace().collect(); let game = if w.first() == Some(&"game") && w.len() > 1 { let g = w[1].to_string(); w.drain(..2); g } else { "one".into() }; t.did(&game, &w) }
