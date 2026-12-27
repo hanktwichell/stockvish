@@ -2028,3 +2028,11 @@ The manager's sentence:
 - **How much that is in play:** the big step before (`a64` to `together`) was worth 0.0029 of loss and +1.3 ± 0.6 points quick. By that yardstick this round is worth +0.3 to +0.65 points quick, too little for its 2,000-game match (49.8 ± 1.8) to see. The yardstick is one pair of numbers and nothing more.
 - **For ten rounds:** +2 to +4 quick if later rounds taught as much; they usually teach less, and about half was left at one second before. The kill point needs about +0.8 at one second. Odds from 45% to **47%**.
 - It took 427 s beside the self-play.
+
+## Two warnings for the later rounds
+
+20:26 UTC, written before round 2's reading; both agreed with the manager. Neither changes a setting or throws out a round, and neither can count as a success.
+1. **Flat:** two rounds in a row with neither (a) nor (b) clear of zero: we decide about the rest.
+2. **Common ground, after round 5,** beside the look for drift, which keeps its own rule: the loss of the player after round 5 against `c64` **itself**, on the 40,000 games of round 6's first shards and on 30,000 held-back games `c64` played in round 1. If the improvement on the `c64` games is **below 0.0015** (about +0.7 quick by the one yardstick we have), I tell the manager before round 6 trains, and we weigh the last five rounds against other uses of the machines. A talk, not an automatic stop; self-play goes on meanwhile.
+   The manager's reason: small steps on ever new own games can add up on paper without the player moving away from `c64` on common ground.
+- **Reader:** `lab/rounds/ground.py`. Round 1's games leave the training window after round 3, but stay packed in `W/out`; the script checks that all 60 are there when it starts.
