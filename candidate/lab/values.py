@@ -1,4 +1,4 @@
-"""values.py T23 V23 [S23 [WHO]]: the networks and searches of V23 (`bin/truth.rs` with REPS 0: r8's search at 100 steps, at one second, then seven networks) against the truth of T23 (the same positions, two players
+"""values.py T23 V23 [S23 [WHO]] (S23 may be /dev/null): the networks and searches of V23 (`bin/truth.rs` with REPS 0: r8's search at 100 steps, at one second, then seven networks) against the truth of T23 (the same positions, two players
 with 4 games each, 100 steps), all, by turn and paired with r8. S23: the first positions again with 2 games each at 400 steps: how much of the error is only our truth being played by quick searches.
 Squared errors have the dice of the games taken out; percentages are against r8's, 95% intervals from 2,000 redraws of the positions.
 WHO: `bin/who.rs`, which teams a position comes from; then also apart for the 41 development teams that share at most four species with any six the networks learned from (named by Salamence's session)."""
@@ -37,6 +37,7 @@ if len(sys.argv) > 4:
     for k, w in ((2, 'BOTH TEAMS FAR FROM THE TRAINING TEAMS'), (1, 'ONE OF THEM'), (0, 'NEITHER')): table([x for x in X if x[0] in W and W[x[0]][2] == '1' and sum(t in FAR for t in W[x[0]][:2]) == k], w, sq)
 if len(sys.argv) > 3:
     U = truth(sys.argv[3], 2); Y = [x for x in X if x[0] in U]
+    if not Y: sys.exit()
     # the error that both truths see (their dice are apart, so nothing has to be taken out)
     table(Y, 'AGAINST THE 100-STEP GAMES, the positions played again', sq)
     table(Y, 'AGAINST THE 400-STEP GAMES', lambda x, c: (x[2][c] - U[x[0]][2]) ** 2 - U[x[0]][3])

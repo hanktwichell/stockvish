@@ -776,3 +776,29 @@ Three agents looked for faults (program, arithmetic, design), three others tried
 **The lab's preview is v1.4's own.** Without searches, for six pairings, both seats, with and without the ladder model, the lab's copy and v1.4 built from its release print the same 24 mixes to the last digit (`bin/port.rs`). All positions of a trial with new dice are those of the finished check. The queue started at 01:14 UTC.
 
 **One more limit of the one-second check, from the manager (01:16 UTC), who reran the numbers from the raw files and got the same.** A choice is judged against what a long search would play for the other side. Near that balance all the moves in the mix are worth about the same, so the loss is small almost by construction. The check says how little a *perfect* opponent can punish one second of thinking. It does not say how much more a longer search would win from a *weaker* one. The one match on record that varied the time, 2 s against 0.5 s, gave 50.9 ± 4.2: no contradiction, but too wide to confirm anything. No match was played here, so this isn't a failed lever.
+
+### The new networks and the search against how strong games end (finished 01:36 UTC, written 01:37 UTC)
+3,000 positions, whole, all with r8's value of the finished check. `python3 lab/values.py results/phase1/truth/t23.txt results/phase1/truth/v23.txt /dev/null results/phase1/truth/who.txt`; full output in `truth/v23.out`. Typical error in points, and squared error against r8's (95%):
+
+| | All | Turn 1 | Turns 2 to 4 | Turn 5 and later | Expected |
+|---|---|---|---|---|---|
+| r8 | 14.8 [14.0, 15.6] | 15.7 | 13.9 | 14.4 | |
+| `a64` | 14.1, **-9%** [-12, -6] | -10% | -7% | -9% | -9% |
+| `b64` | 13.8, **-13%** [-17, -9] | -16% | -11% | -11% | -12% |
+| `a128` | 13.1, **-22%** [-27, -17] | -21% | -21% | -24% | -16% |
+| r8, n122, `J0` averaged | 13.4, -18% [-22, -15] | -21% | -14% | -17% | |
+| r8's search, 100 steps | 10.7, **-48%** [-53, -42] | -46% | -45% | -52% | -20% |
+| r8's search, one second | 10.1, **-53%** [-59, -48] | -56% | -47% | -54% | -33% |
+
+**The networks.** By the rule: *not decided*. `b64` stays well within 20%; `a128` is at 22%, between the two limits (20% known ways don't reach it, 25% judging is open again). It is the best single judge we have measured, 10% [5, 15] better than `b64`, and no worse than three networks averaged (-5% [-10, +1] in its favour). Width did more than twice the games did. An average of `a128` with n122 and `J0` comes to -25% [-30, -21], but the rule asked about single networks, so that settles nothing.
+
+**Teams.** On the 483 positions where both teams are far from everything the networks learned from (at most four species shared): `a64` -4% [-13, +5], `b64` -7% [-18, +6], `a128` -19% [-32, -6]. On the 1,043 where neither is: -8%, -15%, -19%. The gain of `b64` may be smaller on strange teams, but the intervals overlap widely. `a128`'s holds.
+
+**The search repairs half of the judge's error, more than I expected** (a third), and less than the two thirds at which I would have said that the judge hardly matters. 100 steps already repair nearly all of that; thirteen times as many add another 10% [3, 18]. What is left at one second is 10 points. Caution: the truth is itself played by 100-step searches, which may flatter searches. The 400-step games, running now, show how much.
+
+### What is left of a better judge after a one-second search? (written 01:37 UTC, before it runs; put in after C)
+Networks are measured standing still, but the bot plays them inside a search, which repairs half of the error by itself. If it repairs the same half that a better network repairs, better judging is worth little at our thinking time, whoever teaches it.
+- The same 3,000 positions, searched for one second with r8 again (new dice, to see the search's own noise), `b64` and `a128`; `a128`'s double price a look is in it. The search's win chance against the same truth, paired. About 50 minutes.
+- **If `a128`'s search has 11% less squared error than r8's or more** (half of its 22%), better judging survives the search and is worth pursuing. **Under 7% (a third) or with zero inside the interval:** most of it is eaten, and I would argue against any lever that only makes a better judge. Between: not decided.
+- It is a measurement, no lever, and nothing of Salamence's goes into another engine. The error of a win chance isn't the quality of moves, so it can rule a road out better than in.
+- I expect -10% for `a128` and -6% for `b64`: not decided, or eaten.
