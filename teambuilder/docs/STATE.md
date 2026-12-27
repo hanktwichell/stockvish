@@ -30,7 +30,7 @@ Partly as of 08:10 UTC Dec 27 (from the session); counts were checked at 08:06.
 - **Guide games: every opening of 45 teams against 16 common tournament teams**, for the "how to play it" pages.
   - Command, from `teambuilder/`: `scripts/guide-games.sh DIR ROUNDS guides/teams/NN-....txt`, then the same with `CONFIRM=1` (replays the best openings on fresh games). ROUNDS: 3, then 16 with CONFIRM=1, for new Team S; 1, then 8, for every other team.
   - Then `node scripts/guide-picks.mjs --pack DIR/out TEAM...`: one JSON line a team.
-  - Where: this machine, one team at a time in number order, about 30 minutes each, so about 20 hours for the 41 left (the owner ended the helper swarm at 08:45 UTC Dec 27). Done: 01 to 04.
+  - Where: this machine, one team at a time in number order, about 30 minutes each, so about 20 hours for the 41 left (the owner ended the helper swarm at 08:45 UTC Dec 27). Done: see `guides/results`. The owner said on Dec 27 to stop when the guides are done: start nothing new after them, the forge search from the Martyrs included, unless asked.
   - Output: `guides/results/<team>.jsonl`, one team a file; then `node scripts/guides.mjs`, commit `guides/results` and `site/guides`.
   - If cut off: lines not in `guides/results` are lost with this session. Run `guide-games.sh` again for those teams (it resumes only if DIR survives).
 - Finished: the simulator sees the Martyrs' bad matchup (25% against that bot's list, new Team S 72%), so the forge search from the Martyrs with that list weighted up can go ahead, after the guide games. `docs/FORGE.md`.

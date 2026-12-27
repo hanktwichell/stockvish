@@ -1,29 +1,29 @@
 {
- "updated": 1798368591,
+ "updated": 1798372130,
  "ref": "d15",
  "engines": [
   {
-   "key": "s14",
-   "name": "Salamence v1.4",
-   "elo": 1962,
-   "pm": 25,
-   "ladder": 78,
-   "matches": 4500
-  },
-  {
    "key": "s13",
    "name": "Salamence v1.3",
-   "elo": 1960,
-   "pm": 68,
-   "ladder": 143,
+   "elo": 1969,
+   "pm": 66,
+   "ladder": 151,
    "matches": 0,
-   "only": 2117,
-   "onlypm": 64
+   "only": 2127,
+   "onlypm": 62
+  },
+  {
+   "key": "s14",
+   "name": "Salamence v1.4",
+   "elo": 1963,
+   "pm": 25,
+   "ladder": 85,
+   "matches": 4500
   },
   {
    "key": "s12",
    "name": "Salamence v1.2",
-   "elo": 1922,
+   "elo": 1923,
    "pm": 21,
    "ladder": 251,
    "matches": 9000,
@@ -33,7 +33,7 @@
   {
    "key": "t110",
    "name": "Tyranitar v1.10",
-   "elo": 1888,
+   "elo": 1889,
    "pm": 23,
    "ladder": 425,
    "matches": 6750,
@@ -43,12 +43,12 @@
   {
    "key": "d19",
    "name": "Dragonite v1.9",
-   "elo": 1876,
+   "elo": 1877,
    "pm": 23,
-   "ladder": 339,
+   "ladder": 359,
    "matches": 6750,
-   "only": 2125,
-   "onlypm": 41
+   "only": 2114,
+   "onlypm": 40
   },
   {
    "key": "t19",
@@ -103,7 +103,7 @@
   {
    "key": "t15",
    "name": "Tyranitar v1.5",
-   "elo": 1835,
+   "elo": 1834,
    "pm": 22,
    "ladder": 49,
    "matches": 2450
@@ -207,7 +207,7 @@
    "name": "Dragonite v1.5",
    "elo": 1745,
    "pm": 8,
-   "ladder": 7702,
+   "ladder": 7798,
    "matches": 6700,
    "only": 1745,
    "onlypm": 8
@@ -235,7 +235,7 @@
   {
    "key": "d10",
    "name": "Dragonite v1.0",
-   "elo": 1694,
+   "elo": 1693,
    "pm": 48,
    "ladder": 207,
    "matches": 140,
@@ -255,7 +255,7 @@
   {
    "key": "t10",
    "name": "Tyranitar v1.0",
-   "elo": 1605,
+   "elo": 1604,
    "pm": 19,
    "ladder": 0,
    "matches": 2250
@@ -264,14 +264,14 @@
    "key": "t111",
    "name": "Tyranitar v1.11",
    "elo": null,
-   "ladder": 78,
+   "ladder": 98,
    "matches": 0
   },
   {
    "key": "m03",
    "name": "Metagross v0.3",
    "elo": null,
-   "ladder": 35,
+   "ladder": 47,
    "matches": 0
   },
   {
