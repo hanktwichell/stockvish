@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": -5,
+  "up": -6,
   "at": "2026-12-27T12"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2129,
+    "games": 2130,
     "weak": [
      {
       "mon": "Flamigo",
@@ -165,7 +165,7 @@
      {
       "mon": "Gardevoir",
       "w": 58,
-      "l": 23,
+      "l": 24,
       "pts": 9
      },
      {
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 3485,
+    "games": 3486,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 3485,
+    "games": 3486,
     "weak": [
      {
       "mon": "Armarouge",
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 3485,
+    "games": 3486,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 3485,
+    "games": 3486,
     "weak": [
      {
       "mon": "Armarouge",
@@ -2306,7 +2306,7 @@
     }
    ],
    "foes": {
-    "games": 1347,
+    "games": 1349,
     "weak": [
      {
       "mon": "Gengar",
@@ -2327,9 +2327,9 @@
       "pts": -11
      },
      {
-      "mon": "Charizard",
-      "w": 114,
-      "l": 133,
+      "mon": "Regidrago",
+      "w": 132,
+      "l": 203,
       "pts": -10
      }
     ],
@@ -3021,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-27T14:01:08.000Z",
+ "trialsTo": "2026-12-27T14:04:03.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3159,7 +3159,7 @@
    "w": 176,
    "l": 75,
    "now": {
-    "rating": 2004,
+    "rating": 2005,
     "se": 30,
     "w": 176,
     "l": 75
@@ -4163,7 +4163,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 3485,
+    "games": 3486,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4339,7 +4339,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2129,
+    "games": 2130,
     "weak": [
      {
       "mon": "Flamigo",
@@ -4376,7 +4376,7 @@
      {
       "mon": "Gardevoir",
       "w": 58,
-      "l": 23,
+      "l": 24,
       "pts": 9
      },
      {
@@ -4516,7 +4516,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2129,
+    "games": 2130,
     "weak": [
      {
       "mon": "Flamigo",
@@ -4553,7 +4553,7 @@
      {
       "mon": "Gardevoir",
       "w": 58,
-      "l": 23,
+      "l": 24,
       "pts": 9
      },
      {
@@ -4683,17 +4683,17 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 285,
+   "w": 286,
    "l": 223,
    "now": {
-    "rating": 1750,
+    "rating": 1751,
     "se": 19,
-    "w": 285,
+    "w": 286,
     "l": 223
    },
    "sim": null,
    "foes": {
-    "games": 508,
+    "games": 509,
     "weak": [
      {
       "mon": "Excadrill",
@@ -4734,15 +4734,15 @@
       "pts": 11
      },
      {
-      "mon": "Indeedee-F",
-      "w": 26,
-      "l": 9,
-      "pts": 10
-     },
-     {
       "mon": "Charizard",
       "w": 75,
       "l": 32,
+      "pts": 10
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 26,
+      "l": 9,
       "pts": 10
      }
     ]
@@ -4860,16 +4860,16 @@
    "plan": null,
    "ended": null,
    "w": 393,
-   "l": 291,
+   "l": 292,
    "now": {
     "rating": 1739,
     "se": 16,
     "w": 393,
-    "l": 291
+    "l": 292
    },
    "sim": null,
    "foes": {
-    "games": 684,
+    "games": 685,
     "weak": [
      {
       "mon": "Floette-Eternal",
@@ -5184,7 +5184,7 @@
    "w": 73,
    "l": 91,
    "now": {
-    "rating": 1646,
+    "rating": 1647,
     "se": 29,
     "w": 73,
     "l": 91
