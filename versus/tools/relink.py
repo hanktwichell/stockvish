@@ -6,7 +6,6 @@ CUR=[('tyranitar13','Dragonite v1.9 against Tyranitar v1.11, open sheets'),('tyr
      ('metagross7','Metagross v0.2 against Tyranitar v1.11, open sheets'),('metagross8','Metagross v0.2 against Tyranitar v1.11, closed sheets'),
      ('metagross4','Dragonite v1.9 against Metagross v0.2, closed sheets'),('metagross5','Salamence v1.4 against Metagross v0.2, closed sheets'),
      ('salamence19','Dragonite v1.9 against Salamence v1.4, open sheets'),('salamence21','Dragonite v1.9 against Salamence v1.4, closed sheets')]
-CUR+=[('metagross3','Metagross v0.2 against Tyranitar v1.10, open sheets'),('metagross6','Metagross v0.2 against Tyranitar v1.10, closed sheets')]   # TEMP: until finished
 import os
 for p in sorted(glob.glob('results/*/match.json')+['results/match.json']):
     n='site' if p=='results/match.json' else p.split('/')[1]; t=open(p).read(); links=[['../elo/','Engine Elo']]+[[f'../{k}/',v] for k,v in CUR if k!=n]
