@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 09:10 UTC
+Updated: 2026-12-27 09:32 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -16,7 +16,7 @@ round of 250 games has just begun for four of them. A test of a "combined bot" i
 | StockvishTyranitar | Tyranitar v1.11 (`61d36946a`), Team A-Volcarona with Tyranitar's spreads: 23-15 of 250 | v1.11, Team S with Tyranitar's spreads |
 | StockvishSalamence | v1.3 (`c281c1019`) 76-50 and v1.4 (`a2f16218e`) 38-23, shuffled in one round with Team S, 250 each. v1.2 finished 145-105 | v1.2 (`975289046`), Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`) |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Team S, memory of opponents on: 1-0 of 250 | v0.2 (`7c52c5f27`), Team S |
-| StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.0 (build `0a6b672f`), no limit |
+| StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.1 (`df56bfe21`) from about 09:35 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
 | Stockvishy | Dragonite v1.5 (`059d7bc3`): the search for the best team and play style, `grid.sh`. | none |
 | Stockvish Bot | Idle; kept for Garchomp's early games | none |
 | Stockvish 1.0 | Idle until it has Showdown's bot rank | none |
@@ -27,7 +27,7 @@ Exact settings of each: `scripts/ladder/setup/` (refreshed at every results save
 All on this session's machine. Raw games are only there; results are pushed at every save (about every 10 minutes).
 
 - **Ladder rounds**, 250 games each, one team and play style at a time (`ace.sh`). The order is in `scripts/ladder/setup/ace-queue.json`. They are cut off safely: counts come from the game files.
-  - Dragonite: The Martyrs, then the queue. Compare with Team S + Basculegion + Regidrago, 159-91, performance 2116 ± 79, its best round.
+  - Dragonite: The Martyrs, then **v1.12** with Team S + Basculegion + Regidrago, cautious, 250 games (owner's yes, Dec 27; the Dragonite session is still to send the frozen commit), then v1.9 with Team S and Dragonite spreads. Compare with Team S + Basculegion + Regidrago, 159-91, performance 2116 ± 79, its best round.
   - Tyranitar v1.11: this team against v1.10's 100-69 with it, then Team S against v1.9's 175-75.
   - Salamence: whichever of v1.3 and v1.4 did better goes on with Team A Fake Out; v1.4 if it is close.
   - Metagross v0.3: Team S against v0.2's 147-103.
@@ -46,13 +46,13 @@ All on this session's machine. Raw games are only there; results are pushed at e
 1. Score the second part of the combined-bot test and tell the owner.
    After that, the result goes into `DECISIONS.md`.
 2. Send each round's result to its project at 250 games.
-3. Merge and switch versions **already approved** by the owner, once they pass: Tyranitar v1.12 and v1.13 (both ladders), Salamence v1.5 (normal), new Ditto versions (singles and doubles).
+3. Merge and switch versions **already approved** by the owner, once they pass: Dragonite v1.12 (one round, see above), Tyranitar v1.12 and v1.13 (both ladders), Salamence v1.5 (normal), new Ditto versions (singles and doubles).
 4. Merge the Versus project's final match results; refit the ratings with `versus/elo.py`.
 5. Garchomp may play on Stockvish Bot as a candidate before its long final test. Waiting for its manager.
 6. Start Stockvish 1.0 when its bot rank appears (`https://pokemonshowdown.com/users/stockvish10.json`, group 10).
 
-**Waits on the owner:** Dragonite v1.10; Metagross after v0.3, or v0.3 in Bo3; Salamence v1.3 or v1.4 in Bo3; memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
-**Held back:** Dragonite commit `bde91345` (its session hasn't named it for merging).
+**Waits on the owner:** Dragonite versions after v1.12; Metagross after v0.3, or v0.3 in Bo3; Salamence v1.3 or v1.4 in Bo3; memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
+**Held back:** nothing.
 
 ## Open questions and known faults
 - Finding opponents, not computing, limits the number of games. Our accounts with close ratings take turns searching so that they don't meet; waits of ten minutes are normal.
