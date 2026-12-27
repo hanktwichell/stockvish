@@ -49,3 +49,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 27, session.** `f3c` and `f3d` do not play 1.1: their result loss on `g5-8` is not below `f2`'s (+0.0025 ±0.0044, +0.0055 ±0.0055). Less weight on the game's result does not help the judgement of positions.
 - **Dec 27, session.** Singles round 6 is 36,000 games of `f3b` against itself at 400 lines, not fewer deeper ones, because the judgement of positions learns from different games. A network from it plays 1.1 only if its result loss
   on `g5-8` and `g6-24` together is below `f2`'s with the whole 95% range; 1.2 if the whole interval of that match is above 50% and the local server run is clean.
+- **Dec 27, session.** Singles 1.1 stays: round 6's network `f4` scored 48.6% ±2.8 against it over 1,110 games ([45.8, 51.4]), though it qualified on held-out positions. No games added.
+- **Dec 27, session.** No round 7 of self-play of the same kind: twice it gave better held-out figures and no better play.
+- **Dec 27, session.** Next is the guessing of the foe's hidden sets (damage seen, who moved first), measured first with `f2` to say where to work. Why: the guesses go by what the log names only, and since 1.1 the network sees damage worked out from them.
