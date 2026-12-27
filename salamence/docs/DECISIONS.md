@@ -165,3 +165,13 @@ entry that overturns one names it.
 - Note: it starts from the same networks as Garchomp's training, so the two are not independent. Round 10's first-half shards were deleted for room.
 - Rejected: reason not given for other options. Decided: session.
 - Added: Garchomp's manager also cleared the round (17:26): builder and manager both had no objection. Tell both before any second round.
+
+## D35. v1.5 replaces v1.4 on the ladder (Dec 27, after 20:00)
+- What: the integrator was asked to make the switch; build commit `79534031b`, release notes HANDOFF.md "v1.5" (`b65cdefbb`).
+- Why and on what evidence: the owner answered "yes", knowing that D23's rule "without faults" was not met (one illegal answer, our own Zoroark in disguise; neither ladder team has one). Final match 733 of 1,200 (715 needed); simulator 53.4% ± 1.5 against v1.4.
+- Not a pass: the rule was not met and not changed. Decided: owner. Overtakes D23's "v1.4 stays on the ladder" for this case.
+
+## D36. No more self-play rounds for a 64-wide network (Dec 27, about 20:00)
+- What: `c64` stays the battle network; further gains are to come from a wider network that is cheaper to run. `e128` against `c64` at equal search size added as a diagnostic before `e128` was trained.
+- Why: the narrow network is full. `e64` 50.0% ± 1.2 against `c64` (4,000 games); held-out value loss on shard 24 -0.0003 ± 0.0016, while `c128` is -0.0064 ± 0.0038.
+- Rejected: more rounds at this size. Decided: session.
