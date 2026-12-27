@@ -35,3 +35,6 @@ Newest at the end. An overturned decision gets a new entry. Evidence and details
 ## Dec 27
 - **Teams:** the Teams session retunes The Martyrs + Staraptor + Regidrago, this session the new Team S, so the work isn't done twice.
 - **Handoff files:** this page and [STATE.md](STATE.md) are kept from today, as the documentation session asks for the owner.
+- **One session (owner).** The two helper sessions stop; their finished book pages are taken over and the rest is worked out on this session's machine.
+- **v1.12 may play (owner, Dec 27):** 250 normal-ladder games with the new Team S (Team S + Basculegion + Regidrago) after The Martyrs' round, ahead of v1.9 with Team S and Dragonite spreads. It carries v1.10's book and v1.11's network. Same team as v1.9's 159-91, so that mainly the engine differs.
+- **v1.12 frozen.** All 24 pages of the new Team S's book are in: +2.1 to +4.9 for the first twelve, +12.0 ±2.7 and +4.4 ±2.5 for the rest, each on new dice. f17 (-2.2 ±7.5) stays, by the rule that only a page worse beyond its error goes.
