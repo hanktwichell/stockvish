@@ -40,7 +40,7 @@ All on the builder's machine. This machine runs only a sleep timer (about 2 hour
 - **Then, by itself** (`candidate/lab/queue/after.sh`):
   1. Check 2 step 2, a reader of opponents' habits: dropped if the mean gain isn't clear of zero or is under 2 points, or a control loses with its upper end below zero. 900 games a habit, 1,800 a control.
   2. Count (b), do people keep a plan that won: 3,979 replays from 1,207 players fetched, nothing counted. Rule in the builder's log ("Rule for (b)").
-  3. "All switches in one run" (many search settings switched at random in every game): first a trial; the run only if the trial behaves. Rule in the builder's log, commits `580252337` and `b68cbf06c`, with one change ordered at 08:05 UTC on Dec 27: base network **b64**, control **a64**, not c64, because c64 is now v1.5's battle network. Check that it is in the scripts before the trial counts. A failed bundle would be a third failed lever.
+  3. "All switches in one run" (many search settings switched at random in every game): first a trial; the run only if the trial behaves. Rule in the builder's log, commits `580252337` and `b68cbf06c`, with one change ordered at 08:01 UTC on Dec 27: base network **b64**, control **a64**, not c64, because c64 is now v1.5's battle network. Check that it is in the scripts before the trial counts. A failed bundle would be a third failed lever.
   4. The free training run that learns from results alone: **only with the manager's OK**.
 
 ## Next steps
@@ -53,7 +53,7 @@ All on the builder's machine. This machine runs only a sleep timer (about 2 hour
 - (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No candidate is built before that.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.
-- Withdrawn on Dec 27, 08:05: whether Garchomp's machine should run test matches for Salamence. The match it was for has been played by Salamence itself. The four roads and their costs: builder's log, "Half page for the owner: which road next". None has been started.
+- Withdrawn on Dec 27, 08:01: whether Garchomp's machine should run test matches for Salamence. The match it was for has been played by Salamence itself. The four roads and their costs: builder's log, "Half page for the owner: which road next". None has been started.
 
 ## Only on this machine
 - Scratch scripts that recompute the builder's intervals (`odds.py`, `c23chk.py`, `w23chk.py`, `c1chk.py`, `room.py`, `ev.py`). A few kB; rewrite in minutes from the rules in the builder's log.
