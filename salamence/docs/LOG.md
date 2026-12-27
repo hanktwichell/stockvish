@@ -510,3 +510,6 @@ would sooner or later pass by luck, so versions after v1.5 get a freshly drawn l
 2. The later rounds against Tyranitar v1.10 (62.3 in rounds 1-5, 57.6 in 6-10): what its memory of us learns, and our own memory weights.
 3. More rounds of self-play from the newest networks, for as long as each still gains.
 4. Hidden sets with closed sheets: v1.4 is 3 to 5 points stronger there than open against the newest two, so the open game itself has room.
+
+**That measurement checked** (Garchomp's session, 02:21 UTC): 900 of the positions played out again at 400 steps confirm 95% [79, 113] of r8's squared error. Against r8 by those games: `a64` -1% [-10, +8], `b64` -6% [-16, +4],
+`a128` **-18%** [-31, -5]; r8's search at 100 steps -43%, at one second -49%. The wide network's lead stands; for the narrow ones 900 positions are too few.
