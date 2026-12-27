@@ -1009,3 +1009,23 @@ The gap runs `lab/gate.sh`: a clean speed trial, the gate, then check 2's step 1
 4. **The slots never taught.** A third arm of 2,000 games on the pairs of (a): the twin's moves with n122's win chance as in (a), but side 1's first guesses read from side 1's own seat, which is how the twin was taught (`own1=`). The difference to (a) is what the flaw costs. It can't make the gate pass, it only explains.
    - The manager had proposed to take those guesses from n122 instead. Then half of the first guesses would no longer be the twin's, and a better score could mean either thing. n122 itself reads the same from both seats (KL 0.001).
    - It runs only if it fits before 05:13, else after the preview check. If the third arm is 2 points or more better than (a) with the difference clear of zero, the old tests inside the search have judged these networks too harshly, and I say so wherever they are quoted.
+
+### A3: the better judge survives a one-second search (finished Dec 27, 04:19 UTC; written 04:20 UTC)
+r8 (again, new dice), `b64` and `a128`, one second a move each on the 3,000 positions of seed 23, alone on the machine (43 minutes). Rule: `a128`'s search at least 11% less squared error than r8's, clear of zero: survives; under 7%, or zero in the interval: eaten.
+
+| One second of search, against r8's | all games (the rule) | Salamence's games | Metagross's games | 400-step games (900) |
+|---|---|---|---|---|
+| `a128` | **-16% [-23, -9]** | -15% [-23, -8] | -10% [-19, -2] | -23% [-57, -4] |
+| `b64` | -11% [-17, -6] | -7% [-12, -1] | -12% [-20, -6] | -2% [-23, +19] |
+
+- **It survives.** Expected -10% for `a128` and -6% for `b64`; both came out better. Standing still they were 22% and 13% better, so about three quarters of the lead is left. In points: r8's search is 10.1 off, `b64`'s 9.5, `a128`'s 9.3.
+- **It is equal time**, so `a128`'s slowness is already paid for.
+- r8's second run is within 1% of its first, so the search's own dice play no part.
+- **Wide against narrow directly, after a second** (not in the rule, `lab/wide_narrow.py`): `a128` -5% [-12, +3] against `b64`, on turn 1 -8% [-19, +2]. Not shown. Standing still it was -10% [-15, -5]. The two networks' answers averaged: -3% [-7, +1] against `a128` alone, not shown either.
+- A yardstick: r8 itself gets about 10% better between 100 steps and one second. The new networks bring as much or more at the same second.
+- **What it doesn't say:** that any game is won more often. It is the win chance after thinking, not the move played. `J0.5` judged 11% better standing still and its match showed nothing (51.1 ± 2.0).
+- Weak points: on Metagross's games alone `a128`'s lead is under the 11% of the rule; the 400-step games are few and their intervals wide.
+
+**By the manager's earlier ruling:** a judge that survives while C doesn't pass means "wait for Salamence v1.5", not a lever of Garchomp's own. The preview check goes on as planned. My own expectation of v1.5 rises: that its networks bring something at full time was a guess until now, and is now likely, though not shown in games.
+
+Raw: `results/phase1/truth/w23.txt`, `survive.out`; `python3 survive.py t23.txt v23.txt w23.txt s23.txt`.
