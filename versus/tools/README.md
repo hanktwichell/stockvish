@@ -1,0 +1,11 @@
+# Helper scripts for finishing and starting matches
+
+Copies of the scripts the Versus session runs from a scratch folder. They contain that folder's path (`S=...`): change it before use.
+`../docs/STATE.md` says how they are used.
+
+- `take.sh NAME` (with `PLANNED=2025` or `2250`): fetches a match session's finished branch, merges `origin/main`, rebuilds the replays, checks HP (`hpcheck.py`)
+- `fin2.py` (closed sheets), `fin3.py` (open sheets): score, error, teams drawn afresh; a second games.jsonl gives the pairing-by-pairing difference
+- `done.sh NAME NOTES TITLE open|closed`: RESULTS.md (`putin.py`), README line, links (`relink.py`), commit, push, page check (`chk6.js`)
+- `relink.py`: the list of current matches (`CUR`) that every page links to
+- `gent.py`, `gent2.py`, `genm.py`: made the run.sh and match.json of the rounds with Tyranitar v1.11 and Metagross v0.2
+- `notes-*-example.md`: the "How to read it" notes put into a RESULTS.md
