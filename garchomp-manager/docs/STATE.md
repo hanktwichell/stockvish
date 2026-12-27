@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 09:37 UTC
+Updated: 2026-12-27 09:38 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -37,7 +37,7 @@ On the builder's machine unless said otherwise. This machine runs only a sleep t
 - **Prepared, not started: the big run** (`candidate/lab/big/run.sh K N W`, eight helpers, three lots of 2 million games, about 10 hours). Starts only when the two-helper result has been checked by the manager. Reading rule: narrow against wide 8,000 games at one second picks; the winner against c64, 16,000 games on new seeds, lower end above 50, decides.
 - **Then, by itself** (`candidate/lab/queue/after2.sh`):
   1. Done 09:35: check 2 step 2, the reader of opponents' habits, dropped (+0.92 ± 0.62 points, 2 needed; LOG.md).
-  2. Count (b), do people keep a plan that won: 3,979 replays from 1,207 players fetched, nothing counted. Rule in the builder's log ("Rule for (b)").
+  2. Done 09:37: count (b), do people keep a plan that won, fails (LOG.md). About Jan 3: one check whether a small correction of the best-of-three forecast holds on new public sets.
   3. "All switches in one run" (many search settings switched at random in every game): first a trial; the run only if the trial behaves. Rule in the builder's log, commits `580252337` and `b68cbf06c`, with one change ordered at 08:01 UTC on Dec 27: base network **b64**, control **a64**, not c64, because c64 is now v1.5's battle network. It is in the script. What makes the run count: LOG.md, "control rule for the switches". A failed bundle would be a third failed lever.
   4. The free training run that learns from results alone: **only with the manager's OK**.
 

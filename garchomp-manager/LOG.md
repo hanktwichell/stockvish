@@ -485,3 +485,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Final test, fourth version: opponents now Tyranitar v1.11 and Metagross v0.3 (both released today), Salamence v1.5 if it passes. Builder's odds for bar 1: 15%. It says openly that our networks start from those inside v1.5. To Hank once v1.5's result is in, with the choice on bar 3.
 - Fresh teams: 148 unused sixes since Dec 24; 250 to 450 expected by Jan 7.
 - Big run: three lots of 2 million games, about 10 hours. Changed: the two sizes play each other (8,000 games at one second) to pick, not both against c64; then the winner plays c64 once, 16,000 games on new seeds, lower end above 50. Stops if a new player is clearly worse after a lot. Nothing starts before the two-helper result is checked.
+
+## 2026-12-27 09:38: count (b), do people keep a plan that won: FAILS (builder's commit 600058fb2)
+
+- 1,620 sets, 1,165 players. After a win the whole plan is kept 38.3% [32.3, 43.9] of the time; v1.4 expects 25.2%. Worth +0.99 [0.54, 1.45] points a preview by E and +0.60 / +0.43 [0.03, 0.81] by G; +1.0 was needed from all three. The last upper end is under 1.0, so a fail by the rule.
+- Checked: the arithmetic from the totals. The counting itself can't be redone here, because the replays stay out of the repo.
+- Decision: no new sets by engines. The builder's small idea (a share of 0.28 for "the same plan after a win", best of three only, about 0.3 points a game) goes on the list for the last build if its forecast gain holds on sets played after Dec 27 04:59 UTC with the share fixed now, if single games stay unchanged, and marked "not shown in games". One look, about Jan 3.
