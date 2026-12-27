@@ -68,6 +68,7 @@ Metagross is a fourth engine written from scratch. It is a candidate: it never t
 other three remember it, for a set with open sheets and for the whole match with closed ones. It always plays the move it thinks likeliest to be best. With closed sheets it guesses hidden sets from a book of real
 teams, here the one all engines get, without our 15 teams. Its own tests were against Dragonite v1.8, Tyranitar v1.8 and Salamence v1.1.
 - **Metagross v0.2 beat Tyranitar v1.10 1,099-926 (54.3% ± 2.1) with open sheets**, 378-297 in sets (56.0% ± 3.3). See `results/metagross3/RESULTS.md`.
+- **Metagross v0.2 beat Dragonite v1.9 1,130-895 (55.8% ± 2.4) with open sheets**, 388-287 in sets (57.5% ± 3.9). See `results/metagross1/RESULTS.md`.
 
 ## Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10
 
