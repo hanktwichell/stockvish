@@ -1377,3 +1377,72 @@ matches of 4,000 games; about 1 in 20 and it only buys the right to spend money)
 playouts in place of the judge (closed on Dec 26); taking the dice out of match
 scores (tried: worth 1.3 times the games); several networks averaged (52.7 ± 3.4
 for three times the cost); reading engines in battle (your no stands).
+
+## My proposal withdrawn by my own check, and a better one, 05:13 UTC. Nothing started
+
+**What was wrong with it.** I wrote the reading tool first and tried it on
+made-up turns with a planted truth (`lab/arms.py`). 600 turns with 320 games each
+find the planted room only to about ± 1 point a turn: planted 0.00, read up to
+1.40; planted 1.23, read 0.85 [0.00, 2.02]. So the rule "closed under 0.5" could
+never have fired. A planted mistake of 3 points on every Protect gave the learned
+last step +0.42 [-0.04, +0.88] and +0.22 [-0.26, +0.68] a turn: seen in the
+weights, not shown in the gain. The reason is plain: a game played to test one
+move tells about one turn, a game played with a changed rule tells about all of
+its turns. The same 25 core hours as whole games say far more. `arms.rs` and
+`arms.py` stay in the lab, not used.
+
+**The better one: all switches in one run.** Every small question about how the
+engine searches and what it finally plays becomes a switch. In every game each
+side has each switch on with chance 0.3, drawn by itself. One regression of the
+result on the switches then reads all of them at once, each as exactly as if the
+whole run had been about it alone. Nobody has done this here: on record every
+setting was tried alone, 200 to 800 games each, ± 3 to ± 6 points, and "nothing
+to gain from these knobs" is what such tests must say about gains of 1 point.
+
+**Precision.** 4 hours at 100 steps are about 68,000 games: ± 0.5 points for
+every switch. 4 hours at 400 steps are 17,000: ± 1.0.
+
+**The switches** (Salamence's search with r8, v1.3's settings, open sheets, the
+development teams, same fours):
+
+| | Switch |
+|---|---|
+| Search | our list 16 for 24; their list 10 for 16; inner lists 4, or 8, for 6; looking around 0.25, or 0.75, for 0.5; throws of the dice half as fast, or twice; two throws of every cell first; at most 3 turns deep; cheap extra throws |
+| What it expects | a quarter of the weight on an opponent who plays its first guesses; the same with the model of ladder players |
+| The last step | the likeliest move after its share is weighed with the first guess; the best win chance among moves with half the top share; Protect favoured, or held back; switches favoured, or held back; Mega Evolution now favoured; both attacks at one target favoured |
+| Drawing (bar 2) | draw when the likeliest move is a Protect; draw on turn 1; draw when the likeliest has under half; draw when the second has four fifths of the first |
+| Controls | network c64 for r8 (known to be better: must come out clearly above zero); a third fewer steps (should lose a little); a switch that does nothing (must not come out clear of zero) |
+
+The time each switch costs is read the same way, since a longer list at equal
+steps isn't free.
+
+**Rules, before any of it:**
+- The run counts only if c64 comes out clear above zero and the empty switch
+  doesn't.
+- A switch goes on if it is above zero with the lower end in one of the two
+  halves, above zero as an estimate in both, and at least +0.4 on average. With
+  25 real switches about one will do that by luck, so:
+- the ones that go on are run again on new seeds, 4 hours at 400 steps, all in
+  one run. Those whose lower end is above zero there are put together.
+- The bundle plays 4,400 games at one second a move against the same engine
+  without it (about 6 hours). Lower end above 50: it goes to real Showdown.
+  Otherwise dropped, and that is a failed lever.
+- If no switch survives the second run: closed, no match.
+- *Drawing* is read by its cost: a kind of turn on which drawing costs less than
+  0.5 points a game with the upper end (of the cost) under 1.5 is a lead for bar
+  2. The next step there is the exploiter with an exact copy, against that kind
+  of drawing.
+
+**Expected.** Most switches within 0.5 of zero. One to three go through, worth +1
+to +2 together with quick thinking and half of that at a second. Odds: 60% that
+something survives the second run, 12% that the bundle passes at one second, 80%
+that we know what drawing costs, turn by turn, five times better than today.
+
+**What speaks against it.** It is tuning, which the owner's prompt says has mostly
+stopped helping. Quick search exaggerates: lever 1 gained at 100 steps and
+nothing at depth, which is why half of the run is at 400. The gain is against
+our own kind of engine.
+
+**Cost.** 8 hours for the run, 4 for the second, 6 for a match if it comes to
+that. Writing the switches takes me well under an hour. No money, nothing of
+roads 1 to 4 in it.
