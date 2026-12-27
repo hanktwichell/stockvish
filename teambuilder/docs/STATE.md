@@ -30,12 +30,10 @@ Partly as of 08:10 UTC Dec 27 (from the session); counts were checked at 08:06.
 - **Guide games: every opening of 45 teams against 16 common tournament teams**, for the "how to play it" pages.
   - Command, from `teambuilder/`: `scripts/guide-games.sh DIR ROUNDS guides/teams/NN-....txt`, then the same with `CONFIRM=1` (replays the best openings on fresh games). ROUNDS: 3, then 16 with CONFIRM=1, for new Team S; 1, then 8, for every other team.
   - Then `node scripts/guide-picks.mjs --pack DIR/out TEAM...`: one JSON line a team.
-  - Where: this machine, one team at a time in number order, about 30 minutes each, so about 20 hours for the 41 left (the owner ended the helper swarm at 08:45 UTC Dec 27). Done: 01 to 04; 01 still gets its confirmation games against 11 opponents.
+  - Where: this machine, one team at a time in number order, about 30 minutes each, so about 20 hours for the 41 left (the owner ended the helper swarm at 08:45 UTC Dec 27). Done: 01 to 04.
   - Output: `guides/results/<team>.jsonl`, one team a file; then `node scripts/guides.mjs`, commit `guides/results` and `site/guides`.
   - If cut off: lines not in `guides/results` are lost with this session. Run `guide-games.sh` again for those teams (it resumes only if DIR survives).
-- **Does the simulator see why the Martyrs lose to one bot's list** (Basculegion / Delphox / Kingambit / Salamence / Sneasler / Sylveon; 12-20 on the ladder)? 300 games each for the Martyrs and new Team S.
-  - `teameval` of engine commit `58bfe059`, full strength on both sides, list `meta/ladder-field-2/f14*`, the bot's real fours from `meta/ladder-field-2/previews-martyrs.json`, seed 61. About 10 minutes; starts again if cut off.
-  - Rule: near 40% for the Martyrs means the simulator can guide a search against that list; clearly above 50% means it can't.
+- Finished: the simulator sees the Martyrs' bad matchup (25% against that bot's list, new Team S 72%), so the forge search from the Martyrs with that list weighted up can go ahead, after the guide games. `docs/FORGE.md`.
 - The tournament test of Dec 27 is finished and in `docs/FORGE.md`: the pick stays.
 - **The Martyrs (Regidrago version) ladder round**, run by the integrator. 250 games planned, Dragonite v1.9; 24-22 in `ladder/games.json` on `origin/main` at 07:59 UTC.
 - **Weather teams on the ladder**, 180 games each planned: rain 73-91 is the one still short; dual, Charizard sun and Torkoal sun have passed 180.

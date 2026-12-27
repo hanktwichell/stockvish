@@ -30,13 +30,14 @@ export function fit(games) {
 }
 
 // From one line of `scripts/guide-picks.mjs --pack`: for each opponent the openings, best first, with an estimate that weighs the
-// model of the first pass (its error is about 8 points) with the fresh games of the second.
+// model of the first pass with the fresh games of the second. Measured on 304 confirmed openings of four teams, the model misses by
+// 16 points beyond luck and is 3 too high for the openings it picks.
 export function openings(pack) {
 	const G = Object.entries(pack.first).flatMap(([opp, P]) => Object.entries(P).flatMap(([pick, [w, n]]) => Array.from({ length: n }, (_, i) => ({ opp, pick, won: i < w ? 1 : 0 }))));
-	const m = fit(G), PRIOR = 0.08 ** 2, out = {};
+	const m = fit(G), PRIOR = 0.16 ** 2, HIGH = 0.03, LUCK = 0.2, out = {};
 	for (const opp of m.opps) out[opp] = m.best(opp).map(({ pick, est }) => {
-		const e = Math.min(0.95, Math.max(0.05, est)), [w, n] = pack.confirm[opp]?.[pick] ?? [0, 0], v = 1 / (1 / PRIOR + n / 0.25);
-		return { pick, win: 100 * v * (e / PRIOR + w / 0.25), margin: 100 * Math.sqrt(v), fresh: [w, n] };
+		const e = Math.min(0.95, Math.max(0.05, est - HIGH)), [w, n] = pack.confirm[opp]?.[pick] ?? [0, 0], v = 1 / (1 / PRIOR + n / LUCK);
+		return { pick, win: 100 * v * (e / PRIOR + w / LUCK), margin: 100 * Math.sqrt(v), fresh: [w, n] };
 	}).sort((a, b) => b.win - a.win);
 	return out;
 }
