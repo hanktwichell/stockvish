@@ -120,3 +120,4 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
   70s 87%) since it takes the foe to be as good as itself; it rises by 0.9 a choice on average.
 - 17 moves seemed played against the search (0 to 5% of it): all were turns with one choice, where `>why` still told of the search before. Mended in `play` (no report without a search).
 - **How far 2700 is** (Showdown's top list, Dec 27): first 2478, tenth 2355, 50th 2250, 100th 2214. 2140 would be about 235th, our highest, 2237, about 68th. Nobody has 2700.
+- **Round 4, another way**: 12,000 games of `r3` against itself at 1,600 lines a choice instead of 400 (`even=1`), to give the network better choices to learn from, not more of the same. Being played.
