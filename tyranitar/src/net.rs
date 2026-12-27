@@ -23,7 +23,7 @@ fn fixed(m: &Mon, sp: u16, st: &[u16; 6], f: &mut [f32; MF]) {
 const TY: usize = 24;       // 18 types
 pub fn encode(b: &Battle, c: &Chart, x: &mut Input) { encode_more(b, c, x); }
 /// Also gives the speeds, the present damage shares between those on the field, and which input each Pokémon went to
-pub(crate) fn encode_more(b: &Battle, c: &Chart, x: &mut Input) -> ([i32; 4], [[f32; 4]; 4], [[usize; 4]; 2]) {
+#[inline(always)] pub(crate) fn encode_more(b: &Battle, c: &Chart, x: &mut Input) -> ([i32; 4], [[f32; 4]; 4], [[usize; 4]; 2]) {
     let mut place = [[NOWHERE; 4]; 2];
     *x = Input { mon: [[0.0; MF]; 8], there: [false; 8], side: [[0.0; SF]; 2], field: [0.0; GF] };
     let tr = b.tr > 0; let mut sp = [0i32; 4]; for p in 0..4 { if b.up(p) { sp[p] = b.speed(p); } }
@@ -78,9 +78,9 @@ const IN: usize = 2 * (2 * E1 + SF) + GF;
 #[repr(C, align(64))] #[derive(Clone, Copy)] pub(crate) struct Row<const N: usize>(pub [f32; N]);
 pub struct Net { w0: Vec<Row<E1>>, b0: Row<E1>, side: Vec<Row<{ 2 * H1 }>>, field: Vec<Row<H1>>, b1: Row<H1>, w2: Vec<Row<H2>>, b2: Row<H2>, w3: Row<H2> }
 /// Inputs that aren't zero
-pub(crate) struct Live { pub n: usize, pub i: [u32; 160], pub v: [f32; 160] }
+pub(crate) struct Live { pub n: usize, pub i: [u32; 320], pub v: [f32; 320] }
 impl Live {
-    #[inline(always)] pub fn new() -> Live { Live { n: 0, i: [0; 160], v: [0.0; 160] } }
+    #[inline(always)] pub fn new() -> Live { Live { n: 0, i: [0; 320], v: [0.0; 320] } }
     #[inline(always)] pub fn take(&mut self, x: &[f32], base: usize) {
         #[cfg(target_arch = "x86_64")] if std::is_x86_feature_detected!("avx512f") { return unsafe { self.take16(x, base) }; }
         for (k, &v) in x.iter().enumerate() { self.i[self.n] = (base + k) as u32; self.v[self.n] = v; self.n += (v != 0.0) as usize; }
