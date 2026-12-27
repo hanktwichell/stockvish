@@ -25,7 +25,7 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 | Lever 1 (plan for an opponent who can't see our sets) | dropped | in the lab | `blind=0.3:bback=1` | 49.3 ± 2.4 |
 | Lever 2 (judge taught from finished games) | dropped, stays dropped | | `candidate/nets/J0.bin` sha256 `3ce4868f3593a95e535b82de7e240107723f1442cbd157a12fbf5dbcf979bcbd`; the one tested was `J0.5` | `J0.5` 51.06 ± 2.01 |
 
-Bar odds as last given (bars 1 to 6): 15%, 5%, 5% as written, 75%, 10%, 60%; better than the newest Salamence, shown by Jan 8: 50% ([`SWARM.md`](SWARM.md) and log).
+Bar odds as last given (bars 1 to 6): 15%, 5%, 5% as written, 75%, 10%, 60%; better than the newest Salamence, shown by Jan 8: 40% since Salamence plans its own round, 17:23 ([`SWARM.md`](SWARM.md) and log).
 
 ## Running now
 On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
