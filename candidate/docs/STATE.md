@@ -66,7 +66,7 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 6. **About Jan 8:** freeze; then the final test.
 7. Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).
 
-**Agreed with Salamence** (08:08 and 08:43): we may train on from `c64`/`c128` and say so; it leaves self-play to us and takes nothing of ours before our strength test or Jan 7.
+**Agreed with Salamence** (08:08 and 08:43): we may train on from `c64`/`c128` and say so; it leaves self-play to us (except one small round on its own machine since 17:22, Dec 27, for its v1.6; no objection) and takes nothing of ours before our strength test or Jan 7.
 **Usage allowance is shared by all sessions:** one or two reading agents at a time, no fan-out while helpers run.
 
 **Waiting on the owner**

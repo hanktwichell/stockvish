@@ -1907,3 +1907,9 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
 - **Days:** 3.5 to 4.6 on the three machines we have. Frozen on Jan 8 it ends on Jan 12 or 13, the ladder part around or after the 14th.
 - **Fault found before it could bite:** from here GitHub only answers to the repository's old name. A store line with the new name would have been refused; the scripts take the name from that line, so nothing in them changes.
 - **Round 1:** 12 files of 60 at 15:43, about 17 minutes for four; the games are ready about 19:10, not 18:30 as I had written.
+
+## Salamence runs a small round of its own
+
+17:23 UTC. Told to me at 17:22, before it started. Its other ideas for v1.6 failed (`d64` 50.5 ± 1.3; two new preview networks 46.9 ± 1.4 and 46.9 ± 1.5 against v1.5's preview; its numbers, not recounted by me). It now plays 300,000 games with `c64` on its own machine and trains `c64` and `c128` on. We had agreed that self-play stays with us; I don't object, the manager knows.
+- **What changes for us:** v1.6 may be about a point better than v1.5, and the strength test has to beat the newest one. My odds of showing that by Jan 8 go from 50% to **40%**.
+- **What doesn't:** the kill point stays against `c64`. None of its new networks goes into our ten rounds while they run.
