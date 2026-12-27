@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:09:44.263Z",
+ "updated": "2026-12-27T02:10:41.316Z",
  "versions": [
   {
    "version": "1.0",
@@ -1231,6 +1231,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734908823",
+   "date": "2026-12-27T02:08:36.000Z",
+   "result": "loss",
+   "turns": 15,
+   "version": "salamence-1.2",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2204,
+   "ratingAfter": 2173,
+   "oppRating": 1983,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Ceruledge",
+    "Ninetales-Alola",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Delphox",
+    "Sneasler",
+    "Salamence",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734908823",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734908823.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734908823.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734907734",
    "date": "2026-12-27T02:05:13.000Z",
