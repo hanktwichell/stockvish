@@ -4,7 +4,7 @@
 # The rule and the numbers are in ../../docs/LOG.md ("Big run"). Start it again after a stop: finished steps are skipped. The smaller numbers in the environment are for dry runs only.
 K=$1; N=$2; BASE=$3; export RUN=${RUN:-r1}; W=$BASE/$RUN; H=$(cd "$(dirname "$0")" && pwd); SW=$H/../swarm; ROOT=${HUBREPO:-$(git -C "$H" rev-parse --show-toplevel)}; PRE=${PRE:-claude/garchomp-helper-}
 G=${GAMES:-10000}; SH=${SHARDS:-25}; LOTS=${LOTS:-3}; S64=(${S64:-3000 4000 6000}); S128=${S128:-8000}; EV=${EVERY:-250}; QP=${QPAIRS:-500}; MP=${MPAIRS:-500}; MS=${MS:-1000}; NEED=${NEED:-$((N > 1 ? N - 1 : 1))}; LATE=${LATE:-600}; LATE0=${LATE0:-1200}; LOT=${LOT:-100}
-mkdir -p $W/{x,keep,logs,sp,nets,got}; exec 9> $BASE/lock; flock -n 9 || { echo "already running"; exit; }
+mkdir -p $W/{x,keep,logs,sp,nets,got}; exec 9> $BASE/lock; flock -w 30 9 || { echo "already running"; exit; }
 rm -f $W/hub.index.lock $ROOT/.git/shallow.lock; find $ROOT/.git/refs/hub -name '*.lock' -delete 2>/dev/null      # left by a hard stop
 ALL=$(for j in $(seq 1 $N); do echo -n "$PRE$j,"; done); ALL=${ALL%,}; HUB="python3 $H/hub.py $W $ROOT $PRE$K $ALL"; PY=$W/venv/bin/python; AR=$W/sal/salamence
 hub() { $HUB "$@"; }; die() { hub status "FAILED: $*"; exit 1; }
