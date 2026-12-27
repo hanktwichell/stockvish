@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": -28,
+  "up": -15,
   "at": "2026-12-27T12"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2100,
+    "games": 2102,
     "weak": [
      {
       "mon": "Latios",
@@ -143,16 +143,16 @@
       "pts": -7
      },
      {
+      "mon": "Floette-Eternal",
+      "w": 111,
+      "l": 63,
+      "pts": -6
+     },
+     {
       "mon": "Flamigo",
       "w": 11,
       "l": 17,
       "pts": -6
-     },
-     {
-      "mon": "Floette-Eternal",
-      "w": 111,
-      "l": 63,
-      "pts": -5
      }
     ],
     "good": [
@@ -169,16 +169,16 @@
       "pts": 10
      },
      {
+      "mon": "Arcanine-Hisui",
+      "w": 36,
+      "l": 10,
+      "pts": 8
+     },
+     {
       "mon": "Dragapult",
       "w": 71,
       "l": 24,
       "pts": 8
-     },
-     {
-      "mon": "Talonflame",
-      "w": 27,
-      "l": 10,
-      "pts": 7
      }
     ]
    },
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 3414,
+    "games": 3422,
     "weak": [
      {
       "mon": "Armarouge",
@@ -344,7 +344,7 @@
       "mon": "Indeedee-F",
       "w": 103,
       "l": 155,
-      "pts": -12
+      "pts": -11
      }
     ],
     "good": [
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 3414,
+    "games": 3422,
     "weak": [
      {
       "mon": "Armarouge",
@@ -536,7 +536,7 @@
       "mon": "Indeedee-F",
       "w": 103,
       "l": 155,
-      "pts": -12
+      "pts": -11
      }
     ],
     "good": [
@@ -743,15 +743,15 @@
       "pts": 7
      },
      {
-      "mon": "Golisopod",
-      "w": 63,
-      "l": 43,
-      "pts": 6
-     },
-     {
       "mon": "Heatran",
       "w": 108,
       "l": 63,
+      "pts": 6
+     },
+     {
+      "mon": "Primarina",
+      "w": 58,
+      "l": 32,
       "pts": 6
      }
     ]
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 3414,
+    "games": 3422,
     "weak": [
      {
       "mon": "Armarouge",
@@ -918,7 +918,7 @@
       "mon": "Indeedee-F",
       "w": 103,
       "l": 155,
-      "pts": -12
+      "pts": -11
      }
     ],
     "good": [
@@ -1115,15 +1115,15 @@
     ],
     "good": [
      {
-      "mon": "Regidrago",
-      "w": 121,
-      "l": 70,
-      "pts": 11
-     },
-     {
       "mon": "Latios",
       "w": 24,
       "l": 6,
+      "pts": 11
+     },
+     {
+      "mon": "Regidrago",
+      "w": 121,
+      "l": 70,
       "pts": 11
      },
      {
@@ -1133,9 +1133,9 @@
       "pts": 11
      },
      {
-      "mon": "Froslass",
-      "w": 71,
-      "l": 35,
+      "mon": "Heatran",
+      "w": 113,
+      "l": 59,
       "pts": 10
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 3414,
+    "games": 3422,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1297,7 +1297,7 @@
       "mon": "Indeedee-F",
       "w": 103,
       "l": 155,
-      "pts": -12
+      "pts": -11
      }
     ],
     "good": [
@@ -1455,19 +1455,19 @@
     }
    ],
    "foes": {
-    "games": 631,
+    "games": 634,
     "weak": [
      {
       "mon": "Sinistcha",
       "w": 46,
-      "l": 50,
-      "pts": -9
+      "l": 51,
+      "pts": -10
      },
      {
       "mon": "Excadrill",
       "w": 36,
-      "l": 37,
-      "pts": -8
+      "l": 38,
+      "pts": -9
      },
      {
       "mon": "Golisopod",
@@ -1485,7 +1485,7 @@
     "good": [
      {
       "mon": "Indeedee-F",
-      "w": 32,
+      "w": 33,
       "l": 13,
       "pts": 13
      },
@@ -1499,7 +1499,7 @@
       "mon": "Incineroar",
       "w": 59,
       "l": 19,
-      "pts": 12
+      "pts": 11
      },
      {
       "mon": "Regidrago",
@@ -1627,24 +1627,24 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 615,
+    "games": 623,
     "weak": [
      {
       "mon": "Farigiraf",
-      "w": 31,
-      "l": 51,
+      "w": 33,
+      "l": 52,
       "pts": -12
+     },
+     {
+      "mon": "Golisopod",
+      "w": 32,
+      "l": 46,
+      "pts": -8
      },
      {
       "mon": "Metagross",
       "w": 12,
       "l": 17,
-      "pts": -8
-     },
-     {
-      "mon": "Golisopod",
-      "w": 32,
-      "l": 45,
       "pts": -8
      },
      {
@@ -1663,20 +1663,20 @@
      },
      {
       "mon": "Kingambit",
-      "w": 165,
-      "l": 83,
+      "w": 168,
+      "l": 84,
       "pts": 8
      },
      {
       "mon": "Basculegion",
       "w": 136,
-      "l": 77,
+      "l": 79,
       "pts": 7
      },
      {
-      "mon": "Raichu",
-      "w": 61,
-      "l": 30,
+      "mon": "Floette-Eternal",
+      "w": 49,
+      "l": 19,
       "pts": 6
      }
     ]
@@ -1825,9 +1825,9 @@
       "pts": -8
      },
      {
-      "mon": "Archaludon",
-      "w": 17,
-      "l": 30,
+      "mon": "Pelipper",
+      "w": 12,
+      "l": 23,
       "pts": -7
      }
     ],
@@ -1988,29 +1988,29 @@
       "pts": -8
      },
      {
-      "mon": "Rillaboom",
-      "w": 98,
-      "l": 111,
-      "pts": -6
-     },
-     {
       "mon": "Dragapult",
       "w": 11,
       "l": 16,
+      "pts": -6
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 98,
+      "l": 111,
       "pts": -6
      }
     ],
     "good": [
      {
-      "mon": "Indeedee-F",
-      "w": 38,
-      "l": 20,
-      "pts": 13
-     },
-     {
       "mon": "Milotic",
       "w": 50,
       "l": 13,
+      "pts": 13
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 38,
+      "l": 20,
       "pts": 13
      },
      {
@@ -2306,7 +2306,7 @@
     }
    ],
    "foes": {
-    "games": 1288,
+    "games": 1292,
     "weak": [
      {
       "mon": "Gengar",
@@ -2321,42 +2321,42 @@
       "pts": -13
      },
      {
-      "mon": "Regidrago",
-      "w": 128,
-      "l": 196,
+      "mon": "Gardevoir",
+      "w": 12,
+      "l": 28,
       "pts": -11
      },
      {
-      "mon": "Gardevoir",
-      "w": 11,
-      "l": 28,
+      "mon": "Regidrago",
+      "w": 129,
+      "l": 196,
       "pts": -11
      }
     ],
     "good": [
      {
+      "mon": "Excadrill",
+      "w": 157,
+      "l": 39,
+      "pts": 15
+     },
+     {
       "mon": "Tyranitar",
-      "w": 164,
+      "w": 165,
       "l": 45,
       "pts": 15
      },
      {
       "mon": "Milotic",
-      "w": 171,
+      "w": 172,
       "l": 47,
       "pts": 14
      },
      {
-      "mon": "Excadrill",
-      "w": 156,
-      "l": 39,
-      "pts": 14
-     },
-     {
       "mon": "Froslass",
-      "w": 127,
+      "w": 128,
       "l": 63,
-      "pts": 10
+      "pts": 11
      }
     ]
    },
@@ -3021,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-27T12:16:38.000Z",
+ "trialsTo": "2026-12-27T12:32:41.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3159,7 +3159,7 @@
    "w": 176,
    "l": 75,
    "now": {
-    "rating": 2002,
+    "rating": 2003,
     "se": 30,
     "w": 176,
     "l": 75
@@ -3320,6 +3320,139 @@
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 30 HP / 32 SpA / 4 Spe\nModest Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 26 HP / 32 SpA / 8 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 16 HP / 21 SpD / 29 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 32 Atk / 1 SpD / 1 Spe\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 22 HP / 8 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
   },
   {
+   "team": "The Martyrs with Staraptor and Regidrago",
+   "version": "1.9",
+   "engine": "Dragonite",
+   "styles": false,
+   "plan": 250,
+   "ended": null,
+   "w": 62,
+   "l": 60,
+   "now": {
+    "rating": 1978,
+    "se": 37,
+    "w": 62,
+    "l": 60
+   },
+   "sim": null,
+   "foes": {
+    "games": 122,
+    "weak": [],
+    "good": [
+     {
+      "mon": "Staraptor",
+      "w": 20,
+      "l": 3,
+      "pts": 5
+     }
+    ]
+   },
+   "members": [
+    {
+     "species": "Heatran",
+     "mega": null,
+     "item": "Shuca Berry",
+     "ability": "Flash Fire",
+     "nature": "Modest",
+     "types": [
+      "Fire",
+      "Steel"
+     ],
+     "moves": [
+      "Protect",
+      "Heat Wave",
+      "Earth Power",
+      "Flash Cannon"
+     ]
+    },
+    {
+     "species": "Staraptor",
+     "mega": "Staraptor-Mega",
+     "item": "Staraptite",
+     "ability": "Intimidate",
+     "nature": "Jolly",
+     "types": [
+      "Fighting",
+      "Flying"
+     ],
+     "moves": [
+      "Tailwind",
+      "Brave Bird",
+      "Protect",
+      "Close Combat"
+     ]
+    },
+    {
+     "species": "Regidrago",
+     "mega": null,
+     "item": "Life Orb",
+     "ability": "Dragon's Maw",
+     "nature": "Timid",
+     "types": [
+      "Dragon"
+     ],
+     "moves": [
+      "Protect",
+      "Dragon Energy",
+      "Draco Meteor",
+      "Earth Power"
+     ]
+    },
+    {
+     "species": "Whimsicott",
+     "mega": null,
+     "item": "Focus Sash",
+     "ability": "Prankster",
+     "nature": "Modest",
+     "types": [
+      "Grass",
+      "Fairy"
+     ],
+     "moves": [
+      "Protect",
+      "Tailwind",
+      "Moonblast",
+      "Encore"
+     ]
+    },
+    {
+     "species": "Basculegion",
+     "mega": null,
+     "item": "Mystic Water",
+     "ability": "Adaptability",
+     "nature": "Adamant",
+     "types": [
+      "Water",
+      "Ghost"
+     ],
+     "moves": [
+      "Last Respects",
+      "Wave Crash",
+      "Aqua Jet",
+      "Protect"
+     ]
+    },
+    {
+     "species": "Kingambit",
+     "mega": null,
+     "item": "Black Glasses",
+     "ability": "Supreme Overlord",
+     "nature": "Adamant",
+     "types": [
+      "Dark",
+      "Steel"
+     ],
+     "moves": [
+      "Kowtow Cleave",
+      "Sucker Punch",
+      "Low Kick",
+      "Protect"
+     ]
+    }
+   ],
+   "paste": "Heatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Protect\n- Heat Wave\n- Earth Power\n- Flash Cannon\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Tailwind\n- Brave Bird\n- Protect\n- Close Combat\n\nRegidrago @ Life Orb\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Protect\n- Dragon Energy\n- Draco Meteor\n- Earth Power\n\nWhimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 26 Def / 32 SpA / 6 Spe\nModest Nature\n- Protect\n- Tailwind\n- Moonblast\n- Encore\n\nBasculegion @ Mystic Water\nAbility: Adaptability\nLevel: 50\nEVs: 32 HP / 16 Atk / 2 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Last Respects\n- Wave Crash\n- Aqua Jet\n- Protect\n\nKingambit @ Black Glasses\nAbility: Supreme Overlord\nLevel: 50\nEVs: 18 HP / 30 Atk / 18 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Low Kick\n- Protect\n"
+  },
+  {
    "team": "Team S (Snow) with Dragonite’s spreads",
    "version": "1.8",
    "engine": "Dragonite",
@@ -3470,132 +3603,6 @@
     }
    ],
    "paste": "Ninetales-Alola @ Never-Melt Ice\nAbility: Snow Warning\nLevel: 50\nEVs: 1 HP / 1 Def / 32 SpA / 32 Spe\nTimid Nature\n- Blizzard\n- Freeze-Dry\n- Encore\n- Protect\n\nGlimmora @ Focus Sash\nAbility: Toxic Debris\nLevel: 50\nEVs: 1 HP / 32 SpA / 1 SpD / 32 Spe\nModest Nature\n- Earth Power\n- Sludge Bomb\n- Power Gem\n- Spiky Shield\n\nRaichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 30 HP / 22 Def / 14 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nKingambit @ Black Glasses\nAbility: Defiant\nLevel: 50\nEVs: 32 HP / 26 Atk / 6 Def / 2 Spe\nAdamant Nature\n- Sucker Punch\n- Iron Head\n- Kowtow Cleave\n- Protect\n\nCeruledge @ Sitrus Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 28 HP / 30 Atk / 6 SpD / 2 Spe\nAdamant Nature\n- Ally Switch\n- Bitter Blade\n- Shadow Sneak\n- Protect\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 32 HP / 2 SpD / 32 Spe\nJolly Nature\n- Close Combat\n- Tailwind\n- Brave Bird\n- Protect\n"
-  },
-  {
-   "team": "The Martyrs with Staraptor and Regidrago",
-   "version": "1.9",
-   "engine": "Dragonite",
-   "styles": false,
-   "plan": 250,
-   "ended": null,
-   "w": 58,
-   "l": 60,
-   "now": {
-    "rating": 1974,
-    "se": 38,
-    "w": 58,
-    "l": 60
-   },
-   "sim": null,
-   "foes": {
-    "games": 118,
-    "weak": [],
-    "good": []
-   },
-   "members": [
-    {
-     "species": "Heatran",
-     "mega": null,
-     "item": "Shuca Berry",
-     "ability": "Flash Fire",
-     "nature": "Modest",
-     "types": [
-      "Fire",
-      "Steel"
-     ],
-     "moves": [
-      "Protect",
-      "Heat Wave",
-      "Earth Power",
-      "Flash Cannon"
-     ]
-    },
-    {
-     "species": "Staraptor",
-     "mega": "Staraptor-Mega",
-     "item": "Staraptite",
-     "ability": "Intimidate",
-     "nature": "Jolly",
-     "types": [
-      "Fighting",
-      "Flying"
-     ],
-     "moves": [
-      "Tailwind",
-      "Brave Bird",
-      "Protect",
-      "Close Combat"
-     ]
-    },
-    {
-     "species": "Regidrago",
-     "mega": null,
-     "item": "Life Orb",
-     "ability": "Dragon's Maw",
-     "nature": "Timid",
-     "types": [
-      "Dragon"
-     ],
-     "moves": [
-      "Protect",
-      "Dragon Energy",
-      "Draco Meteor",
-      "Earth Power"
-     ]
-    },
-    {
-     "species": "Whimsicott",
-     "mega": null,
-     "item": "Focus Sash",
-     "ability": "Prankster",
-     "nature": "Modest",
-     "types": [
-      "Grass",
-      "Fairy"
-     ],
-     "moves": [
-      "Protect",
-      "Tailwind",
-      "Moonblast",
-      "Encore"
-     ]
-    },
-    {
-     "species": "Basculegion",
-     "mega": null,
-     "item": "Mystic Water",
-     "ability": "Adaptability",
-     "nature": "Adamant",
-     "types": [
-      "Water",
-      "Ghost"
-     ],
-     "moves": [
-      "Last Respects",
-      "Wave Crash",
-      "Aqua Jet",
-      "Protect"
-     ]
-    },
-    {
-     "species": "Kingambit",
-     "mega": null,
-     "item": "Black Glasses",
-     "ability": "Supreme Overlord",
-     "nature": "Adamant",
-     "types": [
-      "Dark",
-      "Steel"
-     ],
-     "moves": [
-      "Kowtow Cleave",
-      "Sucker Punch",
-      "Low Kick",
-      "Protect"
-     ]
-    }
-   ],
-   "paste": "Heatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Protect\n- Heat Wave\n- Earth Power\n- Flash Cannon\n\nStaraptor @ Staraptite\nAbility: Intimidate\nLevel: 50\nEVs: 29 HP / 1 Atk / 4 SpD / 32 Spe\nJolly Nature\n- Tailwind\n- Brave Bird\n- Protect\n- Close Combat\n\nRegidrago @ Life Orb\nAbility: Dragon's Maw\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Protect\n- Dragon Energy\n- Draco Meteor\n- Earth Power\n\nWhimsicott @ Focus Sash\nAbility: Prankster\nLevel: 50\nEVs: 2 HP / 26 Def / 32 SpA / 6 Spe\nModest Nature\n- Protect\n- Tailwind\n- Moonblast\n- Encore\n\nBasculegion @ Mystic Water\nAbility: Adaptability\nLevel: 50\nEVs: 32 HP / 16 Atk / 2 Def / 2 SpD / 14 Spe\nAdamant Nature\n- Last Respects\n- Wave Crash\n- Aqua Jet\n- Protect\n\nKingambit @ Black Glasses\nAbility: Supreme Overlord\nLevel: 50\nEVs: 18 HP / 30 Atk / 18 SpD\nAdamant Nature\n- Kowtow Cleave\n- Sucker Punch\n- Low Kick\n- Protect\n"
   },
   {
    "team": "Team A with Fake Out",
@@ -3977,21 +3984,21 @@
       "pts": -11
      },
      {
-      "mon": "Tyranitar",
-      "w": 7,
-      "l": 13,
-      "pts": -9
-     },
-     {
       "mon": "Indeedee-F",
       "w": 12,
       "l": 18,
       "pts": -9
      },
      {
-      "mon": "Whimsicott",
-      "w": 22,
-      "l": 16,
+      "mon": "Tyranitar",
+      "w": 7,
+      "l": 13,
+      "pts": -9
+     },
+     {
+      "mon": "Gardevoir",
+      "w": 9,
+      "l": 12,
       "pts": -6
      }
     ],
@@ -4137,7 +4144,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 3414,
+    "games": 3422,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4161,7 +4168,7 @@
       "mon": "Indeedee-F",
       "w": 103,
       "l": 155,
-      "pts": -12
+      "pts": -11
      }
     ],
     "good": [
@@ -4313,7 +4320,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2100,
+    "games": 2102,
     "weak": [
      {
       "mon": "Latios",
@@ -4328,16 +4335,16 @@
       "pts": -7
      },
      {
+      "mon": "Floette-Eternal",
+      "w": 111,
+      "l": 63,
+      "pts": -6
+     },
+     {
       "mon": "Flamigo",
       "w": 11,
       "l": 17,
       "pts": -6
-     },
-     {
-      "mon": "Floette-Eternal",
-      "w": 111,
-      "l": 63,
-      "pts": -5
      }
     ],
     "good": [
@@ -4354,16 +4361,16 @@
       "pts": 10
      },
      {
+      "mon": "Arcanine-Hisui",
+      "w": 36,
+      "l": 10,
+      "pts": 8
+     },
+     {
       "mon": "Dragapult",
       "w": 71,
       "l": 24,
       "pts": 8
-     },
-     {
-      "mon": "Talonflame",
-      "w": 27,
-      "l": 10,
-      "pts": 7
      }
     ]
    },
@@ -4490,7 +4497,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2100,
+    "games": 2102,
     "weak": [
      {
       "mon": "Latios",
@@ -4505,16 +4512,16 @@
       "pts": -7
      },
      {
+      "mon": "Floette-Eternal",
+      "w": 111,
+      "l": 63,
+      "pts": -6
+     },
+     {
       "mon": "Flamigo",
       "w": 11,
       "l": 17,
       "pts": -6
-     },
-     {
-      "mon": "Floette-Eternal",
-      "w": 111,
-      "l": 63,
-      "pts": -5
      }
     ],
     "good": [
@@ -4531,16 +4538,16 @@
       "pts": 10
      },
      {
+      "mon": "Arcanine-Hisui",
+      "w": 36,
+      "l": 10,
+      "pts": 8
+     },
+     {
       "mon": "Dragapult",
       "w": 71,
       "l": 24,
       "pts": 8
-     },
-     {
-      "mon": "Talonflame",
-      "w": 27,
-      "l": 10,
-      "pts": 7
      }
     ]
    },
@@ -4657,54 +4664,48 @@
    "styles": true,
    "plan": 180,
    "ended": null,
-   "w": 271,
-   "l": 208,
+   "w": 276,
+   "l": 214,
    "now": {
-    "rating": 1754,
+    "rating": 1753,
     "se": 19,
-    "w": 271,
-    "l": 208
+    "w": 276,
+    "l": 214
    },
    "sim": null,
    "foes": {
-    "games": 479,
+    "games": 490,
     "weak": [
      {
       "mon": "Excadrill",
-      "w": 41,
-      "l": 58,
-      "pts": -15
-     },
-     {
-      "mon": "Milotic",
-      "w": 49,
-      "l": 64,
+      "w": 42,
+      "l": 59,
       "pts": -14
      },
      {
+      "mon": "Milotic",
+      "w": 50,
+      "l": 65,
+      "pts": -13
+     },
+     {
       "mon": "Gholdengo",
-      "w": 54,
-      "l": 68,
+      "w": 55,
+      "l": 69,
       "pts": -13
      },
      {
       "mon": "Sinistcha",
-      "w": 51,
-      "l": 61,
+      "w": 52,
+      "l": 62,
       "pts": -11
      }
     ],
     "good": [
      {
-      "mon": "Indeedee-F",
-      "w": 26,
-      "l": 7,
-      "pts": 12
-     },
-     {
       "mon": "Whimsicott",
-      "w": 62,
-      "l": 23,
+      "w": 64,
+      "l": 24,
       "pts": 12
      },
      {
@@ -4714,10 +4715,16 @@
       "pts": 11
      },
      {
-      "mon": "Tatsugiri",
-      "w": 19,
-      "l": 5,
-      "pts": 9
+      "mon": "Indeedee-F",
+      "w": 26,
+      "l": 8,
+      "pts": 11
+     },
+     {
+      "mon": "Charizard",
+      "w": 70,
+      "l": 30,
+      "pts": 10
      }
     ]
    },
@@ -4833,17 +4840,17 @@
    "styles": true,
    "plan": null,
    "ended": null,
-   "w": 358,
+   "w": 359,
    "l": 275,
    "now": {
-    "rating": 1729,
+    "rating": 1730,
     "se": 16,
-    "w": 358,
+    "w": 359,
     "l": 275
    },
    "sim": null,
    "foes": {
-    "games": 633,
+    "games": 634,
     "weak": [
      {
       "mon": "Floette-Eternal",
@@ -4873,25 +4880,25 @@
     "good": [
      {
       "mon": "Sinistcha",
-      "w": 88,
+      "w": 89,
       "l": 28,
       "pts": 12
      },
      {
       "mon": "Excadrill",
-      "w": 78,
+      "w": 79,
       "l": 23,
       "pts": 11
      },
      {
-      "mon": "Staraptor",
-      "w": 127,
-      "l": 53,
+      "mon": "Gholdengo",
+      "w": 97,
+      "l": 35,
       "pts": 10
      },
      {
       "mon": "Tyranitar",
-      "w": 82,
+      "w": 83,
       "l": 30,
       "pts": 10
      }
@@ -5344,15 +5351,15 @@
       "pts": -8
      },
      {
-      "mon": "Excadrill",
-      "w": 9,
-      "l": 18,
-      "pts": -6
-     },
-     {
       "mon": "Staraptor",
       "w": 21,
       "l": 39,
+      "pts": -6
+     },
+     {
+      "mon": "Excadrill",
+      "w": 9,
+      "l": 18,
       "pts": -6
      },
      {
