@@ -535,3 +535,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Builder's two points, before the repair's number: (1) a game packs to 2.0 kB instead of 27, so games could be brought to one training machine; 2 million are 3 to 4 GB, or about 1.2 GB thinned. (2) Nobody has measured whether eight times the games give a stronger player.
 - (2) approved, right after the repair is read: training together on 320,000 games against one machine's 40,000, 32,000 quick games. Upper end below +0.5 points: no big training, new plan. Lower end above 50: go on. In between: go on only from +0.5 points; below that a cheaper plan first. It flatters the big run, because here the weaker a64 learns from the stronger c64's games.
 - (1) If the repair misses: the builder compares both roads (hours, GB, what is unproven) and the manager picks. The separate test stays allowed once but isn't compulsory. Gigabytes in the repository only with the owner's yes.
+
+## 2026-12-27 12:38: the repair missed; games are brought together instead of weights
+
+- Result (builder's commit 3a1df6465, read in the raw files): fading momentum keeps 64% [53, 75] of the gain, 75% asked: MISSED. Quick games 50.7 ± 0.9 against training in one place, 8,000 games. Fading less fixed on loss -0.00007 [-0.00025, +0.00012], not clear. The six don't start.
+- Roads compared by the builder for three lots of 2 million games: weights 1.0 GB, learning unproven after two misses; whole games 10.9 GB, nothing unproven, disk too small without a moving window; thin games 3.3 GB, to be tested (75% of the gain, 55 minutes). One full shard packs to 1,817 bytes a game and back byte for byte the same (builder's measurement).
+- Decision: bring the games together. Thin if it passes its rule, else whole. The separate test of training apart is parked. Files go as GitHub release files, deleted after each lot, only after the owner's yes; the repository is public.
+- Two machines alone make 2 million games in about 5.5 hours, so six more helpers buy about two days; the builder counts what that is worth before the owner is asked.
+- Running since 12:36: do eight times the games help; end about 13:25.
+- Salamence v1.5's final match: 733 of 1,200 won (715 needed), +1.5 points [-2.0, +5.0] against v1.4 on the same games, one illegal answer, so its rule isn't met by its wording. v1.4 stays base and opponent until that is settled.
