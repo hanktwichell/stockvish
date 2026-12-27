@@ -87,6 +87,7 @@ teams, here the one all engines get, without our 15 teams. Its own tests were ag
 - **Dragonite v1.9 beat Metagross v0.2 1,329-921 (59.1% ± 2.6) with closed sheets**, the other way round from open sheets. See `results/metagross4/RESULTS.md`.
 
 With closed sheets Metagross v0.2 did 11 to 15 points worse against each of the three than with open ones. Why wasn't tested: hidden sets, its opponents' longer memories and other settings all change at once.
+- **Tyranitar v1.11 and Metagross v0.2 are about level with open sheets: 1,038-987** (51.3% ± 2.0 for Tyranitar), 347-328 in sets. Tyranitar did 5.5 points better (± 2.5) than v1.10. See `results/metagross7/RESULTS.md`.
 
 ## Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10
 
