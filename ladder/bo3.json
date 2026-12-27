@@ -1,7 +1,71 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-27T02:45:42.971Z",
+ "updated": "2026-12-27T02:50:52.164Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734920552",
+   "date": "2026-12-27T02:46:09.000Z",
+   "result": "loss",
+   "wins": 0,
+   "losses": 2,
+   "version": "1.9",
+   "arm": "bo3-1",
+   "bot": "StockvishDragonite",
+   "team": "Team A (run5 built-02)",
+   "rating": 1688,
+   "ratingAfter": 1659,
+   "oppRating": 1523,
+   "opp": "9d08865348",
+   "oppBot": null,
+   "oppTeam": [
+    "Whimsicott",
+    "Regidrago",
+    "Indeedee-F",
+    "Sneasler",
+    "Charizard",
+    "Metagross"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 10,
+     "ourBrought": [
+      "Kingambit",
+      "Farigiraf",
+      "Dragonite",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Whimsicott",
+      "Regidrago",
+      "Charizard",
+      "Indeedee-F"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734920553"
+    },
+    {
+     "result": "loss",
+     "turns": 7,
+     "ourBrought": [
+      "Kingambit",
+      "Farigiraf",
+      "Dragonite",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Whimsicott",
+      "Regidrago",
+      "Charizard",
+      "Indeedee-F"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734920722"
+    }
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Indeedee-F / Metagross"
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734918454",
    "date": "2026-12-27T02:39:14.000Z",
