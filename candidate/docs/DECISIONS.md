@@ -131,3 +131,6 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 27, 12:47 and 13:39: ten small rounds on two machines, games brought together (replaces the big run on eight, three lots of 2 million)
 - **Evidence:** training apart missed twice; games pack to 0.5 to 2 kB; eight times the games 51.5 ± 0.45 (32,000 quick games). **What:** ten rounds of 600,000 games by the newest player, same kill point, two helpers; six more only for the January tests or if gains haven't flattened after the kill point. **Why:** six more machines are worth about half a point in training. **Rejected:** three lots of 2 million; the separate test of training apart. **Who:** builder's proposal, manager's yes with three conditions (log, "Ten small rounds"). Uploading waits for the owner.
+
+## Dec 27, 14:48: thin games dropped, whole games are sent
+- **Evidence:** share kept −4% [−29, 15], asked 75% (log, "Thin games"). **Rejected:** another way of thinning. **Who:** by the rule (manager: no second recipe).

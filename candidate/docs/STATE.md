@@ -1,13 +1,13 @@
 # Garchomp: state
 
-Updated: 2026-12-27 13:39 UTC
+Updated: 2026-12-27 14:50 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
 Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot exists yet:** two levers failed their tests (49.3 ± 2.4 and 51.06 ± 2.01), averaging judges at preview was dropped too (−0.40 ± 0.92), and so was the habit reader (+0.92 ± 0.63, needed 2).
 **The plan since Dec 27, 08:05** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. The way there is far more self-play on helper machines (cloud sessions, at most eight). Two failed levers no longer stop the work; failures are still written down as failures.
-**Now:** training in separate parts missed its marks twice (61%, 64% of the gain; asked 75%) and is parked. Eight times the games do make a stronger player (51.5 ± 0.45, quick games). So games are brought together on one machine and **two helpers play ten rounds of 600,000 games**; no further helpers for now. Helper 1 tests whether thin games teach enough, helper 2 already makes games. Here the switches' first run.
-**Next:** read the thin test, start the rounds; **kill point about Dec 29**.
+**Now:** training in separate parts missed its marks twice (61%, 64% of the gain; asked 75%) and is parked. Eight times the games do make a stronger player (51.5 ± 0.45, quick games). So games are brought together on one machine and **two helpers play ten rounds of 600,000 games**; no further helpers for now. Thin games teach nothing (−4% of the gain), so whole ones are used. Helper 1 plays round 1 since 14:52, helper 2 makes games that wait for the owner's yes to be sent. Here the switches' first run.
+**Next:** read round 1's training speed (about 18:30); **kill point Dec 29 to 30**.
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -38,10 +38,10 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 - **Read at 12:07: not passed, "between".** Share kept 61% [46, 75]; 16,000 quick games 49.70 ± 0.64. Raw: `../results/phase1/swarm/`.
 - **The repair (fading momentum) missed too, read 12:37:** 64% [53, 75], quick games 50.7 ± 0.9 against one place.
 - **Eight times the games (13:36): passes**, 51.5 [51.0, 52.0].
-- **Running since 13:37 on helper 1: `swarm/thin.sh W MYBRANCH`**, end about 14:40; read `share.thin.txt` on its branch: thin games keep at least 75% of `together`'s gain, lower end above 50%, else whole games are used.
+- **Thin games (14:48): missed outright**, −4% [−29, 15] of the gain.
 - **`together` against its parent (14:17): 51.3 ± 0.6**, round 1 may start. Helper 2 makes games again: `rounds/make.sh W MYBRANCH 5001 5060` with `LEAD`, `AFTER=send.sh`, packed in `W/out`, nothing sent as long as `W/store.txt` doesn't exist; done about 17:45.
-- **Then on helper 1: `rounds/make.sh W MYBRANCH 1001 1600` with `AFTER=round.sh`** (from the top of the repository: `KIND=thin AFTER="bash $PWD/candidate/lab/rounds/round.sh" ...`). Rule and seeds: log, "Ten small rounds on two machines".
-- **Sending waits for the owner's yes** (the manager asks): a draft release, never published (the desktop app reads the newest published one). First one small file up, down, compared, deleted. Then `W/store.txt` on both helpers: `draft:OWNER/REPO:ID thin`.
+- **Running since 14:52 on helper 1: ten rounds**, from the top of the repository: `KIND=whole AFTER="bash $PWD/candidate/lab/rounds/round.sh" bash candidate/lab/rounds/make.sh W MYBRANCH 1001 1700`; a round about 4 hours alone, 2 with helper 2. `rounds.txt` on its branch: one line a round (number, shards so far, shards in the window, parent, network, score, on or worse). Rule and seeds: log, "Ten small rounds on two machines".
+- **Sending waits for the owner's yes** (the manager asks): a draft release, never published (the desktop app reads the newest published one). First one small file up, down, compared, deleted. Then `W/store.txt` on both helpers: `draft:OWNER/REPO:ID whole` (helper 2 then sends; helper 1 joins it in when its round ends).
 - Parked: `swarm/third.sh` (the separate test of training apart), only if the owner refuses games on GitHub. `../lab/big/` is the older plan with eight machines, not used now.
 - **The first helper 1 had no matrix unit (AMX) in its processor and was replaced at 09:19.** Cloud machines differ; expect this again when six more start.
 
@@ -58,7 +58,7 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 - Limits: `b64` is `c64`'s parent, and a gain must still be shown on the network we would play with. `a64` is a weaker control than `b64` was, hence the second one beside it (agreed with the manager, 08:02; log, "The controls of the switches' run, final rule"). No other change after the trial, apart from faults.
 
 ## Next steps
-1. Read the thin test; start the rounds on helper 1 (alone at half speed if the owner's yes takes longer).
+1. Read the speed of round 1's training: 34 GB of games against 15 GB of memory may slow it from round 2 on.
 2. After round 5 one look for drift (8,000 quick games against `c64`; can only stop). After round 10 the wide network once, for preview only, from `c128`.
 3. **Kill point, about Dec 29:** the network still playing after round 10 against `c64`, 16,000 games at one second (`../lab/big/match.sh`, seeds from 40000), lower end above 50; after half it may stop for failure only (upper end under +0.5). Before or after it: the switches' second run on that network.
 4. **By Dec 30:** bring [`FINAL_TEST.md`](FINAL_TEST.md) up to date (newest engines, hours on eight helpers, what was tuned on what, the starting network said openly); count fresh teams since Dec 25 and reserve the final test's set first.
