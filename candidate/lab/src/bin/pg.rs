@@ -35,13 +35,15 @@ fn main() {
             let net = Net::load(&a[2]).unwrap();
             // $FOE: a fixed network that plays its likeliest move in one seat of each game (the seats take turns); only our decisions are recorded
             let foe = std::env::var("FOE").ok().map(|x| Net::load(&x).unwrap());
+            // $LEAGUE: a file with a share of the games and a network on each line; that network sits in one seat of so many of the games and draws its choices, and only our decisions are recorded. The other games are self-play
+            let league: Vec<(f32, Net)> = std::env::var("LEAGUE").ok().map_or(vec![], |f| std::fs::read_to_string(&f).unwrap().lines().filter_map(|l| { let (s, n) = l.split_once(' ')?; Some((s.parse().unwrap(), Net::load(n.trim()).unwrap())) }).collect());
             let (e, teams, pool) = (eye(&a[3]), read_teams(&a[4]), pool());
             let (games, threads, seed): (usize, usize, u64) = (a[6].parse().unwrap(), a[7].parse().unwrap(), a[8].parse().unwrap());
             let lam: f32 = a.get(9).map_or(0.95, |x| x.parse().unwrap());
             let out = Mutex::new(std::io::BufWriter::with_capacity(1 << 22, std::fs::File::create(&a[5]).unwrap()));
             let (next, tot) = (AtomicUsize::new(0), Mutex::new([0f64; 4]));
             let t0 = std::time::Instant::now();
-            std::thread::scope(|sc| for _ in 0..threads { let (net, teams, pool, out, next, tot, foe) = (&net, &teams, &pool, &out, &next, &tot, &foe); sc.spawn(move || loop {
+            std::thread::scope(|sc| for _ in 0..threads { let (net, teams, pool, out, next, tot, foe, league) = (&net, &teams, &pool, &out, &next, &tot, &foe, &league); sc.spawn(move || loop {
                 let g = next.fetch_add(1, Ordering::SeqCst); if g >= games { break; }
                 let mut r = Xoshiro::new(seed.wrapping_mul(1_000_003).wrapping_add(g as u64));
                 let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize);
@@ -51,12 +53,14 @@ fn main() {
                 let t = if e == Eye::Info { Table::new(pool, &b, [&teams[x].1, &teams[y].1]) } else { Table { sets: Default::default() } };
                 let mut gr = Xoshiro::new(r.next_u64());
                 let mut buf = [vec![], vec![]]; let mut n = [0usize; 2]; let mut k = 0; let mut ent = 0.0;
+                let old = if league.is_empty() { None } else { let mut u = r.random(1 << 20) as f32 / (1 << 20) as f32; league.iter().find(|x| { u -= x.0; u < 0.0 }).map(|x| &x.1) };
                 while !b.ended && k < 200 {
                     k += 1;
                     let mut ch = [0, 1].map(|s| b.legal_choices(s, true)[0]);
                     for s in 0..2 {
                         if b.legal_choices(s, true).len() < 2 { continue; }
                         if let (Some(f), true) = (foe, s != g % 2) { let l = look(f, e, &b, s, &t, None, &mut r); let i = (0..l.p.len()).max_by(|&a, &b| l.p[a].total_cmp(&l.p[b])).unwrap(); ch[s] = choice(&l, s, i); continue; }
+                        if let (Some(f), true) = (old, s != g % 2) { let l = look(f, e, &b, s, &t, None, &mut r); let i = draw(&l.p, &mut r); ch[s] = choice(&l, s, i); continue; }
                         let l = look(net, e, &b, s, &t, None, &mut r);
                         let i = draw(&l.p, &mut r);
                         ch[s] = choice(&l, s, i);
