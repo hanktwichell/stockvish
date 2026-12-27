@@ -8,6 +8,7 @@ git archive origin/main ladder | tar -x -C DIR        # the integrator's records
 python3 -I tools/look/games.py DIR/ladder/games.json DIR/ladder/logs DIR
 lookcheck DIR/games.tsv DIR/ours.txt DIR/foes.txt DIR/values.tsv race=64 rec=DIR/first.rec     # 4 minutes for 16,000 games on 4 cores
 python3 tools/look/train.py DIR data/candidates/salamence_net.bin NEW.bin                      # 6 minutes: the test on the last four days, then the network
+python3 -I tools/look/weigh.py DIR DIR/values.tsv OTHER.tsv      # does another way of playing the race (`lookcheck` with other settings) know better who wins?
 ```
 
 `lookcheck` needs `$VGC_EVAL_WEIGHTS` and `$VGC_HUMAN` as the engine plays with them. `games.py` takes the opponents' sets from `tools/swarm/{field,now}`: renew those lists first, so that the

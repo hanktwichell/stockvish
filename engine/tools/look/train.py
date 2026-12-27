@@ -5,7 +5,7 @@
 
 DIR: `games.py`'s folder with `lookcheck`'s `rec=DIR/first.rec` and its table `DIR/values.tsv` (made with `race=64`). START: the network to begin from (Salamence's, from its games against
 itself). First the test: for each of the last DAYS days, networks trained on the games before it say what they make of that day's plans, held against who won. What counts is the same matchup:
-of two games between the same two teams, did the better plan win? Then OUT, trained the same way on everything. Each network is the average of RUNS runs."""
+of two games between the same two teams, did the better plan win? Then OUT, trained the same way on everything (and DIR/late.tsv, the test's values, for `weigh.py`). Each network is the average of RUNS runs."""
 import argparse, copy, json, os, struct, sys, time
 import numpy as np
 import torch
@@ -59,7 +59,7 @@ class Games:
         g = [l.rstrip('\n').split('\t') for l in open(os.path.join(d, 'games.tsv'))]; v = [l.rstrip('\n').split('\t') for l in open(os.path.join(d, 'values.tsv'))]
         assert [x[0] for x in g] == [x[0] for x in v], 'values.tsv is of other games'
         self.T = Tables(os.path.join(d, 'first.rec.json')); self.rec = np.fromfile(os.path.join(d, 'first.rec'), self.T.dtype)
-        self.won = np.array([int(x[6]) for x in g]); self.date = np.array([x[7] for x in g]); self.match = np.array([x[1] + '|' + x[2] for x in g]); self.race = logit(np.clip([float(x[1]) for x in v], .02, .98))
+        self.id = np.array([x[0] for x in g]); self.won = np.array([int(x[6]) for x in g]); self.date = np.array([x[7] for x in g]); self.match = np.array([x[1] + '|' + x[2] for x in g]); self.race = logit(np.clip([float(x[1]) for x in v], .02, .98))
         bots = sorted({x[9] for x in g}); self.who = np.array([[x[9] == b for b in bots] + [((float(x[10]) or 1500) - 1700) / 200] for x in g], float)   # which bot, and how strong the opponent
         self.of, self.share = self.rec['game'].astype(int), self.rec['share']
 
@@ -114,6 +114,7 @@ if __name__ == '__main__':
             net = copy.deepcopy(START); net.load_state_dict({k: torch.from_numpy(np.mean([x[k] for x in done[date]], 0) if v.dtype.kind == 'f' else v) for k, v in sd.items()}); del done[date][:-1]
             if date == '9': net.save(A.out)
             else: m = np.char.startswith(G.date, date); late[m] = G.value(net)[m]
+    m = G.date >= test[0]; open(os.path.join(A.dir, 'late.tsv'), 'w').writelines(f'{x}\t{v:.4f}\n' for x, v in zip(G.id[m], late[m]))   # for weigh.py
     print(f'{len(G.won)} games, {time.time() - t0:.0f} s'); m = G.date >= test[0]
     print(f'{m.sum()} games of the last {len(test)} days, each day by networks that had seen only the days before it; same matchup, share of who won explained (the race alone {within([G.race], m)[2]:.2f}%):')
     say('as it was', V0, m); say('trained', late, m)
