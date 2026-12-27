@@ -907,3 +907,30 @@ Each choice is judged against the plan they really brought (they chose without s
 
 **I expect** +1 a preview, 0.3 a game: closed or put aside. A good plan is often the right answer to the likely one already. About an hour on one core. A trial on one of the 225 pairings ran for time and format only (its previews are in the test, its results weren't read beyond two lines).
 
+
+### Check 2, eight players with one habit each: written down before any test game (Dec 27, 02:16 UTC)
+Bar 3 asks whether the bot beats its own twin against players with habits. The player underneath is always the shared simulator's model of ladder players (`human`, drawing its moves). A habit is laid over it: it draws up to 30 times and plays the first choice that keeps the habit; failing that, any legal choice that keeps it. On ordinary turns only, not for replacements. Program: `lab/src/fixed.rs`, specs `fix:1:human` to `fix:9:human`.
+
+| | Habit | Changes its choice on | Against itself without the habit (400 games, ± 4.9) |
+|---|---|---|---|
+| 1 | opens with Protect: on turn 1 somebody who can protect does | 6% of turns | 49 |
+| 2 | never protects | 25% | 49 |
+| 3 | aims every single attack at the opponent's left slot while a Pokémon stands there | 40% | 43 |
+| 4 | never switches by itself | 14% | 54 |
+| 5 | runs: switches out a Pokémon under half its health whenever it can | 20% | 42 |
+| 6 | repeats: a Pokémon that stayed in uses the same move again | 71% | 32 |
+| 7 | its left slot protects on every odd turn if it can | 26% | 45 |
+| 8 | aims every single attack at the opponent with the smaller share of its health | 27% | 47 |
+| **0** | **control: no habit** | 0% | 50 |
+| **9** | **control: changes halfway**, habit 1 for the first 50 games, habit 2 for the next 50 | | |
+
+**Step 1, the room, sent to the manager before step 2.** Our side: Metagross's engine at 100 steps with the general model of people, open sheets, development teams, same fours. No habit reader. 300 games against each of the eight, 600 against each control.
+**Step 2, the test.** The same games with the habit reader on (at most half trust, `hab=0.5`). It starts from nothing and plays 100 games against one player, three such runs a player (six a control), as in bar 3.
+- **Dropped** if the mean gain over the eight, on the same pairs, isn't clear of zero or is under 2 points.
+- **Dropped or repaired** if a control loses with its upper end below zero. Reading must cost nothing where there is nothing to read, or where the habit has gone.
+- **Goes on** (to be built into the base, for bar 3 only) if both hold. Pooled interval over eight players about ± 1.2 to 1.5, a control's about ± 2.
+- **If step 1 shows more than 97% on average,** I report that this half of bar 3 can hardly be passed as the final test has it, whatever the reader does.
+- Limits, known now: short thinking, open sheets, another family's engine than the likely base, and players who are weak anyway.
+
+**I expect** 93 to 96% without the reader and +1 to +2 with it: more likely dropped than not. About 15 minutes of the whole machine for each step, in a gap of the queue.
+

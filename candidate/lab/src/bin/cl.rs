@@ -9,7 +9,7 @@
 //!   look                     one turn ahead only
 //!   late=S:left=N            S steps when at most N Pokémon are left in all
 //!   plan=Q                   (own previews) told the other side's plan by a predictor right with chance Q, else a draw from what we expect
-//! or `sw:NET:...` (Salamence's search with sets=, back=, worlds= and val=: `lab::sal`), `sal:NET:...`, `br:NET:...` (exploiter), or one of the shared simulator's. Tellers choose second. The dice depend on SEED and the pair alone.
+//! or `fix:K:SPEC` (one fixed habit, `lab::fixed`), `sw:NET:...` (Salamence's search with sets=, back=, worlds= and val=: `lab::sal`), `sal:NET:...`, `br:NET:...` (exploiter), or one of the shared simulator's. Tellers choose second. The dice depend on SEED and the pair alone.
 //! `LUCK=SAL_NET`: a last column `L<x>` holds the luck of the dice in A's score of the pair: on every turn, what that network says of the position that came, less its mean over 64 other
 //! throws of the same turn. Given the choices, both are draws from one bag, so the luck is 0 on average whatever the network thinks, and score less luck is as honest as the score and steadier.
 //! `SHADOW=file;SPEC;SPEC... TIMES=K` (`sw:` players, both sides the same spec): on every decision of either seat the seat's own spec chooses K times (its own choice in the game is one of them) and each SPEC
@@ -77,6 +77,7 @@ fn make(spec: &str, seed: u64) -> P {
     if spec.starts_with("sal:") { return P::O(Box::new(salamence::player::Sal::new(spec, seed))); }
     if spec.starts_with("sw:") { return P::S(lab::sal::Sw::new(spec, seed)); }
     if spec.starts_with("br:") { return P::O(exploit::make(spec, seed)); }
+    if spec.starts_with("fix:") { return P::O(Box::new(lab::fixed::Fixed::new(spec, seed))); }
     // `mgp:`: Metagross's own player as it is, for `habit=CAP` (learns this opponent's habits over the whole run, trusted only as far as they predict)
     if let Some(x) = spec.strip_prefix("mgp:") { return P::O(Box::new(Mg::new(&format!("mg:{x}"), seed))); }
     if !spec.starts_with("mg:") { return P::O(vgc::search::player::from_spec(spec, seed)); }

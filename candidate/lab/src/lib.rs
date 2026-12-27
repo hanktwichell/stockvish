@@ -3,6 +3,7 @@
 //! What a side knows of the other (`Known`): the six at preview, who has come in, the moves used, the items that showed. The rest it guesses
 //! (`Pool`): whole sets (item, ability, moves) of that Pokémon from a pool of real teams, those that fit what was seen. Stat points, natures and
 //! abilities are taken as known: Metagross's tests found the points worth nothing visible and the ability guess right 93% of the time.
+pub mod fixed;
 pub mod pg;
 pub mod sal;
 pub mod view;
