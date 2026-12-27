@@ -1446,3 +1446,54 @@ our own kind of engine.
 **Cost.** 8 hours for the run, 4 for the second, 6 for a match if it comes to
 that. Writing the switches takes me well under an hour. No money, nothing of
 roads 1 to 4 in it.
+
+## All switches in one run: the manager's six changes, and two of mine, before anything runs, 05:16 UTC
+
+The manager accepts the withdrawal and the new proposal, to follow check 2 step 2
+and count (b). If the trial behaves, the run starts without another word and I
+say that it runs. Changed from the proposal above:
+
+1. **Base network c64, not r8.** r8 is v1.4's network, and v1.4 may be one of the
+   frozen opponents: 25 settings chosen by who beats r8 would be tuning against
+   it. The control that must lose clearly is b64 (c64 scored 51.8 ± 1.3 against
+   it at 48 steps). It stays a measurement: nothing goes into an engine before
+   Salamence's session has been asked.
+2. **Precision** as the manager works it out: ± 0.58 for 68,000 games and ± 1.16
+   for 17,000. My ± 0.5 and ± 1.0 were too good. The intervals come from redrawing
+   pairs of games.
+3. **Settings with two directions** (inner lists, looking around, throws, Protect,
+   switches) are one switch with three levels: each direction with chance 0.2,
+   never both.
+4. **The first run only finds candidates.** Every player in it carries about seven
+   odd settings, so it measures around a disturbed engine. The second run holds
+   the survivors alone, each on with chance 0.5, all else at base. Only the second
+   run's numbers are quoted, to anyone.
+5. **Time.** A switch's gain is corrected for the time it takes before the rule
+   reads it; a third fewer steps gives the exchange rate.
+6. **Trial first.** The reader on made-up results, nothing planted and +1 planted:
+   how often a false one goes on, and how often the true one. Then about 500 real
+   games, looked at for faults and speed only.
+
+Mine: there are two empty switches instead of one, and the run counts only if
+neither is clear of zero at 99% in either half (at 95% a sound run would be thrown
+away one time in five). And a new switch, from what the four engines have in
+common: they play their likeliest move, so *answers their likeliest replies*
+weighs our moves by what they are worth when the other side's shares are squared.
+
+**Drawing** is read on both halves together if they agree within their noise. It is
+the cost against our own kind of engine; what it gains against an exploiter is
+the other half of the question and needs its own test.
+
+**The bundle:** 4,400 games at one second, lower end above 50, otherwise a failed
+lever. The manager puts it a little below my 12%: a true +1 passes about 3 times
+in 10.
+
+Tools: `lab/src/bin/many.rs` (not compiled yet), `lab/many.py`. Three made-up
+runs each, for faults: about one false switch goes on in the first run, as
+expected; the real trial of the reader comes when the machine is free.
+*Beside the preview check so far:* the fetching (about 1% of a core) and, between
+05:09 and 05:20 UTC, a few analysis scripts of 5 to 20 seconds each. They hit all
+five ways alike, but it is more than "only the fetching"; from now on nothing else.
+
+**About the public replays:** of 13,950 replays listed, 9,671 have a bot in them.
+Whoever trains on public sets of these days trains mostly on our own mirror.
