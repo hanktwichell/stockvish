@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T14:28:08.579Z",
+ "updated": "2026-12-27T14:29:37.513Z",
  "versions": [
   {
    "version": "1.0",
@@ -933,7 +933,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.11",
    "start": "2026-12-27T05:09:49Z",
-   "end": null,
+   "end": "2026-12-27T14:28:42Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -942,7 +942,7 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "Won 888 of 1,600 simulator games against v1.10 at 2 s a move (55.5 ± 2.4%), and 425 of 800 with the exact ladder settings (53.1 ± 3.5%). On turns from real ladder games it is even with v1.10, so little gain is expected here.",
-   "notes": "Took over from v1.10 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.10 was playing, so the two can be compared on the same days.",
+   "notes": "Took over from v1.10 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.10 was playing, so the two can be compared on the same days. It had not finished its round with Team A-Volcarona when v1.12 took over.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -952,8 +952,38 @@
       "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-27T05:10:54Z",
-      "end": null,
+      "end": "2026-12-27T14:28:42Z",
       "why": "the team v1.10 was playing when v1.11 took over, so the two versions can be compared"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.12",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.12",
+   "start": "2026-12-27T14:28:42Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "fb5280e",
+   "player": "v1.11 with a much larger network that predicts the opponent’s next move, learned from real ladder games, one for each ladder; it relies on those predictions more",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "On turns from real ladder games its moves are worth 0.5 to 0.6 points of win chance more a turn than v1.11’s, and 0.7 to 1.2 more in best of three, by three different judges. In 800 games against v1.11 with the ladder settings it won 422 (52.8 ± 3.5%): not behind, but a lead isn’t proven. Against our other engines it is about even with v1.11.",
+   "notes": "Took over from v1.11 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.11 was playing, so the two can be compared.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-27T14:28:42Z",
+      "end": null,
+      "why": "the team v1.11 was playing when v1.12 took over, so the two versions can be compared"
      }
     ]
    }
@@ -1294,6 +1324,124 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735094450",
+   "date": "2026-12-27T14:27:50.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "salamence-1.4",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2246,
+   "ratingAfter": 2257,
+   "oppRating": 2075,
+   "opp": "4c1a0dcec3",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Kingambit",
+    "Ninetales-Alola"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735094450",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735094450.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735094450.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735094346",
+   "date": "2026-12-27T14:27:24.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "metagross-0.3",
+   "arm": "ace1",
+   "bot": "StockvishMetagross",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2203,
+   "ratingAfter": 2175,
+   "oppRating": 2047,
+   "opp": "4c1a0dcec3",
+   "oppBot": null,
+   "ourBrought": [
+    "Glimmora",
+    "Raichu",
+    "Kingambit",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Basculegion",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735094346",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735094346.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735094346.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735094191",
+   "date": "2026-12-27T14:26:53.000Z",
+   "result": "win",
+   "turns": 13,
+   "version": "1.9",
+   "arm": "ace2",
+   "bot": "StockvishDragonite",
+   "team": "The Martyrs + Staraptor + Regidrago; Dragonite members",
+   "teamId": null,
+   "rating": 1901,
+   "ratingAfter": null,
+   "oppRating": 1846,
+   "opp": "a9e53fc053",
+   "oppBot": true,
+   "ourBrought": [
+    "Heatran",
+    "Whimsicott",
+    "Basculegion",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Whimsicott",
+    "Staraptor",
+    "Indeedee-F",
+    "Gardevoir",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Whimsicott",
+    "Staraptor",
+    "Indeedee-F"
+   ],
+   "archetype": "Mega Gardevoir / Mega Heatran / Indeedee-F / Regidrago",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2735094191.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735094191.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735093914",
    "date": "2026-12-27T14:25:57.000Z",
