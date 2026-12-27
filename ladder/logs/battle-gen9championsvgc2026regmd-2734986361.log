@@ -1,0 +1,214 @@
+|t:|1798353544
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1860
+|player|p2|Opponent|266|1828
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798353553
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|1
+|
+|t:|1798353563
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|95/100
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|cant|p2b: Heatran|flinch
+|move|p1b: Gholdengo|Shadow Ball|p2a: Whimsicott
+|-damage|p2a: Whimsicott|5/100
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798353570
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Heatran|Earth Power|p1a: Milotic
+|-damage|p1a: Milotic|167/202
+|
+|-heal|p2b: Heatran|100/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|179/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|191/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798353576
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Heatran|Heat Wave|p1a: Milotic|[spread] p1b
+|-miss|p2b: Heatran|p1a: Milotic
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|15/207
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-heal|p1b: Rillaboom|27/207|[from] Grassy Terrain
+|-heal|p1a: Milotic|202/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798353583
+|move|p1b: Rillaboom|Grassy Glide|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|88/100
+|move|p2a: Staraptor|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|124/202
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Heatran|Heat Wave|p1a: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Milotic|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Milotic|101/202
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-heal|p2b: Heatran|94/100|[from] Grassy Terrain
+|-heal|p1a: Milotic|113/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|125/202|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798353583
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|5
+|
+|t:|1798353588
+|move|p1b: Raichu|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|94/100
+|cant|p2a: Staraptor|flinch
+|move|p2b: Heatran|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Milotic|Hypnosis|p2b: Heatran
+|-status|p2b: Heatran|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Heatran|100/100 slp|[from] Grassy Terrain
+|-heal|p1a: Milotic|137/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|149/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798353588
+|switch|p1b: Gholdengo|Gholdengo, L50|148/164
+|turn|6
+|
+|t:|1798353591
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|cant|p2b: Heatran|slp
+|move|p1a: Milotic|Hypnosis|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-heal|p1b: Gholdengo|158/164|[from] Grassy Terrain
+|-heal|p1a: Milotic|161/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|173/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798353595
+|move|p2a: Staraptor|Brave Bird|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|104/164
+|-damage|p2a: Staraptor|85/100|[from] Recoil
+|move|p1b: Gholdengo|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|14/100 slp
+|-damage|p1b: Gholdengo|88/164|[from] item: Life Orb
+|cant|p2b: Heatran|slp
+|move|p1a: Milotic|Hypnosis|p2a: Staraptor
+|-status|p2a: Staraptor|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Milotic|185/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798353599
+|switch|p2a: Whimsicott|Whimsicott, L50, M|5/100
+|move|p1b: Gholdengo|Shadow Ball|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|-damage|p1b: Gholdengo|72/164|[from] item: Life Orb
+|-curestatus|p2b: Heatran|slp|[msg]
+|move|p2b: Heatran|Heat Wave|p1b: Gholdengo|[spread] p1b
+|-miss|p2b: Heatran|p1a: Milotic
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p1a: Milotic|Muddy Water|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p1a: Milotic|197/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798353599
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|85/100 slp
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|9
+|
+|t:|1798353602
+|cant|p2a: Staraptor|slp
+|move|p2b: Regidrago|Dragon Energy|p1a: Milotic
+|-damage|p1a: Milotic|45/202
+|-damage|p2b: Regidrago|90/100|[from] item: Life Orb
+|move|p1a: Milotic|Hypnosis|p2a: Staraptor
+|-fail|p2a: Staraptor|slp
+|
+|-heal|p1a: Milotic|57/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798353604
+|-curestatus|p2a: Staraptor|slp|[msg]
+|move|p2a: Staraptor|Brave Bird|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|-damage|p2a: Staraptor|75/100|[from] Recoil
+|
+|win|Opponent
