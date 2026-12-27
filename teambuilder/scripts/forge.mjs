@@ -43,6 +43,7 @@ const C = {
 	strong: args.strong ?? 'search:200:hp=0.9:max:p=480:te=5',
 	// --nets VALUE,HUMAN: other weights for the players with hp= (paths from ENGINE_DIR); --opp: the other side's player, when it isn't ours
 	strongEnv: { VGC_EVAL_WEIGHTS: (args.nets ?? '').split(',')[0] || 'data/candidates/vnet_v13.json', VGC_HUMAN: (args.nets ?? '').split(',')[1] || 'data/candidates/human_policy_v13f.json' },
+	leads: args.leads ?? null, // the lists pick their four as the real teams did (Engine's leads=, a previews.json)
 	opp: args.opp ?? null, oppStrong: args['opp-strong'] ?? args.opp ?? null,
 	rungs: (args.rungs ?? '72,144,216').split(',').map(Number), // games per survivor per rung, singles race
 	comboRungs: (args['combo-rungs'] ?? '144,288').split(',').map(Number),
@@ -110,7 +111,7 @@ async function play(label, ids, sets, games, player, { final = false } = {}) {
 	const lists = sets.flatMap(s => setLists[s]);
 	const w = lists.map(f => WEIGHTS[path.basename(f, '.txt')]);
 	const counts = w.every(x => x > 0) ? F.allot(w, games, seed) : null;
-	const opp = player === C.strong ? C.oppStrong : C.opp, extra = opp ? [`opp=${opp}`] : [];
+	const opp = player === C.strong ? C.oppStrong : C.opp, extra = [...(opp ? [`opp=${opp}`] : []), ...(C.leads ? [`leads=${path.resolve(ROOT, C.leads)}`] : [])];
 	const key = crypto.createHash('sha1').update(JSON.stringify([ids, lists.map(f => path.basename(f)), games, player, seed, ...(counts ? [counts] : []), ...extra])).digest('hex').slice(0, 10);
 	const file = path.join(OUT, 'cache', `${String(batchNo).padStart(3, '0')}-${label}-${key}.tsv`);
 	if (final) finalGamesUsed += ids.length * games; else gamesUsed += ids.length * games * (player === C.strong ? C.strongCost : 1);
