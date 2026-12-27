@@ -1,0 +1,123 @@
+|t:|1798379963
+|gametype|doubles
+|player|p1|Opponent|266|1806
+|player|p2|StockvishTyranitar|265|1867
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798379972
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|172/172
+|turn|1
+|
+|t:|1798379981
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Froslass|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-supereffective|p2b: Dragonite|2
+|-damage|p2a: Kingambit|145/207
+|-damage|p2b: Dragonite|38/172
+|move|p2b: Dragonite|Dragon Pulse|p1a: Froslass
+|-damage|p1a: Froslass|34/100
+|move|p1b: Heatran|Heat Wave|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Dragonite|7/172
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798379983
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|2
+|
+|t:|1798379987
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Froslass
+|-damage|p1a: Froslass|14/100
+|move|p1a: Froslass|Blizzard|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|154/197
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798379990
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Basculegion|Aqua Jet|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|87/100
+|move|p1b: Staraptor|Brave Bird|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|-damage|p1b: Staraptor|98/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798379991
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798379993
+|move|p2a: Basculegion|Aqua Jet|p1b: Staraptor
+|-damage|p1b: Staraptor|73/100
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sneasler|Close Combat|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798379994
+|switch|p1b: Froslass|Froslass-Mega, L50, F|14/100
+|turn|5
+|
+|t:|1798379996
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Opponent
