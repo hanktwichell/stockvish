@@ -313,3 +313,14 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision, fixed beforehand:** if a better judge survives the search and C doesn't pass, we wait for Salamence v1.5. It isn't a Garchomp lever.
 - **Preview check:** will use Salamence's newest wide network if it is ready by 05:15 UTC, otherwise a128. Rules unchanged.
 - **Asked of the builder:** prepare "reading the opponent" on paper meanwhile: what the record says, the reachable gain, which bar it serves, the likeliest failure and its cheapest check.
+
+## 2026-12-27 02:09: reading the opponent can't reach bar 1 (builder's commit a563969e7)
+- **Question:** what could better reading of the opponent gain, and for which bar?
+- **Answer:** 0 to 1 point a game against engines at full time. Best evidence: Salamence with networks fitted to each opponent won 736 against 738 of the same 1,200 games, -0.2 ± 3.4. Builder's odds that reading alone passes bar 1: 1 in 200. It can serve bar 3 (20% if built, 5% if not).
+- **Two corrections by the builder to its own record:** Metagross's memory gain (+7.7, +10.2) came from fast games; at full time it is +1.1 [-4.4, +6.7], not shown. And "prediction pays only when right half the time" is not shown either.
+- **Decision:** an add-on for bar 3, not a lever for strength. Not checked by me beyond reading the paper.
+- **Check 1 approved** (sets of three: does the loser of a game change its leads, and is that worth points?). It runs beside C on one core. The effect was found among about 40 cuts of the same matches, so a pass is only a lead. Each match is judged without its own data.
+- **Check 2 approved in outline** (players with one fixed habit). The habits come to me first, with two controls.
+- **Said plainly by the builder:** if preview ends "not shown", it knows no direction that reaches bar 1 with this kind of engine on one machine.
+- **Asked for:** half a page on using this machine for the road that did move the judge, wider networks and more games, together with Salamence's project. Joining projects or adding machines is Hank's decision.
+- **Restart:** my container restarted about 01:54; the builder's did not, nothing lost.
