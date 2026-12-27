@@ -337,3 +337,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Also holds there:** the wide network a128 -18% [-31, -5], r8's one-second search -49% [-72, -31]. a64 (-1%) and b64 (-6%) can't be told from zero on so few positions.
 - **Decision:** the queue goes on. C is running, due about 03:45. Then "does a better judge survive the search", about 04:35.
 - **Limit:** 400 steps are about a third of a second. It says nothing about winning more games.
+
+## 2026-12-27 03:27: learning from results, a road closed too early; odds that need explaining
+- Read: the builder's events up to 02:40 UTC and commit b73f55367 (evidence file corrected). No new result yet; the drawn-moves check is due about 03:45, the best-of-three check is overdue.
+- Question: the builder now says bar 1 is about 1 in 6 if v1.4 is the frozen opponent; the ceiling report said far below 1 in 1,000. My own sum: a true gain of 2 points passes all eight matches 5 to 21% of the time, 3 points 45 to 67%, 4 points about 90%. The arithmetic holds; the assumed gain is nearly all Salamence's own progress, measured at few steps. Asked for the gain, its interval and its source. Which version counts is the owner's decision.
+- Question: is learning from results alone really out of reach on this machine? The builder's log: 480,000 games in 60 minutes and 360,000 in 26 minutes, each on one core. On four cores that is about 46 to 80 million games a day with a small network (my arithmetic, not tested). The tests that closed this road had under half a million games and no league. So it is untested at size, not refuted. Evidence against it: three networks trained this way lost their gain inside the search (48.7, 46.8, 47.3).
+- Checked: the forum thread on the hobby bot was read in full by a helper. The figures are there (8.7M weights, about 330M games, 48.3 hours on one card, 1857 and first place on another regulation's ladder), all the author's own claims. Best of one, ten teams, one reported hole, nothing public.
+- Decision: queue unchanged. The builder is to propose a free test with a rule written first, and may not train before I have read it. No money is asked for.
