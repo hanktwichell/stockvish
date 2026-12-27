@@ -70,6 +70,7 @@ teams, here the one all engines get, without our 15 teams. Its own tests were ag
 - **Metagross v0.2 beat Tyranitar v1.10 1,099-926 (54.3% ± 2.1) with open sheets**, 378-297 in sets (56.0% ± 3.3). See `results/metagross3/RESULTS.md`.
 - **Metagross v0.2 beat Dragonite v1.9 1,130-895 (55.8% ± 2.4) with open sheets**, 388-287 in sets (57.5% ± 3.9). See `results/metagross1/RESULTS.md`.
 - **Salamence v1.4 beat Metagross v0.2 1,069-956 (52.8% ± 2.3) with open sheets**, 375-300 in sets (55.6% ± 3.5). The lead is small and may not hold for other teams. See `results/metagross2/RESULTS.md`.
+- **Salamence v1.4 beat Metagross v0.2 1,521-729 (67.6% ± 2.4) with closed sheets.** See `results/metagross5/RESULTS.md`.
 
 ## Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10
 
