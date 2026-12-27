@@ -1,0 +1,114 @@
+|t:|1798357082
+|gametype|doubles
+|player|p1|Stockvishy|170|1674
+|player|p2|Opponent|170|1675
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Volcarona, L50, M|
+|teampreview|4
+|
+|t:|1798357093
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-fail|p2b: Metagross|unboost|[from] ability: Clear Body|[of] p2b: Metagross
+|turn|1
+|
+|t:|1798357105
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p2b: Metagross|Protect|p2b: Metagross
+|-singleturn|p2b: Metagross|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-crit|p1a: Salamence
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Kingambit|132/207
+|faint|p1a: Salamence
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Metagross
+|-activate|p2b: Metagross|move: Protect
+|
+|upkeep
+|
+|t:|1798357108
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|2
+|
+|t:|1798357120
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Arcanine|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|64/207
+|move|p2b: Metagross|Stomping Tantrum|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798357120
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|turn|3
+|
+|t:|1798357131
+|move|p2a: Regidrago|Dragon Energy|p1b: Annihilape|[spread] p1a,p1b
+|-damage|p1a: Arcanine|37/202
+|-damage|p1b: Annihilape|73/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|119/187|[from] item: Sitrus Berry
+|move|p2b: Metagross|Psychic Fangs|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|move|p1a: Arcanine|Flare Blitz|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|17/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798357142
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798357152
+|move|p2b: Sneasler|Feint|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|24/202
+|move|p2a: Regidrago|Dragon Energy|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|win|Opponent
