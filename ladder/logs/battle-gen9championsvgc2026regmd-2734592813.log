@@ -1,0 +1,232 @@
+|t:|1798273014
+|gametype|doubles
+|player|p1|Opponent|102|1892
+|player|p2|StockvishSalamence|1|1964
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798273021
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798273047
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798273074
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Ninetales|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|move|p1a: Sneasler|Gunk Shot|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|94/150
+|-status|p2a: Ceruledge|psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ceruledge|76/150 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798273102
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Ninetales|Blizzard|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|82/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|89/100|[from] item: Leftovers
+|-damage|p2a: Ceruledge|58/150 psn|[from] psn
+|upkeep
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|95/150 psn|[from] item: Sitrus Berry
+|turn|4
+|
+|t:|1798273115
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Ninetales|atk|1
+|move|p2b: Ninetales|Blizzard|p1b: Primarina|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|2
+|-resisted|p1b: Primarina|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Primarina|71/100
+|faint|p1a: Salamence
+|move|p2a: Ceruledge|Bitter Blade|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|54/100
+|-heal|p2a: Ceruledge|110/150 psn|[from] drain|[of] p1b: Primarina
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|60/100|[from] item: Leftovers
+|-damage|p2a: Ceruledge|92/150 psn|[from] psn
+|upkeep
+|
+|t:|1798273116
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798273125
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2b: Ninetales|[spread] p2a
+|-activate|p2b: Ninetales|move: Protect
+|-supereffective|p2a: Ceruledge|1
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|none
+|-heal|p1b: Primarina|67/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798273126
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|turn|6
+|
+|t:|1798273135
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p2b: Ninetales|Encore|p1a: Sneasler
+|-start|p1a: Sneasler|Encore
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|
+|upkeep
+|
+|t:|1798273136
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|7
+|
+|t:|1798273139
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p2b: Ninetales|Blizzard|p1b: Kingambit|[spread] p1a
+|-miss|p2b: Ninetales|p1b: Kingambit
+|-damage|p1a: Sneasler|52/100
+|-status|p1a: Sneasler|frz
+|move|p1b: Kingambit|Iron Head|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798273139
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|8
+|
+|t:|1798273142
+|cant|p1a: Sneasler|frz
+|move|p2b: Raichu|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|40/100 frz
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Kingambit|80/100|[from] item: Life Orb
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|upkeep
+|turn|9
+|
+|t:|1798273144
+|move|p1b: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|168/207
+|-damage|p1b: Kingambit|71/100|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|49/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798273147
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798273149
+|move|p1b: Kingambit|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|121/207
+|-damage|p1b: Kingambit|39/100|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|17/100
+|
+|upkeep
+|turn|12
+|
+|t:|1798273151
+|move|p1b: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|79/207
+|-damage|p1b: Kingambit|7/100|[from] item: Life Orb
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|StockvishSalamence

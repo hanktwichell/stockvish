@@ -1,0 +1,144 @@
+|t:|1798267215
+|gametype|doubles
+|player|p1|Opponent|101|1867
+|player|p2|StockvishTyranitar|170|1890
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798267223
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798267225
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1b: Farigiraf|Helping Hand|p1a: Kangaskhan
+|-singleturn|p1a: Kangaskhan|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|50/100g
+|move|p1a: Kangaskhan|Hammer Arm|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|49/207
+|-unboost|p1a: Kangaskhan|spe|1
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Kangaskhan|spe|1
+|faint|p2a: Kingambit
+|-hitcount|p2: Kingambit|2
+|
+|upkeep
+|
+|t:|1798267227
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|2
+|
+|t:|1798267229
+|move|p2a: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Farigiraf
+|-damage|p2a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Dragonite|Heat Wave|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|68/100
+|move|p1a: Kangaskhan|Double-Edge|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Kangaskhan|47/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798267230
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|turn|3
+|
+|t:|1798267232
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|
+|upkeep
+|turn|4
+|
+|t:|1798267234
+|move|p1a: Kangaskhan|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|82/210
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|50/210
+|-hitcount|p2a: Basculegion|2
+|move|p2b: Dragonite|Heat Wave|p1b: Sylveon|[spread] p1a,p1b
+|-damage|p1a: Kangaskhan|20/100y
+|-damage|p1b: Sylveon|80/100
+|-status|p1b: Sylveon|brn
+|move|p2a: Basculegion|Last Respects|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|upkeep
+|
+|t:|1798267234
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|5
+|
+|t:|1798267236
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|move|p2b: Dragonite|Heat Wave|p1a: Kangaskhan|[spread] p1a,p1b
+|-resisted|p1b: Torkoal|1
+|-damage|p1a: Kangaskhan|0 fnt
+|-damage|p1b: Torkoal|69/100
+|faint|p1a: Kangaskhan
+|move|p1b: Torkoal|Weather Ball|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|131/168
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798267239
+|move|p2b: Dragonite|Dragon Pulse|p1b: Torkoal
+|-damage|p1b: Torkoal|5/100
+|move|p2a: Basculegion|Liquidation|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|win|StockvishTyranitar

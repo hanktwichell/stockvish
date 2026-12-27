@@ -7,19 +7,19 @@ import NAMES from '../src/data/names.json' with { type: 'json' };
 
 const text = TEXT as unknown as TextFile, names = NAMES as unknown as Record<string, Record<string, string[]>>;
 
-export function linesOf(log: string[], dex: any, lang: Lang, flipped: boolean): Said[] {
+export function linesOf(log: string[], dex: any, lang: Lang, flipped: boolean, /** Who is out, by position: pass the same one for each stretch of a battle, or the first to leave isn't named. */ out2 = new Map<string, string>()): Said[] {
   const L = lang === 'es-419' ? 'es' : lang, at = LANGS.indexOf(lang), out: Said[] = [];
   const word = (kind: string, id: string) => names[kind]?.[id]?.[at] || names[kind]?.[id]?.[0] || (kind === 'items' ? dex.items.get(id).name : kind === 'moves' ? dex.moves.get(id).name : id);
   const onRight = (id: string) => (id[1] === '2') !== flipped;
   const mon = (id: string) => { const n = word('species', String(dex.species.get(id.split(': ')[1]).num)); return onRight(id) ? text.langs[L]!.theirs[0].replace('{P}', n) : n; };
   const plainMon = (id: string) => word('species', String(dex.species.get(id.split(': ')[1]).num));
+  const player = (id: string) => (onRight(id) ? 'Gary' : 'Ash');
   const stat = (id: string) => text.langs[L]!.stats[id][0];
   const say = (find: (r: Rule) => boolean, slots: Record<string, string> = {}, otherwise = '') => {
     const t = text.rules.find(r => find(r) && r.text[L])?.text[L]?.[0];
     if (t) { const s = t.replace(/\{(\w)\}/g, (_, k) => slots[k] ?? 'Ash'); out.push({ text: s[0].toUpperCase() + s.slice(1), gap: true }); } else if (otherwise) out.push({ text: otherwise, gap: true });
   };
   const uses = (item: string) => (r: Rule) => r.kind === 'item' && !!r.uses && r.item === item;
-  const out2 = new Map<string, string>();
   for (const line of log) {
     const [, kind, a = '', b = '', c = '', ...more] = line.split('|'), all = [a, b, c, ...more], from = all.find(x => x.startsWith('[from] '))?.slice(7) || '', of = all.find(x => x.startsWith('[of] '))?.slice(5) || '';
     const effect = toID(b.replace(/^(move|ability|item): /, ''));
@@ -27,8 +27,8 @@ export function linesOf(log: string[], dex: any, lang: Lang, flipped: boolean): 
     if (kind === 'move') say(r => r.kind === 'move', { P: mon(a), M: word('moves', toID(b)) });
     else if (kind === 'switch' || kind === 'drag') {
       const slot = a.slice(0, 3), had = out2.get(slot);
-      if (had && kind === 'switch') say(r => r.kind === 'out', { P: plainMon(had) });
-      say(r => r.kind === 'in', { P: plainMon(a) }); out2.set(slot, a);
+      if (had && kind === 'switch') say(r => r.kind === 'out', { P: plainMon(had), T: player(a) });
+      say(r => r.kind === 'in', { P: plainMon(a), T: player(a) }); out2.set(slot, a);
     } else if (kind === 'faint') { say(r => r.kind === 'faint', { P: mon(a) }); out2.delete(a.slice(0, 3)); }
     else if (kind === '-boost' || kind === '-unboost') say(r => r.kind === 'boost' && !r.uses && r.n === Math.max(-3, Math.min(3, Number(c) * (kind === '-boost' ? 1 : -1))), { P: mon(a), S: stat(b) });
     else if (kind === '-setboost' && b === 'atk') say(r => r.kind === 'maxatk', { P: mon(a) });

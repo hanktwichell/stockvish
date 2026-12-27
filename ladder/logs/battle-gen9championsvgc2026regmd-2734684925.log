@@ -1,0 +1,184 @@
+|t:|1798296427
+|gametype|doubles
+|player|p1|Stockvishy|266|1727
+|player|p2|Opponent|1|1658
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|
+|t:|1798296435
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798296438
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p2b: Incineroar|Parting Shot|p1a: Farigiraf
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1a: Farigiraf|spa|1
+|
+|t:|1798296440
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100|[from] Parting Shot
+|move|p1b: Golisopod|Iron Head|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|34/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798296442
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798296445
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p1a: Garchomp|Protect|p1a: Garchomp
+|-singleturn|p1a: Garchomp|Protect
+|move|p2a: Incineroar|Fake Out|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Garchomp
+|-activate|p1a: Garchomp|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798296447
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Kingambit|87/100|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p2a: Incineroar|Throat Chop|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|102/224
+|-start|p1b: Farigiraf|Throat Chop|[silent]
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|158/224|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798296449
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|182/182
+|turn|5
+|
+|t:|1798296452
+|move|p1b: Farigiraf|Helping Hand|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|36/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p2a: Incineroar|Parting Shot|p1a: Golisopod
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1a: Golisopod|spa|1
+|
+|t:|1798296452
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100|[from] Parting Shot
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798296452
+|switch|p1b: Pelipper|Pelipper, L50, M|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|6
+|
+|t:|1798296455
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|move|p2b: Kingambit|Sucker Punch|p1b: Pelipper
+|-enditem|p1b: Pelipper|Focus Sash
+|-damage|p1b: Pelipper|1/166
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Pelipper|Weather Ball|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798296456
+|switch|p2b: Froslass|Froslass-Mega, L50, F|34/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|turn|7
+|
+|t:|1798296459
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Incineroar|Fake Out|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2b: Froslass|Shadow Ball|p1b: Pelipper
+|-crit|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798296461
+|move|p1a: Golisopod|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|move|p2a: Incineroar|Flare Blitz|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2a: Incineroar|70/100|[from] Recoil
+|
+|win|Opponent

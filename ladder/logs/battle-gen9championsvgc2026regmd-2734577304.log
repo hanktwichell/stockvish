@@ -1,0 +1,123 @@
+|t:|1798268789
+|gametype|doubles
+|player|p1|Stockvishy|266|1930
+|player|p2|Opponent|170|2165
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Charizard, L50, F|
+|teampreview|4
+|
+|t:|1798268797
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Annihilape|Annihilape, L50, F|187/187
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798268800
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Annihilape|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-damage|p1b: Annihilape|63/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|109/187|[from] item: Sitrus Berry
+|move|p1b: Annihilape|Rage Fist|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|78/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798268802
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Annihilape|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1a: Salamence
+|faint|p1b: Annihilape
+|
+|upkeep
+|
+|t:|1798268804
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1798268806
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Arcanine|31/202
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Sneasler
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798268808
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Arcanine|Extreme Speed||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Extreme Speed|[of] p1b: Arcanine
+|move|p1a: Kingambit|Sucker Punch||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1a: Kingambit
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|upkeep
+|turn|5
+|
+|t:|1798268810
+|switch|p2a: Kingambit|Kingambit, L50, M|78/100
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Farigiraf|Psychic|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798268812
+|switch|p2a: Sneasler|Sneasler, L50, M|1/100
+|move|p1b: Arcanine|Flare Blitz|p2b: Farigiraf
+|-damage|p2b: Farigiraf|47/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|72/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psychic|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|Opponent

@@ -1,0 +1,434 @@
+|t:|1798319867
+|gametype|doubles
+|player|p1|Stockvishy|170|1593
+|player|p2|Opponent|265|1699
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798319890
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Volcarona|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798319918
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Staraptor|Close Combat|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|146/168
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Dragonite|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|61/100
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798319942
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Staraptor|2
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Staraptor|57/100
+|-damage|p2b: Primarina|92/100
+|-boost|p2a: Staraptor|spa|1
+|-unboost|p2b: Primarina|spa|1
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Primarina|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|14/168
+|move|p1b: Dragonite|Dragon Pulse|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-heal|p2b: Primarina|98/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798319943
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798319959
+|move|p2a: Rillaboom|Fake Out|p1a: Volcarona
+|-damage|p1a: Volcarona|160/192
+|-damage|p2a: Rillaboom|83/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|-status|p2a: Rillaboom|brn|[from] ability: Flame Body|[of] p1a: Volcarona
+|cant|p1a: Volcarona|flinch
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|move|p1b: Dragonite|Heat Wave|p2a: Rillaboom|[spread] p2b
+|-miss|p1b: Dragonite|p2a: Rillaboom
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|92/100
+|
+|-heal|p1a: Volcarona|172/192|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|89/100 brn|[from] Grassy Terrain
+|-heal|p2b: Primarina|98/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|-damage|p2a: Rillaboom|83/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798319973
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|move|p1a: Volcarona|Struggle Bug|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|2
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Gholdengo|93/100
+|-damage|p2b: Primarina|93/100
+|-unboost|p2a: Gholdengo|spa|1
+|-unboost|p2b: Primarina|spa|1
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-heal|p1a: Volcarona|184/192|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|99/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|99/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798319984
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Volcarona|Struggle Bug|p2a: Gholdengo|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|94/100
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Heat Wave|p2a: Gholdengo|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|89/100
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p1a: Volcarona|192/192|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|100/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|95/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798319992
+|switch|p2a: Rillaboom|Rillaboom, L50, F|83/100 brn
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Rillaboom|47/100 brn
+|-damage|p2b: Primarina|94/100
+|-unboost|p2a: Rillaboom|spa|1
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Heat Wave|p2b: Primarina|[spread] p2a
+|-miss|p1b: Dragonite|p2b: Primarina
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|7/100 brn
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p2a: Rillaboom|13/100 brn|[from] Grassy Terrain
+|-heal|p2b: Primarina|100/100|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|7/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798319999
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Volcarona
+|-damage|p1a: Volcarona|177/192
+|-damage|p2a: Rillaboom|0 fnt|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|faint|p2a: Rillaboom
+|cant|p1a: Volcarona|flinch
+|move|p2b: Primarina|Hyper Voice|p1b: Dragonite|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-supereffective|p1a: Volcarona|1
+|-damage|p1a: Volcarona|69/192
+|
+|-heal|p1a: Volcarona|81/192|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798320000
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|8
+|
+|t:|1798320007
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|96/100
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|1
+|
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798320013
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|2
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Gholdengo|94/100
+|-damage|p2b: Primarina|97/100
+|-unboost|p2a: Gholdengo|spa|1
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Heat Wave|p2a: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2a: Gholdengo|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Gholdengo|41/100
+|-damage|p2b: Primarina|94/100
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798320018
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Volcarona|Struggle Bug|p2a: Gholdengo|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|96/100
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Heat Wave|p2a: Gholdengo|[spread] p2b
+|-activate|p2a: Gholdengo|move: Protect
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|93/100
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798320022
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2a: Gholdengo|Protect||[still]
+|-fail|p2a: Gholdengo
+|move|p1b: Dragonite|Heat Wave|p2b: Primarina|[spread] p2a,p2b
+|-supereffective|p2a: Gholdengo|1
+|-resisted|p2b: Primarina|1
+|-damage|p2a: Gholdengo|0 fnt
+|-damage|p2b: Primarina|97/100
+|faint|p2a: Gholdengo
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|12
+|
+|t:|1798320026
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|96/100
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|13
+|
+|t:|1798320029
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|95/100
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Heat Wave|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|91/100
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|97/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798320032
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|93/100
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Heat Wave|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|88/100
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|94/100|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798320035
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-crit|p2b: Primarina
+|-damage|p2b: Primarina|67/100
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Heat Wave|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|63/100
+|-status|p2b: Primarina|brn
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|69/100 brn|[from] item: Leftovers
+|-damage|p2b: Primarina|63/100 brn|[from] brn
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|16
+|
+|t:|1798320037
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|59/100 brn
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Heat Wave|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|55/100 brn
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|61/100 brn|[from] item: Leftovers
+|-damage|p2b: Primarina|55/100 brn|[from] brn
+|upkeep
+|turn|17
+|
+|t:|1798320039
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1b: Dragonite|Heat Wave|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|
+|-heal|p2b: Primarina|61/100 brn|[from] item: Leftovers
+|-damage|p2b: Primarina|55/100 brn|[from] brn
+|upkeep
+|turn|18
+|
+|t:|1798320041
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|51/100 brn
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Heat Wave|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|46/100 brn
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|52/100 brn|[from] item: Leftovers
+|-damage|p2b: Primarina|46/100 brn|[from] brn
+|upkeep
+|turn|19
+|
+|t:|1798320044
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|42/100 brn
+|-unboost|p2b: Primarina|spa|1
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|48/100 brn|[from] item: Leftovers
+|-damage|p2b: Primarina|42/100 brn|[from] brn
+|upkeep
+|turn|20
+|
+|t:|1798320046
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|move|p1a: Volcarona|Struggle Bug|p2b: Primarina
+|-resisted|p2b: Primarina|1
+|-damage|p2b: Primarina|38/100 brn
+|-unboost|p2b: Primarina|spa|1
+|move|p2b: Primarina|Calm Mind|p2b: Primarina
+|-boost|p2b: Primarina|spa|1
+|-boost|p2b: Primarina|spd|0
+|
+|-heal|p2b: Primarina|44/100 brn|[from] item: Leftovers
+|-damage|p2b: Primarina|38/100 brn|[from] brn
+|upkeep
+|turn|21
+|
+|t:|1798320048
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p1b: Sneasler|Dire Claw|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|Stockvishy

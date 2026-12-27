@@ -1,0 +1,147 @@
+|t:|1798273787
+|gametype|doubles
+|player|p1|Opponent|102|1818
+|player|p2|Stockvishy|266|1910
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Archaludon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798273807
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798273834
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Raichu|Zap Cannon|p1b: Salamence
+|-damage|p1b: Salamence|24/100
+|-status|p1b: Salamence|par
+|move|p1a: Sneasler|Close Combat|p2b: Raichu
+|-damage|p2b: Raichu|23/167
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-resisted|p2b: Raichu|1
+|-damage|p2a: Kingambit|167/207
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|upkeep
+|
+|t:|1798273836
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798273846
+|move|p2a: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|12/100
+|-damage|p2a: Kingambit|147/207|[from] item: Life Orb
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|upkeep
+|
+|t:|1798273847
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798273855
+|switch|p1a: Archaludon|Archaludon, L50, F|100/100
+|move|p2a: Sneasler|Rock Tomb|p1b: Basculegion
+|-damage|p1b: Basculegion|71/100
+|-unboost|p1b: Basculegion|spe|1
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798273855
+|switch|p1b: Sneasler|Sneasler, L50, M|12/100
+|turn|4
+|
+|t:|1798273857
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Archaludon
+|-damage|p1a: Archaludon|24/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Draco Meteor|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798273859
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Archaludon
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Basculegion|Liquidation|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798273862
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p2a: Sneasler|Rock Tomb|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Stockvishy

@@ -1,0 +1,149 @@
+|t:|1798299327
+|gametype|doubles
+|player|p1|Opponent|102|1767
+|player|p2|Stockvishy|266|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Kommo-o, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798299336
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kommo-o|Kommo-o, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798299357
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Kommo-o|Protect|p1a: Kommo-o
+|-singleturn|p1a: Kommo-o|Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Kommo-o
+|-activate|p1a: Kommo-o|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Rillaboom|78/100|[from] Recoil
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-heal|p1b: Rillaboom|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798299359
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|2
+|
+|t:|1798299385
+|move|p1a: Kommo-o|Clangorous Soul|p1a: Kommo-o
+|-boost|p1a: Kommo-o|atk|1
+|-boost|p1a: Kommo-o|def|1
+|-boost|p1a: Kommo-o|spa|1
+|-boost|p1a: Kommo-o|spd|1
+|-boost|p1a: Kommo-o|spe|1
+|-damage|p1a: Kommo-o|67/100
+|move|p1b: Rillaboom|Wood Hammer|p2a: Annihilape
+|-damage|p2a: Annihilape|70/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|116/187|[from] item: Sitrus Berry
+|-damage|p1b: Rillaboom|65/100|[from] Recoil
+|move|p2b: Arcanine|Flare Blitz|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Annihilape|Rage Fist|p1a: Kommo-o
+|-damage|p1a: Kommo-o|16/100
+|
+|-heal|p1a: Kommo-o|22/100|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|28/100|[from] item: Leftovers
+|-heal|p2a: Annihilape|127/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798299386
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|-enditem|p1b: Primarina|Grassy Seed
+|-boost|p1b: Primarina|def|1|[from] item: Grassy Seed
+|turn|3
+|
+|t:|1798299401
+|move|p1a: Kommo-o|Protect|p1a: Kommo-o
+|-singleturn|p1a: Kommo-o|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Annihilape|Drain Punch|p1a: Kommo-o
+|-activate|p1a: Kommo-o|move: Protect
+|move|p1b: Primarina|Moonblast|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|-heal|p1a: Kommo-o|35/100|[from] Grassy Terrain
+|-heal|p1a: Kommo-o|41/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798299402
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|turn|4
+|
+|t:|1798299407
+|move|p1a: Kommo-o|Aura Sphere|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|move|p2b: Arcanine|Flare Blitz|p1a: Kommo-o
+|-resisted|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|23/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Kommo-o
+|-resisted|p1a: Kommo-o|1
+|-damage|p1a: Kommo-o|0 fnt
+|faint|p1a: Kommo-o
+|-damage|p2a: Rillaboom|192/204|[from] Recoil
+|move|p1b: Primarina|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Rillaboom|1
+|-supereffective|p2b: Arcanine|2
+|-damage|p2a: Rillaboom|166/204
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|-heal|p2a: Rillaboom|178/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798299409
+|switch|p1a: Gengar|Gengar, L50, M|100/100
+|turn|5
+|
+|t:|1798299411
+|move|p1a: Gengar|Sludge Bomb|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|52/204
+|move|p2a: Rillaboom|High Horsepower|p1a: Gengar
+|-supereffective|p1a: Gengar|1
+|-crit|p1a: Gengar
+|-damage|p1a: Gengar|0 fnt
+|faint|p1a: Gengar
+|move|p1b: Primarina|Moonblast|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

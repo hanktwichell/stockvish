@@ -1,0 +1,300 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734888291",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-27T01:03:51.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734888291",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+  "ratingBefore": 1994,
+  "ratingAfter": 2009,
+  "preview": [
+   "Metagross",
+   "Sneasler",
+   "Charizard",
+   "Whimsicott",
+   "Indeedee-F",
+   "Regidrago"
+  ],
+  "brought": [
+   "Metagross",
+   "Regidrago",
+   "Charizard"
+  ],
+  "leads": [
+   "Metagross",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Metagross",
+    "moves": [
+     "Psychic Fangs",
+     "Stomping Tantrum",
+     "Iron Head"
+    ],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy",
+     "Draco Meteor"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Weather Ball",
+     "Solar Beam"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1902,
+  "preview": [
+   "Kangaskhan",
+   "Farigiraf",
+   "Torkoal",
+   "Sylveon",
+   "Dondozo",
+   "Tatsugiri"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Dondozo",
+   "Tatsugiri",
+   "Torkoal"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Dondozo"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Thunderbolt"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dondozo",
+    "moves": [
+     "Earthquake"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tatsugiri",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Torkoal",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1635",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.907",
+    "oppbring {\"mons\":[{\"name\":\"Kangaskhan\",\"lead\":0.767,\"bring\":0.889},{\"name\":\"Farigiraf\",\"lead\":0.770,\"bring\":0.864},{\"name\":\"Torkoal\",\"lead\":0.034,\"bring\":0.491},{\"name\":\"Sylveon\",\"lead\":0.048,\"bring\":0.531},{\"name\":\"Dondozo\",\"lead\":0.202,\"bring\":0.675},{\"name\":\"Tatsugiri\",\"lead\":0.179,\"bring\":0.549}],\"leads\":[{\"lead\":[\"Kangaskhan\",\"Farigiraf\"],\"p\":0.612},{\"lead\":[\"Kangaskhan\",\"Dondozo\"],\"p\":0.076},{\"lead\":[\"Farigiraf\",\"Dondozo\"],\"p\":0.065},{\"lead\":[\"Farigiraf\",\"Tatsugiri\"],\"p\":0.063},{\"lead\":[\"Kangaskhan\",\"Tatsugiri\"],\"p\":0.060}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1625",
+     "p": 0.358
+    },
+    {
+     "choice": "team 1635",
+     "p": 0.286
+    },
+    {
+     "choice": "team 3615",
+     "p": 0.221
+    },
+    {
+     "choice": "team 3625",
+     "p": 0.127
+    }
+   ],
+   "memory": 199
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 1 mega, move 1",
+   "engine": true,
+   "info": [
+    "sims 94401 rows 70 cols 62 dets 4 value 0.844 time 2015 human 0.859"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1 mega, move 1",
+     "p": 0.779
+    },
+    {
+     "choice": "move 2 1 mega, move 1",
+     "p": 0.22
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 2, move 4 2",
+   "engine": true,
+   "info": [
+    "belief 0.954",
+    "sims 85270 rows 70 cols 6 dets 4 value 0.632 time 2004 human 0.859"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 4 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 2, move 4 2",
+   "engine": true,
+   "info": [
+    "belief 0.954",
+    "sims 82304 rows 70 cols 42 dets 4 value 0.986 time 2006 human 0.859"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 4 2",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [
+    "sims 238159 rows 2 cols 1 dets 4 value 0.994 time 2000 human 0.859"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.954",
+    "sims 196657 rows 24 cols 5 dets 4 value 0.999 time 2001 human 0.859"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.996
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 3 1, move 4 1",
+   "engine": true,
+   "info": [
+    "belief 0.992",
+    "sims 327872 rows 24 cols 5 dets 4 value 1.000 time 2000 human 0.893"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 1",
+     "p": 0.167
+    },
+    {
+     "choice": "move 1 1, move 4 1",
+     "p": 0.167
+    },
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.167
+    },
+    {
+     "choice": "move 2 1, move 4 1",
+     "p": 0.167
+    },
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 0.167
+    },
+    {
+     "choice": "move 3 1, move 4 1",
+     "p": 0.167
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

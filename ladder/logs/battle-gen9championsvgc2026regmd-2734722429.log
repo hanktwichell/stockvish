@@ -1,0 +1,173 @@
+|t:|1798303366
+|gametype|doubles
+|player|p1|Stockvishy|266|1917
+|player|p2|Opponent|102|1762
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Gengar, L50, F|
+|poke|p2|Kommo-o, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798303385
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-enditem|p2a: Primarina|Grassy Seed
+|-boost|p2a: Primarina|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798303408
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|121/155
+|cant|p1b: Sneasler|flinch
+|move|p1a: Dragonite|Heat Wave|p2a: Primarina|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Primarina|87/100
+|-damage|p2b: Rillaboom|54/100
+|move|p2a: Primarina|Moonblast|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|104/168
+|
+|-heal|p1b: Sneasler|130/155|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|60/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|93/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798303434
+|move|p1b: Sneasler|Dire Claw|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-damage|p2a: Primarina|35/100
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p2b: Rillaboom|U-turn|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|85/168
+|
+|t:|1798303435
+|switch|p2b: Raichu|Raichu, L50, M|100/100|[from] U-turn
+|move|p2a: Primarina|Hyper Voice|p1a: Dragonite|[spread] p1a,p1b
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|62/168
+|-damage|p1b: Sneasler|67/155
+|
+|-heal|p1b: Sneasler|76/155|[from] Grassy Terrain
+|-heal|p2a: Primarina|42/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798303450
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|52/155
+|cant|p1b: Sneasler|flinch
+|move|p1a: Dragonite|Heat Wave|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|28/100
+|-damage|p2b: Raichu|60/100
+|move|p2a: Primarina|Calm Mind|p2a: Primarina
+|-boost|p2a: Primarina|spa|1
+|-boost|p2a: Primarina|spd|1
+|
+|-heal|p1b: Sneasler|61/155|[from] Grassy Terrain
+|-heal|p2b: Raichu|66/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|35/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798303456
+|switch|p2b: Rillaboom|Rillaboom, L50, M|60/100
+|move|p2a: Primarina|Protect|p2a: Primarina
+|-singleturn|p2a: Primarina|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Primarina
+|-activate|p2a: Primarina|move: Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Rillaboom
+|-damage|p2b: Rillaboom|20/100y
+|
+|-heal|p1b: Sneasler|70/155|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|26/100|[from] Grassy Terrain
+|-heal|p2a: Primarina|41/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798303461
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|30/155
+|cant|p1b: Sneasler|flinch
+|move|p1a: Dragonite|Heat Wave|p2a: Primarina|[spread] p2b
+|-miss|p1a: Dragonite|p2a: Primarina
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Primarina|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Dragonite|1
+|-crit|p1a: Dragonite
+|-damage|p1a: Dragonite|9/168
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2a: Primarina|47/100|[from] Grassy Terrain
+|-sideend|p1: Stockvishy|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798303463
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|66/100
+|turn|6
+|
+|t:|1798303466
+|move|p2b: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-enditem|p1b: Basculegion|Focus Sash
+|-damage|p1b: Basculegion|1/210
+|-status|p1b: Basculegion|par
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Basculegion|Last Respects|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|
+|upkeep
+|
+|t:|1798303469
+|switch|p2a: Gengar|Gengar, L50, F|100/100
+|turn|7
+|
+|t:|1798303473
+|move|p1a: Dragonite|Dragon Pulse|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Gengar|Sludge Bomb|p1a: Dragonite
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|move|p1b: Basculegion|Last Respects|p2a: Gengar
+|-supereffective|p2a: Gengar|1
+|-damage|p2a: Gengar|0 fnt
+|-start|p1b: Basculegion|Disable|Last Respects|[from] ability: Cursed Body|[of] p2a: Gengar
+|faint|p2a: Gengar
+|
+|win|Stockvishy

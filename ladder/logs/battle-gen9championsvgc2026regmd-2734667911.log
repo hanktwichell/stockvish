@@ -1,0 +1,159 @@
+|t:|1798292901
+|gametype|doubles
+|player|p1|Stockvishy|266|1719
+|player|p2|Opponent|102|1908
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Archaludon, L50, M|
+|teampreview|4
+|
+|t:|1798292909
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798292912
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|90/100
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|18/100
+|-status|p2a: Sneasler|par
+|cant|p2b: Salamence|flinch
+|cant|p2a: Sneasler|par
+|
+|-heal|p2a: Sneasler|24/100 par|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798292915
+|move|p1a: Raichu|Zap Cannon|p2b: Salamence
+|-damage|p2b: Salamence|18/100
+|-status|p2b: Salamence|par
+|move|p1b: Rillaboom|Wood Hammer|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Rillaboom|190/204|[from] Recoil
+|move|p2b: Salamence|Hyper Voice|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1a: Raichu|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Raichu|97/137
+|-damage|p1b: Rillaboom|68/204
+|
+|-heal|p1a: Raichu|105/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|80/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798292916
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798292919
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Kingambit|90/100|[from] item: Life Orb
+|move|p2b: Salamence|Hyper Voice|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|160/207
+|
+|-heal|p2a: Kingambit|96/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|172/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798292921
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|turn|4
+|
+|t:|1798292924
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Annihilape|Rage Fist|p2b: Salamence
+|-crit|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p1b: Kingambit|Brick Break|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p2a: Kingambit|100/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|184/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798292924
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798292927
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|move|p1b: Kingambit|Brick Break|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Kingambit|164/207|[from] item: Life Orb
+|
+|-heal|p1b: Kingambit|176/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798292929
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-damage|p1b: Kingambit|156/207|[from] item: Life Orb
+|move|p2b: Basculegion|Last Respects|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|upkeep
+|
+|t:|1798292930
+|switch|p1a: Rillaboom|Rillaboom, L50, F|80/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798292933
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Stockvishy

@@ -215,6 +215,8 @@ pub fn serve(name: &str) {
                     crate::search::preview::OPP_PREVIEW_HISTORY.with(|x| *x.borrow_mut() = hist);
                     // and of how our own plans did against them (`ownResults`: hope, games [[leads], [brought], won])
                     crate::search::preview::OWN_RESULTS.with(|x| *x.borrow_mut() = own_results(parsed.as_ref().ok()));
+                    // the preview book's page for these teams (`previewBook`: [[the four, leads first], score, games]...)
+                    crate::search::preview::BOOK.with(|x| *x.borrow_mut() = book(parsed.as_ref().ok()));
                     let words: Vec<&str> = tail.split_whitespace().collect();
                     let human = arg(&words, "human", default_human);
                     go(&mut out, &pos, &Value::Null, 1, arg(&words, "movetime", 3000), arg(&words, "threads", default_threads), human, &mut rng);
@@ -300,6 +302,18 @@ pub fn serve(name: &str) {
 /// The per-opponent preview history in a team preview's JSON (`oppPreview`), if any.
 fn state_hist(v: Option<&Value>) -> Option<crate::search::preview::PreviewHistory> {
     crate::search::preview::PreviewHistory::from_json(v?.get("oppPreview")?)
+}
+
+/// The preview book's page in a team preview's JSON (`previewBook`); empty if there is none.
+fn book(v: Option<&Value>) -> Vec<crate::search::preview::BookPlan> {
+    let page = v.and_then(|v| v.get("previewBook")).and_then(|x| x.as_array());
+    page.into_iter()
+        .flatten()
+        .filter_map(|p| {
+            let four: Vec<u8> = p.get(0)?.as_array()?.iter().filter_map(|i| i.as_u64().filter(|&i| i < 6).map(|i| i as u8)).collect();
+            Some(crate::search::preview::BookPlan { plan: crate::sim::choice::TeamChoice(four.try_into().ok()?), score: p.get(1)?.as_f64()?, games: p.get(2)?.as_f64()? })
+        })
+        .collect()
 }
 
 /// Our own earlier results against this opponent in a team preview's JSON (`ownResults`), if any.

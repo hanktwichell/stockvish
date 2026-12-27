@@ -1,0 +1,173 @@
+|t:|1798289649
+|gametype|doubles
+|player|p1|Opponent|1|1754
+|player|p2|Stockvishy|266|1911
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798289657
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798289662
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1a: Politoed|Muddy Water|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Indeedee|108/177
+|-damage|p2b: Dragonite|153/168
+|-unboost|p2b: Dragonite|accuracy|1
+|move|p2b: Dragonite|Dragon Pulse|p1a: Politoed
+|-damage|p1a: Politoed|40/100
+|move|p1b: Golisopod|Leech Life|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Golisopod|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798289664
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798289670
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Politoed|Muddy Water|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|145/210
+|-damage|p2b: Dragonite|120/168
+|-unboost|p2b: Dragonite|accuracy|1
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Basculegion|Liquidation|p1b: Golisopod
+|-damage|p1b: Golisopod|29/100
+|move|p1b: Golisopod|Iron Head|p2b: Dragonite
+|-damage|p2b: Dragonite|15/168
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798289673
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Golisopod
+|-activate|p1b: Golisopod|move: Protect
+|move|p1a: Politoed|Muddy Water|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|98/210
+|-damage|p2b: Sneasler|65/155
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798289676
+|switch|p1a: Annihilape|Annihilape, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Sneasler|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|18/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|50/155|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sneasler|59/155|[from] Grassy Terrain
+|-heal|p2a: Basculegion|111/210|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|24/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798289677
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|29/100
+|turn|5
+|
+|t:|1798289680
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|15/168
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|2/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|-weather|none
+|-heal|p1b: Rillaboom|29/100|[from] Grassy Terrain
+|-heal|p1a: Golisopod|8/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798289680
+|switch|p2a: Sneasler|Sneasler, L50, F|59/155
+|turn|6
+|
+|t:|1798289684
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-heal|p2a: Sneasler|68/155|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|35/100|[from] Grassy Terrain
+|-heal|p1a: Golisopod|14/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798289687
+|move|p1b: Rillaboom|Grassy Glide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|8/155
+|move|p1a: Golisopod|Sucker Punch|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Sneasler|Rock Slide|p1b: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Golisopod|0 fnt
+|-damage|p1b: Rillaboom|8/100
+|faint|p1a: Golisopod
+|-damage|p2a: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p2a: Sneasler
+|
+|win|Opponent

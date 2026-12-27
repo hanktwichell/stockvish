@@ -1,0 +1,184 @@
+|t:|1798353370
+|gametype|doubles
+|player|p1|Opponent|2|2163
+|player|p2|StockvishSalamence|102|2005
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798353378
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798353381
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Raichu|Fake Out|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798353383
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1a: Delphox|Encore|p2a: Raichu
+|-start|p2a: Raichu|Encore
+|move|p2a: Raichu|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2a: Raichu
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|50/100g
+|move|p1b: Sylveon|Yawn|p2b: Ceruledge
+|-start|p2b: Ceruledge|move: Yawn|[of] p1b: Sylveon
+|
+|upkeep
+|turn|3
+|
+|t:|1798353385
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Delphox|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|51/207
+|-status|p2a: Kingambit|brn
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|-damage|p2a: Kingambit|39/207 brn|[from] brn
+|-end|p2b: Ceruledge|move: Yawn|[silent]
+|-status|p2b: Ceruledge|slp
+|upkeep
+|
+|t:|1798353385
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798353388
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|36/100
+|move|p1b: Basculegion|Last Respects|p2b: Ninetales
+|-damage|p2b: Ninetales|42/150
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Kingambit|27/207 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798353391
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Delphox|Psychic|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Kingambit|15/207 brn|[from] brn
+|upkeep
+|
+|t:|1798353391
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150 slp
+|turn|6
+|
+|t:|1798353393
+|move|p1b: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Delphox|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|80/150 slp
+|cant|p2b: Ceruledge|slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798353394
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|7
+|
+|t:|1798353396
+|-curestatus|p2b: Ceruledge|slp|[msg]
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1a: Delphox|Psychic|p2a: Raichu
+|-damage|p2a: Raichu|32/137
+|move|p2a: Raichu|Zap Cannon|p1a: Delphox
+|-damage|p1a: Delphox|37/100
+|-status|p1a: Delphox|par
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798353399
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Basculegion|Aqua Jet|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Delphox|Psychic|p2a: Ceruledge
+|-damage|p2a: Ceruledge|11/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|48/150|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798353401
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p1a: Delphox|Psychic|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798353403
+|cant|p1a: Delphox|par
+|move|p1b: Basculegion|Aqua Jet|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|win|Opponent

@@ -1,0 +1,189 @@
+|t:|1798322419
+|gametype|doubles
+|player|p1|Stockvishy|170|1594
+|player|p2|Opponent|266|1509
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798322449
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798322453
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Farigiraf|Psychic|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Farigiraf|139/226
+|-damage|p1b: Dragonite|154/168
+|
+|upkeep
+|turn|2
+|
+|t:|1798322455
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Dragonite|Dragon Pulse|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|82/100
+|move|p1a: Farigiraf|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|66/100
+|move|p2a: Heatran|Heat Wave|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Farigiraf|57/226
+|-damage|p1b: Dragonite|126/168
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|113/226|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798322458
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Farigiraf|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|52/100
+|move|p2a: Heatran|Heat Wave|p1b: Dragonite|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Farigiraf|37/226
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798322460
+|move|p1a: Farigiraf|Helping Hand|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Dragonite|Heat Wave|p2b: Kingambit|[spread] p2b
+|-start|p2a: Heatran|ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Heatran|Flash Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|51/168
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798322461
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|100/100
+|turn|5
+|
+|t:|1798322464
+|move|p2b: Staraptor|Brave Bird|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|-damage|p2b: Staraptor|91/100|[from] Recoil
+|move|p2a: Heatran|Heat Wave|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798322467
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|6
+|
+|t:|1798322469
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|66/100
+|move|p1a: Basculegion|Last Respects|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|upkeep
+|
+|t:|1798322469
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|7
+|
+|t:|1798322471
+|move|p1b: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|45/207
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|30/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798322473
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Kingambit|Low Kick|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798322475
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Kingambit|Low Kick|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798322477
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Stockvishy

@@ -1,0 +1,151 @@
+|t:|1798296412
+|gametype|doubles
+|player|p1|Opponent|102|1843
+|player|p2|Stockvishy|266|1762
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798296422
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798296425
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Sneasler|Rock Tomb|p2a: Basculegion
+|-damage|p2a: Basculegion|136/197
+|-unboost|p2a: Basculegion|spe|1
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|40/100
+|-damage|p2a: Basculegion|105/197|[from] Recoil
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798296428
+|switch|p2a: Heatran|Heatran, L50, M|168/168
+|turn|2
+|
+|t:|1798296431
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Charizard|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-activate|p1b: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798296437
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Charizard|[spread] 
+|-activate|p1b: Sneasler|move: Protect
+|-miss|p2a: Heatran|p1a: Charizard
+|move|p1a: Charizard|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|2/189
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798296440
+|move|p1b: Sneasler|Protect||[still]
+|-fail|p1b: Sneasler
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Sneasler
+|move|p2a: Heatran|Heat Wave|p1a: Charizard
+|-activate|p1a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798296444
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|turn|5
+|
+|t:|1798296447
+|move|p2b: Staraptor|Brave Bird|p1a: Charizard
+|-damage|p1a: Charizard|27/100
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-crit|p2a: Heatran
+|-enditem|p2a: Heatran|Shuca Berry|[eat]
+|-enditem|p2a: Heatran|Shuca Berry|[weaken]
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p1a: Charizard|Weather Ball|p2: Heatran|[notarget]
+|-fail|p1a: Charizard
+|
+|-weather|none
+|upkeep
+|
+|t:|1798296449
+|switch|p2a: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1798296451
+|move|p1b: Garchomp|Dragon Claw|p2a: Rillaboom
+|-damage|p2a: Rillaboom|120/199
+|move|p1a: Charizard|Heat Wave|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

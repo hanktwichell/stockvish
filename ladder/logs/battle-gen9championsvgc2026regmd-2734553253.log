@@ -1,0 +1,125 @@
+|t:|1798262906
+|gametype|doubles
+|player|p1|Opponent|101|1848
+|player|p2|Stockvishy|266|1932
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798262914
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798262917
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Dragonite|Dragon Pulse|p1b: Tatsugiri
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|4/100
+|move|p1b: Tatsugiri|Baton Pass|p1b: Tatsugiri
+|
+|t:|1798262917
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100|[from] Baton Pass
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Sylveon
+|-resisted|p1a: Sylveon|1
+|-damage|p1a: Sylveon|74/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798262919
+|move|p2b: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|42/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|67/100|[from] item: Sitrus Berry
+|move|p1a: Sylveon|Hyper Voice|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|122/207
+|-damage|p2b: Dragonite|110/168
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|1/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798262921
+|move|p2a: Kingambit|Iron Head|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|move|p1b: Farigiraf|Thunderbolt|p2a: Kingambit
+|-damage|p2a: Kingambit|58/207
+|move|p2b: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798262922
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|switch|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F|4/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|turn|4
+|
+|t:|1798262924
+|move|p2a: Kingambit|Sucker Punch|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|move|p1a: Torkoal|Eruption|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Dragonite|34/168
+|faint|p2a: Kingambit
+|move|p2b: Dragonite|Dragon Pulse|p1a: Torkoal
+|-damage|p1a: Torkoal|32/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798262926
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|5
+|
+|t:|1798262928
+|move|p2a: Sneasler|Fake Out|p1a: Torkoal
+|-damage|p1a: Torkoal|19/100
+|cant|p1a: Torkoal|flinch
+|move|p2b: Dragonite|Dragon Pulse|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|win|Stockvishy

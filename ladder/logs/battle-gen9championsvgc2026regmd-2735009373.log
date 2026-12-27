@@ -1,0 +1,227 @@
+|t:|1798359928
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2017
+|player|p2|Opponent|101|1860
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798359937
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|1
+|
+|t:|1798359940
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Ninetales
+|-damage|p1a: Ninetales|51/150
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|8/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798359942
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Sneasler|Rock Tomb|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|44/150
+|-unboost|p1b: Ceruledge|spe|1
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|81/150|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|-heal|p1b: Ceruledge|149/150|[from] drain|[of] p2b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798359945
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|move|p2a: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|52/160
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p2b: Whimsicott|Moonblast|p1a: Glimmora
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|14/160
+|-unboost|p1a: Glimmora|spa|1
+|move|p1b: Ceruledge|Bitter Blade|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2b: Whimsicott
+|faint|p2b: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798359946
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|4
+|
+|t:|1798359948
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|92/100
+|move|p2b: Charizard|Heat Wave|p1b: Ceruledge|[spread] p1a
+|-start|p1b: Ceruledge|ability: Flash Fire
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798359950
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Charizard|atk|1
+|turn|5
+|
+|t:|1798359952
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Charizard|Heat Wave|p1b: Ceruledge|[spread] 
+|-activate|p1a: Staraptor|move: Protect
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798359954
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Kingambit|Sucker Punch|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|135/189
+|move|p1b: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|5/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Charizard|Heat Wave|p1a: Ceruledge|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-damage|p1b: Staraptor|42/189
+|-status|p1b: Staraptor|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Staraptor|31/189 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798359956
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Charizard|Heat Wave|p1a: Ceruledge|[spread] 
+|-activate|p1b: Staraptor|move: Protect
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Staraptor|20/189 brn|[from] brn
+|upkeep
+|
+|t:|1798359956
+|switch|p2a: Sneasler|Sneasler, L50, F|8/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2a: Sneasler
+|turn|8
+|
+|t:|1798359958
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Charizard|Heat Wave|p1b: Staraptor|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|20/100y
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798359959
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|51/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|9
+|
+|t:|1798359961
+|move|p2a: Sneasler|Protect||[still]
+|-fail|p2a: Sneasler
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Ninetales|Blizzard|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798359963
+|move|p1b: Ninetales|Blizzard|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|win|StockvishSalamence

@@ -1,0 +1,115 @@
+|t:|1798296246
+|gametype|doubles
+|player|p1|Stockvishy|266|1765
+|player|p2|Opponent|1|1745
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798296256
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|196/196
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798296260
+|move|p2b: Raichu|Zap Cannon|p1b: Pelipper|[miss]
+|-miss|p2b: Raichu|p1b: Pelipper
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Raichu
+|-ability|p2b: Raichu|Lightning Rod|boost
+|-boost|p2b: Raichu|spa|1
+|move|p1b: Pelipper|Weather Ball|p2b: Raichu
+|-damage|p2b: Raichu|33/100
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798296262
+|move|p2b: Raichu|Zap Cannon|p1b: Pelipper
+|-supereffective|p1b: Pelipper|2
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p1a: Archaludon|Aura Sphere|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798296264
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Archaludon|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|3
+|
+|t:|1798296268
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1b: Golisopod|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|103/182
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798296268
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798296270
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Sneasler|Close Combat|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|20/196
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Stockvishy

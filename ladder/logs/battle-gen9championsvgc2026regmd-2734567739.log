@@ -1,0 +1,210 @@
+|t:|1798266373
+|gametype|doubles
+|player|p1|StockvishSalamence|1|2103
+|player|p2|Opponent|170|2076
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Charizard, L50, M|
+|teampreview|4
+|
+|t:|1798266384
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|1
+|
+|t:|1798266389
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-damage|p1b: Staraptor|44/189
+|move|p1b: Staraptor|Brave Bird|p2b: Charizard
+|-damage|p2b: Charizard|40/100
+|-damage|p1b: Staraptor|10/189|[from] Recoil
+|move|p2b: Charizard|Heat Wave|p1a: Ninetales|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798266390
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|2
+|
+|t:|1798266393
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|132/207
+|-damage|p1b: Ceruledge|48/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|85/150|[from] item: Sitrus Berry
+|move|p2b: Charizard|Weather Ball|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|59/100
+|-heal|p1b: Ceruledge|141/150|[from] drain|[of] p2a: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798266393
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|3
+|
+|t:|1798266395
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Ninetales|[spread] 
+|-activate|p1b: Ceruledge|move: Protect
+|-immune|p1a: Ninetales
+|move|p1a: Ninetales|Blizzard|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Charizard|6/100
+|faint|p2a: Regidrago
+|move|p2b: Charizard|Scorching Sands|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798266396
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798266399
+|move|p2a: Sneasler|Fake Out|p1a: Ninetales
+|-damage|p1a: Ninetales|128/150
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|cant|p1a: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798266399
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|5
+|
+|t:|1798266402
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Sneasler|Rock Slide|p1b: Ceruledge|[spread] p1a
+|-activate|p1b: Ceruledge|move: Protect
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|66/150
+|cant|p1a: Ninetales|flinch
+|move|p2b: Farigiraf|Psychic|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798266404
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Sneasler|Dire Claw|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|17/100
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Sneasler
+|move|p2b: Farigiraf|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|101/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798266406
+|move|p2a: Sneasler|Dire Claw|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|-heal|p1b: Ceruledge|115/150|[from] drain|[of] p2a: Sneasler
+|faint|p2a: Sneasler
+|move|p2b: Farigiraf|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|61/150
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798266408
+|move|p1b: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-damage|p2b: Farigiraf|58/100
+|-heal|p1b: Ceruledge|108/150|[from] drain|[of] p2b: Farigiraf
+|move|p2b: Farigiraf|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|56/150
+|
+|upkeep
+|turn|9
+|
+|t:|1798266410
+|move|p1b: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-damage|p2b: Farigiraf|17/100
+|-heal|p1b: Ceruledge|101/150|[from] drain|[of] p2b: Farigiraf
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|42/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|52/150
+|
+|upkeep
+|turn|10
+|
+|t:|1798266412
+|move|p1b: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-damage|p2b: Farigiraf|4/100
+|-heal|p1b: Ceruledge|95/150|[from] drain|[of] p2b: Farigiraf
+|move|p2b: Farigiraf|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|46/150
+|
+|upkeep
+|turn|11
+|
+|t:|1798266415
+|move|p1b: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-heal|p1b: Ceruledge|52/150|[from] drain|[of] p2b: Farigiraf
+|faint|p2b: Farigiraf
+|
+|win|StockvishSalamence

@@ -1,0 +1,168 @@
+|t:|1798348945
+|gametype|doubles
+|player|p1|Opponent|265|1805
+|player|p2|Stockvishy|170|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regice, L50|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Zoroark-Hisui, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Volcarona, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798348954
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798348976
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|81/207
+|move|p2b: Kingambit|Iron Head|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|42/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798348999
+|switch|p2b: Volcarona|Volcarona, L50, F|192/192
+|switch|p1b: Regice|Regice, L50|100/100
+|move|p2a: Farigiraf|Psychic|p1a: Garchomp
+|-damage|p1a: Garchomp|85/100
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Volcarona
+|-damage|p2b: Volcarona|92/192
+|-damage|p1a: Garchomp|68/100|[from] item: Rocky Helmet|[of] p2b: Volcarona
+|-status|p1a: Garchomp|brn|[from] ability: Flame Body|[of] p2b: Volcarona
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Garchomp|62/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798349021
+|move|p2b: Volcarona|Protect|p2b: Volcarona
+|-singleturn|p2b: Volcarona|Protect
+|move|p1b: Regice|Blizzard|p2b: Volcarona|[spread] p2a
+|-activate|p2b: Volcarona|move: Protect
+|-damage|p2a: Farigiraf|105/226
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|161/226|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Psychic|p1a: Garchomp
+|-damage|p1a: Garchomp|48/100 brn
+|move|p1a: Garchomp|Rock Tomb|p2b: Volcarona
+|-activate|p2b: Volcarona|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Garchomp|42/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798349041
+|move|p2a: Farigiraf|Helping Hand|p2b: Volcarona
+|-singleturn|p2b: Volcarona|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Regice|Blizzard|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Volcarona|1
+|-damage|p2a: Farigiraf|52/226
+|-damage|p2b: Volcarona|44/192
+|move|p1a: Garchomp|Rock Tomb|p2b: Volcarona
+|-supereffective|p2b: Volcarona|2
+|-damage|p2b: Volcarona|0 fnt
+|faint|p2b: Volcarona
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Garchomp|35/100 brn|[from] brn
+|upkeep
+|
+|t:|1798349043
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798349067
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Regice|Blizzard|p2a: Farigiraf|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798349068
+|switch|p2a: Kingambit|Kingambit, L50, F|81/207
+|turn|6
+|
+|t:|1798349087
+|switch|p1a: Froslass|Froslass-Mega, L50, F|42/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|switch|p1b: Garchomp|Garchomp, L50, M|35/100 brn
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p2a: Kingambit|Iron Head|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2a: Kingambit|56/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798349089
+|switch|p1a: Regice|Regice, L50|100/100
+|switch|p1b: Regice|Regice, L50|100/100
+|turn|7
+|
+|t:|1798349101
+|move|p1a: Regice|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|18/210
+|move|p2b: Basculegion|Last Respects|p1b: Regice
+|-crit|p1b: Regice
+|-damage|p1b: Regice|11/100
+|move|p1b: Regice|Thunderbolt|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Regice|17/100|[from] ability: Ice Body
+|upkeep
+|turn|8
+|
+|t:|1798349104
+|move|p1a: Regice|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

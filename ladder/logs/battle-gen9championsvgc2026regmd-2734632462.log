@@ -1,0 +1,104 @@
+|t:|1798284320
+|gametype|doubles
+|player|p1|Stockvishy|266|1852
+|player|p2|Opponent|101|1831
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798284329
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|turn|1
+|
+|t:|1798284332
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Iron Head|p2a: Farigiraf
+|-damage|p2a: Farigiraf|57/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a
+|-immune|p2b: Sylveon
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798284333
+|switch|p2a: Tatsugiri|Tatsugiri, L50, M|100/100
+|turn|2
+|
+|t:|1798284336
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Metagross|Iron Head|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Tatsugiri|[spread] 
+|-activate|p2a: Tatsugiri|move: Protect
+|-activate|p2b: Sylveon|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798284338
+|detailschange|p2a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2a: Tatsugiri|Special Order|boost
+|-boost|p2a: Tatsugiri|spa|1
+|move|p2a: Tatsugiri|Protect||[still]
+|-fail|p2a: Tatsugiri
+|move|p2b: Sylveon|Quick Attack|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|164/277
+|move|p1a: Metagross|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p1b: Regidrago|Dragon Energy|p2a: Tatsugiri
+|-supereffective|p2a: Tatsugiri|1
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|-damage|p1b: Regidrago|137/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798284339
+|switch|p2a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|4
+|
+|t:|1798284341
+|move|p1a: Metagross|Stomping Tantrum|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|45/100
+|move|p1b: Regidrago|Earth Power|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|-damage|p1b: Regidrago|110/277|[from] item: Life Orb
+|
+|win|Stockvishy

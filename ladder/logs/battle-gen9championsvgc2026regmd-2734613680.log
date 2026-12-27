@@ -1,0 +1,104 @@
+|t:|1798279127
+|gametype|doubles
+|player|p1|Opponent|102|1749
+|player|p2|Stockvishy|266|1896
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798279148
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, F|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798279162
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Swampert|Swampert-Mega, L50, F
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p2b: Sneasler|Fake Out|p1a: Swampert
+|-damage|p1a: Swampert|85/100
+|cant|p1a: Swampert|flinch
+|move|p2a: Dragonite|Dragon Pulse|p1a: Swampert
+|-damage|p1a: Swampert|42/100
+|move|p1b: Pelipper|Weather Ball|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-crit|p2a: Dragonite
+|-damage|p2a: Dragonite|139/168
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798279176
+|move|p1a: Swampert|Earthquake|p2a: Dragonite|[spread] p2b
+|-immune|p1b: Pelipper
+|-immune|p2a: Dragonite
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798279178
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798279189
+|move|p1a: Swampert|Ice Punch|p2a: Dragonite
+|-supereffective|p2a: Dragonite|2
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p2b: Basculegion|Last Respects|p1b: Pelipper
+|-damage|p1b: Pelipper|1/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|25/100|[from] item: Sitrus Berry
+|move|p1b: Pelipper|Hurricane|p2b: Basculegion
+|-damage|p2b: Basculegion|113/210
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798279189
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798279192
+|move|p1a: Swampert|Earthquake|p2a: Kingambit|[spread] p2a,p2b
+|-immune|p1b: Pelipper
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|67/207
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1b: Pelipper|Weather Ball|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

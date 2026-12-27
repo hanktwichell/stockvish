@@ -1,0 +1,172 @@
+|t:|1798292318
+|gametype|doubles
+|player|p1|Stockvishy|266|1870
+|player|p2|Opponent|102|1814
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798292330
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|1
+|
+|t:|1798292358
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Regidrago|Dragon Energy|p1a: Milotic|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Milotic|49/202
+|-damage|p1b: Dragonite|19/168
+|-enditem|p1a: Milotic|Sitrus Berry|[eat]
+|-heal|p1a: Milotic|99/202|[from] item: Sitrus Berry
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Milotic|Icy Wind|p2b: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-crit|p2a: Regidrago
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Regidrago|52/100
+|-damage|p2b: Whimsicott|71/100
+|-unboost|p2a: Regidrago|spe|1
+|-unboost|p2b: Whimsicott|spe|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798292385
+|move|p1b: Dragonite|Heat Wave|p2b: Whimsicott|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Regidrago|35/100
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|move|p1a: Milotic|Ice Beam|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798292386
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-unboost|p1b: Dragonite|atk|1
+|turn|3
+|
+|t:|1798292401
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Milotic
+|-damage|p1a: Milotic|29/202
+|move|p1a: Milotic|Icy Wind|p2b: Gholdengo|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|88/100
+|-unboost|p2b: Gholdengo|spe|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798292405
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Milotic
+|move|p1b: Dragonite|Dragon Pulse|p2a: Staraptor
+|-damage|p2a: Staraptor|62/100
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798292408
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798292410
+|move|p2a: Staraptor|Close Combat|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Dragonite
+|move|p1a: Basculegion|Last Respects|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|upkeep
+|
+|t:|1798292410
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798292412
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798292415
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|33/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|83/100
+|-singleturn|p2a: Staraptor|move: Roost
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|33/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798292417
+|move|p1a: Basculegion|Aqua Jet|p2a: Staraptor
+|-damage|p2a: Staraptor|18/100
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Sneasler|125/155|[from] item: Life Orb
+|
+|win|Stockvishy

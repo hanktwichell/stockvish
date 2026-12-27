@@ -1,0 +1,249 @@
+|t:|1798261816
+|gametype|doubles
+|player|p1|Opponent|169|1823
+|player|p2|StockvishSalamence|1|2010
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798261823
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798261825
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Rillaboom|Wood Hammer|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Rillaboom|87/100|[from] Spiky Shield|[of] p2a: Glimmora
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|33/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|39/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|93/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798261827
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-enditem|p2a: Glimmora|Focus Sash
+|-damage|p2a: Glimmora|1/160
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Sludge Bomb|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|42/100
+|-status|p1b: Rillaboom|psn
+|move|p2b: Kingambit|Iron Head|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|45/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|48/100 psn|[from] Grassy Terrain
+|-heal|p2a: Glimmora|11/160|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|36/100 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798261829
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1b: Sneasler
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1a: Froslass|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2a: Ceruledge|120/150
+|-damage|p2b: Kingambit|143/207
+|move|p2b: Kingambit|Iron Head|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ceruledge|129/150|[from] Grassy Terrain
+|-heal|p2b: Kingambit|155/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798261830
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|turn|4
+|
+|t:|1798261833
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Sneasler|Dire Claw|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p1a: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Kingambit|79/207
+|-damage|p2b: Ceruledge|7/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|44/150|[from] item: Sitrus Berry
+|move|p2a: Kingambit|Iron Head|p1a: Primarina
+|-damage|p1a: Primarina|54/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Ceruledge|53/150|[from] Grassy Terrain
+|-heal|p1a: Primarina|60/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|91/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798261835
+|switch|p2b: Glimmora|Glimmora, L50, F|11/160
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Glimmora
+|-resisted|p2b: Glimmora|2
+|-damage|p2b: Glimmora|0 fnt
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|move|p1a: Primarina|Moonblast|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|none
+|-heal|p1a: Primarina|66/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|103/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798261836
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|6
+|
+|t:|1798261838
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798261841
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|72/100
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2b: Staraptor|155/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798261841
+|switch|p1a: Rillaboom|Rillaboom, L50, M|36/100 psn
+|switch|p2a: Ceruledge|Ceruledge, L50, M|53/150
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|8
+|
+|t:|1798261843
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Sneasler|Acrobatics|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-heal|p1b: Sneasler|77/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|42/100 psn|[from] Grassy Terrain
+|-heal|p2a: Ceruledge|62/150|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|30/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798261846
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Rillaboom|Grassy Glide|p2b: Ceruledge
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|26/150
+|move|p1b: Sneasler|Acrobatics|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Rillaboom
+|
+|-heal|p1b: Sneasler|83/100|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798261848
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-heal|p1b: Sneasler|89/100|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798261850
+|move|p1b: Sneasler|Acrobatics|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|91/189
+|move|p2a: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Staraptor|44/189|[from] Recoil
+|
+|win|StockvishSalamence

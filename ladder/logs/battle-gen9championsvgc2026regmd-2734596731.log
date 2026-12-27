@@ -1,0 +1,142 @@
+|t:|1798274116
+|gametype|doubles
+|player|p1|Opponent|169|1830
+|player|p2|Stockvishy|266|1927
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rhyperior, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798274125
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798274127
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence|[spread] 
+|-activate|p2a: Salamence|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798274130
+|move|p1b: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|96/155
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Salamence
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798274132
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798274135
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-damage|p2a: Basculegion|30/195
+|move|p2a: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798274136
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|turn|4
+|
+|t:|1798274139
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|129/207
+|move|p1b: Primarina|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|30/207
+|move|p2b: Kingambit|Swords Dance|p2b: Kingambit
+|-boost|p2b: Kingambit|atk|2
+|
+|upkeep
+|turn|5
+|
+|t:|1798274142
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2b: Kingambit|10/207|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|upkeep
+|
+|t:|1798274142
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798274144
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Primarina|Hyper Voice|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798274146
+|move|p1a: Basculegion|Aqua Jet|p2b: Kingambit
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,324 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734644469",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T12:17:20.000Z",
+ "version": "1.5",
+ "arm": "greedy",
+ "result": "loss",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734644469",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Torkoal sun: Mega Delphox + Mega Staraptor",
+  "ratingBefore": 1846,
+  "ratingAfter": 1827,
+  "preview": [
+   "Delphox",
+   "Farigiraf",
+   "Kingambit",
+   "Sneasler",
+   "Staraptor",
+   "Torkoal"
+  ],
+  "brought": [
+   "Sneasler",
+   "Torkoal",
+   "Kingambit",
+   "Delphox"
+  ],
+  "leads": [
+   "Sneasler",
+   "Torkoal"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Torkoal",
+    "moves": [
+     "Weather Ball"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Delphox",
+    "moves": [],
+    "item": "Delphoxite",
+    "ability": null,
+    "mega": "Delphox-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1859,
+  "preview": [
+   "Kangaskhan",
+   "Farigiraf",
+   "Torkoal",
+   "Sylveon",
+   "Dondozo",
+   "Tatsugiri"
+  ],
+  "brought": [
+   "Kangaskhan",
+   "Farigiraf",
+   "Torkoal"
+  ],
+  "leads": [
+   "Kangaskhan",
+   "Farigiraf"
+  ],
+  "revealed": [
+   {
+    "species": "Kangaskhan",
+    "moves": [
+     "Fake Out",
+     "Hammer Arm",
+     "Sucker Punch"
+    ],
+    "item": "Kangaskhanite",
+    "ability": null,
+    "mega": "Kangaskhan-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Psychic Noise",
+     "Thunderbolt",
+     "Helping Hand",
+     "Trick Room"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Torkoal",
+    "moves": [
+     "Weather Ball"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:pick=max:style=greedy:te=5:op:hb:tp",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4613",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.708",
+    "oppbring {\"mons\":[{\"name\":\"Kangaskhan\",\"lead\":0.709,\"bring\":0.828},{\"name\":\"Farigiraf\",\"lead\":0.693,\"bring\":0.816},{\"name\":\"Torkoal\",\"lead\":0.065,\"bring\":0.534},{\"name\":\"Sylveon\",\"lead\":0.092,\"bring\":0.640},{\"name\":\"Dondozo\",\"lead\":0.233,\"bring\":0.648},{\"name\":\"Tatsugiri\",\"lead\":0.209,\"bring\":0.534}],\"leads\":[{\"lead\":[\"Kangaskhan\",\"Farigiraf\"],\"p\":0.520},{\"lead\":[\"Kangaskhan\",\"Dondozo\"],\"p\":0.084},{\"lead\":[\"Kangaskhan\",\"Tatsugiri\"],\"p\":0.069},{\"lead\":[\"Farigiraf\",\"Dondozo\"],\"p\":0.063},{\"lead\":[\"Farigiraf\",\"Tatsugiri\"],\"p\":0.063}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 4613",
+     "p": 0.863
+    },
+    {
+     "choice": "team 3416",
+     "p": 0.136
+    }
+   ],
+   "memory": 116
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 4, move 1",
+   "engine": true,
+   "info": [
+    "sims 88869 rows 70 cols 78 dets 4 value 0.807 time 2026 human 0.862"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.986",
+    "sims 88359 rows 70 cols 54 dets 4 value 0.641 time 2009 human 0.887"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.483
+    },
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.322
+    },
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 0.194
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.953",
+    "sims 82097 rows 62 cols 54 dets 4 value 0.702 time 2022 human 0.858"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 2 2",
+     "p": 0.205
+    },
+    {
+     "choice": "move 1 2, switch 3",
+     "p": 0.191
+    },
+    {
+     "choice": "switch 3, move 2 2",
+     "p": 0.185
+    },
+    {
+     "choice": "switch 3, move 2 1",
+     "p": 0.125
+    },
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 0.119
+    },
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.107
+    },
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.058
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 3, switch 4",
+   "engine": true,
+   "info": [
+    "sims 150428 rows 2 cols 1 dets 4 value 0.473 time 2010 human 0.858"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 mega, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.953",
+    "sims 119944 rows 35 cols 62 dets 4 value 0.644 time 2005 human 0.858"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.438",
+    "sims 208404 rows 5 cols 24 dets 4 value 0.003 time 2000 human 0.394"
+   ],
+   "policy": [
+    {
+     "choice": "move 4",
+     "p": 0.506
+    },
+    {
+     "choice": "move 1 1",
+     "p": 0.494
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "pass, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.905",
+    "sims 241177 rows 4 cols 9 dets 4 value 0.002 time 2000 human 0.814"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

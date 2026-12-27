@@ -1,0 +1,134 @@
+|t:|1798347349
+|gametype|doubles
+|player|p1|Opponent|266|1772
+|player|p2|Stockvishy|170|1827
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Farigiraf, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798347359
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|turn|1
+|
+|t:|1798347365
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2b: Whimsicott|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|67/100
+|move|p2a: Metagross|Psychic Fangs|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798347366
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|2
+|
+|t:|1798347371
+|detailschange|p1a: Heatran|Heatran-Mega, L50, F
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|move|p1a: Heatran|Heat Wave|p2a: Metagross|[spread] 
+|-activate|p2a: Metagross|move: Protect
+|-activate|p2b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798347375
+|move|p1b: Farigiraf|Helping Hand|p1a: Heatran
+|-singleturn|p1a: Heatran|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Heatran|Heat Wave|p2a: Metagross|[spread] p2a,p2b
+|-supereffective|p2a: Metagross|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Metagross|0 fnt
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/137
+|faint|p2a: Metagross
+|move|p2b: Whimsicott|Moonblast|p1b: Farigiraf
+|-damage|p1b: Farigiraf|72/100
+|
+|upkeep
+|
+|t:|1798347377
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|turn|4
+|
+|t:|1798347380
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Regidrago
+|-damage|p2a: Regidrago|178/277
+|move|p1a: Heatran|Flash Cannon|p2a: Regidrago
+|-damage|p2a: Regidrago|12/277
+|move|p2a: Regidrago|Dragon Energy|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-crit|p1a: Heatran
+|-damage|p1a: Heatran|97/100
+|-damage|p1b: Farigiraf|68/100
+|-damage|p2a: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798347381
+|switch|p2a: Sneasler|Sneasler, L50, M|155/155
+|turn|5
+|
+|t:|1798347383
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Heatran|Earth Power|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798347385
+|move|p2a: Sneasler|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Heatran
+|move|p1b: Farigiraf|Psychic|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

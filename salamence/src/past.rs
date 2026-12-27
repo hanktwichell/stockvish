@@ -5,9 +5,6 @@ use serde_json::Value;
 use vgc::search::preview::OwnResults;
 use vgc::sim::choice::TeamChoice;
 
-/// Games that count as much as our own idea of what they will do.
-const TRUST: f32 = 12.0;
-
 /// Their earlier previews (`oppPreview` in the state) and how our plans did (`ownResults`), as preview indexes.
 #[derive(Clone, Debug, Default)]
 pub struct Past { pub n: f32, pub leads: Vec<([u8; 2], f32)>, pub brought: [f32; 6], pub own: OwnResults }
@@ -27,17 +24,17 @@ impl Past {
         }
         p
     }
-    /// How far to expect what they did before rather than their best answer.
-    pub fn trust(&self) -> f32 { (self.n / (self.n + TRUST)).min(0.75) }
+    /// How far to expect what they did before rather than their best answer, `most` at most. `k`: how many games count as much as our own idea of it.
+    pub fn trust(&self, k: f32, most: f32) -> f32 { (self.n / (self.n + k)).min(most) }
     /// How likely each of their options is, `base` being our idea without the earlier games.
-    pub fn theirs(&self, opts: &[TeamChoice], base: &[f32]) -> Vec<f32> {
+    pub fn theirs(&self, opts: &[TeamChoice], base: &[f32], k: f32) -> Vec<f32> {
         let same = |c: &TeamChoice, l: &[u8; 2]| c.0[..2].contains(&l[0]) && c.0[..2].contains(&l[1]);
         let led: Vec<f32> = opts.iter().map(|c| self.leads.iter().filter(|(l, _)| same(c, l)).map(|x| x.1).sum()).collect();
         let was = |i: u8| (self.brought[i as usize % 6] + 4.0 / 3.0) / (self.n + 2.0);
         // the back given the leads: our idea of it, by how often each was brought
         let back: Vec<f32> = opts.iter().zip(base).map(|(c, b)| (b + 1e-4) * was(c.0[2]) * was(c.0[3])).collect();
         let sum = |x: &[f32], c: &TeamChoice| opts.iter().zip(x).filter(|(o, _)| same(o, &[c.0[0], c.0[1]])).map(|x| x.1).sum::<f32>();
-        let mut p: Vec<f32> = opts.iter().enumerate().map(|(j, c)| (led[j] + TRUST * sum(base, c)) / (self.n + TRUST) * back[j] / sum(&back, c)).collect();
+        let mut p: Vec<f32> = opts.iter().enumerate().map(|(j, c)| (led[j] + k * sum(base, c)) / (self.n + k) * back[j] / sum(&back, c)).collect();
         let t: f32 = p.iter().sum(); for x in &mut p { *x /= t.max(1e-9) }
         p
     }
@@ -114,7 +111,7 @@ mod tests {
     fn earlier_leads_become_likelier() {
         let o = crate::preview::options(6); let base = vec![1.0 / o.len() as f32; o.len()];
         let p = Past { n: 12.0, leads: vec![([4, 1], 12.0)], brought: [12.0, 12.0, 0.0, 0.0, 12.0, 12.0], own: Default::default() };
-        let q = p.theirs(&o, &base); let led: f32 = o.iter().zip(&q).filter(|(c, _)| c.0[0] == 1 && c.0[1] == 4).map(|x| x.1).sum();
+        let q = p.theirs(&o, &base, 12.0); let led: f32 = o.iter().zip(&q).filter(|(c, _)| c.0[0] == 1 && c.0[1] == 4).map(|x| x.1).sum();
         assert!((q.iter().sum::<f32>() - 1.0).abs() < 1e-4); assert!((led - (0.5 + 0.5 / 15.0)).abs() < 1e-3);
         assert_eq!(o[(0..o.len()).max_by(|&a, &b| q[a].total_cmp(&q[b])).unwrap()].0, [1, 4, 0, 5]);
     }

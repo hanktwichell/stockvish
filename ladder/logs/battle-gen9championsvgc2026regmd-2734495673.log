@@ -1,0 +1,172 @@
+|t:|1798251305
+|gametype|doubles
+|player|p1|StockvishDragonite|170|1936
+|player|p2|Opponent|266|1984
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798251314
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Froslass|atk|1
+|turn|1
+|
+|t:|1798251316
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Froslass
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Regidrago|Dragon Energy|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Froslass|15/100
+|faint|p2a: Regidrago
+|move|p2b: Froslass|Blizzard|p1b: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Regidrago|31/277
+|-damage|p1b: Staraptor|40/192
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798251317
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798251319
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|167/207
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|90/100
+|-damage|p2b: Froslass|6/100
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798251322
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|40/192
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798251324
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2b: Sneasler|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798251326
+|switch|p1a: Regidrago|Regidrago, L50|31/277
+|turn|5
+|
+|t:|1798251328
+|move|p1a: Regidrago|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|21/100
+|-unboost|p1a: Regidrago|spa|2
+|move|p2b: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|140/195
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|-weather|none
+|upkeep
+|
+|t:|1798251328
+|switch|p2a: Froslass|Froslass-Mega, L50, F|6/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|turn|6
+|
+|t:|1798251331
+|switch|p1b: Kingambit|Kingambit, L50, F|167/207
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regidrago|Draco Meteor|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798251333
+|switch|p1a: Basculegion|Basculegion, L50, M|140/195
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|88/195
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798251335
+|switch|p1b: Regidrago|Regidrago, L50|31/277
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Basculegion|Protect||[still]
+|-fail|p1a: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798251337
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Regidrago|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|StockvishDragonite

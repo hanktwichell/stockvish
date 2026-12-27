@@ -1,0 +1,217 @@
+|t:|1798271806
+|gametype|doubles
+|player|p1|StockvishSalamence|1|2029
+|player|p2|Opponent|170|2274
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Charizard, L50, M|
+|teampreview|4
+|
+|t:|1798271813
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798271817
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Ceruledge|[spread] 
+|-activate|p1a: Ninetales|move: Protect
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2b: Charizard|Weather Ball|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798271820
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Regidrago|Dragon Energy|p1b: Ninetales|[spread] p1a
+|-immune|p1b: Ninetales
+|-damage|p1a: Ceruledge|35/150
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|72/150|[from] item: Sitrus Berry
+|move|p1b: Ninetales|Blizzard|p2b: Charizard|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|22/100
+|-damage|p2b: Charizard|66/100
+|move|p2b: Charizard|Scorching Sands|p1b: Ninetales
+|-damage|p1b: Ninetales|100/150
+|-status|p1b: Ninetales|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1b: Ninetales|91/150 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798271824
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Ninetales|Freeze-Dry|p2b: Charizard
+|-damage|p2b: Charizard|37/100
+|move|p2b: Charizard|Scorching Sands|p1a: Ninetales
+|-damage|p1a: Ninetales|40/150 brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Ninetales|31/150 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798271827
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Charizard|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|63/100
+|-damage|p2b: Charizard|2/100
+|move|p2b: Charizard|Scorching Sands|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Farigiraf|Psychic|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798271828
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Farigiraf|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|5
+|
+|t:|1798271830
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|1/100
+|-heal|p1b: Ceruledge|141/150|[from] drain|[of] p2a: Farigiraf
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|26/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Psychic|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|13/189
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798271832
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|22/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p1b: Ceruledge|Bitter Blade|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-heal|p1b: Ceruledge|150/150|[from] drain|[of] p2a: Regidrago
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798271833
+|switch|p2a: Farigiraf|Farigiraf, L50, M|26/100
+|turn|7
+|
+|t:|1798271835
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|move|p2b: Garchomp|Earthquake|p1a: Staraptor|[spread] p1b
+|-activate|p2a: Farigiraf|move: Protect
+|-immune|p1a: Staraptor
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|85/207
+|
+|upkeep
+|turn|8
+|
+|t:|1798271837
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|2/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1a: Staraptor|Close Combat|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Charizard
+|move|p2b: Garchomp|Dragon Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Garchomp
+|-damage|p2b: Garchomp|43/100
+|-damage|p1b: Kingambit|60/207|[from] ability: Rough Skin|[of] p2b: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798271838
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Farigiraf|Farigiraf, L50, M|26/100
+|turn|9
+|
+|t:|1798271840
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1a: Ceruledge|Bitter Blade|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|6/100
+|-damage|p1a: Ceruledge|132/150|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p2b: Garchomp|Earthquake|p1a: Ceruledge|[spread] p1a
+|-activate|p2a: Farigiraf|move: Protect
+|-activate|p1b: Kingambit|move: Protect
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798271842
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Garchomp|Stomping Tantrum|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent

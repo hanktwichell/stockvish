@@ -1,0 +1,133 @@
+|t:|1798324838
+|gametype|doubles
+|player|p1|Stockvishy|170|1767
+|player|p2|Opponent|265|1797
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Swampert, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798324858
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Swampert|Swampert, L50, M|100/100
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|1
+|
+|t:|1798324881
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Swampert|Swampert-Mega, L50, M
+|-mega|p2a: Swampert|Swampert|Swampertite
+|move|p1a: Raichu|Fake Out|p2a: Swampert
+|-damage|p2a: Swampert|92/100
+|cant|p2a: Swampert|flinch
+|move|p2b: Pelipper|Weather Ball|p1a: Raichu
+|-damage|p1a: Raichu|4/137
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Swampert
+|-damage|p2a: Swampert|40/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798324896
+|move|p2a: Swampert|Protect|p2a: Swampert
+|-singleturn|p2a: Swampert|Protect
+|move|p2b: Pelipper|Protect|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2b: Pelipper
+|-activate|p2b: Pelipper|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798324912
+|move|p2a: Swampert|Protect||[still]
+|-fail|p2a: Swampert
+|move|p2b: Pelipper|Protect||[still]
+|-fail|p2b: Pelipper
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2b: Pelipper
+|-supereffective|p2b: Pelipper|2
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798324913
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|4
+|
+|t:|1798324919
+|move|p1b: Kingambit|Sucker Punch|p2a: Swampert
+|-damage|p2a: Swampert|0 fnt
+|faint|p2a: Swampert
+|move|p1a: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|40/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|-anim|p2b: Archaludon|Electro Shot|p1b: Kingambit
+|-damage|p1b: Kingambit|98/207
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798324920
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1798324922
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|faint|p2b: Archaludon
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798324924
+|move|p2a: Gholdengo|Protect||[still]
+|-fail|p2a: Gholdengo
+|move|p1a: Raichu|Zap Cannon|p2a: Gholdengo
+|-damage|p2a: Gholdengo|14/100
+|-status|p2a: Gholdengo|par
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|
+|win|Stockvishy

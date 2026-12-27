@@ -313,6 +313,14 @@ fn apply_volatile(m: &mut Mon, v: &str) {
         // hits taken since it came in (Rage Fist)
         "timesattacked" => m.times_attacked = num(a).clamp(0, 255) as u8,
         "fakeoutused" => m.move_actions = m.move_actions.max(1),
+        // the moves it has used since it came in (Last Resort needs all the others)
+        "movesused" => {
+            for id in a.unwrap_or("").split(',').filter_map(|x| d.move_id(x)) {
+                if let Some(slot) = m.move_slot(id) {
+                    m.vol.moves_used |= 1 << slot;
+                }
+            }
+        }
         "choicelock" => m.vol.choice_lock = a.and_then(|x| d.move_id(x)),
         "encore" => {
             m.vol.encore_turns = num(a).max(1) as u8;
@@ -940,6 +948,22 @@ mod tests {
             v[k] = x.clone();
         }
         v
+    }
+
+    /// Last Resort can be chosen once the log has shown every other move used since switching in.
+    #[test]
+    fn last_resort_after_the_others() {
+        let can = |vol: &[&str]| {
+            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+                {"pokemon": [mon("Lopunny", "", &["lastresort", "fakeout", "protect"], Some(0), serde_json::json!({"volatiles": vol})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({}))]},
+                {"pokemon": [mon("Sneasler", "", &["protect"], Some(0), serde_json::json!({})), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({}))]}]});
+            let b = from_json(&v).unwrap().battle;
+            let slot = b.sides[0].mons[0].move_slot(dex().move_id("lastresort").unwrap()).unwrap() as u8;
+            b.usable_moves(crate::state::Pos { side: 0, slot: 0 }).contains(&slot)
+        };
+        assert!(!can(&[]));
+        assert!(!can(&["lastmove:fakeout", "movesused:fakeout"]));
+        assert!(can(&["lastmove:protect", "movesused:fakeout,protect"]));
     }
 
     /// What the log only implies about a Pokémon reaches the battle: Ally Switch's repeats, hits taken, a swapped item.

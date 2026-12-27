@@ -1,0 +1,174 @@
+|t:|1798279993
+|gametype|doubles
+|player|p1|Opponent|101|1827
+|player|p2|StockvishMetagross|265|1956
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798280001
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Tatsugiri|atk|1
+|turn|1
+|
+|t:|1798280006
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Staraptor|Close Combat|p1b: Tatsugiri
+|-crit|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|2/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Tatsugiri|Muddy Water|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|110/207
+|-damage|p2b: Staraptor|126/189
+|-boost|p2b: Staraptor|accuracy|1
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798280011
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|move|p1a: Farigiraf|Psychic Noise|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|48/189
+|-start|p2b: Staraptor|move: Heal Block
+|move|p2b: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|59/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|upkeep
+|
+|t:|1798280012
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|3
+|
+|t:|1798280016
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Torkoal|Earth Power|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Farigiraf|Psychic Noise|p2b: Ceruledge
+|-damage|p2b: Ceruledge|108/150
+|-start|p2b: Ceruledge|move: Heal Block
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798280019
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Torkoal|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sylveon
+|-resisted|p1a: Sylveon|1
+|-damage|p1a: Sylveon|73/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798280020
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|5
+|
+|t:|1798280023
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Torkoal|Earth Power|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|move|p1a: Sylveon|Hyper Voice|p2a: Glimmora|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798280025
+|move|p2a: Glimmora|Power Gem|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|move|p1a: Sylveon|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|117/160
+|-damage|p2b: Kingambit|29/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Sylveon
+|-resisted|p1a: Sylveon|1
+|-damage|p1a: Sylveon|41/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798280025
+|switch|p1b: Farigiraf|Farigiraf, L50, M|59/100
+|turn|7
+|
+|t:|1798280027
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Farigiraf|Thunderbolt|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798280029
+|move|p2a: Glimmora|Sludge Bomb|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|StockvishMetagross

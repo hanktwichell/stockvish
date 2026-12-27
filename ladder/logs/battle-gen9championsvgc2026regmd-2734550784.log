@@ -1,0 +1,99 @@
+|t:|1798262347
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2103
+|player|p2|Opponent|170|2270
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Registeel, L50|
+|teampreview|4
+|
+|t:|1798262362
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Metagross|Metagross, L50|100/100
+|turn|1
+|
+|t:|1798262365
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1a: Regidrago|Dragon Energy|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Metagross|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Metagross|67/100
+|faint|p2a: Regidrago
+|move|p2b: Metagross|Iron Head|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|164/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Metagross
+|-supereffective|p2b: Metagross|1
+|-damage|p2b: Metagross|0 fnt
+|faint|p2b: Metagross
+|
+|upkeep
+|
+|t:|1798262366
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|2
+|
+|t:|1798262368
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|move|p2a: Indeedee|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Indeedee|33/100
+|-damage|p2b: Basculegion|29/100
+|-enditem|p2b: Basculegion|Sitrus Berry|[eat]
+|-heal|p2b: Basculegion|54/100|[from] item: Sitrus Berry
+|-enditem|p2a: Indeedee|Red Card|[of] p1a: Regidrago
+|drag|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Basculegion|Wave Crash|p1b: Staraptor
+|-damage|p1b: Staraptor|20/192
+|-damage|p2b: Basculegion|28/100|[from] Recoil
+|
+|upkeep
+|turn|3
+|
+|t:|1798262370
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|move|p2b: Basculegion|Aqua Jet|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Psychic Terrain
+|move|p1a: Basculegion|Liquidation|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|faint|p2a: Indeedee
+|
+|upkeep
+|turn|4
+|
+|t:|1798262372
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Regidrago|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|StockvishDragonite

@@ -1,0 +1,175 @@
+|t:|1798335079
+|gametype|doubles
+|player|p1|Opponent|101|1819
+|player|p2|StockvishSalamence|102|2134
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798335087
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798335089
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|82/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Staraptor|Brave Bird|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|103/189
+|-damage|p1b: Staraptor|67/100|[from] Recoil
+|move|p2a: Ninetales|Blizzard|p1a: Tyranitar|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Tyranitar|76/100
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|92/189|[from] Sandstorm
+|-damage|p2a: Ninetales|141/150|[from] Sandstorm
+|upkeep
+|
+|t:|1798335089
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|
+|t:|1798335092
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|move|p1b: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|19/207
+|move|p2b: Staraptor|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|81/189|[from] Sandstorm
+|-damage|p1a: Sinistcha|94/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798335095
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p1b: Excadrill|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|70/189|[from] Sandstorm
+|-damage|p1a: Sinistcha|88/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798335096
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|141/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|4
+|
+|t:|1798335098
+|switch|p1b: Tyranitar|Tyranitar, L50, M|76/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2b: Staraptor|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Tyranitar
+|move|p2a: Ninetales|Blizzard|p1a: Sinistcha
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|59/189|[from] Sandstorm
+|-damage|p2a: Ninetales|132/150|[from] Sandstorm
+|upkeep
+|
+|t:|1798335098
+|switch|p1b: Excadrill|Excadrill, L50, M|1/100
+|turn|5
+|
+|t:|1798335100
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|48/189|[from] Sandstorm
+|-damage|p2a: Ceruledge|141/150|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798335102
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2b: Staraptor|Brave Bird|p2a: Ceruledge
+|-damage|p2a: Ceruledge|57/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|94/150|[from] item: Sitrus Berry
+|-damage|p2b: Staraptor|20/189|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|9/189|[from] Sandstorm
+|-damage|p2a: Ceruledge|85/150|[from] Sandstorm
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798335104
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|132/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p2b: Staraptor|Brave Bird|p1b: Excadrill
+|-resisted|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|-damage|p2b: Staraptor|8/189|[from] Recoil
+|
+|win|StockvishSalamence

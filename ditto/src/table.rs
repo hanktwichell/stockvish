@@ -3,8 +3,8 @@
 //! and `search` plays one mix of ours across all of them.
 //!
 //! The network, and the one that says how people play ("" for none), are `main.rs`'s to name; $DITTO_SET:
-//! `key=value:...` as in `player.rs`, and `worlds=N`.
-use crate::player::Dit;
+//! `key=value:...` as in `player.rs`, and `worlds=N`. $DITTO_PERSON=NET: plays like a person with that network's habits (`Hum`), as a test opponent.
+use crate::player::{Dit, Hum};
 use crate::search::*;
 use serde_json::Value;
 use std::collections::HashMap;
@@ -13,14 +13,68 @@ use std::time::{Duration, Instant};
 use vgc::position::{determinizations, Position};
 use vgc::rng::Xoshiro;
 use vgc::search::player::slot_keys;
-use vgc::sim::choice::Choice;
+use vgc::sim::choice::{Choice, SlotChoice};
 use vgc::state::*;
 
 /// What is kept of one battle: which type of player this looks like, and the last search's view of their choices.
 struct Game { belief: Belief, last: Option<(usize, Vec<(f32, Battle)>, Vec<Vec<(Choice, [f32; 4])>>)> }
-struct Table { s: Dit, state: Value, r: Xoshiro, worlds: usize, games: HashMap<String, Game> }
+/// `person`: plays like the ladder's people instead (a test opponent, $DITTO_PERSON).
+struct Table { person: Option<Hum>, s: Dit, state: Value, r: Xoshiro, worlds: usize, games: HashMap<String, Game> }
 
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
+
+/// Champions' Last Resort may be chosen once every other move was used since the Pokemon came in, which the state does not carry. Ours: the
+/// request says whether it may (with a target: a bare "move 1" is Struggle). Theirs: the moves whose PP show a use. Without this its user had no
+/// move at all, and was given one it does not have.
+fn used(state: &Value, p: &mut Position) {
+    let k = vgc::ids::ids(); let me = p.side;
+    for s in 0..2 { for slot in 0..2 {
+        let w = p.battle.sides[s].active[slot] as usize; if w >= p.battle.sides[s].n as usize { continue }
+        let m = &mut p.battle.sides[s].mons[w]; let Some(at) = m.move_slot(k.m_lastresort) else { continue };
+        let bits = match offered(state, slot).filter(|_| s == me) {
+            Some(l) => { let name = format!("move {} ", at + 1); if l.iter().any(|x| x.strip_prefix(&name).is_some_and(|t| t.starts_with(|c: char| c == '-' || c.is_ascii_digit()))) { u8::MAX } else { continue } }
+            None => (0..m.nmoves as usize).filter(|&j| m.pp[j] < vgc::dex::max_pp(vgc::dex::dex().mv(m.moves[j]))).fold(0, |b, j| b | 1 << j),
+        };
+        m.vol.moves_used |= bits;
+    } }
+}
+/// What Showdown's request offers our Pokemon in `slot`, when the state says.
+fn offered(state: &Value, slot: usize) -> Option<Vec<&str>> { Some(state.get("options")?.get(slot)?.as_array()?.iter().filter_map(|x| x.as_str()).collect()) }
+/// Our own Choice lock, which the state does not carry in random formats: it is guessed from the last move, and forgotten once that was Struggle.
+/// The request knows better: a holder offered one move is locked into it; one offered only Struggle ("move 1"), into the move that is disabled.
+/// Whatever else leaves only Struggle, no move of ours can be chosen then.
+fn locked(state: &Value, p: &mut Position) {
+    if p.battle.request != RequestKind::Move { return } let me = p.side;
+    for slot in 0..2 {
+        let w = p.battle.sides[me].active[slot] as usize; if w >= p.battle.sides[me].n as usize { continue }
+        let Some(l) = offered(state, slot) else { continue }; let own = |b: &Battle| -> Vec<(usize, String)> { b.slot_options(me, slot, false).iter().filter_map(|o| match o {
+            SlotChoice::Move { slot: at, .. } => { let mut c = Choice::PASS; c.slots[slot] = *o; b.choice_string(me, &c).split(", ").map(str::trim).find(|x| x.starts_with("move")).map(|x| (*at as usize, x.to_string())) } _ => None }).collect() };
+        let ours = own(&p.battle); let mut at: Vec<usize> = ours.iter().filter(|x| l.contains(&x.1.as_str())).map(|x| x.0).collect(); at.dedup();
+        let only = l.contains(&"move 1") && l.iter().all(|x| *x == "move 1" || !x.starts_with("move"));
+        let m = &mut p.battle.sides[me].mons[w]; let holds = m.vol.choice_lock.is_none() && vgc::dex::dex().item(m.item).is_choice;
+        // the move that cannot be used: disabled, or out of PP. After Struggle that is the lock, though "move 1" may read as a first move without a target too
+        let gone = if m.vol.disable_turns > 0 { Some(m.vol.disable_move) } else { (0..m.nmoves as usize).find(|&j| m.pp[j] == 0).map(|j| m.moves[j]) };
+        if only && (at.is_empty() || holds && gone.is_some() && m.last_move == Some(vgc::ids::ids().m_struggle)) {
+            if holds && gone.is_some() { m.vol.choice_lock = gone }
+            if !own(&p.battle).iter().any(|x| x.1 == "move 1") { p.battle.sides[me].mons[w].pp = Default::default() }
+        } else if let (true, [i]) = (holds, &at[..]) { if *i < m.nmoves as usize { m.vol.choice_lock = Some(m.moves[*i]) } }
+    }
+}
+/// `n` positions with what is hidden filled in, equal ones merged: (how often it came up, the position).
+pub fn guesses(state: &Value, n: usize, r: &mut Xoshiro) -> Result<Vec<(f32, Position)>, String> {
+    let mut v = determinizations(state, n, r.next_u64())?;
+    for p in &mut v { used(state, p); locked(state, p) }
+    let k = v[0].battle.request;
+    // (the turns left asleep are hidden too, and no part of a set's key)
+    let keys = |b: &Battle| -> Vec<u64> { (0..2).flat_map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().flat_map(|m| [crate::facts::key(m), m.status_turns as u64])).collect() };
+    let mut out: Vec<(f32, Vec<u64>, Position)> = vec![];
+    for p in v {
+        if p.battle.request != k { continue; }
+        let q = keys(&p.battle);
+        match out.iter_mut().find(|o| o.1 == q) { Some(o) => o.0 += 1.0, None => out.push((1.0, q, p)) }
+    }
+    Ok(out.into_iter().map(|(w, _, p)| (w, p)).collect())
+}
 
 impl Table {
     fn fresh(&self) -> Game { Game { belief: self.s.belief.clone(), last: None } }
@@ -37,25 +91,11 @@ impl Table {
         }
         g.belief.odds[0]
     }
-    /// Positions with what is hidden filled in, equal ones merged.
-    fn guesses(&mut self, n: usize) -> Result<Vec<(f32, Position)>, String> {
-        let v = determinizations(&self.state, n, self.r.next_u64())?;
-        let k = v[0].battle.request;
-        // (the turns left asleep are hidden too, and no part of a set's key)
-        let keys = |b: &Battle| -> Vec<u64> { (0..2).flat_map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().flat_map(|m| [crate::facts::key(m), m.status_turns as u64])).collect() };
-        let mut out: Vec<(f32, Vec<u64>, Position)> = vec![];
-        for p in v {
-            if p.battle.request != k { continue; }
-            let q = keys(&p.battle);
-            match out.iter_mut().find(|o| o.1 == q) { Some(o) => o.0 += 1.0, None => out.push((1.0, q, p)) }
-        }
-        Ok(out.into_iter().map(|(w, _, p)| (w, p)).collect())
-    }
     /// The slots' choices Showdown's request allows, when the state says.
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
     fn go(&mut self, ms: u64, threads: Option<usize>, game: &str) -> Result<String, String> {
         let t0 = Instant::now();
-        let v = self.guesses(self.worlds)?;
+        let v = guesses(&self.state, if self.person.is_some() { 1 } else { self.worlds }, &mut self.r)?;
         let (me, b) = (v[0].1.side, v[0].1.battle);
         let text = |c: &Choice| b.choice_string(me, c);
         let opts = self.allowed();
@@ -65,6 +105,7 @@ impl Table {
         let odd = open.is_empty();
         let open = if odd { legal } else { open };
         if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
+        if let Some(h) = self.person.as_mut() { let c = h.among(&b, me, open); return Ok(format!("bestmove {}", text(&c))); }
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone();
         p.steps = 0;
@@ -98,7 +139,8 @@ pub fn serve(name: &str, net: &str, people: &str, set: &str) {
     let mut spec = format!("dit:{net}");
     if !people.is_empty() { spec += &format!(":people={people}") }
     for x in set.split(':').filter(|x| !x.is_empty() && !x.starts_with("worlds=")) { spec += &format!(":{x}") }
-    let mut t = Table { s: Dit::new(&spec, seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, games: HashMap::new() };
+    let person = std::env::var("DITTO_PERSON").ok().map(|p| Hum::new(&format!("hum:{p}:net={net}"), seed ^ 99));
+    let mut t = Table { person, s: Dit::new(&spec, seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, games: HashMap::new() };
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {
         let Ok(line) = line else { break };

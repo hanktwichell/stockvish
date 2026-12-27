@@ -1,0 +1,162 @@
+|t:|1798286739
+|gametype|doubles
+|player|p1|Stockvishy|266|1809
+|player|p2|Opponent|101|1808
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798286747
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-fail|p2a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p2a: Kangaskhan
+|-unboost|p2b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798286749
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kangaskhan|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|136/172
+|-damage|p1a: Salamence|129/172
+|-hitcount|p1a: Salamence|2
+|cant|p1a: Salamence|flinch
+|move|p1b: Gholdengo|Make It Rain|p2a: Kangaskhan|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|36/100
+|-damage|p2b: Farigiraf|20/100y
+|-unboost|p1b: Gholdengo|spa|2
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|45/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798286753
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, F|187/187
+|move|p2a: Kangaskhan|Double-Edge|p1a: Salamence
+|-damage|p1a: Salamence|36/172
+|-damage|p1a: Salamence|12/172
+|-hitcount|p1a: Salamence|2
+|-damage|p2a: Kangaskhan|17/100|[from] Recoil
+|move|p1a: Salamence|Hyper Voice|p2a: Kangaskhan|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|0 fnt
+|-damage|p2b: Sylveon|72/100
+|faint|p2a: Kangaskhan
+|
+|upkeep
+|
+|t:|1798286753
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|3
+|
+|t:|1798286755
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Torkoal|Eruption|p1a: Salamence|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p2b: Sylveon|Hyper Voice|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798286757
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|turn|4
+|
+|t:|1798286760
+|switch|p1b: Gholdengo|Gholdengo, L50|183/183
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Torkoal|Eruption|p1b: Gholdengo|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|0 fnt
+|faint|p1b: Gholdengo
+|move|p2b: Sylveon|Hyper Voice|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798286760
+|switch|p1b: Excadrill|Excadrill, L50, F|187/187
+|turn|5
+|
+|t:|1798286762
+|switch|p2b: Farigiraf|Farigiraf, L50, M|45/100
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Torkoal|Eruption|p1b: Excadrill|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798286765
+|move|p1b: Excadrill|High Horsepower|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|14/100
+|move|p2a: Torkoal|Eruption|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|73/187
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798286767
+|switch|p2b: Sylveon|Sylveon, L50, M|72/100
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Torkoal|Eruption|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798286770
+|move|p2a: Torkoal|Eruption|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|
+|win|Opponent

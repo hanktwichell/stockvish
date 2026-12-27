@@ -1,0 +1,118 @@
+|t:|1798276438
+|gametype|doubles
+|player|p1|Opponent|102|1791
+|player|p2|Stockvishy|266|1800
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798276446
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798276448
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Garchomp|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-damage|p1a: Garchomp|72/100
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798276452
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|3/155
+|move|p2a: Salamence|Hyper Voice|p1b: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Garchomp|46/100
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|move|p2b: Sneasler|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798276455
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|3
+|
+|t:|1798276457
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Whimsicott|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|84/195
+|move|p1a: Floette|Dazzling Gleam|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Salamence
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798276459
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798276462
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Floette|Light of Ruin|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798276464
+|move|p1b: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|116/207
+|move|p1a: Floette|Light of Ruin|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Floette|61/100|[from] Recoil
+|
+|win|Opponent

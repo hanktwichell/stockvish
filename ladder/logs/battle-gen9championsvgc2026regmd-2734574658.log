@@ -1,0 +1,152 @@
+|t:|1798268097
+|gametype|doubles
+|player|p1|Opponent|102|1760
+|player|p2|Stockvishy|266|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798268105
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Salamence|Salamence, L50, F|172/172
+|-ability|p2b: Salamence|Intimidate|boost
+|-fail|p1a: Metagross|unboost|[from] ability: Clear Body|[of] p1a: Metagross
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798268125
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Metagross|Psychic Fangs|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p1b: Indeedee|Psychic|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798268125
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|2
+|
+|t:|1798268141
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Sneasler|Dire Claw|p2b: Salamence
+|-damage|p2b: Salamence|112/172
+|move|p2b: Salamence|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|38/100
+|-damage|p1b: Indeedee|62/100
+|move|p1b: Indeedee|Psychic|p2b: Salamence
+|-damage|p2b: Salamence|40/172
+|
+|upkeep
+|turn|3
+|
+|t:|1798268151
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Sneasler|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|72/155
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Basculegion|Liquidation|p1b: Indeedee
+|-damage|p1b: Indeedee|12/100
+|-damage|p2a: Basculegion|163/195|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|upkeep
+|turn|4
+|
+|t:|1798268157
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|47/155|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Basculegion|Liquidation|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|
+|t:|1798268158
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798268163
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Sneasler
+|move|p1b: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a,p2b
+|-crit|p2b: Sneasler
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Sneasler
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798268165
+|switch|p2b: Kingambit|Kingambit, L50, M|187/207
+|switch|p2a: Salamence|Salamence-Mega, L50, F|40/172
+|turn|6
+|
+|t:|1798268167
+|move|p2a: Salamence|Hyper Voice|p1b: Regidrago
+|-damage|p1b: Regidrago|29/100
+|move|p1b: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Kingambit|160/207
+|faint|p2a: Salamence
+|-damage|p1b: Regidrago|19/100|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2b: Kingambit|140/207|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,216 @@
+|t:|1798323575
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2090
+|player|p2|Opponent|265|1803
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798323595
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798323620
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Raichu|[spread] p1a,p1b
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Raichu|55/137
+|-damage|p1b: Kingambit|27/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Heatran
+|-damage|p2a: Heatran|23/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798323641
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2b: Farigiraf
+|-damage|p2b: Farigiraf|43/100
+|-status|p2b: Farigiraf|par
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|68/100 par|[from] item: Sitrus Berry
+|move|p2a: Heatran|Heat Wave|p1a: Raichu|[spread] p1a,p1b
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Raichu
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798323642
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|turn|3
+|
+|t:|1798323658
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Ninetales|atk|1
+|move|p1b: Ninetales|Blizzard|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Farigiraf|41/100 par
+|faint|p2a: Staraptor
+|move|p1a: Staraptor|Brave Bird|p2b: Farigiraf
+|-damage|p2b: Farigiraf|8/100 par
+|-damage|p1a: Staraptor|165/189|[from] Recoil
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798323659
+|switch|p2a: Heatran|Heatran, L50, F|23/100
+|turn|4
+|
+|t:|1798323662
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Heatran|Flash Cannon|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p1a: Staraptor|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1a: Staraptor|def|1
+|-unboost|p1a: Staraptor|spd|1
+|faint|p2a: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798323663
+|switch|p2a: Farigiraf|Farigiraf, L50, F|8/100 par
+|turn|5
+|
+|t:|1798323666
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|61/100
+|-damage|p1a: Staraptor|140/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798323669
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Ninetales|Protect||[still]
+|-fail|p1b: Ninetales
+|move|p2b: Basculegion|Last Respects|p1b: Ninetales
+|-damage|p1b: Ninetales|2/150
+|move|p1a: Staraptor|Brave Bird|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798323671
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Farigiraf|Psychic|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p2b: Basculegion|Liquidation|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|8
+|
+|t:|1798323673
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|18/100
+|-damage|p1a: Staraptor|112/189|[from] Recoil
+|
+|upkeep
+|turn|9
+|
+|t:|1798323675
+|move|p2b: Basculegion|Aqua Jet|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p1a: Staraptor|Brave Bird|p2a: Farigiraf
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1a: Staraptor|105/189|[from] Recoil
+|
+|upkeep
+|turn|10
+|
+|t:|1798323678
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|
+|upkeep
+|turn|11
+|
+|t:|1798323680
+|move|p2b: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|7/189
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|
+|win|StockvishSalamence

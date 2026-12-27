@@ -48,6 +48,7 @@ function compare(battle, tracker, sideId) {
       }
       eq(`${who} fakeoutused`, m.moveActions > 0, p.activeMoveActions > 0);
       if (m.slot !== null) eq(`${who} lastmove`, m.lastMove, p.lastMove ? p.lastMove.id : '');
+      eq(`${who} moves used`, [...m.movesUsed].sort().join(), p.moveSlots.filter(x => x.used).map(x => x.id).sort().join());
       const stall = p.volatiles.stall;
       // Unburden is on (the engine doubles its Speed for `itemlost`)
       if (toID(p.ability) === 'unburden' && !p.item) {
@@ -74,6 +75,8 @@ function compare(battle, tracker, sideId) {
       }
       if (p.volatiles.substitute) eq(`${who} substitute`, !!m.volatiles.substitute, true);
       if (p.volatiles.confusion) eq(`${who} confusion`, !!m.volatiles.confusion, true);
+      eq(`${who} commanding`, !!m.volatiles.commanding, !!p.volatiles.commanding);
+      eq(`${who} commanded`, !!m.volatiles.commanded, !!p.volatiles.commanded);
       if (!tracker.midTurn) {
         // locks: charge turn, recharge, Outrage-style rampage (updated at the residual, so not mid-turn)
         const mv = v => (v ? v.move : '');
@@ -311,6 +314,20 @@ test('tracker counts Ally Switch repeats, freeze turns, hits taken and swapped i
   assert.deepStrictEqual(errs.slice(0, 20), []);
 });
 
+// Commander: a Tatsugiri is inside its Dondozo until the Dondozo is gone, fainted or switched out (the turn the
+// Tatsugiri came in: once it is inside, neither can leave).
+const COMMANDER_TEAM = SDTeams.import([
+  set('Dondozo', 'Leftovers', 'Unaware', ['Order Up', 'Wave Crash', 'Protect', 'Earthquake']),
+  set('Tatsugiri', 'Sitrus Berry', 'Commander', ['Muddy Water', 'Draco Meteor', 'Protect', 'Icy Wind']),
+  set('Farigiraf', 'Mental Herb', 'Armor Tail', ['Ally Switch', 'Trick Room', 'Protect', 'Psychic']),
+  set('Pelipper', 'Focus Sash', 'Drizzle', ['Ice Beam', 'Protect', 'Roost', 'Hurricane']),
+].join('\n\n'));
+
+test('tracker ends Commander when the Dondozo faints or switches out', async () => {
+  const errs = await check(60, randomPlayer, randomPlayer, 7600, () => [COMMANDER_TEAM, COMMANDER_TEAM]);
+  assert.deepStrictEqual(errs.slice(0, 20), []);
+});
+
 test('closed sheets: a hidden rock or Light Clay adds its 3 turns where a guess holds it, and shows after five', async () => {
   const {parseInputLog} = require('../lib/replay');
   const {buildState} = require('../state');
@@ -348,4 +365,11 @@ test('closed sheets: a hidden rock or Light Clay adds its 3 turns where a guess 
     }
   }
   assert.ok(seen.maybe > 20 && seen.long > 20 && seen.short > 20, JSON.stringify(seen));
+});
+
+test('a player who leaves the room keeps their name', () => {
+  const {Tracker} = require('../tracker');
+  const t = new Tracker({perspective: null});
+  for (const l of ['|player|p1|Ann|1|', '|player|p2|Bob|2|', '|player|p1|', '|player|p2||']) t.feed(l);
+  assert.deepStrictEqual([t.sides.p1.name, t.sides.p2.name], ['Ann', 'Bob']);
 });

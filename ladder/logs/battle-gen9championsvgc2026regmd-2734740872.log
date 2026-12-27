@@ -1,0 +1,211 @@
+|t:|1798306484
+|gametype|doubles
+|player|p1|Stockvishy|266|1673
+|player|p2|Opponent|102|1598
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798306493
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798306495
+|switch|p2b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Excadrill|Rock Slide|p1b: Dragonite|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Farigiraf|186/226
+|-damage|p1b: Dragonite|135/168
+|move|p1b: Dragonite|Heat Wave|p2a: Excadrill|[spread] p2a,p2b
+|-supereffective|p2a: Excadrill|1
+|-resisted|p2b: Tyranitar|1
+|-damage|p2a: Excadrill|17/100
+|-damage|p2b: Tyranitar|91/100
+|-status|p2a: Excadrill|brn
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Farigiraf|172/226|[from] Sandstorm
+|-damage|p1b: Dragonite|125/168|[from] Sandstorm
+|-damage|p2a: Excadrill|11/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798306500
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Tyranitar|Rock Slide|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Kingambit|187/207
+|-damage|p1b: Dragonite|35/168
+|move|p1b: Dragonite|Dragon Pulse|p2b: Tyranitar
+|-crit|p2b: Tyranitar
+|-damage|p2b: Tyranitar|46/100
+|move|p2a: Excadrill|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|99/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|25/168|[from] Sandstorm
+|-damage|p2a: Excadrill|5/100 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798306503
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Kingambit|Iron Head|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|move|p1b: Dragonite|Heat Wave|p2b: Tyranitar|[spread] p2a
+|-activate|p2b: Tyranitar|move: Protect
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Dragonite|15/168|[from] Sandstorm
+|upkeep
+|
+|t:|1798306505
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Tyranitar|70/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|turn|4
+|
+|t:|1798306510
+|switch|p1b: Farigiraf|Farigiraf, L50, M|172/226
+|detailschange|p2b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Sinistcha|Rage Powder|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|move: Rage Powder
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|26/100
+|-damage|p1a: Kingambit|65/207|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|move|p2b: Tyranitar|Rock Slide|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|40/207
+|-damage|p1b: Farigiraf|115/226
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Farigiraf|101/226|[from] Sandstorm
+|-damage|p2a: Sinistcha|21/100|[from] Sandstorm
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|157/226|[from] item: Sitrus Berry
+|upkeep
+|turn|5
+|
+|t:|1798306518
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Kingambit|Low Kick|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|move|p1b: Farigiraf|Psychic|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798306522
+|move|p1a: Kingambit|Sucker Punch|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|-damage|p1a: Kingambit|6/207|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|faint|p2a: Sinistcha
+|move|p2b: Tyranitar|Rock Slide|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Farigiraf|105/226
+|faint|p1a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798306527
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|7
+|
+|t:|1798306530
+|move|p1b: Farigiraf|Helping Hand|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Basculegion|Liquidation|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|92/210
+|-damage|p2a: Staraptor|79/100|[from] Recoil
+|
+|upkeep
+|turn|8
+|
+|t:|1798306535
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798306537
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Basculegion|Liquidation|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798306539
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|16/100
+|move|p1a: Basculegion|Liquidation|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Stockvishy

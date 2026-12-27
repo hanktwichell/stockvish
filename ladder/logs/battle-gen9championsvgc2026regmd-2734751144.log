@@ -1,0 +1,176 @@
+|t:|1798308212
+|gametype|doubles
+|player|p1|Opponent|102|1745
+|player|p2|Stockvishy|266|1650
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798308221
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798308228
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2a: Raichu|Zap Cannon|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|34/100
+|-status|p1b: Tatsugiri|par
+|move|p2b: Rillaboom|Wood Hammer|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|-damage|p2b: Rillaboom|187/207|[from] Recoil
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p2b: Rillaboom|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798308229
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|2
+|
+|t:|1798308236
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|move|p1b: Torkoal|Earth Power|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|168/207
+|move|p1a: Farigiraf|Psychic Noise|p2b: Rillaboom
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|99/207
+|-start|p2b: Rillaboom|move: Heal Block
+|move|p2b: Rillaboom|High Horsepower|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|48/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Torkoal|54/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798308241
+|move|p1a: Farigiraf|Helping Hand|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Torkoal|Earth Power|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-crit|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p2b: Rillaboom|move: Heal Block
+|upkeep
+|
+|t:|1798308241
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|turn|4
+|
+|t:|1798308245
+|move|p1b: Sylveon|Hyper Voice|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|180/198
+|-damage|p2b: Rillaboom|29/207
+|move|p1a: Farigiraf|Psychic Noise|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Heat Wave|p1b: Sylveon|[spread] p1a
+|-miss|p2a: Heatran|p1b: Sylveon
+|-damage|p1a: Farigiraf|36/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|60/100|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Farigiraf|66/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|192/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798308247
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|5
+|
+|t:|1798308251
+|move|p1b: Sylveon|Yawn|p2a: Heatran
+|-start|p2a: Heatran|move: Yawn|[of] p1b: Sylveon
+|move|p1a: Farigiraf|Thunderbolt|p2a: Heatran
+|-damage|p2a: Heatran|153/198
+|move|p2a: Heatran|Heat Wave|p1a: Farigiraf|[spread] p1a
+|-miss|p2a: Heatran|p1b: Sylveon
+|-damage|p1a: Farigiraf|8/100
+|move|p2b: Raichu|Zap Cannon|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Heatran|165/198|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798308253
+|switch|p2a: Primarina|Primarina, L50, M|187/187
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798308256
+|move|p2b: Raichu|Zap Cannon|p1b: Sylveon
+|-damage|p1b: Sylveon|48/100
+|-status|p1b: Sylveon|par
+|move|p2a: Primarina|Moonblast|p1b: Sylveon
+|-damage|p1b: Sylveon|13/100 par
+|move|p1b: Sylveon|Hyper Voice|p2a: Primarina|[spread] p2a,p2b
+|-damage|p2a: Primarina|115/187
+|-damage|p2b: Raichu|52/137
+|
+|-heal|p2a: Primarina|126/187|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798308258
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Sylveon|Quick Attack|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p2a: Primarina|Hyper Voice|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|win|Stockvishy

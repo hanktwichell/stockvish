@@ -63,10 +63,11 @@ export function mergeAnswers(answers: any[], weights?: number[]): any {
 
 /**
  * The worker's `best` for this position, every ranked choice labelled through positionLog().
+ * `spreads`: what the match says about the opponent's stat points.
  * `plays`: choices to rank even if the search would leave them out (choicesLike()); older engine builds ignore it.
  */
-export async function rustRanking(engine: RustEngine, pos: EnginePosition, ms: number, top = 200, guesses?: EngineQuestion[], plays?: string[]): Promise<RustRanking> {
-  const t0 = Date.now(), ask = (q: EngineQuestion, ms: number) => engine.ask({ op: 'best', log: q.log, request: q.request, ms, sheets: q.sheets, teams: q.teams, top, ...(plays?.length ? { plays } : {}) });
+export async function rustRanking(engine: RustEngine, pos: EnginePosition, ms: number, top = 200, guesses?: EngineQuestion[], plays?: string[], spreads?: EnginePosition['spreads']): Promise<RustRanking> {
+  const t0 = Date.now(), ask = (q: EngineQuestion, ms: number) => engine.ask({ op: 'best', log: q.log, request: q.request, ms, sheets: q.sheets, teams: q.teams, top, ...(plays?.length ? { plays } : {}), ...(spreads ? { spreads } : {}) });
   let out: any;
   if (guesses?.length) {
     const answers = [];
@@ -82,8 +83,8 @@ export async function rustRanking(engine: RustEngine, pos: EnginePosition, ms: n
   return { best, value: Math.round((out.value ?? 0) * 1000) / 10, sims: out.sims, ms: Date.now() - t0 };
 }
 
-/** rustRanking() for a board; the plays `like` says yes to are ranked in any case. */
-export function rustBoardRanking(engine: RustEngine, board: Board, factory: SetFactory, ms: number, top = 200, like?: (labels: string[]) => boolean) {
+/** rustRanking() for a board; the plays `like` says yes to are ranked in any case. `points`: the board's sets hold what the match says about stat points. */
+export function rustBoardRanking(engine: RustEngine, board: Board, factory: SetFactory, ms: number, top = 200, like?: (labels: string[]) => boolean, points = false) {
   const pos = positionLog(board, factory);
-  return rustRanking(engine, pos, ms, top, closedGuesses(board, factory), like && choicesLike(pos, like));
+  return rustRanking(engine, pos, ms, top, closedGuesses(board, factory), like && choicesLike(pos, like), points ? pos.spreads : undefined);
 }

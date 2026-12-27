@@ -1,0 +1,159 @@
+|t:|1798311978
+|gametype|doubles
+|player|p1|Opponent|102|1690
+|player|p2|Stockvishy|266|1803
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798312005
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|1
+|
+|t:|1798312029
+|detailschange|p1b: Heatran|Heatran-Mega, L50, M
+|-mega|p1b: Heatran|Heatran|Heatranite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Incineroar|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|93/100
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1b: Heatran|flinch
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798312050
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Whimsicott|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|132/204
+|move|p1b: Heatran|Earth Power|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|101/204
+|-unboost|p2b: Rillaboom|spd|1
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p1b: Heatran|99/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|113/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798312070
+|move|p2b: Rillaboom|Fake Out|p1a: Whimsicott
+|-damage|p1a: Whimsicott|77/100
+|cant|p1a: Whimsicott|flinch
+|move|p1b: Heatran|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|139/173
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Floette|Dazzling Gleam|p1a: Whimsicott|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Heatran|79/100
+|faint|p1a: Whimsicott
+|
+|-heal|p1b: Heatran|85/100|[from] Grassy Terrain
+|-heal|p2a: Floette|149/173|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798312072
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798312076
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Heatran|Flash Cannon|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p1b: Heatran|91/100|[from] Grassy Terrain
+|-heal|p2a: Floette|159/173|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798312079
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Heatran|[spread] p1a
+|-activate|p1b: Heatran|move: Protect
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-heal|p2a: Floette|169/173|[from] Grassy Terrain
+|-heal|p1b: Heatran|97/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798312079
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798312081
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2a: Floette|Moonblast|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|-heal|p2a: Floette|173/173|[from] Grassy Terrain
+|-heal|p1b: Heatran|100/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798312083
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|
+|win|Stockvishy

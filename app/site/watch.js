@@ -41,6 +41,8 @@ const Watch = (() => {
   let fixing = null, redoing = false;
   /** The game the viewer is asked about, who won it; and whether the video has run out. */
   let asking = null, ranOut = false;
+  /** A guided review that's open (watch-coach.js): nothing is read or judged meanwhile, and no verdict is shown. */
+  let coaching = null;
   /** Which team boxes were filled from the video's own sheets, and so may be replaced by it. */
   const auto = [null, null];
 
@@ -86,7 +88,7 @@ const Watch = (() => {
   /** Forget the match, not the video. */
   function startOver() {
     state = null; met = [[], []]; teams = null; named = []; said = []; entries = []; current = null; game = 0; pending = null; misses = 0; reads = 0; still = 0; lastT = null; skipped = 0; judging++; since = []; base = null; match = 0; asking = null; ranOut = false;
-    closeFix();
+    closeFix(); closeCoach();
     $('#watch-who').classList.add('hidden');
     note(''); heard('');
     draw();
@@ -255,7 +257,7 @@ const Watch = (() => {
   const alike = (a, b) => !!a && !!b && a.view === b.view && a.slots.every((s, i) => !s === !b.slots[i] && (!s || (s.status === b.slots[i].status && Math.abs((s.bar ?? 0) - (b.slots[i].bar ?? 0)) < 0.02)));
 
   async function tick() {
-    if (!src?.video || busy || redoing || src.video.readyState < 2 || !src.video.videoWidth || document.hidden && src.kind !== 'share') return;
+    if (!src?.video || busy || redoing || coaching || src.video.readyState < 2 || !src.video.videoWidth || document.hidden && src.kind !== 'share') return;
     const now = performance.now(), t = src.time(), playing = src.playing();
     let idle = false; // paused, and all read
     if (t !== null) {
@@ -371,7 +373,7 @@ const Watch = (() => {
     if (a.change === 'game' && !back) game = Math.max(0, ...entries.map(e => e.game)) + 1;
     commit(a, key, t);
   }
-  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed, story: a.story, heard: a.heard, end: a.end, sig: JSON.stringify(a.boards) });
+  const pick = a => ({ state: a.state, met: a.met, teams: a.teams, boards: a.boards, pastes: a.pastes, shown: a.shown, guessed: a.guessed, story: a.story, sights: a.sights, heard: a.heard, end: a.end, sig: JSON.stringify(a.boards) });
 
   function commit(a, key, t) {
     const turn = a.state.turn;
@@ -527,7 +529,7 @@ const Watch = (() => {
   const nameKey = n => n.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
   /** Open the form for a turn. `plays`: at what they did in it. */
   async function openFix(e, plays) {
-    if (!e?.shown || e.closing || redoing) return;
+    if (!e?.shown || e.closing || redoing || coaching) return;
     const mine = run, box = $('#watch-fix');
     src?.pause?.();
     fixing = e;
@@ -709,6 +711,7 @@ const Watch = (() => {
 
   /** Judge a position from both sides, a quick look first and then deeper while it stands. */
   async function judge(e) {
+    if (coaching) return;
     const mine = ++judging, on = () => mine === judging && current === e;
     // After a correction several turns are new: a quick look at each comes before a deep one at this.
     await think(e, 1, on);
@@ -723,12 +726,47 @@ const Watch = (() => {
       if (on() && x.relearned === learned && (x.depth < 2 || x.wanted)) x.failed = true;
     }
   }
+  const pointsOn = () => localStorage.getItem('vgc.watchPoints') !== '0';
+  /**
+   * Neither sheet shows stat points, but the hits and turn orders of the match so far give them away (match-points.ts).
+   * The boards for the engine, with everyone's likely points as far as they were known when the turn began.
+   */
+  async function withPoints(e) {
+    // Until it's worked out again, what was there stays on the page.
+    const none = () => { e.points = null; return e.boards; };
+    if (!pointsOn() || e.guessed.some(Boolean)) return none();
+    const games = new Map();
+    for (const x of entries) {
+      if (x.match !== e.match || !x.sights?.length || x.game > e.game || (x.game === e.game && x.turn > e.turn)) continue;
+      // The same players can sit the other way round in another game.
+      if (!games.has(x.game)) games.set(x.game, { sights: [], flipped: !!x.state.swapped !== !!e.state.swapped });
+      games.get(x.game).sights.push(...x.sights);
+    }
+    if (!games.size) return none();
+    const [left, right] = e.boards, sets = s => s.mons.map(m => m.set), r = await api('/api/match-points', { format: S.format, mine: sets(left.mine), opp: sets(left.opp), games: [...games.values()], both: true }).catch(() => null);
+    if (!r) return none();
+    e.points = { teams: [r.mine, r.mons], facts: r.facts, games: games.size };
+    const play = (s, mons) => ({ ...s, mons: s.mons.map((m, i) => (mons[i].evs ? { ...m, set: { ...m.set, evs: mons[i].evs, spreads: mons[i].spreads } } : m)) });
+    return [left, right].map((b, k) => ({ ...b, mine: play(b.mine, e.points.teams[k]), opp: play(b.opp, e.points.teams[1 - k]) }));
+  }
+  /** Judge the game on screen again, with or without the learned points. */
+  function usePoints(on) {
+    localStorage.setItem('vgc.watchPoints', on ? '1' : '0');
+    judging++;
+    for (const e of entries) if (e.boards && e.game === current?.game) Object.assign(e, { score: null, plays: null, depth: 0, ranked: null, marks: null, markedFor: null, failed: false });
+    if (current) show(current);
+  }
+  /** The left side's chance by the engine's two answers. A side with a single play gets it without a value: then the other's view counts. */
+  function chance([left, right]) {
+    const seen = [left.value, right.value == null ? null : 1 - right.value].filter(v => v != null);
+    return seen.length ? 100 * seen.reduce((a, b) => a + b, 0) / seen.length : null;
+  }
   async function think(e, depth, on) {
     if (!e.boards) { if (e.end) Object.assign(e, scored(e.end)); draw(); return; }
     let owed = false; // a question about a play that got no answer: to be asked again
     try {
       if (!S.rustAvailable) { if (e.depth < depth) await judgeBuiltIn(e, on); return; }
-      const pos = await Promise.all(e.boards.map(board => api('/api/engine-position', { board })));
+      const pos = await Promise.all((await withPoints(e)).map(board => api('/api/engine-position', { board })));
       e.legal = pos.map(p => p.labels);
       if (!e.depth) Object.assign(e, { ranked: null, human: null, also: null }); // from the start, maybe with other sets
       while ((e.depth < depth || e.wanted) && on()) {
@@ -740,12 +778,12 @@ const Watch = (() => {
         e.also = wanted; e.alsoOf = told;
         e.wanted = false;
         owed = wanted.some(w => w.length);
-        const r = await Promise.all(pos.map((p, i) => askRust({ op: 'best', id: Date.now() + i, log: p.log, request: p.request, sheets: p.sheets, teams: p.teams, ms, top: 300, ...(wanted[i].length ? { plays: wanted[i] } : {}) }, SLOTS[i])));
+        const r = await Promise.all(pos.map((p, i) => askRust({ op: 'best', id: Date.now() + i, log: p.log, request: p.request, sheets: p.sheets, teams: p.teams, spreads: p.spreads, ms, top: 300, ...(wanted[i].length ? { plays: wanted[i] } : {}) }, SLOTS[i])));
         if (!on()) return;
         const bad = r.find(x => x.error);
         if (bad) throw new Error(bad.error);
         if (!again) {
-          e.score = 50 * (r[0].value + 1 - r[1].value);
+          e.score = chance(r) ?? entries.findLast(x => x.game === e.game && x.turn < e.turn && x.score != null)?.score ?? 50;
           e.plays = r.map((x, i) => pos[i].labels[canonicalChoice(x.choice)] || pos[i].labels[canonicalChoice(x.choice, false)] || null);
           e.depth++;
         }
@@ -816,8 +854,9 @@ const Watch = (() => {
     draw();
   }
   async function judgeBuiltIn(e, on) {
+    const [board] = await withPoints(e);
     if (!on()) return;
-    const { id } = await api('/api/jobs/move', { board: e.boards[0], quality: 'fast' });
+    const { id } = await api('/api/jobs/move', { board, quality: 'fast' });
     for (;;) {
       await new Promise(r => setTimeout(r, 400));
       if (!on()) { await api(`/api/jobs/${id}/cancel`, {}); return; }
@@ -849,7 +888,8 @@ const Watch = (() => {
     const turn = e && (over ? (e.end?.won == null ? 'Game over' : `${sideName(e.end.won)} won`) : `Turn ${e.turn}`);
     status(!e ? (src?.kind === 'youtube' && !src.video ? 'Not started' : 'Waiting for a battle') : has || over ? turn : `${turn}, thinking`);
     $('#watch-board').disabled = !e?.boards; $('#watch-correct').disabled = !e?.shown || !!e.closing;
-    sides(e); result(); graph(); recap();
+    $('#watch-guided').classList.toggle('hidden', !S.rustAvailable || !entries.some(x => x.game === e?.game && after(x)?.story));
+    sides(e); result(); graph(); recap(); points(e);
     if (e) note(`An estimate by ${S.rustAvailable ? DRAGONITE : 'the built-in search'}. It knows what the video shows${e.guessed.some(Boolean) ? `, and guesses the ${e.guessed.every(Boolean) ? 'sets of both teams' : `${SIDES[e.guessed.indexOf(true)]} side’s sets`}` : ''}. Stat changes, used-up items and the like come from what the game writes, so what the video doesn’t show is missing.${e.state.fromStart ? '' : ' Turns count from when you joined.'}`);
   }
 
@@ -862,12 +902,93 @@ const Watch = (() => {
         return `<span class="watch-mon${m.slot !== null ? ' out' : ''}${m.fainted ? ' down' : ''}${m.seen ? '' : ' unseen'}" title="${esc(`${m.species}: ${m.seen ? what : 'not seen yet'}`)}">${showdownSprite(m.species)}<i><i style="width:${m.fainted ? 0 : m.hp}%"></i></i></span>`;
       }).join('');
       const notes = team.map(m => [m.species, [...Object.entries(m.boosts).map(([s, n]) => `${n > 0 ? '+' : '−'}${Math.abs(n)} ${BOOST_LABEL[s] || (s === 'accuracy' ? 'accuracy' : 'evasion')}`), ...m.notes]]).filter(([, n]) => n.length);
+      if (coaching) return `<div class="watch-side ${SIDES[side]}"><div class="watch-team">${mons}</div>${notes.length || up(e, side) ? `<ul class="watch-notes small">${up(e, side)}${notes.map(([n, x]) => `<li><b>${esc(n)}</b> ${esc(x.join(', '))}</li>`).join('')}</ul>` : ''}</div>`;
       const play = e.plays?.[side], last = entries[entries.indexOf(e) - 1], mark = last?.game === e.game ? last.marks?.[side] : null;
       return `<div class="watch-side ${SIDES[side]}"><div class="watch-team">${mons}</div>
         ${notes.length ? `<ul class="watch-notes small">${notes.map(([n, x]) => `<li><b>${esc(n)}</b> ${esc(x.join(', '))}</li>`).join('')}</ul>` : ''}
         ${mark && mark.grade !== 'unmarked' ? `<p class="watch-last"><span class="muted small">Last turn</span><br>${gradeBadge(mark.grade)} ${mark.labels.map(esc).join(' <span class="muted">and</span> ')}</p>` : ''}
         ${e.end ? '' : `<p><span class="muted small">Best play for the ${SIDES[side]}</span><br>${play ? play.map(l => `<b>${esc(l)}</b>`).join('<br>') : `<span class="muted">Thinking…</span>`}</p>`}</div>`;
     }).join('');
+  }
+
+  /** What's up on one side, and (with the left) on the whole field: while the video may not stand at the turn. */
+  function up(e, side) {
+    const NAMES = { tailwind: 'Tailwind', reflect: 'Reflect', lightScreen: 'Light Screen', auroraVeil: 'Aurora Veil', trickRoom: 'Trick Room', gravity: 'Gravity' };
+    return e.state.timers.filter(t => (t.side ?? 0) === side).map(t => `<li><b>${esc(NAMES[t.key] || WEATHERS.find(([id]) => id === t.what)?.[1] || TERRAINS.find(([id]) => id === t.what)?.[1] || t.what)}</b>, ${t.left} turn${t.left === 1 ? '' : 's'} left</li>`).join('');
+  }
+
+  // ---- the guided review ----
+
+  function closeCoach() {
+    coaching?.stop(); coaching = null;
+    $('#watch-stage').classList.remove('coaching');
+  }
+  /**
+   * Do two lists of both sides' Pokémon belong to one match? false: the same way round; true: the players have changed
+   * places; null: no. Teams stay the same over a match, but without sheets only those that came out are known.
+   */
+  function turned(a, b) {
+    const fit = (x, y) => { const all = new Set([...x, ...y].map(baseId)), both = x.length + y.length - all.size; return all.size > 6 || both < 2 ? 0 : both; };
+    const [same, cross] = [[0, 1], [1, 0]].map(o => { const s = o.map((k, i) => fit(a[i], b[k])); return s.every(Boolean) ? s[0] + s[1] : 0; });
+    return !same && !cross ? null : cross > same;
+  }
+  /** The games of the match that `e` is from, as far as they were watched and show who did what. */
+  function gamesOf(e) {
+    const numbers = [...new Set(entries.map(x => x.game))], teams = g => entries.filter(x => x.game === g).at(-1).teams, now = numbers.indexOf(e.game);
+    const flips = g => (g === e.game ? false : entries.find(x => x.game === g).match !== e.match ? null : turned(teams(e.game), teams(g)));
+    // Those right before and after it, up to where another match begins.
+    const own = [e.game];
+    for (let i = now - 1; i >= 0 && flips(numbers[i]) !== null; i--) own.unshift(numbers[i]);
+    for (let i = now + 1; i < numbers.length && flips(numbers[i]) !== null; i++) own.push(numbers[i]);
+    return own.map((g, i) => {
+      const turns = entries.filter(x => x.game === g), won = turns.at(-1).end?.won ?? null, lead = turns[0];
+      const names = side => lead.teams[side].map(baseId).sort().join(), out = side => lead.shown[side].filter(m => m.slot !== null).map(m => baseId(m.species)).sort().join();
+      // The same recording gives the same key again, and the games of a match different ones.
+      return { no: i + 1, turns, won, now: g === e.game, flipped: !!flips(g), key: [names(0), names(1), out(0), out(1), turns.length, won ?? ''].join('|') };
+    }).filter(g => g.now || g.turns.some(x => after(x)?.story));
+  }
+  async function openCoach() {
+    if (!current || redoing || coaching) return;
+    const mine = run, from = current, t0 = performance.now(), live = !src?.seek, time = live ? null : src.time(), jumps = skipped, games = gamesOf(from), all = games.flatMap(g => g.turns);
+    closeFix(); asking = null;
+    src?.pause?.();
+    judging++;
+    const own = coaching = { stop() {} };
+    while (busy) { await new Promise(r => setTimeout(r, 30)); if (mine !== run || coaching !== own) return; }
+    const token = ++judging;
+    $('#watch-stage').classList.add('coaching');
+    draw();
+    coaching = WatchCoach.open($('#watch-coach'), {
+      games, format: S.format, live, seek: !live, after,
+      move: id => all.flatMap(e => e.legal || []).flatMap(l => Object.values(l).flat()).map(l => /: (?:Mega Evolve \+ )?(.+?)(?: → .+| \(spread\))?$/.exec(l)?.[1]).find(n => n && toID(n) === id) || id,
+      boards: withPoints,
+      async mark(on, say, list) {
+        const open = () => list.filter(e => e.boards && after(e)?.story && !e.failed && (!e.depth || !e.ranked || e.wanted || !e.marks)), go = () => on() && mine === run && token === judging;
+        const count = open().length;
+        for (let k = 0, x; go() && k < 3 * count && (x = open()[0]); k++) {
+          say(Math.max(0, count - open().length), count);
+          if (!x.ranked) x.depth = 0;
+          await think(x, Math.max(1, x.depth), go);
+          if (go() && !x.marks) await markTurn(x);
+          if (go() && k >= 2 * count) x.failed = true;
+        }
+      },
+      at(e) { if (!live) { src.seek(e.t); src.pause?.(); } current = e; draw(); },
+      position,
+      async close(full) {
+        const wait = !live && time !== null && Math.abs((src.time() ?? time) - time) > 0.5;
+        if (wait) { src.seek(time); src.pause?.(); }
+        // A player's own clock comes a little late, which would look like another jump.
+        for (let k = 0; wait && k < 30 && Math.abs((src?.time() ?? time) - time) > 0.5; k++) { await new Promise(r => setTimeout(r, 100)); if (mine !== run) return; }
+        coaching = null;
+        $('#watch-stage').classList.remove('coaching');
+        lastT = null; writing = {}; pending = null; reads = 0; still = 0; lastSeen = null;
+        skipped = live && performance.now() - t0 > 5000 ? 999 : jumps;
+        drawn = told = shownEnd = shownPoints = '';
+        if (entries.includes(from)) show(from); else draw();
+        if (full) $('#watch-recap').scrollIntoView({ behavior: 'smooth', block: 'start' }); else $('#watch-guided').focus({ preventScroll: true });
+      },
+    });
   }
 
   const sideName = side => (side ? 'Right' : 'Left');
@@ -965,14 +1086,30 @@ const Watch = (() => {
     for (const b of $$('[data-fill]', box)) b.onclick = () => { const e = list[Number(b.dataset.fill)]; if (e !== current) go(e); openFix(e, true); };
   }
 
+  /** What the match so far says about both teams' stat points. */
+  let shownPoints = '';
+  function points(e) {
+    const box = $('#watch-points'), p = e?.points, can = !!e?.boards && !e.guessed.some(Boolean), on = pointsOn(), what = JSON.stringify([can, on, p]);
+    if (what === shownPoints || (can && on && e.score == null)) return;
+    shownPoints = what;
+    box.classList.toggle('hidden', !can || (on && !p?.facts));
+    $('summary', box).textContent = `Stat points${!p ? '' : p.facts === 1 ? ' from one hit or turn order' : ` from ${p.facts} hits and turn orders`}`;
+    $('div', box).innerHTML = p ? `<p class="small">Team sheets don’t show stat points, but damage and who moves first give them away.${p.games > 1 ? ` This counts ${p.games} games of the match.` : ''}</p>
+      ${p.teams.map((team, side) => `<h4><span class="watch-dot ${SIDES[side]}">${sideName(side)}</span></h4><div class="table-wrap">${Points.rows(team)}</div>`).join('')}
+      ${p.teams.flat().some(m => m.learned.length) ? '<p class="muted small">Stats are at level 50. In test matches with known points, these ranges held the real number about 6 times in 7 (HP 3 in 4).</p>' : ''}` : '';
+    $('input', box).checked = on;
+  }
+
+  /** A turn as the Battle Assistant's board, with one side as "you". */
+  function position(e, me) {
+    const b = e.boards[me], side = s => ({ tailwind: s.tailwind || 0, reflect: s.reflect || 0, lightScreen: s.lightScreen || 0, auroraVeil: s.auroraVeil || 0, mons: s.mons.map((m, i) => pageMon(newMon(m.species, i), m)) });
+    return { format: b.formatId, sheets: 'open', my: e.pastes[me], opp: e.pastes[1 - me], board: { turn: b.turn, leadTurn: b.leadTurn, field: { ...b.field }, mine: side(b.mine), opp: side(b.opp) } };
+  }
   /** This turn on the Battle Assistant's board, the left side as "you". */
   function toBoard() {
-    const e = current;
-    if (!e?.boards) return;
-    const [mine] = e.boards;
-    const side = s => ({ tailwind: s.tailwind || 0, reflect: s.reflect || 0, lightScreen: s.lightScreen || 0, auroraVeil: s.auroraVeil || 0, mons: s.mons.map((m, i) => newMon(m.species, i, { hp: m.hp, status: m.status, boosts: { ...m.boosts }, fainted: m.fainted, slot: m.slot, brought: m.brought, mega: m.mega, notFirstTurn: m.notFirstTurn })) });
+    if (!current?.boards) return;
     if (src?.kind === 'file') src.video.pause();
-    showPosition({ format: mine.formatId, sheets: 'open', my: e.pastes[0], opp: e.pastes[1], board: { turn: mine.turn, leadTurn: mine.leadTurn, field: { ...mine.field }, mine: side(mine.mine), opp: side(mine.opp) } }, `Turn ${e.turn} of the match you’re watching, with the left side as you.`);
+    showPosition(position(current, 0), `Turn ${current.turn} of the match you’re watching, with the left side as you.`);
   }
 
   function init() {
@@ -983,7 +1120,9 @@ const Watch = (() => {
     $('#watch-start').addEventListener('click', startYoutube);
     $('#watch-board').addEventListener('click', toBoard);
     $('#watch-correct').addEventListener('click', () => openFix(current));
+    $('#watch-guided').addEventListener('click', openCoach);
     $('#watch-over').addEventListener('click', () => { asking = current?.game ?? null; result(); $('#watch-result [data-won]')?.focus({ preventScroll: true }); });
+    $('#watch-points input').addEventListener('change', e => usePoints(e.target.checked));
     $('#watch-reset').addEventListener('click', () => { sheetDone = ''; startOver(); });
     $('#format').addEventListener('change', () => { if (src) { startOver(); if (!fmt().champions) say('Watching works for Pokémon Champions. Choose one of its regulations at the top.', true); else say(''); } });
     const typed = debounce(changed, 600);
@@ -992,5 +1131,5 @@ const Watch = (() => {
       Picture.addBox(which, { areas: at(side), paste: () => at(side).value, noteAt: () => $(`#watch-${which}-read`), titles: `${which === 'left' ? 'Left' : 'Right'} side’s team from a picture`, use: paste => { fill(side, paste, ''); auto[side] = null; changed(); } });
     });
   }
-  return { init };
+  return { init, chance, turned };
 })();

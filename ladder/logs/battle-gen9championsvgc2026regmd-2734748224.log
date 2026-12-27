@@ -1,0 +1,136 @@
+|t:|1798307720
+|gametype|doubles
+|player|p1|Stockvishy|266|1824
+|player|p2|Opponent|102|1842
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798307729
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798307752
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|111/207
+|-damage|p2a: Regidrago|90/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798307768
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1a: Salamence|Hyper Voice|p2b: Indeedee|[spread] p2a,p2b
+|-damage|p2a: Regidrago|49/100
+|-damage|p2b: Indeedee|62/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Kingambit|64/207
+|faint|p1a: Salamence
+|-damage|p2a: Regidrago|40/100|[from] item: Life Orb
+|move|p1b: Kingambit|Brick Break|p2b: Indeedee
+|-damage|p2b: Indeedee|28/100
+|-damage|p1b: Kingambit|30/207|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|-damage|p1b: Kingambit|10/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798307771
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|turn|3
+|
+|t:|1798307783
+|switch|p2b: Metagross|Metagross, L50|100/100
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798307790
+|detailschange|p2b: Metagross|Metagross-Mega, L50
+|-mega|p2b: Metagross|Metagross|Metagrossite
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Metagross|Psychic Fangs|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p2a: Regidrago|Draco Meteor|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|upkeep
+|
+|t:|1798307790
+|switch|p1a: Kingambit|Kingambit, L50, F|10/207
+|turn|5
+|
+|t:|1798307793
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Metagross|Stomping Tantrum|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-crit|p1b: Arcanine
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|move|p2a: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|-damage|p2a: Regidrago|30/100|[from] item: Life Orb
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798307795
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p2b: Metagross|Iron Head|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

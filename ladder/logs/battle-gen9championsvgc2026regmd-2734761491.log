@@ -1,0 +1,84 @@
+|t:|1798309933
+|gametype|doubles
+|player|p1|Opponent|102|1797
+|player|p2|Stockvishy|266|1732
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798309942
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798309946
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1b: Tatsugiri|Protect|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Protect
+|move|p2a: Metagross|Iron Head|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|move|p2b: Regidrago|Dragon Energy|p1b: Tatsugiri
+|-activate|p1b: Tatsugiri|move: Protect
+|
+|upkeep
+|
+|t:|1798309946
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|2
+|
+|t:|1798309951
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2a: Metagross|Iron Head|p1b: Tatsugiri
+|-resisted|p1b: Tatsugiri|1
+|-damage|p1b: Tatsugiri|68/100
+|move|p2b: Regidrago|Dragon Energy|p1a: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1b: Tatsugiri|1
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1a: Farigiraf
+|faint|p1b: Tatsugiri
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798309951
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|3
+|
+|t:|1798309953
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|move|p2b: Regidrago|Dragon Energy|p1a: Torkoal
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|-damage|p2b: Regidrago|223/277|[from] item: Life Orb
+|
+|win|Stockvishy

@@ -1,0 +1,224 @@
+|t:|1798261265
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1778
+|player|p2|Opponent|169|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798261272
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798261274
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|89/100
+|move|p2a: Froslass|Blizzard|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Raichu|52/137
+|-damage|p1b: Arcanine|157/202
+|move|p1b: Arcanine|Flare Blitz|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|95/100|[from] Grassy Terrain
+|-heal|p1a: Raichu|60/137|[from] Grassy Terrain
+|-heal|p1b: Arcanine|169/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798261275
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|turn|2
+|
+|t:|1798261277
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Primarina|Round|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|179/204
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|100/100|[from] Grassy Terrain
+|-heal|p1a: Raichu|68/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|191/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798261280
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|84/100
+|cant|p2b: Sneasler|flinch
+|move|p1a: Raichu|Zap Cannon|p2a: Primarina
+|-supereffective|p2a: Primarina|1
+|-enditem|p2a: Primarina|Focus Sash
+|-damage|p2a: Primarina|1/100
+|-status|p2a: Primarina|par
+|move|p2a: Primarina|Moonblast|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|89/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|203/204|[from] Grassy Terrain
+|-heal|p2a: Primarina|6/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798261282
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|turn|4
+|
+|t:|1798261284
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|80/100
+|move|p2b: Sneasler|Acrobatics|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|29/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|75/187|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|95/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|85/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|86/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|204/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798261286
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|169/202
+|move|p2b: Sneasler|Acrobatics|p1b: Arcanine
+|-resisted|p1b: Arcanine|1
+|-damage|p1b: Arcanine|129/202
+|move|p2a: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2a: Rillaboom|72/100|[from] Recoil
+|
+|-weather|none
+|-heal|p2b: Sneasler|100/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|78/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|141/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798261287
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798261289
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|81/100
+|move|p2a: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|175/204
+|cant|p2b: Sneasler|flinch
+|move|p1b: Arcanine|Flare Blitz|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p2a: Rillaboom|84/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|153/202|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|187/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798261291
+|switch|p2b: Primarina|Primarina, L50, F|6/100 par
+|turn|7
+|
+|t:|1798261293
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p2a: Rillaboom|89/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|199/204|[from] Grassy Terrain
+|-heal|p2b: Primarina|12/100 par|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798261295
+|move|p1a: Rillaboom|Grassy Glide|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|125/204
+|-damage|p2a: Rillaboom|78/100|[from] Recoil
+|
+|-heal|p2a: Rillaboom|84/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|137/204|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798261298
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|72/204
+|-damage|p2a: Rillaboom|73/100|[from] Recoil
+|move|p1a: Rillaboom|Wood Hammer|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|31/100
+|-damage|p1a: Rillaboom|43/204|[from] Recoil
+|
+|-heal|p2a: Rillaboom|37/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|55/204|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798261299
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Rillaboom|28/100|[from] Recoil
+|
+|win|Opponent

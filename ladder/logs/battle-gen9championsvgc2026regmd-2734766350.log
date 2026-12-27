@@ -1,0 +1,146 @@
+|t:|1798310744
+|gametype|doubles
+|player|p1|Stockvishy|266|1648
+|player|p2|Opponent|102|1528
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798310752
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|160/160
+|switch|p1b: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798310754
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1b: Farigiraf|Helping Hand|p1a: Delphox
+|-singleturn|p1a: Delphox|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Delphox|Heat Wave|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798310757
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|2
+|
+|t:|1798310760
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Delphox|Psyshock|p2a: Charizard
+|-damage|p2a: Charizard|33/100
+|move|p2b: Garchomp|Rock Slide|p1b: Farigiraf|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|72/160
+|move|p2a: Charizard|Heat Wave|p1a: Delphox|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-resisted|p1a: Delphox|1
+|-damage|p1a: Delphox|18/160
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798310762
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Delphox|Psyshock|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p2b: Garchomp|Rock Slide|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|-damage|p1b: Farigiraf|190/226
+|faint|p1a: Delphox
+|cant|p1b: Farigiraf|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798310764
+|switch|p1a: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798310768
+|move|p2a: Charizard|Protect||[still]
+|-fail|p2a: Charizard
+|move|p1a: Sneasler|Poison Jab|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p2b: Garchomp|Earthquake|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1a: Sneasler|1
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/155
+|-damage|p1b: Farigiraf|123/226
+|move|p1b: Farigiraf|Psychic|p2b: Garchomp
+|-damage|p2b: Garchomp|74/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798310771
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100
+|turn|5
+|
+|t:|1798310773
+|move|p1b: Farigiraf|Helping Hand|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Helping Hand|[of] p1b: Farigiraf
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|-damage|p1a: Sneasler|0 fnt|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|faint|p1a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798310775
+|switch|p1a: Torkoal|Torkoal, L50, F|177/177
+|turn|6
+|
+|t:|1798310780
+|move|p2a: Floette|Light of Ruin|p1a: Torkoal
+|-resisted|p1a: Torkoal|1
+|-damage|p1a: Torkoal|84/177
+|-damage|p2a: Floette|68/100|[from] Recoil
+|move|p1b: Farigiraf|Psychic|p2a: Floette
+|-damage|p2a: Floette|35/100
+|move|p1a: Torkoal|Eruption|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|win|Stockvishy

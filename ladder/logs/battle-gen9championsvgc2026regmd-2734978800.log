@@ -1,0 +1,168 @@
+|t:|1798351694
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2019
+|player|p2|Opponent|2|2008
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798351706
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|198/198
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798351709
+|switch|p1b: Basculegion|Basculegion, L50, M|227/227
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2b: Sneasler|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2a: Salamence|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|164/198
+|-damage|p1b: Basculegion|137/227
+|move|p1a: Heatran|Heat Wave|p2a: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-damage|p2a: Salamence|77/100
+|-damage|p2b: Sneasler|42/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798351712
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Salamence|Draco Meteor|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|-unboost|p2a: Salamence|spa|2
+|faint|p1b: Basculegion
+|move|p1a: Heatran|Flash Cannon|p2a: Salamence
+|-damage|p2a: Salamence|23/100
+|
+|upkeep
+|
+|t:|1798351714
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798351716
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Staraptor|Close Combat|p2b: Basculegion
+|-immune|p2b: Basculegion
+|
+|upkeep
+|turn|4
+|
+|t:|1798351718
+|switch|p1a: Kingambit|Kingambit, L50, F|193/193
+|-activate|p1a: Kingambit|ability: Supreme Overlord
+|-start|p1a: Kingambit|fallen1|[silent]
+|move|p2a: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-supereffective|p1b: Staraptor|1
+|-crit|p1b: Staraptor
+|-damage|p1a: Kingambit|177/193
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-damage|p1a: Kingambit|77/193
+|-unboost|p1a: Kingambit|def|1
+|
+|upkeep
+|
+|t:|1798351719
+|switch|p1b: Heatran|Heatran, L50, F|164/198
+|turn|5
+|
+|t:|1798351721
+|switch|p2a: Sylveon|Sylveon, L50, M|100/100
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Basculegion|Liquidation|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Heatran|Heat Wave|p2a: Sylveon|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Sylveon|70/100
+|-damage|p2b: Basculegion|76/100
+|
+|upkeep
+|turn|6
+|
+|t:|1798351724
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Sylveon|Hyper Voice|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Kingambit|1/193
+|-damage|p1b: Heatran|145/198
+|move|p1b: Heatran|Flash Cannon|p2a: Sylveon
+|-supereffective|p2a: Sylveon|1
+|-damage|p2a: Sylveon|4/100
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798351726
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sylveon|Quick Attack|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Basculegion|Liquidation|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|turn|8
+|
+|t:|1798351728
+|switch|p2a: Salamence|Salamence-Mega, L50, M|23/100
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-end|p1a: Kingambit|fallen1|[silent]
+|
+|win|Opponent

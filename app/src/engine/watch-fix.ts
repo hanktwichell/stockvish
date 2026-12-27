@@ -49,6 +49,7 @@ export function correct(state: WatchState, fix: Fix, teams: [string[], string[]]
     if (f.mega !== undefined) {
       if (f.mega) for (const x of s.mons) x.mega = x === m; else m.mega = false;
       Object.assign(m, { blind: false, plain: !f.mega });
+      for (const x of s.mons) delete x.presumed;
       if (f.mega) m.known.mega = true; else delete m.known.mega;
     }
     if (f.gone !== undefined) m.gone = f.gone;

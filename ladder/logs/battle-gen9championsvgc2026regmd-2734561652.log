@@ -1,0 +1,120 @@
+|t:|1798264855
+|gametype|doubles
+|player|p1|Opponent|101|1858
+|player|p2|StockvishMetagross|265|1817
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798264862
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798264866
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2a: Raichu|Zap Cannon|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|36/100
+|-status|p1b: Tatsugiri|par
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-crit|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Tatsugiri|Muddy Water|p2a: Raichu|[spread] p2a,p2b
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Kingambit|79/207
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798264867
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|turn|2
+|
+|t:|1798264872
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2a: Arcanine|Head Smash|p1b: Tatsugiri
+|-crit|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798264872
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|3
+|
+|t:|1798264875
+|move|p2b: Rillaboom|Fake Out|p1b: Torkoal
+|-damage|p1b: Torkoal|88/100
+|move|p2a: Arcanine|Head Smash|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|move|p1a: Sylveon|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|159/202
+|-damage|p2b: Rillaboom|138/204
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|171/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|150/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798264876
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2a: Arcanine|Flare Blitz|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|183/202|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|162/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798264879
+|move|p2b: Rillaboom|Grassy Glide|p1a: Sylveon
+|-damage|p1a: Sylveon|61/100
+|move|p2a: Arcanine|Flare Blitz|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|win|StockvishMetagross

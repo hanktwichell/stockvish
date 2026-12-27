@@ -70,18 +70,30 @@ export interface Mark { grade: Grade; cost: number; labels: string[]; best: stri
 /** How sure the verdict has to be when only part of a play was seen. */
 const SURE = 0.8;
 
+/** What was seen of a play, of what each Pokémon did. */
+const seenOf = (did: Did[]) => did.filter(d => d.kind === 'move' || d.kind === 'switch');
+/** The plays that show like that; none if nothing was seen. */
+export function couldBe(plays: Play[], did: Did[]): Play[] {
+  const seen = seenOf(did);
+  return seen.length ? plays.filter(p => seen.every(d => p.labels.some(l => labelMatches(l, {
+    species: d.species, kind: d.kind, move: d.move, switchTo: d.to, targetSpecies: d.target?.species, mega: !!d.mega,
+  } as Parameters<typeof labelMatches>[1])))) : [];
+}
+const weight = (p: Play) => (p.human || 0) + 0.05;
+/** The one people would most likely have made, of those it can have been that get this grade. */
+export function likeliestPlay(plays: Play[], did: Did[], limits: Limits, grade: Grade, opening = false): Play | null {
+  const these = couldBe(plays, did).filter(p => gradePlay(plays, p, limits, opening) === grade);
+  return these.length ? these.reduce((a, p) => (weight(p) > weight(a) ? p : a)) : null;
+}
+
 /**
  * Grades what was seen of a play. A target nobody could make out, or a Pokémon that fainted before it moved, leaves
  * several plays it can have been: each counts by how likely people are to play it, and one verdict has to stand out.
  */
 export function markPlay(plays: Play[], did: Did[], limits: Limits, opening = false): Mark | null {
-  const seen = did.filter(d => d.kind === 'move' || d.kind === 'switch');
-  if (!plays.length || !seen.length) return null;
-  const could = plays.filter(p => seen.every(d => p.labels.some(l => labelMatches(l, {
-    species: d.species, kind: d.kind, move: d.move, switchTo: d.to, targetSpecies: d.target?.species, mega: !!d.mega,
-  } as Parameters<typeof labelMatches>[1]))));
+  const seen = seenOf(did), could = couldBe(plays, did);
   if (!could.length) return null;
-  const weight = (p: Play) => (p.human || 0) + 0.05, all = could.reduce((a, p) => a + weight(p), 0), by = new Map<Grade, number>();
+  const all = could.reduce((a, p) => a + weight(p), 0), by = new Map<Grade, number>();
   const graded = could.map(p => ({ p, grade: gradePlay(plays, p, limits, opening) }));
   for (const { p, grade } of graded) by.set(grade, (by.get(grade) || 0) + weight(p) / all);
   const [grade, share] = [...by].reduce((a, b) => (b[1] > a[1] ? b : a));

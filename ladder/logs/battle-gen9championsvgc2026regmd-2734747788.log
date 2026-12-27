@@ -1,0 +1,169 @@
+|t:|1798307643
+|gametype|doubles
+|player|p1|Opponent|102|1737
+|player|p2|Stockvishy|266|1825
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798307652
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798307657
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Kangaskhan|Fake Out|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p2a: Volcarona|Struggle Bug|p1a: Kangaskhan|[spread] p1a,p1b
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1a: Kangaskhan|83/100
+|-damage|p1b: Farigiraf|62/100
+|-unboost|p1a: Kangaskhan|spa|1
+|-unboost|p1b: Farigiraf|spa|1
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798307663
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1a: Kangaskhan|Double-Edge|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Dragonite|Dragon Pulse|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|37/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798307668
+|move|p2a: Basculegion|Aqua Jet|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|81/100
+|move|p1b: Torkoal|Eruption|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Basculegion|121/210
+|-damage|p2b: Dragonite|136/168
+|move|p1a: Kangaskhan|Double-Edge|p2b: Dragonite
+|-damage|p2b: Dragonite|31/168
+|-damage|p2b: Dragonite|7/168
+|-hitcount|p2b: Dragonite|2
+|-damage|p1a: Kangaskhan|16/100|[from] Recoil
+|move|p2b: Dragonite|Dragon Pulse|p1b: Torkoal
+|-damage|p1b: Torkoal|10/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798307671
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|226/226
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|-unboost|p1a: Kangaskhan|spe|1
+|faint|p2b: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798307674
+|switch|p2b: Volcarona|Volcarona, L50, M|192/192
+|turn|5
+|
+|t:|1798307678
+|move|p1b: Sylveon|Hyper Voice|p2b: Volcarona|[spread] p2a,p2b
+|-resisted|p2b: Volcarona|1
+|-damage|p2a: Farigiraf|142/226
+|-damage|p2b: Volcarona|158/192
+|move|p1a: Kangaskhan|Double-Edge|p2b: Volcarona
+|-damage|p2b: Volcarona|0 fnt
+|-damage|p1a: Kangaskhan|1/100|[from] item: Rocky Helmet|[of] p2b: Volcarona
+|faint|p2b: Volcarona
+|-damage|p1a: Kangaskhan|0 fnt|[from] Recoil
+|faint|p1a: Kangaskhan
+|move|p2a: Farigiraf|Psychic|p1b: Sylveon
+|-damage|p1b: Sylveon|76/100
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798307679
+|switch|p2b: Basculegion|Basculegion, L50, M|121/210
+|switch|p1a: Farigiraf|Farigiraf, L50, F|62/100
+|turn|6
+|
+|t:|1798307683
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|move|p2a: Farigiraf|Thunderbolt|p1a: Farigiraf
+|-damage|p1a: Farigiraf|39/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|63/100|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798307686
+|move|p1b: Sylveon|Hyper Voice|p2b: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|49/226
+|-damage|p2b: Basculegion|24/210
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|105/226|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldend|move: Trick Room
+|
+|upkeep
+|turn|8
+|
+|t:|1798307689
+|move|p1a: Farigiraf|Thunderbolt|p2a: Farigiraf
+|-damage|p2a: Farigiraf|58/226
+|-status|p2a: Farigiraf|par
+|move|p1b: Sylveon|Hyper Voice|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent

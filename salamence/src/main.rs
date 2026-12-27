@@ -102,7 +102,7 @@ impl Table {
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12;
         let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
-        let f = preview::preview(self.s.net, &mut self.s.st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref());
+        let f = preview::preview(self.s.net, &mut self.s.st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref());
         let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
         let ix = &v[0].1.source_index[1 - me]; let six = list(&self.state, 1 - me).iter().map(name).collect();
         if self.theirs.len() > 40 { self.theirs.remove(0); }

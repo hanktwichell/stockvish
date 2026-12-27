@@ -1,0 +1,114 @@
+|t:|1798266594
+|gametype|doubles
+|player|p1|Opponent|170|2067
+|player|p2|Stockvishy|266|1895
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Registeel, L50|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798266603
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798266607
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Metagross|Bullet Punch|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|41/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Regidrago|Dragon Energy|p2a: Arcanine|[spread] p2b
+|-activate|p2a: Arcanine|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|157/207
+|
+|upkeep
+|turn|2
+|
+|t:|1798266611
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2b: Kingambit|137/207|[from] item: Life Orb
+|move|p1b: Metagross|Psychic Fangs|p2a: Arcanine
+|-damage|p2a: Arcanine|69/202
+|move|p2a: Arcanine|Flare Blitz|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|8/100
+|-status|p1b: Metagross|brn
+|
+|-damage|p1b: Metagross|2/100 brn|[from] brn
+|upkeep
+|
+|t:|1798266612
+|switch|p1a: Registeel|Registeel, L50|100/100
+|turn|3
+|
+|t:|1798266614
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Arcanine|Flare Blitz|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|26/100
+|move|p1a: Registeel|Iron Defense|p1a: Registeel
+|-boost|p1a: Registeel|def|2
+|
+|-heal|p1a: Registeel|32/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798266617
+|move|p2a: Arcanine|Flare Blitz|p1a: Registeel
+|-supereffective|p1a: Registeel|1
+|-damage|p1a: Registeel|0 fnt
+|faint|p1a: Registeel
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|-damage|p2b: Kingambit|117/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798266617
+|switch|p1a: Metagross|Metagross-Mega, L50|2/100 brn
+|turn|5
+|
+|t:|1798266619
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Metagross|Bullet Punch|p1: Indeedee|[notarget]
+|-fail|p1a: Metagross
+|
+|-damage|p1a: Metagross|0 fnt|[from] brn
+|faint|p1a: Metagross
+|
+|win|Stockvishy

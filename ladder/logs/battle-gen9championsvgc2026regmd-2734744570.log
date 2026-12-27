@@ -1,0 +1,154 @@
+|t:|1798307104
+|gametype|doubles
+|player|p1|Stockvishy|266|1722
+|player|p2|Opponent|102|1627
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798307112
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Garchomp|Garchomp, L50, M|185/185
+|switch|p1b: Golisopod|Golisopod, L50, F|182/182
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798307115
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|125/182
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|52/100
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Golisopod|Iron Head|p2a: Staraptor
+|-damage|p2a: Staraptor|70/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798307117
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Garchomp|Stomping Tantrum|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p1b: Golisopod|Iron Head|p2a: Staraptor
+|-damage|p2a: Staraptor|42/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798307120
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|59/182
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Garchomp|Dragon Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|28/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798307124
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Golisopod
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1798307126
+|switch|p1b: Garchomp|Garchomp, L50, M|185/185
+|turn|5
+|
+|t:|1798307128
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2b: Gholdengo|Make It Rain|p1b: Garchomp|[spread] 
+|-activate|p1b: Garchomp|move: Protect
+|-miss|p2b: Gholdengo|p1a: Farigiraf
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798307131
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Gholdengo
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|36/100
+|move|p2b: Gholdengo|Make It Rain|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Garchomp|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Farigiraf
+|faint|p1b: Garchomp
+|-damage|p2b: Gholdengo|26/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798307135
+|switch|p1a: Pelipper|Pelipper, L50, F|166/166
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|7
+|
+|t:|1798307137
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1a: Pelipper|Hurricane|p2a: Tyranitar|[miss]
+|-miss|p1a: Pelipper|p2a: Tyranitar
+|move|p2b: Gholdengo|Shadow Ball|p1a: Pelipper
+|-enditem|p1a: Pelipper|Focus Sash
+|-damage|p1a: Pelipper|1/166
+|-damage|p2b: Gholdengo|17/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Pelipper|0 fnt|[from] Sandstorm
+|faint|p1a: Pelipper
+|
+|win|Opponent

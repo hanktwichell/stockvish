@@ -1,0 +1,169 @@
+|t:|1798325125
+|gametype|doubles
+|player|p1|Stockvishy|170|1866
+|player|p2|Opponent|265|1783
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798325136
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798325164
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1a: Ninetales|Blizzard|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Whimsicott|13/100
+|-damage|p2b: Gholdengo|83/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798325182
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p2a: Whimsicott|Light Screen|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Light Screen
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2b: Gholdengo|[spread] p2a
+|-activate|p2b: Gholdengo|move: Protect
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798325183
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|turn|3
+|
+|t:|1798325208
+|move|p2a: Raichu|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|201/207
+|cant|p1b: Kingambit|flinch
+|move|p2b: Gholdengo|Make It Rain|p1a: Ninetales|[spread] p1a,p1b
+|-supereffective|p1a: Ninetales|2
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Kingambit|90/207
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798325210
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|turn|4
+|
+|t:|1798325216
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|86/100
+|cant|p2a: Raichu|flinch
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798325216
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798325220
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|72/100
+|-status|p2a: Regidrago|par
+|move|p2a: Regidrago|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2a: Regidrago|63/100 par|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|
+|t:|1798325220
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|turn|6
+|
+|t:|1798325223
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|34/100
+|-status|p2b: Gholdengo|par
+|move|p1b: Glimmora|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-sideend|p2: Opponent|move: Light Screen
+|upkeep
+|turn|7
+|
+|t:|1798325225
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Raichu|Focus Blast|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Glimmora|Power Gem|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798325228
+|move|p1a: Raichu|Focus Blast|p2a: Regidrago
+|-damage|p2a: Regidrago|6/100 par
+|move|p1b: Glimmora|Power Gem|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|Stockvishy

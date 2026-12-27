@@ -1,0 +1,173 @@
+|t:|1798323871
+|gametype|doubles
+|player|p1|Stockvishy|170|1792
+|player|p2|Opponent|265|1838
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798323880
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|1
+|
+|t:|1798323908
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Raichu|Fake Out|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|61/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2b: Gholdengo|52/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798323910
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|turn|2
+|
+|t:|1798323928
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-damage|p2a: Raichu|38/100
+|move|p2a: Raichu|Zap Cannon|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|
+|-heal|p2a: Raichu|44/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798323949
+|move|p2b: Rillaboom|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|100/137
+|cant|p1a: Raichu|flinch
+|move|p2a: Raichu|Zap Cannon|p1b: Glimmora
+|-damage|p1b: Glimmora|25/160
+|-status|p1b: Glimmora|par
+|move|p1b: Glimmora|Sludge Bomb|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|33/100
+|
+|-heal|p1a: Raichu|108/137|[from] Grassy Terrain
+|-heal|p2a: Raichu|50/100g|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|39/100|[from] Grassy Terrain
+|-heal|p1b: Glimmora|35/160 par|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798323953
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Glimmora
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|move|p2b: Rillaboom|Wood Hammer|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|
+|-heal|p1a: Raichu|116/137|[from] Grassy Terrain
+|-heal|p2a: Raichu|56/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|44/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798323953
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798323960
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Raichu
+|-damage|p1a: Raichu|7/137
+|move|p1a: Raichu|Focus Blast|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-heal|p1a: Raichu|15/137|[from] Grassy Terrain
+|-heal|p2a: Raichu|62/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798323962
+|switch|p2b: Gholdengo|Gholdengo, L50|52/100
+|turn|6
+|
+|t:|1798323966
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-heal|p1a: Raichu|23/137|[from] Grassy Terrain
+|-heal|p2a: Raichu|68/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798323967
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|7
+|
+|t:|1798323969
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Raichu|Zap Cannon|p2b: Heatran
+|-damage|p2b: Heatran|41/100
+|-status|p2b: Heatran|par
+|move|p2b: Heatran|Heat Wave|p1a: Raichu|[spread] p1a,p1b
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Kingambit|57/207
+|faint|p1a: Raichu
+|
+|upkeep
+|turn|8
+|
+|t:|1798323971
+|move|p1b: Kingambit|Sucker Punch|p2a: Raichu
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Heatran|Heat Wave|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|Opponent

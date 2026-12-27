@@ -1,0 +1,144 @@
+|t:|1798309399
+|gametype|doubles
+|player|p1|Opponent|102|1720
+|player|p2|Stockvishy|266|1670
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798309416
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Delphox|Delphox, L50, M|160/160
+|switch|p2b: Torkoal|Torkoal, L50, M|177/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|1
+|
+|t:|1798309442
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Torkoal|atk|1
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Delphox|[spread] p2b
+|-activate|p2a: Delphox|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|120/207
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798309465
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Delphox|Heat Wave|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Raichu|25/100
+|-damage|p1b: Incineroar|75/100
+|move|p1b: Incineroar|Darkest Lariat|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798309467
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|turn|3
+|
+|t:|1798309477
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|131/155
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|cant|p2a: Sneasler|flinch
+|move|p1b: Incineroar|Flare Blitz|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Incineroar|54/100|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798309477
+|switch|p2a: Torkoal|Torkoal, L50, M|177/177
+|turn|4
+|
+|t:|1798309482
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Kingambit|100/207|[from] item: Life Orb
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|38/100|[from] Recoil
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|62/100|[from] item: Sitrus Berry
+|move|p2a: Torkoal|Eruption|p1b: Incineroar
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|9/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798309484
+|switch|p1a: Regidrago|Regidrago, L50|90/100
+|turn|5
+|
+|t:|1798309487
+|move|p2a: Torkoal|Protect|p2a: Torkoal
+|-singleturn|p2a: Torkoal|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Torkoal
+|-activate|p2a: Torkoal|move: Protect
+|move|p1b: Incineroar|Parting Shot|p1a: Regidrago
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1a: Regidrago|spa|1
+|
+|t:|1798309488
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100|[from] Parting Shot
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798309490
+|move|p1a: Regidrago|Earth Power|p2a: Torkoal
+|-supereffective|p2a: Torkoal|1
+|-damage|p2a: Torkoal|73/177
+|-damage|p1a: Regidrago|80/100|[from] item: Life Orb
+|move|p1b: Gholdengo|Shadow Ball|p2a: Torkoal
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|win|Opponent

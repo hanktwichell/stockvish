@@ -1,0 +1,161 @@
+|t:|1798295478
+|gametype|doubles
+|player|p1|Stockvishy|266|1787
+|player|p2|Opponent|1|1699
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Delphox, L50, M|
+|teampreview|4
+|
+|t:|1798295486
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|226/226
+|switch|p1b: Torkoal|Torkoal, L50, M|177/177
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|1
+|
+|t:|1798295489
+|move|p2b: Sneasler|Close Combat|p1b: Torkoal
+|-damage|p1b: Torkoal|83/177
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p2a: Basculegion|Liquidation|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|3/177
+|move|p1b: Torkoal|Eruption|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|99/100
+|-damage|p2b: Sneasler|98/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798295492
+|switch|p2b: Delphox|Delphox, L50, M|100/100
+|move|p1b: Torkoal|Weather Ball|p2b: Delphox
+|-resisted|p2b: Delphox|1
+|-damage|p2b: Delphox|54/100
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|59/100
+|move|p2a: Basculegion|Liquidation|p1a: Farigiraf
+|-damage|p1a: Farigiraf|172/226
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798295495
+|detailschange|p2b: Delphox|Delphox-Mega, L50, M
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p1a: Farigiraf|Helping Hand|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Torkoal|Weather Ball|p2b: Delphox
+|-resisted|p2b: Delphox|1
+|-damage|p2b: Delphox|4/100
+|move|p2b: Delphox|Heat Wave|p1b: Torkoal|[spread] p1a,p1b
+|-resisted|p1b: Torkoal|1
+|-damage|p1a: Farigiraf|60/226
+|-damage|p1b: Torkoal|0 fnt
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|116/226|[from] item: Sitrus Berry
+|faint|p1b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798295498
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Delphox|atk|1
+|turn|4
+|
+|t:|1798295500
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Delphox|Protect|p2b: Delphox
+|-singleturn|p2b: Delphox|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Delphox
+|-activate|p2b: Delphox|move: Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Froslass
+|-damage|p2a: Froslass|16/100
+|-damage|p1b: Staraptor|148/189|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798295503
+|switch|p2b: Basculegion|Basculegion, L50, M|59/100
+|move|p1a: Farigiraf|Psychic|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Staraptor|109/189|[from] Recoil
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798295503
+|switch|p2a: Delphox|Delphox-Mega, L50, M|4/100
+|switch|p2b: Sneasler|Sneasler, L50, F|98/100
+|turn|6
+|
+|t:|1798295505
+|move|p2a: Delphox|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p2b: Sneasler|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798295508
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|7
+|
+|t:|1798295511
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|26/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Delphox|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

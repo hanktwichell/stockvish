@@ -1,0 +1,161 @@
+|t:|1798296947
+|gametype|doubles
+|player|p1|Opponent|colress|1496
+|player|p2|Stockvishy|266|1592
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Milotic, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798296971
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Milotic|Psychic Seed
+|-boost|p1a: Milotic|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798296976
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Milotic|59/100
+|-damage|p1b: Indeedee|15/100
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|move|p1b: Indeedee|Light Screen|p1b: Indeedee
+|-sidestart|p1: Opponent|move: Light Screen
+|
+|upkeep
+|turn|2
+|
+|t:|1798296996
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|move|p2b: Regidrago|Dragon Energy|p1a: Milotic|[spread] p1a,p1b
+|-damage|p1a: Milotic|37/100
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|-damage|p2b: Regidrago|223/277|[from] item: Life Orb
+|move|p1a: Milotic|Recover|p1a: Milotic
+|-heal|p1a: Milotic|87/100
+|
+|upkeep
+|
+|t:|1798296999
+|switch|p1b: Metagross|Metagross, L50|100/100
+|turn|3
+|
+|t:|1798297004
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p2b: Regidrago|Earth Power|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798297019
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Metagross|Iron Head|p2a: Indeedee
+|-damage|p2a: Indeedee|93/177
+|-damage|p1b: Metagross|83/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|move|p2b: Regidrago|Earth Power|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|35/100
+|-damage|p2b: Regidrago|196/277|[from] item: Life Orb
+|move|p1a: Milotic|Hypnosis|p2a: Indeedee
+|-status|p2a: Indeedee|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|5
+|
+|t:|1798297031
+|switch|p2a: Whimsicott|Whimsicott, L50, F|137/137
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1b: Metagross|Psych Up|p1a: Milotic
+|-copyboost|p1b: Metagross|p1a: Milotic|[from] move: Psych Up
+|move|p1a: Milotic|Hypnosis|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|-sideend|p1: Opponent|move: Light Screen
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798297046
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Milotic|[spread] p1a
+|-activate|p1b: Metagross|move: Protect
+|-damage|p1a: Milotic|56/100
+|-damage|p2b: Regidrago|169/277|[from] item: Life Orb
+|move|p1a: Milotic|Hypnosis|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798297052
+|move|p2a: Whimsicott|Encore|p1b: Metagross
+|-start|p1b: Metagross|Encore
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Regidrago|Dragon Energy|p1b: Metagross|[spread] p1a
+|-activate|p1b: Metagross|move: Protect
+|-damage|p1a: Milotic|33/100
+|-damage|p2b: Regidrago|142/277|[from] item: Life Orb
+|move|p1a: Milotic|Hypnosis|p2a: Whimsicott
+|-status|p2a: Whimsicott|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|8
+|
+|t:|1798297061
+|switch|p2a: Metagross|Metagross, L50|155/155
+|move|p1b: Metagross|Protect||[still]
+|-fail|p1b: Metagross
+|move|p2b: Regidrago|Draco Meteor|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Milotic
+|-damage|p2b: Regidrago|115/277|[from] item: Life Orb
+|
+|upkeep
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

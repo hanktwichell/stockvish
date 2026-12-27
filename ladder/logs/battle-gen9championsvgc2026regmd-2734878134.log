@@ -1,0 +1,166 @@
+|t:|1798331581
+|gametype|doubles
+|player|p1|Opponent|1|1928
+|player|p2|Stockvishy|170|1944
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798331589
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798331596
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2a: Raichu|Zap Cannon|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|37/100
+|-status|p1b: Tatsugiri|par
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|10/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|34/100|[from] item: Sitrus Berry
+|move|p1b: Tatsugiri|Muddy Water|p2a: Raichu|[spread] p2a
+|-miss|p1b: Tatsugiri|p2b: Kingambit
+|-damage|p2a: Raichu|28/137
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798331602
+|move|p1a: Farigiraf|Helping Hand|p1b: Tatsugiri
+|-singleturn|p1b: Tatsugiri|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Tatsugiri|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Kingambit|54/207
+|faint|p2a: Raichu
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|0 fnt
+|faint|p1b: Tatsugiri
+|
+|upkeep
+|
+|t:|1798331604
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|turn|3
+|
+|t:|1798331608
+|move|p2b: Kingambit|Iron Head|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|3/100
+|move|p1b: Sylveon|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|119/160
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Farigiraf|Psychic Noise|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1798331610
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|4
+|
+|t:|1798331613
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798331616
+|move|p2a: Ceruledge|Shadow Sneak||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p2a: Ceruledge
+|move|p1b: Sylveon|Hyper Voice|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|108/150
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|62/150
+|-start|p2a: Ceruledge|move: Heal Block
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798331618
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-end|p2a: Ceruledge|move: Heal Block
+|upkeep
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|99/150|[from] item: Sitrus Berry
+|turn|7
+|
+|t:|1798331620
+|move|p1b: Sylveon|Hyper Voice|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|51/150
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|11/150
+|-start|p2a: Ceruledge|move: Heal Block
+|cant|p2a: Ceruledge|move: Heal Block|Bitter Blade
+|
+|upkeep
+|turn|8
+|
+|t:|1798331623
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1a: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-end|p2a: Ceruledge|move: Heal Block
+|upkeep
+|turn|9
+|
+|t:|1798331625
+|move|p1b: Sylveon|Hyper Voice|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent

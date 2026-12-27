@@ -1,0 +1,245 @@
+|t:|1798351584
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1871
+|player|p2|Opponent|101|1708
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798351592
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Rillaboom|Rillaboom, L50, M|207/207
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798351596
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Raichu|Fake Out|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|move|p2a: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Raichu
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798351597
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1798351602
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Rillaboom|High Horsepower|p2a: Garchomp
+|-damage|p2a: Garchomp|65/100
+|-damage|p1b: Rillaboom|182/207|[from] ability: Rough Skin|[of] p2a: Garchomp
+|
+|-heal|p2a: Garchomp|72/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|194/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798351606
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|move|p2b: Whimsicott|Encore||[still]
+|-fail|p2b: Whimsicott
+|move|p2a: Garchomp|Rock Slide|p1a: Arcanine|[spread] p1a,p1b
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|88/172
+|-damage|p1b: Milotic|159/202
+|move|p1a: Arcanine|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|
+|-heal|p2b: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p2a: Garchomp|78/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|98/172|[from] Grassy Terrain
+|-heal|p1b: Milotic|171/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|183/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798351611
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Garchomp|Rock Slide|p1b: Milotic|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-damage|p1b: Milotic|138/202
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p2a: Garchomp|84/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|108/172|[from] Grassy Terrain
+|-heal|p1b: Milotic|150/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|162/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798351616
+|move|p2a: Garchomp|Rock Slide|p1a: Arcanine|[spread] p1a,p1b
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|20/172
+|-damage|p1b: Milotic|136/202
+|cant|p1a: Arcanine|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|67/202
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p2a: Garchomp|90/100|[from] Grassy Terrain
+|-heal|p1a: Arcanine|30/172|[from] Grassy Terrain
+|-heal|p1b: Milotic|79/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|91/202|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798351620
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Garchomp|Rock Slide|p1b: Milotic|[spread] 
+|-activate|p1a: Arcanine|move: Protect
+|-activate|p1b: Milotic|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|
+|-heal|p1b: Milotic|103/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798351626
+|switch|p1a: Rillaboom|Rillaboom, L50, M|194/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Garchomp|Rock Slide|p1a: Rillaboom|[spread] 
+|-miss|p2a: Garchomp|p1a: Rillaboom
+|-miss|p2a: Garchomp|p1b: Milotic
+|move|p1b: Milotic|Hypnosis|p2a: Garchomp
+|-status|p2a: Garchomp|slp|[from] move: Hypnosis
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|49/202
+|
+|-heal|p2a: Garchomp|96/100 slp|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|206/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|61/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|73/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798351632
+|cant|p2a: Garchomp|slp
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|44/100
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit
+|-status|p2b: Kingambit|slp|[from] move: Hypnosis
+|cant|p2b: Kingambit|slp
+|
+|-heal|p2a: Garchomp|100/100 slp|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|207/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|85/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|97/202|[from] item: Leftovers
+|-heal|p2b: Kingambit|50/100g slp|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798351637
+|-curestatus|p2b: Kingambit|slp|[msg]
+|move|p2b: Kingambit|Sucker Punch|p1b: Milotic
+|-damage|p1b: Milotic|51/202
+|cant|p2a: Garchomp|slp
+|move|p1a: Rillaboom|Wood Hammer|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|10/100
+|-damage|p1a: Rillaboom|179/207|[from] Recoil
+|move|p1b: Milotic|Muddy Water|p2b: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Garchomp|84/100 slp
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p2a: Garchomp|accuracy|1
+|faint|p2b: Kingambit
+|
+|-heal|p2a: Garchomp|90/100 slp|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|191/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|63/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|75/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798351640
+|switch|p2b: Whimsicott|Whimsicott, L50, F|6/100
+|turn|10
+|
+|t:|1798351643
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|-curestatus|p2a: Garchomp|slp|[msg]
+|move|p2a: Garchomp|Rock Slide|p1b: Milotic|[spread] p1b
+|-miss|p2a: Garchomp|p1a: Rillaboom
+|-damage|p1b: Milotic|52/202
+|move|p1a: Rillaboom|Wood Hammer|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1a: Rillaboom|166/207|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|-damage|p1a: Rillaboom|107/207|[from] Recoil
+|move|p1b: Milotic|Muddy Water|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-heal|p2b: Whimsicott|12/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|119/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|64/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|76/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798351645
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|30/172
+|move|p2b: Whimsicott|Protect||[still]
+|-fail|p2b: Whimsicott
+|move|p1b: Milotic|Muddy Water|p2b: Whimsicott
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|win|StockvishMetagross

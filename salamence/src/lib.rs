@@ -1,6 +1,7 @@
 pub mod arena;
 pub mod enc;
 pub mod facts;
+pub mod habit;
 pub mod big;
 pub mod net;
 pub mod past;

@@ -1,25 +1,5 @@
 # Ladder field: Basculegion / Charizard / Farigiraf / Kingambit / Primarina / Sneasler
-# 30 of 5498 games since 2026-12-24T09:00; rebuilt from 58 games; 5 of 30 item and move slots filled from usage data, all spreads guessed
-
-Charizard @ Charizardite Y
-Ability: Blaze
-Level: 50
-EVs: 15 HP / 18 Def / 1 SpA / 32 Spe
-Modest Nature
-- Heat Wave
-- Protect
-- Solar Beam
-- Ancient Power
-
-Sneasler @ White Herb
-Ability: Unburden
-Level: 50
-EVs: 32 Atk / 2 SpD / 32 Spe
-Adamant Nature
-- Fake Out
-- Dire Claw
-- Close Combat
-- Protect
+# Sets as 58 of our games with the player who brought it most say (engine/tools/logs/field_sheets.js)
 
 Basculegion @ Choice Scarf
 Ability: Adaptability
@@ -27,19 +7,29 @@ Level: 50
 EVs: 32 Atk / 2 SpD / 32 Spe
 Jolly Nature
 - Last Respects
-- Wave Crash
 - Flip Turn
+- Wave Crash
 - Aqua Jet
 
-Farigiraf @ Sitrus Berry
-Ability: Armor Tail
+Primarina @ Leftovers
+Ability: Liquid Voice
 Level: 50
-EVs: 29 HP / 14 Def / 23 SpD
-Calm Nature
-- Psychic
-- Trick Room
+EVs: 32 HP / 32 SpA / 2 SpD
+Modest Nature
 - Protect
-- Helping Hand
+- Moonblast
+- Hyper Voice
+- Calm Mind
+
+Sneasler @ White Herb
+Ability: Unburden
+Level: 50
+EVs: 32 Atk / 2 SpD / 32 Spe
+Jolly Nature
+- Dire Claw
+- Fake Out
+- Close Combat
+- Protect
 
 Kingambit @ Life Orb
 Ability: Defiant
@@ -48,15 +38,25 @@ EVs: 32 HP / 32 Atk / 2 SpD
 Adamant Nature
 - Sucker Punch
 - Kowtow Cleave
-- Iron Head
 - Low Kick
+- Iron Head
 
-Primarina @ Leftovers
-Ability: Liquid Voice
+Charizard @ Charizardite Y
+Ability: Blaze
 Level: 50
-EVs: 28 HP / 1 Def / 14 SpA / 23 Spe
-Modest Nature
+EVs: 2 HP / 32 SpA / 32 Spe
+Timid Nature
+- Heat Wave
 - Protect
-- Moonblast
-- Hyper Voice
-- Calm Mind
+- Ancient Power
+- Solar Beam
+
+Farigiraf @ Mental Herb
+Ability: Armor Tail
+Level: 50
+EVs: 29 HP / 14 Def / 23 SpD
+Calm Nature
+- Protect
+- Trick Room
+- Psychic
+- Helping Hand

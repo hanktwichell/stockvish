@@ -30,7 +30,7 @@
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
 //! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
-//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`), `cl=NAME` (search what the player knew, not the truth: the record's `closed.NAME`, a closed-sheet state as the harness sends it, `closed.side` the player's side), `op=1` (with the opponent's earlier openings and later habits, the record's `oppOpenings` and `oppHabits` of side `oppOpeningsSide`), `who=1` (the human model told who the opponent was, `$VGC_WHO`: lines "BATTLE NAME"), `us=NAME` (and who we are). The first setting is the baseline; each
+//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `pm=REPLY,PLAY@NET` (Salamence's network in what it expects of people, `salnet::Mix`), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`), `cl=NAME` (search what the player knew, not the truth: the record's `closed.NAME`, a closed-sheet state as the harness sends it, `closed.side` the player's side), `op=1` (with the opponent's earlier openings and later habits, the record's `oppOpenings` and `oppHabits` of side `oppOpeningsSide`), `who=1` (the human model told who the opponent was, `$VGC_WHO`: lines "BATTLE NAME"), `us=NAME` (and who we are). The first setting is the baseline; each
 //! other is reported as its mean difference from it, position by position, with a 95% interval.
 use std::io::BufRead;
 use vgc::dex::dex;
@@ -72,6 +72,8 @@ struct Setting {
     w: Option<&'static vgc::search::eval::Learned>,
     /// the move race (`mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]`)
     mr: Option<vgc::search::MoveRace>,
+    /// Salamence's network in what the search expects of people (`pm=REPLY,PLAY@FILE`, `salnet::Mix`)
+    pm: Option<vgc::search::salnet::Mix>,
     /// a play style's pick from the search (`st=STYLE`; default the best, as greedy)
     st: Option<vgc::search::style::Style>,
     /// the opponent's earlier openings, where the record carries them (`op=1`)
@@ -88,7 +90,7 @@ struct Setting {
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, chose: None, us: None, cl: None, nd: 4 };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, pm: None, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, chose: None, us: None, cl: None, nd: 4 };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -104,6 +106,8 @@ fn parse(s: &str) -> Setting {
             x.hm = Some(vgc::search::human::load_model(v).expect("human model file"));
         } else if let Some(v) = p.strip_prefix("mr=") {
             x.mr = Some(vgc::search::parse_move_race(v).expect("mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]"));
+        } else if let Some(v) = p.strip_prefix("pm=") {
+            x.pm = Some(vgc::search::salnet::parse_mix(v).expect("pm=REPLY,PLAY[,PREVIEW]@FILE"));
         } else if p == "op=1" {
             x.op = true;
         } else if let Some(v) = p.strip_prefix("cl=") {
@@ -447,6 +451,7 @@ fn main() {
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(st.hm));
                                     vgc::search::eval::MODEL.with(|c| c.set(st.w));
                                     vgc::search::MOVE_RACE.with(|c| c.set(st.mr));
+                                    vgc::search::salnet::MIX.with(|c| c.set(st.pm));
                                     let mut p = SearchParams { time_ms: st.ms.unwrap_or(ms), threads: 1, seed, human: st.hp, tree_depth: st.t, ..Default::default() };
                                     if let Some(d) = st.deep {
                                         p.deep = d;
@@ -473,6 +478,7 @@ fn main() {
                                     vgc::search::AGAIN.with(|c| c.set(None));
                                     vgc::search::FIRST_PASS.with(|c| c.set(None));
                                     vgc::search::MOVE_RACE.with(|c| c.set(None));
+                                    vgc::search::salnet::MIX.with(|c| c.set(None));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(None));
                                     vgc::search::eval::MODEL.with(|c| c.set(None));
                                     let ours = match (&r, st.st) {

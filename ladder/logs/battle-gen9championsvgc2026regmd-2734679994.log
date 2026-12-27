@@ -1,0 +1,173 @@
+|t:|1798295447
+|gametype|doubles
+|player|p1|Stockvishy|266|1796
+|player|p2|Opponent|102|1917
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798295456
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Golisopod|Golisopod, L50, F|182/182
+|switch|p1b: Pelipper|Pelipper, L50, F|166/166
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798295459
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Pelipper|Wide Guard|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Wide Guard
+|move|p2b: Regidrago|Draco Meteor|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1b: Pelipper
+|move|p2a: Heatran|Heat Wave|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Wide Guard
+|move|p1a: Golisopod|Leech Life|p2b: Regidrago
+|-damage|p2b: Regidrago|23/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798295462
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|2
+|
+|t:|1798295465
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Basculegion|Wave Crash|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|58/100
+|-damage|p1b: Basculegion|167/195|[from] Recoil
+|move|p1a: Golisopod|Leech Life|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|70/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Basculegion|179/195|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|64/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798295468
+|switch|p1b: Archaludon|Archaludon, L50, F|196/196
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|46/196
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Rillaboom|Wood Hammer|p1b: Archaludon
+|-resisted|p1b: Archaludon|2
+|-damage|p1b: Archaludon|28/196
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|-damage|p2a: Rillaboom|61/100|[from] Recoil
+|move|p1a: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|41/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Rillaboom|67/100|[from] Grassy Terrain
+|-heal|p1b: Archaludon|40/196|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798295471
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p2b: Staraptor|Close Combat|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Archaludon
+|move|p1a: Golisopod|Leech Life|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|88/100
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Heatran|94/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798295472
+|switch|p1b: Basculegion|Basculegion, L50, M|179/195
+|turn|5
+|
+|t:|1798295475
+|switch|p2a: Regidrago|Regidrago, L50|23/100
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1a: Golisopod|Iron Head|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Basculegion|191/195|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798295476
+|switch|p2a: Rillaboom|Rillaboom, L50, F|67/100
+|turn|6
+|
+|t:|1798295479
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Rillaboom|Wood Hammer|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Rillaboom|36/100|[from] Recoil
+|move|p1a: Golisopod|Leech Life|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798295480
+|switch|p2a: Heatran|Heatran, L50, M|94/100
+|turn|7
+|
+|t:|1798295482
+|move|p1a: Golisopod|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|68/100
+|move|p2a: Heatran|Heat Wave|p1a: Golisopod
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|-damage|p2a: Heatran|58/100|[from] item: Life Orb
+|
+|win|Opponent
