@@ -180,3 +180,12 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
 - **Stage (b) did not pass**: 0.15 s a choice: 49.2% ±2.8 (1,072 games). The two together are 51.2% ±0.9, but the rule asked for (b) above 50% in itself: no 1.2, no games added. The rule was a poor one: a thousand games fail it one time in six even if the gain is real.
 - **A new question with its own games: does the gain hold with longer thinking?** `read=1:again=1` against without, `f2`, 1,600 lines, two runs of 6,000 s on four cores (seeds 8701-8704, 8801-8804), some 10,000 games, read once, when both are done; none of the games of (a) and (b) count. If the whole 95% interval is above 50% (one chance in forty by luck alone)
   and the local server run is clean: 1.2. Else the reading stays off, and this is not tried again without a change to it.
+
+## 1.1 at 485 ladder games (Dec 27, 22:00 UTC): are long games a weakness?
+
+Performance 2300 ±33, mean opponent 2233. Games over 40 turns were won 48% ±10 (92 games)
+where the ratings alone expect 55%; games up to 15 turns 74% ±18 where they expect 63%.
+Measured against Ditto's own estimate at the time, though, nothing is lost late: from turn 40
+on it won 0.2 points more often than it said (±6.3, 96 games), from turn 30 on 0.6 more (±4.7).
+Long games look worse mostly because clear wins end early. No work is planned on this; look again
+at 1,000 games. (An honest estimate does not show that better play was not there to be found.)
