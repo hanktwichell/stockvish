@@ -59,6 +59,7 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 
 ## Next steps
 0. **Switches, first run read 17:43 (counts; four go on, leads only).** Now running: the full-time run in two arms (`lab/queue/switches2.sh`, 10,000 pairs at one second, seed 7013, about 29 hours, out: `S/many/full.txt`, `slow.txt`; rule in the log, "The full-time run: the manager's design"). It replaces the 400-step second run named above. Check time after 200 pairs with `full.py --time`; read once with `full.py`; then 8,000 games on our own network. Nothing else computes beside it.
+0b. **Helper 2, since 18:35:** the exploiter with a copy against drawing (`lab/swarm/copy.sh`, reader `lab/exploiter.py`, rule in the log, "with the manager's changes"). Goes back to the training at once if the owner allows the sending.
 1. Read the speed of round 1's training: 34 GB of games against 15 GB of memory may slow it from round 2 on.
 2. After round 5 one look for drift (8,000 quick games against `c64`; can only stop). After round 10 the wide network once, for preview only, from `c128`.
 3. **Kill point, about Dec 29:** the network still playing after round 10 against `c64`, 16,000 games at one second (`../lab/big/match.sh`, seeds from 40000), lower end above 50; after half it may stop for failure only (upper end under +0.5). Before or after it: the switches' second run on that network.

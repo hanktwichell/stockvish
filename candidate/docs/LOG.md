@@ -1978,3 +1978,14 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
 - **Expected:** exploiter 57 to 60 without drawing; Protect and "likeliest under half" -2 each, the other two about -1. Odds: 80% that the run counts, 65% that something goes on, 25% that it ends as a lead.
 - **What it can't say:** anything about closed sheets, two seconds a move, or an exploiter that learns. A search repeats itself more at full time, so a copy is then easier to read.
 **Built, not yet compiled:** `COPY=` in `lab/src/bin/many.rs`, `lab/swarm/copy.sh`. The first build happens on helper 2, because nothing may compute beside the timed run here.
+
+## The exploiter against drawing, with the manager's changes
+
+18:28 UTC, before any game. The manager agreed to helper 2 for it (18:24) and asked for three changes. They replace the rule in the entry above.
+1. **A control that doesn't listen.** The exploiter searches four times as long as its victim, which may win 55% without any copy. So trust 0 is a fourth level (asks as long, ignores the answers), each level a quarter of the pairs. **The run counts** if, against no drawing, the best trust above 0 beats trust 0 by at least 3 points with the interval clear of zero, and scores 55 or more.
+2. **Drawing must lower what reading gains,** not the score in general. **It goes on** if the gain of reading (mean of the three trusts above 0, less trust 0) falls by a point or more, clear of zero, and the exploiter's highest score isn't higher than without drawing.
+3. **All four kinds as one switch,** on or off. Decided by made-up runs, as the manager asked: one by one, a drop of 2 points in what reading gains would be seen in 30% of runs (± 2.7 at best). As one switch a drop of 4 is seen in about three of four.
+- **Run:** 10,000 pairs, seed 7601, victim 100 steps, exploiter 400 steps and six questions a turn, helper 2. One look, at the end, by `lab/exploiter.py` (tried on three made-up runs: right verdict each time; about ± 3.1 on the change).
+- **Second step, if it goes on:** victim 400 steps with drawing on, exploiter 1,600 steps and six questions, every trust level a quarter, 4,000 pairs, new seed 7602 (`DRAW=1 OWN=1600`). **A lead for bar 2** if the *highest* of the four levels is at 53 or less with its upper end below 55.
+- **Odds now:** 75% that the run counts, 55% that drawing goes on, 20% that it ends as a lead.
+- **Unchanged:** it says nothing about closed sheets, two seconds a move, or an exploiter that learns. The training goes first if the owner allows the sending.
