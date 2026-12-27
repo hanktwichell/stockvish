@@ -1,13 +1,13 @@
 # Garchomp: state
 
-Updated: 2026-12-27 12:37 UTC
+Updated: 2026-12-27 13:39 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
 Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot exists yet:** two levers failed their tests (49.3 ± 2.4 and 51.06 ± 2.01), averaging judges at preview was dropped too (−0.40 ± 0.92), and so was the habit reader (+0.92 ± 0.63, needed 2).
 **The plan since Dec 27, 08:05** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. The way there is far more self-play on helper machines (cloud sessions, at most eight). Two failed levers no longer stop the work; failures are still written down as failures.
-**Now:** training in eight separate parts missed its marks twice (61%, 64% of the gain; asked 75%), so **no further helpers start**. The two helpers test whether eight times the games make a stronger player at all; here the switches' first run.
-**Next:** read that test by its rule, then the manager picks a road: send weights (needs one more test) or send the games packed small ([log](LOG.md), "Two roads for several machines").
+**Now:** training in separate parts missed its marks twice (61%, 64% of the gain; asked 75%) and is parked. Eight times the games do make a stronger player (51.5 ± 0.45, quick games). So games are brought together on one machine and **two helpers play ten rounds of 600,000 games**; no further helpers for now. Helper 1 tests whether thin games teach enough, helper 2 already makes games. Here the switches' first run.
+**Next:** read the thin test, start the rounds; **kill point about Dec 29**.
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -37,8 +37,12 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 - Also to report: games a second, disk, restarts, usage allowance an hour.
 - **Read at 12:07: not passed, "between".** Share kept 61% [46, 75]; 16,000 quick games 49.70 ± 0.64. Raw: `../results/phase1/swarm/`.
 - **The repair (fading momentum) missed too, read 12:37:** 64% [53, 75], quick games 50.7 ± 0.9 against one place.
-- **Running since 12:36 on both helpers: `swarm/worth.sh ROLE W MYBRANCH OTHERBRANCH`**, `together` against `alone` (one eighth of the games), 32,000 quick games, seeds 7401 and 7402 (`match.7401.txt`, `match.7402.txt` on their branches), end about 13:25. Rule: log, "Do eight times the games make a stronger player?".
-- Ready, not started: `swarm/thin.sh` (thin packed games), `swarm/third.sh` (the separate test). Both wait for the manager. The six helpers wait for the owner's own yes.
+- **Eight times the games (13:36): passes**, 51.5 [51.0, 52.0].
+- **Running since 13:37 on helper 1: `swarm/thin.sh W MYBRANCH`**, end about 14:40; read `share.thin.txt` on its branch: thin games keep at least 75% of `together`'s gain, lower end above 50%, else whole games are used.
+- **Running since 13:40 on helper 2: `rounds/make.sh W MYBRANCH 5001 5600`** with `LEAD`, `AFTER=send.sh`: games by the newest player, packed in `W/out`, nothing sent as long as `W/store.txt` doesn't exist.
+- **Then on helper 1: `rounds/make.sh W MYBRANCH 1001 1600` with `AFTER=round.sh`** (from the top of the repository: `KIND=thin AFTER="bash $PWD/candidate/lab/rounds/round.sh" ...`). Rule and seeds: log, "Ten small rounds on two machines".
+- **Sending waits for the owner's yes** (the manager asks): a draft release, never published (the desktop app reads the newest published one). First one small file up, down, compared, deleted. Then `W/store.txt` on both helpers: `draft:OWNER/REPO:ID thin`.
+- Parked: `swarm/third.sh` (the separate test of training apart), only if the owner refuses games on GitHub. `../lab/big/` is the older plan with eight machines, not used now.
 - **The first helper 1 had no matrix unit (AMX) in its processor and was replaced at 09:19.** Cloud machines differ; expect this again when six more start.
 
 **Done: preview check** (09:08): averaging on `c128` −0.40 ± 0.92, dropped; no ladder model +0.56 ± 1.09, not shown, back of the queue; `c128` against v1.4's network +1.07 ± 1.04, Salamence's gain. Raw: `../results/phase1/preview/l25.txt`.
@@ -54,9 +58,9 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 - Limits: `b64` is `c64`'s parent, and a gain must still be shown on the network we would play with. `a64` is a weaker control than `b64` was, hence the second one beside it (agreed with the manager, 08:02; log, "The controls of the switches' run, final rule"). No other change after the trial, apart from faults.
 
 ## Next steps
-1. Read `worth.sh` by its rule; the manager then picks the road (log, "Two roads").
-2. Only after a new yes of the owner: six more helpers (never more than eight running, at most 14 opened, unusable ones archived at once), then the big run, `../lab/big/run.sh K 8 BASE`: 6 million games in three lots, both sizes trained, narrow against wide head to head. Numbers and rule: log, "Big run" and "The manager's changes to the big run". The manager has read the scripts. **First copy the two-helper results** from both branches to `../results/phase1/swarm/`: the big run's first push deletes them there. What each helper is told: `../lab/big/HELPER.md`.
-3. **Kill point, Dec 29:** the better size (picked head to head, not against `c64`) plays `c64`, 16,000 games at one second on new seeds (`big/match.sh`, twice 500 pairs a machine, seeds from 40000), lower end above 50; after half it may stop for failure only (upper end under +0.5).
+1. Read the thin test; start the rounds on helper 1 (alone at half speed if the owner's yes takes longer).
+2. After round 5 one look for drift (8,000 quick games against `c64`; can only stop). After round 10 the wide network once, for preview only, from `c128`.
+3. **Kill point, about Dec 29:** the network still playing after round 10 against `c64`, 16,000 games at one second (`../lab/big/match.sh`, seeds from 40000), lower end above 50; after half it may stop for failure only (upper end under +0.5). Before or after it: the switches' second run on that network.
 4. **By Dec 30:** bring [`FINAL_TEST.md`](FINAL_TEST.md) up to date (newest engines, hours on eight helpers, what was tuned on what, the starting network said openly); count fresh teams since Dec 25 and reserve the final test's set first.
 5. **About Jan 5 to 7:** strength test against the newest Salamence that has passed its tests: real Showdown, 2 s, 8,000 paired games, lower end above 50, at most two tries.
 6. **About Jan 8:** freeze; then the final test.
