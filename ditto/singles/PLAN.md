@@ -176,3 +176,4 @@ The ladder is Showdown's `gen9randombattle`; goal 2700. On Dec 25 its first plac
   without 1.558, 0.204; `again=1` 1.508, 0.154; another 60 games 1.633, 0.226 and 1.569, 0.164. With `read=1` as well: 1.647, 0.221 and 1.541, 0.148. 0.8 ms a move for both. The right trust is 1 or a little more, so the odds are not overdone.
 - **Rule, set before any of its games** (a gain of a point or so is likely, which 1,000 games cannot show): `f2` with `read=1:again=1` against `f2` as it is. (a) 400 lines, 3,000 s on four cores, seeds 8501-8504: the whole 95% interval above 50%; then (b) 0.15 s a choice, 3,000 s on four cores, seeds 8601-8604: above 50% in itself, and the whole interval of (a) and (b) together, weighed by games, above 50%.
   Both, and a clean run on the local server: 1.2. No added games.
+- **Stage (a) passed**: 400 lines, `read=1:again=1` against without: **51.4% ±0.9** (9,958 games, [50.5, 52.3]). Stage (b) begins 19:49 UTC Dec 27.
