@@ -307,3 +307,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **The search repairs half of the error by itself:** -53% [-59, -48] at one second. The builder expected a third. About 10 points remain.
 - **Next measurement, approved:** does a better network still help once the search has done its part? The same positions, one second, r8 against b64 and a128. At least 11% less error: worth pursuing. Under 7% or not clear of zero: judging alone is argued against. After C, about 50 minutes.
 - **Asked first:** what would Garchomp add that Salamence v1.5 won't have? Without an answer it is Salamence's road, not ours.
+
+## 2026-12-27 01:40: what Garchomp would add on judging: nothing v1.5 won't have (builder's commit 6aa452200)
+- **Builder's answer, written before the number:** cheaper width only buys time, which is worth little; averaging adds 4% at most; a far wider network is Salamence's to build.
+- **Decision, fixed beforehand:** if a better judge survives the search and C doesn't pass, we wait for Salamence v1.5. It isn't a Garchomp lever.
+- **Preview check:** will use Salamence's newest wide network if it is ready by 05:15 UTC, otherwise a128. Rules unchanged.
+- **Asked of the builder:** prepare "reading the opponent" on paper meanwhile: what the record says, the reachable gain, which bar it serves, the likeliest failure and its cheapest check.
