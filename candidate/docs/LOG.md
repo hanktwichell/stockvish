@@ -1897,3 +1897,13 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
 - `together`'s own gain holds on games nobody had looked at (0.00297 against 0.00285 before).
 - **What it says about the rounds:** positions per game are worth having, and passes are the danger. In the rounds a position is seen about twice a round and about four times in all.
 **Changed in `round.sh`:** shards wait packed (2.1 kB a game) and are unpacked only while training (120 whole ones: 34 GB; peak with the packed ones about 40 GB). **To send:** about 30 shards of 21 MB a round from helper 2, 0.6 GB a round, 6 GB over ten rounds, each deleted once it has arrived.
+
+## The final test, fifth version; the other engines have moved
+
+16:11 UTC. `FINAL_TEST.md` brought up to date, no bar changed.
+- **Newest engines now:** Dragonite v1.12 `c4dcef45` (listed, not on the ladder yet), Tyranitar v1.12 `fb5280ef` (v1.11's settings between engines), Salamence v1.4 (v1.5 did not pass), Metagross v0.3.
+- **Tyranitar has caught up:** Versus has v1.11 at 49.6 against Salamence v1.4 with open sheets and 46.1 with closed ones, 4.5 ± 2.8 and 6.1 ± 2.3 better than v1.10 (their games, not recounted by me).
+- **Dragonite v1.13 is planned with Salamence v1.4's moves.** Then four of bar 1's eight matches would be against Salamence's play.
+- **Days:** 3.5 to 4.6 on the three machines we have. Frozen on Jan 8 it ends on Jan 12 or 13, the ladder part around or after the 14th.
+- **Fault found before it could bite:** from here GitHub only answers to the repository's old name. A store line with the new name would have been refused; the scripts take the name from that line, so nothing in them changes.
+- **Round 1:** 12 files of 60 at 15:43, about 17 minutes for four; the games are ready about 19:10, not 18:30 as I had written.

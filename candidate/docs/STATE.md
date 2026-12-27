@@ -61,7 +61,7 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 1. Read the speed of round 1's training: 34 GB of games against 15 GB of memory may slow it from round 2 on.
 2. After round 5 one look for drift (8,000 quick games against `c64`; can only stop). After round 10 the wide network once, for preview only, from `c128`.
 3. **Kill point, about Dec 29:** the network still playing after round 10 against `c64`, 16,000 games at one second (`../lab/big/match.sh`, seeds from 40000), lower end above 50; after half it may stop for failure only (upper end under +0.5). Before or after it: the switches' second run on that network.
-4. **By Dec 30:** bring [`FINAL_TEST.md`](FINAL_TEST.md) up to date (newest engines, hours on eight helpers, what was tuned on what, the starting network said openly); count fresh teams since Dec 25 and reserve the final test's set first.
+4. **Dec 30 and Jan 3:** [`FINAL_TEST.md`](FINAL_TEST.md) is at its fifth version (Dec 27, 16:20); check the newest engines again, count fresh teams, reserve the final test's set first. If games go through a draft release, `store.txt` must name the repository `hanktwichell/vgc-engine` (the new name is refused from here).
 5. **About Jan 5 to 7:** strength test against the newest Salamence that has passed its tests: real Showdown, 2 s, 8,000 paired games, lower end above 50, at most two tries.
 6. **About Jan 8:** freeze; then the final test.
 7. Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).

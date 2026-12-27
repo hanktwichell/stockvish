@@ -1,6 +1,6 @@
-# The final test (proposal, fourth version, Dec 27)
+# The final test (proposal, fifth version, Dec 27, afternoon)
 
-**What is new in this version:** the engines released on Dec 27, the starting networks said openly, teams nobody has used counted, hours for eight helper machines. No bar was made easier or harder. Needed: the owner's yes by January 7, before the candidate is frozen.
+**What is new in this version:** the newest engines (Tyranitar v1.12, Dragonite v1.12), Salamence v1.5's missed release, how much the four engines now share, what our networks learn from, and the days it takes on three machines, which is what we have. No bar was made easier or harder. Needed: the owner's yes by January 7, before the candidate is frozen.
 
 Only the owner can accept or change this. Places where I propose something other than his brief are marked **owner's choice**.
 It runs **once**, on one frozen commit with one settings line for every part. Nothing is stopped early because it looks good or bad. If a machine or harness breaks, the broken shard is resumed at the first unfinished pair; no finished pair is replayed or dropped.
@@ -11,15 +11,17 @@ It runs **once**, on one frozen commit with one settings line for every part. No
 
 | Engine | Commit, as of Dec 27 | Settings from |
 |---|---|---|
-| Dragonite v1.9 | `1d1c9eba4656e7d620798c23b54cafa4b4b3e822` | `versus/results/salamence15` (open), `salamence17` (closed) |
-| Tyranitar v1.11 (since Dec 27) | `61d36946a11468962ad4e5b79d23cad514e1b96e` | its release; 55.5 ± 2.4 against v1.10 in the simulator, by its own account |
-| Salamence v1.4; v1.5 if it passes its last match (about 12:30 UTC, Dec 27) | `a2f16218ebb81e5ff4bb64bca4cd28a1c6978c7e`; `79534031b` | `candidate/match/base.sh`; its release |
+| Dragonite v1.12 (listed, not yet on the ladder) | `c4dcef458b26f68b84c15c54fca088e4c74f5567` | its release; its first round against the others is running |
+| Tyranitar v1.12 (since Dec 27) | `fb5280ef8c84b9f03cd882c9067837fdb8edb90e` | its release: v1.11's settings between engines, new only on the ladder |
+| Salamence v1.4 | `a2f16218ebb81e5ff4bb64bca4cd28a1c6978c7e` | `candidate/match/base.sh` |
 | Metagross v0.3 (since Dec 27) | `54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c` | its release: v0.2 with a memory of opponents |
 
-- **Which versions are "the latest"**: the newest version of each engine in `ladder/versions.json` on `main` on the day this file is accepted (Metagross itself is not on `main`). A later release does not replace it (**owner's choice**). All four projects go on working, so the table will change once more. **Every release raises bar 1**: Tyranitar's of Dec 27 alone claims five points on its parent.
+- **Which versions are "the latest"**: the newest version of each engine in `ladder/versions.json` on `main` on the day this file is accepted (Metagross itself is not on `main`). A later release does not replace it (**owner's choice**). All four projects go on working, so the table will change once more. **Every release raises bar 1**: Tyranitar v1.11 did 4 to 6 points better against Salamence v1.4 than v1.10 had, and is level with it with open sheets (50.4 ± 2.2 for Salamence).
+  - **Salamence v1.5 is not on the list.** It beat v1.4 (733 of 1,200, 61.1%) but gave one illegal answer, so by its own rule it did not pass. It or a v1.6 may be the newest on the day.
+  - **The four are becoming one engine.** Dragonite's session plans a v1.13 that plays Salamence v1.4's moves behind Dragonite's own preview. If that is released, four of the eight matches of bar 1 are against Salamence's play, and passing them says less than "beats four engines" sounds.
 - **Nothing is trained or tuned against these versions.** Said plainly, what the candidate shares with them:
-  - It is built from Salamence v1.4, or v1.5 if that passes, so it descends from an engine it is tested against. A win there says it improved on its parent.
-  - Its networks start from Salamence's `c64` and `c128`, the two networks inside Salamence v1.5, and learn on from there by playing copies of themselves. In that sense it has practised against v1.5's own judge of positions. **If v1.5 is the opponent, "never trained against those exact versions" is met for the engine but not for its networks.** The owner should know this before saying yes. Salamence's session agreed to it. Starting from nothing would avoid it and cost days we don't have.
+  - It is built from Salamence v1.4 with the two networks of v1.5, so it descends from an engine it is tested against. A win there says it improved on its parent.
+  - Its networks start from Salamence's `c64` and `c128`, the two networks inside Salamence v1.5, and learn on from there by playing copies of themselves (self-play only: no games, moves or answers of another engine). In that sense it has practised against v1.5's own judge of positions. **If v1.5 is the opponent, "never trained against those exact versions" is met for the engine but not for its networks.** The owner should know this before saying yes. Salamence's session agreed to it. Starting from nothing would avoid it and cost days we don't have.
   - Older versions of the others share networks with the newer ones (Dragonite v1.8 and v1.9 all four), so developing against older versions is weaker protection than it sounds.
 - **What development may use**: older versions. The frozen versions are met only in the final test. A change to the base is judged one switch on against off, both sides with an older version's settings (Salamence v1.3's), and with the newest settings only checked for breaking nothing. The base match (Salamence v1.4 against Metagross v0.2) only picks the base. A health check of a build plays older versions; it can only stop a broken build, and nothing is changed because of its score.
 - **Ladder games played during development never count as evidence here**, and every team met in them is taken off the untouched list.
@@ -68,7 +70,7 @@ The candidate and our best engine with the same team on two bot accounts over th
 Over every game above, on the candidate's side: no illegal choice, fallback, timeout or crash. A choice refused for something no player could see (a hidden trapping ability) is listed, not counted. Every move answered in 1 to 3 s and every preview under 8 s at the engine; the worst times are listed.
 
 ## Hours and order
-About **240 to 330 machine-hours before the ladder**: 30 to 42 hours on eight helper machines, 10 to 14 days on one. All eight must have the same kind of processor (one of the first four cloud machines didn't); a match stays on machines of one kind, and both engines of a game always share one. Order: a clean run of 100 games; the four closest matches of part 1; the rest; the exploiters last. A failed attempt uses up its team list: a second try needs new events, and says that it is the second.
+About **240 to 330 machine-hours before the ladder**: 3.5 to 4.6 days on the three machines we have, 1.1 to 1.5 on nine (six more helpers need the owner's yes), 10 to 14 on one. Frozen on January 8, the three machines finish on January 12 or 13, and the ladder's 2 to 4 days then end around or after the 14th. All must have the same kind of processor (one of the first four cloud machines didn't); a match stays on machines of one kind, and both engines of a game always share one. Order: a clean run of 100 games; the four closest matches of part 1; the rest; the exploiters last. A failed attempt uses up its team list: a second try needs new events, and says that it is the second.
 
 ## Against strong humans (needs the owner's yes)
 Ten invited players with a proven record (top cut at a regional or better, or the ladder's top 100) who know they face a bot, ten best-of-three sets each with open sheets, on two different days, after studying 20 of its games. In half the sets the player picks both teams. 100 sets give about ±10 points: a true 60% is shown only half the time, a true 65% nearly nine times in ten. It is reported by player and by day, not as a pass line.
