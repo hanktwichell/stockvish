@@ -1,0 +1,294 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735069345",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-27T12:56:40.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "loss",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735069345",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+  "ratingBefore": 1638,
+  "ratingAfter": 1631,
+  "preview": [
+   "Basculegion",
+   "Kingambit",
+   "Raichu",
+   "Incineroar",
+   "Salamence",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Salamence",
+   "Sneasler",
+   "Basculegion"
+  ],
+  "leads": [
+   "Kingambit",
+   "Salamence"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Swords Dance",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Salamence",
+    "moves": [],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1903,
+  "preview": [
+   "Charizard",
+   "Whimsicott",
+   "Garchomp",
+   "Basculegion",
+   "Floette-Eternal",
+   "Kingambit"
+  ],
+  "brought": [
+   "Whimsicott",
+   "Floette-Eternal"
+  ],
+  "leads": [
+   "Whimsicott",
+   "Floette-Eternal"
+  ],
+  "revealed": [
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Tailwind",
+     "Moonblast"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Dazzling Gleam",
+     "Moonblast",
+     "Light of Ruin"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 8,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 2516",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.519",
+    "oppbring {\"mons\":[{\"name\":\"Charizard\",\"lead\":0.475,\"bring\":0.866},{\"name\":\"Whimsicott\",\"lead\":0.474,\"bring\":0.706},{\"name\":\"Garchomp\",\"lead\":0.493,\"bring\":0.824},{\"name\":\"Basculegion\",\"lead\":0.112,\"bring\":0.610},{\"name\":\"Floette-Eternal\",\"lead\":0.269,\"bring\":0.524},{\"name\":\"Kingambit\",\"lead\":0.178,\"bring\":0.472}],\"leads\":[{\"lead\":[\"Charizard\",\"Garchomp\"],\"p\":0.190},{\"lead\":[\"Charizard\",\"Whimsicott\"],\"p\":0.167},{\"lead\":[\"Whimsicott\",\"Garchomp\"],\"p\":0.149},{\"lead\":[\"Garchomp\",\"Floette-Eternal\"],\"p\":0.085},{\"lead\":[\"Whimsicott\",\"Floette-Eternal\"],\"p\":0.068}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 2516",
+     "p": 0.619
+    },
+    {
+     "choice": "team 4615",
+     "p": 0.201
+    },
+    {
+     "choice": "team 3612",
+     "p": 0.129
+    },
+    {
+     "choice": "team 1324",
+     "p": 0.051
+    }
+   ],
+   "memory": 3
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 3, move 2 mega",
+   "engine": true,
+   "info": [
+    "sims 16416 rows 38 cols 54 dets 4 value 0.345 time 2116 human 0.810"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 2 mega",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [
+    "sims 61972 rows 2 cols 1 dets 4 value 0.114 time 2041 human 0.810"
+   ],
+   "policy": [
+    {
+     "choice": "pass, switch 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.900",
+    "sims 20240 rows 55 cols 46 dets 4 value 0.144 time 3119 human 0.810"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 3",
+     "p": 0.503
+    },
+    {
+     "choice": "move 4, move 1 1",
+     "p": 0.372
+    },
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.06
+    },
+    {
+     "choice": "move 2 1, move 1 1",
+     "p": 0.046
+    },
+    {
+     "choice": "move 3, move 1 1",
+     "p": 0.018
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 4, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.982",
+    "sims 32398 rows 48 cols 54 dets 4 value 0.114 time 2058 human 0.884"
+   ],
+   "policy": [
+    {
+     "choice": "move 4, move 1 2",
+     "p": 0.869
+    },
+    {
+     "choice": "move 4, move 2 2",
+     "p": 0.129
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.982",
+    "sims 19282 rows 35 cols 54 dets 4 value 0.018 time 2141 human 0.884"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 4",
+     "p": 0.998
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.996",
+    "sims 11949 rows 6 cols 40 dets 4 value 0.001 time 2056 human 0.897"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
