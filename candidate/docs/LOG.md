@@ -1763,3 +1763,22 @@ Salamence's log (11:45) reports an illegal answer of v1.5 in its Showdown match:
 **A way to bring the games together instead of the weights.** Measured on 840 games of the trial: a game takes 28 kB as we store it and **2.0 kB after `xz`** (about 1.6 kB if each field is packed by itself; 3.2 positions with moves, 7.6 with only the winner). 10,000 games are 20 MB, under GitHub's limit of 100 MB a file. Training then happens in one place, which is known to work, and 12,000 steps take half an hour there. Price: 2 million games are 3 to 4 GB of traffic, and the repository (761 MB) would keep them until GitHub clears up; with one position with moves and two others a game, about 0.6 kB, 1.2 GB. I passed over this before: I had counted 27 kB a game.
 It doesn't change any rule above. It is the fallback if training apart is dropped.
 **What neither way answers:** whether eight times the games make a stronger player at all. Proposed to the manager: `together` (320,000 games) against `alone` (40,000 games) in quick games, whatever the repair says.
+
+
+## Do eight times the games make a stronger player? Rule, 12:18 UTC, before the repair's number and before any of this has run
+Agreed with the manager (12:20), right after the repair is read, whatever it says. `swarm/worth.sh ROLE W MYBRANCH OTHERBRANCH`: `together` (a64 trained on 320,000 games in one place) against `alone` (a64 on one part's 40,000 games, 1,500 or 6,000 steps, the better on the old held-out games), 32,000 quick games, seeds 7401 and 7402, one interval over all.
+- Upper end below +0.5 points: more games of this kind don't pay. No big training; a changed plan goes to the manager first.
+- Lower end above 50: on as planned.
+- In between: on only if the point value is at least +0.5; below that games go on being made, but a cheaper plan goes to the manager before the first big training.
+- **It flatters the big run:** here a64 learns from the games of the stronger c64; there c64 learns from its own. A pass says more games can help, not that they will help c64. The first lot's match against its parent answers that.
+Expected: together ahead by 1 to 2 points; 65% that the lower end is above 50.
+
+**What follows the repair (manager):** passes: the six start at once, this test runs beside, packed games stay in the drawer. Misses: this test first; then *not* the separate test by itself, but both roads side by side (hours, GB pushed, what is unproven) to the manager, who picks one. The separate test stays allowed once with its rule unchanged. Nothing of the size of packed games goes into the repository before Hank says yes.
+**Rule for the thin version of packed games** (one position with moves and two others a game), before anything runs: same 320,000 games, same 12,000 steps, start a64, keeps at least 75% of together's gain with the lower end above 50%, on held-out games it didn't learn from.
+
+
+## Packing games: it gives the same records back, 12:19 UTC
+`swarm/pack.py`. On 1,128 games: 31.7 MB become 1.91 MB, **1.7 kB a game**, and unpack byte for byte the same (5 s to pack on four busy cores, 0.3 s to unpack). The thin version (one position with moves, two others a game): **0.6 kB a game**. So 2 million games are 3.4 GB whole and 1.2 GB thin. A full shard is measured on helper 1 while it waits in `worth.sh`.
+**Disk:** 2 million games unpacked are 54 GB whole, 17 GB thin (6,128 + 2 × 1,090 bytes a game); the helpers have about 47 GB free. Whole games would need a window that moves (unpack the next shard, delete the oldest); thin ones just fit.
+**Without history:** files attached to a GitHub release (up to 2 GB each) don't enter git's history and can be deleted at once. Reading releases works from here and the upload address answers; not tried to upload, nothing sent. The repository is public, so the games would be too while they are there; they hold no names. Hank's decision.
+Trial of `worth.sh` and again of `third.sh` in miniature: both through.

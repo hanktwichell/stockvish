@@ -9,10 +9,7 @@ if [ $ROLE = together ]; then
   bash $H/gen.sh $W $W/nets/c64.bin 141 152 $G; [ $(ls $W/sp/c64.1[45][0-9].ok | wc -l) = 12 ] || die "self-play"
   (cd $W/sp; for k in $(seq 141 152); do echo "$k $(cat c64.$k.ok)"; done) > $W/sums.third.txt; hub put $W/sums.third.txt; m=0,1,2,3; seed=7301
 else
-  i=0; for k in 101 109 117 125; do i=$((i + 1)); for e in .rec .rec.val; do ln -sf c64.$k$e $W/sp/one.$i$e; done; done
-  for n in $SH $ST; do [ -s $W/nets/alone$n.pt ] || $PY $T $W/nets/alone$n --init $W/nets/a64.bin --files one.{} --shards 1:4 --parts 1 --mine 0 --procs 4 --local $n --every $EV --port ${PORT:-29533} >> $W/logs/alone$n.log 2>&1 || die "alone $n" $W/logs/alone$n.log; done
-  [ -s $W/nets/alone.bin ] || { $PY $H/third.py $W pick $W/nets/alone$SH.bin $W/nets/alone$ST.bin > $W/alone.txt 2>&1 && cp $W/nets/alone$([ "$(tail -1 $W/alone.txt)" = 0 ] && echo $SH || echo $ST).bin $W/nets/alone.bin || die "pick" $W/alone.txt; }
-  cat $W/logs/alone$SH.log $W/logs/alone$ST.log > $W/train.alone.log; hub put $W/alone.txt $W/nets/alone.bin $W/train.alone.log; m=4,5,6,7; seed=7302
+  bash $H/alone.sh $W $ME || die "alone" $W/alone.txt; m=4,5,6,7; seed=7302
 fi; hub status "third: first half done"
 [ -s $W/nets/long.pt ] || $PY $T $W/nets/long --init $W/nets/a64.bin --files c64.{} --shards 101:132 --parts 8 --mine $m --procs 1 --local $ST --every $EV --fade $FADE --port ${PORT:-29533} --hub "python3 $H/hub.py $W $ROOT $ME $ME,$OT" >> $W/logs/long.log 2>&1 || die "training" $W/logs/long.log
 cp $W/logs/long.log $W/train.long.$ROLE.log; hub put $W/nets/long.bin $W/train.long.$ROLE.log; hub status "third: trained, $(sha256sum $W/nets/long.bin | cut -c1-16)"
