@@ -324,3 +324,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Said plainly by the builder:** if preview ends "not shown", it knows no direction that reaches bar 1 with this kind of engine on one machine.
 - **Asked for:** half a page on using this machine for the road that did move the judge, wider networks and more games, together with Salamence's project. Joining projects or adding machines is Hank's decision.
 - **Restart:** my container restarted about 01:54; the builder's did not, nothing lost.
+
+## 2026-12-27 02:16: rules of both opponent-reading checks written before they run (builder's commit 8c5f69c5f)
+- **Sets of three:** all my additions are in. Two controls added by the builder: the choice when told the real plan (ceiling), and one that expects the wrong thing (must not gain). Builder expects 0.3 points a game: closed or put aside.
+- **Fixed habits:** eight habits and two controls listed. First our engine without the habit reader, numbers to me, then with it. Dropped if not clear of zero or under 2 points. Accepted as sent; builder expects a drop.
+- **Not checked by me yet:** the scripts.
