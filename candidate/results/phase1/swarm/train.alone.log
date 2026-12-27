@@ -1,0 +1,42 @@
+[W1227 12:36:21.756085129 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29533 (errno: 97 - Address family not supported by protocol).
+[W1227 12:36:21.797305748 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29533 (errno: 97 - Address family not supported by protocol).
+[W1227 12:36:21.828890037 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29533 (errno: 97 - Address family not supported by protocol).
+[W1227 12:36:21.867568671 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29533 (errno: 97 - Address family not supported by protocol).
+12:36:22 1 parts, 1500 steps each, 6 exchanges, 248481 weights; part 0: 415946 positions
+12:37:00 exchange 1 of 6: 1 parts, 37 s of steps, 0 s of travel; loss of the last part 0.3608, size of the change 3.948
+12:37:38 exchange 2 of 6: 1 parts, 38 s of steps, 0 s of travel; loss of the last part 0.3597, size of the change 4.804
+12:38:15 exchange 3 of 6: 1 parts, 37 s of steps, 0 s of travel; loss of the last part 0.3584, size of the change 3.645
+12:38:56 exchange 4 of 6: 1 parts, 40 s of steps, 0 s of travel; loss of the last part 0.3559, size of the change 2.377
+12:39:37 exchange 5 of 6: 1 parts, 41 s of steps, 0 s of travel; loss of the last part 0.3531, size of the change 1.237
+12:40:16 exchange 6 of 6: 1 parts, 40 s of steps, 0 s of travel; loss of the last part 0.3525, size of the change 0.493
+12:40:16 done /root/swarm/nets/alone1500
+[W1227 12:40:21.425475986 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29533 (errno: 97 - Address family not supported by protocol).
+[W1227 12:40:21.435572733 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29533 (errno: 97 - Address family not supported by protocol).
+[W1227 12:40:21.438318109 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29533 (errno: 97 - Address family not supported by protocol).
+[W1227 12:40:21.458805954 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29533 (errno: 97 - Address family not supported by protocol).
+12:40:21 1 parts, 6000 steps each, 24 exchanges, 248481 weights; part 0: 415946 positions
+12:41:00 exchange 1 of 24: 1 parts, 39 s of steps, 0 s of travel; loss of the last part 0.3609, size of the change 4.068
+12:41:38 exchange 2 of 24: 1 parts, 38 s of steps, 0 s of travel; loss of the last part 0.3604, size of the change 5.385
+12:42:18 exchange 3 of 24: 1 parts, 40 s of steps, 0 s of travel; loss of the last part 0.3597, size of the change 5.115
+12:42:59 exchange 4 of 24: 1 parts, 41 s of steps, 0 s of travel; loss of the last part 0.3575, size of the change 4.903
+12:43:42 exchange 5 of 24: 1 parts, 43 s of steps, 0 s of travel; loss of the last part 0.3556, size of the change 4.534
+12:44:23 exchange 6 of 24: 1 parts, 41 s of steps, 0 s of travel; loss of the last part 0.3544, size of the change 4.337
+12:45:09 exchange 7 of 24: 1 parts, 46 s of steps, 0 s of travel; loss of the last part 0.3537, size of the change 4.197
+12:45:54 exchange 8 of 24: 1 parts, 45 s of steps, 0 s of travel; loss of the last part 0.3522, size of the change 3.847
+12:46:40 exchange 9 of 24: 1 parts, 46 s of steps, 0 s of travel; loss of the last part 0.3510, size of the change 3.540
+12:47:26 exchange 10 of 24: 1 parts, 46 s of steps, 0 s of travel; loss of the last part 0.3489, size of the change 3.308
+12:48:09 exchange 11 of 24: 1 parts, 43 s of steps, 0 s of travel; loss of the last part 0.3519, size of the change 3.022
+12:48:53 exchange 12 of 24: 1 parts, 44 s of steps, 0 s of travel; loss of the last part 0.3483, size of the change 2.790
+12:49:40 exchange 13 of 24: 1 parts, 47 s of steps, 0 s of travel; loss of the last part 0.3468, size of the change 2.457
+12:50:28 exchange 14 of 24: 1 parts, 48 s of steps, 0 s of travel; loss of the last part 0.3466, size of the change 2.199
+12:51:18 exchange 15 of 24: 1 parts, 50 s of steps, 0 s of travel; loss of the last part 0.3441, size of the change 1.900
+12:52:08 exchange 16 of 24: 1 parts, 50 s of steps, 0 s of travel; loss of the last part 0.3431, size of the change 1.640
+12:52:57 exchange 17 of 24: 1 parts, 49 s of steps, 0 s of travel; loss of the last part 0.3433, size of the change 1.387
+12:53:46 exchange 18 of 24: 1 parts, 49 s of steps, 0 s of travel; loss of the last part 0.3428, size of the change 1.190
+12:54:33 exchange 19 of 24: 1 parts, 47 s of steps, 0 s of travel; loss of the last part 0.3428, size of the change 0.941
+12:55:16 exchange 20 of 24: 1 parts, 43 s of steps, 0 s of travel; loss of the last part 0.3411, size of the change 0.754
+12:56:02 exchange 21 of 24: 1 parts, 46 s of steps, 0 s of travel; loss of the last part 0.3429, size of the change 0.585
+12:56:45 exchange 22 of 24: 1 parts, 43 s of steps, 0 s of travel; loss of the last part 0.3416, size of the change 0.453
+12:57:27 exchange 23 of 24: 1 parts, 42 s of steps, 0 s of travel; loss of the last part 0.3417, size of the change 0.365
+12:58:09 exchange 24 of 24: 1 parts, 43 s of steps, 0 s of travel; loss of the last part 0.3419, size of the change 0.323
+12:58:09 done /root/swarm/nets/alone6000

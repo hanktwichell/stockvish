@@ -1854,3 +1854,14 @@ Expected at the kill point: +1.3 (0 to +3.5), 50% that the lower end is above 50
 **Written:** `lab/rounds/store.py` (draft release, or a folder for trials; refuses a release that isn't a draft; half uploads are deleted and sent again; every file is checked against the checksum in its name), `send.sh`, `round.sh`, `dry.sh`. Tried in miniature: two machines, two rounds, the training machine killed in its first training, went on where it stopped, no shard lost or counted twice; the store against a stand-in for GitHub that breaks 30% of uploads and damages 10% of downloads: 25 of 25 files whole.
 
 **From Salamence (12:40), for our build:** v1.5 won 733 of 1,200 (61.1% [58.5, 63.7]) but is not passed, because of the illegal answer; Hank decides about the ladder. Cause still unknown. A second fault in the code we share: in `go` of `salamence/src/main.rs` the check against Showdown's list of moves is dropped when only the right-hand slot is replaced; harmless where seen, fixed in its commit a95bbd37d. We take the fix into our build.
+
+
+## Eight times the games make a stronger player: PASSES, 51.5 ± 0.45 over 32,000 quick games; read 13:38 UTC
+Command `swarm/worth.sh ROLE W MYBRANCH OTHERBRANCH`, both machines done 13:35. Raw: `results/phase1/swarm/match.7401.txt`, `match.7402.txt`, `alone.txt`, `alone.bin`, `train.alone.log`, `pack.txt`.
+- **`together` (320,000 games) against `alone` (40,000 games): 51.5 ± 0.6 on each machine, together 51.5 [51.0, 52.0].** Asked for "on as planned": lower end above 50. **Verdict: on.**
+- **Expected:** 1 to 2 points, 65%. Happened: +1.5.
+- **Breach of "one look", small:** I saw helper 1's half (51.5 ± 0.6) seven minutes before the other was finished. Nothing depended on it; no game was added or dropped.
+- **What takes the shine off:** (1) the comparison network is poor. Trained on 40,000 games it judges the old held-out games *worse* than the network it started from (0.3831 after 1,500 steps, 0.3904 after 6,000, parent 0.3812): it learned its few games by heart. So part of the 1.5 points is what too few games spoil, not what more games add. `together` against its own parent was not measured. (2) As written before: a64 learns here from a stronger player's games; `c64` will learn from its own. The kill point answers both.
+- **Learned for the rounds:** too many passes over too few games do harm. In the thin test every kept position is seen about 25 times, the winner of a game as often as in `together`. In the rounds it is 7 times a round.
+- **Belief now:** kill point passed 50%, unchanged.
+**Started:** helper 1 `thin.sh` (13:37, about an hour). Helper 2 makes games with `c64`, shards from 5001, by `rounds/make.sh`; nothing is sent before Hank's yes.
