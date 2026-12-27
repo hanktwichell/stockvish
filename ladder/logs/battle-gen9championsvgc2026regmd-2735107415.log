@@ -1,0 +1,314 @@
+|t:|1798384220
+|gametype|doubles
+|player|p1|Stockvishy|170|1718
+|player|p2|Opponent|266|1858
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798384230
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|167/167
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798384239
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Indeedee
+|-damage|p2a: Indeedee|42/100
+|-status|p2a: Indeedee|par
+|move|p1b: Sneasler|Close Combat|p2a: Indeedee
+|-damage|p2a: Indeedee|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|130/155|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Heatran|Heat Wave|p1b: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Raichu|86/167
+|-damage|p1b: Sneasler|45/155
+|
+|upkeep
+|
+|t:|1798384240
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|2
+|
+|t:|1798384245
+|switch|p1b: Salamence|Salamence, L50, M|172/172
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Heatran|atk|1
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p1a: Raichu|Zap Cannon|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|64/100
+|-status|p2a: Regidrago|par
+|move|p2b: Heatran|Heat Wave|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Raichu|4/167
+|-damage|p1b: Salamence|127/172
+|
+|upkeep
+|turn|3
+|
+|t:|1798384249
+|move|p1a: Raichu|Zap Cannon|p2b: Heatran
+|-crit|p2b: Heatran
+|-damage|p2b: Heatran|37/100
+|-status|p2b: Heatran|par
+|move|p1b: Salamence|Draco Meteor|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-unboost|p1b: Salamence|spa|2
+|faint|p2a: Regidrago
+|move|p2b: Heatran|Heat Wave|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Raichu|0 fnt
+|-damage|p1b: Salamence|81/172
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798384252
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Salamence|atk|1
+|turn|4
+|
+|t:|1798384254
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|18/172
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Basculegion|Liquidation|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|upkeep
+|turn|5
+|
+|t:|1798384257
+|switch|p1a: Sneasler|Sneasler, L50, M|45/155
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Staraptor|Roost||[still]
+|-fail|p2a: Staraptor|heal
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798384259
+|move|p1a: Sneasler|Gunk Shot|p2a: Staraptor|[miss]
+|-miss|p1a: Sneasler|p2a: Staraptor
+|move|p1b: Salamence|Hyper Voice|p2a: Staraptor
+|-damage|p2a: Staraptor|89/100
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|100/100
+|-singleturn|p2a: Staraptor|move: Roost
+|
+|upkeep
+|turn|7
+|
+|t:|1798384261
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Sneasler|Gunk Shot|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Salamence|Draco Meteor|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798384264
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|9
+|
+|t:|1798384266
+|move|p1b: Salamence|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|79/100
+|-unboost|p1b: Salamence|spa|2
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|39/100
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|89/100
+|-singleturn|p2a: Staraptor|move: Roost
+|
+|upkeep
+|turn|10
+|
+|t:|1798384268
+|move|p1b: Salamence|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|76/100
+|-unboost|p1b: Salamence|spa|2
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|37/100
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|87/100
+|-singleturn|p2a: Staraptor|move: Roost
+|
+|upkeep
+|turn|11
+|
+|t:|1798384270
+|move|p1b: Salamence|Hyper Voice|p2a: Staraptor
+|-damage|p2a: Staraptor|82/100
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|43/100
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|94/100
+|-singleturn|p2a: Staraptor|move: Roost
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|12
+|
+|t:|1798384272
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798384275
+|move|p1b: Salamence|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|83/100
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|38/100
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|88/100
+|-singleturn|p2a: Staraptor|move: Roost
+|
+|upkeep
+|turn|14
+|
+|t:|1798384277
+|move|p1b: Salamence|Draco Meteor|p2a: Staraptor
+|-damage|p2a: Staraptor|77/100
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|39/100
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|89/100
+|-singleturn|p2a: Staraptor|move: Roost
+|
+|upkeep
+|turn|15
+|
+|t:|1798384280
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|52/100
+|move|p2a: Staraptor|Roost|p2a: Staraptor
+|-heal|p2a: Staraptor|100/100
+|-singleturn|p2a: Staraptor|move: Roost
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|16
+|
+|t:|1798384282
+|move|p2a: Staraptor|Close Combat|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Salamence
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|57/100
+|
+|upkeep
+|
+|t:|1798384282
+|switch|p1b: Sneasler|Sneasler, L50, M|45/155
+|turn|17
+|
+|t:|1798384285
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|18
+|
+|t:|1798384287
+|move|p2a: Staraptor|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Sneasler
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|8/100
+|
+|upkeep
+|turn|19
+|
+|t:|1798384289
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|turn|20
+|
+|t:|1798384291
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Basculegion|Liquidation|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Stockvishy
