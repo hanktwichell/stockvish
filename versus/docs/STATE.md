@@ -61,15 +61,15 @@ refitted Elo). Not on `main` when checked at 12:57 UTC.
    `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 elo.py ../ladder/games.json elo/elo.json`. Update the notes in `elo/index.html` and the
    README (change "Running since" to "Played ..."), send the commit to the integrator and the results to the engine sessions.
 3. **When Tyranitar v1.12 is released** (with the integrator): open and closed matches against the newest of each other engine, each in a
-   new cloud session. Settle the `TYR_TRUST` question below first.
+   new cloud session. Same Tyranitar settings as for v1.11 (see below).
 4. **When a newer Dragonite or Salamence is released** (Salamence v1.5 is training, Dragonite v1.10 is a candidate): the same.
 5. **Waits on the owner:** whether to play matches with Metagross v0.3. Asked, no answer yet.
 
 ## Open questions and known faults
 
-- **Asked of the Tyranitar session, no answer yet:** its v1.12 message says to leave `TYR_TRUST` unset in matches, as for v1.11. The running
-  v1.11 matches do set it (`results/<name>/run.sh`): `0.3/0.05/0.5/0.95` with open sheets (tyranitar13, 14, metagross7) and
-  `0.65/0.05/0.2/0.95` with closed ones (tyranitar15, 16, metagross8).
+- **Tyranitar v1.12's settings, confirmed by its session on Dec 27:** exactly v1.11's: `TYR_TRUST=0.3/0.05/0.5/0.95` with open sheets and
+  `0.65/0.05/0.2/0.95` with closed ones, `TYR_TURN` and `TYR_LADDER` unset; not the ladder's new `0.9/0.02/0.05/0.95`. Its session hasn't tested the closed
+  values against engines with v1.12; they could cost it a little at team preview. The v1.11 matches are set up correctly.
 - Tyranitar v1.11 plays through its own commit's harness and v1.10 through v1.9's, so a difference between their results may partly come from the harness.
 - `elo/elo.json` is also rewritten on `main` by the site refresher (`docs/WORKING_TOGETHER.md`): expect to merge it.
 - The live pages read from the match branches, so keep each `claude/versus-<name>` branch until its final page is on `main`. Finished match
