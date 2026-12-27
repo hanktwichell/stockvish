@@ -119,3 +119,6 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 27, 09:19: a helper without AMX is replaced, not adapted
 - **What:** the first helper 1 landed on a processor without the matrix unit; its session was closed and a new one started. **Why:** without AMX the network runs several times slower and games aren't identical, so the comparison would break. **Rejected:** a second build with its own reference. **Who:** builder.
+
+## Dec 27, 10:47: six more helpers start as soon as the two-helper test passes (overturns "six more only after the manager has seen their result")
+- **What:** pass by the rule of 08:45, or by its one repair with the same marks. No pass, no helpers. Never more than eight running. **Who:** the owner, directly to the builder.

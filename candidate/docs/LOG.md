@@ -1718,3 +1718,8 @@ The manager read all of `big/` and `swarm/` and found leader, followers, resumin
 4. The text in `share.py` names the right repair.
 Trials again, one at a time: learning rate far too high (stops), leader killed (same networks as before), leader's folder lost (both end alike), follower late (both end alike).
 The switches' run shared the machine with trials during pairs 0 to 2,900 and 3,240 to 4,220. When it is read: do the time costs change without those pairs? The verdict stays with all of them.
+
+
+## The owner's word on the six other helpers, 10:47 UTC
+"keep cooking, start the other six when the test passes" (to the builder directly). So the six start as soon as the two-helper test passes by the rule written at 08:45 (share kept at least 75% with its lower end above 50%, quick games not clearly below 50), without waiting for a further yes. The one repair (fading momentum, same marks) counts as the test too. If neither passes, no more helpers.
+What stays: never more than eight running, unusable machines swapped one after another, at most 14 opened. The six begin with their games of lot 1, which don't depend on how the training averages; helpers 1 and 2 first do the fading run and then join. The manager checks the raw files meanwhile, and can stop the run before the first training if the reading was wrong.

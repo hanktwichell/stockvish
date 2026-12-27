@@ -1,13 +1,13 @@
 # Garchomp: state
 
-Updated: 2026-12-27 10:00 UTC
+Updated: 2026-12-27 10:47 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
 Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot exists yet:** two levers failed their tests (49.3 ± 2.4 and 51.06 ± 2.01), averaging judges at preview was dropped too (−0.40 ± 0.92), and so was the habit reader (+0.92 ± 0.63, needed 2).
 **The plan since Dec 27, 08:05** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. The way there is far more self-play on helper machines (cloud sessions, at most eight). Two failed levers no longer stop the work; failures are still written down as failures.
 **Now:** two helpers test whether training in eight separate parts works; here the switches' first run.
-**Next:** read the helpers' result by its rule and send it to the manager; six more helpers start only after the manager has seen it.
+**Next:** read the helpers' result by its rule and send it to the manager; **if it passes, start six more helpers at once (the owner's word, Dec 27, 10:47)**.
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -52,7 +52,7 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 
 ## Next steps
 1. Two-helper test: read it by its rule (`share.txt` on helper 1's branch, `match.7101.txt` and `match.7102.txt`), then the fading run; log, push, tell the manager; Salamence at once if it fails.
-2. If it works and the manager agrees: six more helpers (never more than eight running, at most 14 opened, unusable ones archived at once), then the big run, `../lab/big/run.sh K 8 BASE`: 6 million games in three lots, both sizes trained, narrow against wide head to head. Numbers and rule: log, "Big run" and "The manager's changes to the big run". **The manager wants to read the scripts' repairs first.**
+2. If it passes: six more helpers at once (the owner's word) (never more than eight running, at most 14 opened, unusable ones archived at once), then the big run, `../lab/big/run.sh K 8 BASE`: 6 million games in three lots, both sizes trained, narrow against wide head to head. Numbers and rule: log, "Big run" and "The manager's changes to the big run". The manager has read the scripts. **First copy the two-helper results** from both branches to `../results/phase1/swarm/`: the big run's first push deletes them there. What each helper is told: `../lab/big/HELPER.md`.
 3. **Kill point, Dec 29:** the better size (picked head to head, not against `c64`) plays `c64`, 16,000 games at one second on new seeds (`big/match.sh`, twice 500 pairs a machine, seeds from 40000), lower end above 50; after half it may stop for failure only (upper end under +0.5).
 4. **By Dec 30:** bring [`FINAL_TEST.md`](FINAL_TEST.md) up to date (newest engines, hours on eight helpers, what was tuned on what, the starting network said openly); count fresh teams since Dec 25 and reserve the final test's set first.
 5. **About Jan 5 to 7:** strength test against the newest Salamence that has passed its tests: real Showdown, 2 s, 8,000 paired games, lower end above 50, at most two tries.
