@@ -818,3 +818,63 @@ Networks are measured standing still, but the bot plays them inside a search, wh
 **So, fixed now:** if a better judge survives and C doesn't pass, "judging is worth pursuing" means "wait for v1.5 and tell Salamence that width is cheap at full time". No judge lever for Garchomp; the hours go to the preview check and then to reading the opponent. If it doesn't survive, the same hours go to the same places, and I tell Salamence so.
 
 **How it is read** (`lab/survive.py`, tried on made-up files): r8's side is the mean of its two runs' squared errors. The rule reads all games. Beside it: Metagross's games alone, since r8's search may be favoured where r8's search also played the games; Salamence's alone; what both share; the 400-step games on the first 900 positions; the three parts of the game.
+
+## Reading the opponent: the paper before any test (Dec 27, 02:08 UTC)
+Asked for by the manager as the next direction if the preview check ends "not shown". Four readers went through every engine's records, the recorded games (21,880 ladder games, 34 Versus matches) and published work; one agent then argued for the idea and one against. I recounted the numbers marked *. **Nothing here has been tested, and no test starts before the manager agrees.**
+
+**In one paragraph.** Opponents repeat themselves a lot, and our engines already use nearly all of it. Reading better cannot bring bar 1: it needs about 4 points over Salamence v1.4 and Metagross v0.2, and the best honest reading of an engine at full time gave -0.2 ± 3.4. The one bar it can serve is bar 3, which compares the bot with its own twin without memory. It is worth building for that, as an add-on, not as the way to a stronger bot.
+
+### 1. What the record says, and what is really open
+| | What it gave | Source |
+|---|---|---|
+| Salamence with networks fitted to each engine, 2 s | 736 wins against 738 of the same 1,200: **-0.2 ± 3.4** | Salamence's log, line 142 |
+| Tyranitar fitted to Salamence's moves | right 36% instead of 32%; +0.02 ± 0.38 points a turn, own estimate | tyranitar/docs/PLAYER.md:326 |
+| Dragonite told who the opponent is | predicts better; -0.07 ± 0.26 points a move, own estimate | ENGINE.md:1521-1552 |
+| Habits on top of a general model of ladder players (lab) | +1.2 ± 2.3 and +1.0 ± 1.8 | EVIDENCE.md, section 2 |
+| Habits against players who don't search and repeat themselves (simulator, 60 ms) | 82.8 → 92.3 and 58.5 → 78.2; against an engine that searches 60.5 → 61.3 | Metagross's log, line 35 |
+| Memory of six returning teams, Metagross, half a second a move | +7.7 [2.7, 12.6] and +10.2 [5.5, 14.9] | its memory/README.md |
+| **The same at full time** | **+1.1 [-4.4, +6.7]**: not shown | same file, commit ecbd267bf |
+| Tyranitar's memory against six returning teams | +14.8 ± 5.6, nearly all from knowing their sets; leads and results on top -0.8 ± 5.1 | PLAYER.md:204-209 |
+| Seven old Versus matches where only one side remembers | that side gains +2.4 ± 1.7 from the early to the late rounds | readers' count |
+| An exact copy asked six times (simulator, 100 steps) | 57.5 ± 1.9 against the engine it copies, 47.5 ± 3.1 against another | metagross/exploit/RESULTS.md; its log, line 227 |
+
+**How much they repeat.** Same two teams again: our engines bring the same four 60 to 82% of the time and the same leads 51 to 82%; ladder regulars 65 ± 8% and 63 ± 8% (chance: 7%). Seven other ways of weighing earlier games foresaw ladder leads no better than today's. When a regular meets a *different* team of ours, memory names the leads only 25 ± 3% of the time, and in the final test that is the usual case.
+
+**Playing the likeliest move doesn't make an engine easy to foresee.** Two games of the same engine from the same first position (2 s, open sheets) show the same whole first action 63 ± 8 and 56 ± 7% of the time for Salamence v1.4, 53 ± 8% for Tyranitar v1.10, 41 to 45% for Dragonite v1.9. Its search's own noise is the limit, even for a copy.
+
+**Two corrections to my own record.** (a) I had quoted Metagross's memory gain without saying that it isn't shown at full time. (b)* "A prediction right 41% of the time gained nothing" is true, but the way it was used costs 8.7 points before any signal arrives (41.3 ± 3.3 with an empty signal; the signal then won +7.7 ± 4 back). "Pays only when right half the time" is therefore not shown. A better use might pay earlier. That is open in principle, but see 2.
+
+**Really open:**
+1. **Sets of three: who won the last game.*** In nine Versus matches where both sides remember, the side that lost a game does 5.9 points better in the next than the side that won (shuffled results: 0.1, standard deviation 1.2). Our engines lead the same again after 88 to 93% of wins; the memory's formula, rebuilt, expects about one in three. One regular supplies half of our best-of-three ladder sets and leads the same after 92% of wins and 5% of losses; our bots show no gain from that (-1.4 ± 6.1). It was found by looking through about 40 cuts of the data, all on the same 15 teams.
+2. **Habits against players with one fixed habit, on top of a general model of people.** Bar 3 asks for exactly this. Only players who copy people were tried.
+3. **v1.4's own memory, on against off, at full time.** No engine's memory has been measured like that against more than one opponent.
+4. **A forecast fitted to real moves and used honestly inside a battle.** Small, see below.
+5. **Choices not made, as evidence about sets:** tried once, on rule-based players, nothing. 0 to 1 point, closed sheets only.
+
+### 2. The largest gain we could reach, and which bar it serves
+| | Honest range | Serves |
+|---|---|---|
+| Engines that play their likeliest move, no copy | 0 to 1 point a game; 3 not excluded | bar 1, too small |
+| The same, with a copy of that engine inside the bot | about 7 in the simulator, 0 against anyone else | half of bar 1, by knowing ourselves. The owner's decision; I still say no |
+| Sets of three against opponents who remember | +1 to +2.5 a game over a set; 0 if the swing isn't reading | bar 3, best-of-three half of bar 5 |
+| Returning opponents, memory on against off | 2 to 8, most of it known sets with closed sheets; **v1.4 already has it** | bar 3 |
+| Fixed habits | 0 to 5; the bot already wins about 95% against players who copy people, so there is little room | bar 3 |
+| Ladder regulars, on top of v1.4 | 0 to 2 | bar 5, where 500 games can't show it |
+| Strong people | nobody has measured it: 14 of the newest versions' 1,352 ladder games were against accounts without the bot rank | |
+
+**Where the two agents disagreed.** One reader's model put 17 to 25 points on each unit of better prediction and so made a small forecast gain look worth +1 to +2. The fitted networks above foresaw Dragonite 0.26 units better and gained at most 3.2 points, so 12 a unit is the most the games allow. Our own search in the other seat adds 0.07 units: under one point. I follow the games.
+
+### 3. The likeliest reason it fails, and the cheapest check
+**A better forecast mostly improves turns where our answer stays the same.** Prediction and strength came apart in all three families: 0.26 units better gave -0.2 ± 3.4 points, 0.14 to 0.23 better gave -0.07 ± 0.26 a move, and a copy asked once predicted *worse* by this measure and had the best score of the three (+4.5 ± 4.7, not shown). So a check must measure what the changed choice is worth, never how well it predicts.
+
+- **Check 1, sets of three (no matches, about an hour on one core).** Previews of games 2 and 3 after a game the opponent won. Our pick under v1.4's own forecast against our pick under a rule that also knows who won, both judged against the plan they really brought, once with Salamence's network and once with n122. *Closed* if the upper end is under 2 points a preview with either judge; *goes on* at 2.5 or more with the lower end above 1 with both; between, put aside. **Only the four matches without a version of the final test may be used** (Dragonite v1.8, Salamence v1.2, Tyranitar v1.8 and v1.9: `salamence11`, `salamence12`, `tyranitar7`, `tyranitar9`), and the best-of-three ladder, reported with and without the one regular. The agent had planned to use all nine; five of them hold frozen versions, and nothing may be tuned on those.
+- **Check 2, fixed habits (fast simulator games, about half an hour).** Eight players with one habit each, written down first, against our engine with the general model of people, with and without the habit reader. *Dropped* if the gain isn't clear of zero or is under 2 points. If our engine already wins more than 97% without it, I report that this half of bar 3 can hardly be passed as written.
+- **Check 3, reading engines in battle (no matches, about four hours of the machine).** Replay recorded positions of Salamence v1.2, choose with and without a fitted forecast, judge both choices against its real move with two other families' networks. *Closed for bar 1* if the upper end is under 4 points a game. I expect exactly that, so I would run it only if the machine has nothing better to do.
+
+### 4. Can it reach bar 1?
+**No.** My odds that reading alone passes it are 1 in 200. Four of its eight matches show the sheets, so everything about sets is worth nothing there. Memories start empty, teams are new, and three of the four opponents remember too. What beat Metagross did not beat Salamence. Only exact copies have the right size, and they would show that we know our own engines.
+
+### What I propose
+- **Not as a lever for strength.** If the preview check ends "not shown" too, I have no direction left that I believe reaches bar 1 with this kind of engine on one machine. v1.5 may move the base; that is Salamence's work.
+- **As an add-on for bar 3, on top of whatever becomes the base:** v1.4's memory as it is, plus what passes checks 1 and 2. Then one match, on against off, by bar 3's own conditions. My odds for bar 3 stay at 20% if built, 5% if not.
+- **Order:** check 1 first (new, cheap, no matches), then check 2, check 3 only to fill idle hours. All after tonight's queue, or beside its untimed parts if one core is free.

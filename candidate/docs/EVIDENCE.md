@@ -41,6 +41,7 @@ The plan is `PLAN.md`. This file holds the numbers for every idea in the brief: 
 | **Habits on top of that general model** | 93.8 (95.2) | 95.0 (96.2) | **+1.2 ± 2.3 (+1.0 ± 1.8)** |
 
 - Rows 2 to 4 are gains over an engine with **no** model of people. Salamence has had one since v1.3, so the last row is what habits would add: not shown. At a 95% win rate little can show; at an even match the same change would be about 6 points, also not shown.
+- **What the told-move rows do and don't show** (added Dec 27): that way of using a prediction costs 8.7 points before any signal arrives (41.3 ± 3.3 with an empty signal). On the same pairs the signal that is right 41% of the time was worth +7.7 ± 4 over the empty one, which only paid the cost back. So the rows say what this use is worth, not that a prediction needs to be right half the time. No better use is shown either.
 - **How good real predictors are today:** first guess right 34% of the time against Salamence v1.1 (28% without asking our own search) and 12% against the model of ladder players (10% without any model of people).
 - The general model in the last two rows is a network that copies people, inside Metagross's engine. It is like Salamence's, not the same.
 - On record, against this lever: on real ladder turns Dragonite's network that was told who the opponent is predicted regulars much better and played no better; habits after turn 2 were worth +0.1 [-0.4, +0.6].
