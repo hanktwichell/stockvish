@@ -1998,3 +1998,11 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
   - arm 2: 100 pairs, seconds a choice 1.0054 with, 1.0055 without, difference -0.0000 +- 0.0001, slowest pair mean 1.008
   - choices over 1.15 s: 0 of 8520 {} longest 0
 - **The exploiter's test on helper 2:** compiled at the first try, trial of 40 pairs in 120 s, full run since 18:32, done about 03:00. The copy agrees with itself on 42 to 73% of the turns without drawing and names the played move on about half: at 100 steps the victim already varies by the dice of its own search. That makes "the run counts" a little less likely (70%). The rule stays.
+
+## Round 1 of ten: 49.8 ± 1.8 against its parent, goes on; training speed read
+
+20:00 UTC. 600,000 games by `c64`, 12,000 steps from it, player `dcf6c8a2` (parent `46a47ab6`), 2,000 quick games, seed 50001. By the rule it plays on (only an upper end under 50 throws a round out). Raw: `train.r1.log`, `match.r1.txt`, `rounds.txt` on `claude/garchomp-helper-1`.
+- **Never evidence of a gain, and it isn't one:** I had expected about +0.8 a round with quick thinking at the start; this says -0.2 ± 1.8. It fits a small gain or none. My odds for the kill point go from 50% to **45%**.
+- **Speed:** 12,000 steps took 46 minutes, 0.23 s a step against 0.15 measured with everything in memory. 17 GB of games on a machine with 15 GB: the disk is felt but doesn't stop it. From round 2 it is 34 GB; I expect 60 to 70 minutes. **Nothing is changed before round 2.** If round 2 takes over 100 minutes, I say so before round 3.
+- **Pace on helper 1 alone:** 5.1 hours for round 1, about 5.4 for each later one: round 10 ends about 21:00 UTC on Dec 29, not in the morning as I had written. With helper 2's games it would be about 3.3 hours a round and the end about 02:00 on Dec 29.
+- **Then the kill point:** 16,000 games at a second a move are 23 hours on one machine, about 8 on three. So its result comes around noon on Dec 30.
