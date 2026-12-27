@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 16:55 UTC
+Updated: 2026-12-27 18:40 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -51,12 +51,13 @@ All on this session's machine. Raw games are only there; results are pushed at e
 5. Garchomp may play on Stockvish Bot as a candidate before its long final test. Waiting for its manager.
 6. Start Stockvish 1.0 when its bot rank appears (`https://pokemonshowdown.com/users/stockvish10.json`, group 10).
 
-**Waits on the owner:** Dragonite versions after v1.12; Metagross after v0.3, or v0.3 in Bo3; Salamence v1.3 or v1.4 in Bo3; memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
+**Waits on the owner:** Dragonite v1.13 on the ladder (`c3614310b`, merged as `f8b28fc91`; its session is asking) and later versions; Metagross after v0.3, or v0.3 in Bo3; Salamence v1.3 or v1.4 in Bo3; memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
 **Held back:** nothing.
 
 ## Open questions and known faults
 - Heavy work beside the live bots makes the busiest one (Stockvishy, 10 games at once) answer late now and then. `nice` alone doesn't help between programs started separately, because the kernel shares the processor by session group: also write 19 to `/proc/self/autogroup` of the test's own session.
-- Dragonite v1.5, v1.9 and v1.12 can answer late on early turns ("engine timeout after 7000 ms", then a fallback move): the search's first pass doesn't look at the clock. Its session fixed it in `c3614310b`, a candidate for v1.13. Until then keep heavy work behind the bots; other engines aren't affected.
+- Dragonite v1.5, v1.9 and v1.12 can answer late on early turns ("engine timeout after 7000 ms", then a fallback move): the search's first pass doesn't look at the clock. Its session fixed it in v1.13 (`c3614310b`: on `main`, not playing). Until then keep heavy work behind the bots; other engines aren't affected.
+- v1.13's harness test "mv=: another engine chooses the moves" (`engine/harness/test/engine_player.test.js`, the illegal-answer case) failed once on a crowded machine: the failed move wasn't counted. It then passed 11 of 11 alone and in a full run (78 passed, 0 failed, 3 skipped). Cause not proven, probably timing.
 - Results saves read every game (a minute of processor time). Since Dec 27 all bots share one save in ten minutes, at low priority; before that five loops did it separately.
 - Tests that measure clock time fail when run at the lowest priority beside the bots (Tyranitar's `a_long_game`, the App's `think`, `watch` and `play-engines`). Repeat them at normal priority, or ask the project to run them on its own machine.
 - Finding opponents, not computing, limits the number of games. Our accounts with close ratings take turns searching so that they don't meet; waits of ten minutes are normal.
