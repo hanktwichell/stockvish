@@ -1639,3 +1639,13 @@ About 10 hours together. After lots 1 and 2 the old player stays only if the new
 ## FINAL_TEST.md, fourth version; two opponents were replaced today, 09:31 UTC
 Still a proposal. New: Tyranitar v1.11 (its session: 55.5 ± 2.4 against v1.10, simulator) and Metagross v0.3 (v0.2 with a memory) are out since this morning and stand in the table; Salamence v1.5 follows if it passes. Bar 1 got harder without our doing anything; my 20% for it was given against v1.10 and v0.2 and is too high now: **15%**, 7% if Salamence gains another point by itself.
 Said openly there: our networks start from `c64` and `c128`, which are the networks inside v1.5. The engine is never tuned against v1.5, the networks have practised against its judge. The owner has to know that before saying yes.
+
+
+## Check 2, step 2: reading habits DROPPED (+0.92 ± 0.63 points), finished 09:35, read 09:36 UTC
+All 216 runs finished; one look; raw files and `step2.out` in `results/phase1/habits/`. Command: `BIG=1 bash habits.sh base|read OUT cl`, then `python3 habits.py OUT`. 7,200 games an arm against the eight, 3,600 against the two controls; a second count with other code gives the same numbers.
+- **Expected:** +1 to +2 points. **Happened: +0.92 ± 0.63** over the eight. Clear of zero, but under the 2 points of the rule. **Dropped.** No control loses (+1.9 ± 1.3 without a habit, +0.7 ± 1.3 with the change halfway).
+- **It isn't reading habits.** The gain against the player *without* a habit is larger than against the eight (difference −1.0 ± 1.1). What the reader learns is mostly how this weak player plays in general. Only "never switches" stands out (+3.6 ± 1.9), the best of eight, so partly luck.
+- After the change halfway it still gains (+2.1 ± 2.0), before it −0.8 ± 1.8: no sign that it falls into a trap, and no more than that.
+- **What it means for bar 3:** the engine without a reader wins 95.0% against these players, so at most 5.0 points of room, and the final test needs a true gain of 5 to 6 to see one. The habit half of bar 3 can't be passed as written, by any bot. Put into FINAL_TEST.md as the owner's choice, with habits laid over a strong player instead. Changing the test to something that can be passed is not a reason to revive the reader; that would need its own cheap check against such players.
+- It counts as a failed cheap check of the lever "read the opponent" (the third failure in a row with levers 1 and 2; the work goes on by the owner's word of 08:05).
+- **Belief now:** bar 3 from 15% to 5% as written. Reading people is worth under a point against strangers; memory of returning opponents (Metagross v0.3 reports +7.1 ± 5.3 against one engine, +1.1 ± 5.5 against another) is the part of bar 3 with something in it.

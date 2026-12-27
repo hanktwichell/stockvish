@@ -111,5 +111,8 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 ## Dec 27, 09:08: averaging judges at preview dropped; preview without the ladder model back of the queue
 - **Evidence:** −0.40 ± 0.92 and +0.56 ± 1.09 points over 600 pairings, one look (log, "Preview check"). Counts as a small idea, not a main lever. **Who:** by the rule; the manager confirmed the numbers with its own program.
 
+## Dec 27, 09:40: the habit reader dropped
+- **Evidence:** +0.92 ± 0.63 points over eight habits, rule asked for 2; the gain was larger against a player without a habit. **Rejected:** building it in for bar 3. **Who:** by the rule (builder; manager informed).
+
 ## Dec 27, 09:19: a helper without AMX is replaced, not adapted
 - **What:** the first helper 1 landed on a processor without the matrix unit; its session was closed and a new one started. **Why:** without AMX the network runs several times slower and games aren't identical, so the comparison would break. **Rejected:** a second build with its own reference. **Who:** builder.

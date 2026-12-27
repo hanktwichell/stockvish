@@ -1,12 +1,12 @@
 # Garchomp: state
 
-Updated: 2026-12-27 09:22 UTC
+Updated: 2026-12-27 09:36 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
-Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot exists yet:** two levers failed their tests (49.3 ± 2.4 and 51.06 ± 2.01), and averaging judges at preview was dropped too (−0.40 ± 0.92).
+Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot exists yet:** two levers failed their tests (49.3 ± 2.4 and 51.06 ± 2.01), averaging judges at preview was dropped too (−0.40 ± 0.92), and so was the habit reader (+0.92 ± 0.63, needed 2).
 **The plan since Dec 27, 08:05** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. The way there is far more self-play on helper machines (cloud sessions, at most eight). Two failed levers no longer stop the work; failures are still written down as failures.
-**Now:** two helpers test whether training in eight separate parts works; here a queue runs by itself (habit reader, count (b), the switches' trial).
+**Now:** two helpers test whether training in eight separate parts works; here a queue runs by itself (count (b), the switches' trial).
 **Next:** read the helpers' result by its rule and send it to the manager; six more helpers start only after the manager has seen it.
 
 ## The brief (a summary; the owner has the exact text)
@@ -28,7 +28,7 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 Bar odds as last given (bars 1 to 6): 1%, 5%, 5% (20% if built for it), 75%, 5%, 50% ([`CEILING.md`](CEILING.md)).
 
 ## Running now
-The manager's order here: check 2 step 2 (running since 09:08), count (b), switches' trial, switches; `after2.sh` does all but the last. Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
+The manager's order here: count (b) (running since 09:35), switches' trial, switches; `after2.sh` does all but the last. Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
 
 **1. Two-helper test**, on two other machines (cloud sessions "Garchomp helper 1" and "2"). Branches `claude/garchomp-helper-1` (trains in one place) and `claude/garchomp-helper-2` (in eight parts); each is one commit that is replaced each time; read `swarm/status.txt` there. Expected end about 14:00 UTC Dec 27.
 - Scripts and instructions: [`../lab/swarm/`](../lab/swarm/HELPER.md); one command a helper: `test.sh ROLE W MYBRANCH OTHERBRANCH`, resumable.
@@ -39,14 +39,9 @@ The manager's order here: check 2 step 2 (running since 09:08), count (b), switc
 
 **Done: preview check** (09:08): averaging on `c128` −0.40 ± 0.92, dropped; no ladder model +0.56 ± 1.09, not shown, back of the queue; `c128` against v1.4's network +1.07 ± 1.04, Salamence's gain. Raw: `../results/phase1/preview/l25.txt`.
 
-**2. Check 2 step 2**, running in `after2.sh`. Habit reader on (`read`) and off (`base`) against players with one habit; no clock. Binary `cl` from `lab/src/bin/cl.rs`, `lab/src/fixed.rs` at commit `470a2297c`. Resumable by run (`.done` files; step 1's 36 base runs are reused).
-```
-BIG=1 bash habits.sh base OUT <path>/cl; BIG=1 bash habits.sh read OUT <path>/cl; python3 habits.py OUT    # 216 .done files
-```
-- Seeds, set in `habits.sh`: habit k (0 to 9), run r: `9000+10k+r` for r < 10, else `20000+100k+r`. Eight habits 900 games each, controls 0 and 9 1,800, both arms. (`queue/habits_big.sh` is the same with this machine's path.)
-- Rule: dropped if the mean gain over the eight isn't clear of zero or is under 2 points; dropped or repaired if a control loses with its upper end below zero; else built into the base, for bar 3 only. ([log](LOG.md), "Check 2", "Changes to two rules")
+**Done: check 2 step 2** (09:35): the habit reader gains +0.92 ± 0.63 over eight habits, rule asked for 2: dropped. Raw: `../results/phase1/habits/`.
 
-**3. Count (b)**, queued: do people keep the plan that won? Tools at commit `1e7cc62ba`. No seed for the data (public replays); `people.py` redraws with a fixed seed.
+**3. Count (b)**, running: do people keep the plan that won? Tools at commit `1e7cc62ba`. No seed for the data (public replays); `people.py` redraws with a fixed seed.
 ```
 python3 people_fetch.py DIR 4000 ../../ladder/bo3.json 1000     # only if DIR is lost; about 45 min
 python3 people_prep.py DIR ../../engine && people DIR/events.txt DIR/teams.txt $R DIR/fore.txt 4 && python3 people.py DIR > DIR/people.out
@@ -68,7 +63,7 @@ python3 many.py run100.txt run400.txt
 - Limits: `b64` is `c64`'s parent, and a gain must still be shown on the network we would play with. `a64` is a weaker control than `b64` was, hence the second one beside it (agreed with the manager, 08:02; log, "The controls of the switches' run, final rule"). No other change after the trial, apart from faults.
 
 ## Next steps
-1. Check 2 step 2, count (b), the switches' trial: read each by its rule, log, push the raw files, tell the manager. Then start the switches' first run.
+1. Count (b), the switches' trial: read each by its rule, log, push the raw files, tell the manager. Then start the switches' first run.
 2. Two-helper test: the same. If it works and the manager agrees: six more helpers, then 6 million games in three lots of 2 million, each played by the network trained on the lots before. If not: tell the manager and Salamence at once.
 3. **Kill point, Dec 29:** 8,000 games at one second, two network sizes, only picks (stops if both upper ends are under +0.5); 16,000 games on new seeds decide, lower end above 50.
 4. **By Dec 30:** bring [`FINAL_TEST.md`](FINAL_TEST.md) up to date (newest engines, hours on eight helpers, what was tuned on what, the starting network said openly); count fresh teams since Dec 25 and reserve the final test's set first.
