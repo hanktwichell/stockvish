@@ -6,8 +6,8 @@ Branch: `claude/bold-rubin-02so0h` · Folder: `teambuilder/` · Session: "Teams"
 ## In short
 This project finds, tests and explains the best Reg M-D doubles teams, for tournaments against people and for the Showdown ladder, where our bots play.
 The tournament pick is `teams/salamence-kingambit-arcanine-spreads.txt`.
-Being worked on now: guides on how to play every team (user request), and a full-strength tournament test of versions of the pick.
-Next: as guide results come in, run `node scripts/guides.mjs`, then ask the integrator to merge. Why things are as they are: [DECISIONS.md](DECISIONS.md).
+Being worked on now: nothing. The guides on how to play all 45 teams are finished and tested (Dec 27), and the owner said to stop there.
+Next: wait for the owner. If the Dragonite session changes new Team S's sets, rebuild its guide. Why things are as they are: [DECISIONS.md](DECISIONS.md).
 
 ## Versions
 | Version | State | Commit | Settings, files (sha256) | Evidence |
@@ -27,7 +27,7 @@ Engine build for the tournament test and the guide games: commit `58bfe059edca3d
 ## Running now
 Partly as of 08:10 UTC Dec 27 (from the session); counts were checked at 08:06.
 
-- **Guide games: every opening of 45 teams against 16 common tournament teams**, for the "how to play it" pages.
+- **Finished Dec 27. Guide games: every opening of 45 teams against 16 common tournament teams**, for the "how to play it" pages.
   - Command, from `teambuilder/`: `scripts/guide-games.sh DIR ROUNDS guides/teams/NN-....txt`, then the same with `CONFIRM=1` (replays the best openings on fresh games). ROUNDS: 3, then 16 with CONFIRM=1, for new Team S; 1, then 8, for every other team.
   - Then `node scripts/guide-picks.mjs --pack DIR/out TEAM...`: one JSON line a team.
   - Where: this machine, one team at a time in number order, about 15-20 minutes each (the owner ended the helper swarm at 08:45 UTC Dec 27). Done: see `guides/results`. The owner said on Dec 27 to stop when the guides are done: start nothing new after them, the forge search from the Martyrs included, unless asked.
@@ -39,14 +39,9 @@ Partly as of 08:10 UTC Dec 27 (from the session); counts were checked at 08:06.
 - **Weather teams on the ladder**, 180 games each planned: rain 73-91 is the one still short; dual, Charizard sun and Torkoal sun have passed 180.
 
 ## Next steps
-1. When teams finish, rebuild the guides, commit and push. Hand-written notes are `guides/notes/<slug>.json` (so far new Team S only).
-2. Update the claude.ai artifact: `node scripts/site.mjs --artifact FILE`, which embeds the guides; see `site/artifact.json` for the artifact and how to republish.
-3. Read the tournament test when it finishes (rule above); note it in docs/FORGE.md.
-4. Ask the integrator to merge so the website gets the guides. The App session builds a "How to play this team" view for any team with `src/guide.mjs`.
-5. Check whether the simulator reproduces the Martyrs' bad ladder record against one bot's Basculegion / Delphox / Kingambit / Salamence / Sneasler / Sylveon team: list f14 of `meta/ladder-field-2`, previews in `meta/ladder-field-2/previews-martyrs.json`.
-6. Then a forge search from the Martyrs with that list weighted up: fit field `ladder-field-2`, guard `tour-field`, holdouts `tour-field-2` and `tour-field-4`. New Team S is left to the Dragonite session.
-
-Waits on the owner: any change to the ladder, the circuit or the tournament pick.
+1. Nothing runs and nothing is planned until the owner asks.
+2. After any new guide result: `node scripts/guides.mjs`, commit `guides` and `site/guides`, update the artifact (`node scripts/site.mjs --artifact FILE`, see `site/artifact.json`), ask the integrator to merge. Hand-written notes are `guides/notes/<slug>.json` (so far new Team S only).
+3. An idea, only if the owner asks: a forge search from the Martyrs with list f14 weighted up; fit field `ladder-field-2`, guard `tour-field`, holdouts `tour-field-2` and `tour-field-4`. New Team S is left to the Dragonite session.
 
 ## Open questions and known faults
 - The simulator is a weak guide to which team is strong (docs/PEOPLE.md, docs/FORGE.md); real matches between people choose tournament teams.
