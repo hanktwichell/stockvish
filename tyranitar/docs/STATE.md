@@ -75,9 +75,6 @@ c7c9e216e433631118aa054106bc670cbb1e2e800331871f3a297ee195ac1b47  open.net
 - **Why this kind of judge** (`S/v13/jrep.txt`, 9,228 unseen turns of 1,633 games, over v1.12's settings; the trial judges, not `jS` itself): `jE`
   +0.11 ± 0.15 points a turn (first engine's judge), +0.16 ± 0.23 (played out); `jD` -0.08, -0.07.
 
-**Where there is room** (`S/v13/head.txt`): longer thinking and memory of earlier games gain nothing measurable; knowing the opponent's exact action
-would be worth +7.0 to +8.5 points a turn, which can't be reached.
-
 **Elsewhere:** Versus is running 2,000-game matches of v1.12. v1.11's final matches: ahead of Dragonite v1.9 and Metagross v0.2, about even with
 Salamence v1.4 with open sheets (49.6%), behind it with hidden ones (46.1%).
 
@@ -93,7 +90,7 @@ as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the 
 3. Then v1.14, the same way: teams and spreads are next after the judge. Nothing after v1.14 is authorised.
 4. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 
-Ideas: predictors for new match opponents; one shared memory of all our engines' games; why we use Protect less than Salamence. What v1.12 changed and how it was measured: [PLAYER.md](PLAYER.md), "v1.12"; its networks learned from the games
+Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents; one shared memory of all our engines' games; why we use Protect less than Salamence. What v1.12 changed and how it was measured: [PLAYER.md](PLAYER.md), "v1.12"; its networks learned from the games
 those measures used, so scores on them no longer count.
 
 ## Open questions and known faults
