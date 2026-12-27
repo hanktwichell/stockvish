@@ -1,4 +1,4 @@
-//! `asked ROWS.jsonl [ms=100] [threads=4] [start=0.65/0.05/0.2] [worlds=8] [out=FILE]`: what knowing more about the other side is worth. A row is a turn of a
+//! `asked ROWS.jsonl [ms=100] [threads=4] [start=0.65/0.05/0.2/0.05] [worlds=8] [out=FILE]`: what knowing more about the other side is worth. A row is a turn of a
 //! recorded game: `asks`, the same position as told to the player in several ways (as it was in the game, then with better guesses or the
 //! truth filled in), `names` for them, `truth`, the position with everything known, `me`, our side, and `acts`, what both sides did. The player
 //! chooses for each way; each choice is played against the real reply in the true position, 16 rolls of the dice, and judged by the value
@@ -16,7 +16,7 @@ fn moved(j: &Joint, a: &Battle, b: &Battle, me: usize) -> Option<Joint> {
 }
 fn main() {
     let a: Vec<String> = std::env::args().collect(); let num = |k: &str, d: usize| a.iter().find_map(|x| x.strip_prefix(k)?.strip_prefix('=')?.parse().ok()).unwrap_or(d); let (ms, threads, count) = (num("ms", 100), num("threads", 4), num("worlds", 8));
-    let text = std::fs::read_to_string(&a[1]).unwrap(); let lines: Vec<&str> = text.lines().collect(); let mut mind = Mind::standard(); let st: Vec<f32> = a.iter().find_map(|x| x.strip_prefix("start=")).unwrap_or("0.65/0.05/0.2").split('/').map(|x| x.parse().unwrap()).collect(); mind.start = [st[0], st[1], st[2], 1.0 - st[0] - st[1] - st[2]]; let mind = &mind;
+    let text = std::fs::read_to_string(&a[1]).unwrap(); let lines: Vec<&str> = text.lines().collect(); let mut mind = Mind::standard(); let st: Vec<f32> = a.iter().find_map(|x| x.strip_prefix("start=")).unwrap_or("0.65/0.05/0.2/0.05").split('/').map(|x| x.parse().unwrap()).collect(); mind.start = [st[0], st[1], st[2], st[3], 1.0 - st[0] - st[1] - st[2] - st[3]]; let mind = &mind;
     let first: Value = serde_json::from_str(lines[0]).unwrap(); let names: Vec<String> = first["names"].as_array().unwrap().iter().chain(first["givers"].as_array().into_iter().flatten()).map(|x| x.as_str().unwrap().to_string()).collect(); let n = names.len(); let out_file = a.iter().find_map(|x| x.strip_prefix("out=")).map(|f| std::sync::Mutex::new(std::fs::File::create(f).unwrap())); let next = std::sync::atomic::AtomicUsize::new(0); let odd = std::sync::atomic::AtomicUsize::new(0);
     let rows: Vec<(String, u64, Vec<[f64; 2]>)> = std::thread::scope(|s| (0..threads).map(|_| s.spawn(|| { let mut out = vec![]; loop {
         let z = next.fetch_add(1, std::sync::atomic::Ordering::Relaxed); let Some(l) = lines.get(z) else { return out }; let v: Value = serde_json::from_str(l).unwrap(); let one = || -> Option<(String, u64, Vec<[f64; 2]>)> {

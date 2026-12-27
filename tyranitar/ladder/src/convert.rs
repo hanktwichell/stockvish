@@ -73,6 +73,17 @@ pub fn position(b: &vs::Battle, base: &[Vec<tb::Mon>; 2], seed: u64) -> tb::Batt
             y.fallen = u.fallen; y.commanding = u.commanding; y.commanded = u.commanded.is_some();
         }
     }
+    // a switch in the middle of a turn: who still moves after it, and what this turn did to them
+    if b.request == RequestKind::Switch && b.mid_turn && b.queue[..b.qlen as usize].iter().any(|a| a.kind == vs::ActionKind::Residual) {
+        let mut acts = [tb::Act::Pass; 4];
+        for a in b.queue[..b.qlen as usize].iter().filter(|a| a.kind == vs::ActionKind::Move) {
+            let p = Pos { side: a.side, slot: a.slot }; let k = (a.side * 2 + a.slot) as usize; if b.sides[a.side as usize].active[a.slot as usize] != a.mon { continue; }
+            acts[k] = tb::Act::Move { slot: a.arg, target: p.from_loc(a.target_loc).map_or((1 - a.side) * 2, |q| q.side * 2 + q.slot), mega: false };
+        }
+        for s in 0..2 { g.sides[s].wide = b.sides[s].cond.wide_guard; g.sides[s].quick = b.sides[s].cond.quick_guard; for k in 0..2 { let i = b.sides[s].active[k]; if i == tb::NONE { continue; } let (u, y) = (&b.sides[s].mons[i as usize].vol, &mut g.sides[s].mons[i as usize].v);
+            y.flinch = u.flinch; y.help = u.helping_hand; y.endure = u.endure; y.roost = u.roost; if u.follow_me { y.follow = td::Fx::FollowMe; } else if u.rage_powder { y.follow = td::Fx::RagePowder; } } }
+        g.still_to_come(acts);
+    }
     g
 }
 
