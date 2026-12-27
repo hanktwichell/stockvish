@@ -476,3 +476,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - The first helper 1 had a processor without the matrix unit (AMX) and stopped at its own check; the builder closed it and opened a new one at 09:19 with the same job and branch. Neither helper has reported "same play" yet.
 - Decision: the limit is eight sessions running at once. Swaps are allowed, one after another, at most 14 opened for the first eight; after that the builder asks.
+
+## 2026-12-27 09:37: habit reader DROPPED; bar 3 has a fault; numbers of the big run (builder's commit 566003a18)
+
+- Recomputed from the raw files (5,400 pairs, whole runs resampled): +0.92 ± 0.62 points over the eight habits (7,200 games an arm), 2 needed: dropped. Against the player without a habit +1.9 ± 0.85, changing halfway +0.7 ± 1.6. Eight less none -1.0 ± 1.05: it learns how a weak player plays, not a habit. One strength of the reader, one engine.
+- Bar 3, habit half: the engine wins 95.0% there without any reader, so 5 points are left and 800 games a side can't show a likely gain. The builder's "no bot can pass it" goes too far: with 7,200 games this reader has a lower end above 0, without reading habits. Asked for a proposal to Hank: habits over a strong player, the gain larger than without a habit, enough games.
+- Both helpers passed the same-play check; 57 GB free on each.
+- Final test, fourth version: opponents now Tyranitar v1.11 and Metagross v0.3 (both released today), Salamence v1.5 if it passes. Builder's odds for bar 1: 15%. It says openly that our networks start from those inside v1.5. To Hank once v1.5's result is in, with the choice on bar 3.
+- Fresh teams: 148 unused sixes since Dec 24; 250 to 450 expected by Jan 7.
+- Big run: three lots of 2 million games, about 10 hours. Changed: the two sizes play each other (8,000 games at one second) to pick, not both against c64; then the winner plays c64 once, 16,000 games on new seeds, lower end above 50. Stops if a new player is clearly worse after a lot. Nothing starts before the two-helper result is checked.

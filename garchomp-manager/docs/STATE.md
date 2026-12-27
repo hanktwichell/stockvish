@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 09:22 UTC
+Updated: 2026-12-27 09:37 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -34,8 +34,9 @@ On the builder's machine unless said otherwise. This machine runs only a sleep t
 
 - **Two-helper test of training apart** (started 09:17 UTC on Dec 27, commit `03eace5c4`, 4 to 5 hours; helper sessions on branches `claude/garchomp-helper-1`, trains together, and `claude/garchomp-helper-2`, trains apart). Command: `candidate/lab/swarm/test.sh ROLE W MYBRANCH OTHERBRANCH`, instructions in `candidate/lab/swarm/HELPER.md`; skips finished steps after a restart. Rule: works if training in eight parts keeps at least 75% of the gain of training in one place, lower end above 50%, and 16,000 quick games aren't clearly below 50; under 50%: doesn't work; between: one repair (exchange every 100 steps).
 - Finished 09:08 UTC on Dec 27: the preview check. Averaging dropped, no ladder model not shown (LOG.md).
+- **Prepared, not started: the big run** (`candidate/lab/big/run.sh K N W`, eight helpers, three lots of 2 million games, about 10 hours). Starts only when the two-helper result has been checked by the manager. Reading rule: narrow against wide 8,000 games at one second picks; the winner against c64, 16,000 games on new seeds, lower end above 50, decides.
 - **Then, by itself** (`candidate/lab/queue/after2.sh`):
-  1. Check 2 step 2, a reader of opponents' habits: dropped if the mean gain isn't clear of zero or is under 2 points, or a control loses with its upper end below zero. 900 games a habit, 1,800 a control.
+  1. Done 09:35: check 2 step 2, the reader of opponents' habits, dropped (+0.92 ± 0.62 points, 2 needed; LOG.md).
   2. Count (b), do people keep a plan that won: 3,979 replays from 1,207 players fetched, nothing counted. Rule in the builder's log ("Rule for (b)").
   3. "All switches in one run" (many search settings switched at random in every game): first a trial; the run only if the trial behaves. Rule in the builder's log, commits `580252337` and `b68cbf06c`, with one change ordered at 08:01 UTC on Dec 27: base network **b64**, control **a64**, not c64, because c64 is now v1.5's battle network. It is in the script. What makes the run count: LOG.md, "control rule for the switches". A failed bundle would be a third failed lever.
   4. The free training run that learns from results alone: **only with the manager's OK**.
@@ -49,7 +50,7 @@ Calendar: final candidate frozen about Jan 8, final tests Jan 8 to 11, reserve t
 3. Follow Salamence v1.5's tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.
 
 ## Waiting on the owner (unanswered; don't nag)
-- (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No final candidate before that; internal versions may be built and compared.
+- (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No final candidate before that; internal versions may be built and compared. To be asked once Salamence v1.5's result is in, by Jan 7 at the latest, together with: (1) our networks start from the ones inside v1.5, (2) how to repair the habit half of bar 3.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.
 - Withdrawn on Dec 27, 08:01: whether Garchomp's machine should run test matches for Salamence. The match it was for has been played by Salamence itself. The four roads and their costs: builder's log, "Half page for the owner: which road next". None has been started.
