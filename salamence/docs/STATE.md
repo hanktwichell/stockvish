@@ -40,7 +40,7 @@ real Regidrago a Choice lock it did not have. Not Encore. v1.4 has the fault too
 (`relock`, commit `e8ad27070`: legal 6 of 6), position in `match/cases/illusion_lock.json`; `a95bbd37d` also fixes the check for a lone right-hand replacement. The tracker
 (`engine/harness/tracker.js`, Dragonite's folder) still mixes them up. Neither ladder team has a Zoroark, so it can't happen on the ladder with them. The hunts are over.
 
-### 1. v1.6 trials (`S/v16.d64.sh`; 2a running at 12:37, then 2b)
+### 1. v1.6 trials (`S/v16.d64.sh`; 2a's first half is done, 2b is training)
 A clone at `4a0851814` or later has `train.py --teach`. `W` = an output folder. 2b starts even if 2a fails.
 
 **2a. Preview network on who won ladder games, first half: passed, narrowly** (13:35). From `c128`, 10,166 games, share of who won explained: alone 1.18% as it was, 1.23%
