@@ -108,14 +108,18 @@ pub fn action(side: usize, slot: usize, a: tb::Act, opts: &[SlotChoice]) -> Opti
         }
     }
 }
-/// Zoroark's Illusion can leave the harness's record with nobody of theirs standing though a turn is asked for (Zoroark fell, and the
-/// one it looked like is on the bench). Then nothing can be aimed at; so whoever is known to be left takes the slot.
+/// Zoroark's Illusion can leave the harness's record with nobody of theirs standing though a turn is asked for: Zoroark fell while it
+/// looked like a partner, or the partner fell and Zoroark still looks like it. Then nothing could be aimed at. Zoroark is the one
+/// standing if it lives, else whoever is known to be left; its slot is the one without the fallen.
 pub fn someone_stands(v: &mut serde_json::Value) {
     if v["request"] != "move" { return; } let Some(o) = v["side"].as_u64().map(|x| 1 - x.min(1) as usize) else { return };
     let Some(l) = v["sides"][o]["pokemon"].as_array_mut() else { return }; let up = |x: &serde_json::Value| x["fainted"] != true && x["hpPercent"].as_f64().map_or(true, |h| h > 0.0);
     if l.iter().any(|x| !x["active"].is_null() && up(x)) { return; }
-    let Some(i) = l.iter().position(|x| x["revealed"] == true && up(x)) else { return };
-    let at = l.iter().find_map(|x| x["active"].as_u64()).unwrap_or(0); for x in l.iter_mut() { if x["active"] == at { x["active"] = serde_json::Value::Null; } } l[i]["active"] = at.into();
+    let is = |x: &serde_json::Value, n: &str| x["baseSpecies"].as_str().or(x["species"].as_str()).map_or(false, |s| s.starts_with(n));
+    let left = |f: &dyn Fn(&serde_json::Value) -> bool| l.iter().position(|x| up(x) && f(x));
+    let Some(i) = left(&|x| is(x, "zoroark") || is(x, "zorua")).or_else(|| left(&|x| x["revealed"] == true)) else { return };
+    let down: Vec<u64> = l.iter().filter_map(|x| x["active"].as_u64()).collect(); let at = (0..2u64).find(|k| !down.contains(k)).unwrap_or(0);
+    for x in l.iter_mut() { if x["active"] == at { x["active"] = serde_json::Value::Null; } } l[i]["active"] = at.into(); l[i]["revealed"] = true.into(); l[i]["brought"] = 1.into();
 }
 /// A Pokémon as Tyranitar builds it from a set, before anything happened to it. A move Tyranitar doesn't know does nothing.
 pub fn mon(m: &vs::Mon) -> tb::Mon {
@@ -157,10 +161,13 @@ mod tests {
         let mon = |n: &str, at: Option<u8>, hp: u32, seen: bool| serde_json::json!({"species": n, "baseSpecies": n, "ability": "", "item": "", "moves": ["protect", "psychic"], "nature": "modest", "hpPercent": hp, "fainted": hp == 0, "active": at, "revealed": seen, "brought": seen as u8});
         let side = |l: Vec<serde_json::Value>| serde_json::json!({"conditions": {}, "megaUsed": false, "pokemon": l}); let ours = || side(vec![mon("kingambit", Some(0), 100, true), mon("garchomp", Some(1), 100, true)]);
         let mut v = serde_json::json!({"request": "move", "side": 0, "turn": 9, "field": {}, "sides": [ours(), side(vec![mon("ditto", None, 100, false), mon("zoroark", Some(1), 0, true), mon("farigiraf", None, 44, true), mon("sneasler", None, 0, true)])]});
-        super::someone_stands(&mut v); let at = |v: &serde_json::Value| v["sides"][1]["pokemon"].as_array().unwrap().iter().map(|x| x["active"].as_u64()).collect::<Vec<_>>(); assert_eq!(at(&v), [None, None, Some(1), None]);
+        super::someone_stands(&mut v); let at = |v: &serde_json::Value| v["sides"][1]["pokemon"].as_array().unwrap().iter().map(|x| x["active"].as_u64()).collect::<Vec<_>>(); assert_eq!(at(&v), [None, Some(1), Some(0), None]);
         let (g, _) = super::read(&vgc::position::from_json(&v).unwrap(), 1); assert!(g.up(2) || g.up(3)); let mut l = vec![]; tyranitar::pilot::joints(&g, 0, 14, &mut l); assert!(l.iter().any(|(j, _)| matches!(j[0], super::tb::Act::Move { slot: 1, .. })));
+        // the real Farigiraf fell, and Zoroark, never seen as itself, still looks like it
+        let mut u = serde_json::json!({"request": "move", "side": 0, "turn": 9, "field": {}, "sides": [ours(), side(vec![mon("ditto", None, 0, true), mon("zoroark", None, 100, false), mon("farigiraf", Some(1), 0, true), mon("sneasler", None, 100, false)])]});
+        super::someone_stands(&mut u); assert_eq!(at(&u), [None, Some(0), Some(1), None]); let (g, _) = super::read(&vgc::position::from_json(&u).unwrap(), 1); assert!(g.up(2));
         // somebody stands: nothing changes
-        let mut w = v.clone(); w["sides"][1]["pokemon"][3] = mon("sneasler", Some(0), 0, true); let before = w.clone(); super::someone_stands(&mut w); assert_eq!(w, before);
+        let mut w = v.clone(); w["sides"][1]["pokemon"][1] = mon("zoroark", None, 0, true); w["sides"][1]["pokemon"][3] = mon("sneasler", Some(1), 0, true); let before = w.clone(); super::someone_stands(&mut w); assert_eq!(w, before);
     }
     /// Between turns the state holds only a count of Protects in a row; without it the search takes the next one for certain
     #[test]
