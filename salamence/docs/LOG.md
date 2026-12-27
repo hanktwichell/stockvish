@@ -546,6 +546,16 @@ The final match on `teams/final2.txt` started at 08:05 UTC: the same 1,200 games
 
 **A fault in the final match** (written at 11:45 UTC with 954 of 1,200 games played, 585 won, before the result is known): in one game against Tyranitar v1.10 (pair 145, game 1, lost) Salamence answered turn 9 with `move 4, move 4`, which the harness found illegal, and the fallback player chose instead. It is the first illegal answer in the match games on file. The code that lists and checks the choices is the same as in v1.4. Cause not known yet; both teams have Encore, so a wrongly followed lock is the first suspect. Rule (b) says "without faults", so by its wording this counts against v1.5 whatever the number of wins; the rule is not being changed after the fact. Dragonite v1.9 had one such fault too (pair 169, game 0).
 
+**Result of the final match** (ended 12:32 UTC; games in `match/results/v1.5/`):
+
+| Opponent | Won-lost | | 95% interval | v1.4 on the same games |
+|---|---|---|---|---|
+| Dragonite v1.9 | 369-231 | 61.5% | 57.8-65.2 | 362 |
+| Tyranitar v1.10 | 364-236 | 60.7% | 57.0-64.3 | 353 |
+| Together | 733-467 | **61.1%** | 58.5-63.7 | 715 |
+
+v1.5 minus v1.4 over the same 600 pairs: +1.5 points [-2.0, +5.0], so this match alone does not show v1.5 to be stronger; the simulator does (53.4% +- 1.5). Rule (b): the wins are there (733, 715 needed), "without faults" is not (the illegal answer above, in 1 of 1,200 games). By its wording the rule is not met. Whether v1.5 goes on the ladder all the same is put to the owner. No move took over 3 s. The brief's target (65% against each) is not met.
+
 **Shared with Garchomp's session** (08:10 UTC), which plans self-play on a larger scale: `c64` and `c128` to train on from, the team pools without names (`train/pool/`), `nets/human.bin`. If that plan is approved, larger self-play is
 theirs and its networks come back here; v1.6 then starts with the preview network on honest first positions, a cheaper wide network and the late rounds against Tyranitar. If not, self-play goes on here in small rounds.
 
