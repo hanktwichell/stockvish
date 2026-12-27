@@ -56,3 +56,22 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 
 ## Recorded 2026-12-27: leave the live opponent memory files alone for now (who decided: not recorded)
 - Why: whether to correct them after an old memory bug is a question waiting for the owner, via the Integrator.
+
+## 2026-12-27: a pair of predictors for each ladder, chosen by `TYR_LADDER=open` (v1.12 candidate, session)
+- Why: each ladder does best with its own. A joint picks predictor scored 3.28 against 3.12 on the normal ladder (surprise, lower is better).
+- The best-of-three pair is fitted on both ladders' games with best of three weighted more. On the newest 1,749 games: turns 2.134 to 1.924, picks
+  3.776 to 2.724; on 5,396 turns +1.01 ± 0.34, +0.67 ± 0.30, +1.23 ± 0.43 points a turn over v1.11's settings (three judges). This meets the
+  entry "a best-of-three predictor only if clearly better".
+- Rejected: one joint pair for both ladders.
+
+## 2026-12-27: v1.12 counts on the ladder's predictors from the start: `TYR_TRUST=0.9/0.02/0.05/0.95` (session)
+- Replaces v1.11's starting trusts for this candidate (normal 0.65/0.05/0.2, best of three 0.3/0.05/0.5); `TYR_TURN=0.95` stays.
+- Why: on 12,493 unseen turns 0.9 was even or slightly better than 0.65 (+0.12 ± 0.13, +0.13 ± 0.13, +0.01 ± 0.19 points a turn), meeting the
+  rule set before the run.
+
+## 2026-12-27: ship networks refitted on everything, the test games included (session)
+- Why: predictors go stale within days. Consequence: scores on those games no longer count for the shipped files.
+
+## 2026-12-27: the v1.12 candidate is frozen and its pass checks started (session)
+- Same pass rule as above. Its first half by the second route (gain on real ladder turns, no judge against) is met on both ladders; games against
+  v1.11 with the ladder setup, against Salamence and Dragonite, safety checks and unit tests are still to come.

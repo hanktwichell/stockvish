@@ -1,19 +1,19 @@
 # Tyranitar: state
 
-Updated: 2026-12-27 08:01 UTC
+Updated: 2026-12-27 09:07 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
-changing metagame, and to be stronger than Dragonite. v1.11 is in play on both ladders. v1.12 is a candidate that exists **only on the
-session's machine (not pushed)**; its predictors are still being fitted and tested. Next: finish those, then gate the candidate against v1.11.
+changing metagame, and to be stronger than Dragonite. v1.11 is in play on both ladders. The v1.12 candidate is **frozen, exists only on the
+session's machine (not pushed)**, and its pass checks have been started. Next: read them; if it passes, unit tests, port as 1.12.0, hand over.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
 | v1.11.0 | in play, normal and best-of-three ladders, since 2026-12-27 05:10 UTC | `61d36946a` | below | 888-712 (55.5% ± 2.4) against v1.10, 2 s a move, 1,600 games, open and hidden sheets; ladder setup on our 15 teams 425-375; even with v1.10 on real ladder turns ([PLAYER.md](PLAYER.md)) |
 | v1.10.0 | replaced by v1.11 | `c1970a17d` | | 849-751 against v1.9 |
-| v1.12 | candidate, no number until it passes; **not pushed** | none | new `ladder` predictors, `press` | partial, see Next steps |
+| v1.12 | frozen candidate, pass checks queued; no number until it passes; **not pushed** | none | below | gain on real ladder turns on both ladders; games not yet run |
 
 v1.11 settings (`FILE` is the memory file, `.../` the build folder):
 - Normal ladder: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.65/0.05/0.2/0.95 TYR_TURN=0.95`
@@ -35,46 +35,65 @@ c37277cddca5f1df83782ab991f0d535a0030386e6bc72b3646fd8f235f057e4  dragonite.pick
 65218cc92ad03804cb3b7591dbf5895cae02e5b773dfca25b390c912d6876c62  people.picks
 ```
 
-## Running now
-Both on the session's machine; `S` below is its scratch folder. Cut off, `replies` starts again from nothing.
+v1.12 candidate (`S` is the session's scratch folder, see below): binary `S/cand`, source `S/exp12/tyra`, new networks in its `data/`.
+- Normal ladder: v1.11's spec, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95`
+- Best of three: v1.11's open-sheet spec, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95 TYR_LADDER=open`
 
-- **Which starting trust goes with the new turn predictor.** `replies` on 12,493 unseen ladder turns.
-  - In `S/v12`: `./replies_a S/lad2/g3.jsonl S/lad2/g3.rec ms=200 threads=4 every=1 play=8 'try=sharp=50,ladder=w1.net;sharp=50,ladder=w1.net,start=0.9/0.02/0.05/0.01'`
-  - `replies_a` is built from the unpushed candidate. Started 07:48 UTC, about an hour. Output `S/v12/rep2.txt` (empty until the end), not pushed.
-  - Rule: use the start `0.9/0.02/0.05` if it is better than or even with `0.65/0.05/0.2`; else keep `0.65/0.05/0.2`.
-- **Data for a best-of-three predictor** (that ladder has open team sheets and no predictor learned from it; one regular is 46% of its matches).
-  - `python3 get.py` in `S/v12/b3`: downloads our own public best-of-three replays slowly; 6,994 to get, about 5,300 done at 08:00 UTC. It skips what
-    it already has, so it resumes. Then `prep.sh` there turns them into training rows.
-  - Rule: if the fitted predictor isn't clearly better on the newest best-of-three games, it isn't used.
+sha256:
+
+```
+899cffdb34bfaf44a9b8fedaf312a5241c828df43b105bc162866868c2da4398  cand
+01dfa0f797fae133dfd3f50f467a6efc46e88e884e77f08fed96deeed0d617dc  ladder.net
+0a69077210905a48336b20280898951bdf0a8bfb0f538dc664f1e84b22d61e96  ladder.picks
+b02574c922f605fbf77e59349ac2642d04a4d8875e06c755376f2c4b1f644771  open.net
+e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
+```
+
+## Running now
+On the session's machine: `bash S/v12/queue.sh`, started about 09:07 UTC. Outputs are not pushed. Started again, it skips finished parts.
+Read each only when it is whole. At 09:06 UTC it was still waiting for a picks check on best-of-three games (`brought_a`, output
+`S/v12/b3/br.txt`), so the games below had not begun. In order:
+
+| Part | Command and games | Compare with | Passes if |
+|---|---|---|---|
+| Ladder setup against v1.11 | `S/v12/ownall.sh`: 800 games, our 15 teams, half open, half hidden, about 85 min; results `S/v12/own`, read with `S/v12/own.py` | the games are head to head with `te36` | not behind v1.11 beyond the error margin |
+| Salamence v1.0 | `S/v11/sal.sh P2`: 960 games, `S/v9/sw/P2*` | arms `D1`, `D1h` there | not worse than v1.11 on the same games beyond the error margin |
+| Dragonite v1.7 | `S/v10/vd.sh cand`, 25 parts of 40 (1,000 games), `S/v10/d/cand_*` | `te35_*` there | the same |
+| Safety | `S/gateO.sh`: 420 games, log `S/ready/gateO.log` | | no errors, fallbacks, illegal or slow moves |
+
+The stored comparison runs (`D1`, `te35`) use build `te35`, a different file from the ladder-setup baseline `te36`.
 
 ## Next steps
-1. Fit the best-of-three predictor.
-2. Refit both predictors (turns and picks) on all games including the newest, for shipping.
-3. Build the candidate; ladder-setup games against v1.11 (`S/v12/ownall.sh`, 800 games, about 85 min); then Salamence v1.0 and Dragonite v1.7, unit
-   tests and safety. The pass rule is in [DECISIONS.md](DECISIONS.md) (2026-12-27).
-4. Only if it passes: port `S/exp12/tyra` to `tyranitar/` as 1.12.0 (version in `Cargo.toml` and `ladder/Cargo.toml`, lock files, README, a section
-   in `docs/PLAYER.md`), merge `main`, push, send commit and settings to the Integrator, tell the Versus session commit and settings.
-   If it fails: don't send it; tell the owner why.
-5. v1.13, then v1.14, the same way (owner's authorisation). Nothing after v1.14 is authorised.
+1. Read the queue's results against the rules above and in [DECISIONS.md](DECISIONS.md) (2026-12-27). If it fails: don't send it; tell the owner why.
+2. Run the whole unit test suite.
+3. Port `S/exp12/tyra` to `tyranitar/` as 1.12.0 (version in `Cargo.toml` and `ladder/Cargo.toml`, lock files, README, a section in
+   `docs/PLAYER.md`), merge `main`, push, send commit and the settings above to the Integrator, tell the Versus session commit and settings.
+4. v1.13, then v1.14, the same way (owner's authorisation); refit all four networks on the newest games. Nothing after v1.14 is authorised.
 
 Ideas for later: habits per opponent kept in memory; predictors for new match opponents; one shared memory of all our engines' games; why we use
 Protect less than Salamence.
 
-### What is in the v1.12 candidate (not pushed)
-Figures are the session's; "seen" means the handoff writer found them in a result file on the machine.
+### What is in the candidate
 - `press` (0.05, `TYR_PRESS`): a small bonus in the search for winning sooner and keeping HP, because v1.11 dawdles in won games. Against a random
   player: mean turns 5.13 to 4.58, games over ten turns 14 to 3 of 600, games lost 4 to 1.
 - Illusion (Zoroark): also handles a partner falling while the disguised one still stands.
-- A larger predictor of opponents' turns (`Knows`: knows species, items, moves, damage, speed; `tools/knows.py`). On 2,201 newer ladder games not
-  learned from: surprise 2.043 to 1.894, first guess right 38.1% to 41.8% (new figures seen).
-  On 12,493 of those turns, win chance a turn over v1.11's predictor: +0.35 ± 0.18 (own judge), +0.27 ± 0.17 (first engine's), +0.35 ± 0.23 (played
-  out) (seen, `rep1.txt`). That was the earlier fit `q2.net`; the one under test now is `w1.net`, fitted with the newest games weighted more.
-- The picks predictor (`ladder.picks`) refitted on newer games: surprise 4.09 to 3.12 (even guessing 4.41), exact plan 10.6% to 23.4% (seen, `rw`
-  fit). Our own picks: +0.85 ± 0.37 points a game over today's setup when counted on at 86% (start 0.9/0.02/0.05) (seen).
-- The new network files are not yet in the candidate's `data/`, which still equals v1.11's; they lie in `S/v12` (`*.net`) and `S/v12/pk` (`*.picks`).
+- A larger predictor of opponents' turns (`Knows`: knows species, items, moves, damage, speed; `tools/knows.py`), and refitted picks predictors,
+  one pair for each ladder (`ladder.*`, `open.*`), chosen by `TYR_LADDER`.
+
+Gains over v1.11's settings on unseen ladder turns, points of win chance a turn, 95%:
+
+| | own judge | first engine's | played out | files |
+|---|---|---|---|---|
+| normal ladder, 12,493 turns, start 0.9/0.02/0.05 | +0.62 ± 0.19 | +0.47 ± 0.17 | +0.46 ± 0.24 | `S/v12/rep2.txt` |
+| best of three, 5,396 turns | +1.01 ± 0.34 | +0.67 ± 0.30 | +1.23 ± 0.43 | `S/v12/b3/rep.txt` |
+
+Surprise (lower is better). Best of three, newest 1,749 games: turns 2.134 to 1.924, picks 3.776 to 2.724 (exact plan 7.3% to 31.1%). 708 newer
+normal-ladder games (night to Dec 27): turns 2.03 to 1.84, picks 4.02 to 3.33. These were measured before the last refit: the shipped networks
+(`S/v12/new/ship.sh`) learned from those test games too, so **scores on them no longer count** for the shipped files.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
+- The v1.12 gains on ladder turns are replayed turns, not games.
 - v1.11 dawdles in won games (`press` is meant to fix it).
 - "errors" counted in some runs are refused Protects under a hidden Imprison: harmless.
 - Stale predictors lose value within days; the old `ladder.picks` (7,439 older games) had.
@@ -84,10 +103,10 @@ Figures are the session's; "seen" means the handoff writer found them in a resul
 
 | What | Size | To make again |
 |---|---|---|
-| `S/exp12/tyra`: **v1.12 candidate source, not pushed** | 7.3 MB | can't be, except by writing it again |
+| `S/exp12/tyra`: **v1.12 candidate source and networks, not pushed**; `S/cand` its build (22 MB) | 8.1 MB | source can't be, except by writing it again; networks by `S/v12/new/ship.sh` |
 | `S/v12/g`: training rows (about 18 million numbers) | 1.8 GB | about 15 min: `tools/ladder_decisions.js`, `engine/tools/logs/ingest.js`, `ladder/`'s `decisions` (candidate's version) |
 | `S/v12/pk`: preview rows and fitted picks | 258 MB | about 15 min, the same with `PREVIEW=BOOK.json`, then `picks` and `tools/picks.py` |
-| `S/v12/b3`: best-of-three replays and rows | 45 MB, growing | download again (under an hour of requests); holds players' names, never commit |
+| `S/v12/b3`: best-of-three replays and rows | in `S/v12` (3.4 GB in all) | download again (under an hour of requests); holds players' names, never commit |
 | `S/book.json`: real tournament teams, used for `tp=` and `PREVIEW` | 0.65 MB | how it was made is not recorded here |
 | `S/v9/recteams.txt`: 100 tournament teams for matches | 92 KB | not recorded here |
 | Self-play positions for the judge: `S/op`, `S/v11/g`, `S/v11/vs` | 13 + 6.5 + 7.8 GB | **can't be made again cheaply** (days of compute); `judge.net` itself is in `tyranitar/data` |
