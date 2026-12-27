@@ -100,3 +100,16 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 - **What:** it counts if `a64` or "a third fewer steps" is clearly below zero in the first half, and neither is clearly above in either half; time is priced within the same half, at the dear end where the price isn't known.
 - **Why:** with `a64` alone 13 of 100 sound runs would be thrown away (5 with `b64` before). The price: a tool that sees nothing gets through 5 times in 100 instead of 2.5.
 - **Who:** builder's proposal; manager agreed and added the rule for time. Settles the point left open in "switches on `b64`" above. No number seen.
+
+## Dec 27, 08:05: new date and plan; two failed levers no longer stop the work (overturns the stop rule in "Dec 26: order of work approved")
+- **What:** the best bot by Jan 8 to 14, better than the newest Salamence at the least; aim and six bars unchanged. Self-play on up to eight helper sessions; two first, six more only after the manager has seen their result. Not covered: money, rented hardware, more ladder play, pull requests, merging, the name.
+- **Why:** the owner wants a stronger bot even if it misses the benchmarks, and more machines are the one lever with a known, if slow, return. **Who:** the owner; reading of the owner's words by the manager. Plan: [`SWARM.md`](SWARM.md).
+
+## Dec 27, 08:42: starting from Salamence's round-10 networks is allowed
+- **What:** we may train on from `c64`/`c128`. It must be said openly, as a limit on what a win over Salamence means. **Rejected:** starting from nothing (costs days). **Who:** manager and Salamence's session.
+
+## Dec 27, 09:08: averaging judges at preview dropped; preview without the ladder model back of the queue
+- **Evidence:** −0.40 ± 0.92 and +0.56 ± 1.09 points over 600 pairings, one look (log, "Preview check"). Counts as a small idea, not a main lever. **Who:** by the rule; the manager confirmed the numbers with its own program.
+
+## Dec 27, 09:19: a helper without AMX is replaced, not adapted
+- **What:** the first helper 1 landed on a processor without the matrix unit; its session was closed and a new one started. **Why:** without AMX the network runs several times slower and games aren't identical, so the comparison would break. **Rejected:** a second build with its own reference. **Who:** builder.

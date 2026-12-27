@@ -1606,3 +1606,7 @@ Fixed: (1) colours of Florges, Furfrou and Alcremie that our dex doesn't list no
 ## Two-helper test: the trial here passed, the helpers start, 09:16 UTC
 
 `test.sh` ran from start to end on tiny numbers, both roles side by side against a local stand-in for GitHub: same games on both, training stopped by force and carried on gives the same network to the bit as training straight through. The trial's numbers mean nothing (12 games a shard). Four faults repaired on the way: scripts called without `bash`, a missing log folder, a number format the optimizer's file wouldn't load again, and folder names in the reference line. `reference.txt` was taken twice here and agrees. Hank, directly to this session (about 08:56 UTC): "keep cooking, start the two helpers when ready". The rule of 08:45 stands.
+
+
+## Helper 1's machine had no AMX, replaced, 09:19 UTC
+Expected: every cloud machine is like this one. Happened: the first helper 1 got a Xeon at 2.60 GHz without the matrix unit (AMX) and stopped at the first check, as written; nothing had run. Its session was closed and a new one started at 09:19 with the same job and branch; still two helpers. That one and helper 2 passed the processor check. So one machine in four (this one counted) couldn't be used; with eight helpers expect a few to be swapped, a minute each. Nothing in the rule changes.

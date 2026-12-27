@@ -1,12 +1,13 @@
 # Garchomp: state
 
-Updated: 2026-12-27 08:03 UTC
+Updated: 2026-12-27 09:25 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
-Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot exists yet:** two levers failed their tests (49.3 ± 2.4 and 51.06 ± 2.01).
-The base is Salamence v1.4; the owner answered the ceiling report with "keep going". Running now: the preview check (one look at 600 pairings, expected about 09:10 UTC Dec 27),
-then a queue that runs by itself. Next: report the preview check to the manager against its rule.
+Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot exists yet:** two levers failed their tests (49.3 ± 2.4 and 51.06 ± 2.01), and averaging judges at preview was dropped too (−0.40 ± 0.92).
+**The plan since Dec 27, 08:05** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. The way there is far more self-play on helper machines (cloud sessions, at most eight). Two failed levers no longer stop the work; failures are still written down as failures.
+**Now:** two helpers test whether training in eight separate parts works; here a queue runs by itself (habit reader, count (b), the switches' trial).
+**Next:** read the helpers' result by its rule and send it to the manager; six more helpers start only after the manager has seen it.
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -27,19 +28,18 @@ then a queue that runs by itself. Next: report the preview check to the manager 
 Bar odds as last given (bars 1 to 6): 1%, 5%, 5% (20% if built for it), 75%, 5%, 50% ([`CEILING.md`](CEILING.md)).
 
 ## Running now
-The manager's order: preview check, check 2 step 2, count (b), switches' trial, switches. On this machine `night6.sh`, then `after2.sh` (replaced `after.sh` at 08:01, before that had started anything). Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
+The manager's order here: check 2 step 2 (running since 09:08), count (b), switches' trial, switches; `after2.sh` does all but the last. Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
 
-**1. Preview check**, running. Seed 25, 600 pairings, timed, nothing else that computes beside it. Started 04:59:55 UTC Dec 27; 441 of 600 at 08:02; expected end about 09:10. Source `lab/src/bin/leads.rs` at commit `d3d4c61e9` (from the binary's build time). Resumable per pairing: same command.
-```
-P=$N/c128.bin; Q=pv=6800:learn=1
-leads sal:$R:$Q~0.5,sal:$R:$Q~0.5@$R+$J+mg=$M,sal:$P:$Q~0.5,sal:$P:$Q~0.5@$P+$J+mg=$M,sal:$R:$Q "sal:$R:steps=100,sal:$R:steps=100|mg:$M:steps=100:floor=1" 0,mg:$M:pv=6800 $D l25.txt 600 4 25 12 0 12 $R,$R+$J+mg=$M,$P,$P+$J+mg=$M
-```
-- Output `l25.txt` (here `S/truth/`), **not pushed until finished; don't look before 600**. Read once: `python3 leads.py <l25.txt> 12 4 3-2,4-0,1-0,2-0`
-- Ways: 0 today's (r8), 1 r8 + n122 + `J0` averaged, 2 `c128`, 3 `c128` + n122 + `J0`, 4 no ladder model.
-- Rule ([log](LOG.md), "final rule", "Four decisions"): **way 3 against 2** (decides about averaging) and **way 4 against 0**: pass at 1.0 point or more, widest interval clear of zero, above nothing against each of the two opponents; dropped if the upper end is under 1.0; else not shown. Way 1 against 0 is only described; way 2 against 0 is Salamence's gain, no lever of ours. A way-4 pass must repeat on top of `c128`. Not read if the averaged or wide judge doesn't like its own plans clearly more than r8 does.
-- Follows: a pass earns one repeat on new pairings, not a match. "Not shown": back of the queue, no second long run without a new reason. Odds given: 1 in 4. Result to the manager first.
+**1. Two-helper test**, on two other machines (cloud sessions "Garchomp helper 1" and "2"). Branches `claude/garchomp-helper-1` (trains in one place) and `claude/garchomp-helper-2` (in eight parts); each is one commit that is replaced each time; read `swarm/status.txt` there. Expected end about 14:00 UTC Dec 27.
+- Scripts and instructions: [`../lab/swarm/`](../lab/swarm/HELPER.md); one command a helper: `test.sh ROLE W MYBRANCH OTHERBRANCH`, resumable.
+- Both make the same 350,000 games by `c64` (shards 101 to 135, 10,000 each; shard number = seed) and train from `a64`: 12,000 steps in one place, or 8 parts of 1,500 steps with an exchange every 250.
+- Rule, by the *share of the gain kept*: works at 75% or more with the lower end above 50%; doesn't work below 50%; between: one repair (exchange every 100 steps). Also 16,000 quick games apart against together, not clearly below 50. If training in one place shows no gain, the test says nothing. ([log](LOG.md), "Two helpers")
+- Also to report: games a second, disk, restarts, usage allowance an hour.
+- **The first helper 1 had no matrix unit (AMX) in its processor and was replaced at 09:19.** Cloud machines differ; expect this again when six more start.
 
-**2. Check 2 step 2**, queued in `after2.sh`. Habit reader on (`read`) and off (`base`) against players with one habit; no clock. Binary `cl` from `lab/src/bin/cl.rs`, `lab/src/fixed.rs` at commit `470a2297c`. Resumable by run (`.done` files; step 1's 36 base runs are reused).
+**Done: preview check** (09:08): averaging on `c128` −0.40 ± 0.92, dropped; no ladder model +0.56 ± 1.09, not shown, back of the queue; `c128` against v1.4's network +1.07 ± 1.04, Salamence's gain. Raw: `../results/phase1/preview/l25.txt`.
+
+**2. Check 2 step 2**, running in `after2.sh`. Habit reader on (`read`) and off (`base`) against players with one habit; no clock. Binary `cl` from `lab/src/bin/cl.rs`, `lab/src/fixed.rs` at commit `470a2297c`. Resumable by run (`.done` files; step 1's 36 base runs are reused).
 ```
 BIG=1 bash habits.sh base OUT <path>/cl; BIG=1 bash habits.sh read OUT <path>/cl; python3 habits.py OUT    # 216 .done files
 ```
@@ -64,21 +64,26 @@ many 100 $D run100.txt PAIRS 4 SEED $N/b64.bin $N/a64.bin $L     # then 400 ... 
 python3 many.py run100.txt run400.txt
 ```
 - Base `b64`, control `a64` (`c64` is v1.5's battle network). The run counts if, in the first half (100 steps), `a64` or "a third fewer steps" is clearly below zero (95%), neither is clearly above it in either half, and neither empty switch is clear of it at 99% in either half. Both controls are reported whichever carried the run. Time is priced by "a third fewer steps" of the same half; where that isn't clearly below zero, slower switches pay the dear end of its interval and faster ones get nothing. `many.py` does all this. A switch goes on if its time-corrected gain has its lower end above zero in one half, is above zero in both and at least +0.4 on average.
-- Survivors alone go to a second run (`ONLY=<hex mask>`, each on at 0.5, new seed), **only whose numbers may be quoted**; those clear of zero form one bundle (`ON=<mask> MS=1000`): 4,400 games at one second, lower end above 50, otherwise a failed lever. ([log](LOG.md), "All switches in one run", "Four decisions")
+- Survivors go to a second run **on our own new network** (`ONLY=<hex mask>`, each on at 0.5, new seed; the mask always gets `7<<28` added: "a third fewer steps" and both empty switches), **only whose numbers may be quoted**; those clear of zero form one bundle (`ON=<mask> MS=1000`): 4,400 games at one second, lower end above 50, otherwise a failed lever. ([log](LOG.md), "All switches in one run", "Four decisions")
 - Limits: `b64` is `c64`'s parent, and a gain must still be shown on the network we would play with. `a64` is a weaker control than `b64` was, hence the second one beside it (agreed with the manager, 08:02; log, "The controls of the switches' run, final rule"). No other change after the trial, apart from faults.
 
 ## Next steps
-1. Report the preview check to the manager (above).
-2. Score `c128` alone on the 3,000 truth positions (10 min, no clock), for Salamence and the manager.
-3. Nothing on road 1: the 13-hour match is struck (`c128` v `c64` at 1 s: 49.3 ± 2.2), there is no v1.5 v v1.4 match here either (Salamence has its own), and the question about road 1 is withdrawn from the owner. ([log](LOG.md), "Four decisions")
-4. Tell Salamence and the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them.
-5. Update `CEILING.md` if results change it.
-6. If count (b) holds (agreed): check 1's tool on real people's previews.
+1. Check 2 step 2, count (b), the switches' trial: read each by its rule, log, push the raw files, tell the manager. Then start the switches' first run.
+2. Two-helper test: the same. If it works and the manager agrees: six more helpers, then 6 million games in three lots of 2 million, each played by the network trained on the lots before. If not: tell the manager and Salamence at once.
+3. **Kill point, Dec 29:** 8,000 games at one second, two network sizes, only picks (stops if both upper ends are under +0.5); 16,000 games on new seeds decide, lower end above 50.
+4. **By Dec 30:** bring [`FINAL_TEST.md`](FINAL_TEST.md) up to date (newest engines, hours on eight helpers, what was tuned on what, the starting network said openly); count fresh teams since Dec 25 and reserve the final test's set first.
+5. **About Jan 5 to 7:** strength test against the newest Salamence that has passed its tests: real Showdown, 2 s, 8,000 paired games, lower end above 50, at most two tries.
+6. **About Jan 8:** freeze; then the final test.
+7. If count (b) holds (agreed): check 1's tool on real people's previews.
+8. Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).
+
+**Agreed with Salamence** (08:08 and 08:43): we may train on from `c64`/`c128` and say so; it leaves self-play to us and takes nothing of ours before our strength test or Jan 7.
+**Usage allowance is shared by all sessions:** one or two reading agents at a time, no fan-out while helpers run.
 
 **Waiting on the owner**
-- Accept or change [`FINAL_TEST.md`](FINAL_TEST.md) (a proposal, not accepted), and which Salamence is the opponent.
-- Which of roads 2 to 4 next, if any ([log](LOG.md), "Half page for the owner"; the question about road 1 is withdrawn). Until the owner writes a choice, none of them starts.
+- Accept or change [`FINAL_TEST.md`](FINAL_TEST.md); needed by Jan 7, the manager asks.
 - Copies of our older engines inside the bot (builder's advice: no). A measurement against about ten strong players. The engine's name.
+- Not allowed without a new word from the owner: money, rented hardware, more ladder play, pull requests, merging.
 
 ## Standing rules
 - Frozen versions are met only in the final test and never in anything fitted: no v1.4 replies, no frozen Metagross network n122. Older Metagross n76, older Salamence and Dragonite v1.8 are allowed.
@@ -97,7 +102,6 @@ Scratch folder of the session (`S` in the queue scripts). Sizes on Dec 27.
 
 | What | Size | To get it again |
 |---|---|---|
-| `truth/l25.txt` (running test) | 60 kB and growing | will be pushed; else rerun, about 4 h alone on the machine |
 | `rep/p.jsonl`, `b.jsonl` (3,979 and 1,000 public replays: teams, plans, results; players as salted numbers) | 19 MB with the rest of `rep/` | `lab/people_fetch.py`, about 45 min, not the identical set. **Must not be pushed** (the second file holds names) |
 | `r10/*.bin` | 7.9 MB | `salamence/nets/round10/` on `claude/determined-brown-qly6k4`, commit `5a3d13118` |
 | `n76.bin` (older Metagross network) | 1 MB | from git commit `242be4308` |
