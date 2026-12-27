@@ -619,3 +619,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Answer:** the owner wrote in this session: "add some morehelpers." No number given; read as up to six, only as many as have work ready.
 - **Not covered:** storing game files in a draft release is still unanswered, so new helpers can't feed the training yet.
 - **Decision:** builder asked to start them for work with small results: the rest of the full-time switches run (only if it splits by pair number and the machines are equally fast), the fault check, bar 3's habit half, later the deciding match. Rules, totals and single looks unchanged.
+
+## 2026-12-27 23:42: game files may go through a draft release
+
+- **Question:** may the builder store training game files temporarily in an unpublished draft release and delete them after use?
+- **Answer:** the owner wrote in this session: "yes builder may store the training game files temporarily in an unpublished draft release on your stockvish repository, and delete them after use".
+- **Decision:** relayed with the quote. One small file first (up, down, checksum, deleted). Helpers join only at a round's start with fresh seeds; size of a round, rules and looks unchanged. The exploiter test may finish if new helpers cover the next round's games.
