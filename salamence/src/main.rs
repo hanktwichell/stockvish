@@ -102,17 +102,17 @@ impl Table {
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12;
         let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
-        let wide = self.s.wide.as_mut().map_or(false, |(n, st)| preview::quick(n, st, &w, left));
-        let (n, st) = match self.s.wide.as_mut() { Some((n, st)) if wide => (*n, st), _ => (self.s.net, &mut self.s.st) };
+        let wide = self.s.wide.as_mut().map_or(false, |(n, st)| preview::quick(n, st, if self.s.grid { &w[..1] } else { &w }, left));
+        let (n, st, x) = match self.s.wide.as_mut() { Some((n, st)) if wide && !self.s.grid => (*n, st, None), x => (self.s.net, &mut self.s.st, x.filter(|_| wide).map(|(n, st)| (*n, st))) };
         let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
-        let f = preview::preview(n, st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref());
+        let f = preview::preview(n, st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref(), x);
         let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
         let ix = &v[0].1.source_index[1 - me]; let six = list(&self.state, 1 - me).iter().map(name).collect();
         if self.theirs.len() > 40 { self.theirs.remove(0); }
         self.theirs.push(Theirs { six, guess: f.guess.iter().map(|(c, p)| (c.0.map(|i| ix[i as usize] as u8), *p)).collect() });
         let mut l: Vec<_> = f.mix.iter().filter(|x| x.1 > 0.005).collect(); l.sort_by(|a, b| b.1.total_cmp(&a.1));
         let pol: Vec<String> = l.iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", team_choice_string(&v[0].1, &c.0))).collect();
-        Ok(format!("info worlds {} searches {} value {:.3} judge {}\nbestmove {}\npolicy [{}]", w.len(), f.refined, f.value, if wide { "wide" } else { "battle" }, team_choice_string(&v[0].1, &c.0), pol.join(",")))
+        Ok(format!("info worlds {} searches {} value {:.3} judge {}\nbestmove {}\npolicy [{}]", w.len(), f.refined, f.value, if !wide { "battle" } else if self.s.grid { "both" } else { "wide" }, team_choice_string(&v[0].1, &c.0), pol.join(",")))
     }
     /// The slots' choices Showdown's request allows, when the state says.
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }

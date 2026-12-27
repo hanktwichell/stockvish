@@ -663,3 +663,12 @@ Measured here on 8 recorded previews at 7.2 s with four running at once: with `S
 **`e128`: failed** (training ended 21:28 UTC). Value loss on the held-out positions of shard 24: +0.0002 +- 0.0025 against `c128`; the rule asked for less. Its preview match is not played. So round 11 gives nothing for v1.6: 300,000 more games taught neither size anything. Self-play from networks that already play like this has stopped paying.
 
 **The ladder, Team S Snow:** v1.3's round is over, 155 of 250 (62.0%); v1.2 147 of 253. The integrator's fit, which allows for the opponents each met: v1.3 over v1.2 +73 +- 68 rating points, v1.4 over v1.3 +1 +- 71. v1.4 at 114 of 184.
+
+### v1.6, the second plan: a wide preview the ladder machine can afford (from 22:50 UTC, Dec 27)
+`pvnet=own:pvgrid=1`: the battle network judges the 90 x 90 starts in all four worlds, as in v1.4; `c128` judges them in the likeliest world only (8,100 positions instead of 32,400), and where it differs there it corrects the table; all searches are the battle network's, which are faster. Here, without tiles and with four running at once: 48 to 62 searches against 61 to 71 without the wide network. `pn=N` limits the number of searches, so that a test can match another machine without depending on time. The simulator plays with open sheets, so with one world: there `c128`'s table simply takes the place of the battle network's.
+
+**Rules, set beforehand:**
+1. Main test, at the ladder machine's speed: v1.5's battle network with this preview against v1.4 as it is on the ladder, 3,600 games, seed 9303; v1.4 with 50 preview searches, the new one with as many as the ladder machine manages by the integrator's count (35 if there is no count when the machine here is free). The interval must be clear of 50%.
+2. On this machine it must not lose to v1.5 as frozen: lower end above 48.5% over 3,600 games at `pv=1500`.
+3. Then v1.6 is frozen (with the lock repair and the speed check) and plays the Showdown match on a freshly drawn locked team set, with `SAL_NOTILES=1`, and v1.4 plays the same games: not fewer wins, and no faults.
+This is the second comparison with v1.4 for the ladder machine (the first: 51.1% +- 1.5, failed); if it only just passes, that has to be kept in mind.

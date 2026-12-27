@@ -58,7 +58,8 @@ pub fn learn(a: &[Vec<TeamChoice>; 2], cells: &[(usize, usize, f64, f64)], kern:
 
 /// Solves the preview for `me` over weighted worlds. `subset`: only this many random options a side (self-play).
 /// `past`: what earlier games say of them and of our plans against them. `habit`: what people on the ladder pick.
-pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>, habit: Option<&Habit>) -> Picked {
+/// `wide`: a slower, better judge, asked about the likeliest world alone; where it differs from `net` there it corrects all worlds. The searches are `net`'s.
+pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, time: Duration, p: &Params, subset: usize, seed: u64, past: Option<&Past>, habit: Option<&Habit>, wide: Option<(&Net, &mut Store)>) -> Picked {
     let t0 = Instant::now();
     let mut r = Xoshiro::new(seed);
     let mut sub = |n: usize| { let mut o = options(n); if subset > 0 && o.len() > subset { for i in 0..subset { let j = i + r.random((o.len() - i) as u32) as usize; o.swap(i, j); } o.truncate(subset); } o };
@@ -69,7 +70,13 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
     let k = n[1];
     // the net's value of every start; one chance sample per world (only entry effects are random here)
     let s0 = r.next_u64();
-    for (w, b) in worlds { for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in net.values(&row.iter().collect::<Vec<_>>(), st).into_iter().enumerate() { g.m[i * k + j] += w / tot * v } } if st.full() { *st = Store::new() } if t0.elapsed() > time { break; } }
+    let top = (0..worlds.len()).max_by(|&a, &b| worlds[a].0.total_cmp(&worlds[b].0)).unwrap(); let mut own = vec![0f32; n[0] * k];
+    for (q, (w, b)) in worlds.iter().enumerate() { for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in net.values(&row.iter().collect::<Vec<_>>(), st).into_iter().enumerate() { g.m[i * k + j] += w / tot * v; if q == top { own[i * k + j] = v } } } if st.full() { *st = Store::new() } if t0.elapsed() > time { break; } }
+    if let Some((net, st)) = wide {
+        let b = &worlds[top].1;
+        for i in 0..n[0] { let row: Vec<Battle> = (0..k).map(|j| start(b, [a[0][i], a[1][j]], s0)).collect(); for (j, v) in net.values(&row.iter().collect::<Vec<_>>(), st).into_iter().enumerate() { let q = i * k + j; g.m[q] = (g.m[q] + v - own[q]).clamp(0.0, 1.0) } }
+        if st.full() { *st = Store::new() }
+    }
     // `m`: win chance of side 0 as known so far. `g` is the game played on it: an opponent met before partly does what it
     // did then (a shift of each of our options' values), and our options carry their earlier results.
     let raw = g.m.clone(); let mut m = raw.clone();
@@ -102,7 +109,7 @@ pub fn preview(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], me: usize, t
     if time > Duration::from_millis(0) {
         // the likeliest pairs, by search, until the time is up
         let mut done = vec![0u32; n[0] * k]; let mut sum = vec![0f32; n[0] * k];
-        while t0.elapsed() < time {
+        while t0.elapsed() < time && (p.pn == 0 || refined < p.pn) {
             // the cell with the most weight per visit; half of the time off one side's mix
             let e = r.random(4);
             let mut seen = [g.mix[0].clone(), g.mix[1].clone()];
