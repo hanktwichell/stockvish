@@ -538,3 +538,8 @@ slower ladder machine; the wide one plays the preview, where time is plenty.
 
 **v1.5 as frozen** (07:12 UTC): v1.4 with `nets/v15-battle.bin` (= `c64`, now the default) and `nets/v15-preview.bin` (= `c128`, `pvnet=own`); all other settings v1.4's. `nets/salamence.bin` stays v1.4's, so that older builds
 keep loading what they were tested with. First test: 1,800 pairs against v1.4 in the simulator, both with their full settings and own previews (`pv=1500`, 48 steps).
+
+**v1.5 against v1.4 in the simulator** (07:13-08:04 UTC, frozen source `79534031b`, both with full release settings and own previews): **53.4% ± 1.5** over 3,600 games. Rule (a) holds. Less than the steps before it would add up to
+(52.4, 51.4, 51.8 and 51.5 for the preview): those were played without the ladder models, mostly from given leads, and each against the network just before it.
+
+The final match on `teams/final2.txt` started at 08:05 UTC: the same 1,200 games as v1.4 (seed `final2`, Dragonite v1.9 and Tyranitar v1.10, 300 pairs each, 2 s / 8 s). Rule (b): at least v1.4's 715 wins, without faults.
