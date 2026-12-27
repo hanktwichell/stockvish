@@ -1,19 +1,20 @@
 # Tyranitar: state
 
-Updated: 2026-12-27 14:32 UTC
+Updated: 2026-12-27 15:43 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC, and v1.13 has started.
-Now: finishing the cause test for a likely small open-sheet loss against Salamence. Next: read it, then the rest of the v1.13 plan below.
+Now: a screen of team-preview settings (`pick.sh`). The cause test for v1.12's open-sheet loss against Salamence showed no single culprit.
+Next: confirm any winner of the screen on fresh games, then the rest of the v1.13 plan below.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
 | v1.12.0 | in play, normal and best-of-three ladders, since 2026-12-27 14:30 UTC | `fb5280ef8`, merged to `main` as `c4cf797ed` | below | see [PLAYER.md](PLAYER.md), v1.12: gain on real ladder turns; 422-378 against v1.11 (not behind; lead within the error); Salamence -3.6 ± 4.1 (-2.9 ± 2.8 with a recheck), Dragonite +0.6 ± 4.0 |
 | v1.11.0 | replaced by v1.12; still the baseline in the matches below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
-| v1.13 | started; nothing built to hand over yet | none | | |
+| v1.13 | started; working copy `S/exp13/tyra`, **not pushed**; nothing to hand over yet | none | | |
 | v1.10.0 | replaced by v1.11 | `c1970a17d` | | 849-751 against v1.9 |
 
 v1.12 ladder settings (`FILE` is the memory file, `.../` the build folder):
@@ -34,11 +35,13 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-**Cause test** for the Salamence loss, on the session's machine, outputs not pushed: `bash S/v12/cause.sh`, started about 14:14 UTC.
-- Open sheets, 0.7 s, 960 games an arm, in `S/v9/sw`: `G1` = v1.12 without `press` (`TYR_PRESS=0`, build `S/te40`); `G2` = v1.12 with v1.11's
-  `ladder.picks` (build `S/te40p`, source `S/exp13/oldpk`). Turn predictions are off in matches, so only the picks file can matter there, not `ladder.net`.
-- Same games as `D1`/`P2` (chunks 1-8) and `E1`/`F1` (chunks 31-38). Marker when done: `S/v12/cause.done`. Read only when whole.
-- Reading: an arm that wins the loss back points to what it undid. No numeric threshold was given.
+**Preview screen**, on the session's machine, outputs not pushed: `bash S/v12/pick.sh`, started about 15:42 UTC, about 2 h. Marker `S/v12/pick.done`;
+read only when done.
+- v1.12 (build `S/te40`) against Salamence at team preview: `H1` likeliest pick (`VGC_PICK=max`), `I1` no predictions (`TYR_TRUST=0/0/0/0`), `J1` both.
+  Each open and hidden (hidden arm: name + `h`), chunks 31-38, arms in `S/v9/sw`, baseline `F1`/`F1h`.
+- Why: in the best-of-three preview replay (875 games) the likeliest pick was worth +1.13 ± 0.47 points a game when nothing is predicted, only about
+  +0.2 when predicted.
+- Rule: this is a screen; a winner must be confirmed on fresh games. Known risk: an opponent that remembers our picks can exploit a fixed one.
 
 **Finished**, the pass checks ([PLAYER.md](PLAYER.md), "v1.12"):
 
@@ -49,9 +52,28 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 
 Not claimed: stronger against engines, or proven ahead in games.
 
-**Recheck** against Salamence on 960 new games each, v1.12 (`F1`, `F1h`) against v1.11 (`E1`, `E1h`), read with `S/v12/salnew.py F1`: open 46.5% to
-41.2% (-5.2 ± 5.7), hidden 51.0% to 52.1% (+1.0 ± 4.8), both -2.1 ± 3.8. With the first 960 together -2.9 ± 2.8, but the first set is what prompted
-the recheck. Reading: a small loss is likely, in open sheets; **not proven by the new games alone**.
+**Recheck** against Salamence on 960 new games each, v1.12 (`F1`, `F1h`) against v1.11 (`E1`, `E1h`): open -5.2 ± 5.7, hidden +1.0 ± 4.8, both
+-2.1 ± 3.8; with the first 960 together -2.9 ± 2.8 (the first set is what prompted the recheck).
+
+**Cause test** (`python3 S/v12/cause.py`), open sheets against Salamence v1.0, the same 960 games an arm, 0 errors:
+
+| arm | score | difference |
+|---|---|---|
+| v1.11 | 47.3% | |
+| v1.12 | 42.7% | -4.6 ± 4.0 against v1.11 |
+| v1.12 without `press` (`G1`) | 44.6% | +1.9 ± 3.9 over v1.12 |
+| v1.12 with v1.11's `ladder.picks` (`G2`) | 45.6% | +2.9 ± 4.1 over v1.12 |
+
+**No single culprit shown.** Not chased further with small tests; Versus's 2,000-game v1.12 matches (running) will measure the size.
+
+**v1.11's final matches, from Versus** (over v1.10 on the same pairings; part may be the newer harness):
+
+| against | open sheets | hidden | over v1.10, open / hidden |
+|---|---|---|---|
+| Dragonite v1.9 | 1,170-855 (57.8% ± 2.3) | 1,292-958 (57.4% ± 2.4) | +3.1 ± 2.9 / +5.7 ± 3.0 |
+| Salamence v1.4 | 1,004-1,021 (49.6% ± 2.2) | 1,038-1,212 (46.1% ± 1.9) | +4.5 ± 2.8 / +6.1 ± 2.3 |
+
+Elo 1934 ± 24 against 1888 ± 22 for v1.10.
 
 **Other engines, from Versus:** v1.10 against Metagross v0.2, open sheets 926-1,099 (45.7% ± 2.1), hidden 1,282-968 (57.0% ± 2.2).
 
@@ -62,13 +84,13 @@ with `TYR_LADDER` unset, not the ladder's new trust: with `TYR_TURN` unset the t
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that. Same pass rules
 as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Finish the cause test (compare `G1` and `G2` with `F1`/`P2` and `E1`/`D1` on the same games) and repair the open-sheet loss against Salamence if a cause shows.
+1. Done: the cause test showed no single culprit. Take the size of the Salamence loss from Versus's v1.12 matches.
 2. Refit all four ladder networks on the newest games: they go stale in days.
 3. Individual opponents' habits in memory.
-4. The likeliest pick at preview on best of three.
+4. The likeliest pick at preview on best of three (the screen above is its first look).
 5. Open sheets against engines (Metagross beat v1.10 there).
 
-Also in v1.13: make `a_long_game` in `tyranitar/tests/player.rs` robust **without weakening what it checks**.
+Also in v1.13, done in the working copy: `a_long_game` in `tests/player.rs` gets 3 s instead of 300 ms; its checks are unchanged.
 
 Ideas for later: predictors for new match opponents; one shared memory of all our engines' games; why we use
 Protect less than Salamence. What v1.12 changed and how it was measured: [PLAYER.md](PLAYER.md), "v1.12"; its networks learned from the games
@@ -78,7 +100,7 @@ those measures used, so scores on them no longer count.
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
 - v1.12 is probably a little weaker than v1.11 against Salamence with open sheets (see Running now).
 - The v1.12 gains on ladder turns are replayed turns, not games.
-- `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority.
+- `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed only in the unpushed v1.13 copy.
 - "errors" counted in some runs are refused Protects under a hidden Imprison: harmless.
 - Stale predictors lose value within days; the old `ladder.picks` (7,439 older games) had.
 
@@ -87,6 +109,7 @@ those measures used, so scores on them no longer count.
 
 | What | Size | To make again |
 |---|---|---|
+| `S/exp13/tyra`: **v1.13 working copy, not pushed** | 8.2 MB | so far the only change noted is the test's clock time (3 s) |
 | `S/v12/g`: training rows (about 18 million numbers) | 1.8 GB | about 15 min: `tools/ladder_decisions.js`, `engine/tools/logs/ingest.js`, `ladder/`'s `decisions` (from `fb5280ef8` on) |
 | `S/v12/pk`: preview rows and fitted picks | 258 MB | about 15 min, the same with `PREVIEW=BOOK.json`, then `picks` and `tools/picks.py` |
 | `S/v12/b3`: best-of-three replays and rows | in `S/v12` (3.4 GB in all) | download again (under an hour of requests); holds players' names, never commit |

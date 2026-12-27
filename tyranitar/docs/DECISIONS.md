@@ -111,3 +111,18 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 
 ## 2026-12-27: make the load-sensitive test robust without weakening it (session)
 - Why: `a_long_game` (300 ms of clock time) failed twice for the Integrator at lowest priority on a crowded machine and passed at normal priority.
+
+## 2026-12-27: don't chase v1.12's Salamence loss further with small tests (session)
+- Evidence: open sheets, the same 960 games: v1.11 47.3%, v1.12 42.7% (-4.6 ± 4.0); without `press` +1.9 ± 3.9 over v1.12, with v1.11's
+  `ladder.picks` +2.9 ± 4.1. No single culprit shown.
+- What: Versus's 2,000-game v1.12 matches will measure the size. This closes item 1 of the v1.13 plan without a repair.
+- Rejected: more small cause tests.
+
+## 2026-12-27: screen the likeliest pick and no predictions at team preview (session)
+- Why: in the best-of-three preview replay the likeliest pick was worth +1.13 ± 0.47 points a game when nothing is predicted (875 games), only
+  about +0.2 when predicted.
+- Rule, set beforehand: a screen only; a winner must be confirmed on fresh games. Known risk: a fixed pick can be exploited by an opponent that
+  remembers ours.
+
+## 2026-12-27: give `a_long_game` 3 s instead of 300 ms (session)
+- Carries out the entry on the load-sensitive test; the checks are unchanged. In the v1.13 working copy only, not pushed.
