@@ -1,0 +1,216 @@
+|t:|1798347239
+|gametype|doubles
+|player|p1|Stockvishy|170|1852
+|player|p2|Opponent|266|1755
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798347248
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798347256
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Iron Head|p2b: Indeedee
+|-damage|p2b: Indeedee|47/100
+|-damage|p1a: Metagross|130/155|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p1b: Indeedee|Psychic|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|86/100
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|turn|2
+|
+|t:|1798347260
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Heatran|Heat Wave|p1a: Metagross|[spread] 
+|-miss|p2a: Heatran|p1a: Metagross
+|-miss|p2a: Heatran|p1b: Indeedee
+|move|p1a: Metagross|Stomping Tantrum|p2b: Indeedee
+|-damage|p2b: Indeedee|9/100
+|-damage|p1a: Metagross|105/155|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|
+|upkeep
+|turn|3
+|
+|t:|1798347266
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p1b: Indeedee|Psychic|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p2a: Heatran|Heat Wave|p1a: Metagross|[spread] p1b
+|-activate|p1a: Metagross|move: Protect
+|-damage|p1b: Indeedee|113/177
+|
+|upkeep
+|
+|t:|1798347269
+|switch|p2b: Gardevoir|Gardevoir, L50, M|100/100
+|turn|4
+|
+|t:|1798347274
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Heatran|Heat Wave|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|-damage|p1b: Indeedee|44/177
+|faint|p1a: Metagross
+|
+|upkeep
+|
+|t:|1798347277
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|5
+|
+|t:|1798347280
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Gardevoir|Expanding Force|p1b: Indeedee|[spread] 
+|-activate|p1a: Sneasler|move: Protect
+|-activate|p1b: Indeedee|move: Protect
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798347283
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Sneasler|Dire Claw|p2b: Gardevoir
+|-activate|p2b: Gardevoir|move: Protect
+|move|p1b: Indeedee|Psychic|p2a: Whimsicott
+|-damage|p2a: Whimsicott|49/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798347287
+|switch|p2b: Heatran|Heatran, L50, F|86/100
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2a: Whimsicott|Charm|p1a: Sneasler
+|-unboost|p1a: Sneasler|atk|2
+|move|p1a: Sneasler|Dire Claw|p2b: Heatran
+|-immune|p2b: Heatran
+|
+|upkeep
+|turn|8
+|
+|t:|1798347291
+|move|p1b: Indeedee|Helping Hand|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Whimsicott|Encore|p1a: Sneasler
+|-start|p1a: Sneasler|Encore
+|move|p1a: Sneasler|Dire Claw|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Heatran|Heat Wave|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Sneasler|98/155
+|-damage|p1b: Indeedee|0 fnt
+|-status|p1a: Sneasler|brn
+|faint|p1b: Indeedee
+|
+|-damage|p1a: Sneasler|89/155 brn|[from] brn
+|upkeep
+|
+|t:|1798347292
+|switch|p2a: Gardevoir|Gardevoir-Mega, L50, M|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|turn|9
+|
+|t:|1798347296
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|58/100
+|move|p2a: Gardevoir|Hyper Voice|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-damage|p1a: Sneasler|11/155 brn
+|move|p2b: Heatran|Heat Wave|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798347298
+|move|p1b: Whimsicott|Encore|p2b: Heatran
+|-start|p2b: Heatran|Encore
+|move|p2a: Gardevoir|Thunderbolt|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|95/137
+|move|p2b: Heatran|Heat Wave|p1b: Whimsicott|[miss]
+|-miss|p2b: Heatran|p1b: Whimsicott
+|
+|upkeep
+|turn|11
+|
+|t:|1798347300
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Gardevoir|Hyper Voice|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p2b: Heatran|Heat Wave|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798347303
+|move|p1b: Whimsicott|Moonblast|p2a: Gardevoir
+|-damage|p2a: Gardevoir|25/100
+|move|p2a: Gardevoir|Hyper Voice|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|win|Opponent
