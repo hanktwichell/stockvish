@@ -15,6 +15,7 @@ pub mod nash;
 pub mod player;
 pub mod preview;
 pub mod reply;
+pub mod salnet;
 pub mod style;
 
 use crate::dex::*;

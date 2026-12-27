@@ -472,6 +472,8 @@ pub struct SearchPlayer {
     pub preview_race: Option<super::preview::Race>,
     /// The race's second human model (spec `rh=PATH`, `preview::RACE_HUMAN2`).
     pub race_human2: Option<&'static super::human::HumanModel>,
+    /// The network's look in that race (spec `lk=W/FILE`, `preview::PREVIEW_LOOK`).
+    pub preview_look: Option<super::preview::Look>,
     /// The move race (spec `mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]`, `search::MOVE_RACE`).
     pub move_race: Option<super::MoveRace>,
     /// The second look at the other side's reply (spec `rp=PATH`, `search::reply`).
@@ -497,6 +499,7 @@ impl Player for SearchPlayer {
             super::preview::PREVIEW_T1.with(|c| c.set(self.preview_t1));
             super::preview::PREVIEW_RACE.with(|c| c.set(self.preview_race));
             super::preview::RACE_HUMAN2.with(|c| c.set(self.race_human2));
+            super::preview::PREVIEW_LOOK.with(|c| c.set(self.preview_look));
             super::human::MODEL_OVERRIDE.with(|c| c.set(self.human_model));
             super::eval::MODEL.with(|m| m.set(self.model));
             let r = super::preview::preview_search(b, side, self.preview_ms, 1, self.rng.next_u64(), self.preview_horizon, self.params.human);
@@ -505,6 +508,7 @@ impl Player for SearchPlayer {
             super::preview::PREVIEW_T1.with(|c| c.set(None));
             super::preview::PREVIEW_RACE.with(|c| c.set(None));
             super::preview::RACE_HUMAN2.with(|c| c.set(None));
+            super::preview::PREVIEW_LOOK.with(|c| c.set(None));
             super::human::MODEL_OVERRIDE.with(|c| c.set(None));
             return r.pick(&mut self.rng);
         }
@@ -767,6 +771,7 @@ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> {
                 preview_t1: parts.iter().find_map(|p| p.strip_prefix("t1=")).and_then(super::preview::parse_t1),
                 preview_race: parts.iter().find_map(|p| p.strip_prefix("rc=")).and_then(super::preview::parse_race),
                 race_human2: parts.iter().find_map(|p| p.strip_prefix("rh=")).map(|p| super::human::load_model(p).expect("rh= file")),
+                preview_look: parts.iter().find_map(|p| p.strip_prefix("lk=")).map(|p| super::preview::parse_look(p).expect("lk=W/FILE")),
                 reply: parts.iter().find_map(|p| p.strip_prefix("rp=")).map(|p| super::reply::load(p).expect("reply network")),
                 again: parts.iter().find_map(|p| p.strip_prefix("ag=").and_then(|x| x.parse().ok())),
                 move_race: parts.iter().find_map(|p| p.strip_prefix("mr=")).and_then(super::parse_move_race),
