@@ -1944,6 +1944,12 @@ See the log at the end of this file.
   helpers, 12 lists each). In 600 new games times three seeds a half, against the preview without the network's look: 75.3 to 79.8% (+4.5 ±2.5) on the odd lists, 81.3 to 83.7% (+2.4 ±2.1) on the even ones, about **+3.4 ±1.6**
   together. The lists are the ones the book was worked out on, played by our own engine: it says the book picks better against those sheets, not how much is left when an opponent plays unlike us. Six games against real Showdown with all of
   1.10 on (`lk=`, `um`, `book=`): the book was used in all six, no illegal choice, no fallback. Running: base, the look, the book, and the book with the ladder-trained network mixed in (`tools/look/book.py`), all on the same new dice.
+- Dec 27, **v1.12 on a real Showdown server**: `rc=3:pm=0,0,1@data/candidates/salamence_net.bin:lk=0.3/data/candidates/look_v111.bin:um` with the rest of v1.9's spec: 12 games against the heuristic (11-1), 107 decisions, no illegal choice, fallback or error, slowest 8.3 s (preview). Its race plays about
+  16,000 games in 8 seconds, v1.9's about 12,500, with one engine a core.
+- Dec 27, **both books confirmed on new dice, and the corrected page is the biggest gain of all.** New Team S against f01-f12, the same pages on four new seeds: **+4.9 ±2.1** points over v1.9's preview (2,400 games; the first three seeds +2.1 ±2.5; together +3.7 ±1.6). The four pages
+  that looked bad at first (f03, f05, f07, f08: -4.8, -12.1, -10.0, -2.6) came out at +8.5, +2.9, +2.8, -1.8, so dropping them, the rule tested here, would have lost points: all pages stay. The Martyrs against f14, the regular that beats most of our bots, made again with what it brings
+  against The Martyrs: **46.6% against 35.8% with v1.9's own preview, +10.8 ±3.8** (1,200 games). With the right picks the simulation also agrees with the ladder, where v1.9 has won 12 of 32 (37.5%) there. The new page leads Regidrago and Whimsicott with Heatran and Basculegion behind; the old one,
+  made for their average picks, Whimsicott and Kingambit.
 - Dec 27, **six ways of team preview side by side: v1.12's race gains in simulated games too.** The Martyrs + Staraptor + Regidrago against lists f01 to f24, 128 games a plan, new dice (`previewduel`, seed 61, built from bb7778d0b); points of win chance over v1.9's preview:
 
   | Preview | another plan | as met | evenly |

@@ -35,3 +35,4 @@ Newest at the end. An overturned decision gets a new entry. Evidence and details
 ## Dec 27
 - **Teams:** the Teams session retunes The Martyrs + Staraptor + Regidrago, this session the new Team S, so the work isn't done twice.
 - **Handoff files:** this page and [STATE.md](STATE.md) are kept from today, as the documentation session asks for the owner.
+- **One session (owner).** The two helper sessions stop; their finished book pages are taken over and the rest is worked out on this session's machine.
