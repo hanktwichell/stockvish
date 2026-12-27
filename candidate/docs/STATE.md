@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-27 08:02 UTC
+Updated: 2026-12-27 08:03 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -27,33 +27,57 @@ then a queue that runs by itself. Next: report the preview check to the manager 
 Bar odds as last given (bars 1 to 6): 1%, 5%, 5% (20% if built for it), 75%, 5%, 50% ([`CEILING.md`](CEILING.md)).
 
 ## Running now
-Set by the manager in this order: preview check, check 2 step 2, count (b), switches' trial, switches. Two scripts on this machine: `night6.sh`, then `after2.sh` (it replaced `after.sh` at about 08:01, before that had started anything; copies and notes: [`../lab/queue/`](../lab/queue/README.md)).
+The manager's order: preview check, check 2 step 2, count (b), switches' trial, switches. On this machine `night6.sh`, then `after2.sh` (replaced `after.sh` at 08:01, before that had started anything). Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
 
-**1. Preview check (B)**, running. Seed 25, 600 pairings, timed, nothing else that computes beside it. Preview network of ways 2 and 3 is `c128`.
-- Command: last step of `lab/queue/night6.sh` (binary = `lab/src/bin/leads.rs`). Started 04:59:55 UTC Dec 27; 436 of 600 pairings at 08:00; expected end about 09:10 (the log's "about 11:00" is out of date).
-- Output: `l25.txt` in the session's scratch folder (`truth/`), **not pushed until finished**. Don't look before 600. Resumable per pairing.
-- Read once: `cd candidate/lab; python3 leads.py <l25.txt> 12 4 1-0,2-0,3-2,4-0`
-- Rule ([log](LOG.md), "preview check, second version" and "final rule"): way 1 or 4 against way 0, way 3 against way 2: **pass** at 1.0 point or more, widest interval clear of zero, above nothing against each of the two opponents; **dropped** if the upper end is under 1.0; else not shown. Way 1 = r8, n122, `J0` averaged; 2 = `c128`; 3 = `c128` with n122, `J0`; 4 = no ladder model. Now that v1.5 brings its own preview network, way 3 against 2 decides about averaging and way 1 against 0 is only described. Not read if the average (or `c128`) doesn't like its own plans clearly more than r8 does.
-- Follows: a pass earns one repeat on new pairings, not a match. "Not shown": back of the queue, no second long run without a new reason. Odds given: 1 in 4. The result goes to the manager first.
+**1. Preview check**, running. Seed 25, 600 pairings, timed, nothing else that computes beside it. Started 04:59:55 UTC Dec 27; 441 of 600 at 08:02; expected end about 09:10. Source `lab/src/bin/leads.rs` at commit `d3d4c61e9` (from the binary's build time). Resumable per pairing: same command.
+```
+P=$N/c128.bin; Q=pv=6800:learn=1
+leads sal:$R:$Q~0.5,sal:$R:$Q~0.5@$R+$J+mg=$M,sal:$P:$Q~0.5,sal:$P:$Q~0.5@$P+$J+mg=$M,sal:$R:$Q "sal:$R:steps=100,sal:$R:steps=100|mg:$M:steps=100:floor=1" 0,mg:$M:pv=6800 $D l25.txt 600 4 25 12 0 12 $R,$R+$J+mg=$M,$P,$P+$J+mg=$M
+```
+- Output `l25.txt` (here `S/truth/`), **not pushed until finished; don't look before 600**. Read once: `python3 leads.py <l25.txt> 12 4 3-2,4-0,1-0,2-0`
+- Ways: 0 today's (r8), 1 r8 + n122 + `J0` averaged, 2 `c128`, 3 `c128` + n122 + `J0`, 4 no ladder model.
+- Rule ([log](LOG.md), "final rule", "Four decisions"): **way 3 against 2** (decides about averaging) and **way 4 against 0**: pass at 1.0 point or more, widest interval clear of zero, above nothing against each of the two opponents; dropped if the upper end is under 1.0; else not shown. Way 1 against 0 is only described; way 2 against 0 is Salamence's gain, no lever of ours. A way-4 pass must repeat on top of `c128`. Not read if the averaged or wide judge doesn't like its own plans clearly more than r8 does.
+- Follows: a pass earns one repeat on new pairings, not a match. "Not shown": back of the queue, no second long run without a new reason. Odds given: 1 in 4. Result to the manager first.
 
-**2. `after2.sh`**, waiting for 1, then by itself, each step resumable:
-- **Check 2 step 2** (habit reader on and off; eight habits 900 games each, two controls 1,800, both arms, 216 `.done` files; no clock). Dropped if the mean gain over the eight isn't clear of zero or is under 2 points; dropped or repaired if a control loses with its upper end below zero; else built into the base, for bar 3 only. Step 1 left 5.4 points of room. ([log](LOG.md), "Check 2", "Changes to two rules")
-- **Count (b)**: do people keep the plan that won? Holds only if, after a win: kept more than 32% (lower end), more than v1.4's corrected forecast (lower end), G at least +1.0 with both judges and E at least +1.0 (G = 4.8 x kept - 2.0 x not kept, second judge 4.5 and 2.1; E = 7.6 x (kept - v1.4's chance)); same signs against our bots; counting every player the same too. Else treated as a fail: no new sets. Output `rep/people.out` in the scratch folder; totals only go to the repo. ([log](LOG.md), "Rule for (b)", "Two points ... made exact")
-- **Trial of the switches** (`many/` in the scratch folder): about 500 real games for faults and speed, and the reader on made-up results.
+**2. Check 2 step 2**, queued in `after2.sh`. Habit reader on (`read`) and off (`base`) against players with one habit; no clock. Binary `cl` from `lab/src/bin/cl.rs`, `lab/src/fixed.rs` at commit `470a2297c`. Resumable by run (`.done` files; step 1's 36 base runs are reused).
+```
+BIG=1 bash habits.sh base OUT <path>/cl; BIG=1 bash habits.sh read OUT <path>/cl; python3 habits.py OUT    # 216 .done files
+```
+- Seeds, set in `habits.sh`: habit k (0 to 9), run r: `9000+10k+r` for r < 10, else `20000+100k+r`. Eight habits 900 games each, controls 0 and 9 1,800, both arms. (`queue/habits_big.sh` is the same with this machine's path.)
+- Rule: dropped if the mean gain over the eight isn't clear of zero or is under 2 points; dropped or repaired if a control loses with its upper end below zero; else built into the base, for bar 3 only. ([log](LOG.md), "Check 2", "Changes to two rules")
 
-**3. The switches' first run**, not started. When the trial behaves: 4 h at 100 steps, then 4 h at 400 steps, **new seeds, not 7001/7002**; tell the manager it runs. Base `b64`; control `a64` must lose clearly (changed 08:01 from `c64` and `b64`), two empty switches must not be clear of zero at 99%. A switch goes on if it is above zero with the lower end in one half, above zero in both, at least +0.4 on average. Survivors alone go to a second run (each on at 0.5), **only whose numbers may be quoted**; those clear of zero form one bundle: 4,400 games at one second, lower end above 50, otherwise a failed lever. ([log](LOG.md), "All switches in one run", both sections)
+**3. Count (b)**, queued: do people keep the plan that won? Tools at commit `1e7cc62ba`. No seed for the data (public replays); `people.py` redraws with a fixed seed.
+```
+python3 people_fetch.py DIR 4000 ../../ladder/bo3.json 1000     # only if DIR is lost; about 45 min
+python3 people_prep.py DIR ../../engine && people DIR/events.txt DIR/teams.txt $R DIR/fore.txt 4 && python3 people.py DIR > DIR/people.out
+```
+- Holds only if, after a win, among people: plan kept more than 32% (lower end) and more than v1.4's corrected forecast (lower end), G at least +1.0 with both judges and E at least +1.0 (G = 4.8 x kept - 2.0 x not kept, second judge 4.5 and 2.1; E = 7.6 x (kept - v1.4's chance)); same signs against our bots; counting every player the same too. Otherwise treated as a fail: no new sets. Totals only go to the repo. ([log](LOG.md), "Rule for (b)", "Two points ... made exact")
+
+**4. Switches' trial**, queued: faults and speed only, plus the reader on made-up results. `many` from commit `95d32bf6b`, not yet run on real games. `L=w/mg/salamence/nets/ladder.bin`
+```
+many 100 $D try100.txt 200 4 7001 $N/b64.bin $N/a64.bin $L; many 400 $D try400.txt 50 4 7002 $N/b64.bin $N/a64.bin $L; python3 many.py --sim 40
+```
+
+**5. Switches' first run**, not started. When the trial behaves: 4 h at 100 steps (about 68,000 games), then 4 h at 400 steps (about 17,000), then tell the manager it runs. **Seeds not chosen yet: new ones, not 7001/7002.**
+```
+many 100 $D run100.txt PAIRS 4 SEED $N/b64.bin $N/a64.bin $L     # then 400 ... run400.txt; SECS=14400 stops it after 4 h
+python3 many.py run100.txt run400.txt
+```
+- Base `b64`, control `a64` (`c64` is v1.5's battle network). The run counts if `a64` is clearly below zero and neither empty switch is clear of it at 99% in either half. A switch goes on if its time-corrected gain has its lower end above zero in one half, is above zero in both and at least +0.4 on average.
+- Survivors alone go to a second run (`ONLY=<hex mask>`, each on at 0.5, new seed), **only whose numbers may be quoted**; those clear of zero form one bundle (`ON=<mask> MS=1000`): 4,400 games at one second, lower end above 50, otherwise a failed lever. ([log](LOG.md), "All switches in one run", "Four decisions")
+- Limits: `b64` is `c64`'s parent, and a gain must still be shown on the network we would play with. The control is weaker than before (seen clearly in 87 of 100 sound runs, was 95); put to the manager, rule unchanged until answered.
 
 ## Next steps
 1. Report the preview check to the manager (above).
 2. Score `c128` alone on the 3,000 truth positions (10 min, no clock), for Salamence and the manager.
-3. `c128` v `c64` is in (49.3 ± 2.2): the 13-hour match of road 1 is struck, with the manager's agreement (08:03), and he withdraws the question about road 1. A v1.5 against v1.4 match in real Showdown at 2 s (about 4,400 games, some 18 h here) was named as a possible replacement; not started. ([log](LOG.md), "Half page", "Wide against narrow")
+3. Nothing on road 1: the 13-hour match is struck (`c128` v `c64` at 1 s: 49.3 ± 2.2), there is no v1.5 v v1.4 match here either (Salamence has its own), and the question about road 1 is withdrawn from the owner. ([log](LOG.md), "Four decisions")
 4. Tell Salamence and the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them.
 5. Update `CEILING.md` if results change it.
 6. If count (b) holds (agreed): check 1's tool on real people's previews.
 
 **Waiting on the owner**
 - Accept or change [`FINAL_TEST.md`](FINAL_TEST.md) (a proposal, not accepted), and which Salamence is the opponent.
-- Which of four roads next ([log](LOG.md), "Half page for the owner"). Until he writes the choice, nothing of roads 1 to 4 starts.
+- Which of roads 2 to 4 next, if any ([log](LOG.md), "Half page for the owner"; the question about road 1 is withdrawn). Until he writes a choice, none of them starts.
 - Copies of our older engines inside the bot (builder's advice: no). A measurement against about ten strong players. The engine's name.
 
 ## Standing rules
@@ -66,7 +90,7 @@ Set by the manager in this order: preview check, check 2 step 2, count (b), swit
 ## Open questions and known faults
 - How far off the move we play is from the best one was never measured; the proposal for it was withdrawn (it failed on made-up data). `lab/src/bin/arms.rs`, `arms.py` are unused.
 - Anything against strong people is untested. Every network is about 14 points off perfect knowledge on who wins; that isn't known to be reachable.
-- `lab/src/bin/many.rs` was noted as not compiled when written; `after2.sh` builds it (a failed build stops the whole script: see `build.out` in the scratch folder).
+- `lab/src/bin/many.rs` and `many.py` were changed at 08:01 and have run on no real games. `after2.sh` builds `many` and `people` first; a failed build stops the whole script (see `build.out` in the scratch folder).
 
 ## Only on this machine
 Scratch folder of the session (`S` in the queue scripts). Sizes on Dec 27.
@@ -80,11 +104,11 @@ Scratch folder of the session (`S` in the queue scripts). Sizes on Dec 27.
 | `w/mg` (linked as `lab/w`) | 765 MB | `candidate/lab/setup.sh` (Metagross at `5e12f1177` plus `lab/metagross.patch`, current) |
 | `vs/` (release worktrees and Showdown setup) | 4.6 GB | see Matches below |
 | `sal/`, `judge/` (lever 2's data and old judges) | 1.8 GB, 70 MB | not needed |
-| Uncommitted at 08:02: `LOG.md`, `lab/many.py`, `lab/src/bin/many.rs`, `lab/queue/` (`after2.sh`), to be committed by the session | small | check they are on the branch |
 | `target/`, built binaries | 399 MB | build command below |
 
 ## How to work on it
 Hardware: 4 cores, no graphics card.
+- The queue on this machine: `bash S/night6.sh` (skips finished steps), `bash S/after2.sh`. On a new machine run the commands under "Running now" instead.
 - Set up the lab: `candidate/lab/setup.sh` (from a fresh clone; `lab/w` must not exist).
 - Build: `cd candidate/lab; RUSTFLAGS="-C target-cpu=native" CARGO_TARGET_DIR=<dir> cargo build --release --bin NAME`
 - Matches in real Showdown: `candidate/match/base.sh W A B PAIRS OUT` (needs AMX). `W` is made by `versus/setup.sh` plus built worktrees of d18 `47d7aeb9d`, m02 `7c52c5f27`, s12 `975289046`, s13 `c281c1019`, s14 `a2f16218e`.

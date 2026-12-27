@@ -78,10 +78,20 @@ Added to at the end; an overturned entry gets a new one that names it. All dates
 - **What:** preview check, check 2 step 2, count (b), switches' trial, switches.
 - **Why:** reason not given beyond the preview check having the best odds of giving something usable (log, "Learning from results alone at a larger scale"). **Who:** manager.
 
-## Dec 27, 08:03: the 13-hour match of road 1 is struck
-- **Why:** Salamence played `c128` against `c64` at one second: 49.3 ± 2.2 over 1,400 games. A difference of a point or less would take about 17,500 games. The page's odds stay (log, "Half page for the owner", "Wide against narrow").
-- **Rejected:** nothing put in its place yet; a v1.5 v v1.4 match at 2 s was named, not started. **Who:** builder, with the manager's agreement.
+## Dec 27, 08:02: four decisions after v1.5 was frozen (no number of these tests had been seen)
+Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, all four.
 
-## Dec 27, 08:01: the switches' base is `b64`, the control `a64` (overturns "base network `c64`" above)
-- **Why:** reason not given. (v1.5, frozen at 07:12, plays `c64` in battle.)
-- **Evidence:** `lab/queue/after2.sh`, `lab/src/bin/many.rs`. **Rejected:** `c64` as base. **Who:** builder's session; the manager's view is not recorded here.
+## Dec 27, 08:02: the 13-hour match is struck; no v1.5 v v1.4 match here
+- **Why:** Salamence played `c128` against `c64` at one second: 49.3 ± 2.2 over 1,400 games. A v1.5 v v1.4 match: Salamence has its own, and it would be a meeting of two possible final opponents.
+- **What:** the question to the owner about road 1 is withdrawn. **Rejected:** v1.5 v v1.4 at 2 s as a replacement.
+
+## Dec 27, 08:02: switches on `b64`, control `a64` (overturns "base network `c64`" above)
+- **Why:** `c64` is v1.5's battle network and v1.5 becomes an opponent if it passes its test; settings chosen by who beats it would be tuning against it. Second run and bundle match on `b64` too.
+- **Limits:** `b64` is `c64`'s parent; a gain must still be shown on the network we would play with. The control is weaker (87 against 95 of 100 sound runs): put to the manager, rule unchanged until answered.
+
+## Dec 27, 08:02: the preview check is led by way 3 against way 2 and way 4 against way 0
+- **Why:** its rule of 00:29 for the case that v1.5 brings a preview network, which it does.
+- **What:** way 1 v 0 only described; way 2 v 0 is Salamence's gain, no lever of ours; a way-4 pass must repeat on top of `c128`.
+
+## Dec 27, 08:01: the waiting queue script replaced
+- **What:** `after.sh` had started nothing; `lab/queue/after2.sh` took over, with the switches' new networks. It still waits for the preview check.
