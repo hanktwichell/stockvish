@@ -1,11 +1,11 @@
 {
- "updated": 1798360654,
+ "updated": 1798361015,
  "ref": "d15",
  "engines": [
   {
    "key": "s14",
    "name": "Salamence v1.4",
-   "elo": 1964,
+   "elo": 1963,
    "pm": 25,
    "ladder": 63,
    "matches": 4500
@@ -13,7 +13,7 @@
   {
    "key": "s13",
    "name": "Salamence v1.3",
-   "elo": 1959,
+   "elo": 1958,
    "pm": 71,
    "ladder": 128,
    "matches": 0,
@@ -43,7 +43,7 @@
   {
    "key": "d19",
    "name": "Dragonite v1.9",
-   "elo": 1878,
+   "elo": 1877,
    "pm": 23,
    "ladder": 299,
    "matches": 6750,
@@ -53,7 +53,7 @@
   {
    "key": "t19",
    "name": "Tyranitar v1.9",
-   "elo": 1870,
+   "elo": 1869,
    "pm": 20,
    "ladder": 269,
    "matches": 6750,
@@ -71,16 +71,6 @@
    "onlypm": 24
   },
   {
-   "key": "d17",
-   "name": "Dragonite v1.7",
-   "elo": 1844,
-   "pm": 18,
-   "ladder": 341,
-   "matches": 7750,
-   "only": 1874,
-   "onlypm": 41
-  },
-  {
    "key": "s11",
    "name": "Salamence v1.1",
    "elo": 1843,
@@ -91,9 +81,19 @@
    "onlypm": 32
   },
   {
+   "key": "d17",
+   "name": "Dragonite v1.7",
+   "elo": 1843,
+   "pm": 18,
+   "ladder": 341,
+   "matches": 7750,
+   "only": 1874,
+   "onlypm": 41
+  },
+  {
    "key": "s10",
    "name": "Salamence v1.0",
-   "elo": 1841,
+   "elo": 1840,
    "pm": 16,
    "ladder": 1000,
    "matches": 11400,
@@ -111,7 +111,7 @@
   {
    "key": "m02",
    "name": "Metagross v0.2",
-   "elo": 1833,
+   "elo": 1832,
    "pm": 38,
    "ladder": 535,
    "matches": 0,
@@ -121,7 +121,7 @@
   {
    "key": "t18",
    "name": "Tyranitar v1.8",
-   "elo": 1832,
+   "elo": 1831,
    "pm": 19,
    "ladder": 752,
    "matches": 4900,
@@ -175,7 +175,7 @@
   {
    "key": "t12",
    "name": "Tyranitar v1.2",
-   "elo": 1789,
+   "elo": 1788,
    "pm": 26,
    "ladder": 110,
    "matches": 800,
@@ -205,11 +205,11 @@
   {
    "key": "d15",
    "name": "Dragonite v1.5",
-   "elo": 1746,
+   "elo": 1745,
    "pm": 8,
-   "ladder": 7512,
+   "ladder": 7526,
    "matches": 6700,
-   "only": 1746,
+   "only": 1745,
    "onlypm": 8
   },
   {
@@ -271,7 +271,7 @@
    "key": "m03",
    "name": "Metagross v0.3",
    "elo": null,
-   "ladder": 5,
+   "ladder": 6,
    "matches": 0
   },
   {
