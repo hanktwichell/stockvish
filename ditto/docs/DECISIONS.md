@@ -56,3 +56,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
   count. Evidence: fewer bits lost on the true set and its item (`read_check`). Not yet shown to play better.
 - **Dec 27, session (rule set before its games).** `read=1:again=1` becomes 1.2 only if (a) at 400 lines the whole 95% interval is above 50%, (b) at 0.15 s it is above 50% and both together have the whole interval above 50%, and the local server run is clean.
   Two stages, because a gain of a point or so cannot be shown by 1,000 games. No added games.
+- **Dec 27, session.** `read=1:again=1` does not become 1.2 on its first test: stage (a) 51.4% ±0.9, stage (b) 49.2% ±2.8, where the rule asked for (b) above 50% in itself, though both together are 51.2% ±0.9. No games added.
+- **Dec 27, session (rule set before its games).** A new test with its own games: does the gain hold with longer thinking? 1,600 lines, two runs of 6,000 s, read once when both are done; 1.2 if the whole 95% interval is above 50% and the local server run
+  is clean, else the reading stays off and is not tried again without a change. Why: the first rule was a poor one, as a thousand games fail it one time in six even if the gain is real.
