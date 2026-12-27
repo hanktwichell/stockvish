@@ -1,5 +1,5 @@
 #!/bin/bash
-# run.sh K N W: machine K of N (1 leads) in the big run: 6 million games in three lots of 2 million, each played by the network that learned from the lots before; then both sizes learn from everything; then the first match at one second.
+# run.sh K N W: machine K of N (1 leads) in the big run: 6 million games in three lots of 2 million, each played by the network that learned from the lots before; then both sizes learn from everything; then narrow against wide at one second, head to head. The winner's deciding match against c64 is started by hand (match.sh).
 # Steps are per machine: 3,000, 4,000 and 6,000 for the narrow network after lots 1, 2 and 3, 8,000 for the wide one.
 # The rule and the numbers are in ../../docs/LOG.md ("Big run"). Start it again after a stop: finished steps are skipped. The smaller numbers in the environment are for dry runs only.
 K=$1; N=$2; W=$3; H=$(cd "$(dirname "$0")" && pwd); SW=$H/../swarm; ROOT=${HUBREPO:-$(git -C "$H" rev-parse --show-toplevel)}; PRE=${PRE:-claude/garchomp-helper-}
@@ -29,7 +29,8 @@ for g in $(seq 1 $LOTS); do
   if [ ! -s $W/pick$g.txt ]; then
     if [ $K = 1 ]; then hub gather q$g $N $NEED $LATE; $PY $H/pick.py $W/got/q$g > $W/pick$g.txt || die "PICK $g"; hub put $W/pick$g.txt; else hub get ${PRE}1 pick$g.txt $W/pick$g.txt; fi
   fi
-  hub status "lot $g: $(cat $W/pick$g.txt)"; grep -q "^keep" $W/pick$g.txt && cp $W/nets/p$g.bin $W/nets/p$((g + 1)).bin || cp $W/nets/g$g.bin $W/nets/p$((g + 1)).bin
+  hub status "lot $g: $(cat $W/pick$g.txt)"; grep -q "^keep" $W/pick$g.txt && die "the new network is clearly worse than its parent; stopped, as the manager's rule says"
+  cp $W/nets/g$g.bin $W/nets/p$((g + 1)).bin
 done
 train w128 ${WIDE:-big:128:3:4} $W/nets/c128.bin $src $S128
-Q=ms=$MS; game m64 $W/nets/g$LOTS.bin $W/nets/c64.bin $MP $((9100 + K)); hub status "first match, 64 wide: done"; game m128 $W/nets/w128.bin $W/nets/c64.bin $MP $((9200 + K)); hub status "ALL DONE"
+Q=ms=$MS; game size $W/nets/g$LOTS.bin $W/nets/w128.bin $MP $((9100 + K)); hub status "narrow against wide played; ALL DONE"
