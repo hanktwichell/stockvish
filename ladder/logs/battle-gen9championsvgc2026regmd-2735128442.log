@@ -1,0 +1,121 @@
+|t:|1798388072
+|gametype|doubles
+|player|p1|Stockvishy|170|1837
+|player|p2|Opponent|266|1798
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798388081
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798388088
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Stomping Tantrum|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p1b: Indeedee|Psychic|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|81/100
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798388094
+|switch|p2a: Gardevoir|Gardevoir, L50, F|100/100
+|turn|2
+|
+|t:|1798388099
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Hyper Voice|p1b: Indeedee|[spread] p1a
+|-activate|p1b: Indeedee|move: Protect
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|108/155
+|move|p1a: Metagross|Iron Head|p2b: Indeedee
+|-crit|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Metagross|83/155|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798388100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|turn|3
+|
+|t:|1798388104
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Metagross|Iron Head|p2a: Gardevoir
+|-activate|p2a: Gardevoir|move: Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Indeedee
+|-damage|p1b: Indeedee|119/177
+|
+|upkeep
+|turn|4
+|
+|t:|1798388108
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Gardevoir|Thunderbolt|p1b: Indeedee
+|-damage|p1b: Indeedee|53/177
+|move|p1a: Metagross|Iron Head|p2a: Gardevoir
+|-supereffective|p2a: Gardevoir|1
+|-damage|p2a: Gardevoir|0 fnt
+|faint|p2a: Gardevoir
+|move|p2b: Whimsicott|Moonblast|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|
+|upkeep
+|
+|t:|1798388110
+|switch|p1b: Whimsicott|Whimsicott, L50, M|137/137
+|turn|5
+|
+|t:|1798388113
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Metagross|Psychic Fangs|p2b: Whimsicott
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|move|p1b: Whimsicott|Moonblast|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|win|Stockvishy
