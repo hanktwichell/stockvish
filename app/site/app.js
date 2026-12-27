@@ -59,8 +59,8 @@ async function api(path, body) {
 }
 
 /** Start a server job and poll it, updating a progress bar. */
-/** `gone()`: nobody waits for it any more. */
-async function runJob(path, body, progressEl, button, gone) {
+/** `gone()`: nobody waits for it any more. `what`: goes before what it says it's doing. */
+async function runJob(path, body, progressEl, button, gone, what = '') {
   const bar = $('.bar', progressEl), label = $('.label', progressEl);
   progressEl.classList.remove('hidden');
   bar.style.width = '2%';
@@ -73,7 +73,7 @@ async function runJob(path, body, progressEl, button, gone) {
       if (gone?.()) { await api(`/api/jobs/${id}/cancel`, {}); throw new Error('Cancelled'); }
       const job = await api(`/api/jobs/${id}`);
       bar.style.width = `${Math.max(2, Math.round(job.progress * 100))}%`;
-      label.textContent = job.status === 'queued' ? 'Waiting for the previous job…' : `${job.message} (${Math.round(job.progress * 100)}%)`;
+      label.textContent = job.status === 'queued' ? 'Waiting for the previous job…' : `${what}${job.message} (${Math.round(job.progress * 100)}%)`;
       if (job.status === 'done') { progressEl.classList.add('hidden'); return job.result; }
       if (job.status === 'error') throw new Error(job.error);
     }
@@ -729,7 +729,7 @@ function renderReplay() {
   $('#replay-turn').addEventListener('input', e => { S.replayTurn = Number(e.target.value); renderReplay(); });
   $('#replay-apply').addEventListener('click', applyReplayTurn);
   $('#replay-review').addEventListener('click', reviewReplay);
-  $('#replay-guided').addEventListener('click', guidedReview);
+  $('#replay-guided').addEventListener('click', () => guidedReview());
   $('#replay-note').addEventListener('click', recordReplayGame);
   $('#replay-share')?.addEventListener('click', async () => {
     const url = `${location.origin}${location.pathname}#game=${r.id}/${me}/${k}`;
@@ -831,17 +831,16 @@ function wireEvalGraph(box, r, onPick) {
 }
 
 /** Your pasted team, unless the box only holds what the app guessed from this game. The server checks that it's the team played. */
-const ownTeam = () => (S.replay?.inferred[S.replaySide] && $('#my-paste').value.trim() === S.replay.pastes[S.replaySide].trim() ? null : S.my.team);
-/** What a review of the loaded game asks for. */
-const reviewAsk = () => ({ myTeam: ownTeam(), source: S.replay.source, side: S.replaySide, ...reviewTime(), engine: reviewEngine(S.replay?.formatId) });
+const ownTeam = (r, side) => (r.inferred[side] && $('#my-paste').value.trim() === r.pastes[side].trim() ? null : S.my.team);
+/** What a review of a game asks for, the loaded one if none is given. */
+const reviewAsk = (r = S.replay, side = S.replaySide) => ({ myTeam: ownTeam(r, side), source: r.source, side, ...reviewTime(), engine: reviewEngine(r.formatId) });
 async function reviewReplay() {
   $('#review-box').innerHTML = '';
   let r;
   try { r = await runJob('/api/jobs/review', reviewAsk(), $('#review-progress'), $('#replay-review')); } catch { return; }
   showReview(r);
 }
-function showReview(r) {
-  const box = $('#review-box');
+function showReview(r, box = $('#review-box')) {
   S.review = r;
   const rows = r.turns.map(t => t.grade ? `<tr>
       <td class="num">${t.turn}</td>
@@ -876,63 +875,87 @@ function showReview(r) {
 
 /* ---------------- guided review ---------------- */
 
+/** Turns searched again, and asked about, in a review of several games. */
+const MATCH_KEY = 8, MATCH_STOPS = 5;
 /**
  * The turns that gave up the most (src/engine/guided.ts), one at a time: you choose first, then see what was better.
- * The verdicts stay hidden until the end. Every turn shown is kept as one of your puzzles.
+ * The verdicts stay hidden until the end. Every turn shown is kept as one of your puzzles. `games`: {replay, side, no}
+ * of a match to go through together (match.js); then its costliest turns come first, whichever game they're from.
  */
-async function guidedReview() {
-  const box = $('#review-box'), btn = $('#replay-guided'), ask = reviewAsk(), replay = S.replay;
+let guiding = 0;
+async function guidedReview(games = [{ replay: S.replay, side: S.replaySide }], btn = $('#replay-guided')) {
+  const box = $('#review-box'), progress = $('#review-progress'), many = games.length > 1, mine = ++guiding;
+  // Another game was loaded meanwhile, or another review started.
+  const gone = () => mine !== guiding || !games.some(g => g.replay === S.replay), name = g => (many ? `Game ${g.no}: ` : '');
   box.innerHTML = '';
-  let review, g;
+  let runs;
   try {
-    review = await runJob('/api/jobs/review', ask, $('#review-progress'), btn);
-    g = await runJob('/api/jobs/guided-review', { ...ask, turns: review.key }, $('#review-progress'), btn);
-  } catch { return; }
-  if (S.replay !== replay) return; // another game was loaded meanwhile
-  const answers = [];
+    // First all the games, then a longer look at the turns that count most.
+    runs = games.map(g => ({ ...g, ask: reviewAsk(g.replay, g.side) }));
+    for (const r of runs) r.review = await runJob('/api/jobs/review', r.ask, progress, btn, gone, name(r));
+    const worst = runs.flatMap(r => r.review.key.map(turn => ({ r, turn, cost: r.review.turns.find(t => t.turn === turn).regret || 0 }))).sort((a, b) => b.cost - a.cost).slice(0, many ? MATCH_KEY : Infinity);
+    for (const r of runs) {
+      const turns = worst.filter(w => w.r === r).map(w => w.turn);
+      r.guided = turns.length || !many ? await runJob('/api/jobs/guided-review', { ...r.ask, turns }, progress, btn, gone, name(r)) : { stops: [], dropped: 0 };
+    }
+  } catch { if (gone()) progress.classList.add('hidden'); return; }
+  if (gone()) return;
+  let stops = runs.flatMap(r => r.guided.stops.map(stop => ({ r, stop }))), focus = runs[0].guided.focus;
+  if (many) {
+    stops = stops.sort((a, b) => b.stop.cost - a.stop.cost).slice(0, MATCH_STOPS);
+    focus = await api('/api/focus', { stops: stops.map(({ r, stop }) => ({ turn: stop.turn, game: r.no, cost: stop.cost, themes: stop.themes })) });
+    if (gone()) return;
+  }
+  const g = { stops: stops.map(s => s.stop), dropped: runs.reduce((a, r) => a + r.guided.dropped, 0), focus }, answers = [];
   const step = async i => {
-    if (i >= g.stops.length) return finish();
-    const stop = g.stops[i];
-    S.replaySide = ask.side; S.replayTurn = stop.turn;
-    renderReplay();
+    if (i >= stops.length) return finish();
+    const { r, stop } = stops[i], { replay, side } = r;
+    S.replay = replay; S.replaySide = side; S.replayTurn = stop.turn;
+    renderReplay(); Match.render();
     await applyReplayTurn();
-    box.innerHTML = `<div class="review guided"><div class="muted small">Guided review · ${i + 1} of ${g.stops.length}</div><div id="stop"></div></div>`;
-    askStop($('#stop'), stop, { did: replay.turns[stop.turn - 1].actions[1 - ask.side].map(actionText), guessed: g.guessed, next: i + 1 < g.stops.length ? 'Next turn' : 'Finish', onAnswer: ok => {
+    if (gone()) return;
+    box.innerHTML = `<div class="review guided"><div class="muted small">Guided review${many ? ' of the match' : ''} · ${i + 1} of ${stops.length}</div><div id="stop"></div></div>`;
+    askStop($('#stop'), stop, { game: many ? r.no : 0, did: replay.turns[stop.turn - 1].actions[1 - side].map(actionText), guessed: r.guided.guessed, next: i + 1 < stops.length ? 'Next turn' : 'Finish', onAnswer: ok => {
       answers.push(ok);
-      if (replay.id) keepPuzzle({ id: replay.id, side: ask.side, stop, guessed: g.guessed, opponent: replay.players[1 - ask.side] }, ok);
+      if (replay.id) keepPuzzle({ id: replay.id, side, stop, guessed: r.guided.guessed, opponent: replay.players[1 - side] }, ok);
     }, onNext: () => step(i + 1) });
     box.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
   const finish = () => {
     box.innerHTML = `<div class="review guided">
-      ${guidedEnd(g, answers, replay.id ? 'These turns are now in <b>Your puzzles</b>, and come back in a few days.' : "A pasted game can't be loaded again later, so these turns aren't kept as puzzles.")}
-      <div class="row"><button class="primary" id="guided-full">Show the full review</button></div></div>`;
-    $('#guided-full').addEventListener('click', () => showReview(review));
+      ${guidedEnd(g, answers, runs.every(r => r.replay.id) ? 'These turns are now in <b>Your puzzles</b>, and come back in a few days.' : "A pasted game can't be loaded again later, so its turns aren't kept as puzzles.", many)}
+      <div class="row wrap">${runs.map((r, i) => `<button class="${many ? '' : 'primary'}" data-full="${i}" ${many ? '' : 'id="guided-full"'}>${many ? `Full review of game ${r.no}` : 'Show the full review'}</button>`).join('')}</div><div data-full-review></div></div>`;
+    $$('[data-full]', box).forEach(b => b.addEventListener('click', () => {
+      const r = runs[Number(b.dataset.full)];
+      if (S.replay !== r.replay) { S.replay = r.replay; S.replaySide = r.side; S.replayTurn = 1; renderReplay(); Match.render(); }
+      if (many) showReview(r.review, $('[data-full-review]', box)); else showReview(r.review);
+    }));
     renderMineLabel();
   };
-  Coach.log({
-    key: `${replay.id || `${replay.players.join(' v ')}, ${replay.turns.length} turns, ${replay.winner}`}:${ask.side}`, accuracy: review.accuracy, won: review.won,
-    slips: g.stops.map(s => ({ turn: s.turn, cost: s.cost, themes: s.themes.map(t => t.text) })),
+  for (const { replay, side, review, no } of runs) Coach.log({
+    key: `${replay.id || `${replay.players.join(' v ')}, ${replay.turns.length} turns, ${replay.winner}`}:${side}`, accuracy: review.accuracy, won: review.won,
+    slips: stops.filter(s => s.r.no === no).map(({ stop: s }) => ({ turn: s.turn, cost: s.cost, themes: s.themes.map(t => t.text) })),
   });
-  if (g.stops.length) step(0); else finish();
+  if (stops.length) step(0); else finish();
 }
 
-/** How a guided review went. `kept`: what became of its turns. */
-function guidedEnd(g, answers, kept) {
-  const n = g.stops.length, right = answers.filter(Boolean).length, turns = g.focus?.turns || [];
-  return `<h3>${n ? `You found a better play on ${right} of ${n} turn${n === 1 ? '' : 's'}` : 'No clear mistakes in this game'}</h3>
-      ${n ? `<p>To work on, from this game: <b>${esc(g.focus?.text || 'the turns above')}</b>${turns.length ? ` (turn${turns.length === 1 ? '' : 's'} ${turns.join(' and ')})` : ''}. One game doesn't make a habit; review a few of your games to see what repeats.</p>` : '<p>Nothing you played clearly gave up ground when the engine looked longer.</p>'}
+/** How a guided review went. `kept`: what became of its turns; `many`: it was of several games. */
+function guidedEnd(g, answers, kept, many = false) {
+  const n = g.stops.length, right = answers.filter(Boolean).length, turns = g.focus?.turns || [], what = many ? 'match' : 'game';
+  const where = many ? turns.map((t, i) => `game ${g.focus.games[i]}, turn ${t}`).join('; ') : `turn${turns.length === 1 ? '' : 's'} ${turns.join(' and ')}`;
+  return `<h3>${n ? `You found a better play on ${right} of ${n} turn${n === 1 ? '' : 's'}` : `No clear mistakes in this ${what}`}</h3>
+      ${n ? `<p>To work on, from this ${what}: <b>${esc(g.focus?.text || 'the turns above')}</b>${turns.length ? ` (${where})` : ''}. One ${what} doesn't make a habit; review a few of your games to see what repeats.</p>` : '<p>Nothing you played clearly gave up ground when the engine looked longer.</p>'}
       ${g.dropped ? `<p class="muted small">${g.dropped} turn${g.dropped === 1 ? '' : 's'} looked like a mistake at first and didn't hold up.</p>` : ''}
       ${n ? `<p class="muted small">${kept}</p>` : ''}`;
 }
 
 /**
- * One turn to answer. `onAnswer(ok)` runs once; `onNext` when they move on. `watched`, for a turn from a video: whether
+ * One turn to answer, of game `game` of a match. `onAnswer(ok)` runs once; `onNext` when they move on. `watched`, for a turn from a video: whether
  * the opponent's sets are guesses (`foes`), and whether the video stands at the turn (`video`) or can't (`live`).
  */
-function askStop(el, stop, { did = [], guessed = false, watched = null, next, onAnswer, onNext }) {
+function askStop(el, stop, { game = 0, did = [], guessed = false, watched = null, next, onAnswer, onNext }) {
   const lines = l => l.map(x => `<span class="play-line">${esc(x)}</span>`).join(''), key = l => [...l].sort().join('|');
-  el.innerHTML = `<h3>Turn ${stop.turn}: what would you play?</h3>
+  el.innerHTML = `<h3>${game ? `Game ${game}, turn` : 'Turn'} ${stop.turn}: what would you play?</h3>
     <p class="muted small">The ${watched?.video ? 'video stands at this turn' : watched?.live ? 'teams above show the position' : 'board shows the position'}. More than one answer can be right.${guessed ? ' <b>Your moves were guessed from the game</b>, so an answer may use one you don\u2019t run. Paste your team ' + (watched ? 'under Team sheets' : 'above') + ' for exact answers.' : ''}</p>
     <div class="puzzle-options">${stop.options.map((o, i) => `<button class="puzzle-option" data-stop="${i}">${lines(o.labels)}</button>`).join('')}</div>
     <div class="stop-reveal" aria-live="polite"></div>`;

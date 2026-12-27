@@ -18,7 +18,7 @@ import { battleLines, loadReplaySource, logOf, MATCH_LINK, parseReplay } from '.
 import { findMatch, firstGame, gameHead, NOT_PUBLIC, splitSources } from './data/match.ts';
 import { inferReplaySets, withOwnTeam } from './engine/replay-board.ts';
 import { reviewGame, type RustReview } from './engine/review.ts';
-import { guidedReview, guidedWatch } from './engine/guided.ts';
+import { focusOf, guidedReview, guidedWatch } from './engine/guided.ts';
 import { closedGuesses, mergeAnswers, type RustEngine } from './engine/rust-search.ts';
 import { reviewPlayer } from './engine/profile.ts';
 import { checkFairPlay, fairStudy, measured } from './engine/fairplay.ts';
@@ -348,10 +348,12 @@ export async function handleApi(method: string, p: string, query: URLSearchParam
     const job = startJob('guided-review', prog => guidedReview(withOwnTeam(replay, side, body.myTeam), side, factory, body.quality || 'fast', turns, prog, rust));
     return send(200, { id: job.id });
   }
+  // What to work on, from the turns of several games' guided reviews.
+  if (method === 'POST' && p === '/api/focus') return send(200, focusOf(Array.isArray(body.stops) ? body.stops : []));
   if (method === 'POST' && p === '/api/jobs/guided-watch') {
     // The same for a match on video (the Watch tab): {format, turns: [{turn, board, did, opening}], marks, guessed}.
     const factory = await factoryFor(body.format), rust = await rustFor({ ...body, engine: 'rust' }, body.format);
-    const job = startJob('guided-watch', prog => guidedWatch((Array.isArray(body.turns) ? body.turns : []).slice(0, 5), body.marks || [], !!body.guessed, factory, rust!, prog));
+    const job = startJob('guided-watch', prog => guidedWatch((Array.isArray(body.turns) ? body.turns : []).slice(0, 8), body.marks || [], !!body.guessed, factory, rust!, prog));
     return send(200, { id: job.id });
   }
   if (method === 'POST' && p === '/api/jobs/player-review') {
