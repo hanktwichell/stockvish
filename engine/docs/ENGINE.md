@@ -1992,3 +1992,7 @@ See the log at the end of this file.
 
 **Three more pages for the new Team S, with the picks its regulars bring against it (Dec 27).** 1,800 games on new dice (seeds 6301 to 6303), same opponents' picks for both: v1.9's own preview 57.5%, the book 69.5%, **+12.0 ±2.7**: f04 +27.7 ±5.3 (its page is remade),
 f14 +5.3 ±3.4, f16 +4.2 ±5.8. These are simulated games against the picks seen so far; the ladder will show less.
+
+**The last ten pages for the new Team S, and v1.12 frozen (Dec 27).** 1,800 games on new dice (seeds 6201 to 6203): v1.9's own preview 77.1%, the book 81.5%, **+4.4 ±2.5**; nine of ten pages up, f17 -2.2 ±7.5 (level). The book now has 24 pages.
+Frozen as **Dragonite v1.12**: v1.9 with the preview race by Salamence's policy over three turns, the look network trained on our ladder games, the book, and the opponent memory's fix of v1.10 (`um`). Rust tests all pass, harness 79 of 79,
+13 games on a real Showdown server with the ladder spec (11-2 against its heuristic player, every opening from the book): 127 decisions, no fallback, illegal move or error, slowest 2.02 s; previews without a page took up to 8.3 s in the 12 games before.
