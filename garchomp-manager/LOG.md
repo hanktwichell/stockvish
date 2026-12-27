@@ -450,3 +450,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Usage: seven reading agents hit the account's 5-hour limit; the builder stood still from about 08:10 to 08:40. At most one or two at a time from now on.
 - Six more helpers only after the two-helper result has been checked. The updated final test is due from the builder by Dec 30 and goes to Hank.
 - Salamence v1.5 beat v1.4 in the simulator, 53.4% ± 1.5 (3,600 games, its log); its Showdown match started at 08:05.
+
+## 2026-12-27 08:43: faults in the switches' tools, found before any run (builder's commit 8925d09ec)
+
+- Read the diff. Five faults fixed: the second run could not have been corrected for time; one switch did almost nothing; the base was described wrongly (no model of ladder players in it); intervals now computed one way; cut-off lines ignored. No threshold changed.
+- Decision: accepted. Added: both empty switches also in the second run, with the 99% rule; the control network isn't needed there.
