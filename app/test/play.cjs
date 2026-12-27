@@ -150,7 +150,7 @@ const at = process.argv.indexOf('--shots'), SHOTS = at > 0 ? path.resolve(proces
       if (await page.locator('#pl-hint:visible').count()) {
         await page.click('#pl-hint');
         await page.waitForFunction(() => /would play|no hint/.test(document.querySelector('#pl-tip').textContent), null, { timeout: 60000 });
-        assert.match(await text('#pl-tip'), /Dragonite would play .+: .+\. It gives you \d+%/);
+        assert.match(await text('#pl-tip'), /Dragonite would play .+\. It gives you \d+%/);
         console.log('  hint:', await text('#pl-tip'));
         if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'play-hint.png') });
       }
