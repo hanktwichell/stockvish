@@ -2030,3 +2030,17 @@ Real Showdown rules, new Team S with book and memory against the heuristic playe
 v1.13 with open sheets, 100 games each at ladder times: 56-44 against v1.12, 50-50 against Salamence v1.4.
 
 **The Martyrs + Staraptor + Regidrago on the ladder with v1.9: 130-120, 52% (Dec 27).** Same version and style as the new Team S's 159-91 (64%): twelve points less, about 8.6 of error either way. The new Team S stays the team for the normal ladder.
+
+**Which team for best of three (Dec 27).** `compare.sh`, real search on both sides, open sheets, the 38 sixes our best-of-three bots met most since Dec 25 (69% of 2,693 matches, `tools/logs/bo3_field.py`), 800 games a team, seeds 9101 (200) and 9102 (600). Won, and against Team A in the same games:
+
+| Team | Won | Against Team A |
+|---|---|---|
+| The Martyrs + Staraptor + Regidrago | 74.2% | +6.5 ±4.3 |
+| Team A Fake Out | 73.6% | +5.9 ±4.2 |
+| Team S + Basculegion + Regidrago (new Team S) | 73.0% | +5.2 ±4.2 |
+| Ladder list 9261 | 68.5% | +0.8 ±4.6 |
+| Team A (plays there now) | 67.8% | |
+| Team S, Dragonite spreads | 66.5% | -1.2 ±4.7 |
+| Team S | 61.3% | -6.5 ±4.7 |
+
+The first three can't be told apart. On the normal ladder v1.9 won 64% with the new Team S and 52% with The Martyrs, so the simulated order of close teams isn't to be trusted. Untuned Team S is worse than Team A here, so Tyranitar's record with it on best of three comes from its engine or its spreads.
