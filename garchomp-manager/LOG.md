@@ -267,3 +267,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Asked of the builder:** score them on the same 3,000 positions, with its expectation written first. If none cuts r8's squared error by more than about 20%, the known ways of teaching don't reach most of the 14.8 points. At 25% or more, judging is open again. It reopens no rule for lever 3.
 - **Caution:** they were taught on games with ladder teams and our own 22, so overlap with our positions must be stated.
 - **Integrator** asked whether Hank had the report due after two failed levers. Yes: the ceiling report, and he had written "you need to keep cooking".
+
+## 2026-12-27 00:03: rules for the next checks (builder's commit 722d065dc)
+- **Order:** one second against four (running, about 01:10); Salamence's new networks on the 3,000 positions; 900 positions again with stronger play (400 steps); drawn moves (C); preview.
+- **Preview check approved.** Candidate way: three networks averaged for the team preview only, inside 6.8 s. 400 new pairings, seed 25. Pass: 1.0 point or more, 95% interval clear of zero, above nothing in each engine's games. Dropped if the upper end is under 1.0. I read the program: no plan is scored by the games that chose it. Builder's odds: 1 in 4.
+- **Added by me:** the interval must allow for teams coming back (100 sixes, 400 pairings). A pass earns a repeat and then a place in a bundle of small gains, because no Showdown match we can afford sees 1 point. It isn't a candidate.
+- **Drawn moves (C):** was r8 taught by the wrong kind of games? I found a hole: looser play pulls results toward 50%, so the error shrinks by itself. The unexplained share must fall by a third too.
+- **Stop sign:** if stronger play confirms under 60% of r8's squared error, the 14.8 is withdrawn as a guide and the last two checks wait.
+- **Builder's expectation for the new networks:** a64 -9%, b64 -12%, a128 -16%; written before any number.
