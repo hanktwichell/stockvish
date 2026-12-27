@@ -2,6 +2,8 @@
 //! chance 0.3, drawn on its own and kept for the pair; the five settings with two directions have one of three levels (each direction 0.2). The base is BASE (b64) with the plain search v1.2 and v1.3 share, WITHOUT v1.3's model of ladder players; OLDER (a64) is the control that must lose. `many.py` reads what every switch is worth from one regression. `ONLY=mask`: only these switches are drawn, each with chance 0.5 (the second run). `ON=mask`: side A has exactly these switches and side B none (for a match of a bundle); `MS=n` instead of STEPS: a clock; a choice that takes over 1.15 times as long is told on the error output.
 //! `ARMS=a:b,c:d`: pair 0 is played by side A with exactly the switches a against side B with b, pair 1 by c against d, pair 2 by a against b and so on.
 //! A line: pair, switches of A and of B (hexadecimal), A's points of 2, turns, then for A and B the choices made and the seconds they took. Resumable by pair.
+//! `COPY=n`: another program in the same file: an exploiter against a victim whose four ways of drawing (switches 23 to 26) are on or off by chance one half. Each turn the exploiter asks an exact copy of the victim, switches and all but not its dice, n times what it would play, searches itself (`OWN` steps, default 400) and plays what
+//! does best against those answers; `trust` (0.5, 0.75 or 1, drawn for the pair) is their weight against the replies of its own search. A line: pair, victim's switches, trust in hundredths, THE EXPLOITER'S points of 2, turns, share of the answers in hundredths that agreed with the commonest one, share of the turns in hundredths whose commonest answer was then played, 0, 0. `exploiter.py` reads it.
 use lab::*;
 use salamence::{net::{Net, Store}, player::net, search::{Params, Search}};
 use std::{io::Write, sync::{atomic::{AtomicUsize, Ordering}, Mutex}, time::{Duration, Instant}};
@@ -60,16 +62,47 @@ impl Side<'_> {
         m[best].0
     }
 }
+/// The exploiter with an exact copy of the victim.
+struct Reader<'a> { copy: Side<'a>, st: Store, asks: usize, steps: usize, trust: f32, r: Xoshiro, /** turns asked, agreeing answers, answers, turns guessed right */ seen: [usize; 4], guess: Option<Choice> }
+impl Reader<'_> {
+    fn choose(&mut self, b: &Battle, me: usize) -> Choice {
+        self.guess = None; let l = b.legal_choices(me, false); if l.len() == 1 { return l[0] } if self.st.full() { self.st = Store::new() }
+        let mut said: Vec<(Choice, f32)> = vec![];
+        for _ in 0..self.asks { let c = self.copy.choose(b, 1 - me); match said.iter_mut().find(|x| x.0 == c) { Some(x) => x.1 += 1.0, None => said.push((c, 1.0)) } }
+        let top = said.iter().fold(said[0], |m, x| if x.1 > m.1 { *x } else { m }); if b.legal_choices(1 - me, false).len() > 1 { self.guess = Some(top.0); self.seen[0] += 1; self.seen[1] += top.1 as usize; self.seen[2] += self.asks }
+        let p = Params { theirs: 24, steps: self.steps, time: Duration::from_secs(60), ..Params::default() };
+        let f = { let mut z = Search::new(self.copy.n.base, &mut self.st, p, self.r.next_u64()); z.run(&[(1.0, *b)], me, None) };
+        let y = &f.theirs[0]; let k = y.len(); let mut q: Vec<f32> = y.iter().map(|x| said.iter().find(|s| s.0 == x.0).map_or(0.0, |s| s.1)).collect(); let t: f32 = q.iter().sum(); let eq: f32 = y.iter().map(|x| x.1).sum::<f32>().max(1e-9);
+        // answers its own list doesn't hold leave it with the search's replies
+        let w = self.trust * t / self.asks as f32; for (j, x) in q.iter_mut().enumerate() { *x = w * *x / t.max(1.0) + (1.0 - w) * y[j].1 / eq }
+        let v: Vec<f32> = (0..f.mix.len()).map(|i| (0..k).map(|j| q[j] * f.game[i * k + j]).sum::<f32>() + 1e-3 * f.mix[i].1).collect(); f.mix[(0..v.len()).max_by(|&x, &y| v[x].total_cmp(&v[y])).unwrap()].0
+    }
+}
 fn main() {
     let a: Vec<String> = std::env::args().collect(); if a.len() < 10 { for (i, n) in NAMES.iter().enumerate() { println!("{i}\t{n}") } return }
     let (steps, pairs, threads, seed): (usize, usize, usize, u64) = (a[1].parse().unwrap(), a[4].parse().unwrap(), a[5].parse().unwrap(), a[6].parse().unwrap()); let teams = read_teams(&a[2]); let nets = Nets { base: net(&a[7]), older: net(&a[8]), ladder: net(&a[9]) };
     let fixed = std::env::var("ON").ok().map(|x| u32::from_str_radix(&x, 16).unwrap()); let only = std::env::var("ONLY").ok().map(|x| u32::from_str_radix(&x, 16).unwrap()); let ms: u64 = std::env::var("MS").ok().map_or(0, |x| x.parse().unwrap()); let limit = std::env::var("SECS").ok().map_or(f64::MAX, |x| x.parse().unwrap());
+    let asks: usize = std::env::var("COPY").ok().map_or(0, |x| x.parse().unwrap()); let own: usize = std::env::var("OWN").ok().map_or(400, |x| x.parse().unwrap());
     let arms: Vec<[u32; 2]> = std::env::var("ARMS").map_or(vec![], |x| x.split(',').map(|y| { let (a, b) = y.split_once(':').unwrap(); [a, b].map(|z| u32::from_str_radix(z, 16).unwrap()) }).collect());
     let done: std::collections::HashSet<usize> = std::fs::read_to_string(&a[3]).unwrap_or_default().lines().filter(|l| l.ends_with('.')).filter_map(|l| l.split(' ').next()?.parse().ok()).collect();
     let out = Mutex::new(std::fs::OpenOptions::new().create(true).append(true).open(&a[3]).unwrap()); let next = AtomicUsize::new(0); let t0 = Instant::now();
     std::thread::scope(|sc| for _ in 0..threads { let (teams, nets, out, next, done, arms) = (&teams, &nets, &out, &next, &done, &arms); sc.spawn(move || loop {
         let g = next.fetch_add(1, Ordering::SeqCst); if g >= pairs || t0.elapsed().as_secs_f64() > limit { break } if done.contains(&g) { continue }
         let mut r = Xoshiro::new(seed.wrapping_mul(1_000_003).wrapping_add(g as u64)); let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize); let b0 = Battle::new([&teams[x].1, &teams[y].1]);
+        if asks > 0 {
+            let vic = [23, 24, 25, 26].iter().fold(0u32, |m, i| if r.random(2) == 0 { m | 1 << i } else { m }); let trust = [50, 75, 100][r.random(3) as usize];
+            let start = loop { let b = metagross::preview::start(&b0, [random_preview(6, &mut r), random_preview(6, &mut r)], r.next_u64()); if !b.ended { break b } }; let (mut score, mut turns, mut seen) = (0.0, 0, [0usize; 4]);
+            for game in 0..2 {
+                let mut side = || Side { n: nets, st: [Store::new(), Store::new(), Store::new()], on: vic, steps, ms, r: Xoshiro::new(r.next_u64()), made: 0, secs: 0.0 }; let (mut v, copy) = (side(), side());
+                let mut x = Reader { copy, st: Store::new(), asks, steps: own, trust: trust as f32 / 100.0, r: Xoshiro::new(r.next_u64()), seen: [0; 4], guess: None }; let mut gr = Xoshiro::new(r.next_u64()); let mut b = start; let mut k = 0;
+                while !b.ended && k < 200 {
+                    k += 1; let (a, c) = (x.choose(&b, game), v.choose(&b, 1 - game)); if x.guess == Some(c) { x.seen[3] += 1 }
+                    let mut both = [a, a]; both[1 - game] = c; b.choose(&mut Ctx::new(&mut gr), both)
+                }
+                score += match b.winner { None => 0.5, Some(w) => (w as usize == game) as u8 as f32 }; turns += b.turn as usize; for i in 0..4 { seen[i] += x.seen[i] }
+            }
+            writeln!(out.lock().unwrap(), "{g} {vic:08x} {trust} {score} {turns} {} {} 0 0 .", 100 * seen[1] / seen[2].max(1), 100 * seen[3] / seen[0].max(1)).unwrap(); continue
+        }
         let on = if !arms.is_empty() { arms[g % arms.len()] } else { match fixed { Some(m) => [m, 0], None => [0, 1].map(|_| (0..32).fold(0u32, |m, i| match (only, EITHER.iter().find(|e| e.0 == i || e.1 == i)) {
             (Some(o), _) => if o >> i & 1 == 1 && r.random(2) == 0 && !EITHER.iter().any(|e| e.1 == i && m >> e.0 & 1 == 1) { m | 1 << i } else { m },
             (None, None) => if r.random(10) < 3 { m | 1 << i } else { m },

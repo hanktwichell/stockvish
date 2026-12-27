@@ -1965,3 +1965,16 @@ Expected +1.5, happened +1.3. So 320,000 games of a stronger player are worth ab
 
 **Built:** `ARMS=` and a list of overrunning choices in `lab/src/bin/many.rs`; without `ARMS` it plays the same 200 pairs move for move as before, and arm 1 the same as `ON=00004500`. Script `lab/queue/switches2.sh`, reader `lab/full.py` (refuses an incomplete run; tried on made-up runs).
 **Expected:** arm 1 about +0.8, half chance to pass; arm 2 one in five; the last match 30% in all.
+
+## The exploiter against drawing: proposal and rule, before any game
+
+18:24 UTC. Helper 2 finished shards 5001 to 5060 at 18:21 and has nothing to do until games may be sent. The first run says that none of the four kinds of drawing costs visible strength; whether they protect is the other half of the question (bar 2). Only text files leave the helper. It stops within a pair, and picks up there later, if the owner allows the sending.
+- **Victim:** `b64` at 100 steps, the likeliest move, with each of the four kinds of drawing on or off by chance one half, for the pair. The same kinds and depth as the first run, where the cost was measured.
+- **Exploiter:** an exact copy, switches and all but not its dice. Each turn it asks the copy six times, searches itself for 400 steps, and plays what does best against those answers. How much it trusts them (0.5, 0.75, 1) is drawn for the pair too. Random fours, open sheets, development teams.
+- **Run:** 10,000 pairs, seed 7601, about 8 hours on helper 2 (a guess; the 40-pair trial says). One regression reads all, about ± 1.35 for each kind. One look, at the end (`lab/exploiter.py`; tried on made-up runs).
+- **Counts** if the exploiter with its best trust scores 55 or more against no drawing. Otherwise it is too weak to say anything.
+- **Goes on:** a kind of drawing that lowers the exploiter's score by a point or more with the interval clear of zero.
+- **Next, for those that go on together:** the same at 400 steps with a new seed. It is a lead for bar 2 if the exploiter then stands at 53 or less.
+- **Expected:** exploiter 57 to 60 without drawing; Protect and "likeliest under half" -2 each, the other two about -1. Odds: 80% that the run counts, 65% that something goes on, 25% that it ends as a lead.
+- **What it can't say:** anything about closed sheets, two seconds a move, or an exploiter that learns. A search repeats itself more at full time, so a copy is then easier to read.
+**Built, not yet compiled:** `COPY=` in `lab/src/bin/many.rs`, `lab/swarm/copy.sh`. The first build happens on helper 2, because nothing may compute beside the timed run here.
