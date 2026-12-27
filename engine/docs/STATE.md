@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-27 15:40 UTC
+Updated: 2026-12-27 17:05 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -22,7 +22,8 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 1. **v1.13's candidate: v1.12's preview, memory and book with Salamence v1.4's moves** (harness options `mv=`, `ms=`, `mp=`). As a pair it won 59.0 ±4.8% against v1.12 and was level with Salamence v1.4 (49.3 ±4.9%), 400 games each, half closed and half open sheets.
-   Running on this machine: does it help if Salamence also plans its own preview for a second (`mp=1000`), from which it guesses who they have in the back? 400 games, with against without.
+   At ladder settings (2 s, 8 s preview, closed sheets): 65-35 against v1.12, 50-50 against Salamence v1.4. A preview of Salamence's own (`mp=1000`) made no difference: 399-401, left out.
+   Running on this machine: v1.13's binary against v1.12's with its own moves (the first pass now keeps to the clock), 200 games; then the final spec against v1.12, 100 games. After that: real Showdown, freeze, ask the owner.
 2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.9 with The Martyrs + Staraptor + Regidrago for 250 games (owner's yes), 57-60 after 117 (12:12 UTC, Dec 27); its main loser is one regular's team (f14). v1.9 on best of three with Team A, to compare with v1.8's 407-238.
    Queued after The Martyrs: v1.12 with the new Team S (owner's yes, 250 games), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
 3. **The Teams session** searches changes to The Martyrs + Staraptor + Regidrago (agreed Dec 27); the new Team S is this session's.
@@ -34,7 +35,7 @@ The owner wants this work in one session (Dec 27): no helper sessions.
 2. When The Martyrs' round ends: check v1.12's first ladder games (book used, no fallbacks), then compare its 250 with v1.9's 159-91 (`tools/ladder_fit.py`).
 3. v1.13: **not a retuned Team S**: a second retune (Dec 27) made it worse. The Martyrs' retune is the Teams session's. The version is run 1's.
 4. v1.14: best of three, what game 1 showed used in preview and book for games 2 and 3. v1.15: the time per move and everything above retuned together. The full table: [STATUS.md](STATUS.md), "The way to v1.15".
-5. The one illegal answer of v1.9 ("move 1", turn 7) seen in a match of Salamence's.
+5. v1.9's one illegal answer (own Zoroark's disguise, says Salamence's session): the tracker fix 4723cdafb should cover it.
 6. Older, low priority: the remaining tuned-spread teams on the ladder, the best style per team, publishing the review page.
 
 Waits on the owner: any new version, and any team with changed items, moves or members, before it plays on the ladder.

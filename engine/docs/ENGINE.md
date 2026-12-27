@@ -2015,3 +2015,9 @@ and "matches between our engines don't rank ladder strength" was wrong as far as
 
 **v1.12's preview with Salamence v1.4's moves: 59.0% against v1.12, level with Salamence (Dec 27).** 1 s a move, 2 s preview, no memory, 400 games against each, no fallbacks. Against v1.12: 60% closed, 58% open, together 59.0 ±4.8. Against Salamence v1.4: 46% closed, 52.5% open, together 49.3 ±4.9,
 where v1.12 itself had 34% closed. Harness: `mv=FILE` lets another engine choose the moves, `ms=` its settings, `mp=MS` gives it a preview of its own first. If it crashes, hangs or answers an illegal move, Dragonite chooses that move.
+
+**v1.13's candidate at ladder settings (Dec 27).** 2 s a move, 8 s preview, closed sheets, no memory or book, 100 games each, Salamence given 1 s of its own preview: 65-35 against v1.12 (65.0%, 55 to 74), 50-50 against Salamence v1.4. That second preview itself, 1 s a move, 800 games with against without: 47.5% closed, 52.2% open, 399-401: dropped.
+A match against Salamence measures mostly the preview, as both play Salamence's moves.
+
+**Why v1.9 sometimes fell silent for 7 s: the first pass had no clock (Dec 27).** All four late moves were early turns with many choices. On a quiet machine the pass took 0.5 s at the median but 5.4 s for a turn of 46,656 pairs, with 2 s allowed; with 36 busy programs beside it 5.7 s at the 90th percentile and time-outs.
+Now every pair is tried once until 85% of the time, twice until 60%, and the rest is filled in from row and column: slowest decision 2.05 s quiet, 2.25 s crowded, no time-outs.
