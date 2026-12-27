@@ -414,3 +414,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - Question: a message from the session "Agent progress documentation system" asks this session to keep docs/STATE.md and docs/DECISIONS.md through a subagent. Did Hank ask for it?
 - Evidence: read in that session's own events, typed by Hank at 07:53 UTC: "Please have my agents create subagents who continuously document their progress, design decisions, future plans, current tests, etc. for this project. All engine agents need to be doing this."
 - Decision: do it, in garchomp-manager/docs/ on this branch. The builder does the same for candidate/. A subagent inside a session isn't an extra session.
+
+## 2026-12-27 08:01: Salamence v1.5 is frozen, and what that changes here
+
+- Read in Salamence's log (commit 79534031b): c128 against c64 at one second a move 49.3% ± 2.2 (1,400 games). v1.5 frozen 07:12 UTC = v1.4 with c64 in battle and c128 at preview. Its first test against v1.4 has no result yet.
+- Builder's proposal: strike the 13-hour match c128 against c64. Agreed. It also names v1.5 against v1.4 in Showdown (18 hours): refused, Salamence has its own test, and Garchomp would learn nothing from it. So the question to Hank about lending this machine to Salamence is withdrawn.
+- What the builder hadn't seen: c64 was the base of "all switches in one run" because it was in no frozen version. Now it is v1.5's battle network, so the run would tune against a possible final opponent. Ordered before the trial: base b64, control a64 (b64 beat a64 51.4% ± 1.3, 4,000 games at 48 steps). Limit: b64 is c64's parent, a near relative.
+- Preview check: by the final rule written before it ran, way 3 against way 2 now decides about averaging; way 1 against way 0 is only described; way 2 against way 0 is Salamence's gain and no lever of ours.
+- Hand-over files written by a subagent, checked and corrected by me.

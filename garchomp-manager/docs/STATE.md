@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 08:00 UTC
+Updated: 2026-12-27 08:01 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -10,7 +10,7 @@ This session builds nothing. It reviews the builder session "Stockvish Engine - 
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
 - Recompute the builder's numbers from raw result files. Keep or drop with the builder by the rule written beforehand. "Not shown" is a result. After two failed levers (ideas for more strength) in a row: stop and bring the real ceiling to the owner.
 - Don't interrupt a running test. Reports to the owner: short, plain words, bad news first, measured numbers with intervals.
-- Only the owner can approve: public Showdown or any ladder, spending, renting hardware, extra sessions, pull requests, merging to main, the engine's name, changes to the brief's goals or its final test. Never tell the builder the owner approved something he did not write. What he has written is in [DECISIONS.md](DECISIONS.md).
+- Only the owner can approve: public Showdown or any ladder, spending, renting hardware, extra sessions, pull requests, merging to main, the engine's name, changes to the brief's goals or its final test. Never tell the builder the owner approved something the owner did not write. What the owner has written is in [DECISIONS.md](DECISIONS.md).
 - Limits: no edits to engine code or other folders; push only to `claude/garchomp-manager`; heavy matches run on the builder's machine; no names, chat or raw replays in the repository.
 
 ## Bars the engine must meet (all with the same settings)
@@ -36,23 +36,24 @@ All on the builder's machine. This machine runs only a sleep timer (about 2 hour
   - Started 04:59:55 UTC 2026-12-27; 600 pairings, seed 25; half the games against Salamence v1.4, half against Metagross v0.2; quick simulator games, not Showdown. 116 done at 05:48; end expected about 09:15.
   - Command: not in the builder's log. It is the last `leads4` line of `candidate/lab/queue/night6.sh` on the builder's branch. Resumes by pairing; read only when all 600 are done.
   - Rule: **pass** at 1.0 points or more with the widest interval clear of zero and above nothing against both opponents; **dropped** if the upper end is under 1.0; else not shown, back of the queue. A pass earns one repeat on new pairings, then a place in a bundle of small gains, not a candidate.
-  - Which comparisons it is applied to: ways 1 and 4 against today's (0), way 3 against way 2 (c128 averaged against c128 alone). If Salamence's next version uses c128 at preview, 3 against 2 decides about averaging and 1 against 0 is only described (builder's log, "Preview check, final rule").
+  - Which comparisons it is applied to: ways 1 and 4 against today's (0), way 3 against way 2 (c128 averaged against c128 alone). Salamence v1.5, frozen for testing at 07:12 UTC on Dec 27, does use c128 at preview, so 3 against 2 decides about averaging and 1 against 0 is only described (builder's log, "Preview check, final rule"). 2 against 0 is Salamence's gain, not a lever of ours. A pass of way 4 has to repeat on top of c128.
 - **Then, by itself** (`candidate/lab/queue/after.sh`):
   1. Check 2 step 2, a reader of opponents' habits: dropped if the mean gain isn't clear of zero or is under 2 points, or a control loses with its upper end below zero. 900 games a habit, 1,800 a control.
   2. Count (b), do people keep a plan that won: 3,979 replays from 1,207 players fetched, nothing counted. Rule in the builder's log ("Rule for (b)").
-  3. "All switches in one run" (many search settings switched at random in every game): first a trial; the run only if the trial behaves. Rule in the builder's log, commits `580252337` and `b68cbf06c`. A failed bundle would be a third failed lever.
+  3. "All switches in one run" (many search settings switched at random in every game): first a trial; the run only if the trial behaves. Rule in the builder's log, commits `580252337` and `b68cbf06c`, with one change ordered at 08:05 UTC on Dec 27: base network **b64**, control **a64**, not c64, because c64 is now v1.5's battle network. Check that it is in the scripts before the trial counts. A failed bundle would be a third failed lever.
   4. The free training run that learns from results alone: **only with the manager's OK**.
 
 ## Next steps
 1. Preview result: recompute, apply the rule, add to [LOG.md](../LOG.md), tell the owner. The same for each queued test.
 2. Approve or refuse the switches' run if its trial misbehaves.
-3. After Salamence's own c128 against c64 match (c64: its other new network), ask the builder what Salamence's road would still leave for this machine, and update question (d).
+3. Check that the switches' trial really runs on b64.
+4. Follow Salamence v1.5's tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.
 
 ## Waiting on the owner (unanswered; don't nag)
 - (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No candidate is built before that.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.
-- (d) Whether Garchomp's machine should run test matches for Salamence after the preview check; raise again once Salamence's match is in. The four roads and their costs: builder's log, "Half page for the owner: which road next". None has been started.
+- Withdrawn on Dec 27, 08:05: whether Garchomp's machine should run test matches for Salamence. The match it was for has been played by Salamence itself. The four roads and their costs: builder's log, "Half page for the owner: which road next". None has been started.
 
 ## Only on this machine
 - Scratch scripts that recompute the builder's intervals (`odds.py`, `c23chk.py`, `w23chk.py`, `c1chk.py`, `room.py`, `ev.py`). A few kB; rewrite in minutes from the rules in the builder's log.
