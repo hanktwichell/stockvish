@@ -1,19 +1,19 @@
 # Tyranitar: state
 
-Updated: 2026-12-27 10:41 UTC
+Updated: 2026-12-27 12:39 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
-changing metagame, and to be stronger than Dragonite. v1.11 is in play on both ladders. The v1.12 candidate is **frozen, exists only on the
-session's machine (not pushed)**, and check 1 of its pass rule is met. Checks 2 and 3 are running. Next: read them; if it passes, unit tests, port as 1.12.0, hand over.
+changing metagame, and to be stronger than Dragonite. v1.12.0 passed its rule, is pushed (`fb5280ef8`) and was sent to the Integrator, but is
+**not yet merged or on the ladders**: v1.11.0 is what runs there. Next: once v1.12 is on both ladders, start v1.13.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
+| v1.12.0 | passed, pushed, sent to the Integrator; not merged, not on a ladder | `fb5280ef8` | below | see [PLAYER.md](PLAYER.md), v1.12: gain on real ladder turns; 422-378 against v1.11 (not behind; lead within the error); Salamence -3.6 ± 4.1, Dragonite +0.6 ± 4.0 |
 | v1.11.0 | in play, normal and best-of-three ladders, since 2026-12-27 05:10 UTC | `61d36946a` | below | 888-712 (55.5% ± 2.4) against v1.10, 2 s a move, 1,600 games, open and hidden sheets; ladder setup on our 15 teams 425-375; even with v1.10 on real ladder turns ([PLAYER.md](PLAYER.md)) |
 | v1.10.0 | replaced by v1.11 | `c1970a17d` | | 849-751 against v1.9 |
-| v1.12 | frozen candidate, check 1 met, checks 2 and 3 running; no number until it passes; **not pushed** | none | below | gain on real ladder turns on both ladders; 422-378 against v1.11 in the ladder setup (not behind; lead within the error) |
 
 v1.11 settings (`FILE` is the memory file, `.../` the build folder):
 - Normal ladder: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.65/0.05/0.2/0.95 TYR_TURN=0.95`
@@ -35,14 +35,13 @@ c37277cddca5f1df83782ab991f0d535a0030386e6bc72b3646fd8f235f057e4  dragonite.pick
 65218cc92ad03804cb3b7591dbf5895cae02e5b773dfca25b390c912d6876c62  people.picks
 ```
 
-v1.12 candidate (`S` is the session's scratch folder, see below): binary `S/cand`, source `S/exp12/tyra`, new networks in its `data/`.
-- Normal ladder: v1.11's spec, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95`
-- Best of three: v1.11's open-sheet spec, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95 TYR_LADDER=open`
+v1.12 settings, as handed over (v1.11's specs):
+- Normal ladder: env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95`
+- Best of three: env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95 TYR_LADDER=open` (`TYR_LADDER=open` on best of three only)
 
-sha256:
+v1.12 networks in `tyranitar/data/`, sha256 (`judge`, `brief`, `value` as above):
 
 ```
-899cffdb34bfaf44a9b8fedaf312a5241c828df43b105bc162866868c2da4398  cand
 01dfa0f797fae133dfd3f50f467a6efc46e88e884e77f08fed96deeed0d617dc  ladder.net
 0a69077210905a48336b20280898951bdf0a8bfb0f538dc664f1e84b22d61e96  ladder.picks
 b02574c922f605fbf77e59349ac2642d04a4d8875e06c755376f2c4b1f644771  open.net
@@ -50,55 +49,31 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-**Finished:** ladder setup against v1.11 (baseline `te36`), 10:40 UTC, 800 games, our 15 teams: **422-378, 52.8% ± 3.5** (open sheets 52.8 ± 4.9,
-hidden 52.8 ± 4.9), 0 errors. It is not behind, so check 1 is met by its second way (announced beforehand). The lead is within the error margin:
-the candidate is **not shown to be ahead in games**.
+Nothing. The pass checks are finished; their numbers are in [PLAYER.md](PLAYER.md), "v1.12". In short:
 
-**Running:** the rest of `bash S/v12/queue.sh`, on the session's machine; outputs are not pushed. Started again, it skips finished parts. Read
-each only when its marker file exists:
+- Against v1.11, ladder setup, 800 games: 422-378, 52.8% ± 3.5, 0 errors. **Not shown ahead in games.**
+- Salamence v1.0, the same 960 games: open 48.1% to 44.2% (-4.0 ± 5.7), hidden 50.4% to 47.1% (-3.3 ± 5.9), both **-3.6 ± 4.1**.
+- Dragonite v1.7, 1,000 games: 60.8% to 61.4% (+0.6 ± 4.0). The one error was Dragonite's own illegal choice (a disabled Psychic Noise).
+- Safety: 420 games, and 80 more on the merged build (`S/te40`): no errors; slowest move 2.2 s, slowest preview 7.8 s. 48 tests pass.
 
-| Part, in order | Command and games | Marker | Passes if |
-|---|---|---|---|
-| Salamence v1.0 | `S/v11/sal.sh P2`: 960 games, arms `P2`, `P2h` in `S/v9/sw` | `S/v11/sal_P2.done` | not worse than v1.11 (`D1`, `D1h`) on the same games beyond the error margin |
-| Dragonite v1.7 | `S/v10/vd.sh cand`, 25 parts of 40 (1,000 games), `S/v10/d/cand_*` | `S/v12/crit2.done` | the same, against `te35_*` |
-| Safety | `S/gateO.sh`: 420 games, log `S/ready/gateO.log` | `S/ready/gateO.done` | no errors, fallbacks, illegal or slow moves |
-
-Compare the first two with `python3 S/v12/pass.py P2 cand`. The baselines `D1`, `D1h` and `te35` are v1.11.
+Not claimed: stronger against engines, or proven ahead in games.
 
 ## Next steps
-1. Read the results of checks 2 and 3 against the rules above and in [DECISIONS.md](DECISIONS.md) (2026-12-27). If it fails: don't send it; tell the owner why.
-2. Run the full unit test suite.
-3. Port `S/exp12/tyra` to `tyranitar/` as 1.12.0 (version in `Cargo.toml` and `ladder/Cargo.toml`, lock files, README, a section in
-   `docs/PLAYER.md`), merge `main`, test again, push, send commit and the settings above to the Integrator, tell the Versus session commit and settings.
-4. v1.13, then v1.14, the same way (owner's authorisation); refit all four networks on the newest games. Nothing after v1.14 is authorised.
+1. **Waits on the Integrator:** merge v1.12 and put it on both ladders (commit and settings sent; the Salamence lean was disclosed; Versus was told).
+2. Then v1.13 (owner's authorisation). First: find out whether the Salamence loss is real (fresh games, v1.12 against v1.11) and whether `press`
+   or the new `ladder.net` causes it.
+3. Then refit the four ladder networks on the newest games, habits of individual opponents in memory, and the ideas below.
+4. v1.14 after that, the same way. Nothing after v1.14 is authorised.
 
 Ideas for later: habits per opponent kept in memory; predictors for new match opponents; one shared memory of all our engines' games; why we use
-Protect less than Salamence.
-
-### What is in the candidate
-- `press` (0.05, `TYR_PRESS`): a small bonus in the search for winning sooner and keeping HP, because v1.11 dawdles in won games. Against a random
-  player: mean turns 5.13 to 4.58, games over ten turns 14 to 3 of 600, games lost 4 to 1.
-- Illusion (Zoroark): also handles a partner falling while the disguised one still stands.
-- A larger predictor of opponents' turns (`Knows`: knows species, items, moves, damage, speed; `tools/knows.py`), and refitted picks predictors,
-  one pair for each ladder (`ladder.*`, `open.*`), chosen by `TYR_LADDER`.
-
-Gains over v1.11's settings on unseen ladder turns, points of win chance a turn, 95%:
-
-| | own judge | first engine's | played out | files |
-|---|---|---|---|---|
-| normal ladder, 12,493 turns, start 0.9/0.02/0.05 | +0.62 ± 0.19 | +0.47 ± 0.17 | +0.46 ± 0.24 | `S/v12/rep2.txt` |
-| best of three, 5,396 turns | +1.01 ± 0.34 | +0.67 ± 0.30 | +1.23 ± 0.43 | `S/v12/b3/rep.txt` |
-
-Best-of-three picks replayed (875 games, `S/v12/b3/br.txt`, fitted `joint.picks`): +1.15 ± 0.60 points a game over mostly counting on `ladder.picks`.
-
-Surprise (lower is better). Best of three, newest 1,749 games: turns 2.134 to 1.924, picks 3.776 to 2.724 (exact plan 7.3% to 31.1%). 708 newer
-normal-ladder games (night to Dec 27): turns 2.03 to 1.84, picks 4.02 to 3.33. These were measured before the last refit: the shipped networks
-(`S/v12/new/ship.sh`) learned from those test games too, so **scores on them no longer count** for the shipped files.
+Protect less than Salamence. What v1.12 changed and how it was measured: [PLAYER.md](PLAYER.md), "v1.12"; its networks learned from the games
+those measures used, so scores on them no longer count.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
+- v1.12 may be a little weaker than v1.11 against Salamence (-3.6 ± 4.1, both halves lean the same way).
 - The v1.12 gains on ladder turns are replayed turns, not games.
-- v1.11 dawdles in won games (`press` is meant to fix it).
+- v1.11, still on the ladders, dawdles in won games (v1.12's `press` much reduces it).
 - "errors" counted in some runs are refused Protects under a hidden Imprison: harmless.
 - Stale predictors lose value within days; the old `ladder.picks` (7,439 older games) had.
 
@@ -107,15 +82,14 @@ normal-ladder games (night to Dec 27): turns 2.03 to 1.84, picks 4.02 to 3.33. T
 
 | What | Size | To make again |
 |---|---|---|
-| `S/exp12/tyra`: **v1.12 candidate source and networks, not pushed**; `S/cand` its build (22 MB) | 8.1 MB | source can't be, except by writing it again; networks by `S/v12/new/ship.sh` |
-| `S/v12/g`: training rows (about 18 million numbers) | 1.8 GB | about 15 min: `tools/ladder_decisions.js`, `engine/tools/logs/ingest.js`, `ladder/`'s `decisions` (candidate's version) |
+| `S/v12/g`: training rows (about 18 million numbers) | 1.8 GB | about 15 min: `tools/ladder_decisions.js`, `engine/tools/logs/ingest.js`, `ladder/`'s `decisions` (from `fb5280ef8` on) |
 | `S/v12/pk`: preview rows and fitted picks | 258 MB | about 15 min, the same with `PREVIEW=BOOK.json`, then `picks` and `tools/picks.py` |
 | `S/v12/b3`: best-of-three replays and rows | in `S/v12` (3.4 GB in all) | download again (under an hour of requests); holds players' names, never commit |
 | `S/book.json`: real tournament teams, used for `tp=` and `PREVIEW` | 0.65 MB | how it was made is not recorded here |
 | `S/v9/recteams.txt`: 100 tournament teams for matches | 92 KB | not recorded here |
 | Self-play positions for the judge: `S/op`, `S/v11/g`, `S/v11/vs` | 13 + 6.5 + 7.8 GB | **can't be made again cheaply** (days of compute); `judge.net` itself is in `tyranitar/data` |
 | Match scripts `S/v11/*.sh`, `S/v12/*.sh`; safety-check scripts `S/ready` | small (`ready` 195 MB with logs) | write again from [PLAYER.md](PLAYER.md) |
-| Engine builds `S/te*` (baseline `te36` = v1.11, `te28` = v1.10), 660 MB together; `S/de7` (Dragonite v1.7), `S/sal` (Salamence v1.0) | 16 MB, 136 MB | rebuild from the commits |
+| Engine builds `S/te*` (`te40` = v1.12 merged build, `te36` = v1.11, `te28` = v1.10), 660 MB together; `S/de7` (Dragonite v1.7), `S/sal` (Salamence v1.0) | 16 MB, 136 MB | rebuild from the commits |
 
 ## How to work on it
 Machine used: 4 cores, 15 GB. Timed matches need it alone, 4 games at a time. Showdown checkout: `/home/user/smogon/pokemon-showdown`.

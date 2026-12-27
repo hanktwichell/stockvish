@@ -75,3 +75,14 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-27: the v1.12 candidate is frozen and its pass checks started (session)
 - Same pass rule as above. Its first half by the second route (gain on real ladder turns, no judge against) is met on both ladders; games against
   v1.11 with the ladder setup, against Salamence and Dragonite, safety checks and unit tests are still to come.
+
+## 2026-12-27: v1.12.0 passes and is sent, with the lean against Salamence disclosed (session)
+- Why: every part of the rule set beforehand is met. Salamence is -3.6 ± 4.1 over 960 games, inside the margin fixed beforehand; Dragonite
+  +0.6 ± 4.0; against v1.11 422-378 of 800 (not behind); no errors in the safety games; tests pass.
+- Not claimed: stronger against engines, or proven ahead in games. The gain is on replayed real ladder turns.
+- Handed over as `fb5280ef8` with `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95` on both ladders and `TYR_LADDER=open` on best of three only.
+
+## 2026-12-27: v1.13 starts by checking the Salamence loss (session)
+- What: once v1.12 is on both ladders, first find out on fresh games (v1.12 against v1.11) whether the loss is real, and whether `press` or the
+  new `ladder.net` causes it. Then refit the four ladder networks, habits of individual opponents in memory, and so on.
+- Why: both halves of the Salamence games lean the same way, only just inside the margin.
