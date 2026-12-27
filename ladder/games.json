@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T02:52:01.899Z",
+ "updated": "2026-12-27T02:53:06.174Z",
  "versions": [
   {
    "version": "1.0",
@@ -1231,6 +1231,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734921592",
+   "date": "2026-12-27T02:49:32.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "metagross-0.2",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1909,
+   "ratingAfter": 1924,
+   "oppRating": 1819,
+   "opp": "743139e05c",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Garchomp",
+    "Basculegion",
+    "Golisopod",
+    "Pelipper",
+    "Archaludon",
+    "Heatran"
+   ],
+   "oppBrought": [
+    "Golisopod",
+    "Pelipper",
+    "Archaludon",
+    "Basculegion"
+   ],
+   "archetype": "Mega Golisopod / Archaludon / Farigiraf / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734921592",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734921592.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734921592.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734921568",
    "date": "2026-12-27T02:49:29.000Z",
