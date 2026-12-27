@@ -1257,3 +1257,28 @@ for.
 **Cost.** Fetching about 10,000 replays, one at a time, about an hour and a
 half and one or two hundredths of a core; the counting minutes. After the
 preview check, unless the manager lets the fetching run beside it.
+
+## Changes to two rules, from the manager, before anything was counted or step 2 run, 05:06 UTC
+
+**Check 2, step 2: approved, after the preview check, with 900 games a habit and
+1,800 a control in both arms.** Same rule, one look. The 300 and 600 base games
+already seen stay in; new seeds are added to them. What the 2 points of the rule
+mean: two fifths of all the room there is (5.4).
+
+**Rule for (b): accepted with these changes.**
+- *Less data.* E at +1.0 needs a plan kept 13 points more often than v1.4
+  expects. The newest 4,000 replays of people against people give about ± 3
+  points, which is plenty; 1,000 matches from B, where only the signs count. One
+  at a time, with a pause; it stops at the first sign that the server minds.
+- If the intervals leave it open because the players are few, it is "not shown".
+  No second helping.
+- G leaves out what v1.4 already expects, so G alone passes nothing. Both
+  conditions stay, E is quoted first.
+- The 7.6 behind E has an interval of its own (from 3.36 ± 0.73) and carries the
+  three flaws of check 1, all of which flatter it. So a pass on E means "worth
+  check 1's tool on these people's own previews", not "worth building".
+- The fetching may run beside the preview check, the counting not, unless it
+  takes seconds on one core.
+
+The one-second truth test of c128 against c64 is dropped: Salamence plays the
+match itself.
