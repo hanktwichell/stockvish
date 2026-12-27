@@ -22,6 +22,16 @@ pub fn start(b: &Battle, picks: [TeamChoice; 2], seed: u64) -> Battle { let mut 
 /// `guess`: how likely each of their options is if they pick much as a strong player would, without being exact.
 pub struct Picked { pub guess: Vec<(TeamChoice, f32)>, pub mix: Vec<(TeamChoice, f32)>, pub theirs: Vec<(TeamChoice, f32)>, pub value: f32, pub refined: usize }
 
+/// Whether `net` judges all starts in a third of the time there is, going by one row of them (the best of three tries). A processor without matrix tiles can
+/// be many times slower, and the wide network would leave no time to search.
+pub fn quick(net: &Net, st: &mut Store, worlds: &[(f32, Battle)], time: Duration) -> bool {
+    let b = &worlds[0].1; let (x, y) = (options(b.sides[0].n as usize), options(b.sides[1].n as usize));
+    let row: Vec<Battle> = y.iter().map(|c| start(b, [x[0], *c], 1)).collect(); let row: Vec<&Battle> = row.iter().collect();
+    net.values(&row, st);
+    let t = (0..3).map(|_| { let t = Instant::now(); net.values(&row, st); t.elapsed() }).min().unwrap();
+    t * (x.len() * worlds.len()) as u32 * 3 < time
+}
+
 /// How a search differs from the network's value of the same start, as standard deviations: what every start of this
 /// pairing shares; one side's four, and its leads; their leads against ours, leads against four, four against four; the
 /// start's own; and one search's noise. Fitted on 20,280 searches in 120 pairings of development teams (docs/LOG.md, v1.2).
