@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-27 10:47 UTC
+Updated: 2026-12-27 12:07 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -30,12 +30,13 @@ Bar odds as last given (bars 1 to 6): 15%, 5%, 5% as written, 75%, 10%, 60%; bet
 ## Running now
 On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
 
-**1. Two-helper test**, on two other machines (cloud sessions "Garchomp helper 1" and "2"). Branches `claude/garchomp-helper-1` (trains in one place) and `claude/garchomp-helper-2` (in eight parts); each is one commit that is replaced each time; read `swarm/status.txt` there. Expected end about 14:00 UTC Dec 27.
+**1. Two-helper test**, on two other machines (cloud sessions "Garchomp helper 1" and "2"). Branches `claude/garchomp-helper-1` (trains in one place) and `claude/garchomp-helper-2` (in eight parts); each is one commit that is replaced each time; read `swarm/status.txt` there. 
 - Scripts and instructions: [`../lab/swarm/`](../lab/swarm/HELPER.md); one command a helper: `test.sh ROLE W MYBRANCH OTHERBRANCH`, resumable.
 - Both make the same 350,000 games by `c64` (shards 101 to 135, 10,000 each; shard number = seed) and train from `a64`: 12,000 steps in one place, or 8 parts of 1,500 steps with an exchange every 250.
 - Rule, by the *share of the gain kept*: works at 75% or more with the lower end above 50%; doesn't work below 50%; otherwise one repair, the fading run below, by the same marks. Also 16,000 quick games apart against together, not clearly below 50. If training in one place shows no gain, the test says nothing. ([log](LOG.md), "Two helpers")
 - Also to report: games a second, disk, restarts, usage allowance an hour.
-- **Right after both say ALL DONE:** the same two machines train apart once more with fading outer momentum, `swarm/fade.sh ROLE W MYBRANCH OTHERBRANCH` (about 45 minutes), to choose between it and the published fixed one. Rule: [log](LOG.md), "Averaging can overshoot". The helpers must be told to fetch this branch again and start it.
+- **Read at 12:07: not passed, "between".** Share kept 61% [46, 75]; 16,000 quick games 49.70 ± 0.64. Raw: `../results/phase1/swarm/`.
+- **Running since 12:08: the one repair**, fading outer momentum, `swarm/fade.sh ROLE W MYBRANCH OTHERBRANCH` on the same two machines, end about 12:55. Same marks: share at least 75%, lower end above 50%, quick games against `together` (`match.7202.txt`) not clearly below 50. Read `share.fade.txt` (helper 1's branch). **Pass: six more helpers at once. Miss: none; tell the manager and Salamence.** Rules: [log](LOG.md), "Averaging can overshoot", "Two-helper test: BETWEEN".
 - **The first helper 1 had no matrix unit (AMX) in its processor and was replaced at 09:19.** Cloud machines differ; expect this again when six more start.
 
 **Done: preview check** (09:08): averaging on `c128` −0.40 ± 0.92, dropped; no ladder model +0.56 ± 1.09, not shown, back of the queue; `c128` against v1.4's network +1.07 ± 1.04, Salamence's gain. Raw: `../results/phase1/preview/l25.txt`.
