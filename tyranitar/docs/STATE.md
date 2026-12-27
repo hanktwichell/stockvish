@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-27 18:02 UTC
+Updated: 2026-12-27 19:26 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC, and v1.13 has started.
-Now: confirming on fresh games (`conf.sh`) a team-preview setting for open-sheet matches against engines.
-Next: read it, then the rest of the v1.13 plan below.
+Now: measuring on real ladder turns where there is room left to gain. Preview stays as in v1.12 (the screened change didn't confirm).
+Next: refit the four ladder networks on the newest games.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -35,22 +35,13 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-**Confirmation run**, on the session's machine, outputs not pushed: `bash S/v12/conf.sh`, started about 18:01 UTC, about 80 min. Marker `S/v12/conf.done`.
-- Open sheets against Salamence v1.0, 960 new games an arm: `F1` = v1.12 (`S/te40`), `J1` = the same with `VGC_PICK=max TYR_TRUST=0/0/0/0` (likeliest
-  pick, no predictions at preview). Chunks 41-56 in `S/v9/sw`.
-- Rule, fixed beforehand: `J1` goes into v1.13, for open-sheet matches against engines only, only if `J1` minus `F1` is above its 95% error. Read only
-  when all are done. Hidden sheets stay as they are.
-- **Count chunks 41-56 only**: `S/v9/sw` also holds `F1` and `J1` chunks 31-38 from the screen, and the scripts in `S/v12` pick up every chunk there.
+**Measurement for v1.13**, on the session's machine: `replies` (in `ladder/`) on real ladder turns, to see where there is room left (thinking time,
+foreseeing). Reported running; its exact command and output file were not given, and no such process was seen at 19:26 UTC. It decides what
+v1.13 works on; no pass rule applies to it. Cut off, it starts again.
 
-**Preview screen** (done, `python3 S/v12/pick.py`): v1.12 against Salamence, chunks 31-38, 480 paired games a cell, change from `F1`/`F1h`:
-
-| arm | open | hidden |
-|---|---|---|
-| `H1` likeliest pick | +5.0 ± 5.7 | -3.1 ± 5.6 |
-| `I1` no predictions at preview | +5.6 ± 5.5 | -1.7 ± 5.7 |
-| `J1` both | +8.1 ± 5.6 | -3.8 ± 5.7 (one error, Salamence's own) |
-
-`J1` is the best of six comparisons and the baseline was unusually low in that set, hence the confirmation.
+**Confirmation of the preview screen** (done): open sheets against Salamence v1.0, chunks 41-56, 960 fresh games each: v1.12 50.5%, likeliest pick
+with no predictions at preview 49.9%, **-0.6 ± 3.9**, 0 errors. By the rule fixed beforehand it is dropped. The screen had shown +8.1 ± 5.6; v1.12
+open scored 41.2% on chunks 31-38 and 50.5% on 41-56, so **480-game sets swing a lot and screens that small mislead**.
 
 **Finished:** v1.12's pass checks ([PLAYER.md](PLAYER.md), "v1.12"), and a recheck and cause test of its open-sheet loss against Salamence
 (-4.6 ± 4.0, no single culprit; [DECISIONS.md](DECISIONS.md)). Versus is running 2,000-game matches of v1.12.
@@ -72,10 +63,10 @@ with `TYR_LADDER` unset, not the ladder's new trust: with `TYR_TURN` unset the t
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that. Same pass rules
 as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read the confirmation run. Take the size of the Salamence loss from Versus's v1.12 matches.
+1. Read the `replies` measurement. No more hunting for small gains against Salamence v1.0; Versus's v1.12 matches decide whether there is a loss.
 2. Refit all four ladder networks on the newest games: they go stale in days.
 3. Individual opponents' habits in memory.
-4. The likeliest pick at preview on best of three (the screen above was against an engine, not the ladder).
+4. The likeliest pick at preview on best of three, on the ladder (the dropped test was against an engine).
 5. Open sheets against engines.
 
 Also in v1.13, done in the working copy: `a_long_game` in `tests/player.rs` gets 3 s instead of 300 ms; its checks are unchanged.
@@ -86,7 +77,8 @@ those measures used, so scores on them no longer count.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
-- v1.12 is probably a little weaker than v1.11 against Salamence with open sheets (-4.6 ± 4.0 over 960 games).
+- v1.12 may be a little weaker than v1.11 against Salamence with open sheets (-4.6 ± 4.0 over 960 games). Less certain than it looked: sets of
+  games swing a lot. Versus's matches decide.
 - The v1.12 gains on ladder turns are replayed turns, not games.
 - `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed only in the unpushed v1.13 copy.
 - "errors" counted in some runs are refused Protects under a hidden Imprison: harmless.

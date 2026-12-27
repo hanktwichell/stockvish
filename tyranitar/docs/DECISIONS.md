@@ -133,3 +133,13 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - What: both together go into v1.13 for open-sheet matches against engines, and only if they gain more than the 95% error on 960 fresh games. Rule
   fixed before the results. Hidden sheets stay as they are.
 - Why the caution: best of six comparisons, and the baseline was unusually low in that set.
+
+## 2026-12-27: drop the likeliest pick with no predictions at preview (session; closes the previous entry)
+- Evidence: 960 fresh open-sheet games each against Salamence v1.0: v1.12 50.5%, the change 49.9%, -0.6 ± 3.9. The screen had shown +8.1 ± 5.6.
+- What: preview stays as in v1.12.
+
+## 2026-12-27: stop hunting small gains against Salamence v1.0; measure where there is room on the ladder (session)
+- Why: 480-game sets swing a lot (v1.12 open 41.2% on one set, 50.5% on another), so small screens mislead. This also makes v1.12's supposed
+  open-sheet loss less certain; Versus's matches decide it.
+- What: for v1.13, measure with `replies` on real ladder turns where there is room left (thinking time, foreseeing), then refit the four ladder
+  networks on the newest games.
