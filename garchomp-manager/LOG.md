@@ -281,3 +281,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **My question found a real gap:** v1.4 leans on its ladder model at preview, and the test program did not. It does now.
 - **Way 4 added by the builder, accepted:** today's preview without the ladder model, same rule as way 1, about 20 minutes. It speaks only about opponents like v1.4 itself, which the builder says in its log.
 - **Teams:** Salamence's session says none of our 100 development sixes was in its training pools; 59 share five or more species with one.
+
+## 2026-12-27 00:27: queued tests repaired before they ran (builder's commit d3d4c61e9)
+- **Fresh reviewers inside the builder's session found real faults,** no result seen yet. I read the new rules and agreed.
+- **Stronger-play check:** its games would have reused the dice of the first ones and looked too well confirmed. Fixed; the 60% stop stays.
+- **Drawn moves (C):** now Salamence's games only, all 3,000 positions, two columns: drawn moves at 100 steps, and play about as quick and random as in r8's own training. Error and unexplained share must both fall by a third. Builder expects neither to pass.
+- **Preview:** 600 pairings, half against Metagross's own preview. A pass needs a gain against both opponents. The perfect-knowledge part is out: it could hardly ever have said "closed". About 6 hours; a true 1-point gain passes about half of the time.
+- **My conditions:** a pass in C stops the queue, because its next step goes before a 6-hour test of 1 point. "Not shown" at preview means the back of the queue, no second long run without a new reason.
