@@ -7,7 +7,7 @@ Branch: `claude/bold-rubin-02so0h` · Folder: `teambuilder/` · Session: "Teams"
 This project finds, tests and explains the best Reg M-D doubles teams, for tournaments against people and for the Showdown ladder, where our bots play.
 The tournament pick is `teams/salamence-kingambit-arcanine-spreads.txt`.
 Being worked on now: guides on how to play every team (user request), and a full-strength tournament test of versions of the pick.
-Next: save the helpers' guide results, run `node scripts/guides.mjs`, then ask the integrator to merge. Why things are as they are: [DECISIONS.md](DECISIONS.md).
+Next: as guide results come in, run `node scripts/guides.mjs`, then ask the integrator to merge. Why things are as they are: [DECISIONS.md](DECISIONS.md).
 
 ## Versions
 | Version | State | Commit | Settings, files (sha256) | Evidence |
@@ -30,8 +30,8 @@ Partly as of 08:10 UTC Dec 27 (from the session); counts were checked at 08:06.
 - **Guide games: every opening of 45 teams against 16 common tournament teams**, for the "how to play it" pages.
   - Command, from `teambuilder/`: `scripts/guide-games.sh DIR ROUNDS guides/teams/NN-....txt`, then the same with `CONFIRM=1` (replays the best openings on fresh games). ROUNDS: 3, then 16 with CONFIRM=1, for new Team S; 1, then 8, for every other team.
   - Then `node scripts/guide-picks.mjs --pack DIR/out TEAM...`: one JSON line a team.
-  - Where: four helper sessions, "Guide swarm 0-3" (the owner halved the swarm at 08:10 UTC Dec 27). Swarm 0: 01, then 05, 12, 19, 26, 33, 40. Swarm 1: 02, 06, 09, 13 and so on, swarm 2 the numbers one higher (03, 07, 10, 14), swarm 3 two higher (04, 08, 11, 15). Expected done about 15:00 UTC Dec 27.
-  - Output: helpers send their lines to this session by message; save them as `guides/results/*.jsonl`, run `node scripts/guides.mjs`, commit `guides/results` and `site/guides`. What is saved so far is in that folder.
+  - Where: this machine, one team at a time in number order, about 30 minutes each, so about 20 hours for the 41 left (the owner ended the helper swarm at 08:45 UTC Dec 27). Done: 01 to 04; 01 still gets its confirmation games against 11 opponents.
+  - Output: `guides/results/<team>.jsonl`, one team a file; then `node scripts/guides.mjs`, commit `guides/results` and `site/guides`.
   - If cut off: lines not in `guides/results` are lost with this session. Run `guide-games.sh` again for those teams (it resumes only if DIR survives).
 - **Does the simulator see why the Martyrs lose to one bot's list** (Basculegion / Delphox / Kingambit / Salamence / Sneasler / Sylveon; 12-20 on the ladder)? 300 games each for the Martyrs and new Team S.
   - `teameval` of engine commit `58bfe059`, full strength on both sides, list `meta/ladder-field-2/f14*`, the bot's real fours from `meta/ladder-field-2/previews-martyrs.json`, seed 61. About 10 minutes; starts again if cut off.
@@ -41,7 +41,7 @@ Partly as of 08:10 UTC Dec 27 (from the session); counts were checked at 08:06.
 - **Weather teams on the ladder**, 180 games each planned: rain 73-91 is the one still short; dual, Charizard sun and Torkoal sun have passed 180.
 
 ## Next steps
-1. Save the helpers' lines, rebuild the guides, commit and push. Hand-written notes are `guides/notes/<slug>.json` (so far new Team S only).
+1. When teams finish, rebuild the guides, commit and push. Hand-written notes are `guides/notes/<slug>.json` (so far new Team S only).
 2. Update the claude.ai artifact: `node scripts/site.mjs --artifact FILE`, which embeds the guides; see `site/artifact.json` for the artifact and how to republish.
 3. Read the tournament test when it finishes (rule above); note it in docs/FORGE.md.
 4. Ask the integrator to merge so the website gets the guides. The App session builds a "How to play this team" view for any team with `src/guide.mjs`.
@@ -57,7 +57,6 @@ Waits on the owner: any change to the ladder, the circuit or the tournament pick
 - Guide openings: the first pass overrates its winners, so only the replayed games count for the best openings.
 
 ## Only on this machine
-- **Helper lines not yet in `guides/results`.** Can be made again with `guide-games.sh`; about 30 minutes a team on four cores.
 - **`results/engine/*.parts/`**, partial and finished per-list matrices, ignored by git. Finished results are in the tracked `.md`, `.json` and `.tsv` files.
 - **Builds** of engine commit `58bfe059` (worktree and cargo target in the scratch folder, under 1 GB). `cargo build --release` makes them again; `guide-games.sh` does this itself.
 - **Run scripts in the scratch folder:** the tournament test's is written out above.

@@ -39,7 +39,7 @@ ${open ? `<div class="first"><div><small>If you aren't sure, lead</small><b>${tw
 ${N.openingNote ? `<p>${esc(N.openingNote)}</p>` : ''}
 ${G.matchups.length ? `<ul class="mu">${G.matchups.map(m => { const n = N.matchups?.[m.id]; return `<li><div><h3>${nice(m.name)}</h3><small>${m.share}% of recent tournament teams are close to this</small></div>
 <div class="do"><b>Lead ${two(m.lead)}</b><small>Back: ${two(m.back)}</small>${m.alt ? `<small>Also good: ${two(m.alt.lead)}, back ${two(m.alt.back)}</small>` : ''}</div>
-<div class="win">${m.win}%<small>± ${m.margin}</small></div>${n || m.tip ? `<p>${esc(n ?? m.tip)}</p>` : ''}</li>`; }).join('')}</ul>
+<div class="win">${m.fresh === 0 ? '<small>First pass only, still being checked</small>' : `${m.win}%<small>± ${m.margin}</small>`}</div>${n || m.tip ? `<p>${esc(n ?? m.tip)}</p>` : ''}</li>`; }).join('')}</ul>
 <p class="fine">From ${g.tests.toLocaleString('en-US')} games: Dragonite, our engine, tried all 90 ways to bring and lead against each team, then replayed the best ones. It played both sides, so a person's results will differ; use the percentages to compare openings and matchups. Two openings within the ± are equally good. Opponents' stat points are guesses.</p>` : '<p class="fine">We are still testing every opening of this team against the common tournament teams. The table goes here when that is done.</p>'}
 ${g.ladder ? `<h2>What worked on the ladder</h2><p>Our bot won ${g.ladder.w} of ${g.ladder.w + g.ladder.l} games with this team. Its records by opening pair:</p><ul class="rec">${g.ladder.leads.map(([l, w, n]) => `<li><span>${two(l)}</span><b>${w}–${n - w}</b></li>`).join('')}</ul>` : ''}
 <h2>Each Pokémon</h2>

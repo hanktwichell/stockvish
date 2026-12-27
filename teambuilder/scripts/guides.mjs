@@ -51,7 +51,7 @@ export function buildGuides() {
 			for (const o of opponents) {
 				if (!O[o.id]) continue;
 				const L = bestOpenings(O[o.id], need), b = L[0], lead = p => p.split('-').slice(0, 2).join(), alt = L.find(x => lead(x.pick) !== lead(b.pick) && b.win - x.win < 8), [x, y] = [sp(b.pick), alt && sp(alt.pick)];
-				matchups.push({ id: o.id, name: o.name, share: o.share, lead: x.slice(0, 2), back: x.slice(2), win: Math.round(b.win), margin: Math.round(b.margin), alt: y && { lead: y.slice(0, 2), back: y.slice(2), win: Math.round(alt.win) } });
+				matchups.push({ id: o.id, name: o.name, share: o.share, lead: x.slice(0, 2), back: x.slice(2), win: Math.round(b.win), margin: Math.round(b.margin), fresh: b.fresh[1], alt: y && { lead: y.slice(0, 2), back: y.slice(2), win: Math.round(alt.win) } });
 			}
 			const sum = new Map(); let W = 0;
 			for (const o of opponents) if (O[o.id]) { W += o.share; for (const x of O[o.id]) sum.set(x.pick, (sum.get(x.pick) ?? 0) + o.share * x.win); }
