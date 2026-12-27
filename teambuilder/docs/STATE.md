@@ -28,9 +28,9 @@ Engine build for the tournament test and the guide games: commit `58bfe059edca3d
 Partly as of 08:10 UTC Dec 27 (from the session); counts were checked at 08:06.
 
 - **Guide games: every opening of 45 teams against 16 common tournament teams**, for the "how to play it" pages.
-  - Command, from `teambuilder/`: `scripts/guide-games.sh DIR ROUNDS guides/teams/NN-....txt`, then the same with `CONFIRM=1` (replays the best openings on fresh games). The ROUNDS value the helpers were given is not recorded here.
+  - Command, from `teambuilder/`: `scripts/guide-games.sh DIR ROUNDS guides/teams/NN-....txt`, then the same with `CONFIRM=1` (replays the best openings on fresh games). ROUNDS: 3, then 16 with CONFIRM=1, for new Team S; 1, then 8, for every other team.
   - Then `node scripts/guide-picks.mjs --pack DIR/out TEAM...`: one JSON line a team.
-  - Where: eight helper sessions, "Guide swarm 0-7". Swarm 0 has new Team S; the others have the remaining teams in numeric order of `guides/teams` (01 to 45). Expected done about 12:00 UTC Dec 27.
+  - Where: four helper sessions, "Guide swarm 0-3" (the owner halved the swarm at 08:10 UTC Dec 27). Swarm 0: 01, then 05, 12, 19, 26, 33, 40. Swarm 1: 02, 06, 09, 13 and so on, swarm 2 the numbers one higher (03, 07, 10, 14), swarm 3 two higher (04, 08, 11, 15). Expected done about 15:00 UTC Dec 27.
   - Output: helpers send their lines to this session by message; save them as `guides/results/*.jsonl`, run `node scripts/guides.mjs`, commit `guides/results` and `site/guides`. **None saved yet.**
   - If cut off: lines not in `guides/results` are lost with this session. Run `guide-games.sh` again for those teams (it resumes only if DIR survives).
 - **Tournament test, 500 games a team, Dragonite v1.9 at full strength**, on this machine.
@@ -65,7 +65,7 @@ Waits on the owner: any change to the ladder, the circuit or the tournament pick
 - Guide openings: the first pass overrates its winners, so only the replayed games count for the best openings.
 
 ## Only on this machine
-- **Helper lines not yet in `guides/results`.** Can be made again with `guide-games.sh`; a few hours across eight sessions.
+- **Helper lines not yet in `guides/results`.** Can be made again with `guide-games.sh`; about 30 minutes a team on four cores.
 - **`results/engine/*.parts/`**, partial and finished per-list matrices, ignored by git. The unfinished `fresh-field` run restarts from zero without them.
 - **Builds** of engine commit `58bfe059` (worktree and cargo target in the scratch folder, under 1 GB). `cargo build --release` makes them again; `guide-games.sh` does this itself.
 - **Run scripts in the scratch folder:** the tournament test's is written out above.
