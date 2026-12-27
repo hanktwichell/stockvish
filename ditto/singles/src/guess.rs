@@ -15,13 +15,49 @@ pub fn pool() -> &'static Pool {
     static P: OnceLock<Pool> = OnceLock::new();
     P.get_or_init(|| {
         let n: usize = std::env::var("DITTO_POOL").ok().and_then(|x| x.parse().ok()).unwrap_or(40000);
-        let teams: Vec<Vec<RandomSet>> = (0..n as u64).map(|i| deal(mix(0x5EED_0000_0000 ^ i))).collect(); let (mut by, mut all) = (HashMap::new(), HashMap::new());
+        let teams = kept(n); let (mut by, mut all) = (HashMap::new(), HashMap::new());
         for (i, t) in teams.iter().enumerate() { for (j, s) in t.iter().enumerate() { let b = base(s.species); by.entry((b, s.level)).or_insert_with(Vec::new).push((i as u32, j as u8)); all.entry(b).or_insert_with(Vec::new).push((i as u32, j as u8)) } }
         let mut seen: HashMap<(SpeciesId, Vec<MoveId>, Option<ItemId>, AbilityId, Type, u8), u32> = HashMap::new();
         let class = teams.iter().map(|t| t.iter().map(|s| { let mut m: Vec<MoveId> = s.moves.iter().copied().collect(); m.sort(); let n = seen.len() as u32; *seen.entry((s.species, m, s.item, s.ability, s.tera_type, s.level)).or_insert(n) }).collect()).collect();
         Pool { teams, class, by, base: all }
     })
 }
+fn dealt(i: usize) -> Vec<RandomSet> { deal(mix(0x5EED_0000_0000 ^ i as u64)) }
+/// The pool's teams from the file a run before left beside the program, else dealt (some seconds) and left there: an engine that takes over in the
+/// middle of a game has no time for it. A file that does not hold what this program deals is not used.
+fn kept(n: usize) -> Vec<Vec<RandomSet>> {
+    let file = std::env::current_exe().ok().and_then(|p| Some(p.parent()?.join(format!("pool-{n}.bin"))));
+    if let Some(t) = file.as_ref().and_then(|f| std::fs::read(f).ok()).and_then(|b| unpack(&b)) && t.len() == n && (0..n).step_by(n / 50 + 1).all(|i| t[i] == dealt(i)) { return t }
+    let t: Vec<_> = (0..n).map(dealt).collect();
+    // written under another name first, as several programs may start at once
+    if let Some(f) = file { let w = f.with_extension(format!("{}", std::process::id())); if std::fs::write(&w, pack(&t)).is_err() || std::fs::rename(&w, &f).is_err() { let _ = std::fs::remove_file(&w); } }
+    t
+}
+const PART: usize = 38;
+fn pack(t: &[Vec<RandomSet>]) -> Vec<u8> {
+    let mut roles: Vec<&str> = vec![]; let mut o = vec![];
+    for t in t { o.push(t.len() as u8); for s in t {
+        let r = roles.iter().position(|r| *r == s.role).unwrap_or_else(|| { roles.push(s.role); roles.len() - 1 }); let at = o.len(); let mut m = [u16::MAX; 4]; for (a, b) in m.iter_mut().zip(&s.moves) { *a = b.0 }
+        for x in [s.species.0, s.species_id.0, s.name.0, s.ability.0, s.item.map_or(u16::MAX, |x| x.0), m[0], m[1], m[2], m[3]] { o.extend(x.to_le_bytes()) }
+        o.extend([s.gender as u8, s.shiny as u8, s.level, s.tera_type as u8, r as u8]); for x in [&s.evs, &s.ivs] { for j in STATS { o.push(x[j]) } } o.resize(at + PART, 0);
+    } }
+    let h = roles.join("\n"); [&(h.len() as u32).to_le_bytes()[..], h.as_bytes(), &o].concat()
+}
+const STATS: [Stat; 6] = [Stat::Hp, Stat::Atk, Stat::Def, Stat::SpA, Stat::SpD, Stat::Spe];
+fn unpack(b: &[u8]) -> Option<Vec<Vec<RandomSet>>> {
+    let h = u32::from_le_bytes(b.get(..4)?.try_into().ok()?) as usize; let roles: Vec<&'static str> = std::str::from_utf8(b.get(4..4 + h)?).ok()?.split('\n').map(|r| &*r.to_string().leak()).collect(); let mut b = &b[4 + h..]; let mut out = vec![];
+    while let Some((&k, rest)) = b.split_first() {
+        b = rest; let mut t = vec![];
+        for _ in 0..k {
+            let s = b.get(..PART)?; b = &b[PART..]; let g = |i: usize| u16::from_le_bytes([s[2 * i], s[2 * i + 1]]); let e = &s[18..]; let st = |at: usize| { let mut x = Stats::default(); for (i, j) in STATS.into_iter().enumerate() { x[j] = e[at + i] } x };
+            t.push(RandomSet { species: SpeciesId(g(0)), species_id: SpeciesId(g(1)), name: SpeciesId(g(2)), ability: AbilityId(g(3)), item: Some(g(4)).filter(|x| *x != u16::MAX).map(ItemId), moves: (5..9).map(g).filter(|x| *x != u16::MAX).map(MoveId).collect(),
+                gender: [Gender::Male, Gender::Female, Gender::Genderless].into_iter().find(|x| *x as u8 == e[0])?, shiny: e[1] == 1, level: e[2], tera_type: Type::TERA.into_iter().find(|x| *x as u8 == e[3])?, role: roles.get(e[4] as usize)?, evs: st(5), ivs: st(11) });
+        }
+        out.push(t);
+    }
+    Some(out)
+}
+#[cfg(test)] mod tests { use super::*; #[test] fn teams_come_back_as_they_were() { let t: Vec<_> = (0..3000).map(dealt).collect(); assert!(unpack(&pack(&t)).unwrap() == t); assert!(unpack(&pack(&t)[..70000]).is_none()) } }
 /// How well a set agrees with what was shown: 0 is in full, each fact against it counts one or more.
 fn against(s: &RandomSet, m: &MonView, not: u8) -> u32 {
     let mut n = 0; for u in m.moves.iter() { if !s.moves.contains(&u.id) { n += 4 } }
