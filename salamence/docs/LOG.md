@@ -502,3 +502,11 @@ One more round before v1.5 is frozen: 300,000 games by `b64` (from 23:53 UTC), t
 Width did more than the second 300,000 games (`b64` against `a64`: -4% [-7, -2]). r8's own search repairs more than any network: -48% at 100 steps. The truth is itself played at 100 steps; 400-step games on 900 positions are
 running there to check it. Their other measurement: more time is worth much less above a second a move than below, so `a128`'s loss to `a64` at 500 ms (48.0% ± 2.2) may not hold at the 2 seconds really played. To do before
 v1.5's battle network is chosen: narrow against wide at a longer time.
+
+**After v1.5** (the owner, 02:10 UTC Dec 27: carry on through v1.15). The rule stays: a number only for what has passed its tests, so a failed attempt is logged here and takes none. Many versions tried on the same final teams
+would sooner or later pass by luck, so versions after v1.5 get a freshly drawn locked team set, and the older version plays it too. Candidates, from what has been measured so far:
+
+1. The wide network made cheaper to run, so that battles can use it as well (`a128` judges 10% [5, 15] better than `b64` but costs twice the time).
+2. The later rounds against Tyranitar v1.10 (62.3 in rounds 1-5, 57.6 in 6-10): what its memory of us learns, and our own memory weights.
+3. More rounds of self-play from the newest networks, for as long as each still gains.
+4. Hidden sets with closed sheets: v1.4 is 3 to 5 points stronger there than open against the newest two, so the open game itself has room.
