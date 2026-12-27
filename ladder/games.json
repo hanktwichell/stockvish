@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T01:57:40.434Z",
+ "updated": "2026-12-27T01:59:08.424Z",
  "versions": [
   {
    "version": "1.0",
@@ -1231,6 +1231,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734905458",
+   "date": "2026-12-27T01:58:09.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "1.9",
+   "arm": "ace1",
+   "bot": "StockvishDragonite",
+   "team": "Team S + Basculegion + Regidrago; Dragonite members",
+   "teamId": null,
+   "rating": 2016,
+   "ratingAfter": 1995,
+   "oppRating": 1995,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Regidrago",
+    "Kingambit",
+    "Ninetales-Alola",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Sneasler",
+    "Sylveon",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734905458",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734905458.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734905458.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734905202",
+   "date": "2026-12-27T01:57:19.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "tyranitar-1.10",
+   "arm": "ace2",
+   "bot": "StockvishTyranitar",
+   "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
+   "teamId": null,
+   "rating": 1867,
+   "ratingAfter": 1895,
+   "oppRating": 2023,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Dragonite",
+    "Farigiraf",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Salamence",
+    "Sylveon",
+    "Basculegion",
+    "Kingambit"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734905202",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734905202.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734905202.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734904799",
    "date": "2026-12-27T01:56:02.000Z",
