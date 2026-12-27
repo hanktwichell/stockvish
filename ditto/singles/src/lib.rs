@@ -20,6 +20,7 @@ pub mod feat;
 pub mod game;
 pub mod guess;
 pub mod net;
+pub mod pair;
 pub mod player;
 pub mod search;
 pub mod veil;
