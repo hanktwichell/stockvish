@@ -24,7 +24,7 @@ The integrator's session plays the ladder games, not this one.
 - **Why**: the first games by a network with the damage and speed facts, and without 1.0's key fault; to train `f3` from `f2`.
 - **Command**: `/home/user/cache/sin/gen5.sh 8`, the same script as [gen5.sh](../singles/train/scripts/gen5.sh): 12,000 games at 1,600 lines a choice, four processes, `selfplay3` with `sp/f2.bin`.
   `selfplay3` was rebuilt at 08:55 UTC from the branch.
-- **Where and when**: this machine; started 08:55 UTC Dec 27. End not estimated (round 4, with the cheaper older network, took about 1 h 40 min).
+- **Where and when**: this machine; started 08:55 UTC Dec 27. At 09:28 each of the first four files held 20-21 MB of about 60 MB, so all eight should be in about 12:00 UTC.
 - **Output**: `sp/g5-1.bin` to `g5-8.bin` (`.part` while being made), not pushed. **If cut off**: run the same command; finished files are kept.
 - **Then, rule set beforehand**: a network trained on from `f2` with g5 and older games, judged by `judge.py` on games none learned from, then against 1.1 at equal time,
   about 1,000 games; 1.2 if the whole 95% interval is above 50%.
