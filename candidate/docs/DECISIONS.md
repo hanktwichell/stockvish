@@ -1,10 +1,10 @@
 # Garchomp: decisions
 
 Added to at the end; an overturned entry gets a new one that names it. All dates 2026, UTC. Details: [`LOG.md`](LOG.md), by section heading.
-"Manager" decisions on plans and keep-or-drop count as the owner's (his word to the builder, Dec 26 07:34, in the manager's log).
+"Manager" decisions on plans and keep-or-drop count as the owner's (the owner's word to the builder, Dec 26 07:34, in the manager's log).
 
 ## Dec 26: build from the best engine we have, no sixth copy (base first Salamence v1.2, then v1.4)
-- **Why:** reason for "no sixth copy" not given. Base: the strongest measured engine; Metagross would take it only if clearly ahead.
+- **Why:** the owner's brief: five generations share one design (each turn solved as a small game over guessed hidden sets), and more thinking time, bigger networks, more self-play and search tuning have mostly stopped helping. Base: the strongest measured engine; Metagross would take it only if clearly ahead.
 - **Evidence:** v1.4 51.9 [49.3, 54.6] against Metagross v0.2 over 1,200 games ([`PLAN.md`](PLAN.md) section 2; log, "Base match done"). Not shown stronger.
 - **Rejected:** Metagross v0.2 as base. **Who:** builder, rule written first; manager approved.
 
@@ -57,8 +57,8 @@ Added to at the end; an overturned entry gets a new one that names it. All dates
 - **Why:** it can't bring bar 1; best honest reading of an engine at full time was -0.2 ± 3.4 (log, "Reading the opponent").
 - **Rejected:** reading as the way to a stronger bot. **Who:** builder's paper, asked for by the manager.
 
-## Dec 27, 04:55: four roads put to the owner; none starts until he chooses
-- **What:** (1) this machine tests for Salamence, (2) also makes games and trains a wide network, (3) rented machines, (4) a large network taught by results. Builder would take 1. Also his: which Salamence is the opponent.
+## Dec 27, 04:55: four roads put to the owner; none starts until the owner chooses
+- **What:** (1) this machine tests for Salamence, (2) also makes games and trains a wide network, (3) rented machines, (4) a large network taught by results. Builder would take 1. Also the owner's: which Salamence is the opponent.
 - **Why:** money, the machine and the opponent are the owner's to decide (log, "Half page for the owner"). **Who:** waits for the owner.
 
 ## Dec 27, 05:06: count (b) rule changed before anything was counted
@@ -95,3 +95,8 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 27, 08:01: the waiting queue script replaced
 - **What:** `after.sh` had started nothing; `lab/queue/after2.sh` took over, with the switches' new networks. It still waits for the preview check.
+
+## Dec 27, 08:03: the switches' run may be carried by either of two known losses
+- **What:** it counts if `a64` or "a third fewer steps" is clearly below zero in the first half, and neither is clearly above in either half; time is priced within the same half, at the dear end where the price isn't known.
+- **Why:** with `a64` alone 13 of 100 sound runs would be thrown away (5 with `b64` before). The price: a tool that sees nothing gets through 5 times in 100 instead of 2.5.
+- **Who:** builder's proposal; manager agreed and added the rule for time. Settles the point left open in "switches on `b64`" above. No number seen.

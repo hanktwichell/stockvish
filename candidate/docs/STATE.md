@@ -12,7 +12,7 @@ then a queue that runs by itself. Next: report the preview check to the manager 
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
 - Phase 1 a plan (approved by the manager). Phase 2: one lever at a time, best reachable gain first; keep-or-drop rule written before each test; leads from the simulator, decisions from real Showdown at full time (paired, sides swapped, fresh seeds, 95% intervals, at least 600 games); replay the winner of a many-way comparison on new seeds; judge networks by games, never by training loss; keep teams nothing is tuned on; log every experiment, failures too; a fresh session tries to break each claimed gain (ask the owner before starting it); two failed levers in a row: stop and report the real ceiling.
 - **Done** means all six bars with the same settings, run once on a frozen build: (1) beats frozen latest Dragonite, Tyranitar, Salamence, Metagross, open and closed sheets, 2,000+ games each, lower end above 50% in all eight, goal 60%, never trained or tuned against those versions; (2) at most 55% for an exploiter with an exact copy and for one that adapts over many games; (3) clearly beats its non-adapting twin against returning opponents and players with habits, loses nothing against strangers; (4) at least as good as our best engine against human-like and simple players; (5) beats our best engine on the real ladder, same team, shuffled over the same hours, 500+ games each, best of three too; (6) no illegal moves, fallbacks, timeouts, crashes; one core a game, 1 to 3 s a move, preview under 8 s.
-- **Rules:** own folder and branch only; the owner chooses the name; ask him before public Showdown play, spending, hardware, extra sessions, pull requests, merging to main, changes to goals or the final test. Ladder builds go through the integrator, only on accounts registered as bots, never tournaments. No player names, chat or raw replays in the repo. Report at milestones in plain words, bad news first; "not shown" is a result; never round up.
+- **Rules:** own folder and branch only; the owner chooses the name; ask the owner before public Showdown play, spending, hardware, extra sessions, pull requests, merging to main, changes to goals or the final test. Ladder builds go through the integrator, only on accounts registered as bots, never tournaments. No player names, chat or raw replays in the repo. Report at milestones in plain words, bad news first; "not shown" is a result; never round up.
 
 **Who decides:** the session "Garchomp manager" (branch `claude/garchomp-manager`, `garchomp-manager/`) runs development for the owner; its plan approvals and keep-or-drop decisions count as the owner's. Only the owner approves what is listed above. Message the manager before each test (the rule), after each result (commit, log path, exact command, raw per-pair files) and when blocked. The Salamence session makes networks and Salamence releases; its new networks are for measuring only, ask before one goes into another engine. The integrator does ladder builds and merges.
 
@@ -53,7 +53,7 @@ python3 people_prep.py DIR ../../engine && people DIR/events.txt DIR/teams.txt $
 ```
 - Holds only if, after a win, among people: plan kept more than 32% (lower end) and more than v1.4's corrected forecast (lower end), G at least +1.0 with both judges and E at least +1.0 (G = 4.8 x kept - 2.0 x not kept, second judge 4.5 and 2.1; E = 7.6 x (kept - v1.4's chance)); same signs against our bots; counting every player the same too. Otherwise treated as a fail: no new sets. Totals only go to the repo. ([log](LOG.md), "Rule for (b)", "Two points ... made exact")
 
-**4. Switches' trial**, queued: faults and speed only, plus the reader on made-up results. `many` from commit `95d32bf6b`, not yet run on real games. `L=w/mg/salamence/nets/ladder.bin`
+**4. Switches' trial**, queued: faults and speed only, plus the reader on made-up results. `many` from commit `95d32bf6b` (its reader `many.py` changed once more since, last commit that touched it), not yet run on real games. `L=w/mg/salamence/nets/ladder.bin`
 ```
 many 100 $D try100.txt 200 4 7001 $N/b64.bin $N/a64.bin $L; many 400 $D try400.txt 50 4 7002 $N/b64.bin $N/a64.bin $L; python3 many.py --sim 40
 ```
@@ -63,9 +63,9 @@ many 100 $D try100.txt 200 4 7001 $N/b64.bin $N/a64.bin $L; many 400 $D try400.t
 many 100 $D run100.txt PAIRS 4 SEED $N/b64.bin $N/a64.bin $L     # then 400 ... run400.txt; SECS=14400 stops it after 4 h
 python3 many.py run100.txt run400.txt
 ```
-- Base `b64`, control `a64` (`c64` is v1.5's battle network). The run counts if `a64` is clearly below zero and neither empty switch is clear of it at 99% in either half. A switch goes on if its time-corrected gain has its lower end above zero in one half, is above zero in both and at least +0.4 on average.
+- Base `b64`, control `a64` (`c64` is v1.5's battle network). The run counts if, in the first half (100 steps), `a64` or "a third fewer steps" is clearly below zero (95%), neither is clearly above it in either half, and neither empty switch is clear of it at 99% in either half. Both controls are reported whichever carried the run. Time is priced by "a third fewer steps" of the same half; where that isn't clearly below zero, slower switches pay the dear end of its interval and faster ones get nothing. `many.py` does all this. A switch goes on if its time-corrected gain has its lower end above zero in one half, is above zero in both and at least +0.4 on average.
 - Survivors alone go to a second run (`ONLY=<hex mask>`, each on at 0.5, new seed), **only whose numbers may be quoted**; those clear of zero form one bundle (`ON=<mask> MS=1000`): 4,400 games at one second, lower end above 50, otherwise a failed lever. ([log](LOG.md), "All switches in one run", "Four decisions")
-- Limits: `b64` is `c64`'s parent, and a gain must still be shown on the network we would play with. The control is weaker than before (seen clearly in 87 of 100 sound runs, was 95); put to the manager, rule unchanged until answered.
+- Limits: `b64` is `c64`'s parent, and a gain must still be shown on the network we would play with. `a64` is a weaker control than `b64` was, hence the second one beside it (agreed with the manager, 08:02; log, "The controls of the switches' run, final rule"). No other change after the trial, apart from faults.
 
 ## Next steps
 1. Report the preview check to the manager (above).
@@ -77,7 +77,7 @@ python3 many.py run100.txt run400.txt
 
 **Waiting on the owner**
 - Accept or change [`FINAL_TEST.md`](FINAL_TEST.md) (a proposal, not accepted), and which Salamence is the opponent.
-- Which of roads 2 to 4 next, if any ([log](LOG.md), "Half page for the owner"; the question about road 1 is withdrawn). Until he writes a choice, none of them starts.
+- Which of roads 2 to 4 next, if any ([log](LOG.md), "Half page for the owner"; the question about road 1 is withdrawn). Until the owner writes a choice, none of them starts.
 - Copies of our older engines inside the bot (builder's advice: no). A measurement against about ten strong players. The engine's name.
 
 ## Standing rules
