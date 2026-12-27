@@ -22,7 +22,7 @@ for _ in range(2000): k = np.bincount(R.integers(0, len(A), len(A)), minlength=l
 B = np.array(B); g = B[:, :1] - B[:, 1:]; q = lambda v: np.percentile(v, [2.5, 97.5]); gt, ga = m[0] - m[1], m[0] - m[2]
 print(f'gain together {gt:.5f} {q(g[:, 0])}, apart {ga:.5f} {q(g[:, 1])}'); s = ga / gt; lo, hi = q(g[:, 1] / g[:, 0])
 if q(g[:, 0])[0] <= 0: print('TRAINING TOGETHER SHOWS NO GAIN: the test can say nothing')
-else: print(f'share kept {100 * s:.0f}% [{100 * lo:.0f}, {100 * hi:.0f}]:', 'WORKS' if s >= .75 and lo > .5 else "DOESN'T WORK" if s < .5 else 'BETWEEN: the one repair, an exchange every 100 steps')
+else: print(f'share kept {100 * s:.0f}% [{100 * lo:.0f}, {100 * hi:.0f}]:', 'WORKS' if s >= .75 and lo > .5 else "DOESN'T WORK" if s < .5 else 'BETWEEN: the one repair, fading momentum (fade.sh), by the same marks')
 if len(m) > 3 and q(g[:, 0])[0] > 0:
     s = (m[0] - m[3]) / gt; lo, hi = q(g[:, 2] / g[:, 0]); print(f'share kept by fading {100 * s:.0f}% [{100 * lo:.0f}, {100 * hi:.0f}]:', 'WORKS' if s >= .75 and lo > .5 else "DOESN'T WORK" if s < .5 else 'BETWEEN')
     d = m[3] - m[2]; lo, hi = q(B[:, 3] - B[:, 2]); print(f'loss of fading less loss of fixed {d:+.5f} [{lo:+.5f}, {hi:+.5f}]:', 'FADING is better' if hi < 0 else 'FIXED is better' if lo > 0 else 'not clear: FIXED')

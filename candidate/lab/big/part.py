@@ -52,14 +52,15 @@ class Part:
         if rnd > 1 and os.path.exists(s.f + f'.{rnd - 1}'): os.remove(s.f + f'.{rnd - 1}')
         return v
 s = Part(a.me); R = -(-a.local // a.every); name = os.path.basename(a.out); G, M = flat(), None; at = 0
-st = f'{X}/{name}.state.npz'
-if os.path.exists(st): z = np.load(st); at, G, M = int(z['at']), z['G'], z['M']; say('goes on after exchange', at)
+st = f'{X}/{name}.state.npz'; G0 = G; os.makedirs(X + '/pub', exist_ok=True); sp = f'{X}/pub/{name}.state.npz'
+if os.path.exists(st): z = np.load(st); at, G, M = int(z['at']), z['G'], z['M'] if 'M' in z else None; say('goes on after exchange', at)
 say(f'{a.parts} parts, {a.local} steps each, {R} exchanges, {len(G)} weights; part {a.me}: {s.n} positions')
 hub = lambda c: subprocess.run(f'{a.hub} {c}', shell=True, check=True, stdout=subprocess.PIPE, text=True).stdout      # its errors go to our log
 def load():
-    z = np.load(st); return int(z['at']), z['G'], z['M']
+    z = np.load(st); return int(z['at']), z['G'], z['M'] if 'M' in z else None      # only the leader has M; one that lost its folder starts without
 def save(at, G, M): np.savez(st + '.tmp.npz', at=at, G=G, M=M); os.replace(st + '.tmp.npz', st)
-# the held-out games (one in 20, no network learns from them): loss of who won, each process on its quarter, always the same positions. After every exchange; --watch times (3) worse in a row on the leader stops the training (the averaging overshoots), for a person to look at. Networks are judged by games
+def publish(at, G): np.savez(sp + '.tmp.npz', at=at, G=G); os.replace(sp + '.tmp.npz', sp); hub(f'pub {sp} {at}') if at < R else hub(f'put {sp}')      # without M: the others don't need it
+# the held-out games (one in 20, no network learns from them): loss of who won, each process on its quarter, always the same positions. After every exchange; --watch times (3) worse in a row on the leader, all in the second half (before that it may rise, as the learning rate starts high again), or more than 0.01 above the start at any time, stops the training, for a person to look at. Networks are judged by games
 def held(n):
     n.eval(); rng = np.random.default_rng(a.rank); s_ = np.zeros(2)
     with torch.no_grad():
@@ -67,30 +68,30 @@ def held(n):
             g = np.array(r['group']); ix = np.flatnonzero((g * np.uint32(2654435761) >> np.uint32(16)) % 20 == 0)
             if len(ix): l = losses(n, batch(T, np.array(r[np.sort(rng.choice(ix, min(2048, len(ix)), replace=False))])), 1.0, False)[0]; s_ += l.sum().item(), len(l)
     return s_
-def score():
-    put(G); z = torch.tensor(held(net)); dist.all_reduce(z); net.train(); return (z[0] / z[1]).item()
-H = [score()]; say(f'held-out loss {H[0]:.5f}')
-if a.rank == 0 and a.me == 1 and a.parts > 1 and at: hub(f'pub {st} {at}') if at < R else hub(f'put {st}')      # stopped between saving and publishing: the others wait for this
+def score(g):
+    put(g); z = torch.tensor(held(net)); dist.all_reduce(z); net.train(); return (z[0] / z[1]).item()
+L0 = score(G0); H = [score(G)] if at else [L0]; say(f'held-out loss at the start {L0:.5f}, now {H[0]:.5f}')
+if a.rank == 0 and a.me == 1 and a.parts > 1 and at: publish(at, G)      # stopped between saving and publishing: the others wait for this
 missed = False
 while at < R:
     t0 = time.time(); rnd = at; put(G); v = s.steps(rnd); t1 = time.time(); note = ''
     if a.rank == 0:
         f = f'{X}/{name}.{rnd}.{a.me}.npy'; np.save(f, (flat() - G).astype(np.float16)); alone = a.parts == 1
-        if not alone: hub(f'send {f}')
+        if a.me != 1: hub(f'send {f}')
         if a.me == 1:
-            if not alone: note = hub(f'collect {name} {rnd} {a.parts} {min(a.need, a.parts)} {(20 if missed else a.late) if rnd else a.late0}').strip()      # who missed the last round isn't waited for a second time
+            if not alone: note = hub(f'collect {name} {rnd} {a.parts - 1} {min(a.need, a.parts) - 1} {(20 if missed else a.late) if rnd else a.late0}').strip()      # who missed the last round isn't waited for a second time
             got = sorted(glob.glob(f'{X}/{name}.{rnd}.[0-9]*.npy')); missed = len(got) < a.parts; D = np.stack([np.load(q).astype(np.float32) for q in got]); assert np.isfinite(D).all(), 'a change is not a number'; size = np.linalg.norm(D, axis=1); D = D.mean(0)
             if rnd + 1 == R or alone: G = G + D; M = D if M is None else M
             else: m = a.omom * (1 - rnd / R * a.fade); M = D if M is None else m * M + D; G = G + a.olr * (D + m * M)      # --fade 1: the momentum goes down to nothing over the run (../swarm/toy_momentum.py)
             save(rnd + 1, G, M); note += f' {len(got)} parts, sizes ' + ' '.join(f'{x:.2f}' for x in size) + f', of the mean {np.linalg.norm(D):.2f};'
-            if not alone: hub(f'pub {st} {rnd + 1}') if rnd + 1 < R else hub(f'put {st}')
+            if not alone: publish(rnd + 1, G)
         else: hub(f'pull {name} {rnd + 1} {st}')
         for q in glob.glob(f'{X}/{name}.{rnd - 1}.*.npy'): os.remove(q)
     dist.barrier(); at, G, M = load(); h = [None] * CORES; dist.all_gather_object(h, float(np.abs(G).sum())); assert len(set(h)) == 1, 'the four processes hold different networks'
     say(f'exchange {rnd + 1} of {R}, now at {at}: {note} {t1 - t0:.0f} s of steps, {time.time() - t1:.0f} s of travel; loss {v:.4f}', end='; ' if a.rank == 0 else '')
-    H.append(score()); a.rank == 0 and print(f'held-out {H[-1]:.5f}', flush=True)
-    if a.watch and a.me == 1 and at < R and len(H) > a.watch and all(H[-i] > H[-i - 1] for i in range(1, a.watch + 1)):
-        if a.rank == 0: open(f'{X}/{name}.stop', 'w').write(f'held-out loss worse {a.watch} exchanges running: ' + ' '.join(f'{x:.5f}' for x in H))
+    H.append(score(G)); a.rank == 0 and print(f'held-out {H[-1]:.5f}', flush=True)
+    if a.watch and a.me == 1 and at < R and (H[-1] > L0 + .01 or at - a.watch >= R / 2 and len(H) > a.watch and all(H[-i] > H[-i - 1] for i in range(1, a.watch + 1))):
+        if a.rank == 0: open(f'{X}/{name}.stop', 'w').write(f'held-out loss too high or worse {a.watch} exchanges running; start {L0:.5f}, then: ' + ' '.join(f'{x:.5f}' for x in H))
         dist.barrier(); sys.exit(1)
 put(G)
 if a.rank == 0: net.save(a.out + '.tmp'); os.replace(a.out + '.tmp', a.out + '.bin')
