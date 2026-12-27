@@ -753,3 +753,5 @@ Three agents looked for faults (program, arithmetic, design), three others tried
 - v1.4 would always bring its likeliest plan; here it draws from its mix. By calculation that moves the differences by 0.1 to 0.3 points, in no agreed direction.
 - With closed sheets the average would have to look at up to four guessed worlds, not one. That price shows only in the repeat.
 - Time: nearer 6 hours than 3½. It resumes by pairing and is read only when all 600 are done.
+
+**The manager agreed (00:29 UTC) with two conditions, both in the queue now.** (1) If either column of C passes, the preview check doesn't start and I write first: a pass there points at the whole judging error. If neither passes, it starts by itself. (2) C's games have their own dice, not those of the finished check, and every redraw of a position takes its likeliest-move games along. Also agreed beforehand: if the preview check ends as "not shown", the idea goes to the back of the queue, and there is no second long run unless v1.5's own preview network gives a new reason.
