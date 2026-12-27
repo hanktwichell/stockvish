@@ -39,4 +39,5 @@ games as evidence. `memsets` (sets only) and `memall` (plans too) measure it on 
   varies or learns gives less to remember. Three teams only, chosen because hidden items hurt there, and a player met up to 125 times.
 - **Confirmed at full time** (`memall_full`, 402-198, no timeouts): 65.5% ± 5.1 against the Metagross team, 68.4% ± 4.8 against the Charizard team; by thirds 63.5, 69.5, 68.0.
   Same opponent and same three teams as the quick match, so the cautions above still hold.
-- Next: ordinary teams and another engine, before it is proposed for the ladder.
+- **Ordinary teams, release engines, full time** (`results/memory/README.md`): Tyranitar v1.8 +7.1 [+1.7, +12.4], Dragonite v1.8 +1.1 [-4.4, +6.7].
+- **Players never met** (`strangers`: dev teams, memory emptied every pair, 400 steps, 600 pairs): 51.2% [48.5, 53.8], no harm seen.
