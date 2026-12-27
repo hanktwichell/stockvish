@@ -1157,3 +1157,103 @@ fair, none of which I had written down:
 Order from here: first (b), do people have this habit; (a), new sets by engines
 outside the final test, only if (b) holds. The rule for (b) comes next, before
 anything is counted.
+
+## Check 2, step 1: the room for reading habits is 5.4 points, 05:02 UTC
+
+All 36 runs finished at 04:59:36, before the preview check started (`habits.sh
+base`; raw in `results/phase1/habits/`, reading in `step1.out`). Metagross's
+engine with the general model of people, without the habit reader, wins 94.6% ±
+0.9 against the eight players with one habit each (91.3 to 98.0 by habit), 93.5
+± 1.9 against the same player without a habit and 94.2 ± 1.8 against the one
+that changes halfway. Expected: 93 to 96. So at most 5.4 points are left, and
+the players with a habit are barely easier than the one without (+1.1 ± 2.1):
+the engine beats them because they are weak, not because of the habit.
+
+Belief now: step 2 (reading them) still +1 to +2 points. At 300 games a habit
+that is about the size of the noise (± 1.1 by my estimate), and the rule asks
+for 2 points. A run takes half a minute, so before step 2 is seen I propose 900
+games a habit and 1,800 a control in both arms (about 30 minutes for all of it,
+after the preview check), same rule. The manager decides; if not, step 2 runs
+as written.
+
+## Preview check started, 05:02 UTC
+
+`leads4` runs since 04:59:55 UTC, 15 minutes early because the gate and check 2
+were through, with c128 as the preview network of ways 2 and 3 (it came at
+04:57; the same positions give it values close to a128's). Nothing else that
+computes runs beside it. Result about 11:00.
+
+## Rule for (b): do people keep what won? Written before any counting, 05:02 UTC
+
+**What the repo already knows** (`engine/docs/ENGINE.md`, Dec 24, 9,164 public
+sets, games 1 and 2): whoever won game 1 leads the same pair again 49% of the
+time and brings the same four 60%; whoever lost, 24% and 30%. The memory's
+formula in v1.4, with a lost game at 0.35, was chosen on those same sets, and a
+formula fitted freely does no better (log loss 2.261 against 2.256). Not
+counted there: how often the whole plan is kept, the count by player, game 3,
+and anything against v1.4's own forecast, which starts from another model of
+picks. That model learned from the closed ladder, so these sets are new to it.
+
+**Question.** After a game they won, do people keep their plan more often than
+v1.4 already expects, and is that worth points?
+
+**Data.** P, people against people: the newest 7,500 public open-sheet
+replays of the Reg M-D best-of-three ladder, all sets with two or more games in
+them. Left out: players with "bot" in the name, our own accounts (their names
+don't contain "bot", so the old filter would have let them in). B, people
+against our bots: the 2,467 matches in `ladder/bo3.json` whose opponent isn't
+marked as a bot, 64 players, with one replay each for the sheets. Names are used
+only to tell players apart, as salted numbers in the scratchpad; the repo gets
+totals.
+
+**Counted**, before games 2 and 3, by the result of the game just before: same
+leads (order doesn't matter) and same full plan (leads and the two behind). If a
+game showed fewer than four, the leads count and the plan doesn't; the two
+bounds (all unknown kept, all changed) are given beside it. Beside each count
+the chance v1.4 gave to the same thing, by its own code (its pick model, moved
+by the earlier games of that set, a lost one 0.35). Once by preview and once
+with every player counting the same. Intervals from redrawing players, 95%.
+
+**Equal calibration.** v1.4's forecast first gets one correction (how sharp it
+is), fitted on other players and blind to who won. Against that, on held-out
+players: the forecast plus a share w for "exactly the same plan after a win", w
+fitted on the other players too. The gain in log loss is what knowing the winner
+adds.
+
+**In points**, a preview after a win. First as the manager set it: 4.8 x kept -
+2.0 x not kept (4.5 and 2.1 by the second judge; zero at 29% and 32% kept),
+called G. Second, since those two numbers hold for a forecast that gave our
+engines' kept plans 36%: 7.6 points times (kept - v1.4's chance of it), called
+E; the 7.6 is check 1's 3.36 points for a plan kept 79% of the time where v1.4
+said about 35%.
+
+**(b) HOLDS** if, in P, after a win, all three: the plan is kept more often than
+32% with the lower end; it is kept more often than v1.4's corrected forecast
+says with the lower end; and G is at least +1.0 with both judges and E at least
++1.0. In B the same signs. One point after a win is 0.3 a game, less than any
+match we can afford can show, so nothing below that is worth a build.
+**(b) FAILS** if in P any of the three is ruled out: kept below 32% with the
+upper end, not above v1.4's forecast with the upper end, or the upper end of G
+or E below +1.0. Else not shown, which is treated as a fail for the order of
+work: no new sets.
+
+**Only reported, no verdict:** the same after a loss; game 3 after win and loss
+("stays with what won once", the manager's first point), kept or gone back to,
+against v1.4's forecast; and how much players differ in it beyond chance (each
+player's sets split into odd and even). A spread of 15 points or more between
+players would be a lead for returning opponents, not for strangers.
+
+**Expected.** Plan kept 37 to 42% after a win against v1.4's 32 to 38%; G about
++0.7, E +0.2 to +0.5. So I expect it to fail on points, not on the habit: people
+do it, half as often as our engines, and v1.4 mostly knows. Odds that it holds:
+15%.
+
+**If it holds**, the next step I'd propose isn't yet new engine sets but the
+same check on these people's own previews: check 1's tool on real sets from P,
+with the extra way (today's forecast at trust 0.9), searches sent only by the
+forecasts, and games 2 and 3 apart. That measures the gain on the players it is
+for.
+
+**Cost.** Fetching about 10,000 replays, one at a time, about an hour and a
+half and one or two hundredths of a core; the counting minutes. After the
+preview check, unless the manager lets the fetching run beside it.
