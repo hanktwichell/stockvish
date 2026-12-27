@@ -1,0 +1,12 @@
+[W1227 12:07:06.351177033 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29532 (errno: 97 - Address family not supported by protocol).
+[W1227 12:07:06.352504645 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29532 (errno: 97 - Address family not supported by protocol).
+[W1227 12:07:07.414887351 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29532 (errno: 97 - Address family not supported by protocol).
+[W1227 12:07:07.565505242 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29532 (errno: 97 - Address family not supported by protocol).
+12:07:10 8 parts, 1500 steps each, 6 exchanges, 248481 weights; part 4: 414204 positions
+12:08:57 exchange 1 of 6: 8 parts, 103 s of steps, 5 s of travel; loss of the last part 0.3641, size of the change 2.075
+12:10:40 exchange 2 of 6: 8 parts, 97 s of steps, 6 s of travel; loss of the last part 0.3629, size of the change 2.558
+12:12:27 exchange 3 of 6: 8 parts, 101 s of steps, 7 s of travel; loss of the last part 0.3608, size of the change 1.857
+12:14:23 exchange 4 of 6: 8 parts, 110 s of steps, 5 s of travel; loss of the last part 0.3596, size of the change 1.208
+12:16:18 exchange 5 of 6: 8 parts, 110 s of steps, 5 s of travel; loss of the last part 0.3590, size of the change 0.666
+12:18:12 exchange 6 of 6: 8 parts, 110 s of steps, 4 s of travel; loss of the last part 0.3583, size of the change 0.288
+12:18:12 done /root/swarm/nets/fade

@@ -1782,3 +1782,33 @@ Expected: together ahead by 1 to 2 points; 65% that the lower end is above 50.
 **Disk:** 2 million games unpacked are 54 GB whole, 17 GB thin (6,128 + 2 × 1,090 bytes a game); the helpers have about 47 GB free. Whole games would need a window that moves (unpack the next shard, delete the oldest); thin ones just fit.
 **Without history:** files attached to a GitHub release (up to 2 GB each) don't enter git's history and can be deleted at once. Reading releases works from here and the upload address answers; not tried to upload, nothing sent. The repository is public, so the games would be too while they are there; they hold no names. Hank's decision.
 Trial of `worth.sh` and again of `third.sh` in miniature: both through.
+
+
+## The repair (fading momentum): MISSED, share kept 64% [53, 75]; read 12:37 UTC
+One look. Command `fade.sh ROLE W MYBRANCH OTHERBRANCH`, end 12:32 and 12:35; raw files in `results/phase1/swarm/` (`share.fade.txt`, `match.7201.txt`, `match.7202.txt`, `fade.bin`, `train.fade.*.log`, `status.1.txt`, `status.2.txt`). Both machines ended with the same network.
+- **Loss on the same 46,018 games:** parent 0.38117, one place 0.37832, parts with fixed momentum 0.37942, with fading 0.37935. **Share kept by fading 64% [53, 75]**; asked: at least 75% with the lower end above 50%. The lower end holds, the value doesn't.
+- **Fading less fixed:** −0.00007 [−0.00025, +0.00012], not clear. By the rule the separate test, if it is ever run, uses fixed momentum.
+- **Quick games, 8,000 each:** fading against one place **50.7 ± 0.9**, fading against fixed 50.3 ± 0.9. That condition is met. In play nobody has seen a loss from training apart (fixed against one place 49.7 ± 0.64 over 16,000). It doesn't rescue the test: both conditions were asked, and the share is missed.
+- **Expected:** 45% that it passes. **Verdict: missed. The six other helpers don't start.**
+- **Belief now:** what is lost isn't the way of averaging; it is likelier the number of steps (parts take an eighth each). In play the difference is under a point either way.
+**Next, by the order agreed at 12:20:** `worth.sh` runs on both helpers since 12:36 (`together` against `alone`); then the manager picks a road from the table below.
+
+## Two roads for several machines, side by side, 12:37 UTC (for the manager)
+For one lot of 2 million games on eight machines; three lots planned. Making the games takes 82 minutes a lot on every road (51 a second a machine).
+
+| | A: send weights | B1: send whole games | B2: send thin games |
+|---|---|---|---|
+| Sent a lot | 0.35 GB (both sizes, 24 exchanges) | 3.6 GB | 1.1 GB |
+| Three lots | 1.0 GB | 10.9 GB | 3.3 GB |
+| Training a lot | about 21 min narrow, about 40 min wide, all machines busy | 31 min narrow on one machine, about 70 min wide on another; six go on making games | the same |
+| Packing | none | 35 s for 10,000 games: 15 min a machine a lot | not timed at full size, mostly reading: a few minutes |
+| Disk on the training machine | 7 GB | 57 GB unpacked, 47 free: needs a moving window, not written | 16 GB, fits |
+| Learning still unproven | **yes**: two misses (61%, 64%); needs the separate test, about 1 h 25 | **no**, it is ordinary training | **yes**: its rule stands, `thin.sh`, about 55 min |
+| My odds that it passes | 35% | needs none | 60% |
+| Also needs | Hank's yes for the six (a new test) | Hank's yes for the size, and for the six | the same |
+
+Times for the wide network are estimates (its training step was not measured on these machines).
+Measured on helper 1, one full shard: 285.0 MB (32,867 positions with moves, 76,694 others) become 18.17 MB, **1,817 bytes a game**, 35 s to pack, 2.5 s to unpack, byte for byte the same; thin 5.42 MB, **542 bytes a game**.
+**Without history:** as files attached to a GitHub release: outside git, up to 2 GB each, deleted at once when the lot is trained; then at most one lot is there at a time. Not tried to upload.
+**My advice:** B. It takes the one step that failed twice out of the plan. B2 if it passes its rule, else B1 with the window. A only if Hank doesn't want the games on GitHub.
+**All roads wait for `worth.sh`:** if eight times the games don't make a stronger player, none of them pays.

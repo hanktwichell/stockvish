@@ -125,3 +125,6 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 27, 12:10: one separate test of training apart, only if the repair misses
 - **What:** eight parts of 6,000 steps against one machine alone, judged on 60,000 new games and 32,000 quick ones; any miss drops training apart for good. If only this one passes, the six helpers wait for the owner's yes. **Why:** steps are cheap on real machines, the first test held their total equal. **Rejected:** trying several settings. **Who:** the manager's rule (log, "The separate test of training apart").
+
+## Dec 27, 12:37: the repair missed; no further helpers; games instead of weights is the builder's advice
+- **Evidence:** fading momentum keeps 64% [53, 75] of the gain, asked 75%; quick games 50.7 ± 0.9 against one place (log, "The repair"). **What:** the six don't start. First `worth.sh` (do eight times the games help?), then the manager picks between weights (needs the separate test) and packed games (log, "Two roads"). **Rejected:** starting on the strength of the quick games alone. **Who:** by the rule (builder); order by the manager.
