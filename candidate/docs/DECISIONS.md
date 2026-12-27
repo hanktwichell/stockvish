@@ -1,0 +1,87 @@
+# Garchomp: decisions
+
+Added to at the end; an overturned entry gets a new one that names it. All dates 2026, UTC. Details: [`LOG.md`](LOG.md), by section heading.
+"Manager" decisions on plans and keep-or-drop count as the owner's (his word to the builder, Dec 26 07:34, in the manager's log).
+
+## Dec 26: build from the best engine we have, no sixth copy (base first Salamence v1.2, then v1.4)
+- **Why:** reason for "no sixth copy" not given. Base: the strongest measured engine; Metagross would take it only if clearly ahead.
+- **Evidence:** v1.4 51.9 [49.3, 54.6] against Metagross v0.2 over 1,200 games ([`PLAN.md`](PLAN.md) section 2; log, "Base match done"). Not shown stronger.
+- **Rejected:** Metagross v0.2 as base. **Who:** builder, rule written first; manager approved.
+
+## Dec 26: order of work approved; the final test stays a proposal
+- **What:** levers 1, 2 (with a kill test) and 3 with keep-or-drop rules; on/off with an older Salamence's settings; a failed cheap test counts as a failed lever; two in a row: stop and write the ceiling. [`FINAL_TEST.md`](FINAL_TEST.md) is not accepted and nothing is built as a candidate before it is.
+- **Why:** only the owner can accept the final test. **Who:** manager; final test: waits for the owner.
+
+## Dec 26: rules on frozen versions
+- **What:** the frozen versions are met only in the final test and are in nothing fitted (no v1.4 replies, no network n122 in anything fitted). Older ones (n76, older Salamence, Dragonite v1.8) are allowed.
+- **Why:** bar 1 asks for opponents never trained or tuned against. **Evidence:** [`FINAL_TEST.md`](FINAL_TEST.md), "What development may use".
+- **Rejected:** choosing settings by who beats v1.4's network (see the switches, Dec 27). **Who:** builder and manager, from the owner's brief.
+
+## Dec 26: a candidate may play the ladder before the final test, started by the integrator
+- **What:** recorded in the manager's log (10:27) from the owner's words in the integrator's session: "let garchomp onto the ladder as early as necessary to make it perfect". Ladder play still needs the owner's word at the time. No build exists ([`LADDER.md`](LADDER.md)).
+- **Who:** owner; reading of it: manager.
+
+## Dec 26: copies of older engines stay out of the bot
+- **Why:** they would beat only ourselves, not people (builder). **Evidence:** +4.5 ± 4.7, not shown.
+- **Who:** treated as no until the owner answers.
+
+## Dec 26, 12:27: lever 1 dropped (plan for an opponent who can't see our sets)
+- **Why:** rule "under 50% drops it". **Evidence:** 49.3 ± 2.4 at 1,600 steps after 54.2 at 100 (log, "Lever 1 at full search depth").
+- **Rejected:** a Showdown match anyway. **Follows:** a gain at 100 steps is no lead until repeated at full depth. **Who:** builder's rule, manager.
+
+## Dec 26, 14:48 to 19:02: lever 2 tested inside the base, by the clock; `J0.5` carried
+- **What and why:** teach and test Salamence's own judge, since a result in Metagross's engine would say nothing about the base; one second a move for both sides, since steps differ widely by turn; the choice `J0` v `J0.5` (295 to 305) read as `J0.5`, because a draw had been meant as an equal score; no second try for `J0`.
+- **Who:** builder, approved by the manager.
+
+## Dec 26, 21:52: lever 2 dropped; two failed levers, stop and report the ceiling
+- **Why:** rule "lower end above 50". **Evidence:** 51.06 ± 2.01 [49.04, 53.07] over 1,800 games (log, "Lever 2 has FAILED").
+- **Rejected:** testing `J0` as a second try. **Who:** builder's rule, the brief.
+
+## Dec 26, 21:54: keep going
+- **What:** the owner: "do not give up on this engine". A third lever. Approves no spending, machines, sessions, ladder play, pull request, merge, final test or change of goals.
+- **Why:** reason not given. **Who:** owner; reading: manager. Overturns the stop above.
+
+## Dec 26, 23:47: lever 3 (one network taught by several) closed without a match
+- **Why:** its check needed 25% less squared error; it gave 16 to 18%. **Evidence:** log, "Lever 3's check: FAILED".
+- **What follows:** with no match played it isn't a third failed lever. **Who:** manager.
+
+## Dec 27: other checks closed or parked, each by its rule
+- **Better use of one second** (longer search): closed (log, "What one second of thinking gives away").
+- **Drawn moves as the judge's missing games:** not passed (log, "C: ...").
+- **A better judge as a lever of our own:** none; it survives a one-second search (-16% [-23, -9]), so wait for Salamence v1.5 (log, "A3"). **Who:** manager's ruling.
+- **Learning from results alone:** gate STOP, both conditions; puts it behind everything with better odds, not "closed for ever" (log, "The gate for learning from results").
+- **Check 1, sets of three:** passes as a lead; the dumb rule goes on; next count (b) on people (log, "Check 1", "Four points").
+- **Who:** builder's rules, sent to the manager; manager's order of work.
+
+## Dec 27, 02:08: reading the opponent is an add-on for bar 3 only
+- **Why:** it can't bring bar 1; best honest reading of an engine at full time was -0.2 ± 3.4 (log, "Reading the opponent").
+- **Rejected:** reading as the way to a stronger bot. **Who:** builder's paper, asked for by the manager.
+
+## Dec 27, 04:55: four roads put to the owner; none starts until he chooses
+- **What:** (1) this machine tests for Salamence, (2) also makes games and trains a wide network, (3) rented machines, (4) a large network taught by results. Builder would take 1. Also his: which Salamence is the opponent.
+- **Why:** money, the machine and the opponent are the owner's to decide (log, "Half page for the owner"). **Who:** waits for the owner.
+
+## Dec 27, 05:06: count (b) rule changed before anything was counted
+- **What:** 4,000 replays of people and 1,000 against our bots instead of 7,500 and all; G alone passes nothing, E quoted first; open intervals mean "not shown", no second helping; check 2 step 2 at 900 games a habit, 1,800 a control.
+- **Why:** 4,000 give about ± 3 points, enough; the smaller sizes of check 2 were about the noise. **Who:** manager.
+
+## Dec 27, 05:13: the builder's "how far is our move from the best one" withdrawn
+- **Why:** on made-up data it couldn't find the planted room (only to ± 1 point a turn), so its rule could never fire (log, "My proposal withdrawn").
+- **Who:** builder; manager accepted.
+
+## Dec 27, 05:16: all switches in one run, with changed marks
+- **What:** every small search setting as a random switch in the same games; base network `c64`, not r8; the first run only finds candidates, and **only the second run's numbers are quoted**; gains corrected for time; trial first; bundle of 4,400 games at one second.
+- **Why:** r8 is v1.4's, maybe a frozen opponent; each player in run one carries about seven odd settings.
+- **Rejected:** settings tried one at a time (± 3 to ± 6). **Who:** manager's six changes, two of the builder's.
+
+## Dec 27: order of the queue
+- **What:** preview check, check 2 step 2, count (b), switches' trial, switches.
+- **Why:** reason not given beyond the preview check having the best odds of giving something usable (log, "Learning from results alone at a larger scale"). **Who:** manager.
+
+## Dec 27, 08:03: the 13-hour match of road 1 is struck
+- **Why:** Salamence played `c128` against `c64` at one second: 49.3 ± 2.2 over 1,400 games. A difference of a point or less would take about 17,500 games. The page's odds stay (log, "Half page for the owner", "Wide against narrow").
+- **Rejected:** nothing put in its place yet; a v1.5 v v1.4 match at 2 s was named, not started. **Who:** builder, with the manager's agreement.
+
+## Dec 27, 08:01: the switches' base is `b64`, the control `a64` (overturns "base network `c64`" above)
+- **Why:** reason not given. (v1.5, frozen at 07:12, plays `c64` in battle.)
+- **Evidence:** `lab/queue/after2.sh`, `lab/src/bin/many.rs`. **Rejected:** `c64` as base. **Who:** builder's session; the manager's view is not recorded here.
