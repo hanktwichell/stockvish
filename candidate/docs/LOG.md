@@ -1755,3 +1755,11 @@ Allowed once, and only if the repair misses its marks. The manager's text, word 
 
 ## For the fault check before the freeze, 12:10 UTC
 Salamence's log (11:45) reports an illegal answer of v1.5 in its Showdown match: turn 9, "move 4, move 4", both teams with Encore, cause unknown, the code that lists the moves is v1.4's. We build on that code and bar 6 allows no faults: ask Salamence's session for the cause when it has one, and put that position into our own fault check. Until then an open fault of our base too.
+
+
+## The separate test's script tried in miniature; and games packed small, 12:15 UTC
+**`swarm/third.sh ROLE W MYBRANCH OTHERBRANCH FADE`, `third.py`, `dry3.sh`:** two machines side by side here, one killed in training and started again: both ran to the end with the same network, all files on the branch. The numbers of so small a trial mean nothing.
+
+**A way to bring the games together instead of the weights.** Measured on 840 games of the trial: a game takes 28 kB as we store it and **2.0 kB after `xz`** (about 1.6 kB if each field is packed by itself; 3.2 positions with moves, 7.6 with only the winner). 10,000 games are 20 MB, under GitHub's limit of 100 MB a file. Training then happens in one place, which is known to work, and 12,000 steps take half an hour there. Price: 2 million games are 3 to 4 GB of traffic, and the repository (761 MB) would keep them until GitHub clears up; with one position with moves and two others a game, about 0.6 kB, 1.2 GB. I passed over this before: I had counted 27 kB a game.
+It doesn't change any rule above. It is the fallback if training apart is dropped.
+**What neither way answers:** whether eight times the games make a stronger player at all. Proposed to the manager: `together` (320,000 games) against `alone` (40,000 games) in quick games, whatever the repair says.
