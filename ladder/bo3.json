@@ -1,6 +1,6 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-27T03:53:51.975Z",
+ "updated": "2026-12-27T03:54:59.866Z",
  "matches": [
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2734940329",
@@ -13,7 +13,7 @@
    "bot": "StockvishDragonite",
    "team": "Team A (run5 built-02)",
    "rating": 1675,
-   "ratingAfter": null,
+   "ratingAfter": 1687,
    "oppRating": 1531,
    "opp": "e9e65cb62b",
    "oppBot": null,
@@ -44,6 +44,23 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734940330"
+    },
+    {
+     "result": "win",
+     "turns": 11,
+     "ourBrought": [
+      "Farigiraf",
+      "Dragonite",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Delphox",
+      "Garchomp",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734940553"
     }
    ],
    "archetype": "Mega Delphox / Basculegion / Clefable / Garchomp"
@@ -59,7 +76,7 @@
    "bot": "StockvishSalamence",
    "team": "Mega Tyranitar Sand",
    "rating": 1439,
-   "ratingAfter": null,
+   "ratingAfter": 1450,
    "oppRating": 1275,
    "opp": "b71cafa2fa",
    "oppBot": true,
@@ -90,6 +107,24 @@
      ],
      "openSheets": true,
      "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734940183"
+    },
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Gholdengo",
+      "Sneasler",
+      "Salamence",
+      "Tyranitar"
+     ],
+     "oppBrought": [
+      "Staraptor",
+      "Sneasler",
+      "Primarina",
+      "Rillaboom"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2734940642"
     }
    ],
    "archetype": "Mega Froslass / Heatran / Primarina / Regieleki"
