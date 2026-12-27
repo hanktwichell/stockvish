@@ -1,6 +1,6 @@
 # Integrator (ladder and website): state
 
-Updated: 2026-12-27 08:09 UTC
+Updated: 2026-12-27 09:10 UTC
 Branch: `main` (also pushed to `claude/gifted-goldberg-pftqj9`) · Folders: `ladder/`, `scripts/`, `docs/`, `review/`, `teams/`, `README.md`, `index.html`, `.github/` · Session: the integrator
 
 ## In short
@@ -34,16 +34,17 @@ All on this session's machine. Raw games are only there; results are pushed at e
   - How to compare: `scripts/ladder/perfrel.py` (each round against Dragonite v1.5 in the same hours), because the shown ratings of the whole pool drift. A 250-game round has a 95% range of about ± 50 Elo by itself and ± 75 as a difference.
   - Leave out of comparisons the games cut by the machine's restart at 04:19 UTC on Dec 27: 2734949764, 2734950506, 2734950353; Bo3 2734949555, 2734950000, 2734949509, 2734949968, 2734950173.
 - **Ditto singles**: figures go to the Ditto session at 200 new games, then every 500.
-- **Combined-bot test**: would a bot that pools the moves of Dragonite, Tyranitar, Salamence and Metagross play better than the best one alone?
-  - 2,000 positions from 762 recent ladder games; each engine answers with 500 ms, open sheets, no memory; Salamence also with 2,000 ms, because a combined bot costs four times the computing.
-  - `scripts/ladder/council/ask.js`, in two parts; about a third done at 08:05 UTC, end expected about 09:10. Then `rows.js` makes the majority vote and the average of the engines' move probabilities, and Tyranitar's `asked` tool judges every choice against the opponent's real reply, with two judges.
-  - Rule: the vote or the average is worth building only if it beats **both** the best single engine and Salamence with four times the time, with a 95% range (grouped by game) above zero. Building it still needs the owner's yes. Each judge favours its own engine, so look at both.
-  - Cut off: it adds to its output files, which are only on this machine. Start again from the ladder games.
+- **Combined-bot test**, second part: would a bot that pools the moves of Dragonite, Tyranitar, Salamence and Metagross play better than the best one alone?
+  - First part (2,000 positions from recent ladder games, 1,459 of them could be judged; 500 ms an engine): the average of the engines' move probabilities did better than every single engine, but over the best one, Tyranitar v1.11, only by 0.38 ± 0.46 points of win chance a turn. That is not above zero for certain. Over Salamence with four times the time: 0.81 ± 0.60. The majority vote was 0.24 ± 0.47 behind the average.
+  - Second part: the other 3,867 positions, and Tyranitar with 2,000 ms, because a combined bot costs four times the computing. Started about 09:10 UTC on Dec 27, expected end about 12:15.
+  - Rule, set before it started: on the new positions alone, the average must beat **both** Tyranitar v1.11 and Tyranitar with four times the time (mean of the two judges, 95% range by game above zero). Then propose building it; that needs the owner's yes. Otherwise drop it.
+  - Scripts, in `scripts/ladder/council/`: `ask.js` and `rows.js` (first part), `ask2.js` with `FROM=2000` and `rows2.js` (second part), then Tyranitar's `asked` tool as judge, then `score.py`. The input positions and the answers are only on this machine; if they are lost, start again from the ladder games.
 - **Matches between engines** are the Versus project's; see `versus/docs/STATE.md`.
 - **Site refresher**: another session that updates the site's figures and pushes to `main` too. That is why `sync-main.sh` runs every minute here.
 
 ## Next steps
-1. Score the combined-bot test and tell the owner.
+1. Score the second part of the combined-bot test and tell the owner.
+   After that, the result goes into `DECISIONS.md`.
 2. Send each round's result to its project at 250 games.
 3. Merge and switch versions **already approved** by the owner, once they pass: Tyranitar v1.12 and v1.13 (both ladders), Salamence v1.5 (normal), new Ditto versions (singles and doubles).
 4. Merge the Versus project's final match results; refit the ratings with `versus/elo.py`.
