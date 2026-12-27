@@ -1958,6 +1958,6 @@ See the log at the end of this file.
 
   Against today's: +0.92 [0.52, 1.29] alone, +0.47 [0.18, 0.82] beside the network. Two turns do as well as three; played to the end 1.40%. Its probabilities squared (`power=2`) or the evaluation choosing who comes in for a
   fainted Pokémon (`send=1`, today at random) change nothing (2.00%, 2.00%); Salamence's own win chance in place of our evaluation after three turns 1.91%. The older people model beside the new one (`rh=`), taken in
-  v1.6 on simulated judges that disagreed, costs a quarter. Beside this race the trained network's best share falls from 0.55 to about 0.3. That policy gained nothing in the move search (`pm=REPLY,PLAY`): there the games go on
+  v1.6 on simulated judges that disagreed, costs a fifth. Beside this race the trained network's best share falls from 0.55 to about 0.3. That policy gained nothing in the move search (`pm=REPLY,PLAY`): there the games go on
   from a position the search already knows well. Next: that it does no harm in simulated games on new dice.
 
