@@ -1944,6 +1944,23 @@ See the log at the end of this file.
   helpers, 12 lists each). In 600 new games times three seeds a half, against the preview without the network's look: 75.3 to 79.8% (+4.5 ±2.5) on the odd lists, 81.3 to 83.7% (+2.4 ±2.1) on the even ones, about **+3.4 ±1.6**
   together. The lists are the ones the book was worked out on, played by our own engine: it says the book picks better against those sheets, not how much is left when an opponent plays unlike us. Six games against real Showdown with all of
   1.10 on (`lk=`, `um`, `book=`): the book was used in all six, no illegal choice, no fallback. Running: base, the look, the book, and the book with the ladder-trained network mixed in (`tools/look/book.py`), all on the same new dice.
+- Dec 27, **v1.12 on a real Showdown server**: `rc=3:pm=0,0,1@data/candidates/salamence_net.bin:lk=0.3/data/candidates/look_v111.bin:um` with the rest of v1.9's spec: 12 games against the heuristic (11-1), 107 decisions, no illegal choice, fallback or error, slowest 8.3 s (preview). Its race plays about
+  16,000 games in 8 seconds, v1.9's about 12,500, with one engine a core.
+- Dec 27, **both books confirmed on new dice, and the corrected page is the biggest gain of all.** New Team S against f01-f12, the same pages on four new seeds: **+4.9 ±2.1** points over v1.9's preview (2,400 games; the first three seeds +2.1 ±2.5; together +3.7 ±1.6). The four pages
+  that looked bad at first (f03, f05, f07, f08: -4.8, -12.1, -10.0, -2.6) came out at +8.5, +2.9, +2.8, -1.8, so dropping them, the rule tested here, would have lost points: all pages stay. The Martyrs against f14, the regular that beats most of our bots, made again with what it brings
+  against The Martyrs: **46.6% against 35.8% with v1.9's own preview, +10.8 ±3.8** (1,200 games). With the right picks the simulation also agrees with the ladder, where v1.9 has won 12 of 32 (37.5%) there. The new page leads Regidrago and Whimsicott with Heatran and Basculegion behind; the old one,
+  made for their average picks, Whimsicott and Kingambit.
+- Dec 27, **six ways of team preview side by side: v1.12's race gains in simulated games too.** The Martyrs + Staraptor + Regidrago against lists f01 to f24, 128 games a plan, new dice (`previewduel`, seed 61, built from bb7778d0b); points of win chance over v1.9's preview:
+
+  | Preview | another plan | as met | evenly |
+  |---|---|---|---|
+  | Salamence's network 0.45 (v1.10's look) | 14 of 24 | +0.82 ±1.81 | +4.39 ±4.26 |
+  | race by Salamence's policy, 3 turns (v1.12) | 17 | **+1.96 ±1.73** | +3.55 ±4.28 |
+  | the same with 0.3 of `look_v111` | 18 | **+2.03 ±1.69** | +4.00 ±5.34 |
+  | the book | 20 | +1.52 ±2.20 | +4.36 ±5.57 |
+  | the book with `look_v111` mixed in | 20 | +2.08 ±2.22 | +4.52 ±5.49 |
+
+  By the rule set beforehand (docs/STATE.md): look and book stay in v1.10, v1.12 does no harm. That race was chosen on real ladder games, so the simulation is a second, independent sign. The five can't be told from each other here. The book's lists are the ones it was worked out on.
 - Dec 27, **both preview networks once more, simulated, on new dice** (The Martyrs + Staraptor + Regidrago and new Team S against lists f01-f24, 48 pairings, 128 games a plan, a helper machine), points of win chance over v1.9's preview, as met / evenly:
   Salamence's at 0.45 (v1.10) +0.43 ±1.08 / +1.42 ±2.27, the ladder-trained one at 0.55 (v1.11) -0.03 ±1.81 / +0.63 ±2.59. Neither is beyond the error here. With the 220 pairings before, v1.10's stands at about +1.0 ±0.6 / +1.6 ±1.0.
   For v1.11 the simulation says only that it does no clear harm (The Martyrs, as met: -1.95 ±2.22); what speaks for it is who won on the ladder.
@@ -1972,3 +1989,10 @@ See the log at the end of this file.
   v1.6 on simulated judges that disagreed, costs a fifth. Beside this race the trained network's best share falls from 0.55 to about 0.3. That policy gained nothing in the move search (`pm=REPLY,PLAY`): there the games go on
   from a position the search already knows well. Next: that it does no harm in simulated games on new dice.
 
+
+**Three more pages for the new Team S, with the picks its regulars bring against it (Dec 27).** 1,800 games on new dice (seeds 6301 to 6303), same opponents' picks for both: v1.9's own preview 57.5%, the book 69.5%, **+12.0 ±2.7**: f04 +27.7 ±5.3 (its page is remade),
+f14 +5.3 ±3.4, f16 +4.2 ±5.8. These are simulated games against the picks seen so far; the ladder will show less.
+
+**The last ten pages for the new Team S, and v1.12 frozen (Dec 27).** 1,800 games on new dice (seeds 6201 to 6203): v1.9's own preview 77.1%, the book 81.5%, **+4.4 ±2.5**; nine of ten pages up, f17 -2.2 ±7.5 (level). The book now has 24 pages.
+Frozen as **Dragonite v1.12**: v1.9 with the preview race by Salamence's policy over three turns, the look network trained on our ladder games, the book, and the opponent memory's fix of v1.10 (`um`). Rust tests all pass, harness 79 of 79,
+13 games on a real Showdown server with the ladder spec (11-2 against its heuristic player, every opening from the book): 127 decisions, no fallback, illegal move or error, slowest 2.02 s; previews without a page took up to 8.3 s in the 12 games before.
