@@ -1876,3 +1876,9 @@ It doesn't undo the pass. Expected: +1.5 (Salamence's `b64` beat `a64` by 1.4 af
 
 **If Hank's yes takes longer** (manager): helper 1 starts alone after the thin test and this check, at half speed; round 1 waits for helper 2's games only until 14:45 and has 600,000 games either way. Helper 2 makes at most 600,000 games with `c64` and joins at the start of a round, never inside one. Games by a player more than two rounds back don't enter the window.
 **How I built that, a little stricter:** a round only counts games of the newest player, plus at most 8 shards of the one before that were on their way. `c64` games that come after round 1 has started its count are thrown away: in round 2 they would either fill the round with old games or push equally old ones out of the window.
+
+
+## The illegal answer of v1.5: cause found by Salamence's session, 14:05 UTC (not Encore)
+Illusion. Our own Zoroark-Hisui, disguised as our Regidrago, stood beside the real Regidrago with Choice Specs. The shared `engine/harness/tracker.js` follows Pokémon by name and noted the disguised one's Protect as the real one's lock. Showdown offered only move 2, the engine only move 4, nothing fitted, and it answered from its own list. v1.4, our base, does it too on that position (3 of 3).
+- Position: `salamence/match/cases/illusion_lock.json`; repair: commit e8ad27070 (`fitting`, `relock` in `salamence/src/main.rs`: if none of our choices fits the request, remembered locks are dropped and set from the request); legal 6 of 6 there. The tracker's mix-up itself stays. By Salamence's account, not checked by us yet.
+- **For our build:** take e8ad27070 and a95bbd37d; our fault check gets this position **and** games by a team with a Zoroark of its own, beside a real copy of what it is disguised as with a choice item. Only such teams are affected.

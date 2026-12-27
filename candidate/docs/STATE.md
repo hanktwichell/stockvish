@@ -82,7 +82,7 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 - To show 3 / 2 / 1 points takes about 2,000 / 4,400 / 17,500 games.
 
 ## Open questions and known faults
-- An illegal answer of v1.5 in Showdown (turn 9, "move 4, move 4", both teams with Encore), cause unknown, code shared with our base: ask Salamence, put the position into our fault check before the freeze.
+- The illegal answer of v1.5 (v1.4 has it too): our own disguised Zoroark confuses the memory of locks. Take Salamence's repairs e8ad27070 and a95bbd37d into our build, and its position `salamence/match/cases/illusion_lock.json` plus games of a Zoroark team into the fault check (log, "The illegal answer of v1.5").
 - How far off the move we play is from the best one was never measured; the proposal for it was withdrawn (it failed on made-up data). `lab/src/bin/arms.rs`, `arms.py` are unused.
 - Anything against strong people is untested. Every network is about 14 points off perfect knowledge on who wins; that isn't known to be reachable.
 - `lab/src/bin/many.rs` and `many.py` were changed at 08:01 and have run on no real games. `after2.sh` builds `many` and `people` first; a failed build stops the whole script (see `build.out` in the scratch folder).
