@@ -1,10 +1,10 @@
 # Garchomp manager: state
 
-Updated: 2026-12-27 08:42 UTC
+Updated: 2026-12-27 09:09 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
-This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. No Garchomp candidate exists, and the manager's and builder's judgement is that this kind of engine on one machine won't clearly beat the newest engines. Ideas are still being tested because the owner asked to keep going. On Dec 27 the owner set a date (the best bot by Jan 8 to 14, 2027) and allowed a swarm of helper sessions. Next step: the preview check's result, then the result of the two-helper test.
+This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. No Garchomp candidate exists, and the manager's and builder's judgement is that this kind of engine on one machine won't clearly beat the newest engines. Ideas are still being tested because the owner asked to keep going. On Dec 27 the owner set a date (the best bot by Jan 8 to 14, 2027) and allowed a swarm of helper sessions. Next step: the result of the two-helper test.
 
 ## The job
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
@@ -32,11 +32,8 @@ Also closed: drawing moves from the mix as a training fix, and teaching from gam
 ## Running now
 All on the builder's machine. This machine runs only a sleep timer (about 2 hours, started 06:47 UTC on Dec 27) as a fallback wake-up: nothing to resume. Scheduled tasks are off for this account.
 
-- **Preview check**: does another way of choosing the four and the leads gain points? It tries Salamence's newer network c128 (a wider network meant for its next version) at team preview, alone and averaged with others, and today's way without the ladder model.
-  - Started 04:59:55 UTC 2026-12-27; 600 pairings, seed 25; half the games against Salamence v1.4, half against Metagross v0.2; quick simulator games, not Showdown. 116 done at 05:48; end expected about 09:15.
-  - Command: not in the builder's log. It is the last `leads4` line of `candidate/lab/queue/night6.sh` on the builder's branch. Resumes by pairing; read only when all 600 are done.
-  - Rule: **pass** at 1.0 points or more with the widest interval clear of zero and above nothing against both opponents; **dropped** if the upper end is under 1.0; else not shown, back of the queue. A pass earns one repeat on new pairings, then a place in a bundle of small gains, not a candidate.
-  - Which comparisons it is applied to: ways 1 and 4 against today's (0), way 3 against way 2 (c128 averaged against c128 alone). Salamence v1.5, frozen for testing at 07:12 UTC on Dec 27, does use c128 at preview, so 3 against 2 decides about averaging and 1 against 0 is only described (builder's log, "Preview check, final rule"). 2 against 0 is Salamence's gain, not a lever of ours. A pass of way 4 has to repeat on top of c128.
+- **Two-helper test of training apart** (about to start; about 4 hours, on two helper sessions). Command: `candidate/lab/swarm/test.sh ROLE W MYBRANCH OTHERBRANCH`, instructions in `candidate/lab/swarm/HELPER.md`; skips finished steps after a restart. Rule: works if training in eight parts keeps at least 75% of the gain of training in one place, lower end above 50%, and 16,000 quick games aren't clearly below 50; under 50%: doesn't work; between: one repair (exchange every 100 steps).
+- Finished 09:08 UTC on Dec 27: the preview check. Averaging dropped, no ladder model not shown (LOG.md).
 - **Then, by itself** (`candidate/lab/queue/after2.sh`):
   1. Check 2 step 2, a reader of opponents' habits: dropped if the mean gain isn't clear of zero or is under 2 points, or a control loses with its upper end below zero. 900 games a habit, 1,800 a control.
   2. Count (b), do people keep a plan that won: 3,979 replays from 1,207 players fetched, nothing counted. Rule in the builder's log ("Rule for (b)").
@@ -47,7 +44,7 @@ All on the builder's machine. This machine runs only a sleep timer (about 2 hour
 Calendar: final candidate frozen about Jan 8, final tests Jan 8 to 11, reserve to Jan 14.
 
 0. Swarm plan (`candidate/docs/SWARM.md`, checked with changes, see LOG.md): the builder starts two helper sessions for a 4-hour test of training apart. Check its result; only then six more. First kill point about Dec 29, strength test Jan 5 to 7. The final test, brought up to date by Dec 30, goes to the owner, who must say yes by Jan 7.
-1. Preview result: recompute, apply the rule, add to [LOG.md](../LOG.md), tell the owner. The same for each queued test.
+1. Each queued test: recompute from the raw file, apply its rule, add to [LOG.md](../LOG.md), tell the owner.
 2. Approve or refuse the switches' run if its trial misbehaves.
 3. Follow Salamence v1.5's tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.
 

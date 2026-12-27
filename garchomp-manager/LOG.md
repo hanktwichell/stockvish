@@ -455,3 +455,14 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - Read the diff. Five faults fixed: the second run could not have been corrected for time; one switch did almost nothing; the base was described wrongly (no model of ladder players in it); intervals now computed one way; cut-off lines ignored. No threshold changed.
 - Decision: accepted. Added: both empty switches also in the second run, with the 99% rule; the control network isn't needed there.
+
+## 2026-12-27 09:09: preview check, averaging DROPPED, no ladder model NOT SHOWN (builder's commit facb8321a)
+
+- Recomputed from the raw file (600 pairings, 1,390 plans played, 24 games each) with my own program. Points a game:
+  - averaging on top of c128 against c128 alone: -0.40 ± 0.92 (v1.4's games +0.26, Metagross's -1.06). Upper end +0.52, under 1.0: dropped.
+  - preview without the ladder model: +0.56 ± 1.09 (+0.37 / +0.74): not shown, back of the queue.
+  - only described: averaging on v1.4's network +0.46 ± 0.97. Salamence's own gain: c128 against v1.4's network +1.07 ± 1.04.
+- Intervals: redrawing the teams of both sides, less the pairings' share counted twice, gives ± 0.91 for the first. The builder's hold.
+- Limits: open sheets, 100 steps, 100 development teams.
+- Decision: averaging leaves the bundle. A small idea dropped, not the main lever.
+- Two-helper test: rule in the builder's log (08:45 UTC) accepted as written. Start network a64, games by c64, share of the gain at least 75% with the lower end above 50%, 6 weight exchanges (about 10 in the real run, each part there with six times the games), 16,000 quick games. Hank told the builder directly to start the two helpers when ready.
