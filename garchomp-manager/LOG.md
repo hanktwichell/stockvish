@@ -288,3 +288,13 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Drawn moves (C):** now Salamence's games only, all 3,000 positions, two columns: drawn moves at 100 steps, and play about as quick and random as in r8's own training. Error and unexplained share must both fall by a third. Builder expects neither to pass.
 - **Preview:** 600 pairings, half against Metagross's own preview. A pass needs a gain against both opponents. The perfect-knowledge part is out: it could hardly ever have said "closed". About 6 hours; a true 1-point gain passes about half of the time.
 - **My conditions:** a pass in C stops the queue, because its next step goes before a 6-hour test of 1 point. "Not shown" at preview means the back of the queue, no second long run without a new reason.
+
+## 2026-12-27 01:16: "a better or faster search" closed, no match played (builder's commit a048aa7b3)
+- **Question:** how much win chance does one second a move give away against four?
+- **Rule, written before:** closed if the upper end is under 0.25 points a turn with open and with closed sheets.
+- **Happened:** open 0.09 ± 0.08 (320 positions), closed 0.02 ± 0.07 (207). I reran the script on the raw files: same numbers.
+- **Decision: closed.** Four times the thinking would be worth about 0.35 points a game (open) and 0.2 (closed). The tidier dice gain nothing that shows. A quarter of a second is clearly worse: 0.33 ± 0.16 and 0.33 ± 0.19 a turn.
+- **Limits:** all searches share network, menus and depth. And the loss is counted against near-perfect play by the other side, where near-equal moves cost little; it doesn't show what more time wins from weaker players.
+- **Belief now:** at one second the clock isn't what holds v1.4 back. What is left is judging, preview and knowing the opponent.
+- **Passed on:** Salamence's wide network lost at half a second a move; at the full 2 s its cost should hurt less. Salamence's decision.
+- **Running since 01:14:** new networks on the 3,000 positions, then 900 positions with stronger play, C, preview.
