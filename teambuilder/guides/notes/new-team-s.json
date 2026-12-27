@@ -1,26 +1,27 @@
 {
- "intro": "Hit both opponents hard from turn 1 with a very fast Dragon Energy, trade knockouts, and win the end with Kingambit or Basculegion.",
+ "intro": "Lead Kingambit and Ceruledge, who cover each other's weaknesses, then finish with Basculegion's Last Respects and Mega Staraptor. Regidrago is your second plan, for rain and Trick Room.",
  "plan": [
-  "Turn 1 is about Regidrago. Dragon Energy hits both opponents, and with Choice Scarf almost nothing is faster: Regieleki, and Sneasler once Unburden is active. It has 150 power at full HP and gets weaker with every hit Regidrago takes, so it should attack before it is touched.",
-  "The partner solves what Regidrago can't. Kingambit handles the Fairy types that are immune to Dragon moves. Mega Staraptor sets Tailwind and knocks out Sneasler and Kingambit.",
-  "Don't protect Regidrago at all costs. One or two knockouts for it is a good trade, because every fainted teammate makes Basculegion's Last Respects stronger: 100 power after one, 150 after two.",
-  "Finish with priority. Kingambit's Sucker Punch, Basculegion's Aqua Jet and Ceruledge's Shadow Sneak clean up what the first turns left weakened. Psychic Terrain (Indeedee) blocks all three on Pokémon that touch the ground, so knock out Indeedee or wait the terrain out."
+  "Plan A: Kingambit + Ceruledge in front, Basculegion + Mega Staraptor in the back. Kingambit hates Fighting and Fire moves, and Ceruledge is immune to both. So switch or Ally Switch Ceruledge into the attack aimed at Kingambit, and let Kingambit hit back.",
+  "Early knockouts against you are not a disaster. Each fainted teammate makes Basculegion's Last Respects stronger: 50 power at first, 100 after one, 150 after two. Bring it in then, with Focus Sash and Aqua Jet, to finish the game.",
+  "Mega Staraptor comes in when you need Speed or when Sneasler or Kingambit must go. Set Tailwind if Kingambit or Ceruledge is still standing to use it.",
+  "Plan B: Regidrago in front with Mega Staraptor or Kingambit. Dragon Energy hits both opponents, and with Choice Scarf almost nothing is faster: Regieleki, and Sneasler once Unburden is active. It has 150 power at full HP and gets weaker with every hit Regidrago takes, so attack before it is touched. Use it where the table says so.",
+  "Finish with priority: Sucker Punch, Aqua Jet and Shadow Sneak clean up what is weakened. Psychic Terrain (Indeedee) blocks all three on Pokémon that touch the ground, so knock out Indeedee or wait the terrain out."
  ],
  "opening": {
   "lead": [
-   "Regidrago",
-   "Staraptor"
+   "Kingambit",
+   "Ceruledge"
   ],
   "back": [
-   "Kingambit",
-   "Basculegion"
+   "Basculegion",
+   "Staraptor"
   ]
  },
- "openingNote": "That four has the best record of those our bot used often on the ladder: 13 wins and 4 losses. Kingambit + Regidrago is the other main lead, 60 wins and 33 losses. The table shows what our tests found best against each team.",
+ "openingNote": "We played the four best candidates against all 16 teams again, 256 fresh games each, weighted by how common each opponent is. This four won 79%, the best four with a Regidrago lead 68%, both ± 3. Its one bad matchup is rain, 5 wins in 16. On the ladder our bot mostly led Regidrago, with Kingambit (60–33) or Mega Staraptor (51–25), so Kingambit + Ceruledge is proven in our simulator only. Play a few practice games with both before the tournament.",
  "pokemon": {
   "Regidrago": {
-   "role": "The first strike",
-   "where": "Lead it in most games. In the back, bring it in after one of your own faints, so that it enters at full HP.",
+   "role": "The first strike of plan B",
+   "where": "Bring it where the table says so, above all against rain and Trick Room. Lead it, or bring it in after one of your own faints, so that it enters at full HP.",
    "tips": [
     "Full HP and two targets: Dragon Energy. One target you must remove: Draco Meteor, then switch out, because it lowers Special Attack two stages.",
     "Fairy types take nothing from its Dragon moves. If Mega Floette is on the field or likely to switch in, make sure Kingambit is ready for it.",
@@ -31,7 +32,7 @@
   },
   "Kingambit": {
    "role": "Fairy killer and closer",
-   "where": "Lead it when their leads can't threaten it, above all against Mega Floette teams. Otherwise keep it in the back as the last or second-last Pokémon.",
+   "where": "Lead it next to Ceruledge in most games.",
    "tips": [
     "Iron Head for Fairy types, Kowtow Cleave when they may Protect or switch, because it never misses and doesn't need them to attack.",
     "Sucker Punch works only if the target attacks this turn. In the last turns, mix in Kowtow Cleave so they can't simply use a status move.",
@@ -41,12 +42,12 @@
   },
   "Staraptor": {
    "role": "Mega, Tailwind and Intimidate",
-   "where": "Lead it next to Regidrago when their Attack-based Pokémon or their Speed are the problem.",
+   "where": "In the back in plan A: bring it in after a knockout, or for a slower partner that needs Tailwind. In plan B, lead it next to Regidrago.",
    "tips": [
-    "Mega Evolve on turn 1. Its Mega Ability, Contrary, turns Close Combat's defense drops into rises, so each one makes it harder to knock out.",
+    "Mega Evolve on the first turn it is on the field. Its Mega Ability, Contrary, turns Close Combat's defense drops into rises, so each one makes it harder to knock out.",
     "Intimidate works once as it enters, before it Mega Evolves. It gives an opposing Kingambit +2 Attack and Milotic +2 Special Attack, so enter while they are off the field, or be ready to knock out Kingambit with Close Combat.",
     "After Mega Evolving, an opponent's Intimidate raises its Attack.",
-    "Set Tailwind on turn 1 if Kingambit, Ceruledge or Basculegion comes next: they need it more than Regidrago does. Attack at once if a Brave Bird or Close Combat takes a knockout.",
+    "Set Tailwind if Kingambit, Ceruledge or Basculegion fights beside it: they need it more than Regidrago does. Attack at once if a Brave Bird or Close Combat takes a knockout.",
     "Brave Bird hurts it too. Use Close Combat when both would do."
    ]
   },
@@ -71,8 +72,8 @@
    ]
   },
   "Ceruledge": {
-   "role": "Anti-Fire and redirection by trick",
-   "where": "Bring it when they have Fire moves to absorb, usually in the back.",
+   "role": "Kingambit's bodyguard",
+   "where": "Lead it next to Kingambit in most games. Leave it home against rain.",
    "tips": [
     "Flash Fire makes it immune to Fire: switch it in on Heat Wave, Flare Blitz or Magma Storm, and its own Fire moves get stronger.",
     "Fighting moves don't touch it either: with Ally Switch, a Close Combat aimed at Kingambit lands on Ceruledge and does nothing. Fake Out still goes before Ally Switch.",
