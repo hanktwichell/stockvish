@@ -1,0 +1,123 @@
+|t:|1798342038
+|gametype|doubles
+|player|p1|Stockvishy|170|1960
+|player|p2|Opponent|2|2029
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798342046
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798342049
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p2b: Kingambit|Sucker Punch|p1b: Arcanine
+|-damage|p1b: Arcanine|106/202
+|move|p1a: Raichu|Zap Cannon|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p1b: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798342049
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798342051
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2b: Basculegion|Aqua Jet|p1a: Raichu
+|-damage|p1a: Raichu|51/137
+|move|p2a: Delphox|Psychic|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Arcanine|Head Smash|p2a: Delphox|[miss]
+|-miss|p1b: Arcanine|p2a: Delphox
+|
+|upkeep
+|
+|t:|1798342053
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798342055
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Delphox|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Kingambit|45/207
+|-damage|p1b: Rillaboom|88/204
+|move|p2b: Basculegion|Last Respects|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|-damage|p1a: Kingambit|25/207|[from] item: Life Orb
+|
+|-heal|p2b: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|37/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798342056
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|106/202
+|turn|4
+|
+|t:|1798342058
+|move|p2b: Basculegion|Aqua Jet|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Delphox|Heat Wave|p1a: Kingambit|[miss]
+|-miss|p2a: Delphox|p1a: Kingambit
+|
+|-heal|p2b: Basculegion|12/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|49/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798342060
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|7/207
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Delphox|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent

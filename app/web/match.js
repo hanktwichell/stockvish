@@ -46,11 +46,13 @@ const Match = (() => {
       <span><b>Best of ${m.of}</b> · ${esc(mine)} <b>${w}–${l}</b> ${esc(vs)}</span>
       <span class="match-games" role="group" aria-label="Games of this match">${m.games.map(tab).join('')}</span>
       ${games.length > 1 ? `<button id="match-note" class="small" title="The leads, what came and the score of each game, and what they give away about ${esc(vs)}’s stat points">Save all ${games.length} games to notes on ${esc(vs)}</button>` : ''}
+      ${games.length > 1 ? `<button id="match-guided" class="small" title="The turns that cost ${esc(mine)} the most, from all the games: play them again before seeing the answer">Guided review of all ${games.length} games</button>` : ''}
       <span id="match-logged" class="muted small"></span>
       ${m.missing.length ? `<span class="muted small match-missing">${missing()}</span>` : ''}
     </div>`;
     $$('[data-match-game]', el).forEach(b => b.addEventListener('click', () => open(m.games[b.dataset.matchGame])));
     $('#match-note')?.addEventListener('click', save);
+    $('#match-guided')?.addEventListener('click', e => guidedReview(playable().map(g => ({ replay: g, side: mySide(g), no: g.no })), e.currentTarget));
   }
   const missing = () => (m.trouble ? `Couldn’t look for ${list(m.missing)}: ${esc(m.trouble)}`
     : m.open ? `No public replay of game ${m.missing[0]}. If it was played, add its link under this one and load again.`

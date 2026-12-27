@@ -47,6 +47,7 @@ assert.match(factsFor(report, ['Sneasler: switch to Kingambit'], [])[0], /Kingam
 
 const theme = (text: string) => ({ kind: 'move' as const, text });
 assert.deepEqual(focusOf([{ turn: 2, cost: 10, themes: [theme('a')] }, { turn: 5, cost: 24, themes: [theme('b'), theme('a')] }, { turn: 7, cost: 5, themes: [theme('b')] }]), { text: 'a', turns: [2, 5] }, 'a turn with two kinds counts half for each');
+assert.deepEqual(focusOf([{ turn: 2, game: 3, cost: 9, themes: [theme('a')] }, { turn: 2, game: 1, cost: 4, themes: [theme('a')] }]), { text: 'a', turns: [2, 2], games: [3, 1] }, 'of a match, with the game of each');
 assert.equal(focusOf([]), null);
 // Your own team, when it's the one that was played.
 const replay = parseReplay(readFileSync(new URL('./fixtures/regmc-sample.log', import.meta.url), 'utf8')), last = replay.turns[replay.turns.length - 1].sides[0].mons;
@@ -84,6 +85,9 @@ assert.equal(withOwnTeam(closed, 0, mine.slice(1)), closed, 'nor part of a team'
   assert.ok(asked.find(m => m.op === 'best').ms >= 400 && asked.find(m => m.op === 'best').plays?.length, 'searched for longer, and asked about the play made');
   const fine = await look(0.79);
   assert.deepEqual([fine.stops.length, fine.checked, fine.dropped, fine.focus, fine.accuracy], [0, 1, 1, null, null], "one that doesn't hold up is dropped");
+  // Several games of a match: the costliest turn first, each with its game, and an accuracy for each.
+  const costs = [0.55, 0.4], two = await guidedWatch([{ turn: 9, game: 1, board, did }, { turn: 2, game: 2, board, did }], [{ grade: 'best', cost: 0, game: 1 }, { grade: 'blunder', cost: 30, game: 2 }], false, factory, { engine: { ask: m => { const e = engine(costs[0]); if (m.op === 'best') costs.shift(); return e.ask(m); } }, ms: 100 });
+  assert.deepEqual([two.stops.map(s => [s.game, s.turn, s.cost]), two.accuracies, two.accuracy], [[[2, 2, 40], [1, 9, 25]], { 1: 100, 2: 0 }, 50]);
   // The video doesn't show whom a move was aimed at.
   const part = did.map(({ target, ...d }) => d) as Did[];
   const same = await look(0.4, part);

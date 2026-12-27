@@ -94,7 +94,7 @@ Each result shows:
 
 One thing to do next, and one place to start:
 
-- **Review a game:** paste a replay, pick your side and choose **Guided review**. You play your costliest turns again before you see what was better. For a game on video, open it in **Watch** and choose **Guided review** there.
+- **Review a game:** paste a replay, pick your side and choose **Guided review**. You play your costliest turns again before you see what was better. For a game on video, open it in **Watch** and choose **Guided review** there. For a best-of-three, **Guided review of all 3 games** picks the turns that cost you the most in the whole match.
 - **Train:** your own puzzles from those reviews, the daily puzzle, or a turn from a top-rated game.
 - **Prepare:** **Make my opening book** finds your lead against eight teams, hardest first, with the lead of theirs to watch for. The teams are real ones that together look like what the next major should bring ([how](docs/META.md)); a regulation without a forecast has teams from its majors or recent top cuts. It takes about a minute.
 - **Your progress:** reviewed games, and habits once a slip has come up five times over three games. It stays in this browser.
@@ -209,7 +209,7 @@ Under the graph the page tells the story of the match, and adds to it turn by tu
 
 **Who won?** When the game is over, the page says who won, in which turn and with how many Pokémon left, and marks the last turn too. It goes by the faints it read. If the video doesn't tell, as with a forfeit or a cut at the end, it asks you. **Who won?** under the teams says so at any time, and **Not right?** changes it. Over several games it keeps the score.
 
-**Guided review.** Press it under the teams and say which side you were. The win chances and marks disappear, the video goes to your costliest turns one at a time, and you choose a play before seeing what was better. The turns come back later as puzzles in the Coach tab. A turn needs enough of your play on the video, and the review needs Stockvish Dragonite.
+**Guided review.** Press it under the teams and say which side you were. The win chances and marks disappear, the video goes to your costliest turns one at a time, and you choose a play before seeing what was better. The turns come back later as puzzles in the Coach tab. A turn needs enough of your play on the video, and the review needs Stockvish Dragonite. If you've watched several games of the match, it offers to go through all of them together, costliest turns first.
 
 **Something misread?** Press **Correct this turn** under the teams. You can put right who's out, HP, status, Mega Evolution, items, stat changes, weather and the like, and what each Pokémon did. Later turns are worked out again from there, and the marks with them. If the page counted a turn that wasn't one, press **This wasn't a new turn**. Where a play is missing from the table, **Fill in** opens the same form. Everything can be undone.
 

@@ -31,6 +31,8 @@ export interface StopOption {
 }
 export interface Stop {
   turn: number;
+  /** Which game of the match, in a review of several. */
+  game?: number;
   /** In alphabetical order, so the order gives nothing away. */
   options: StopOption[];
   best: string[];
@@ -53,16 +55,19 @@ export interface GuidedReview {
   checked: number;
   dropped: number;
   /** What to work on, from the stops' costs. Null without a stop. */
-  focus: { text: string; turns: number[] } | null;
+  focus: { text: string; turns: number[]; /** The game of each turn, in a review of several. */ games?: number[] } | null;
   /** 0-100, where the review isn't there to say it (a watched match). */
   accuracy?: number | null;
+  /** The same for each game of a watched match. */
+  accuracies?: Record<number, number | null>;
   /** The player's own sets weren't known, so a play may use a move they don't run. */
   guessed: boolean;
   engine: 'ts' | 'rust';
   ms: number;
 }
 
-const STOPS = 3, OPTIONS = 5, TOP = 40;
+/** How many turns are asked about: of one game, and of a match. */
+const STOPS = 3, MATCH_STOPS = 5, OPTIONS = 5, TOP = 40;
 /** The second look gets this many times the first one's search. */
 const LONGER = 4;
 const DEEPER: Record<string, Quality> = { fast: 'normal', normal: 'deep', deep: 'deep' };
@@ -120,15 +125,15 @@ export function factsFor(report: BoardReport, fix: string[], played: string[]): 
 }
 
 /** The kind of slip that cost the most over the stops. */
-export function focusOf(stops: Pick<Stop, 'turn' | 'cost' | 'themes'>[]): GuidedReview['focus'] {
-  const by = new Map<string, { cost: number; turns: number[] }>();
+export function focusOf(stops: Pick<Stop, 'turn' | 'game' | 'cost' | 'themes'>[]): GuidedReview['focus'] {
+  const by = new Map<string, { cost: number; turns: number[]; games: number[] }>();
   for (const s of stops) for (const t of s.themes) {
-    const e = by.get(t.text) || { cost: 0, turns: [] };
-    e.cost += s.cost / s.themes.length; e.turns.push(s.turn);
+    const e = by.get(t.text) || { cost: 0, turns: [], games: [] };
+    e.cost += s.cost / s.themes.length; e.turns.push(s.turn); if (s.game) e.games.push(s.game);
     by.set(t.text, e);
   }
   const top = [...by].sort((a, b) => b[1].cost - a[1].cost)[0];
-  return top ? { text: top[0], turns: top[1].turns } : null;
+  return top ? { text: top[0], turns: top[1].turns, ...(top[1].games.length ? { games: top[1].games } : {}) } : null;
 }
 
 /** What the other side was likeliest to do, by the engine's model of human play. Nothing where it can't say. */
@@ -152,16 +157,16 @@ export async function guidedReview(r: ReplayData, side: 0 | 1, factory: SetFacto
 }
 
 /** A turn whose play still gives up clear ground after the second look. */
-interface Slip { turn: number; plays: Play[]; played: string[]; best: string[]; cost: number; grade: Grade; board: () => Board; unsure?: boolean }
-/** The costliest of them as stops, in the order they were played. */
-async function stopsOf(clear: Slip[], limit: number, factory: SetFactory, rust?: RustReview): Promise<Stop[]> {
-  const held = [...clear].sort((a, b) => b.cost - a.cost).slice(0, STOPS).sort((a, b) => a.turn - b.turn), stops: Stop[] = [];
-  for (const { turn, plays, played, best, cost, grade, unsure, ...t } of held) {
+interface Slip { turn: number; game?: number; plays: Play[]; played: string[]; best: string[]; cost: number; grade: Grade; board: () => Board; unsure?: boolean }
+/** The costliest of them as stops, in the order they were played; of a match, the costliest first. */
+async function stopsOf(clear: Slip[], limit: number, factory: SetFactory, rust?: RustReview, match = false): Promise<Stop[]> {
+  const worst = [...clear].sort((a, b) => b.cost - a.cost), held = match ? worst.slice(0, MATCH_STOPS) : worst.slice(0, STOPS).sort((a, b) => a.turn - b.turn), stops: Stop[] = [];
+  for (const { turn, game, plays, played, best, cost, grade, unsure, ...t } of held) {
     const board = t.board(), fix = smallestFix(plays, played, limit);
     let facts: string[] = [];
     try { facts = factsFor(boardReport(board, factory), fix, played); } catch { /* the panel can't model this board: no facts */ }
     stops.push({
-      turn, options: stopOptions(plays, played, limit), best, played, fix, cost, grade,
+      turn, ...(game ? { game } : {}), options: stopOptions(plays, played, limit), best, played, fix, cost, grade,
       themes: classifyMistake(played, fix).map(kind => ({ kind, text: MISTAKE_TEXT[kind] })), facts,
       likely: rust ? await likelyPlays(rust.engine, board, factory) : [], ...(unsure ? { unsure } : {}),
     });
@@ -170,27 +175,28 @@ async function stopsOf(clear: Slip[], limit: number, factory: SetFactory, rust?:
 }
 
 /** A turn of a watched match (watch.ts): the board as the player saw it, and what the video shows of their play. */
-export interface WatchedTurn { turn: number; board: Board; did: Did[]; opening?: boolean }
+export interface WatchedTurn { turn: number; /** Which game of the match, when it's about several. */ game?: number; board: Board; did: Did[]; opening?: boolean }
 
 /**
  * The same for a match on video. `turns` are the ones whose marks say they gave up the most, `marks` those of every
  * turn, for the accuracy. A play the video only shows part of counts if all it can have been comes to one verdict.
  */
-export async function guidedWatch(turns: WatchedTurn[], marks: { grade: Grade; cost: number }[], guessed: boolean, factory: SetFactory, rust: RustReview,
+export async function guidedWatch(turns: WatchedTurn[], marks: { grade: Grade; cost: number; game?: number }[], guessed: boolean, factory: SetFactory, rust: RustReview,
   onProgress?: (msg: string, frac: number) => void): Promise<GuidedReview> {
   const t0 = Date.now(), limits = RUST_LIMITS, clear: Slip[] = [];
   for (const [i, t] of turns.entries()) {
-    onProgress?.(`Looking longer at turn ${t.turn}`, i / turns.length);
+    onProgress?.(`Looking longer at ${t.game ? `game ${t.game}, ` : ''}turn ${t.turn}`, i / turns.length);
     const fits = (labels: string[]) => couldBe([{ labels, score: 0 }], t.did).length > 0;
     const { best: ranked } = await rustBoardRanking(rust.engine, t.board, factory, rust.ms * LONGER, 300, fits, true), human = await humanPlays(rust.engine, t.board, factory);
     const plays = ranked.map(x => ({ ...x, human: 100 * (human[x.labels.join(' / ')] || 0) })), mark = markPlay(plays, t.did, limits, !!t.opening);
     if (!mark || mark.grade === 'good' || mark.cost <= limits.good) continue;
     const mine = likeliestPlay(plays, t.did, limits, mark.grade, !!t.opening)!;
-    clear.push({ turn: t.turn, plays, played: mine.labels, best: mark.best, cost: mark.cost, grade: mark.grade, board: () => t.board, unsure: new Set(couldBe(plays, t.did).map(p => p.labels.join())).size > 1 });
+    clear.push({ turn: t.turn, game: t.game, plays, played: mine.labels, best: mark.best, cost: mark.cost, grade: mark.grade, board: () => t.board, unsure: new Set(couldBe(plays, t.did).map(p => p.labels.join())).size > 1 });
   }
-  const stops = await stopsOf(clear, limits.good, factory, rust), graded = marks.filter(m => GRADES.includes(m.grade));
+  const games = [...new Set(marks.flatMap(m => m.game || []))], stops = await stopsOf(clear, limits.good, factory, rust, games.length > 1);
+  const accuracy = (list: typeof marks) => { const graded = list.filter(m => GRADES.includes(m.grade)); return graded.length ? Math.round(graded.reduce((a, m) => a + creditOf(m.grade, m.cost, limits), 0) / graded.length * 100) : null; };
   return {
     stops, checked: turns.length, dropped: turns.length - clear.length, focus: focusOf(stops), guessed, engine: 'rust', ms: Date.now() - t0,
-    accuracy: graded.length ? Math.round(graded.reduce((a, m) => a + creditOf(m.grade, m.cost, limits), 0) / graded.length * 100) : null,
+    accuracy: accuracy(marks), ...(games.length ? { accuracies: Object.fromEntries(games.map(g => [g, accuracy(marks.filter(m => m.game === g))])) } : {}),
   };
 }

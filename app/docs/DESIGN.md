@@ -215,6 +215,12 @@ On 15 of the ladder's Reg M-D games, 15 of 15 turns held up in the second look. 
 - **Learned stat points** go into the second look, as they do into the bar.
 - **Puzzles** keep the position, as there is no replay to load. The key of a game is its teams, leads, length and winner: the same video doesn't count twice, and the games of a match count apart.
 
+**Of a whole match.** From a Showdown set (`guidedReview(games)`, the button by the games) or a watched one (the choice when the review opens).
+
+- **The costliest turns of the match**, not of each game: up to eight are searched again and up to five asked about, the costliest first, so stopping early loses least. From a Showdown set no game gives more than three.
+- **Each game counts by itself** toward habits and accuracy, and its turns are the same puzzles as from a review of that game alone.
+- **Who is who.** Showdown's games go by the player's name. In a video, the games next to the one shown belong to the match while both teams still fit: six Pokémon a side at most, two or more seen in both games. If the teams fit better crossed, the players have changed places, and the side you chose follows them.
+
 ## The Coach tab
 
 `web/coach.js`: one thing to do next, and one place to start reviewing, training and preparing.
