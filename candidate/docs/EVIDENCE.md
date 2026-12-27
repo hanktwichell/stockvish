@@ -99,7 +99,7 @@ The judge is the network that says who is winning.
 - **Noticing it** (lab, 120 games of being read): a player sees almost the same as in an ordinary match (-0.0226 against -0.0264 a turn, spread 0.10). With 1 false alarm in 100 it takes more than 200 games. Dropped by its rule.
 
 ## 9. Memory
-- Every shown gain is over **the same engine without memory**: Metagross +7.7 [+2.7, +12.6] and +10.2 [+5.5, +14.9], Salamence v1.2 in its matches. No further memory feature has shown a gain in games on top of an engine's existing memory.
+- Every shown gain is over **the same engine without memory**: Metagross +7.7 [+2.7, +12.6] and +10.2 [+5.5, +14.9] in fast games (half a second a move), Salamence v1.2 in its matches. **At full time Metagross's gain isn't shown**: against Dragonite v1.8, 2 s a move, +1.1 [-4.4, +6.7] over 263 shared pairs (branch nice-allen-92zq92, commit ecbd267bf). I had left that out until Dec 27. No further memory feature has shown a gain in games on top of an engine's existing memory.
 - What v1.4 added: memory shared by all our bots, +0.7 ± 0.5 points a preview on ladder replays, or +1.4 ± 0.6 together with a model of ladder players' picks. Both are our own network's estimate, not games. Dragonite v1.9 has the shared memory too (+1.0 [+0.3, +1.6] by the same kind of estimate). In the final test memories start empty, so sharing can't move bars 1 to 4.
 - What it learned from its own first turns: in Dragonite since v1.6 and Tyranitar since v1.5 (+1.0 [+0.3, +1.7] a game on replays), not in Salamence, where it is untested.
 - In the final test a 50-pair memory meets an earlier opponent team in 31 to 36% of games.

@@ -46,7 +46,7 @@ Simulator tests on Metagross's engine, **not yet on Salamence**, with little thi
 2. **Within a day (16 hours):** I build it into the base as one switch. On against off, both with v1.3's settings so that no final opponent is used, real Showdown, 2 s a move, closed sheets, 4,000 games, one look. **Kept if the lower end is above 50% (about 51.5%), otherwise dropped.** A true 3 points passes nearly always, a true 1.5 half the time, a useless lever 1 time in 40.
 3. It is also dropped if an exploiter with an exact copy that knows our sets gains 3 points or more from it (closed sheets, 2,000 simulator games with and without). Then a check that it breaks nothing with v1.4's settings.
 
-**If Metagross becomes the base,** it already has lever 1. The first lever is then its own memory of opponents, finished but unreleased (+7.7 ± 5.0 and +10.2 ± 4.7 over itself without it, in fast games).
+**If Metagross becomes the base,** it already has lever 1. The first lever is then its own memory of opponents, finished but unreleased (+7.7 ± 5.0 and +10.2 ± 4.7 over itself without it, in fast games). (Added Dec 27: at full time it isn't shown, +1.1 [-4.4, +6.7] against Dragonite v1.8.)
 **Lever 2 gets a kill test too,** half a day: teach the network from 600,000 quick games, then play it against the present one inside the full search, 1,200 simulator games. It goes on only if the lower end is above 50%. I can't show that it would do better than Tyranitar's, hence 15%.
 **Likeliest way all this fails:** three earlier levers like lever 1 looked better in the simulator and none was shown at full time. Step 1 is the cheapest check. A lever dropped at its first cheap test counts as failed. After two failures in a row I stop and tell you the ceiling.
 
