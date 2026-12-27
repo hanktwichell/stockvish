@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-27 20:55 UTC
+Updated: 2026-12-27 21:27 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -11,7 +11,7 @@ team preview. The owner's standing request (Dec 27): keep developing to v1.15, o
 | Version | State | Commit | Settings | Evidence |
 |---|---|---|---|---|
 | 1.8 | frozen, played | 47d7aeb9d | [STATUS.md](STATUS.md) | 165-86 with Team S and Dragonite spreads |
-| 1.9 | **frozen, on the ladder** (normal and best of three) | 1d1c9eba4 | spec below; best of three as v1.8's with v1.9's paths, `mw=0.9/4/0.35`, its own memory, no `by=`, Team A greedy | 159-91 with the new Team S; [STATUS.md](STATUS.md) |
+| 1.9 | **frozen, on the ladder** (normal and best of three) | 1d1c9eba4 | spec below; best of three as v1.8's with v1.9's paths, `mw=0.9/4/0.35`, its own memory, no `by=`, greedy; the new Team S replaces Team A (approved Dec 27) | 159-91 with the new Team S; [STATUS.md](STATUS.md) |
 | 1.10 | not played by itself, part of 1.12 | - | v1.9's + `lk=0.45/data/candidates/salamence_net.bin:um:book=data/candidates/book_martyrs.jsonl`; the Commander fix is always on | the look about +1.0 ±0.6 as met (simulated), the book +3.4 ±1.6 for The Martyrs, +4.9 ±2.1 for the new Team S on new dice; six games on real Showdown without a fault |
 | 1.11 | not played by itself, part of 1.12 | - | `lk=0.55/data/candidates/look_v111.bin` instead of Salamence's net | ladder games it hadn't seen: 1.70% of who won explained against 1.19%; simulated -0.0 ±1.8 as met: no clear harm |
 | 1.12 | **frozen Dec 27**, plays 250 games after The Martyrs' round (owner's yes) | the commit titled "Dragonite v1.12" | `rc=3:pm=0,0,1@data/candidates/salamence_net.bin` instead of `rc=6:rh=...`; `lk=` share 0.3 of look_v111 | ladder games: 1.97% against 1.05%; simulated +2.0 ±1.7 as met; 12 games on real Showdown without a fault |
@@ -26,8 +26,8 @@ Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16
 
 ## Running now
 1. v1.13 against v1.9 in best-of-three sets with the memory on (v1.14's groundwork, this machine).
-   Finished: which team for best of three. Against the 38 sixes our bots met there, 800 games a team, open sheets: The Martyrs + Staraptor + Regidrago +6.5 ±4.3, Team A Fake Out +5.9 ±4.2 and the new Team S +5.2 ±4.2 over Team A. Proposed to the owner: the new Team S, as it alone also proved itself on the normal ladder.
-2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.12 with the new Team S, 250 games, started Dec 27 about 18:45 UTC, to compare with v1.9's 159-91 with the same team. The Martyrs + Staraptor + Regidrago finished with v1.9 at 130-120 (52%). v1.9 on best of three with Team A goes on.
+   Finished: which team for best of three. Against the 38 sixes our bots met there, 800 games a team, open sheets: The Martyrs + Staraptor + Regidrago +6.5 ±4.3, Team A Fake Out +5.9 ±4.2 and the new Team S +5.2 ±4.2 over Team A. The owner chose the new Team S (Dec 27).
+2. **The ladder** (the integrator runs the bots; results in main's `ladder/games.json`): v1.12 with the new Team S, 250 games, started Dec 27 about 18:45 UTC, to compare with v1.9's 159-91 with the same team. The Martyrs + Staraptor + Regidrago finished with v1.9 at 130-120 (52%). Best of three: the owner approved the new Team S in Team A's place (Dec 27); v1.9 and every setting stay, the integrator makes the switch. Compare with Team A's record there.
    Queued: v1.13 with the new Team S, 250 games (owner's yes, Dec 27), then v1.9 with Team S and Dragonite spreads, cautious (`d-00`), against v1.8's 165-86.
 3. **The Teams session** searches changes to The Martyrs + Staraptor + Regidrago (agreed Dec 27); the new Team S is this session's.
 
