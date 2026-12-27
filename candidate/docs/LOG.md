@@ -1099,3 +1099,29 @@ Twin O, taught by 480,000 games of results, taken apart. Inside the search at 10
 **A by-product that matters more: what better judging is worth.** 23% more squared error cost 0.5 ± 1.8 points at 100 steps, so 0.02 ± 0.08 points for each percent. The three older tests gave 0.076 ± 0.078. Together 0.05 ± 0.055: a judge 20% better would bring about 1 point, 0 to 2. So `a128`'s lead is worth less than its percentages suggest, unless its moves are better too. (Different searches and scales thrown together: a rough guide.)
 
 Raw: `results/phase1/gate/`.
+
+### Half page for the owner: which road next (Dec 27, 04:55 UTC). Nothing here has been started
+
+**Bad news first.** I found nothing this machine does better alone than on Salamence's road, and there it adds about a third of a point (0 to 1.5), too little for a match to show.
+
+**New tonight:** Salamence's new networks still judge better after a full second of thinking (16% less squared error [9, 23]). In games that may be worth 1 to 2 points at full time, anywhere from 0 to 3.5. I lean low: a judge 23% *worse* lost only 0.5 ± 1.8 points tonight.
+
+**The first choice is the opponent, not the machine.** Is the Salamence to beat v1.4, frozen on the day you accept the final test, or the newest one at the end?
+- **v1.4 frozen:** a later Salamence could pass bar 1. That shows that Salamence improved; it is not a Garchomp result.
+- **The newest:** Salamence takes over every gain we share, so the bar moves up with us. Under 1 in 100 on a shared road.
+
+| Road | Cost | Gain over v1.4 at 2 s, and its source | Bar 1, all eight matches, v1.4 frozen |
+|---|---|---|---|
+| **1. This machine tests for Salamence**, first `c128` against `c64` at 2 s | no money; 13 hours for that match | about +2 (0 to +4.5), nearly all Salamence's own: three new networks, +2.4, +1.4 and +1.8 (± 1.2 to 1.3 each) with *quick* thinking; I assume a third survives | about 1 in 5 |
+| **2. It also makes games and trains a wide network** | no money; the whole machine for days | +0.3 more (0 to +1.5): a doubling of games gave +1.4 ± 1.3 with quick thinking | hardly more |
+| **3. Salamence's road on rented machines**, 6 million games, then 60 million only if they pay | $20 to $35, then $130 to $300 | about +3 (0 to +6): 4% less error [2, 7] a doubling, drawn on as a straight line | about 1 in 3 |
+| **4. A large network taught by results alone**, on a rented graphics card; the only road that isn't Salamence's | $70 to $200 if it works the first time, likelier two to three times that, plus the building | -8 to +6: a guess | about 1 in 12 for 4 points |
+
+The odds are my judgement. The ceiling report's "far below 1 in 1,000" was for a Garchomp of its own; that hasn't changed.
+
+- **Games a day:** Salamence makes about 1.8 million. This machine could add 3.3 to 3.9 million with the narrow network, 2 to 3 million with the wide one.
+- **Needed from Salamence:** its newest networks, its 9,552 teams, three more files, two command lines, seeds of our own.
+- **Stays Garchomp's own:** the measuring tools, the final test, and a rule for sets of three that promises about 1 point a game (a lead since tonight).
+- **If neither the kind of engine nor the one machine were fixed:** road 4. With a small network it costs only this machine's time, 4 days or more for 330 million games. Tonight's free check speaks against it: half a million such games made a network play worse than its parent. For it speaks one person's bot of this kind: first place on this game's ladder in October by their own account, about $67 of computer time at today's price. It never met ours.
+
+**I'd take road 1**, and with money only the first step of road 3. Road 4 only if the newest Salamence has to be the opponent, and then knowing that it will most likely fail.
