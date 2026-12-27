@@ -701,3 +701,25 @@ B asked only what perfect knowledge would be worth. Now it first asks about some
 - **I expect** way 1 to gain 0.5 to 1 point and most likely end as "not shown"; one in four to pass. Way 2: +1. Perfect knowledge: 5 to 7.
 
 **Order after the one-second check:** A with the new networks (25 minutes), the 900 positions at 400 steps (50), this check (about 3½ hours) once the manager has the rule, then C.
+
+### Additions to the rules, before any of these tests has started (written 00:06 UTC)
+The manager agreed to the preview check with three additions and corrected the rule of C. Order now: one-second check, new networks and searches, the 900 positions at 400 steps, **C, then the preview check**.
+
+**Stop first.** If the 400-step games confirm under 60% of r8's squared error, neither C nor the preview check starts, because both lean on the 100-step truth, and I write to the manager.
+
+**C (drawn moves): its rule had a hole.** When both sides draw their moves, play is looser and results lie nearer to even, so r8's error in points can fall just because there is less to get wrong. So `lab/drawn.py` also gives the share of the truth's variance that r8 leaves unexplained, dice taken out, on the same 1,500 positions. **"The wrong kind of games" holds only if the squared error and that share both fall by a third or more, each with the interval of the difference clear of zero.** Error down but share not: the cause is elsewhere. (In the likeliest-move games the share is 17.6% over all positions and 38% on turn 1.)
+
+**Preview check.**
+1. *Interval.* 400 pairings of 100 sixes bring each six back about eight times. `lab/leads.py` now also gives the interval when our teams are redrawn, when theirs are, and with both; the widest decides.
+2. *What a pass means.* No match in Showdown can see one point (about 17,000 games). So a pass of way 1 **is not a candidate for a match**. It earns one repeat on new pairings, with stronger play in the games if it can be afforded and at least part of it with closed sheets. If that holds too, way 1 is put aside as a confirmed small gain, to be bundled with others, and a match's rule is then for the bundle. Bar 1 needs about 4 points, so this is a quarter of it at most.
+3. *v1.4's settings.* "Salamence v1.4's settings" was wrong: in play v1.4 leans at preview by half on its model of what ladder opponents pick (`habit=ladder:wont=0.5`), from the first game on, and my program didn't. It does now, on both sides and in ways 0 to 3 (`habit.rs` and its data copied from v1.4). What is still not as in play: no memory of earlier games (there are none here), and no hidden sets.
+
+**One way more, my own addition: way 4, today's preview without the ladder model.** v1.4 expects ladder habits from engines too, and its own project reckoned that a perfect answer to that costs 5.6 to 8.0 points. Whether it costs anything against engines was never measured. Way 4 is way 0 with the lean at zero and costs one more preview and few games.
+- Its rule stands by itself, the same as for way 1: 1.0 point or more over way 0, widest interval clear of zero, above nothing in both engines' games: one repeat. Upper end under 1.0: dropped as a gain. If way 0 is *better* by that much, the model helps even against an engine and the question is closed.
+- A pass would mean "less lean against opponents who play like engines", which needs a way to tell them apart, not a change for everybody: against ladder players the model was worth +1.4 to +2.5 points by Salamence's own estimate.
+- The other side here is v1.4 itself, which leans on the same model. It says nothing about Metagross's or Dragonite's previews.
+- I expect +0.5, one in five to pass.
+
+With two rules that can pass, one of them passing by luck alone has a chance of about 1 in 20, since each also needs a full point.
+
+**Teams, answered by Salamence's session:** none of the 100 development sixes is in the pool of r1 to r9 and c128 (9,552 teams), in the 1,621 ladder teams or in our own 22. But 59 of the 100 share five or more species with some six of the big pool. It will tell me the 41 others, and r8 against `b64` gets a separate line on those.

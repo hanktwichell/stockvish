@@ -1,12 +1,12 @@
 //! `leads WAYS SPEC1,SPEC2 TEAMS OUT PAIRINGS THREADS SEED GAMES FULL PLANS JUDGE,...`: which way of choosing the team at preview wins the most games, and how much is there to win?
 //! A pairing: two random teams. Side 1 prepares as the first of the WAYS does. Side 0 prepares in each WAY apart: `sal:NET:pv=6800:learn=1` as Salamence does, or `SPEC@JUDGE+JUDGE` with the mean (log odds) of the
-//! judges' looks at every start in place of NET's, to which the searches' corrections are added; in the same time all told. Every plan a way likes best is played GAMES times to the end by each SPEC on both
+//! judges' looks at every start in place of NET's, to which the searches' corrections are added; in the same time all told. `SPEC~W`: leaning by W on v1.4's model of what ladder opponents pick. Every plan a way likes best is played GAMES times to the end by each SPEC on both
 //! sides, both seeing everything, against the same plans drawn from side 1's mix. In every FULLth pairing (0: in none) PLANS plans are played: the ways' own, then by turns what each JUDGE set likes best against
 //! that mix. JUDGE: a Salamence network, `mg=NET` one of Metagross's, or a mean `A+B`.
-//! A line: pairing, plan's place, which ways chose it (bits), what each JUDGE set says of it, then for each SPEC its wins. Resumable by pairing.
+//! A line: pairing, plan's place, our team, their team, which ways chose it (bits), what each JUDGE set says of it, then for each SPEC its wins. Resumable by pairing.
 use lab::*;
 use salamence::net::Store;
-use salamence::preview::{options, preview, start, BOARD};
+use salamence::preview::{options, preview, start, BOARD, HABIT};
 use std::io::Write;
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -36,6 +36,7 @@ fn main() {
     let ways: Vec<&str> = a[1].split(',').collect(); let specs: Vec<&str> = a[2].split(',').collect(); let teams = read_teams(&a[3]);
     let u = |i: usize| a[i].parse::<usize>().unwrap(); let (n, threads, seed, games, full, plans) = (u(5), u(6), u(7) as u64, u(8), u(9), u(10)); let looks: Vec<&str> = a[11].split(',').collect();
     let old = std::fs::read_to_string(&a[4]).unwrap_or_default(); let done: std::collections::HashSet<usize> = old.lines().filter_map(|l| l.split(' ').next()?.parse().ok()).collect();
+    let habit: &'static salamence::habit::Habit = Box::leak(Box::new(salamence::habit::Habit::load(concat!(env!("CARGO_MANIFEST_DIR"), "/w/mg/salamence/nets/habit.json")).unwrap()));
     let out = Mutex::new(std::fs::OpenOptions::new().create(true).append(true).open(&a[4]).unwrap()); let next = AtomicUsize::new(0); let spent = Mutex::new((0f64, 0f64));
     std::thread::scope(|sc| for _ in 0..threads { let (ways, specs, looks, teams, out, next, done, spent) = (&ways, &specs, &looks, &teams, &out, &next, &done, &spent); sc.spawn(move || {
       let mut eyes: Vec<Vec<Eye>> = looks.iter().map(|x| x.split('+').map(Eye::new).collect()).collect();
@@ -46,7 +47,7 @@ fn main() {
         let (x, y) = loop { let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize); if x != y { break (x, y) } };
         let b = Battle::new([&teams[x].1, &teams[y].1]); let o = options(6);
         let mut ready = |w: usize, s: usize, r: &mut Xoshiro| {
-            let q = salamence::player::Sal::new(ways[w].split('@').next().unwrap(), 0); let mut p = q.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = Duration::from_millis(200);      // as `Sal::team_preview`
+            let (q, lean) = ways[w].split('@').next().unwrap().split_once('~').unwrap_or((ways[w].split('@').next().unwrap(), "0")); let q = salamence::player::Sal::new(q, 0); let lean: f32 = lean.parse().unwrap(); HABIT.set((lean > 0.0).then_some((habit, lean))); let mut p = q.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = Duration::from_millis(200);      // as `Sal::team_preview`
             let t0 = Instant::now();
             if !boards[w].is_empty() { let s0 = r.next_u64(); let mut m = vec![]; for i in &o { m.extend(mean(&mut boards[w], &o.iter().map(|j| start(&b, [*i, *j], s0)).collect::<Vec<_>>())) } BOARD.set(Some(m)); let mut z = spent.lock().unwrap(); z.0 += t0.elapsed().as_secs_f64(); z.1 += 1.0 }
             preview(q.net, &mut Store::new(), &[(1.0, b)], s, Duration::from_millis(q.pv).saturating_sub(t0.elapsed()), &p, 0, r.next_u64(), None).mix
@@ -65,7 +66,7 @@ fn main() {
         for (q, (v, c)) in set.iter().enumerate() {
             let by: usize = picks.iter().enumerate().map(|(w, p)| ((p == c) as usize) << w).sum();
             let w: Vec<String> = specs.iter().map(|spec| if play_on { format!("{:.1}", draws.iter().map(|t| { let e = r.next_u64(); play(spec, start(&b, [*c, *t], e), &mut r) }).sum::<f32>()) } else { "-1".into() }).collect();
-            s.push_str(&format!("{g} {q} {by} {} {}\n", v.iter().map(|x| format!("{x:.5}")).collect::<Vec<_>>().join(" "), w.join(" ")));
+            s.push_str(&format!("{g} {q} {x} {y} {by} {} {}\n", v.iter().map(|x| format!("{x:.5}")).collect::<Vec<_>>().join(" "), w.join(" ")));
         }
         out.lock().unwrap().write_all(s.as_bytes()).unwrap();
     } }); });
