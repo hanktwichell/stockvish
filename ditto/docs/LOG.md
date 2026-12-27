@@ -137,3 +137,5 @@ All arena scores: 32 search steps a turn unless said, sets open, against `hum`, 
   The better damage estimates are in aea586db0 and come back only together with a network trained on them.
 - **To be read with care because of this**: every match of Dec 25 and 26 between "today's Ditto" and v1.1 had the new estimates on one side only: habits and 1.2's first form (83-117; +0.83 ±1.47 against the human-like player), twice the thinking (53.2%), two cores (49.8%). If the estimates cost something, all of these were judged too low. The matches of today's Ditto
   against itself (4 and 16 guesses) are not touched.
+- **Dec 27: 1.2 has passed.** 1c38369dd against v1.1, for faults only (1 s a move, sets hidden, 200 games, seed 7702): 3,350 decisions, no fallback, refused or corrected choice, error or crash, slowest move 1,014 ms; the 39 staged positions 39 of 39 legal. Score 103-97, 51.5% [44.6, 58.3], which decided nothing. Struggle came up twice and Last
+  Resort three times on its side, without a fault. It is the version in play from here; a repair, no stronger than v1.1 otherwise.
