@@ -1,5 +1,5 @@
 {
- "updated": 1798334028,
+ "updated": 1798335353,
  "ref": "d15",
  "engines": [
   {
@@ -7,17 +7,27 @@
    "name": "Salamence v1.4",
    "elo": 1963,
    "pm": 25,
-   "ladder": 33,
+   "ladder": 35,
    "matches": 4500
+  },
+  {
+   "key": "s13",
+   "name": "Salamence v1.3",
+   "elo": 1949,
+   "pm": 80,
+   "ladder": 100,
+   "matches": 0,
+   "only": 2122,
+   "onlypm": 76
   },
   {
    "key": "s12",
    "name": "Salamence v1.2",
    "elo": 1923,
    "pm": 21,
-   "ladder": 226,
+   "ladder": 229,
    "matches": 9000,
-   "only": 2057,
+   "only": 2062,
    "onlypm": 50
   },
   {
@@ -25,9 +35,9 @@
    "name": "Tyranitar v1.10",
    "elo": 1889,
    "pm": 23,
-   "ladder": 361,
+   "ladder": 368,
    "matches": 6750,
-   "only": 1977,
+   "only": 1971,
    "onlypm": 39
   },
   {
@@ -35,9 +45,9 @@
    "name": "Dragonite v1.9",
    "elo": 1877,
    "pm": 23,
-   "ladder": 201,
+   "ladder": 207,
    "matches": 6750,
-   "only": 2191,
+   "only": 2189,
    "onlypm": 53
   },
   {
@@ -93,11 +103,11 @@
   {
    "key": "m02",
    "name": "Metagross v0.2",
-   "elo": 1838,
+   "elo": 1835,
    "pm": 42,
-   "ladder": 397,
+   "ladder": 400,
    "matches": 0,
-   "only": 1928,
+   "only": 1925,
    "onlypm": 37
   },
   {
@@ -121,7 +131,7 @@
   {
    "key": "m01",
    "name": "Metagross v0.1",
-   "elo": 1822,
+   "elo": 1823,
    "pm": 28,
    "ladder": 751,
    "matches": 400,
@@ -131,7 +141,7 @@
   {
    "key": "t14",
    "name": "Tyranitar v1.4",
-   "elo": 1820,
+   "elo": 1821,
    "pm": 18,
    "ladder": 91,
    "matches": 4900
@@ -147,7 +157,7 @@
   {
    "key": "t17",
    "name": "Tyranitar v1.7",
-   "elo": 1812,
+   "elo": 1813,
    "pm": 21,
    "ladder": 14,
    "matches": 2250
@@ -185,7 +195,7 @@
   {
    "key": "d11",
    "name": "Dragonite v1.1",
-   "elo": 1752,
+   "elo": 1751,
    "pm": 49,
    "ladder": 175,
    "matches": 140,
@@ -197,7 +207,7 @@
    "name": "Dragonite v1.5",
    "elo": 1746,
    "pm": 9,
-   "ladder": 7246,
+   "ladder": 7248,
    "matches": 6700,
    "only": 1746,
    "onlypm": 9
@@ -249,13 +259,6 @@
    "pm": 19,
    "ladder": 0,
    "matches": 2250
-  },
-  {
-   "key": "s13",
-   "name": "Salamence v1.3",
-   "elo": null,
-   "ladder": 98,
-   "matches": 0
   },
   {
    "key": "t16",
