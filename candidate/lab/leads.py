@@ -1,7 +1,7 @@
 """leads.py FILE GAMES JUDGES A-B,A-B,...: `bin/leads.rs` with two players, GAMES each, and JUDGES looks a plan. First the ways of choosing at preview against each other (0, 1, ... as in WAYS), in points a
 game over all pairings; a pairing where both choose the same plan counts as 0. The teams come back in several pairings, so beside the interval from single pairings stand those from redrawing our teams,
 redrawing theirs, and both at once (the variances added, the pairings' own taken off); the widest decides.
-Below it, free of dice, what each judge says more than the first does for way A's plans than for way B's: near zero for a judge that a way listens to means that the way's hook is dead. Then, from the pairings with 12 plans: how far the plans' true worth differs inside a pairing, by what the two players' games
+Below it, free of dice, what each judge says more than the first does (and the fourth more than the third) for way A's plans than for way B's: near zero for a judge that a way listens to means that the way's hook is dead. Then, from the pairings with 12 plans: how far the plans' true worth differs inside a pairing, by what the two players' games
 have in common (their dice are apart); what knowing it would gain; and what picking by one player's games gains in the other's. 95% intervals, the second part's from redrawn pairings."""
 import sys, math, random
 f, G, J = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); pairs = [tuple(map(int, x.split('-'))) for x in sys.argv[4].split(',')]; d = {}; T = {}
@@ -20,7 +20,7 @@ for a, b in pairs:
         p, q = [next(y for y in x if y[0] >> w & 1) for w in (a, b)]; other += p is not q
         for i, v in enumerate(((p[2] + p[3] - q[2] - q[3]) / 2, p[2] - q[2], p[3] - q[3])): z[i].append(100 * v if p is not q else 0.0)
     s = [ci(v) for v in z]; e = [s[0][1], teams(z[0], 0), teams(z[0], 1)]; e.append(math.sqrt(max(0, e[1] ** 2 + e[2] ** 2 - e[0] ** 2))); print(f"  way {a} against way {b}: other plan in {100 * other / len(d):.0f}% of pairings; {s[0][0]:+.2f} ± {max(e):.2f} points a game (± {s[0][1]:.2f} by pairings, {e[1]:.2f} by our teams, {e[2]:.2f} by theirs, {e[3]:.2f} by both; in the first player's games {s[1][0]:+.2f} ± {s[1][1]:.2f}, the second's {s[2][0]:+.2f} ± {s[2][1]:.2f})")
-    for j in range(1, J): h = ci([100 * (p[1][j] - p[1][0] - q[1][j] + q[1][0]) for x in d.values() for p, q in [[next(y for y in x if y[0] >> w & 1) for w in (a, b)]]]); print(f'      judge {j} against judge 0 on their plans: {h[0]:+.2f} ± {h[1]:.2f}')
+    for j, i in [(j, 0) for j in range(1, J)] + [(3, 2)] * (J > 3): h = ci([100 * (p[1][j] - p[1][i] - q[1][j] + q[1][i]) for x in d.values() for p, q in [[next(y for y in x if y[0] >> w & 1) for w in (a, b)]]]); print(f'      judge {j} against judge {i} on their plans: {h[0]:+.2f} ± {h[1]:.2f}')
 P = 12; F = [x for x in d.values() if len(x) == P]
 if len(F) < 2: sys.exit()
 rnd = random.Random(1); z = [rnd.gauss(0, 1) for _ in range(20000 * P)]; top = sum(max(z[i * P:i * P + P]) for i in range(20000)) / 20000      # the best of P draws, in spreads

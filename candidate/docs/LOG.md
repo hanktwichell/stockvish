@@ -755,3 +755,22 @@ Three agents looked for faults (program, arithmetic, design), three others tried
 - Time: nearer 6 hours than 3½. It resumes by pairing and is read only when all 600 are done.
 
 **The manager agreed (00:29 UTC) with two conditions, both in the queue now.** (1) If either column of C passes, the preview check doesn't start and I write first: a pass there points at the whole judging error. If neither passes, it starts by itself. (2) C's games have their own dice, not those of the finished check, and every redraw of a position takes its likeliest-move games along. Also agreed beforehand: if the preview check ends as "not shown", the idea goes to the back of the queue, and there is no second long run unless v1.5's own preview network gives a new reason.
+
+### What one second of thinking gives away: CLOSED (finished 01:11 UTC, written 01:14 UTC)
+527 positions as Salamence v1.4's player saw them in play (320 open sheets, 207 closed), each searched eight times, the machine to itself apart from the four minutes logged above. Nothing unfinished. `python3 lab/gap.py --ref 3 1s,4s,0.25s,cheap8,base4cheap8 results/phase1/gap/open.txt results/phase1/gap/open2.txt`, and the same with `closed.txt`; output in `gap/result.txt`.
+
+| Win chance given away a turn, in points, against 10-second searches | Open sheets | Closed sheets |
+|---|---|---|
+| 1 second (today) | 0.08 ± 0.08 | 0.03 ± 0.07 |
+| 4 seconds | 0.00 ± 0.07 | 0.01 ± 0.06 |
+| **1 s more than 4 s** (this decides) | **0.09 ± 0.08** | **0.02 ± 0.07** |
+| 0.25 s more than 1 s | 0.33 ± 0.16 | 0.33 ± 0.19 |
+| 1 s with cheap throws of the dice, more than 1 s | -0.04 ± 0.08 | -0.01 ± 0.05 |
+| 1 s with four shared throws and cheap ones, more than 1 s | -0.01 ± 0.09 | +0.06 ± 0.08 |
+
+- **By the rule: closed.** The upper ends are 0.17 and 0.09, both under 0.25. Four times the thinking time would be worth about 0.7 points a game with open sheets (8 turns) and next to nothing with closed ones, and nothing makes the engine four times faster. The tidier dice (`cheap`) give nothing that can be seen, as expected.
+- **The clock isn't what holds v1.4 back.** Below a second it is: at a quarter of a second it gives away about 2.6 points a game more. So a wider network may cost some time, but not most of it.
+- It speaks only of this search with this network: all eight share menus, depth and judge, so what they all get wrong doesn't show. That is what the truth check measures.
+- Expected: 0.1 to 0.2 and closed. It was a little less.
+
+**The lab's preview is v1.4's own.** Without searches, for six pairings, both seats, with and without the ladder model, the lab's copy and v1.4 built from its release print the same 24 mixes to the last digit (`bin/port.rs`). All positions of a trial with new dice are those of the finished check. The queue started at 01:14 UTC.
