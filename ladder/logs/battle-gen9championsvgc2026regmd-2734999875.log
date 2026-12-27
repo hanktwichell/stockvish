@@ -1,0 +1,205 @@
+|t:|1798357199
+|gametype|doubles
+|player|p1|Opponent|101|1814
+|player|p2|StockvishDragonite|102|2040
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798357208
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798357214
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2b: Regidrago|Dragon Energy|p1b: Gholdengo|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|57/100
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|move|p1b: Gholdengo|Make It Rain|p2b: Regidrago|[spread] p2a,p2b
+|-damage|p2a: Staraptor|84/189
+|-damage|p2b: Regidrago|85/277
+|-unboost|p1b: Gholdengo|spa|2
+|-damage|p1b: Gholdengo|47/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798357219
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Gholdengo|72/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2b: Regidrago|Draco Meteor|p1a: Sinistcha
+|-damage|p1a: Sinistcha|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Sinistcha
+|-damage|p2b: Regidrago|58/277|[from] item: Life Orb
+|move|p1b: Gholdengo|Make It Rain|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|195/227
+|-damage|p2b: Regidrago|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2b: Regidrago
+|-damage|p1b: Gholdengo|62/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798357221
+|switch|p2b: Staraptor|Staraptor-Mega, L50, M|84/189
+|switch|p1a: Staraptor|Staraptor-Mega, L50, F|100/100
+|turn|3
+|
+|t:|1798357229
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2a: Basculegion|Last Respects|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798357233
+|switch|p1b: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|73/189|[from] Sandstorm
+|-damage|p2a: Basculegion|181/227|[from] Sandstorm
+|-damage|p1a: Staraptor|94/100|[from] Sandstorm
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798357243
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Basculegion|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|7/100
+|-damage|p2a: Basculegion|127/227|[from] Recoil
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Tyranitar|Knock Off|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-enditem|p2a: Basculegion|Mystic Water|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2a: Basculegion
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|1/100|[from] Sandstorm
+|-damage|p2b: Staraptor|62/189|[from] Sandstorm
+|upkeep
+|
+|t:|1798357243
+|switch|p2a: Kingambit|Kingambit, L50, M|193/193
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen2|[silent]
+|turn|6
+|
+|t:|1798357248
+|switch|p1a: Gholdengo|Gholdengo, L50|62/100
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|51/189|[from] Sandstorm
+|upkeep
+|turn|7
+|
+|t:|1798357254
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2a: Kingambit|Sucker Punch|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|move|p2b: Staraptor|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|40/189|[from] Sandstorm
+|upkeep
+|
+|t:|1798357255
+|switch|p1a: Staraptor|Staraptor-Mega, L50, F|1/100
+|turn|8
+|
+|t:|1798357257
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798357259
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2b: Staraptor|39/189|[from] Recoil
+|
+|win|StockvishDragonite
