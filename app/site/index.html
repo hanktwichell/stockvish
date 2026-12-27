@@ -11,6 +11,7 @@
   <meta name="theme-color" content="#123b2f">
   <link rel="stylesheet" href="brand.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="play.css">
 </head>
 <body>
   <header class="topbar">
@@ -18,6 +19,7 @@
     <nav class="tabs">
       <button data-tab="finder" class="tab active">Team Finder</button>
       <button data-tab="battle" class="tab">Battle Assistant</button>
+      <button data-tab="play" class="tab">Play</button>
       <button data-tab="coach" class="tab">Coach</button>
       <button data-tab="meta" class="tab">Meta</button>
       <button data-tab="watch" class="tab">Watch</button>
@@ -81,8 +83,12 @@
       <div id="curated"></div>
     </section>
 
+    <!-- PLAY -->
+    <section id="tab-play" class="tab-panel hidden"><div id="play"><div class="card"><p class="muted">Loading the opponents…</p></div></div></section>
+
     <!-- COACH -->
     <section id="tab-coach" class="tab-panel hidden">
+      <div id="guide" class="guide hidden"></div>
       <div id="coach-home">
         <div class="card" id="coach-next"></div>
         <div class="coach-grid">
@@ -102,8 +108,8 @@
         </div>
         <div class="card">
           <h2>Prepare</h2>
-          <p class="muted">The opening book finds your lead against eight teams you're likely to meet at the next major, hardest first. For one opponent, use team preview and choose <b>Why this lead</b>.</p>
-          <div class="row wrap"><button id="coach-book">Make my opening book</button><button id="coach-preview">Prepare for one opponent</button></div>
+          <p class="muted">The guide explains your team: its plan, each Pokémon's job and what to lead. The opening book finds your lead against eight teams you're likely to meet at the next major, hardest first. For one opponent, use team preview and choose <b>Why this lead</b>.</p>
+          <div class="row wrap"><button id="coach-guide">How to play my team</button><button id="coach-book">Make my opening book</button><button id="coach-preview">Prepare for one opponent</button></div>
           <div id="coach-book-out"></div>
         </div>
         <div class="card"><h2>Your progress</h2><div id="coach-progress"></div><p class="muted small">Kept in this browser only.</p></div>
@@ -151,6 +157,7 @@
               <div class="saved-row">
                 <select id="my-saved" class="small" title="Teams saved in this browser"><option value="">Saved teams…</option></select>
                 <button class="small" data-from-picture="mine" title="Read a screenshot of the game's team screen, in any language">From a picture</button>
+                <button id="my-guide" class="small" title="The plan, each Pokémon's job and your lead against common teams">How to play it</button>
                 <button id="my-save" class="small" title="Save this team in this browser">Save</button>
                 <button id="my-delete" class="small" title="Delete the selected saved team" disabled>Delete</button>
               </div>
@@ -314,6 +321,9 @@
   <script src="match.js"></script>
   <script src="fair.js"></script>
   <script src="coach.js"></script>
+  <script src="guide.js"></script>
+  <script src="play-engines.js"></script>
+  <script src="play.js"></script>
   <script src="web-api.js"></script>
   <script src="app.js"></script>
 </body>
