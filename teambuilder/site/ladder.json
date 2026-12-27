@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": -69,
+  "up": -71,
   "at": "2026-12-27T18"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 3767,
+    "games": 3771,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 3767,
+    "games": 3771,
     "weak": [
      {
       "mon": "Armarouge",
@@ -740,7 +740,7 @@
       "mon": "Farigiraf",
       "w": 62,
       "l": 34,
-      "pts": 7
+      "pts": 8
      },
      {
       "mon": "Primarina",
@@ -749,9 +749,9 @@
       "pts": 6
      },
      {
-      "mon": "Regidrago",
-      "w": 93,
-      "l": 66,
+      "mon": "Golisopod",
+      "w": 63,
+      "l": 43,
       "pts": 6
      }
     ]
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 3767,
+    "games": 3771,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1133,9 +1133,9 @@
       "pts": 11
      },
      {
-      "mon": "Whimsicott",
-      "w": 53,
-      "l": 26,
+      "mon": "Froslass",
+      "w": 71,
+      "l": 35,
       "pts": 10
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 3767,
+    "games": 3771,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1470,15 +1470,15 @@
       "pts": -8
      },
      {
-      "mon": "Excadrill",
-      "w": 37,
-      "l": 38,
+      "mon": "Torkoal",
+      "w": 12,
+      "l": 20,
       "pts": -8
      },
      {
-      "mon": "Basculegion-F",
-      "w": 12,
-      "l": 21,
+      "mon": "Excadrill",
+      "w": 37,
+      "l": 38,
       "pts": -8
      }
     ],
@@ -2002,15 +2002,15 @@
     ],
     "good": [
      {
-      "mon": "Indeedee-F",
-      "w": 38,
-      "l": 20,
-      "pts": 13
-     },
-     {
       "mon": "Milotic",
       "w": 50,
       "l": 13,
+      "pts": 13
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 38,
+      "l": 20,
       "pts": 13
      },
      {
@@ -3021,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-27T21:47:38.000Z",
+ "trialsTo": "2026-12-27T21:57:41.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3040,7 +3040,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 315,
+    "games": 318,
     "weak": [],
     "good": []
    },
@@ -4005,7 +4005,7 @@
    "w": 162,
    "l": 90,
    "now": {
-    "rating": 1908,
+    "rating": 1909,
     "se": 28,
     "w": 162,
     "l": 90
@@ -4021,15 +4021,15 @@
       "pts": -11
      },
      {
-      "mon": "Tyranitar",
-      "w": 7,
-      "l": 13,
-      "pts": -9
-     },
-     {
       "mon": "Indeedee-F",
       "w": 12,
       "l": 18,
+      "pts": -9
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 7,
+      "l": 13,
       "pts": -9
      },
      {
@@ -4181,7 +4181,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 3767,
+    "games": 3771,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4732,10 +4732,10 @@
       "pts": -13
      },
      {
-      "mon": "Torkoal",
-      "w": 20,
-      "l": 30,
-      "pts": -12
+      "mon": "Charizard",
+      "w": 72,
+      "l": 89,
+      "pts": -11
      }
     ],
     "good": [
