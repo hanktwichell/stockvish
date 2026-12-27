@@ -1,0 +1,157 @@
+|t:|1798315710
+|gametype|doubles
+|player|p1|Stockvishy|266|1785
+|player|p2|Opponent|265|1806
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798315719
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798315728
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2b: Heatran|[spread] p2a
+|-start|p2b: Heatran|ability: Flash Fire
+|-damage|p2a: Staraptor|25/100
+|move|p2a: Staraptor|Close Combat|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|81/137
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798315736
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Charizard|Weather Ball|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Heatran|Heat Wave|p1a: Charizard|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|81/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798315745
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Whimsicott|Encore|p2a: Kingambit
+|-hint|Since gen 7, Dark is immune to Prankster moves.
+|-immune|p2a: Kingambit
+|move|p1a: Charizard|Heat Wave|p2b: Heatran|[spread] p2a
+|-immune|p2b: Heatran|[from] ability: Flash Fire
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|9/100
+|move|p2b: Heatran|Heat Wave|p1a: Charizard|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Charizard|12/155
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798315747
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|turn|4
+|
+|t:|1798315754
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|25/100
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798315755
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798315758
+|switch|p2b: Kingambit|Kingambit, L50, M|9/100
+|move|p2a: Basculegion|Last Respects|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Kingambit
+|
+|-weather|none
+|upkeep
+|
+|t:|1798315759
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|6
+|
+|t:|1798315761
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Heatran|Earth Power|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798315763
+|move|p2a: Basculegion|Last Respects|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|Opponent

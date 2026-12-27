@@ -2,6 +2,8 @@
 
 Internal matches, for every pairing of our teams. Watch them at https://hanktwichell.github.io/stockvish/versus/.
 
+- [Metagross v0.2 against Dragonite v1.9, Salamence v1.4 and Tyranitar v1.10](#metagross-v02-against-dragonite-v19-salamence-v14-and-tyranitar-v110), with open sheets (`metagross1`, `metagross2`,
+  `metagross3`) and closed ones (`metagross4`, `metagross5`, `metagross6`), each in `results/` and with a page of the same name
 - [Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10](#salamence-v14-against-dragonite-v19-and-tyranitar-v110), with open sheets (`salamence19`, `salamence20`) and closed ones
   (`salamence21`, `salamence22`), each in `results/` and with a page of the same name
 - [Dragonite v1.9, Tyranitar v1.10 and Salamence v1.2](#dragonite-v19-tyranitar-v110-and-salamence-v12), all three pairs, with open sheets (`tyranitar11`, `salamence15`,
@@ -45,14 +47,32 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Metagross v0.2 against Dragonite v1.9, Salamence v1.4 and Tyranitar v1.10
+
+Running since December 26, 2026: Metagross v0.2 (`7c52c5f2`) against the newest version of each other engine, played exactly like the rounds below:
+2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each.
+
+Metagross is a fourth engine written from scratch. It is a candidate: it never took its final test, and its development stopped on December 26. It keeps no memory of its opponents, while the
+other three remember it, for a set with open sheets and for the whole match with closed ones. It always plays the move it thinks likeliest to be best. With closed sheets it guesses hidden sets from a book of real
+teams, here the one all engines get, without our 15 teams. Its own tests were against Dragonite v1.8, Tyranitar v1.8 and Salamence v1.1.
+
 ## Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10
 
-Running since December 26, 2026: Salamence v1.4 (`a2f16218`) against the newest versions of the other two, played exactly like the round below:
+Played December 26, 2026: Salamence v1.4 (`a2f16218`) against the newest versions of the other two, played exactly like the round below:
 2,025 games in sets of three with open sheets and 2,250 games with closed sheets against each. Dragonite v1.9 against Tyranitar v1.10 is in that round.
 
 Salamence v1.4 leans on networks and habits learned from public ladder games: what ladder opponents choose (new in v1.3) and what they bring (new in v1.4). In its own tests
 both were level with v1.2 against engines; the changes are made for people. Version 1.3 wasn't matched here, as v1.4 followed within hours. The memory it shares with the
 other bots on the ladder is left out: every memory starts empty.
+
+Our own bots are one side of every ladder game v1.4 learned from. By its session's account the models were trained only on the opponents' choices, and none of those opponents was
+one of our accounts, so they weren't shown Dragonite's or Tyranitar's choices. 14,371 of the 17,446 games were against other people's bots, which may be why the models suit engine
+opponents (not tested). They also saw how opponents answered our ladder teams. In its session's matches on teams new to it, v1.4 won 60.3% against Dragonite v1.9 and 58.8% against Tyranitar
+v1.10 (600 games each), close to the closed-sheet results here.
+- **Salamence v1.4 beat Tyranitar v1.10 1,112-913 (54.9% ± 2.1) with open sheets**, 378-297 in sets (56.0% ± 3.7). That is level with v1.2 (1.2 points fewer, ± 2.7). See `results/salamence20/RESULTS.md`.
+- **Salamence v1.4 beat Dragonite v1.9 1,204-821 (59.5% ± 2.1) with open sheets**, 429-246 in sets (63.6% ± 3.6). It did 3.0 points better (± 2.7) than v1.2. See `results/salamence19/RESULTS.md`.
+- **Salamence v1.4 beat Tyranitar v1.10 1,349-901 (60.0% ± 2.0) with closed sheets.** It did 4.8 points better (± 2.7) than v1.2, more in the first half of the match than in the second. See `results/salamence22/RESULTS.md`.
+- **Salamence v1.4 beat Dragonite v1.9 1,412-838 (62.8% ± 2.4) with closed sheets.** It did 6.7 points better (± 2.8) than v1.2. See `results/salamence21/RESULTS.md`.
 
 ## Dragonite v1.9, Tyranitar v1.10 and Salamence v1.2
 

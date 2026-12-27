@@ -1,0 +1,208 @@
+|t:|1798319121
+|gametype|doubles
+|player|p1|Opponent|265|1771
+|player|p2|StockvishMetagross|170|1905
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798319129
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-ability|p1a: Staraptor|Intimidate|boost
+|-fail|p2a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2a: Dragonite
+|-unboost|p2b: Sneasler|atk|1
+|-ability|p1b: Incineroar|Intimidate|boost
+|-fail|p2a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2a: Dragonite
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798319152
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Sneasler|Fake Out|p1a: Staraptor
+|-damage|p1a: Staraptor|86/100
+|move|p1b: Incineroar|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|147/168
+|cant|p1a: Staraptor|flinch
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798319172
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Close Combat|p1b: Gholdengo
+|-immune|p1b: Gholdengo
+|move|p2a: Dragonite|Heat Wave|p1b: Gholdengo|[spread] p1b
+|-miss|p2a: Dragonite|p1a: Staraptor
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|48/100
+|move|p1a: Staraptor|Roost|p1a: Staraptor
+|-heal|p1a: Staraptor|100/100
+|-singleturn|p1a: Staraptor|move: Roost
+|
+|upkeep
+|turn|3
+|
+|t:|1798319193
+|switch|p1b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Dragonite|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|19/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|44/100|[from] item: Sitrus Berry
+|move|p2a: Dragonite|Heat Wave|p1b: Incineroar|[spread] p1b
+|-activate|p1a: Staraptor|move: Protect
+|-resisted|p1b: Incineroar|1
+|-damage|p1b: Incineroar|31/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798319205
+|move|p1b: Incineroar|Fake Out|p2a: Dragonite
+|-damage|p2a: Dragonite|127/168
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|71/100
+|cant|p2a: Dragonite|flinch
+|move|p1a: Staraptor|Close Combat|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|77/168
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798319212
+|move|p2b: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|51/100
+|move|p1a: Staraptor|Brave Bird|p2a: Dragonite
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|-damage|p1a: Staraptor|38/100|[from] Recoil
+|move|p1b: Incineroar|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Incineroar|6/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798319213
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|6
+|
+|t:|1798319219
+|move|p1a: Staraptor|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|31/207
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p1b: Incineroar|Parting Shot|p2b: Farigiraf
+|-unboost|p2b: Farigiraf|atk|1
+|-unboost|p2b: Farigiraf|spa|1
+|
+|t:|1798319220
+|switch|p1b: Gholdengo|Gholdengo, L50|48/100|[from] Parting Shot
+|move|p2a: Kingambit|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|17/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1798319223
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Staraptor
+|-resisted|p1a: Staraptor|1
+|-damage|p1a: Staraptor|6/100
+|move|p2b: Farigiraf|Psychic|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|
+|t:|1798319225
+|switch|p1a: Incineroar|Incineroar, L50, F|6/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Farigiraf|atk|1
+|turn|8
+|
+|t:|1798319227
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|move|p2b: Farigiraf|Psychic|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|38/100
+|move|p1b: Gholdengo|Shadow Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798319228
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|9
+|
+|t:|1798319230
+|move|p2b: Farigiraf|Psychic|p1a: Regidrago
+|-damage|p1a: Regidrago|76/100
+|move|p1b: Gholdengo|Make It Rain|p2b: Farigiraf
+|-damage|p2b: Farigiraf|103/224
+|-unboost|p1b: Gholdengo|spa|2
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|159/224|[from] item: Sitrus Berry
+|move|p1a: Regidrago|Draco Meteor|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Farigiraf
+|-damage|p1a: Regidrago|66/100|[from] item: Life Orb
+|
+|win|Opponent

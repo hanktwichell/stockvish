@@ -1,0 +1,165 @@
+|t:|1798319703
+|gametype|doubles
+|player|p1|Stockvishy|170|1616
+|player|p2|Opponent|265|1515
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regieleki, L50|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Latias, L50, F|
+|teampreview|4
+|
+|t:|1798319729
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798319739
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|169/207
+|-damage|p1b: Farigiraf|160/224
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798319741
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798319752
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|84/100
+|move|p1a: Basculegion|Last Respects|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798319762
+|move|p2b: Heatran|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|134/210
+|move|p1a: Basculegion|Last Respects|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798319763
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1798319773
+|move|p1b: Farigiraf|Helping Hand|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Rillaboom|78/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|84/100|[from] Grassy Terrain
+|-heal|p2b: Heatran|91/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|174/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798319773
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798319783
+|move|p1a: Sneasler|Close Combat|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Heatran
+|-damage|p1a: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|59/100
+|
+|-weather|none
+|-heal|p2a: Rillaboom|65/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|188/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798319783
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|6
+|
+|t:|1798319787
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-activate|p1b: Farigiraf|move: Protect
+|
+|-heal|p2a: Rillaboom|71/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|202/224|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798319789
+|move|p2b: Sneasler|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|63/224
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|119/224|[from] item: Sitrus Berry
+|move|p2a: Rillaboom|Wood Hammer|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2a: Rillaboom|52/100|[from] Recoil
+|
+|win|Opponent

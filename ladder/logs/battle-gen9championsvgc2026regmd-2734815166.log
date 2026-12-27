@@ -1,0 +1,133 @@
+|t:|1798320579
+|gametype|doubles
+|player|p1|Opponent|1|1713
+|player|p2|Stockvishy|170|1608
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798320587
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|-ability|p2a: Salamence|Intimidate|boost
+|-fail|p1a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1a: Kangaskhan
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798320592
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Fake Out|p2a: Salamence
+|-damage|p2a: Salamence|142/172
+|-damage|p2a: Salamence|135/172
+|-hitcount|p2a: Salamence|2
+|cant|p2a: Salamence|flinch
+|move|p2b: Gholdengo|Make It Rain|p1a: Kangaskhan|[spread] p1a,p1b
+|-damage|p1a: Kangaskhan|33/100
+|-damage|p1b: Farigiraf|18/100
+|-unboost|p2b: Gholdengo|spa|2
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|42/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798320598
+|move|p1b: Farigiraf|Helping Hand|p1a: Kangaskhan
+|-singleturn|p1a: Kangaskhan|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Gholdengo|Make It Rain|p1b: Farigiraf|[spread] p1a,p1b
+|-crit|p1b: Farigiraf
+|-damage|p1a: Kangaskhan|1/100
+|-damage|p1b: Farigiraf|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Farigiraf
+|move|p1a: Kangaskhan|Double-Edge|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|-damage|p1a: Kangaskhan|0 fnt|[from] Recoil
+|faint|p1a: Kangaskhan
+|
+|upkeep
+|
+|t:|1798320601
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, F|177/177
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|3
+|
+|t:|1798320605
+|move|p2a: Tyranitar|Protect|p2a: Tyranitar
+|-singleturn|p2a: Tyranitar|Protect
+|move|p1a: Torkoal|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|31/183
+|move|p1b: Sylveon|Hyper Voice|p2b: Gholdengo|[spread] p2b
+|-activate|p2a: Tyranitar|move: Protect
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Torkoal|93/100|[from] Sandstorm
+|-damage|p1b: Sylveon|93/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798320605
+|switch|p2b: Excadrill|Excadrill, L50, F|187/187
+|turn|4
+|
+|t:|1798320608
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1a: Torkoal|Earth Power|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|79/177
+|move|p1b: Sylveon|Hyper Voice|p2b: Excadrill|[spread] p2a
+|-activate|p2b: Excadrill|move: Protect
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Torkoal|87/100|[from] Sandstorm
+|-damage|p1b: Sylveon|87/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798320610
+|move|p1a: Torkoal|Earth Power|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-damage|p2b: Excadrill|5/187
+|move|p1b: Sylveon|Hyper Voice|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|
+|win|Opponent
