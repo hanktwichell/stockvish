@@ -38,26 +38,17 @@ now, was = share(0, 8), share(8, 16); lastm = max((e for e in S.events if e['kin
 vr = [e for e in known if victoryroad.ours(e)]; late = Book(M, [victoryroad.day2(e) for e in O if victoryroad.ours(e) and e['reg'] == reg], species_unit); use = lambda l: sum(e['count'] for e in l) / max(1, sum(e['n'] for e in l))
 vrs, rest = use(vr), use([e for e in known if not victoryroad.ours(e)])
 late.events = [e for e in late.events if e['kind'] == 'online']; two = dict(zip(late.names, use(late.events))) if vr else {}
-teams, X, w = field(S, t, p); model = Matchup(M, {'date': date, 'reg': reg}, full, online=O)
+teams, X, w = field(S, t, p); model = Matchup(M, {'date': date, 'reg': reg}, full, online=victoryroad.results(O, victoryroad.DEFAULT[1]))
 F = np.array([model.vector(x) for x in teams]); V = np.concatenate([model.against(F[i:i + 500], F, w) for i in range(0, len(F), 500)])
 rate = lambda i: float((w * X[:, i]) @ V / (w @ X[:, i])) if (w @ X[:, i]) > 1e-6 else None
 out['next'] = {'title': title, 'date': date, 'reg': reg, 'made': data.datetime.date.today().isoformat(), 'events': len(known), 'teams': sum(e['n'] for e in known), 'latest': max(e['date'] for e in known), 'last': lastm['title'], 'first': first,
                'vr': [{'title': e['title'], 'date': e['date'], 'teams': int(e['n']), 'day2': next(int(x['n']) for x in late.events if x['id'] == e['id'])} for e in sorted(vr, key=lambda e: e['day'])],
                'usage': [{'id': S.names[i], 'p': float(p[i]), 'range': span(p[i]), 'now': float(now[i]), 'before': float(was[i]), 'major': float(lastm['usage'][i]), **({'vr': float(vrs[i]), 'day2': float(two.get(S.names[i], 0)), 'rest': float(rest[i])} if vr else {}), 'rate': rate(i)} for i in np.argsort(-p)[:60]],
                'megas': [{'id': G.names[i], 'p': float(pm[i]), 'range': span(pm[i])} for i in np.argsort(-pm)[:20]]}
-Q = pairs(X, w); u = np.triu_indices(len(p), 1); o = np.argsort(-Q[u])[:300]
-out['next']['pairs'] = sorted(({'ids': [S.names[u[0][k]], S.names[u[1][k]]], 'p': float(Q[u][k]), 'lift': float(Q[u][k] / (p[u[0][k]] * p[u[1][k]]))} for k in o[:40]), key=lambda x: -x['p'])[:20]
-
-# The same forecast with the Victory Road teams counted otherwise, and how each way would have done at the Reg M-C majors.
-def view(setting):
-    o = victoryroad.weighted(O, *setting); s, g = Book(M, o, species_unit), Book(M, o, mega_unit)
-    top = lambda b, k: (lambda q: [{'id': b.names[i], 'p': float(q[i]), 'range': span(q[i])} for i in np.argsort(-q)[:k]])(forecast(b, t))
-    return {'teams': setting[0], 'weight': setting[1], 'usage': top(s, 48), 'megas': top(g, 10)}
-if vr:
-    past = {(x['teams'], x['weight']): x for x in json.loads((HERE / 'results/victoryroad.json').read_text())}
-    with multiprocessing.get_context('fork').Pool(4) as pool: views = pool.map(view, victoryroad.SETTINGS, chunksize=1)
-    out['next']['setting'] = dict(zip(('teams', 'weight'), victoryroad.DEFAULT))
-    out['next']['views'] = [{**v, **{k: past[v['teams'], v['weight']][k] for k in ('right', 'better', 'of')}} for v in views]
+def together(p, X, w, book=S):
+    Q = pairs(X, w); u = np.triu_indices(len(p), 1); o = np.argsort(-Q[u])[:300]
+    return sorted(({'ids': [book.names[u[0][k]], book.names[u[1][k]]], 'p': float(Q[u][k]), 'lift': float(Q[u][k] / (p[u[0][k]] * p[u[1][k]]))} for k in o[:40]), key=lambda x: -x['p'])[:20]
+out['next']['pairs'] = together(p, X, w)
 
 # Builds: the same Pokémon with different items, rated on real teams against the forecast field, its teammates being equal.
 builds = {}
@@ -71,20 +62,40 @@ for i in np.argsort(-p)[:40]:
 out['next']['builds'] = builds
 
 # Teams to bring: the best rated, each a different team (at most four Pokémon shared), built the best-rated way it was played.
-won = collections.defaultdict(lambda: [0, 0, 0])
-for e in O + M:
-    if e['reg'] != reg: continue
-    for x in (e['players'] if 'rounds' in (e['players'][0] if isinstance(e['players'], list) else {}) else e['teams']):
-        if x['team']: a = won[sixes(x['team'])]; a[0] += 1; a[1] += x['rec'][0] + x['rec'][2] / 2; a[2] += sum(x['rec'])
-picks = []; order = np.argsort(-V, kind='stable')
-for i in order:
-    s = sixes(teams[i])
-    # Played by more than one, or by one who did well with it at length; and different from the ones above it.
-    if won[s][0] < 2 or any(len(s & sixes(teams[k])) >= 5 for k in picks): continue
-    picks.append(i)
-    if len(picks) == 12: break
-near = lambda s: [sum(z) for z in zip(*[v for k, v in won.items() if len(k & s) >= 5])]
-out['next']['bring'] = [{'team': teams[i], **tag(teams[i]), 'rate': float(V[i]), 'played': won[sixes(teams[i])], 'near': near(sixes(teams[i]))} for i in picks]
+def best(V, teams, online=O):
+    won = collections.defaultdict(lambda: [0, 0, 0]); picks = []
+    for e in online + M:
+        if e['reg'] != reg: continue
+        for x in (e['players'] if 'rounds' in (e['players'][0] if isinstance(e['players'], list) else {}) else e['teams']):
+            if x['team']: a = won[sixes(x['team'])]; a[0] += 1; a[1] += x['rec'][0] + x['rec'][2] / 2; a[2] += sum(x['rec'])
+    near = lambda s: [sum(z) for z in zip(*[v for k, v in won.items() if len(k & s) >= 5])]
+    for i in np.argsort(-V, kind='stable'):
+        s = sixes(teams[i])
+        # Played by more than one, or by one who did well with it at length; and different from the ones above it.
+        if won[s][0] < 2 or any(len(s & sixes(teams[k])) >= 5 for k in picks): continue
+        picks.append(i)
+        if len(picks) == 12: break
+    return [{'n': f"{id(teams[i])}/{won[sixes(teams[i])]}", 'team': teams[i], **tag(teams[i]), 'rate': float(V[i]), 'played': won[sixes(teams[i])], 'near': near(sixes(teams[i]))} for i in picks]
+out['next']['bring'] = best(V, teams)
+
+# The same forecast, pairs and teams with the Victory Road teams counted otherwise, and how each way would have done at the Reg M-C majors.
+def view(setting):
+    o = victoryroad.weighted(O, *setting); s, g = Book(M, o, species_unit), Book(M, o, mega_unit)
+    top = lambda b, k: (lambda q: [{'id': b.names[i], 'p': float(q[i]), 'range': span(q[i])} for i in np.argsort(-q)[:k]])(forecast(b, t))
+    # The teams played so far (without Victory Road's where it is left out), rated by their results against this setting's field.
+    out_ = not setting[1]; real = [e for e in O if not (out_ and victoryroad.ours(e))]; b = S
+    if out_:
+        b = Book(M, real, species_unit)
+        for x, l in zip(b.events, M + real): x['teams'] = [y['team'] for y in (l['players'] if x['kind'] == 'major' else l['teams']) if y['team']]
+    q = dict(zip(s.names, forecast(s, t))); q = np.array([q.get(k, 0.) for k in b.names]); teams, X, z = field(b, t, q)
+    m = Matchup(M, {'date': date, 'reg': reg}, full, online=victoryroad.results(O, setting[1])); F = np.array([m.vector(x) for x in teams])
+    v = np.concatenate([m.against(F[i:i + 500], F, z) for i in range(0, len(F), 500)])
+    return {'teams': setting[0], 'weight': setting[1], 'usage': top(s, 48), 'megas': top(g, 10), 'pairs': together(q, X, z, b)[:8], 'bring': best(v, teams, real)}
+if vr:
+    past = {(x['teams'], x['weight']): x for x in json.loads((HERE / 'results/victoryroad.json').read_text())}
+    with multiprocessing.get_context('fork').Pool(2, maxtasksperchild=1) as pool: views = pool.map(view, victoryroad.SETTINGS, chunksize=1)
+    out['next']['setting'] = dict(zip(('teams', 'weight'), victoryroad.DEFAULT))
+    out['next']['views'] = [{**v, **{k: past[v['teams'], v['weight']][k] for k in ('right', 'better', 'of')}} for v in views]
 
 # The field in teams to test against: each next team is the one that brings the usage so far closest to the forecast.
 def draw(X, w, p, teams, n=96, V=None):

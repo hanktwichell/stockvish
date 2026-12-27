@@ -21,9 +21,12 @@ const Meta = (() => {
     next(); bring(); season(); proof();
   }
 
+  /** The forecast as the switches say. */
+  const chosen = () => data.next.views?.find(v => v.teams === count && (count === 'off' || v.weight === weight));
+
   /** The forecast: a bar for the share of teams, a line for how far off it may be, a tick for the last major. */
   function next() {
-    const n = data.next, view = n.views?.find(v => v.teams === count && (count === 'off' || v.weight === weight)), about = new Map(n.usage.map(u => [u.name, u]));
+    const n = data.next, view = chosen(), about = new Map(n.usage.map(u => [u.name, u]));
     // As the switches say; what a Pokémon had elsewhere (the last major, online) is the same in every view.
     const usage = view ? view.usage.map(([name, p, a, b]) => ({ major: 0, now: 0, before: 0, vr: 0, day2: 0, rest: 0, ...about.get(name), name, p, range: [a, b] })) : n.usage;
     const megas = view ? view.megas.map(([name, p, a, b]) => ({ name, p, range: [a, b] })) : n.megas;
@@ -43,14 +46,14 @@ const Meta = (() => {
         <button class="small" id="meta-all">${all ? 'Show the top 20' : `Show ${Math.min(48, usage.length)}`}</button>
       </div><div>
         <h3>Mega Evolutions</h3><table>${megas.slice(0, 10).map(m => `<tr><td>${mon(m.name)}</td><td class="num"><b>${pc(m.p)}</b></td><td class="num muted nowrap">${pc(m.range[0])}–${pc(m.range[1])}</td></tr>`).join('')}</table>
-        <h3>Seen together</h3><table>${n.pairs.slice(0, 8).map(p => `<tr><td>${p.names.map(mon).join(' ')}</td><td class="num"><b>${pc(p.p)}</b></td></tr>`).join('')}</table>
+        <h3>Seen together</h3><table>${(view || n).pairs.slice(0, 8).map(p => `<tr><td>${p.names.map(mon).join(' ')}</td><td class="num"><b>${pc(p.p)}</b></td></tr>`).join('')}</table>
       </div></div>
       <p class="muted small">The ranges are as wide as it took to hold four in five Pokémon${n.first ? ' at the first majors of a regulation' : ''} in the blind test.</p>`;
     $('#meta-all').addEventListener('click', () => { all = !all; next(); });
     $$('[data-vr-teams], [data-vr-weight]').forEach(b => b.addEventListener('click', () => {
       const by = b.dataset.vrTeams ? 'vr-teams' : 'vr-weight', to = b.getAttribute(`data-${by}`);
       if (by === 'vr-teams') count = to; else weight = Number(to);
-      next(); $(`[data-${by}="${to}"]`).focus();
+      next(); bring(); $(`[data-${by}="${to}"]`).focus();
     }));
   }
 
@@ -62,11 +65,11 @@ const Meta = (() => {
         <div class="row" role="group" aria-label="Victory Road teams that count"><span>Victory Road teams</span>${pick('data-vr-teams', count, [['all', 'All'], ['day2', 'Day 2 only', 'Those still playing after the eight rounds of Day 1'], ['off', 'None']])}</div>
         <div class="row" role="group" aria-label="Weight of the Victory Road teams"><span>Weight</span>${pick('data-vr-weight', weight, [[1, '×1', 'Like any other online tournament'], [3, '×3', 'Like three online tournaments'], [6, '×6', 'About as much as a major']])}</div>
       </div>
-      <p class="muted small" id="vr-record">At the ${view.of} Reg M-C majors, ${count === 'off' ? `leaving Victory Road out had ${pc(view.right, 1)} of team slots right` : `this setting would have had ${pc(view.right, 1)} of team slots right, against ${pc(without.right, 1)} without Victory Road, and been the better one at ${view.better}`}. The settings differ by less than half a point on average, so none is clearly best. They change the usage and Mega tables; the pairs, teams and test field stay with ${n.setting.teams === 'day2' ? 'Day 2 only' : 'All'}, ×${n.setting.weight}.</p>`;
+      <p class="muted small" id="vr-record">At the ${view.of} Reg M-C majors, ${count === 'off' ? `leaving Victory Road out had ${pc(view.right, 1)} of team slots right` : `this setting would have had ${pc(view.right, 1)} of team slots right, against ${pc(without.right, 1)} without Victory Road, and been the better one at ${view.better}`}. The settings differ by less than half a point on average, so none is clearly best. They change everything in this box and the teams to bring. What an item is worth, and the field that teams are tested against, stay with ${n.setting.teams === 'day2' ? 'Day 2 only' : 'All'}, ×${n.setting.weight}.</p>`;
   }
 
   function bring() {
-    const n = data.next, t = data.test, cards = n.bring.map((b, i) => `<div class="team-card">
+    const n = data.next, t = data.test, picks = (chosen() || n).bring.map(k => n.roster[k]), cards = picks.map((b, i) => `<div class="team-card">
       <div class="head"><div><span class="muted">#${i + 1}</span> <b>${esc(b.species.slice(0, 2).join(' + '))}</b></div><div class="row">
         <button class="small" data-meta-test="${i}">Test against this field</button><button class="small" data-meta-mine="${i}">Use as my team</button><button class="small" data-meta-opp="${i}">Use as opponent</button><button class="small" data-meta-copy="${i}">Copy team</button></div></div>
       ${strip(b.species)}
@@ -81,10 +84,10 @@ const Meta = (() => {
       <div class="vs-grid">${builds(better)}${builds(worse)}</div>
       <p class="muted small">Points of win rate, next to the same Pokémon with an average item. Only items on at least a tenth of its teams.</p>`;
     const paste = b => { $('#my-paste').value = b.paste; localStorage.setItem('vgc.myPaste', b.paste); return regulation().then(parseMine); };
-    $$('[data-meta-copy]').forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(n.bring[b.dataset.metaCopy].paste); b.textContent = 'Copied'; }));
-    $$('[data-meta-mine]').forEach(b => b.addEventListener('click', async () => { await paste(n.bring[b.dataset.metaMine]); showTab('battle'); }));
-    $$('[data-meta-opp]').forEach(b => b.addEventListener('click', async () => { await regulation(); setOpponent({ paste: n.bring[b.dataset.metaOpp].paste }); }));
-    $$('[data-meta-test]').forEach(b => b.addEventListener('click', async () => { await paste(n.bring[b.dataset.metaTest]); $('#against').value = 'field'; showTab('finder'); $('#test-team').click(); }));
+    $$('[data-meta-copy]').forEach(b => b.addEventListener('click', () => { navigator.clipboard?.writeText(picks[b.dataset.metaCopy].paste); b.textContent = 'Copied'; }));
+    $$('[data-meta-mine]').forEach(b => b.addEventListener('click', async () => { await paste(picks[b.dataset.metaMine]); showTab('battle'); }));
+    $$('[data-meta-opp]').forEach(b => b.addEventListener('click', async () => { await regulation(); setOpponent({ paste: picks[b.dataset.metaOpp].paste }); }));
+    $$('[data-meta-test]').forEach(b => b.addEventListener('click', async () => { await paste(picks[b.dataset.metaTest]); $('#against').value = 'field'; showTab('finder'); $('#test-team').click(); }));
   }
   /** These teams are for the forecast's regulation: switch to it if another one is picked. */
   async function regulation() {

@@ -60,15 +60,21 @@ const label = (x: any) => ({ event: /Pok.mon VGC? .*(Champ|Spec|Inter|Reg)|World
 const six = (team: Mon[]) => team.map(m => { const n = name(m.s), it = dex.items.get(m.item); return it.megaStone?.[n] || n; });
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
 
+/** The teams to bring, each once; a view of the forecast names its own by their place in this list. */
+const roster: any[] = [], places = new Map<string, number | null>();
+const bring = (l: any[]) => l.flatMap(b => {
+  if (!places.has(b.n)) { const s = sets(b.team, raw.next.reg); places.set(b.n, s ? roster.push({ ...label(b), species: six(b.team), played: b.played, near: b.near, paste: exportTeam(s) }) - 1 : null); }
+  const k = places.get(b.n)!; return k === null ? [] : [k];
+}).slice(0, 8);
 const n = raw.next, short = (l: any[]) => l.map(u => [name(u.id), r3(u.p), ...u.range.map(r3)]);
 const out = {
   next: {
     ...n, last: event(n.last), usage: n.usage.map((u: any) => ({ name: name(u.id), p: r3(u.p), range: u.range.map(r3), now: r3(u.now), before: r3(u.before), major: r3(u.major), ...(u.vr == null ? {} : { vr: r3(u.vr), day2: r3(u.day2), rest: r3(u.rest) }) })),
-    ...(n.views ? { views: n.views.map((v: any) => ({ ...v, usage: short(v.usage), megas: short(v.megas) })) } : {}),
+    ...(n.views ? { views: n.views.map((v: any) => ({ ...v, usage: short(v.usage), megas: short(v.megas), pairs: v.pairs.map((x: any) => ({ names: x.ids.map(name), p: r3(x.p) })), bring: bring(v.bring) })) } : {}),
     megas: n.megas.map((u: any) => ({ name: name(u.id), p: r3(u.p), range: u.range.map(r3) })),
     pairs: n.pairs.map((x: any) => ({ names: x.ids.map(name), p: r3(x.p), lift: r3(x.lift) })),
     builds: Object.entries<any[]>(n.builds).flatMap(([s, b]) => b.filter(x => x.item && dex.items.get(x.item).exists && x.share >= 0.1 && Math.abs(x.worth) >= 1).map(x => ({ name: name(s), item: dex.items.get(x.item).name, share: r3(x.share), worth: Math.round(x.worth * 10) / 10 }))).sort((a, b) => b.worth - a.worth),
-    bring: n.bring.flatMap((b: any) => { const s = sets(b.team, n.reg); return s ? [{ ...label(b), species: six(b.team), played: b.played, near: b.near, paste: exportTeam(s) }] : []; }).slice(0, 8),
+    bring: bring(n.bring), roster,
   },
   test: raw.test, response: raw.response,
   history: raw.history.map((e: any) => ({ ...e, title: event(e.title), usage: e.usage.map(([id, ...v]: any) => [name(id), ...v]), megas: e.megas.map(([id, ...v]: any) => [name(id), ...v]), foreseen: Object.fromEntries(Object.entries(e.foreseen).map(([id, v]) => [name(id), r3(v as number)])), top: e.top.map((t: any) => ({ place: t.place, rec: t.rec, species: six(t.team) })) })),
