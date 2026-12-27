@@ -672,3 +672,7 @@ Measured here on 8 recorded previews at 7.2 s with four running at once: with `S
 2. On this machine it must not lose to v1.5 as frozen: lower end above 48.5% over 3,600 games at `pv=1500`.
 3. Then v1.6 is frozen (with the lock repair and the speed check) and plays the Showdown match on a freshly drawn locked team set, with `SAL_NOTILES=1`, and v1.4 plays the same games: not fewer wins, and no faults.
 This is the second comparison with v1.4 for the ladder machine (the first: 51.1% +- 1.5, failed); if it only just passes, that has to be kept in mind.
+
+**The wide network in battle at equal search size:** `e128` against `c64` **52.4% +- 1.3** (4,000 games, 48 steps, seed 9601). So a wide network as fast as the narrow one would be worth about 2.4 points in battles; at present it takes twice the time and that is lost again (49.3 +- 2.2 at equal time, `c128`). 8-bit weights are the next idea after v1.6; the ladder machine has VNNI.
+
+Rule 1's test started at 22:55 UTC with 35 searches against v1.4's 50, no count from the ladder machine being in yet. If its count turns out below 35, the test is played again at that number.
