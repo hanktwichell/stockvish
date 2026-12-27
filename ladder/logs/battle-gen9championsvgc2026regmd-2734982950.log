@@ -1,0 +1,176 @@
+|t:|1798352686
+|gametype|doubles
+|player|p1|Opponent|265|1668
+|player|p2|StockvishMetagross|170|1837
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Registeel, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798352694
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Registeel|Registeel, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-fail|p1b: Registeel|unboost|[from] ability: Clear Body|[of] p1b: Registeel
+|turn|1
+|
+|t:|1798352725
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798352752
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|27/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|52/100|[from] item: Sitrus Berry
+|move|p1a: Incineroar|Flare Blitz|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|
+|upkeep
+|turn|3
+|
+|t:|1798352779
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Incineroar
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1798352780
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798352806
+|move|p2a: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|39/100
+|-damage|p2a: Staraptor|123/162|[from] Recoil
+|move|p2b: Gholdengo|Shadow Ball|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|move|p1b: Registeel|Amnesia|p1b: Registeel
+|-boost|p1b: Registeel|spd|2
+|
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798352807
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798352826
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|move|p2b: Gholdengo|Shadow Ball|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Gholdengo|132/164|[from] item: Life Orb
+|move|p1b: Registeel|Iron Defense|p1b: Registeel
+|-boost|p1b: Registeel|def|2
+|
+|-heal|p2b: Gholdengo|142/164|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798352831
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2a: Arcanine|Flare Blitz|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p2b: Gholdengo|152/164|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798352836
+|move|p2a: Arcanine|Flare Blitz|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|76/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Registeel
+|-damage|p1b: Registeel|15/100
+|-damage|p2b: Gholdengo|136/164|[from] item: Life Orb
+|move|p1b: Registeel|Amnesia|p1b: Registeel
+|-boost|p1b: Registeel|spd|2
+|
+|-heal|p2b: Gholdengo|146/164|[from] Grassy Terrain
+|-heal|p1b: Registeel|21/100|[from] Grassy Terrain
+|-heal|p1b: Registeel|27/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798352842
+|move|p1b: Registeel|Protect|p1b: Registeel
+|-singleturn|p1b: Registeel|Protect
+|move|p2a: Arcanine|Flare Blitz|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1b: Registeel
+|-activate|p1b: Registeel|move: Protect
+|
+|-heal|p2b: Gholdengo|156/164|[from] Grassy Terrain
+|-heal|p1b: Registeel|33/100|[from] Grassy Terrain
+|-heal|p1b: Registeel|39/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798352847
+|move|p2a: Arcanine|Flare Blitz|p1b: Registeel
+|-supereffective|p1b: Registeel|1
+|-damage|p1b: Registeel|16/100
+|move|p2b: Gholdengo|Shadow Ball|p1b: Registeel
+|-damage|p1b: Registeel|0 fnt
+|faint|p1b: Registeel
+|-damage|p2b: Gholdengo|140/164|[from] item: Life Orb
+|
+|win|StockvishMetagross
