@@ -2,7 +2,9 @@
 .pl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 #play h2 .small, #play h3 .small { font-family: var(--body); font-weight: 400; letter-spacing: 0; }
 .pl-game, .pl-home, .pl-resume { scroll-margin-top: calc(var(--bar, 0px) + 10px); }
-.pl-face { flex: none; border-radius: 50%; object-fit: cover; background: color-mix(in srgb, var(--bot) 20%, var(--panel)); border: 2px solid var(--bot); }
+.pl-face { flex: none; border-radius: 10px; object-fit: contain; background: color-mix(in srgb, var(--bot) 20%, var(--panel)); border: 2px solid var(--bot); }
+/* 80 px sprites with a 2 px frame: whole pixels at 84 and 164. */
+.pl-face[width="84"], .pl-face[width="164"] { image-rendering: pixelated; }
 .pl-won { display: inline-flex; color: var(--warn); vertical-align: -2px; }
 .pl-elo { font-variant-numeric: tabular-nums; }
 
