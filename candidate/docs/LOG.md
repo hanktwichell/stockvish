@@ -1546,3 +1546,18 @@ The manager accepts the change and gets the same 13 and 5 in 100. Its price: a t
 3. **Both controls are reported** with their intervals, whichever one carried the run.
 
 No other change after the trial, apart from faults. `lab/many.py` does all three now; so far only checked that it compiles, its trial on made-up runs comes when the machine is free.
+
+## A new date and a new plan; faults found in the switches' tools before they ran, 08:42 UTC
+
+**The owner, 08:03 to 08:05 UTC, in the manager's session** (read there): "keep cooking. even if it can't meet our benchmarks, i want this bot to come out and be better than salamence. even if it requires iteration", "swarm it if necessary", "only change the aim if you think it will result in a better bot. i want the best by the second week of january". The manager's reading: the aim and the six bars stay, helper sessions are allowed where needed, no money, ladder play, pull request, merge or name. Two failed levers no longer stop the work; they still count as failed.
+
+**The plan:** [`SWARM.md`](SWARM.md), a proposal. No helper starts before the manager has approved it. Salamence's session agrees that we train on from `c64` and `c128`.
+
+**Two fresh readers went over the switches' tools; five more agents were cut off by the usage limit at about 08:10** (reading `people.rs`, `people.py`, `leads.py`, the compile check, and the second look at these findings). So the faults below were checked by me, not by a second reader. Corrected before anything was built or run:
+1. **The second run could not have been corrected for time:** "a third fewer steps" was never in it. It is now part of the second run's mask, and the reader says so when it is missing.
+2. **Switch 14** (best win chance among moves with half the top share) still weighed each move by its own share, so it would have played almost like no switch at all. The share is out.
+3. **The base was described wrongly.** It is the plain search that v1.2 and v1.3 share, *without* v1.3's model of ladder players. So "a quarter: they play like ladder players" isn't new against v1.3, and a gain there would be no discovery. Words corrected; the base stays.
+4. **Intervals** now come from the spread of the redraws, the same way in the trial and the real reading. With percentiles of 60 redraws the trial would have thrown away too many sound runs.
+5. A line cut off by a restart can no longer be read as a wild score; the two halves of the drawing switches are pooled and tested for agreement by the reader.
+
+Tried on 400 made-up lines for faults only: under two seconds of one core beside the timed preview check, at 08:41.

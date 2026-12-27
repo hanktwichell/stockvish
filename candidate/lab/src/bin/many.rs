@@ -1,5 +1,5 @@
 //! `many STEPS TEAMS OUT PAIRS THREADS SEED BASE OLDER LADDER`: all switches in one run. Salamence's search against itself, open sheets, random fours, the same for both games of a pair (seats swapped). Each side has each switch of NAMES on with
-//! chance 0.3, drawn on its own and kept for the pair; the five settings with two directions have one of three levels (each direction 0.2). The base is BASE (b64) with Salamence v1.3's settings; OLDER (a64) is the control that must lose. `many.py` reads what every switch is worth from one regression. `ONLY=mask`: only these switches are drawn, each with chance 0.5 (the second run). `ON=mask`: side A has exactly these switches and side B none (for a match of a bundle); `MS=n` instead of STEPS: a clock.
+//! chance 0.3, drawn on its own and kept for the pair; the five settings with two directions have one of three levels (each direction 0.2). The base is BASE (b64) with the plain search v1.2 and v1.3 share, WITHOUT v1.3's model of ladder players; OLDER (a64) is the control that must lose. `many.py` reads what every switch is worth from one regression. `ONLY=mask`: only these switches are drawn, each with chance 0.5 (the second run). `ON=mask`: side A has exactly these switches and side B none (for a match of a bundle); `MS=n` instead of STEPS: a clock.
 //! A line: pair, switches of A and of B (hexadecimal), A's points of 2, turns, then for A and B the choices made and the seconds they took. Resumable by pair.
 use lab::*;
 use salamence::{net::{Net, Store}, player::net, search::{Params, Search}};
@@ -50,7 +50,7 @@ impl Side<'_> {
             w
         }).collect();
         let by = |v: &[f32]| (0..v.len()).max_by(|&x, &y| v[x].total_cmp(&v[y])).unwrap();
-        let best = if on(14) { let v: Vec<f32> = (0..m.len()).map(|i| if m[i].1 >= top / 2.0 { each[i] + 0.02 * (w[i] / w[by(&w)]).ln().max(-3.0) } else { -9.0 }).collect(); by(&v) } else { by(&w) };
+        let best = if on(14) { let v: Vec<f32> = (0..m.len()).map(|i| if m[i].1 >= top / 2.0 { each[i] + 0.02 * (w[i] / m[i].1.max(1e-6)).ln() } else { -9.0 }).collect(); by(&v) } else { by(&w) };
         let tot: f32 = w.iter().sum(); let s: Vec<f32> = w.iter().map(|x| x / tot).collect(); let second = s.iter().enumerate().filter(|x| x.0 != best).map(|x| *x.1).fold(0.0, f32::max);
         if b.request == RequestKind::Move && (on(23) && shield(&m[best].0) > 0 || on(24) && b.turn <= 1 || on(25) && s[best] < 0.5 || on(26) && second >= 0.8 * s[best]) {
             // drawn from the shares of 15 in 100 or more, as Metagross does
