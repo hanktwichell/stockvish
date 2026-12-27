@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T03:36:05.967Z",
+ "updated": "2026-12-27T03:38:43.054Z",
  "versions": [
   {
    "version": "1.0",
@@ -1231,6 +1231,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734935995",
+   "date": "2026-12-27T03:36:34.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "salamence-1.4",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2093,
+   "ratingAfter": 2111,
+   "oppRating": 2052,
+   "opp": "6ab9c78b15",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Kingambit",
+    "Ceruledge",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Delphox",
+    "Salamence",
+    "Basculegion",
+    "Sneasler"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734935995",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734935995.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734935995.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2734935489",
+   "date": "2026-12-27T03:34:57.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "1.9",
+   "arm": "ace1",
+   "bot": "StockvishDragonite",
+   "team": "Team S + Basculegion + Regidrago; Dragonite members",
+   "teamId": null,
+   "rating": 2086,
+   "ratingAfter": 2094,
+   "oppRating": 1832,
+   "opp": "743139e05c",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Staraptor",
+    "Ninetales-Alola",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Tatsugiri-Stretchy",
+    "Dondozo",
+    "Whimsicott",
+    "Terrakion",
+    "Gholdengo",
+    "Tauros-Paldea-Aqua"
+   ],
+   "oppBrought": [
+    "Whimsicott",
+    "Gholdengo",
+    "Dondozo",
+    "Tatsugiri-Stretchy"
+   ],
+   "archetype": "Unlisted (no tournament archetype)",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734935489",
+   "file": "replays/battle-gen9championsvgc2026regmd-2734935489.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2734935489.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2734934133",
    "date": "2026-12-27T03:30:19.000Z",
