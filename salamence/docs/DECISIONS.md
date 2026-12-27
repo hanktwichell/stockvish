@@ -164,3 +164,4 @@ entry that overturns one names it.
 - Why: v1.6 had nothing left that had passed, and self-play has gained each time. First justified by "the three items agreed with Garchomp have run dry", which was wrong (8-bit weights, wide at the root only and the late rounds against Tyranitar are untried); corrected to Garchomp at 17:35, who was asked again. All three v1.6 trials failed: `d64` 50.5% ± 1.3; preview from `c128` 46.9% ± 1.4, from `c64` 46.9% ± 1.5.
 - Note: it starts from the same networks as Garchomp's training, so the two are not independent. Round 10's first-half shards were deleted for room.
 - Rejected: reason not given for other options. Decided: session.
+- Added: Garchomp's manager also cleared the round (17:26): builder and manager both had no objection. Tell both before any second round.

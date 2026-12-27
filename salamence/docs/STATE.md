@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2026-12-27 17:25 UTC
+Updated: 2026-12-27 19:04 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. v1.5 finished its final match: enough wins, but one illegal answer, so rule (b)
-is not met by its wording; **whether v1.5 goes on the ladder is still undecided by the owner.** All three v1.6 trials failed. Now running: a small round 11 of self-play,
+is not met by its wording; **whether v1.5 replaces v1.4 on the ladder has had no answer from the owner; v1.4 stays until then.** All three v1.6 trials failed. Now running: a small round 11 of self-play,
 for a better battle or preview network.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
@@ -33,6 +33,7 @@ Player spec and the shared memory: [HANDOFF.md](HANDOFF.md), v1.4. `nets/` are f
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 
 ### 1. Round 11 of self-play (`S/v16.r11.sh`, detached, this machine; started about 17:23 Dec 27)
+Now: the 300,000 games (s19-s24) finished 19:03; `e64` is training since 19:03 (12,000 steps). Then `e64` against `c64` (4,000 games, seed 9601), then `e128`'s training.
 Steps in turn: (a) 300,000 games by `c64`, shards s19-s24 (about 100 min); (b) train `e64` from `c64`; (c) `e64` against `c64`; (d) train `e128` from `c128`. Engine work tree as v1.5.
 From `salamence/`, after `gunzip -k train/pool/*.gz` (`SP` = the shard folder, `W` = output):
 ```
@@ -63,20 +64,20 @@ the tracker itself at `4723cdafb` (`claude/cool-planck-6y2thk`, not on main yet;
 The final match itself: 733 of 1,200, games in `match/results/v1.5/` (commit `43d652720`).
 
 ### 4. Ladder (other machine, run by the integrator)
-- v1.2, v1.3, v1.4 shuffled with Team S snow until each has 250 games of the Snow round (v1.2 is done), then Team A Fake Out. At 13:34 Dec 27:
+- v1.2, v1.3, v1.4 shuffled with Team S snow until each has 250 games of the Snow round (v1.2 is done), then Team A Fake Out. At 17:26 Dec 27:
 
 | Version | Won of played since 11:01:44 Dec 26 | Expected by rating |
 |---|---|---|
-| v1.2 | 36 of 57 | 38.6 |
-| v1.3 | 72 of 104 | 65.6 |
-| v1.4 | 61 of 101 | 63.7 |
+| v1.2 | 36 of 58 | 39.4 |
+| v1.3 | 90 of 136 | 84.9 |
+| v1.4 | 83 of 134 | 84.9 |
 
 - Not separated yet. No rule for reading it was recorded.
 
 ### 5. Other projects
 - Versus: v1.4 against Metagross v0.2, closed 67.6% ± 2.4, open 52.8% ± 2.3; against Tyranitar v1.11, closed 53.9% ± 1.9, open 50.4% ± 2.2 (against v1.10: 60.0% and 54.9%).
 - Dragonite's v1.13 candidate plays Salamence v1.4's moves with v1.12's preview (59.0% ± 4.8 against v1.12).
-- Garchomp's big self-play run does not start for now; no objection to round 11 (17:23). If a network of round 11 goes into v1.6, give them the commit; their strength test stays against `c64`.
+- Garchomp's big self-play run does not start for now; no objection to round 11 (session 17:23-17:25, manager 17:26). **Tell both builder and manager before any second round.** If a network of round 11 goes into v1.6, give them the commit; their strength test stays against `c64`.
 - Garchomp's session (`claude/youthful-thompson-ap1qo2`) measured `c128` at preview against v1.4's network: +1.07 ± 1.04 points of winning chance (600 pairings; LOG.md).
 - **Agreed with them 08:43 Dec 27:** larger self-play is Garchomp's job, starting from our `c64`/`c128` (with `train/pool/` and `nets/human.bin`). Their networks come into
   Salamence only after their strength test, by January 7 at the latest, so that they don't measure against themselves. If their test in eight parts fails, they tell us.
@@ -86,7 +87,8 @@ The final match itself: 733 of 1,200, games in `match/results/v1.5/` (commit `43
 2. **Waits on the owner:** whether v1.5 goes on the ladder although rule (b) is not met by its wording. README.md and [HANDOFF.md](HANDOFF.md) are **not yet updated** for v1.5; if it goes, add both and message the integrator.
 3. Report ladder results of v1.2/v1.3/v1.4 (and v1.5) to the owner.
 4. v1.6: what passes round 11, plus the lock repair; freshly drawn locked set from `tools/heldout.py`, played by v1.5 too. Ask the owner before putting v1.6 or later on the ladder.
-5. Ideas noted and not tried: 8-bit weights or the wide network only at the root; why results against Tyranitar fall in later rounds, and our memory weights.
+5. Not tried: 8-bit weights, the wide network only at the root. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches (second half minus first, v1.4 +6.3 ± 7.0,
+   v1.5 +3.3 ± 7.4 points), so Versus's -4.7 ± 3.7 is not confirmed there; nothing changed for it.
 
 ## Open questions and known faults
 - v1.4 and v1.5 answer illegally when our own Zoroark's disguise merges two Pokémon in the tracker (repaired for v1.6 only; needs a Zoroark on our team).
