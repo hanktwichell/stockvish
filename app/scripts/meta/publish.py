@@ -51,14 +51,17 @@ def together(p, X, w, book=S):
 out['next']['pairs'] = together(p, X, w)
 
 # Builds: the same Pokémon with different items, rated on real teams against the forecast field, its teammates being equal.
-builds = {}
-for i in np.argsort(-p)[:40]:
-    s = S.names[i]; c = collections.Counter()
-    for x, z in zip(teams, w):
-        for m in x:
-            if m['s'] == s: c[m['item']] += z
-    tot = sum(c.values()); b = {k: (v / tot, float(model.beta[model.ids[f'{s}@{k}']]) if f'{s}@{k}' in model.ids else 0.) for k, v in c.items()}; mean = sum(a * z for a, z in b.values())
-    builds[s] = [{'item': k, 'share': a, 'worth': (z - mean) * 25} for k, (a, z) in sorted(b.items(), key=lambda x: -x[1][0])[:5]]  # points of win rate
+def worths(p, teams, w, model, names):
+    builds = {}
+    for i in np.argsort(-p)[:40]:
+        s = names[i]; c = collections.Counter()
+        for x, z in zip(teams, w):
+            for m in x:
+                if m['s'] == s: c[m['item']] += z
+        tot = sum(c.values()); b = {k: (v / tot, float(model.beta[model.ids[f'{s}@{k}']]) if f'{s}@{k}' in model.ids else 0.) for k, v in c.items()}; mean = sum(a * z for a, z in b.values())
+        builds[s] = [{'item': k, 'share': a, 'worth': (z - mean) * 25} for k, (a, z) in sorted(b.items(), key=lambda x: -x[1][0])[:5]]  # points of win rate
+    return builds
+builds = worths(p, teams, w, model, S.names)
 out['next']['builds'] = builds
 
 # Teams to bring: the best rated, each a different team (at most four Pokémon shared), built the best-rated way it was played.
@@ -78,7 +81,17 @@ def best(V, teams, online=O):
     return [{'n': f"{id(teams[i])}/{won[sixes(teams[i])]}", 'team': teams[i], **tag(teams[i]), 'rate': float(V[i]), 'played': won[sixes(teams[i])], 'near': near(sixes(teams[i]))} for i in picks]
 out['next']['bring'] = best(V, teams)
 
-# The same forecast, pairs and teams with the Victory Road teams counted otherwise, and how each way would have done at the Reg M-C majors.
+# The field in teams to test against: each next team is the one that brings the usage so far closest to the forecast.
+def draw(X, w, p, teams, n=96, V=None):
+    use = np.flatnonzero(p > .003); Y = X[:, use]; sofar = np.zeros(len(use)); taken, seen = [], set(); lw = np.log(w / w.max() + 1e-9)
+    for k in range(n):
+        d = ((sofar + Y - (k + 1) * p[use]) ** 2 / (p[use] + .02)).sum(1) - .35 * lw
+        for i in np.argsort(d):
+            if sixes(teams[i]) not in seen: break
+        taken.append(int(i)); seen.add(sixes(teams[i])); sofar += Y[i]
+    q = sofar / n; print('drawn', n, 'teams: slots right', round(float(overlap(q, p[use])), 3)); return taken
+
+# The same forecast, pairs, teams, items and test field with the Victory Road teams counted otherwise, and how each way would have done at the Reg M-C majors.
 def view(setting):
     o = victoryroad.weighted(O, *setting); s, g = Book(M, o, species_unit), Book(M, o, mega_unit)
     top = lambda b, k: (lambda q: [{'id': b.names[i], 'p': float(q[i]), 'range': span(q[i])} for i in np.argsort(-q)[:k]])(forecast(b, t))
@@ -90,22 +103,13 @@ def view(setting):
     q = dict(zip(s.names, forecast(s, t))); q = np.array([q.get(k, 0.) for k in b.names]); teams, X, z = field(b, t, q)
     m = Matchup(M, {'date': date, 'reg': reg}, full, online=victoryroad.results(O, setting[1])); F = np.array([m.vector(x) for x in teams])
     v = np.concatenate([m.against(F[i:i + 500], F, z) for i in range(0, len(F), 500)])
-    return {'teams': setting[0], 'weight': setting[1], 'usage': top(s, 48), 'megas': top(g, 10), 'pairs': together(q, X, z, b)[:8], 'bring': best(v, teams, real)}
+    return {'teams': setting[0], 'weight': setting[1], 'usage': top(s, 48), 'megas': top(g, 10), 'pairs': together(q, X, z, b)[:8], 'bring': best(v, teams, real), 'builds': worths(q, teams, z, m, b.names), 'field': [{'team': teams[i], **tag(teams[i])} for i in draw(X, z, q, teams)]}
 if vr:
     past = {(x['teams'], x['weight']): x for x in json.loads((HERE / 'results/victoryroad.json').read_text())}
     with multiprocessing.get_context('fork').Pool(2, maxtasksperchild=1) as pool: views = pool.map(view, victoryroad.SETTINGS, chunksize=1)
     out['next']['setting'] = dict(zip(('teams', 'weight'), victoryroad.DEFAULT))
     out['next']['views'] = [{**v, **{k: past[v['teams'], v['weight']][k] for k in ('right', 'better', 'of')}} for v in views]
 
-# The field in teams to test against: each next team is the one that brings the usage so far closest to the forecast.
-def draw(X, w, p, teams, n=96, V=None):
-    use = np.flatnonzero(p > .003); Y = X[:, use]; sofar = np.zeros(len(use)); taken, seen = [], set(); lw = np.log(w / w.max() + 1e-9)
-    for k in range(n):
-        d = ((sofar + Y - (k + 1) * p[use]) ** 2 / (p[use] + .02)).sum(1) - .35 * lw
-        for i in np.argsort(d):
-            if sixes(teams[i]) not in seen: break
-        taken.append(int(i)); seen.add(sixes(teams[i])); sofar += Y[i]
-    q = sofar / n; print('drawn', n, 'teams: slots right', round(float(overlap(q, p[use])), 3)); return taken
 out['field'] = {reg: [{'team': teams[i], **tag(teams[i]), 'weight': float(w[i])} for i in draw(X, w, p, teams)]}
 
 # Every major so far
