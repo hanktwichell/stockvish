@@ -1917,3 +1917,15 @@ See the log at the end of this file.
   0.3 on top gives 1.867 (0.035 ± 0.011 better). But the games it plays on, in the move race and in team preview's, are played by the people model alone: there it is 2.126 against 1.967.
   - In the engine, off by default (1.11 material): `pm=REPLY,PLAY[,PREVIEW]@data/candidates/salamence_net.bin` (`$VGC_POLICY_MIX`, `salnet::Mix`): its share in the expected reply, in the move race's games and in the preview race's.
     Whether better predictions make better moves is being tested on ladder turns (a better model of each regular didn't, Dec 26). `play:human:net=0.5@FILE` is a third judge for `offeval`, the best predictor we have.
+- Dec 27, **1.10: Salamence's network as a look in team preview's race gains 1.3 to 1.7 points of win chance a game, three runs out of three.** The option: `lk=0.45/data/candidates/salamence_net.bin` (`$VGC_PREVIEW_LOOK`,
+  `preview::Look`): 0.45 of each raced game's value is the network's win chance at its first position, the rest how the game went. Test: 32 s of race on one thread (as 8 s on the ladder's four) with and without it, the new Team S and The Martyrs +
+  Staraptor + Regidrago against each opponent list; where the two picked different plans, both plans played by the full search on the same dice against the four those opponents really brought (64 games a plan in the first run, 96 after).
+
+  | Run | Matchups (another plan in) | Each opponent counted once | As often as met |
+  |---|---|---|---|
+  | `swarm/now`, also used to choose the weight | 120 (51) | +1.71 ±1.15 | +1.45 ±1.54 |
+  | `swarm/now`, new dice | 120 (52) | +1.32 ±1.16 | +0.64 ±1.23 |
+  | `swarm/field`, 50 lists | 100 (48) | +2.11 ±1.82 | +1.58 ±1.00 |
+  | the two new runs | 220 (100) | **+1.68 ±1.04** | **+1.31 ±0.79** |
+
+  Both teams gain alike (+1.8, +1.6). Weight 0.8 changed far more plans (86 of 120) for no more (+0.81 ±1.81). In for 1.10. The same network in the move race gave nothing (Dec 26): a preview's six turns played on leave much more unsaid than a move's four.
