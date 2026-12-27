@@ -46,3 +46,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 27, session.** No more work on speed for now (a cheaper look at a position). Why: a look is about 45% of the time, so at most 1.4 times as fast, worth under one point by the 55.6% that eight times the thinking gave.
 - **Dec 27, session (rule set before the training).** Before a new round of self-play, `f3c` and `f3d` (lam 0.1 and 0) are tried on round 5's games, because the search's own win chance teaches better than game results.
   The best of `f3b`, `f3c`, `f3d` plays 1.1 only if its result loss on `g5-8` is below `f2`'s with the whole 95% range; else round 6 comes first.
+- **Dec 27, session.** `f3c` and `f3d` do not play 1.1: their result loss on `g5-8` is not below `f2`'s (+0.0025 ±0.0044, +0.0055 ±0.0055). Less weight on the game's result does not help the judgement of positions.
+- **Dec 27, session.** Singles round 6 is 36,000 games of `f3b` against itself at 400 lines, not fewer deeper ones, because the judgement of positions learns from different games. A network from it plays 1.1 only if its result loss
+  on `g5-8` and `g6-24` together is below `f2`'s with the whole 95% range; 1.2 if the whole interval of that match is above 50% and the local server run is clean.

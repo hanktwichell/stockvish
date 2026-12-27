@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-27 13:35 UTC
+Updated: 2026-12-27 14:05 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.1, both on the account StockvishDitto.
 Singles 1.1 (the network sees damage and speed) has played on the ladder since 09:27 UTC Dec 27.
 Round 5's first network, `f3b`, did not pass against 1.1, and 1.1 stays. Doubles development is on hold until Jan 3, 2027 (owner).
-Running: a second training on round 5's games (`f3c`, `f3d`). Next: judge them by the rule below; if none is good enough, self-play round 6.
+Running: singles self-play round 6 on this machine. Next: train from `f3b` on its games and judge by the rule below.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -21,22 +21,22 @@ Running: a second training on round 5's games (`f3c`, `f3d`). Next: judge them b
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: second training on round 5's games, `f3c` and `f3d`
-- **Why**: `f3b` judged positions no better than `f2`; the search's own win chance is a much better teacher than game results. `f3c` and `f3d` are `f3b` with lam (weight of the result) 0.1 and 0.
-- **Command**: `/home/user/cache/sin/tr5b.sh`, the same script as [tr5b.sh](../singles/train/scripts/tr5b.sh): both at once, two threads each, then `judge5.py` on `g5-8`.
-- **Where and when**: this machine; started 13:34 UTC Dec 27, about 35-45 minutes.
-- **Output**: `sp/f3c.bin`, `f3d.bin` (and `.pt`), logs `sp/f3c.log`, `sp/f3d.log`, the judging printed at the end; not pushed. **If cut off**: starts again from nothing.
-- **Rule, set beforehand**: of `f3b`, `f3c`, `f3d` the one with the lowest result loss + 0.3 x policy loss on `g5-8` (held out whole) plays 1.1, only if its result loss is below `f2`'s with the whole 95% range
-  (`f3b`'s is not). Match: equal time, 0.15 s a choice, about 1,000 games, four free cores, new seed; 1.2 if the whole 95% interval is above 50% and the local server run is clean. No added games.
-  If none qualifies, self-play round 6 comes first.
+### 1. Singles round 6: self-play of `f3b`
+- **Why**: the judgement of positions learns from different games, so many games in place of deep ones; `f3b` has the better policy and judges as well as `f2`.
+- **Command**: `/home/user/cache/sin/gen6.sh 01 16`, then, **started by hand after it**, `/home/user/cache/sin/gen6.sh 17 24` (same script as [gen6.sh](../singles/train/scripts/gen6.sh)):
+  36,000 games at 400 lines a choice, 1,500 a file, four processes, `selfplay3` with `sp/f3b.bin`.
+- **Where and when**: this machine; started 14:04 UTC Dec 27, expected end about 16:30 UTC.
+- **Output**: `sp/g6-01` to `g6-24`, `.bin` and `.pr`, not pushed. **If cut off**: run the same commands; finished files are kept.
+- **Then, rule set beforehand**: a network trained from `f3b` on rounds 2 to 6, `g5-8` and `g6-24` held out whole. It plays 1.1 (0.15 s a choice, about 1,000 games) only if its result loss on the two held-out files
+  together is below `f2`'s with the whole 95% range; 1.2 if the whole interval of the match is above 50% and the local server run is clean.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: read `f3c` and `f3d`** by the rule under "Running now", and record the figures in PLAN.
-2. **Singles: if none qualifies, self-play round 6** (not started).
+1. **Singles: after `gen6.sh 01 16`, start `gen6.sh 17 24`.**
+2. **Singles: when round 6 is in**, train, judge and match as under "Running now".
 3. Singles: look at 1.1's ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
-4. **Doubles: round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
+4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
    1,000 games; a new version only if the whole 95% interval is above 50% and there is no fault ([LOG](LOG.md)).
 5. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
@@ -47,6 +47,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
   shows: r3 mended against r3 with the fault 50.0% +-2.9 (1,038 games).
 - Doubles matches of Dec 25-26 between the then candidate and v1.1 had new damage estimates on one side only, so they are biased ([LOG](LOG.md)).
 - Round 5: `f3b` against 1.1 at 0.15 s scored 51.3% +-2.8 (1,064 games, [48.5, 54.1]): not passed. Its policy is better, its judgement of positions is not ([PLAN](../singles/PLAN.md)).
+  Less weight on the result did not help: `f3c` (lam 0.1) and `f3d` (lam 0) judged no better than `f2` on `g5-8`, so neither played.
 - `train.py` printed held-out losses as means of batches, the short last batch counting as a full one (about 0.024 too high on `g5-8`, for all networks alike). Mended; older printed figures are not comparable.
 - Speed is no lever now: a look with its facts is about 45% of the time, so at best some 1.4 times as fast, worth under one point. Work on it is dropped.
 - Singles with hidden sets gains little from longer search; no remedy tried has shown a gain. A foe's Zoroark is taken for what it shows.
@@ -59,8 +60,8 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 |---|---|---|
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is in the repository as `net.bin`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository (r3 in its history); the rest only by training again |
-| Same folder: `f3a`, `f3b` (and `f3c`, `f3d` as they come) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh); needs the games below |
-| Same folder: self-play games g0-g5 | several GB | `selfplay`, as in [gen4.sh](../singles/train/scripts/gen4.sh) and [gen5.sh](../singles/train/scripts/gen5.sh); g4 (12,000 games) about 1 h 40 min on 4 cores, g5 (12,000) about 3 h, g1-g3 several hours. `.pr` files: `pairs`, minutes |
+| Same folder: `f3a` to `f3d` (round 6 plays `f3b`) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh); needs the games below |
+| Same folder: self-play games g0-g5, and g6 as it comes | several GB | `selfplay`, as in [gen4.sh](../singles/train/scripts/gen4.sh), [gen5.sh](../singles/train/scripts/gen5.sh), [gen6.sh](../singles/train/scripts/gen6.sh); g4 (12,000 games) about 1 h 40 min on 4 cores, g5 (12,000) about 3 h, g6 about 2.5 h, g1-g3 several hours. `.pr` files: `pairs`, minutes |
 | `/home/user/cache/sin`: binaries, one-off scripts, ladder and local-server files | about 1 GB | builds from the branch; kept scripts are in [train/scripts](../singles/train/scripts/README.md) |
 | `ditto/singles/target/release/pool-40000.bin`: the dealt teams 1.1 guesses from | 9 MB | made by the first run of the built program |
 | Helper session's machine, `/home/user/ditto-nets/`: `n2.1000.bin`, `n2.1000.pt` (round 6 starts from it); .bin sha256 a032a8901d0c19feaeaeacde6a1863d8a9414fe711655dad8bd9e935818071b1, .pt 48f0e09a0e01e231b22e26d516a8f5c1451e15fc3787002e7cb9833fc07df66a; both also sent to the owner in that session | 2.2 MB | lost if that container goes; only by round 5 again (32,000 games and training, [LOG](LOG.md)) |
