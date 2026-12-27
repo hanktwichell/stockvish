@@ -16,6 +16,7 @@ v0.2 went 147-103 in its first ladder round, 6-29 of it against one bot (opponen
 | against Dragonite v1.8, full time, its memory emptied every pair (`d18`) | 150 | 48.7% [43.6, 53.7] | **26.0% ± 7.0** | **28.7% ± 7.3** |
 | memory of what they showed and of turn orders (`mem=MEM:`, `recall=1`) against none, 400 steps (`memsets`) | 500 | **60.2% [57.2, 63.2]** | 59.2% ± 4.3 | 38.8% ± 4.3 |
 | and of how they led and how our plans did (`mem=MEM:bk:own:`, `past=1:own=1:recall=1`) (`memall`) | 500 | **66.7% [63.8, 69.6]** | 64.6% ± 4.2 | 31.2% ± 4.1 |
+| **`memall` at full time (2 s, 8 s preview), new pairs** (`memall_full`) | 300 | **67.0% [63.5, 70.5]** | 60.7% ± 5.5 | 26.7% ± 5.0 |
 
 - **The matchup is the larger part**: Team S wins about 27% of it at full time in either engine's hands (against 17% of 35 on the ladder).
 - Metagross shows no edge over Dragonite here (its closed-sheet score on the dev teams is about 57%).
@@ -36,4 +37,6 @@ games as evidence. `memsets` (sets only) and `memall` (plans too) measure it on 
 - Memory for plans adds +6.5 ± 4.2 over sets alone (same pairs). The gain is there from the first third of the match on (memall 64.4, 68.6, 67.2 by thirds).
 - **Read with care**: the other side is ourselves without memory and with likeliest-move play, which repeats its plans; a ladder bot that
   varies or learns gives less to remember. Three teams only, chosen because hidden items hurt there, and a player met up to 125 times.
-- Next: `memall_full`, the same at 2 s a move on new pairs.
+- **Confirmed at full time** (`memall_full`, 402-198, no timeouts): 65.5% ± 5.1 against the Metagross team, 68.4% ± 4.8 against the Charizard team; by thirds 63.5, 69.5, 68.0.
+  Same opponent and same three teams as the quick match, so the cautions above still hold.
+- Next: ordinary teams and another engine, before it is proposed for the ladder.
