@@ -1,5 +1,19 @@
 # For the integrator: Stockvish Salamence
 
+## v1.5
+- **Build it from commit `79534031b`**, not from the tip or from main: that source made the program that was tested (sha256 `0fd0431d8a52e5c44c430ad76765711d5c9d2d100539f59165778beec6f6b25b` on the machine it was tested on; the folder it is built in changes the sum). Later commits hold documents, results and v1.6's unfinished work.
+- **Two new networks and one new setting (`pvnet=own`), or it plays as something untested:**
+  - `salamence/nets/v15-battle.bin` (sha256 `46a47ab693b508e1b9360b57335503a60ff9013268de551b2bafe6f3c75bb050`), now the default network. **`$SAL_NET` must not be set**, or must point to this file: `nets/salamence.bin` is still v1.4's
+  - `salamence/nets/v15-preview.bin` (sha256 `aff47bdcae883605ced02d1a5b97aec56da1e6cf89dfba33d7b7db116b26cfb7`), a wider one, for team preview only
+  - both are found from the folder the program was built in, as `nets/ladder.bin` and `nets/habit.json` are: keep that folder
+  - environment: `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own"`
+  - player: as v1.4, `eng:2000:cts:pv=7200:ad:mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=engine/data/teams_md.json:path=salamence/target/release/salamence-engine`
+- `FILE`: as v1.4, the memory shared by all our bots.
+- On freshly drawn locked teams, 1,200 games against Dragonite v1.9 and Tyranitar v1.10: 733 wins, v1.4 715 on the same games, +1.5 [-2.0, +5.0] points: **that match alone does not show it to be stronger.** In the simulator it beats v1.4 with 53.4% +- 1.5 (3,600 games).
+- **Known fault: one illegal answer in the 1,200 games** (`move 4, move 4`; the harness played its fallback, the game was lost). It takes a Zoroark on our own team, disguised as a Pokémon that stands beside it. Neither ladder team (Snow, Fake Out) has one. **Don't play v1.5 with a team that has a Zoroark.** v1.4 has the same fault. The owner was told of it and approved the switch on December 27.
+- Slowest move 2.4 s, slowest preview 9.1 s at `pv=8000`, which is why the ladder plays `pv=7200`; 7200 was not played in a match.
+- Not tested: people, best of three with open sheets, Dragonite v1.12 and later, Tyranitar v1.11 and later, main's harness after `69a46be70`.
+
 ## v1.4
 - **Build it from commit `a2f16218e`**: that source made the program that was tested (sha256 `19e8c658acccef5e4c9af39da1f8858582ae81dfa5e327bf73320475ea7464fc` on the machine it was tested on; the folder it is built in changes the sum). Later commits on the branch change documents and results, or are the next version's. The harness it was tested with is main's as merged there.
 - **One new file and new settings, or it plays as v1.3:**

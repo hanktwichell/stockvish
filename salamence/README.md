@@ -16,10 +16,21 @@ on, not prepared for the opponent. Intervals are 95%, over pairs.
 | Tyranitar v1.3 | 366-234 | **61.0%** | 57.5-64.5 | | | | | | | | | |
 | Tyranitar v1.6 | 324-276 | **54.0%** | 50.2-57.8 | 360-240 | **60.0%** | 56.4-63.6 | 377-223 | **62.8%** | 59.3-66.3 | 374-226 | **62.3%** | 58.9-65.8 |
 
+On 147 other locked teams, drawn afresh for v1.5, against newer versions:
+
+| Opponent | v1.4 won-lost | Score | v1.5 won-lost | Score | Interval |
+|---|---|---|---|---|---|
+| Dragonite v1.9 | 362-238 | **60.3%** | 369-231 | **61.5%** | 57.8-65.2 |
+| Tyranitar v1.10 | 353-247 | **58.8%** | 364-236 | **60.7%** | 57.0-64.3 |
+
 It beat all it played, but **the target isn't met**: 65% against each of Dragonite v1.5 and v1.6 and Tyranitar v1.2 and v1.3, with the
 interval above 60%, over 2,000 games. Only Dragonite v1.5 reaches 65%, and over 600 games; v1.2 and later haven't played those four. Preparing for
 the opponent didn't help v1.0 (736 of 1,200 against 738 of the same games without). Dragonite v1.7 and Tyranitar v1.6 played their
 ladder settings, with their memory of earlier games.
+
+**v1.5** has two new networks from 900,000 more games against itself: one for battles, and a wider one that judges better but slower, for team preview.
+It won 733 of those 1,200 games and v1.4 715: +1.5 [-2.0, +5.0] points, no gain that shows by itself; in the simulator it beats v1.4 with 53.4% +- 1.5
+(3,600 games). Once in the 1,200 games it answered with an illegal move, which takes a Zoroark of its own disguised as the Pokémon beside it.
 
 **v1.4** expects at team preview what ladder opponents bring, from a small model of their picks and from their earlier games, also those against our
 other engines (one memory for all). It too is made for the ladder. On the same 1,200 games it won 744 and v1.3 747: -0.2 [-3.8, +3.3] points, so **level
@@ -55,14 +66,14 @@ expect less of it against someone met for the first time. Where the same two tea
 - **What people bring** (`src/habit.rs`, `habit=ladder`): how ladder opponents pick their four and their leads, fitted to 17,446 public games
   (`train/habit.py`, `nets/habit.json`). The preview counts on it by half (`wont=0.5`), more with every earlier game.
 - **Opponent model** (`people=NET`): how likely the opponent plays like the people of NET, like an engine that expects people, or like our
-  own policy, from what it does. v1.3 and v1.4 play with `people=ladder` (`nets/ladder.bin`, what ladder opponents chose), at most half
+  own policy, from what it does. v1.3 and later play with `people=ladder` (`nets/ladder.bin`, what ladder opponents chose), at most half
   (`cap=0.5`). A network fitted to one opponent goes in the same place.
 
 ## Running it
 Build with the machine's own instructions, or it is several times slower: `RUSTFLAGS="-C target-cpu=native" cargo build --release`.
 `target/release/salamence-engine` speaks the command protocol of `engine/docs/ARCHITECTURE.md`, so the harness plays it with
 `eng:2000:cts:pv=8000:ad:mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=TEAMS:path=.../salamence-engine` and
-`SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9` (v1.4). `$SAL_NET`: another network than `nets/salamence.bin`; `$SAL_SET`:
+`SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own` (v1.5). `$SAL_NET`: another network than `nets/v15-battle.bin`; `$SAL_SET`:
 settings as `key=value:key=value` (`src/player.rs`; also `worlds=`, `pworlds=`). It uses one core.
 `mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk` is the memory of opponents, one file for all of them, kept by the harness and shared with our other engines; `past=0` and `mend=0` in `$SAL_SET`
 turn off the engine's use of it and the mending of guesses. On the ladder the file holds names: never in the repository.
