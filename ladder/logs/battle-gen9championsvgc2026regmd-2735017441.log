@@ -1,0 +1,163 @@
+|t:|1798362338
+|gametype|doubles
+|player|p1|Opponent|169|1885
+|player|p2|StockvishSalamence|102|2038
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798362352
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798362359
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Delphox|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|10/150
+|move|p2b: Ninetales|Freeze-Dry|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|29/100
+|move|p1b: Basculegion|Liquidation|p2b: Ninetales
+|-crit|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798362360
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798362366
+|move|p1b: Basculegion|Aqua Jet|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|34/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|71/150|[from] item: Sitrus Berry
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Delphox|Encore|p2b: Kingambit
+|-start|p2b: Kingambit|Encore
+|move|p2a: Ceruledge|Bitter Blade|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|-heal|p2a: Ceruledge|101/150|[from] drain|[of] p1b: Basculegion
+|faint|p1b: Basculegion
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798362372
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798362377
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|57/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-crit|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798362377
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798362379
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|163/189
+|cant|p2b: Staraptor|flinch
+|move|p1b: Kingambit|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|39/189
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798362381
+|switch|p1a: Delphox|Delphox-Mega, L50, M|100/100
+|turn|5
+|
+|t:|1798362385
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Delphox|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798362387
+|move|p2a: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|79/100
+|move|p1a: Delphox|Encore||[still]
+|-fail|p1a: Delphox
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|143/207
+|
+|upkeep
+|turn|7
+|
+|t:|1798362390
+|move|p2a: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|57/100
+|move|p1a: Delphox|Heat Wave|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|Opponent

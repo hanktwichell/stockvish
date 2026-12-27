@@ -1,0 +1,122 @@
+|t:|1798280736
+|gametype|doubles
+|player|p1|Opponent|102|1734
+|player|p2|Stockvishy|266|1808
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798280744
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798280747
+|switch|p2b: Charizard|Charizard, L50, F|155/155
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Garchomp|Earthquake|p2b: Charizard|[spread] 
+|-activate|p1a: Charizard|move: Protect
+|-activate|p2a: Sneasler|move: Protect
+|-immune|p2b: Charizard
+|
+|upkeep
+|turn|2
+|
+|t:|1798280751
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1a: Charizard|Protect||[still]
+|-fail|p1a: Charizard
+|move|p2a: Sneasler|Rock Tomb|p1a: Charizard
+|-supereffective|p1a: Charizard|2
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Garchomp|Earthquake|p2a: Sneasler|[spread] p2a
+|-immune|p2b: Charizard
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Charizard|Heat Wave|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|67/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798280753
+|switch|p2a: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798280756
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Charizard|Weather Ball|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Garchomp|Rock Slide|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2b: Charizard|2
+|-damage|p2a: Whimsicott|96/137
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798280758
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|turn|4
+|
+|t:|1798280760
+|move|p2b: Indeedee|Helping Hand|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Whimsicott|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798280762
+|move|p1a: Whimsicott|Moonblast|p2a: Whimsicott
+|-damage|p2a: Whimsicott|17/137
+|move|p2a: Whimsicott|Moonblast|p1a: Whimsicott
+|-damage|p1a: Whimsicott|38/100
+|move|p2b: Indeedee|Psychic|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Stockvishy

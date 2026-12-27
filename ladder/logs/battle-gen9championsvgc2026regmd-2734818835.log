@@ -1,0 +1,137 @@
+|t:|1798321183
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1873
+|player|p2|Opponent|2|2106
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798321191
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|172/172
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Dragonite|atk|1
+|turn|1
+|
+|t:|1798321193
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Kingambit|123/207
+|-damage|p1b: Dragonite|106/172
+|move|p1b: Dragonite|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798321193
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1798321196
+|move|p2a: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|81/207
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Kingambit|Iron Head|p1b: Dragonite
+|-damage|p1b: Dragonite|34/172
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|turn|3
+|
+|t:|1798321202
+|switch|p1a: Farigiraf|Farigiraf, L50, M|227/227
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2b: Kingambit
+|move|p1b: Dragonite|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Basculegion|84/100
+|-damage|p2b: Kingambit|29/100
+|move|p2a: Basculegion|Liquidation|p1a: Farigiraf
+|-damage|p1a: Farigiraf|89/227
+|-unboost|p1a: Farigiraf|def|1
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|145/227|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|4
+|
+|t:|1798321204
+|move|p1b: Dragonite|Heat Wave|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Basculegion|68/100
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Basculegion|Liquidation|p1b: Dragonite
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|31/100
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798321205
+|switch|p1b: Kingambit|Kingambit, L50, M|81/207
+|turn|5
+|
+|t:|1798321207
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798321209
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|move|p1a: Farigiraf|Psychic|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|StockvishTyranitar

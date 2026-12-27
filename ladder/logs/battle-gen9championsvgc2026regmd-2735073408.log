@@ -1,0 +1,116 @@
+|t:|1798377127
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1958
+|player|p2|Opponent|266|1811
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798377135
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|172/172
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|1
+|
+|t:|1798377143
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Whimsicott|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|137/207
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1a: Kingambit|Low Kick|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|upkeep
+|
+|t:|1798377144
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798377150
+|switch|p1a: Farigiraf|Farigiraf, L50, F|227/227
+|move|p2a: Whimsicott|Encore||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Encore|[of] p2a: Whimsicott
+|move|p1b: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|
+|t:|1798377151
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|3
+|
+|t:|1798377155
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Whimsicott|Charm|p2b: Staraptor
+|-boost|p2b: Staraptor|atk|2
+|move|p1b: Dragonite|Heat Wave|p2a: Whimsicott|[spread] p2a,p2b
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|2/100
+|-damage|p2b: Staraptor|72/100
+|-status|p2a: Whimsicott|brn
+|move|p2b: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|7/227
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|63/227|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|26/100
+|
+|-damage|p2a: Whimsicott|0 fnt|[from] brn
+|faint|p2a: Whimsicott
+|upkeep
+|turn|4
+|
+|t:|1798377157
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798377160
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1b: Dragonite|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|StockvishTyranitar

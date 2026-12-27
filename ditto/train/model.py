@@ -41,6 +41,8 @@ def batch(T, r, swap=(0, 0), bench=None):
     perm = [([1, 0] if swap[s] else [0, 1]) + [2 + int(i) for i in bench[s]] for s in range(2)]
     ids = t(r['ids'].astype(np.int64)); stat = fl(r['stat']); dyn = fl(r['dyn']); field = fl(r['field']).clone()
     alive = t(r['alive'].astype(np.int64))
+    # human games: the sides' ratings stand in `alive`; in units of 300 from 1400, 0 where not known
+    ra = alive[:, :, 0]; rating = torch.where((ra >= 90) & (ra <= 250), (ra.float() - 140) / 30, torch.zeros(1))
     P = [torch.tensor(p) for p in perm]
     sel = lambda x: torch.stack([x[:, s][:, P[s]] for s in range(2)], 1)
     ids, stat, dyn, alive = sel(ids), sel(stat), sel(dyn), sel(alive)
@@ -51,7 +53,7 @@ def batch(T, r, swap=(0, 0), bench=None):
         for x, s in enumerate((v, 1 - v)):
             if swap[s]:
                 field[:, v, 42 + 2 * x:44 + 2 * x] = field[:, v, [43 + 2 * x, 42 + 2 * x]]
-    out = dict(ids=ids, stat=stat, dyn=dyn, field=field, alive=alive, value=t(r['value'].copy()), outcome=t(r['outcome'].copy()), weight=t(r['weight'].copy()), turn=t(r['turn'].copy()))
+    out = dict(ids=ids, stat=stat, dyn=dyn, field=field, alive=alive, rating=rating, value=t(r['value'].copy()), outcome=t(r['outcome'].copy()), weight=t(r['weight'].copy()), turn=t(r['turn'].copy()))
     if 'opt' not in r.dtype.names:
         return out
     # options, flat: only those that exist, side by side, slot 0's then slot 1's
@@ -144,6 +146,7 @@ class Big(nn.Module):
         self.pu = nn.Linear(D, P, bias=False); self.pc = nn.Linear(D, P, bias=False); self.pt_own = nn.Linear(D, P, bias=False); self.pt_foe = nn.Linear(D, P, bias=False)
         self.pm = nn.Linear(48, P, bias=False); self.po = nn.Linear(T.NO, P); self.pl = nn.Linear(P, 1, bias=False); self.pe = nn.Linear(P, E, bias=False)
         self.pair = nn.Parameter(torch.randn(E) * 0.1)
+        self.rate = nn.Parameter(torch.zeros(2, D))   # what a player's own rating and the other's add to its field's token (human games)
         self.register_buffer('mf', torch.cat([torch.zeros(1, T.NM), T.move_feats])); self.register_buffer('itf', T.item_feats)
         k = torch.zeros(2 * K, 2 * K, dtype=torch.long)   # tokens: side 0's six, its field, side 1's six, its field
         for i in range(2 * K):
@@ -159,7 +162,8 @@ class Big(nn.Module):
         x = torch.cat([self.species(ids[..., 0]), self.item(ids[..., 1]), self.itf[ids[..., 1]], self.ability(ids[..., 2]), mv[ids[..., 3:]].sum(-2), b['stat']], -1)
         x = self.stat2(F.relu(self.stat1(x))).float() + self.dyn(b['dyn']).float()
         on = ids[..., 0] > 0
-        x = torch.cat([x, self.fld(b['field'])[:, :, None]], 2).reshape(B, 2 * K, D)
+        ra = b['rating'][..., None]
+        x = torch.cat([x, (self.fld(b['field']) + ra * self.rate[0] + ra.flip(1) * self.rate[1])[:, :, None]], 2).reshape(B, 2 * K, D)
         on = torch.cat([on, torch.ones(B, 2, 1, dtype=torch.bool)], 2).reshape(B, 2 * K)
         e = self.edge(b['dyn'][..., REL:].reshape(B, 2, N, N, 7))                       # what i and j can do to each other
         bias = self.rel[:, self.kind][None].expand(B, -1, -1, -1, -1).clone()            # B, L, 2K, 2K, HD
@@ -190,13 +194,29 @@ class Big(nn.Module):
         l = self.pl(h)[:, 0].float(); e = self.pe(h).float()
         return v, aux, l[b['p0']] + l[b['p1']] + (e[b['p0']] * self.pair * e[b['p1']]).sum(-1)
 
-    def save(self, path):
-        sd = {k: v.detach().cpu().float() for k, v in self.state_dict().items() if k not in ('mf', 'itf')}
+    def save(self, path, rating=1400):
+        """For the engine; `rating`: the players' the network speaks for (both sides'), part of the field's bias there."""
+        sd = {k: v.detach().cpu().float() for k, v in self.state_dict().items() if k not in ('mf', 'itf', 'rate')}
+        sd['fld.bias'] = sd['fld.bias'] + (rating - 1400) / 300 * self.rate.detach().sum(0)
         sd['species.weight'] = sd['species.weight'][1:]; sd['move.weight'] = sd['move.weight'][1:]
         with open(path, 'wb') as f:
             f.write(b'SALN' + struct.pack('<I', len(sd)))
             for k, v in sd.items():
                 f.write(struct.pack('<I', len(k)) + k.encode() + struct.pack('<I', v.dim()) + struct.pack(f'<{v.dim()}I', *v.shape) + v.numpy().astype('<f4').tobytes())
+
+
+def weights(path):
+    """A network's weights from OUT.pt, or from the engine's own file (OUT.bin; what a rating added is then part of the field's bias)."""
+    if not path.endswith('.bin'):
+        return torch.load(path, weights_only=True)
+    d = open(path, 'rb').read(); assert d[:4] == b'SALN'; n, = struct.unpack_from('<I', d, 4); at = 8; sd = {}
+    for _ in range(n):
+        l, = struct.unpack_from('<I', d, at); name = d[at + 4:at + 4 + l].decode(); at += 4 + l
+        k, = struct.unpack_from('<I', d, at); shape = struct.unpack_from(f'<{k}I', d, at + 4); at += 4 + 4 * k; c = int(np.prod(shape))
+        sd[name] = torch.from_numpy(np.frombuffer(d, '<f4', c, at).copy()).view(*shape); at += 4 * c
+    for k in ('species.weight', 'move.weight'):   # the row for "none", which the engine has no use for
+        sd[k] = torch.cat([torch.zeros(1, sd[k].shape[1]), sd[k]])
+    return sd
 
 
 def make(T, spec):

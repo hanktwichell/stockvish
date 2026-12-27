@@ -27,19 +27,20 @@ let joint = p.choose(&battle);  p.saw(&battle, &what_they_did);  p.replace(&batt
 
 - **Search** (`src/search.rs`). A tree of matrix games. Each new position gets the game between both sides' likely actions, one turn
   ahead with middle rolls; walks down the tree roll real dice, add a position, and solve the games again on the way back.
-- **Values** (`src/value.rs`, `data/judge.net`). From v1.9 on a larger network judges the search's positions; what it learned from is [below](#v110-a-judge-taught-by-results). The small one
-  (`src/net.rs`, `data/value.net`), trained on self-play, is what the predictions see, and it picks which moves are looked at inside the tree.
-- **Predictions** (`src/foresee.rs`). Three small networks give the chance of each action of the other side, from how it does against
+- **Values** (`src/value.rs`, `data/judge.net`). From v1.9 on a larger network judges the search's positions; what it learned from is [below](#v110-a-judge-taught-by-results), and grew again in [v1.11](#v111-play-the-favourite-and-count-on-predictions-only-where-they-fit). The small one
+  (`src/net.rs`, `data/value.net`), trained on self-play, is what the predictions see; its sister `data/brief.net` picks which moves are looked at inside the tree.
+- **Predictions** (`src/foresee.rs`), in a turn only on the ladder since [v1.11](#v111-play-the-favourite-and-count-on-predictions-only-where-they-fit). Five small networks give the chance of each action of the other side, from how it does against
   likely, balanced and worst answers, what kind of action it is, and which moves they are. `data/ladder.net` learned what our
-  opponents chose in about 7,400 of our own ladder games; `data/dragonite.net` learned Dragonite's choices; `data/people.net` learned what people did in public
-  replays with open team sheets.
+  opponents chose in our own ladder games, and `data/open.net` the same for best of three (both a larger kind since [v1.12](#v112-knowing-the-two-ladders)); `data/dragonite.net` learned Dragonite's choices; `data/people.net` learned what people did in public
+  replays with open team sheets; `data/salamence.net` learned Salamence's.
 - **Who is it?** Before the first move the opponent is one of the ladder's regulars (0.3), Dragonite (0.3), an ordinary player (0.25) or somebody else (0.15). Each action seen moves
-  those chances, by how likely each kind was to take it. In the first game of the tree the other side plays the three predictions,
+  those chances, by how likely each kind was to take it. In the first game of the tree the other side plays the predictions,
   mixed by those chances, with a share of at most 0.95, less the chance of somebody else; otherwise it plays its best answer.
 - **What they'll bring** (`src/picks.rs`). At team preview three more networks give the chance of each of the other side's 90 ways to bring four,
   from how the plan does in our own table of the matchup, what each Pokémon can do in it, and what players do with that species and
   item, alone and in pairs. `data/ladder.picks` learned from our opponents and `data/dragonite.picks` from our own bots, both in our ladder
   games; `data/people.picks` learned from the replays. The search counts on them as it does in a turn: the other side brings what is predicted with that share, else its best answer.
+- **What it plays.** From v1.11 on always the likeliest action of its mix. Its leads and backs are still drawn.
 - **Hidden sets** (`search_worlds`). `ladder/` gets guesses at the full sets from the harness, weighed as the first engine weighs them.
   The search runs in eight of them at once (six at preview). Ours is one mix for all of them, because we can't tell them apart; the
   opponent knows its sets, so it answers in each.
@@ -374,6 +375,128 @@ What saves time wins at half a second and loses at two: test at the time it will
 
 Ladder checks, closed and open sheets, ten games at once: 420 games, 3,181 decisions, no illegal move and no fallback; five times Showdown refused a Protect that a hidden Imprison sealed, and the next choice was legal. Slowest move 2.0 s, slowest preview 7.8 s, largest process 54 MB.
 
+## v1.11: play the favourite, and count on predictions only where they fit
+
+Three candidates with a better judge came out even with v1.10: 798-800, 831-769 (51.9% ± 2.5) and 1,620-1,580 (50.6% ± 1.7). So the question became what else costs games. Two programs answered it with
+the same positions for everyone: both sides' choices of two players are played out by Salamence's policy, 200 games each to look and to confirm, open sheets, 0.3 s a move. In win chance a game and side:
+
+| Change to v1.10 | confirmed on held-back games |
+|---|---|
+| **no predictions in a turn's search, and always the likeliest action** | **+4.6 points ± 2.5** |
+| the third candidate with both | +5.3 ± 2.8 |
+| the third candidate, only always the likeliest | +1.9 |
+| Salamence v1.0 for comparison | +3.8 ± 2.5 |
+
+Real dice instead of middle rolls in the first turn's game, a bonus for Protect and a wider first game gained nothing.
+
+**On the ladder the predictions stay.** Its regulars do what `ladder.net` expects of them; other engines don't. `replies` on 7,088 turns of 6,137 ladder games played after the networks were trained, 0.2 s a choice, always the likeliest,
+change in win chance a turn when the predictions are dropped:
+
+| judged by | |
+|---|---|
+| our simulator and network | -1.2 points ± 0.3 |
+| the first engine's | -0.9 ± 0.3 |
+| playing on to the end | -1.0 ± 0.4 |
+
+Playing the likeliest instead of drawing costs nothing there (0.0 ± 0.1). So there are two settings:
+
+- **on the ladder `TYR_TURN=0.95`** (as v1.10 did),
+- against other engines nothing (0 is built in). `trust` in the info line then stays 0.00.
+
+At team preview both still count on what is predicted and draw from the mix; `TYR_TRUST` is as before. `TYR_SHARP=1 TYR_TURN=0.95` plays as v1.10 did.
+
+The third candidate's parts are in it too:
+
+- **A larger judge** (462,000 numbers instead of 200,000), which learned the average judgement of four, and results: `strong` plays the games, `tools/train.py` the four, `tools/distill.py` the one. On the turns of
+  recorded matches its log loss is 0.390, v1.10's 0.394. The second small network (`data/brief.net`), taught by it, narrows the actions looked at inside the tree; `value.net` is still what the predictions see.
+- **A switch in the middle of a turn** (U-turn, Eject Button): the rest of the turn is now played before the position is judged. Before, the search took the turn as over.
+- At preview, plans that share Pokémon learn from each other's games.
+- `dragonite.net` learned again from newer versions, and `salamence.net` is new; `TYR_TRUST` can name its chance as a fourth of five values.
+
+Against v1.10, 2 s a move, 1.5 s of preview, 100 tournament teams, no predictions in the turns:
+
+| | won-lost | score |
+|---|---|---|
+| open sheets | 463-337 | 57.9% ± 3.4 |
+| hidden sheets | 425-375 | 53.1% ± 3.5 |
+| **together** | **888-712** | **55.5% ± 2.4** |
+
+The rule was fixed before the first game: 1,600 games, passed at z ≥ 2.80, else 1,600 more. z was 4.4. The same games for both against others:
+
+| | v1.11 | v1.10 | difference |
+|---|---|---|---|
+| Salamence v1.0, open, 480 games, 0.7 s | 48.1% | 42.5% | +5.6 ± 6.0 |
+| Salamence v1.0, hidden, 480 games, 0.7 s | 50.4% | 47.7% | +2.7 ± 6.1 |
+| Dragonite v1.7, hidden, 1,000 games, 0.5 s | 60.8% | 58.5% | +2.3 ± 4.1 |
+
+The ladder's exact setup (`TYR_TURN=0.95`, 2 s, 7.5 s of preview) against v1.10 with the same, our 15 teams, each remembering its own earlier games:
+
+| | won-lost | score |
+|---|---|---|
+| open sheets | 205-195 | 51.2% ± 4.9 |
+| hidden sheets | 220-180 | 55.0% ± 4.9 |
+| **together** | **425-375** | **53.1% ± 3.5** |
+
+**On real ladder turns it is no better than v1.10.** On the 7,088 turns above, as set up for the ladder: 0.0 ± 0.3 points a turn by each one's own judge, -0.1 ± 0.2 by the first engine's, -0.1 ± 0.3 played out. The gain is against engines.
+
+Ladder checks in that setup, closed and open sheets, ten games at once: 420 games, 3,191 decisions, no error, no illegal move, no fallback. Slowest move 2.0 s, slowest preview 7.8 s, largest process 47 MB. The first
+run had eight fallbacks: when Zoroark falls while it looks like a partner, the harness's record can show nobody of theirs standing, and only Protect was left to choose. Whoever is known to be alive now takes the slot.
+
+**Known weakness: it dawdles in won games.** Once every action looks certain to win, the favourite is any of them, and it can spend twenty turns on Ally Switch and Protect; one game in 200 against a random player was lost that way. v1.10
+does it as often (10 of 200 games over ten turns for both).
+
+## v1.12: knowing the two ladders
+
+On the ladder v1.11 wins by foreseeing what its regulars do, so v1.12 foresees them better. Our opponents there are few (in the newest 2,287 games 38 players, the ten commonest in 90% of the games),
+and what they play changes from day to day.
+
+- **A larger predictor of moves** (`Knows` in `src/foresee.rs`, 114,000 numbers, `tools/knows.py`) that also sees who acts and on whom, items, HP, who moves first, what falls, last moves, boosts and field. The old one saw how an action
+  scores, not which Pokémon does it.
+- **The predictor of what they bring, fitted again.** `ladder.picks` was from 7,439 older games and had gone stale: on newer ones it was hardly better than guessing evenly. **Fit both again with every version**, with more weight on the newest games.
+- **A pair for each ladder.** Best-of-three has regulars of its own, one of them in 46% of our matches, and the predictors had never learned from it. `open.net` and `open.picks` learned from 6,994 of our public replays
+  (`tools/bo3_games.py`) and the newer games of the normal ladder. `TYR_LADDER=open` chooses them. One pair for both did worse on the normal ladder.
+- **More weight on them**: `TYR_TRUST=0.9/0.02/0.05/0.95` on both ladders.
+- **`press`**: a won position is worth a little more when it is closer to its end (0.05 at most). v1.11 stalled in games it had won: against a player that picks at random 14 of 600 games went past turn ten, now 3, and it lost 4, now 1.
+- Zoroark: when its partner falls and the disguised one still stands, the right Pokémon acts.
+
+On games played after everything it learned from (surprise: lower is better; the first guess, of 39 actions on average, or 90 plans):
+
+| | v1.11 | v1.12's kind |
+|---|---|---|
+| moves, normal ladder, 15,794 decisions | 2.043, first guess right 38.1% | **1.894, 41.8%** |
+| picks, normal ladder, 1,742 games | 4.088, 10.6% | **3.122, 23.4%** |
+| the same, with what is remembered of the player | 3.25 | **2.82** |
+| moves, best of three, 13,533 decisions | 2.134, 35.5% (`people.net`) | **1.924, 40.4%** |
+| picks, best of three, 1,749 games | 3.776, 7.3% (`people.picks`) | **2.724, 31.1%** |
+
+What shipped was fitted again on all games, those too. Change in win chance a turn over v1.11's settings on the same games (`replies`, 0.2 s a choice):
+
+| judged by | normal ladder, 12,493 turns | best of three, 5,396 turns |
+|---|---|---|
+| our simulator and network | +0.62 points ± 0.19 | +1.01 ± 0.34 |
+| the first engine's | +0.47 ± 0.17 | +0.67 ± 0.30 |
+| playing on to the end | +0.46 ± 0.24 | +1.23 ± 0.43 |
+
+And at team preview (`brought`): +0.85 points a game ± 0.37 on the normal ladder, +1.0 ± 0.7 in best of three.
+
+Telling the predictor who the opponent is, or its exact team, added next to nothing (1.880 against 1.895).
+
+The rule, fixed before the first result: v1.12 passes if it gains on real ladder turns by more than the error with no judge clearly against it and isn't behind v1.11 in games with the ladder's setup, is no worse against Salamence and Dragonite, and makes
+no mistakes. This isn't the rule v1.11 had to pass (a match at 2 s a move): off the ladder the two play nearly the same, as predictions are off in turns there.
+
+| against | games | v1.11 | v1.12 | difference |
+|---|---|---|---|---|
+| v1.11, the ladder's setup, half open and half hidden | 800 | | 52.8% ± 3.5 | not behind; the lead is inside the error |
+| Salamence v1.0, open sheets, 0.7 s | 480 | 48.1% | 44.2% | -4.0 ± 5.7 |
+| the same, hidden | 480 | 50.4% | 47.1% | -3.3 ± 5.9 |
+| Salamence, both | 960 | 49.3% | 45.6% | **-3.6 ± 4.1** |
+| Dragonite v1.7, hidden, 0.5 s | 1,000 | 60.8% | 61.4% | +0.6 ± 4.0 |
+
+Each line from the second on is the same games for both versions. Salamence is inside the error, as the rule asked, but only just, and both halves lean the same way: **v1.12 may be a little weaker than v1.11 against Salamence**,
+where predictions made for the ladder don't fit. Matches against engines are where to look first next time.
+
+Safety, 420 games with the ladder's settings: no errors, illegal moves or fallbacks; slowest move 2.0 s, slowest preview 7.8 s, with 130 restarts in the middle of games.
+
 ## Predicting people
 
 v1.3's reason to be: the ladder networks know our regulars, nearly all bots. `tools/replay_games.py` reads public best-of-three replays with open
@@ -441,9 +564,9 @@ cargo build --release --manifest-path tyranitar/ladder/Cargo.toml
 ```
 
 and then `engine/harness/battle.js` with `--p1 eng:2000:cts:pv=7500:ad:tp:path=../tyranitar/ladder/target/release/tyranitar-engine`. `ad` tells it what
-the opponent did. With memory, add `mem=FILE:mw=0.9/4:own`. `TYR_WORLDS` and `TYR_TRUST` are described in `ladder/src/main.rs`.
+the opponent did. With memory, add `mem=FILE:mw=0.9/4:own`. On the ladder also set `TYR_TURN=0.95 TYR_TRUST=0.9/0.02/0.05/0.95`, and in best of three `TYR_LADDER=open` too. `TYR_WORLDS`, `TYR_TRUST`, `TYR_TURN` and `TYR_SHARP` are described in `ladder/src/main.rs`.
 
 The ladder networks: `tools/ladder_decisions.js` turns ladder games into decisions, `ladder/`'s `decisions` turns those into inputs, and
-`tools/foresee.py` fits it. With `PREVIEW=BOOK.json` the same script guesses sets from preview alone, for `picks` and
+`tools/knows.py` fits it (`tools/foresee.py`, with `decisions`' `plain`, fits the smaller kind). `tools/bo3_games.py` gets best-of-three games from public replays. With `PREVIEW=BOOK.json` the same script guesses sets from preview alone, for `picks` and
 `tools/picks.py`. `replies` and `brought` are the tests above. `selfplay` writes training games, `foresee` does the same for games against
 Dragonite, and `arena` plays two settings against each other.

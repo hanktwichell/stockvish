@@ -1,0 +1,144 @@
+|t:|1798290172
+|gametype|doubles
+|player|p1|Stockvishy|266|1838
+|player|p2|Opponent|102|1838
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798290181
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798290199
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-fail|p1a: Metagross|unboost|[from] ability: Clear Body|[of] p1a: Metagross
+|-unboost|p1b: Indeedee|atk|1
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Stomping Tantrum|p2a: Staraptor
+|-immune|p2a: Staraptor
+|move|p1b: Indeedee|Psychic|p2a: Staraptor
+|-damage|p2a: Staraptor|44/100
+|move|p2b: Farigiraf|Psychic|p1b: Indeedee
+|-resisted|p1b: Indeedee|1
+|-damage|p1b: Indeedee|143/177
+|
+|upkeep
+|turn|2
+|
+|t:|1798290216
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Metagross
+|-damage|p1a: Metagross|94/155
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Metagross|Iron Head|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|move|p1b: Indeedee|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798290217
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798290229
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Metagross|Iron Head|p2b: Farigiraf
+|-damage|p2b: Farigiraf|42/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|67/100|[from] item: Sitrus Berry
+|move|p1b: Indeedee|Psychic|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|cant|p2b: Farigiraf|flinch
+|
+|upkeep
+|turn|4
+|
+|t:|1798290237
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p1b: Indeedee|Helping Hand|p1a: Metagross
+|-singleturn|p1a: Metagross|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Metagross|Iron Head|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798290238
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798290243
+|move|p1a: Metagross|Stomping Tantrum|p2a: Heatran
+|-supereffective|p2a: Heatran|2
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p2b: Basculegion|Last Respects|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|move|p1b: Indeedee|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|52/100
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798290246
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|turn|6
+|
+|t:|1798290249
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Regidrago|Earth Power|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Indeedee|Psychic|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798290251
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|move|p1b: Indeedee|Protect|p1b: Indeedee
+|-singleturn|p1b: Indeedee|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1a: Regidrago|250/277|[from] item: Life Orb
+|
+|win|Stockvishy

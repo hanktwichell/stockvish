@@ -1,0 +1,112 @@
+|t:|1798314643
+|gametype|doubles
+|player|p1|Opponent|102|1646
+|player|p2|Stockvishy|266|1791
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798314651
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798314657
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, F
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2b: Raichu|Zap Cannon|p1b: Tatsugiri
+|-damage|p1b: Tatsugiri|48/100
+|-status|p1b: Tatsugiri|par
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|7/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|31/100|[from] item: Sitrus Berry
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1b: Tatsugiri|Baton Pass|p1b: Tatsugiri
+|
+|t:|1798314658
+|switch|p1b: Torkoal|Torkoal, L50, F|100/100|[from] Baton Pass
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798314664
+|switch|p2a: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Torkoal|atk|1
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Torkoal|Eruption|p2a: Incineroar|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|103/202
+|move|p1a: Farigiraf|Psychic Noise|p2a: Incineroar
+|-immune|p2a: Incineroar
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798314667
+|move|p1a: Farigiraf|Helping Hand|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Helping Hand|[of] p1a: Farigiraf
+|move|p2a: Incineroar|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2a: Incineroar
+|move|p1b: Torkoal|Eruption|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Incineroar
+|faint|p2b: Raichu
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798314669
+|switch|p2a: Kingambit|Kingambit, L50, M|187/207
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798314671
+|move|p1b: Torkoal|Eruption|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Basculegion|7/195
+|faint|p2a: Kingambit
+|move|p1a: Farigiraf|Psychic Noise|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

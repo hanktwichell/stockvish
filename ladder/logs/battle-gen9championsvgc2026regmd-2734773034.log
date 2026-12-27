@@ -1,0 +1,210 @@
+|t:|1798311889
+|gametype|doubles
+|player|p1|Opponent|102|1739
+|player|p2|Stockvishy|266|1782
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798311910
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Archaludon|Archaludon, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798311939
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1a: Sneasler|Fake Out|p2b: Dragonite
+|-damage|p2b: Dragonite|158/168
+|cant|p2b: Dragonite|flinch
+|move|p1b: Archaludon|Electro Shot||[still]
+|-prepare|p1b: Archaludon|Electro Shot
+|-boost|p1b: Archaludon|spa|1
+|move|p2a: Milotic|Scald|p1a: Sneasler
+|-damage|p1a: Sneasler|63/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798311957
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p1b: Archaludon|Electro Shot|p2a: Milotic|[from] lockedmove
+|-activate|p2a: Milotic|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798311986
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|move|p2b: Dragonite|Heat Wave|p1a: Primarina|[spread] p1a,p1b
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|87/100
+|-damage|p1b: Archaludon|72/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Milotic|Scald|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|73/100
+|move|p1b: Archaludon|Aura Sphere|p2a: Milotic
+|-damage|p2a: Milotic|131/202
+|
+|-heal|p1a: Primarina|79/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798312000
+|move|p2b: Dragonite|Dragon Pulse|p1b: Archaludon
+|-damage|p1b: Archaludon|27/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p2a: Milotic|Ice Beam|p1b: Archaludon
+|-crit|p1b: Archaludon
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p1a: Primarina|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|14/168
+|
+|-heal|p1a: Primarina|85/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798312001
+|switch|p1b: Sneasler|Sneasler, L50, F|63/100
+|turn|5
+|
+|t:|1798312011
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p1a: Primarina|92/100|[from] item: Leftovers
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798312022
+|move|p1b: Sneasler|Close Combat|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Dragonite
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Milotic|Scald|p1b: Sneasler
+|-damage|p1b: Sneasler|24/100
+|-status|p1b: Sneasler|brn
+|move|p1a: Primarina|Moonblast|p2a: Milotic
+|-damage|p2a: Milotic|28/202
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|78/202|[from] item: Sitrus Berry
+|
+|-heal|p1a: Primarina|98/100|[from] item: Leftovers
+|-damage|p1b: Sneasler|18/100 brn|[from] brn
+|upkeep
+|
+|t:|1798312024
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|7
+|
+|t:|1798312031
+|move|p2b: Rillaboom|Grassy Glide|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p1b: Sneasler|Gunk Shot|p2a: Milotic
+|-damage|p2a: Milotic|23/202
+|-status|p2a: Milotic|psn
+|move|p2a: Milotic|Ice Beam|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2a: Milotic|35/202 psn|[from] Grassy Terrain
+|-damage|p2a: Milotic|10/202 psn|[from] psn
+|upkeep
+|
+|t:|1798312032
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Rillaboom|atk|1
+|turn|8
+|
+|t:|1798312034
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2a: Milotic|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Milotic|0 fnt
+|-damage|p2b: Rillaboom|21/207
+|faint|p2a: Milotic
+|move|p2b: Rillaboom|U-turn|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|92/100
+|
+|t:|1798312035
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155|[from] U-turn
+|
+|upkeep
+|
+|t:|1798312035
+|switch|p2a: Rillaboom|Rillaboom, L50, M|21/207
+|turn|9
+|
+|t:|1798312038
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|
+|-heal|p2a: Rillaboom|33/207|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798312040
+|move|p1a: Salamence|Hyper Voice|p2b: Sneasler|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Rillaboom
+|faint|p2b: Sneasler
+|
+|win|Opponent

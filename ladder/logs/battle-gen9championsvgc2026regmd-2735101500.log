@@ -1,0 +1,108 @@
+|t:|1798383081
+|gametype|doubles
+|player|p1|Opponent|266|1814
+|player|p2|Stockvishy|170|1716
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Farigiraf, L50, F|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798383089
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Whimsicott|Whimsicott, L50, F|137/137
+|turn|1
+|
+|t:|1798383097
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2b: Whimsicott|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|67/100
+|move|p2a: Metagross|Psychic Fangs|p1a: Primarina
+|-damage|p1a: Primarina|1/100
+|move|p1a: Primarina|Hyper Voice|p2b: Whimsicott|[spread] p2a,p2b
+|-resisted|p2b: Whimsicott|1
+|-damage|p2a: Metagross|85/155
+|-damage|p2b: Whimsicott|90/137
+|-damage|p1a: Primarina|0 fnt|[from] item: Life Orb
+|faint|p1a: Primarina
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798383100
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|2
+|
+|t:|1798383105
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|detailschange|p1a: Heatran|Heatran-Mega, L50, F
+|-mega|p1a: Heatran|Heatran|Heatranite
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Heatran|Heat Wave|p2a: Metagross|[spread] p2a
+|-activate|p2b: Whimsicott|move: Protect
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|
+|upkeep
+|
+|t:|1798383107
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|turn|3
+|
+|t:|1798383110
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1a: Heatran|Flash Cannon|p2b: Indeedee
+|-damage|p2b: Indeedee|75/177
+|move|p1b: Regidrago|Dragon Energy|p2b: Indeedee|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2a: Regidrago
+|faint|p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798383112
+|switch|p2a: Whimsicott|Whimsicott, L50, F|90/137
+|turn|4
+|
+|t:|1798383114
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Heatran|Flash Cannon|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798383116
+|move|p1b: Farigiraf|Psychic|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|Opponent

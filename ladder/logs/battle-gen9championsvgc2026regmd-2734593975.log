@@ -1,0 +1,123 @@
+|t:|1798273339
+|gametype|doubles
+|player|p1|Opponent|102|1925
+|player|p2|StockvishSalamence|1|2060
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798273358
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798273385
+|move|p2a: Raichu|Fake Out|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|96/100
+|move|p1b: Basculegion|Liquidation|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|cant|p1a: Heatran|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Heatran
+|-crit|p1a: Heatran
+|-damage|p1a: Heatran|14/100
+|
+|upkeep
+|
+|t:|1798273386
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|2
+|
+|t:|1798273408
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|57/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1798273408
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798273420
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798273424
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|56/100
+|-damage|p2a: Staraptor|161/189|[from] Recoil
+|move|p1b: Basculegion|Liquidation|p2b: Kingambit
+|-damage|p2b: Kingambit|115/207
+|
+|upkeep
+|
+|t:|1798273425
+|switch|p1a: Heatran|Heatran, L50, F|14/100
+|turn|5
+|
+|t:|1798273427
+|move|p2a: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Heatran
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|35/189
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishSalamence

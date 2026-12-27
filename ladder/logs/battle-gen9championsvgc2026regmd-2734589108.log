@@ -1,0 +1,171 @@
+|t:|1798271948
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1963
+|player|p2|Opponent|170|2262
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Charizard, L50, F|
+|teampreview|4
+|
+|t:|1798271962
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|1
+|
+|t:|1798271965
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|140/207
+|
+|upkeep
+|turn|2
+|
+|t:|1798271968
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|43/100
+|move|p2a: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|108/207
+|-damage|p1b: Staraptor|129/189
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-damage|p1b: Staraptor|51/189
+|-status|p1b: Staraptor|psn|[from] ability: Poison Touch|[of] p2b: Sneasler
+|move|p1b: Staraptor|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Regidrago
+|
+|-damage|p1b: Staraptor|28/189 psn|[from] psn
+|upkeep
+|
+|t:|1798271969
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|turn|3
+|
+|t:|1798271971
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Charizard|Heat Wave|p1a: Ceruledge|[spread] 
+|-activate|p1b: Staraptor|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|
+|-damage|p1b: Staraptor|5/189 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798271974
+|move|p2b: Sneasler|Rock Slide|p1b: Staraptor|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|58/150
+|-damage|p1b: Staraptor|0 fnt
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|95/150|[from] item: Sitrus Berry
+|faint|p1b: Staraptor
+|move|p2a: Charizard|Scorching Sands|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|29/150
+|move|p1a: Ceruledge|Bitter Blade|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|56/100
+|-heal|p1a: Ceruledge|67/150|[from] drain|[of] p2a: Charizard
+|
+|upkeep
+|
+|t:|1798271974
+|switch|p1b: Kingambit|Kingambit, L50, M|108/207
+|turn|5
+|
+|t:|1798271977
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|55/100
+|move|p2b: Sneasler|Rock Slide|p1a: Ceruledge|[spread] p1b
+|-activate|p1a: Ceruledge|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|93/207
+|
+|upkeep
+|turn|6
+|
+|t:|1798271979
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p1a: Ceruledge|Shadow Sneak||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Shadow Sneak|[of] p1a: Ceruledge
+|move|p1b: Kingambit|Sucker Punch||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1b: Kingambit
+|move|p2b: Sneasler|Rock Slide|p1a: Ceruledge|[spread] p1a
+|-miss|p2b: Sneasler|p1b: Kingambit
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|upkeep
+|
+|t:|1798271980
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|7
+|
+|t:|1798271983
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Ninetales|Encore|p2b: Sneasler
+|-start|p2b: Sneasler|Encore
+|move|p2a: Farigiraf|Psychic|p1a: Ninetales
+|-damage|p1a: Ninetales|90/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798271985
+|move|p2b: Sneasler|Close Combat|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Ninetales
+|
+|win|Opponent

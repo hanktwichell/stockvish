@@ -1,0 +1,33 @@
+{
+ "id": "dragonite-1.4",
+ "name": "Dragonite v1.4",
+ "commit": "d26eae8",
+ "bytes": 1734918,
+ "wasm": "engine.wasm.gz",
+ "scripts": [
+  "../shared/harness-3e91e05c7e.js.gz"
+ ],
+ "files": {
+  "engine/data/candidates/human_policy_v131.json": "../shared/human_policy_v131-39af4e4c13.json.gz",
+  "engine/data/candidates/vnet_v131.json": "../shared/vnet_v131-4a992bf4d1.json.gz",
+  "engine/data/dex.json": "../shared/dex-2c38e639fc.json.gz",
+  "engine/data/eval_weights.json": "../shared/eval_weights-2004feb707.json.gz",
+  "engine/data/human_policy.json": "../shared/human_policy-f0efc27f23.json.gz",
+  "engine/data/synth_sets.json": "../shared/synth_sets-6b99d51a0d.json.gz",
+  "engine/data/usage.json": "../shared/usage-08abf3ab33.json.gz",
+  "engine/data/vnet_weights.json": "../shared/vnet_weights-64b76ae4d0.json.gz",
+  "play/dex.json": "../shared/showdown-be113efd67.json.gz"
+ },
+ "pageOnly": [
+  "play/dex.json"
+ ],
+ "env": {},
+ "sheets": {
+  "open": {
+   "spec": "eng:2000:ots:pv=2400:w=/engine/data/candidates/vnet_v131.json:h=/engine/data/candidates/human_policy_v131.json:pick=max:ad:style=greedy:te=5"
+  },
+  "closed": {
+   "spec": "eng:2000:cts:pv=2400:w=/engine/data/candidates/vnet_v131.json:h=/engine/data/candidates/human_policy_v131.json:pick=max:ad:style=greedy:te=5"
+  }
+ }
+}

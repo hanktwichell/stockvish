@@ -1,0 +1,144 @@
+|t:|1798260889
+|gametype|doubles
+|player|p1|Opponent|101|1903
+|player|p2|Stockvishy|266|2015
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798260898
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798260901
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Double-Edge|p2b: Rillaboom
+|-damage|p2b: Rillaboom|77/204
+|-damage|p2b: Rillaboom|46/204
+|-hitcount|p2b: Rillaboom|2
+|-damage|p1a: Kangaskhan|75/100|[from] Recoil
+|move|p2b: Rillaboom|Wood Hammer|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798260903
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|switch|p1a: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|2
+|
+|t:|1798260905
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Torkoal|Earth Power|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/202
+|move|p2a: Arcanine|Head Smash|p1a: Torkoal
+|-supereffective|p1a: Torkoal|1
+|-damage|p1a: Torkoal|0 fnt
+|faint|p1a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|13/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798260906
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|3
+|
+|t:|1798260909
+|move|p1b: Sylveon|Hyper Voice|p2a: Arcanine|[spread] p2a,p2b
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|-damage|p2b: Raichu|50/137
+|faint|p2a: Arcanine
+|move|p1a: Farigiraf|Psychic Noise|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798260912
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|turn|4
+|
+|t:|1798260915
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2a: Annihilape
+|-activate|p2a: Annihilape|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798260917
+|move|p1b: Sylveon|Hyper Voice|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|19/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|65/187|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Thunderbolt|p2a: Annihilape
+|-damage|p2a: Annihilape|31/187
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Annihilape|42/187|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798260919
+|move|p2a: Annihilape|Drain Punch|p1a: Farigiraf
+|-damage|p1a: Farigiraf|55/100
+|-heal|p2a: Annihilape|93/187|[from] drain|[of] p1a: Farigiraf
+|move|p1a: Farigiraf|Thunderbolt|p2a: Annihilape
+|-damage|p2a: Annihilape|58/187
+|move|p1b: Sylveon|Hyper Voice|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|win|Opponent

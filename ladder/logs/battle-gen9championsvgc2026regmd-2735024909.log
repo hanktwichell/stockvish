@@ -1,0 +1,196 @@
+|t:|1798364529
+|gametype|doubles
+|player|p1|Opponent|2|2051
+|player|p2|StockvishSalamence|102|1998
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798364537
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|turn|1
+|
+|t:|1798364540
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Delphox|Heat Wave|p2a: Kingambit|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-start|p2b: Ceruledge|ability: Flash Fire
+|move|p1b: Sylveon|Hyper Voice|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-resisted|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|117/150
+|
+|upkeep
+|turn|2
+|
+|t:|1798364542
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Delphox|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798364545
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Delphox|Encore|p2b: Ceruledge
+|-start|p2b: Ceruledge|Encore
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sylveon
+|-damage|p1b: Sylveon|27/100
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1b: Sylveon
+|move|p1b: Sylveon|Yawn|p2b: Ceruledge
+|-start|p2b: Ceruledge|move: Yawn|[of] p1b: Sylveon
+|
+|upkeep
+|turn|4
+|
+|t:|1798364547
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Delphox|Encore||[still]
+|-fail|p1a: Delphox
+|move|p1b: Sylveon|Hyper Voice|p2b: Ninetales|[spread] p2a,p2b
+|-damage|p2a: Kingambit|107/207
+|-damage|p2b: Ninetales|72/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798364549
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ninetales|Blizzard|p1a: Delphox|[spread] p1b
+|-activate|p1a: Delphox|move: Protect
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|-weather|Snowscape|[upkeep]
+|-end|p2a: Kingambit|Encore
+|upkeep
+|
+|t:|1798364549
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|6
+|
+|t:|1798364552
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1a: Delphox|Heat Wave|p2b: Ninetales|[spread] 
+|-activate|p2b: Ninetales|move: Protect
+|-start|p2a: Ceruledge|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798364554
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|45/100
+|move|p1a: Delphox|Encore|p2b: Ninetales
+|-start|p2b: Ninetales|Encore
+|move|p2b: Ninetales|Protect||[still]
+|-fail|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798364556
+|switch|p2b: Kingambit|Kingambit, L50, M|107/207
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Delphox|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Basculegion|Last Respects|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-weather|none
+|upkeep
+|
+|t:|1798364556
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Delphox|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|9
+|
+|t:|1798364559
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|38/100
+|move|p1a: Delphox|Psychic|p2b: Staraptor
+|-damage|p2b: Staraptor|69/189
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2b: Staraptor|44/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798364559
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|turn|10
+|
+|t:|1798364561
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|
+|win|StockvishSalamence

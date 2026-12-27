@@ -1,0 +1,128 @@
+|t:|1798349632
+|gametype|doubles
+|player|p1|Opponent|170|1705
+|player|p2|Stockvishy|170|1800
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798349640
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798349642
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p2b: Regidrago|Dragon Energy|p1a: Farigiraf|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Farigiraf|11/100
+|-damage|p1b: Kingambit|54/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|36/100|[from] item: Sitrus Berry
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798349645
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Indeedee
+|-supereffective|p2a: Indeedee|1
+|-damage|p2a: Indeedee|0 fnt
+|-damage|p1b: Kingambit|38/100|[from] item: Rocky Helmet|[of] p2a: Indeedee
+|faint|p2a: Indeedee
+|-damage|p1b: Kingambit|28/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Psychic|p2b: Regidrago
+|-damage|p2b: Regidrago|111/277
+|move|p2b: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1a,p1b
+|-crit|p1a: Farigiraf
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Farigiraf|0 fnt
+|-damage|p1b: Kingambit|10/100
+|faint|p1a: Farigiraf
+|-damage|p2b: Regidrago|84/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798349647
+|switch|p1a: Delphox|Delphox, L50, M|100/100
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|turn|3
+|
+|t:|1798349650
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Charizard
+|-damage|p2a: Charizard|19/155
+|-damage|p1b: Kingambit|1/100|[from] item: Life Orb
+|move|p2b: Regidrago|Draco Meteor|p1a: Delphox
+|-damage|p1a: Delphox|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Delphox
+|-damage|p2b: Regidrago|57/277|[from] item: Life Orb
+|move|p2a: Charizard|Heat Wave|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798349650
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|4
+|
+|t:|1798349652
+|move|p1a: Sneasler|Fake Out|p2a: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p2b: Regidrago|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|48/100
+|-damage|p2b: Regidrago|30/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798349652
+|switch|p2a: Whimsicott|Whimsicott, L50, F|137/137
+|turn|5
+|
+|t:|1798349654
+|move|p2b: Regidrago|Earth Power|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Regidrago|3/277|[from] item: Life Orb
+|
+|win|Stockvishy

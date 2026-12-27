@@ -1,0 +1,250 @@
+{
+ "stockvishtyranitar": {
+  "account": "StockvishTyranitar",
+  "version": "tyranitar-1.12",
+  "queue": [
+   {
+    "file": "t-03.txt",
+    "style": "mixed",
+    "why": "the team v1.11 was playing when v1.12 took over, so the two versions can be compared",
+    "pinned": true
+   },
+   {
+    "file": "t-00.txt",
+    "style": "mixed",
+    "why": "v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared"
+   },
+   {
+    "file": "team-01.txt",
+    "style": "mixed",
+    "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
+   },
+   {
+    "file": "t-forge-floette-kingambit.txt",
+    "style": "mixed",
+    "why": "86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-garchompz-floette.txt",
+    "style": "mixed",
+    "why": "85% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-02.txt",
+    "style": "mixed",
+    "why": "81% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-08.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-04.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-05.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-06.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-07.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-10.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-martyrs.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-perish-gengar.txt",
+    "style": "mixed",
+    "why": "the owner asked for all teams with Tyranitar’s spreads"
+   },
+   {
+    "file": "t-09.txt",
+    "style": "mixed",
+    "why": "with Tyranitar’s spreads, its best team against simulated ladder opponents: 92% of 800 games"
+   }
+  ]
+ },
+ "stockvishdragonite": {
+  "account": "StockvishDragonite",
+  "version": "1.9",
+  "queue": [
+   {
+    "file": "n-team-s-basculegion-regidrago.txt",
+    "style": "cautious",
+    "pinned": true,
+    "why": "Team S with Basculegion and Regidrago for Glimmora and Raichu won 7.8 ± 2.0 points more than Team S with Dragonite’s spreads over 4,512 simulated games each"
+   },
+   {
+    "file": "n-martyrs-staraptor-regidrago.txt",
+    "style": "cautious",
+    "pinned": true,
+    "why": "the owner chose it to follow the new Team S, on the same version, settings and memory, so the two teams can be compared"
+   },
+   {
+    "file": "d-00.txt",
+    "style": "cautious",
+    "pinned": true,
+    "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
+   },
+   {
+    "file": "x-garchompz-floette.txt",
+    "style": "greedy",
+    "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents"
+   },
+   {
+    "file": "x-team-a-fake-out.txt",
+    "style": "greedy",
+    "pinned": true,
+    "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
+   },
+   {
+    "file": "team-01.txt",
+    "style": "greedy",
+    "why": "149-50 on the ladder, our best record"
+   }
+  ],
+  "next": {
+   "version": "1.12",
+   "keep": true,
+   "from": "Dragonite v1.12 plays one round, as the owner approved. ",
+   "notes": "Plays one round of 250 games with the new Team S, as the owner approved, so it can be compared with v1.9’s round with the same team. v1.9 then goes on with its own list, and keeps best of three.",
+   "queue": [
+    {
+     "file": "n-team-s-basculegion-regidrago.txt",
+     "style": "cautious",
+     "pinned": true,
+     "why": "v1.9 went 159-91 with this team, a performance of 2116 ± 79, so the two versions can be compared"
+    }
+   ],
+   "next": {
+    "version": "1.9",
+    "keep": false,
+    "from": "Dragonite v1.9 goes on after v1.12’s round. ",
+    "queue": [
+     {
+      "file": "n-team-s-basculegion-regidrago.txt",
+      "style": "cautious",
+      "pinned": true,
+      "why": "Team S with Basculegion and Regidrago for Glimmora and Raichu won 7.8 ± 2.0 points more than Team S with Dragonite’s spreads over 4,512 simulated games each"
+     },
+     {
+      "file": "n-martyrs-staraptor-regidrago.txt",
+      "style": "cautious",
+      "pinned": true,
+      "why": "the owner chose it to follow the new Team S, on the same version, settings and memory, so the two teams can be compared"
+     },
+     {
+      "file": "d-00.txt",
+      "style": "cautious",
+      "pinned": true,
+      "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
+     },
+     {
+      "file": "x-garchompz-floette.txt",
+      "style": "greedy",
+      "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents"
+     },
+     {
+      "file": "x-team-a-fake-out.txt",
+      "style": "greedy",
+      "pinned": true,
+      "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
+     },
+     {
+      "file": "team-01.txt",
+      "style": "greedy",
+      "why": "149-50 on the ladder, our best record"
+     }
+    ]
+   }
+  }
+ },
+ "stockvishsalamence": {
+  "account": "StockvishSalamence",
+  "version": "salamence-1.4",
+  "queue": [
+   {
+    "file": "team-00.txt",
+    "style": "its own",
+    "why": "v1.1’s best team in the closed-sheet matches between our engines, 59% of 300 games, and v1.1’s last round here: the same team shows what v1.2 changed"
+   },
+   {
+    "file": "x-team-a-fake-out.txt",
+    "style": "its own",
+    "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
+   },
+   {
+    "file": "team-08.txt",
+    "style": "its own",
+    "why": "59% of v1.1’s 300 closed-sheet games with it against Dragonite v1.8 and Tyranitar v1.9"
+   },
+   {
+    "file": "team-06.txt",
+    "style": "its own",
+    "why": "55% of v1.1’s 300 closed-sheet games with it"
+   },
+   {
+    "file": "team-10.txt",
+    "style": "its own",
+    "why": "55% of v1.1’s 300 closed-sheet games with it"
+   },
+   {
+    "file": "x-forge-floette-kingambit.txt",
+    "style": "its own",
+    "why": "52% of v1.1’s 300 closed-sheet games with it"
+   }
+  ],
+  "also": [
+   "salamence-1.2",
+   "salamence-1.3"
+  ]
+ },
+ "stockvishmetagross": {
+  "account": "StockvishMetagross",
+  "version": "metagross-0.3",
+  "queue": [
+   {
+    "file": "team-00.txt",
+    "style": "its own",
+    "why": "v0.2 went 147-103 with this team, so the two versions can be compared"
+   },
+   {
+    "file": "x-team-a-fake-out.txt",
+    "style": "its own",
+    "why": "v0.2 went 134-116 with it"
+   },
+   {
+    "file": "team-08.txt",
+    "style": "its own",
+    "why": "Salamence v1.0 went 139-111 with it"
+   },
+   {
+    "file": "team-01.txt",
+    "style": "its own",
+    "why": "Dragonite v1.8 went 177-73 with it"
+   },
+   {
+    "file": "team-09.txt",
+    "style": "its own",
+    "why": "Tyranitar v1.8 went 161-89 with this six and Salamence v1.0 150-100"
+   }
+  ]
+ }
+}

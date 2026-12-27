@@ -1,0 +1,46 @@
+# Versus: decisions
+
+New entries go at the end. An entry that is overturned gets a new one that names it. Dates are 2026; "by" a date means it is recorded then
+and the day it was decided is not. Where no reason is written, none was given.
+
+## Owner
+
+| No. | Date | Decision | Why, evidence |
+|---|---|---|---|
+| 1 | by Dec 24 | 10 games for every pairing of teams; none skipped, even once a set is decided | It also keeps the comparison between matches clean |
+| 2 | by Dec 24 | Live pages updated every 5 minutes with the real games | reason not given |
+| 3 | by Dec 24 | Use as many cloud machines as needed; matches run at the same time, in new cloud sessions | reason not given |
+| 4 | date not recorded | Keep matching the most recent versions of each engine | reason not given |
+| 5 | date not recorded (first such matches set up Dec 24) | Run closed-sheet battles as well as open ones for the top engines | reason not given |
+| 6 | Dec 24 | The results page links only battles between current versions; older pages stay at their addresses | reason not given |
+| 7 | date not recorded (in the Elo page by Dec 24) | A separate Elo row for every version, never combined | reason not given |
+| 8 | Dec 23 | Numbering: a new design gets the next whole number, an improvement the next 0.1 | reason not given. Full rule in `docs/WORKING_TOGETHER.md` |
+| 9 | Dec 26-27 | Metagross v0.2 matches against Dragonite, Salamence, Tyranitar v1.10 and Tyranitar v1.11, though it is a candidate | reason not given |
+| 10 | by Dec 24 | Send the owner a message with each final score | reason not given |
+| 11 | by Dec 24 | Dragonite v1.7 against Tyranitar v1.5, in place of a Dragonite v1.8 that did not exist yet | Its candidate had not beaten v1.7 in its own tests at the time |
+
+## Session
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 12 | by Dec 24 | Matches are played under ladder conditions (Showdown's simulator, hidden information, each engine through its own harness) | From Tyranitar v1.2 on it could guess hidden sets; open-team scores can't be compared with these | Open teams in one simulator, as in the first match |
+| 13 | by Dec 24 | Memories last the whole match, one for each half of the pairings; they start empty | These versions learn from earlier games. It overstates what memory is worth compared with the ladder | |
+| 14 | by Dec 24 | One machine a match, two games at a time | A game keeps about two cores busy and engines think for a fixed time, so more load would weaken them | |
+| 15 | Dec 25 (agreed with the integrator) | From Dragonite v1.8 on, only closed-sheet matches count toward the Elo | The ladder is played closed, and open sheets change who wins (Salamence does 6 to 10 points better with them) | Counting open-sheet matches |
+| 16 | Dec 26 | Tyranitar v1.10 plays through v1.9's harness | As in its own test; its commit's harness has Dragonite v1.9's changes, which aren't its own | |
+| 17 | Dec 27 | Tyranitar v1.11 plays through its own commit's harness | Its session asked. Differences from v1.10's results may partly come from the harness | |
+| 18 | Dec 26 | Salamence v1.3 was not matched | v1.4 followed within hours | |
+| 19 | date not recorded | A page's title names the side in seat A first | reason not given | |
+
+## Integrator
+
+| No. | Date | Decision | Why, evidence |
+|---|---|---|---|
+| 20 | Dec 26 | The Elo fit halves a step that does not lower the cost (commit `b2a43e854`) | The fit did not always settle: Tyranitar v1.10 had come out about 120 points too low |
+
+## Session, the round with Dragonite v1.12 and Tyranitar v1.12
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 21 | Dec 27 | Dragonite v1.12's opening book (`book=`) is left out of matches | Its session said it does nothing with our 15 teams | |
+| 22 | Dec 27 | The new round uses Dragonite v1.12 before its ladder round | It is frozen | Playing Tyranitar v1.12 against Dragonite v1.9 |

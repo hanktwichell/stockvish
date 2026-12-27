@@ -1,0 +1,187 @@
+|t:|1798262594
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|1937
+|player|p2|Opponent|101|1883
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798262602
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|turn|1
+|
+|t:|1798262607
+|switch|p2a: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p1b: Dragonite|Dragon Pulse|p2a: Sylveon
+|-immune|p2a: Sylveon
+|move|p2b: Tatsugiri|Baton Pass|p2b: Tatsugiri
+|
+|t:|1798262607
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100|[from] Baton Pass
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Sylveon
+|-resisted|p2a: Sylveon|1
+|-damage|p2a: Sylveon|74/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798262612
+|move|p1b: Dragonite|Dragon Pulse|p2b: Farigiraf
+|-damage|p2b: Farigiraf|48/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|73/100|[from] item: Sitrus Berry
+|move|p2a: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Kingambit|113/207
+|-damage|p1b: Dragonite|101/168
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798262612
+|switch|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M|100/100
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|turn|3
+|
+|t:|1798262616
+|move|p2a: Sylveon|Protect|p2a: Sylveon
+|-singleturn|p2a: Sylveon|Protect
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1a: Kingambit|Iron Head|p2a: Sylveon
+|-activate|p2a: Sylveon|move: Protect
+|move|p2b: Tatsugiri|Muddy Water|p1b: Dragonite|[spread] p1b
+|-miss|p2b: Tatsugiri|p1a: Kingambit
+|-resisted|p1b: Dragonite|1
+|-damage|p1b: Dragonite|66/168
+|
+|upkeep
+|turn|4
+|
+|t:|1798262620
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p1a: Kingambit|Iron Head|p2a: Torkoal
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|83/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798262624
+|switch|p2b: Sylveon|Sylveon, L50, F|74/100
+|move|p1b: Dragonite|Dragon Pulse|p2a: Torkoal
+|-damage|p2a: Torkoal|11/100
+|move|p1a: Kingambit|Iron Head|p2a: Torkoal
+|-resisted|p2a: Torkoal|1
+|-crit|p2a: Torkoal
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798262624
+|switch|p2a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M|100/100
+|-ability|p2a: Tatsugiri|Special Order|boost
+|-boost|p2a: Tatsugiri|spa|1
+|turn|6
+|
+|t:|1798262627
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Tatsugiri
+|-supereffective|p2a: Tatsugiri|1
+|-damage|p2a: Tatsugiri|9/100
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|move|p2a: Tatsugiri|Muddy Water|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Kingambit|64/207
+|-damage|p1b: Dragonite|47/168
+|-unboost|p1b: Dragonite|accuracy|1
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798262629
+|move|p2b: Sylveon|Quick Attack|p1a: Kingambit
+|-damage|p1a: Kingambit|40/207
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p2a: Tatsugiri|Muddy Water|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Dragonite|29/168
+|-unboost|p1b: Dragonite|accuracy|1
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798262631
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|8
+|
+|t:|1798262633
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Tatsugiri|Protect|p2a: Tatsugiri
+|-singleturn|p2a: Tatsugiri|Protect
+|move|p1a: Basculegion|Last Respects|p2a: Tatsugiri
+|-activate|p2a: Tatsugiri|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798262635
+|switch|p1a: Dragonite|Dragonite-Mega, L50, M|29/168
+|move|p1b: Sneasler|Dire Claw|p2a: Tatsugiri
+|-damage|p2a: Tatsugiri|0 fnt
+|faint|p2a: Tatsugiri
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|
+|win|StockvishTyranitar

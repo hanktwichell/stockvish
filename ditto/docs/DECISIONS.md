@@ -1,0 +1,37 @@
+# Ditto: decisions
+
+Added to at the end; an entry that is overturned gets a new one that names it. "Owner" or "session" says who decided. Evidence is in [LOG.md](LOG.md) (doubles) and [../singles/PLAN.md](../singles/PLAN.md) (singles).
+
+## Owner
+- **Dec 24, 2026, owner.** A player of its own for random doubles, apart from the Reg M-D engines. (README)
+- **Dec 25, owner.** Two engines under Ditto, singles (`gen9randombattle`) and doubles (`gen9championsrandomdoublesbattle`), developed side by side.
+- **Dec 25, owner.** Goal: 2700 on the random battles ladder (nobody there has it: singles first place 2478 on Dec 27).
+- **Date not recorded, owner.** A helper session for doubles tests.
+- **Date not recorded, owner.** Singles ladder games go on without limit.
+- **Dec 27, owner.** New versions that passed their tests replace the one playing without asking each time, with the present account and settings.
+  Still needing the owner's yes: more cores, longer moves, other accounts, shared memory, anything that costs money.
+- **Dec 27, owner.** The name "Ditto singles v1.0".
+
+## How matches are read and versions numbered
+- **Session.** The rule for reading a match is written down before its games, and no games are added after. Reason: so the result cannot steer the rule.
+- **Session (under the repository's version rule).** A number is given only after passing: +0.1 for an improvement, the next whole number for a new design.
+- **Dec 26-27, session.** Networks and versions are judged by games, not held-out loss; networks are compared on a large set of positions none learned from (`judge.py`),
+  because a first held-out set of some 500 games doubled the gain.
+
+## Doubles
+- **Dec 25, session.** v1.1's network learns from people's games, then self-play, value target `--td 0.8`. Evidence: 56.9% against 0.25 over 2,000 games; v1.1 119-81 against v1.0.
+- **Dec 25, session.** Dropped: larger network (50.3% at 1 s); other menu sizes, exploration and samples (nothing showed).
+- **Dec 26, session.** Habits of people in the search are not shipped (first 1.2 dropped): +0.83 ±1.47 against the human-like player, 83-117 against v1.1.
+- **Dec 26, session.** No second core: 49.8% [44.9, 54.6] in 400 games.
+- **Dec 26, session.** Eight guesses stay: 4 and 16 passed neither way (49.2%, 52.2%).
+- **Dec 27, session.** 1.2 is v1.1 plus the two mends only. Why: the first candidate also carried new damage estimates the network was never trained on (other answers than v1.1 in 70 of 157 positions; 188-212).
+  Identity of answers under fixed seed and steps replaced the score in the rule. Rejected: shipping that candidate, though its rule allowed it. Evidence: same output in 157 of 157 and 253 of 253 positions; 200 games without a fault.
+
+## Singles
+- **Dec 26, session.** `pikapro` 0.3.0 is the simulator, copied to `vendor/`: all 1,169 battles with equal teams matched Showdown to the last line.
+- **Dec 26, session.** Dropped, no gain shown: people's habits expected in the search; `own`, more guesses, `read` and `veil` for hidden sets; teaching the small network from the larger one; the larger and the wide (1,024) networks.
+- **Dec 27, session.** r3 is kept: `k2` did not pass its deciding match (51.2% ±2.3).
+- **Dec 27, session.** The network is given damage and speed facts, because better trained networks of the old kind brought no better play.
+- **Dec 27, session.** Singles 1.1 is the network with damage and speed facts (f2). Why: better trained networks of the old kind brought nothing, the facts did. Evidence: 53.1% +-2.6 over 1,088 games
+  against 1.0 as it plays, then a clean run on a local server. The key fault mended with it cost nothing that shows (50.0% +-2.9, 1,038 games), so the gain is the network's.
+- **Dec 27, session.** Singles round 5: self-play of 1.1's network, then a network trained on from f2; 1.2 only if it beats 1.1 at equal time over about 1,000 games with the whole 95% interval above 50%.

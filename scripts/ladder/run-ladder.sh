@@ -21,16 +21,18 @@ rm -f $S/STOP-$BOT
 PLAYER=$(cd /home/user/vgc-engine && node -e 'const v = require("./ladder/versions.json").versions.find(x => x.version === process.argv[1]); if (!v || !(v.spec || v.pilots)) process.exit(2); console.log(v.spec || "")' "${VERSION:-1.1}")
 # the version this run plays as (ladder/versions.json): set its start, engine commit and add this account, the first time
 VERSION=${VERSION:-1.1}
-( cd /home/user/vgc-engine && node -e '
+( cd /home/user/vgc-engine && flock $S/publish.lock node -e '
   const fs = require("fs"), f = "ladder/versions.json", d = JSON.parse(fs.readFileSync(f, "utf8"));
   const v = d.versions.find(x => x.version === process.argv[1]); if (!v) { console.error("no version " + process.argv[1]); process.exit(2); }
   v.start ||= new Date().toISOString().slice(0, 19) + "Z"; v.engine ||= process.argv[3];
   if (!/^Stockvish(Tyranitar|Salamence|Metagross)$/.test(process.argv[2]) && !/salamence|metagross/.test(process.env.COMBOS_FILE || "") && !v.accounts.includes(process.argv[2])) v.accounts.push(process.argv[2]);
   if (v.notes === "Not started yet.") v.notes = "";
-  fs.writeFileSync(f, JSON.stringify(d, null, 1) + "\n");' "$VERSION" "$SHOWDOWN_USER" "$([ "$VERSION" = pilots ] && git -C $S/vpilots log -1 --format=%h || git log -1 --format=%h -- engine)" )
+  fs.writeFileSync(f + ".tmp-run", JSON.stringify(d, null, 1) + "\n"); fs.renameSync(f + ".tmp-run", f);' "$VERSION" "$SHOWDOWN_USER" "$([ "$VERSION" = pilots ] && git -C $S/vpilots log -1 --format=%h || git log -1 --format=%h -- engine)" )
 mkdir -p $S/games
 publish() { ( cd /home/user/vgc-engine && flock -n 9 || exit 0
-    node ladder/record.js $S/games >/dev/null 2>&1 || true
+    # every bot has this loop, but one save in 9 minutes is enough for all: reading every game takes most of a processor, and the bots answered late beside it
+    [ -z "$(find $S/last-record -mmin -9 2>/dev/null)" ] || exit 0; touch $S/last-record
+    setsid --wait bash -c 'echo 10 > /proc/self/autogroup; exec nice -n 10 node ladder/record.js "$1"' _ $S/games >/dev/null 2>&1 || true
     git add ladder && git commit -q -m "Ladder: results update" -m "Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>" -m "Claude-Session: https://claude.ai/code/session_012Cc21WUrJ4VMAR48UmsLGY" 2>/dev/null; bash $S/sync-main.sh >/dev/null || true ) 9>$S/publish.lock; }
 ( while sleep 600; do publish; done ) &
 PUB=$!
@@ -59,7 +61,7 @@ fi
 # COMBOS_FILE: a shuffled set of team × style combos (qualifier.sh)
 if [ -n "${COMBOS_FILE:-}" ]; then PLAYERARGS=(--combos "$COMBOS_FILE"); TEAMARGS=""; fi
 # a top-rated account waits longer: Showdown only reaches opponents 300 points away after 60 s
-case $BOT in stockvishbot|stockvishdragonite|stockvishtyranitar) TURN_MS=${TURN_MS:-150000} ;; *) TURN_MS=${TURN_MS:-45000} ;; esac
+case $BOT in stockvishbot|stockvishdragonite|stockvishtyranitar|stockvishsalamence) TURN_MS=${TURN_MS:-150000} ;; *) TURN_MS=${TURN_MS:-45000} ;; esac
 # the same account may play best of three from another process (bo3.sh): they take turns setting the team
 LOCK=; grep -q -- '--utm-lock' harness/ladder.js && LOCK="--utm-lock $S/utm-$BOT"
 trap "kill \$PUB 2>/dev/null; publish &" EXIT   # in the background: after a lost connection the open games are waiting

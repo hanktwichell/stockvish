@@ -12,11 +12,12 @@ this repository, so a later change to Dragonite doesn't reach it.
 | Version | Test (in Showdown, fresh teams, sides swapped, hidden sets) | Result |
 |---|---|---|
 | **v1.1** | against v1.0, 2 s a move, three games at once | **119-81** (59.5% [52.6, 66.1]), 3,216 decisions, no fallback, slowest 2.02 s; 103 MB a process at most |
+| **v1.2** | v1.1 with two mends (Last Resort, Struggle after a Choice lock); against v1.1 for faults only, 1 s a move, 200 games | 103-97, 3,350 decisions, no fallback, slowest 1.01 s; otherwise the same choices as v1.1, word for word |
 | | round 2's network against v1.0, 1 s a move | 96-64 (60.0% [52.3, 67.3]) |
 | **v1.0** | against the harness's heuristic player, 2 s, five games at once | 142-8, no fallback |
 | | on Showdown's ladder, as of 04:05 UTC Dec 25 | 78-13, rated 1733 |
 
-## How it plays (v1.1)
+## How it plays (v1.1 and v1.2)
 - **Their sets** come from Showdown's own team generator: a species at its level has three possible sets on average, and what it
   shows leaves the ones that fit. Pokémon not seen yet are drawn as whole teams the generator could deal
   (`engine/harness/random_sets.js`, table `engine/data/random_doubles.json`). A turn is searched over up to eight such guesses at once.

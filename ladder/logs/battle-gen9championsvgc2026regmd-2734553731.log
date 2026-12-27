@@ -1,0 +1,155 @@
+|t:|1798263012
+|gametype|doubles
+|player|p1|Stockvishy|266|1963
+|player|p2|Opponent|102|1842
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798263020
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|202/202
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|1
+|
+|t:|1798263047
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|132/155
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|2/155
+|-status|p1b: Sneasler|par
+|cant|p1b: Sneasler|flinch
+|move|p1a: Incineroar|Flare Blitz|p2a: Raichu
+|-damage|p2a: Raichu|17/100
+|-damage|p1a: Incineroar|161/202|[from] Recoil
+|
+|-heal|p2a: Raichu|23/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|11/155 par|[from] Grassy Terrain
+|-heal|p1a: Incineroar|173/202|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798263066
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Incineroar
+|-damage|p1a: Incineroar|88/202
+|-status|p1a: Incineroar|par
+|cant|p1a: Incineroar|par
+|
+|-heal|p2a: Raichu|29/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|20/155 par|[from] Grassy Terrain
+|-heal|p1a: Incineroar|100/202 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798263078
+|move|p2b: Basculegion|Flip Turn|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|
+|t:|1798263079
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100|[from] Flip Turn
+|move|p2a: Raichu|Focus Blast|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p2a: Raichu|35/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798263081
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798263086
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Basculegion|Last Respects|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|upkeep
+|
+|t:|1798263087
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|35/100
+|turn|5
+|
+|t:|1798263090
+|move|p2a: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|197/207
+|cant|p1b: Kingambit|flinch
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Basculegion|Last Respects|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798263091
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798263093
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/195
+|move|p1a: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|upkeep
+|turn|7
+|
+|t:|1798263095
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798263097
+|move|p2b: Basculegion|Last Respects|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

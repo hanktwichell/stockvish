@@ -28,7 +28,7 @@ fn main() {
             let mut r = Xoshiro::new(seed.wrapping_mul(1_000_003).wrapping_add(g as u64));
             let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize);
             let b0 = Battle::new([&teams[x].1, &teams[y].1]);
-            let f = preview::preview(net, &mut st, &[(1.0, b0)], 0, Duration::ZERO, p, psub, r.next_u64(), None);
+            let f = preview::preview(net, &mut st, &[(1.0, b0)], 0, Duration::ZERO, p, psub, r.next_u64(), None, None);
             let mut pick = |m: &[(vgc::sim::choice::TeamChoice, f32)]| if r.random(100) < 15 { m[r.random(m.len() as u32) as usize].0 } else { preview::take(m, 0.0, &mut r) };
             let picks = [pick(&f.mix), pick(&f.theirs)];
             let mut b = preview::start(&b0, picks, r.next_u64());

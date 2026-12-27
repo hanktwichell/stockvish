@@ -1,0 +1,194 @@
+|t:|1798290956
+|gametype|doubles
+|player|p1|Stockvishy|266|1822
+|player|p2|Opponent|169|1712
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, F|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798290982
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, M|192/192
+|switch|p1b: Dragonite|Dragonite, L50, M|168/168
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|switch|p2b: Tatsugiri|Tatsugiri, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|turn|1
+|
+|t:|1798290993
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Torkoal
+|-damage|p2a: Torkoal|34/100
+|move|p1a: Volcarona|Struggle Bug|p2a: Torkoal|[spread] p2a
+|-activate|p2b: Tatsugiri|move: Protect
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|22/100
+|-unboost|p2a: Torkoal|spa|1
+|move|p2a: Torkoal|Eruption|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Volcarona|164/192
+|-damage|p1b: Dragonite|162/168
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798291003
+|switch|p2a: Dondozo|Dondozo, L50, F|100/100
+|-activate|p2b: Tatsugiri|ability: Commander|[of] p2a: Dondozo
+|-boost|p2a: Dondozo|atk|2
+|-boost|p2a: Dondozo|spa|2
+|-boost|p2a: Dondozo|spe|2
+|-boost|p2a: Dondozo|def|2
+|-boost|p2a: Dondozo|spd|2
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|75/100
+|move|p1a: Volcarona|Struggle Bug|p2a: Dondozo
+|-damage|p2a: Dondozo|61/100
+|-unboost|p2a: Dondozo|spa|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798291013
+|move|p1a: Volcarona|Rage Powder|p1a: Volcarona
+|-singleturn|p1a: Volcarona|move: Rage Powder
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|36/100
+|move|p2a: Dondozo|Order Up|p1a: Volcarona
+|-damage|p1a: Volcarona|17/192
+|-boost|p2a: Dondozo|atk|1
+|-damage|p2a: Dondozo|26/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798291023
+|move|p1b: Dragonite|Dragon Pulse|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|move|p1a: Volcarona|Struggle Bug|p2b: Tatsugiri
+|-damage|p2b: Tatsugiri|66/100
+|-unboost|p2b: Tatsugiri|spa|1
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798291024
+|switch|p2a: Torkoal|Torkoal, L50, F|22/100
+|turn|5
+|
+|t:|1798291034
+|detailschange|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p2b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|move|p2b: Tatsugiri|Draco Meteor|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|-unboost|p2b: Tatsugiri|spa|2
+|faint|p1b: Dragonite
+|move|p1a: Volcarona|Struggle Bug|p2a: Torkoal|[spread] p2a,p2b
+|-resisted|p2a: Torkoal|1
+|-damage|p2a: Torkoal|11/100
+|-damage|p2b: Tatsugiri|46/100
+|-unboost|p2a: Torkoal|spa|1
+|-unboost|p2b: Tatsugiri|spa|1
+|move|p2a: Torkoal|Earth Power|p1a: Volcarona
+|-damage|p1a: Volcarona|0 fnt
+|faint|p1a: Volcarona
+|
+|-weather|none
+|upkeep
+|
+|t:|1798291036
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Farigiraf|Farigiraf, L50, F|226/226
+|turn|6
+|
+|t:|1798291046
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Farigiraf
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|82/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798291057
+|move|p2b: Tatsugiri|Baton Pass|p2b: Tatsugiri
+|
+|t:|1798291057
+|switch|p2b: Torkoal|Torkoal, L50, F|11/100|[from] Baton Pass
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|move|p1b: Basculegion|Last Respects|p2b: Torkoal
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|move|p2a: Farigiraf|Thunderbolt|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|46/210
+|move|p1a: Farigiraf|Thunderbolt|p2a: Farigiraf
+|-damage|p2a: Farigiraf|59/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798291058
+|switch|p2b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M|46/100
+|-ability|p2b: Tatsugiri|Special Order|boost
+|-boost|p2b: Tatsugiri|spa|1
+|turn|8
+|
+|t:|1798291068
+|move|p2b: Tatsugiri|Protect|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2b: Tatsugiri
+|-activate|p2b: Tatsugiri|move: Protect
+|move|p2a: Farigiraf|Thunderbolt|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|9
+|
+|t:|1798291078
+|move|p2a: Farigiraf|Helping Hand|p2b: Tatsugiri
+|-singleturn|p2b: Tatsugiri|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Tatsugiri|Draco Meteor|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-unboost|p2b: Tatsugiri|spa|2
+|faint|p1a: Farigiraf
+|
+|win|Opponent

@@ -1,0 +1,152 @@
+|t:|1798353790
+|gametype|doubles
+|player|p1|Stockvishy|170|1799
+|player|p2|Opponent|170|1568
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Volcarona, L50, M|
+|teampreview|4
+|
+|t:|1798353801
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p2a: Metagross|Metagross, L50|100/100
+|switch|p2b: Volcarona|Volcarona, L50, M|100/100
+|turn|1
+|
+|t:|1798353812
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Charizard|Heat Wave|p2a: Tyranitar|[spread] p2a,p2b
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|80/100
+|-damage|p2b: Volcarona|39/100
+|move|p2b: Volcarona|Heat Wave|p1b: Whimsicott|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1a: Charizard|114/155
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/137
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Volcarona|45/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798353822
+|move|p2b: Volcarona|Protect|p2b: Volcarona
+|-singleturn|p2b: Volcarona|Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|42/100
+|move|p1a: Charizard|Solar Beam||[still]
+|-prepare|p1a: Charizard|Solar Beam
+|-anim|p1a: Charizard|Solar Beam|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2b: Volcarona|51/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798353834
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798353844
+|move|p2b: Volcarona|Protect||[still]
+|-fail|p2b: Volcarona
+|move|p1b: Whimsicott|Moonblast|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|20/100y
+|move|p1a: Charizard|Heat Wave|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Volcarona|0 fnt
+|faint|p2a: Regidrago
+|faint|p2b: Volcarona
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798353854
+|switch|p2a: Metagross|Metagross, L50|100/100
+|turn|4
+|
+|t:|1798353864
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1a: Charizard|Weather Ball|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798353874
+|move|p2a: Metagross|Psychic Fangs|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|move|p1b: Regidrago|Dragon Energy|p2a: Metagross
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|45/100
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|
+|t:|1798353877
+|switch|p1a: Whimsicott|Whimsicott, L50, M|1/137
+|turn|6
+|
+|t:|1798353887
+|move|p2a: Metagross|Protect|p2a: Metagross
+|-singleturn|p2a: Metagross|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Metagross
+|-activate|p2a: Metagross|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798353897
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Metagross|Protect||[still]
+|-fail|p2a: Metagross
+|move|p1b: Regidrago|Earth Power|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|-damage|p1b: Regidrago|223/277|[from] item: Life Orb
+|
+|win|Stockvishy

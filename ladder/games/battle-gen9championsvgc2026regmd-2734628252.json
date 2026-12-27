@@ -1,0 +1,289 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734628252",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T11:06:23.000Z",
+ "version": "1.5",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2734628252",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Torkoal sun: Mega Delphox + Mega Staraptor",
+  "ratingBefore": 1701,
+  "ratingAfter": 1714,
+  "preview": [
+   "Delphox",
+   "Farigiraf",
+   "Kingambit",
+   "Sneasler",
+   "Staraptor",
+   "Torkoal"
+  ],
+  "brought": [
+   "Staraptor",
+   "Torkoal",
+   "Sneasler"
+  ],
+  "leads": [
+   "Staraptor",
+   "Torkoal"
+  ],
+  "revealed": [
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Torkoal",
+    "moves": [
+     "Eruption",
+     "Weather Ball"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1569,
+  "preview": [
+   "Raichu",
+   "Staraptor",
+   "Farigiraf",
+   "Kingambit",
+   "Sylveon",
+   "Arcanine-Hisui"
+  ],
+  "brought": [
+   "Staraptor",
+   "Arcanine-Hisui",
+   "Sylveon",
+   "Kingambit"
+  ],
+  "leads": [
+   "Staraptor",
+   "Arcanine-Hisui"
+  ],
+  "revealed": [
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat",
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Arcanine-Hisui",
+    "moves": [
+     "Protect",
+     "Head Smash"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sylveon",
+    "moves": [
+     "Detect",
+     "Hyper Voice",
+     "Quick Attack"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=lookahead:te=5:op:hb:tp",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5634",
+   "engine": true,
+   "info": [
+    "playouts 11136 value 0.661",
+    "oppbring {\"mons\":[{\"name\":\"Raichu\",\"lead\":0.465,\"bring\":0.549},{\"name\":\"Staraptor\",\"lead\":0.281,\"bring\":0.465},{\"name\":\"Farigiraf\",\"lead\":0.520,\"bring\":0.788},{\"name\":\"Kingambit\",\"lead\":0.261,\"bring\":0.788},{\"name\":\"Sylveon\",\"lead\":0.165,\"bring\":0.664},{\"name\":\"Arcanine-Hisui\",\"lead\":0.308,\"bring\":0.747}],\"leads\":[{\"lead\":[\"Raichu\",\"Farigiraf\"],\"p\":0.167},{\"lead\":[\"Staraptor\",\"Farigiraf\"],\"p\":0.159},{\"lead\":[\"Raichu\",\"Kingambit\"],\"p\":0.113},{\"lead\":[\"Raichu\",\"Arcanine-Hisui\"],\"p\":0.101},{\"lead\":[\"Farigiraf\",\"Arcanine-Hisui\"],\"p\":0.082}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5634",
+     "p": 1
+    }
+   ],
+   "memory": 21
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 2 mega, move 1",
+   "engine": true,
+   "info": [
+    "sims 93963 rows 54 cols 70 dets 4 value 0.710 time 2020 human 0.859"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2 mega, move 1",
+     "p": 0.911
+    },
+    {
+     "choice": "move 3 mega, move 1",
+     "p": 0.089
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.692",
+    "sims 82121 rows 54 cols 62 dets 4 value 0.732 time 2054 human 0.623"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1",
+     "p": 0.56
+    },
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.29
+    },
+    {
+     "choice": "move 1 2, switch 4",
+     "p": 0.15
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 4, pass",
+   "engine": true,
+   "info": [
+    "sims 187040 rows 2 cols 2 dets 4 value 0.882 time 2000 human 0.623"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, pass",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.692",
+    "sims 89138 rows 48 cols 36 dets 4 value 0.956 time 2004 human 0.623"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 2 2",
+   "engine": true,
+   "info": [
+    "belief 0.456",
+    "sims 119138 rows 34 cols 25 dets 4 value 0.954 time 2006 human 0.410"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 2 2",
+     "p": 0.916
+    },
+    {
+     "choice": "move 1 2, move 3 2",
+     "p": 0.063
+    },
+    {
+     "choice": "move 1 2, move 2 1",
+     "p": 0.014
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 3 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.330",
+    "sims 238808 rows 19 cols 6 dets 4 value 0.995 time 2001 human 0.297"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

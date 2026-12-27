@@ -1,0 +1,166 @@
+|t:|1798262359
+|gametype|doubles
+|player|p1|Opponent|102|1829
+|player|p2|StockvishMetagross|265|1859
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, M|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798262379
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Swampert|Swampert, L50, M|100/100
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Swampert|atk|1
+|-unboost|p1b: Pelipper|atk|1
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|1
+|
+|t:|1798262407
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|detailschange|p1a: Swampert|Swampert-Mega, L50, M
+|-mega|p1a: Swampert|Swampert|Swampertite
+|move|p1b: Pelipper|Protect|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Swampert|Ice Punch|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|48/172
+|move|p2a: Salamence|Hyper Voice|p1b: Pelipper|[spread] p1a
+|-activate|p1b: Pelipper|move: Protect
+|-damage|p1a: Swampert|64/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798262428
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Swampert|Ice Punch|p2a: Salamence
+|-supereffective|p2a: Salamence|2
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|move|p1b: Pelipper|Tailwind|p1b: Pelipper
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798262429
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798262444
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|move|p1b: Pelipper|Weather Ball|p2b: Kingambit
+|-damage|p2b: Kingambit|86/207
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Swampert
+|-activate|p1a: Swampert|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|70/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|98/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798262451
+|move|p2a: Rillaboom|Grassy Glide|p1b: Pelipper
+|-damage|p1b: Pelipper|63/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Pelipper
+|-damage|p1b: Pelipper|16/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[eat]
+|-heal|p1b: Pelipper|40/100|[from] item: Sitrus Berry
+|-damage|p2b: Kingambit|78/207|[from] item: Life Orb
+|move|p1a: Swampert|Ice Punch|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|132/204
+|-status|p2a: Rillaboom|frz
+|move|p1b: Pelipper|Weather Ball|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Swampert|76/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|144/204 frz|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798262451
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|turn|5
+|
+|t:|1798262457
+|cant|p2a: Rillaboom|frz
+|move|p1a: Swampert|Wave Crash|p2b: Annihilape
+|-damage|p2b: Annihilape|21/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|67/187|[from] item: Sitrus Berry
+|-damage|p1a: Swampert|47/100|[from] Recoil
+|move|p1b: Pelipper|Hurricane|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|0 fnt
+|faint|p2b: Annihilape
+|
+|-weather|none
+|-heal|p1a: Swampert|52/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|156/204 frz|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798262459
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|move|p1a: Swampert|Protect|p1a: Swampert
+|-singleturn|p1a: Swampert|Protect
+|-curestatus|p2a: Rillaboom|frz|[msg]
+|move|p2a: Rillaboom|Grassy Glide|p1b: Staraptor
+|-resisted|p1b: Staraptor|1
+|-damage|p1b: Staraptor|84/100
+|
+|-heal|p1a: Swampert|58/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|168/204|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798262461
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Staraptor|100/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|move|p2a: Rillaboom|Grassy Glide|p1a: Sinistcha
+|-resisted|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|88/100
+|-damage|p2a: Rillaboom|134/204|[from] item: Rocky Helmet|[of] p1a: Sinistcha
+|move|p1b: Staraptor|Brave Bird|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Staraptor|76/100|[from] Recoil
+|
+|win|Opponent

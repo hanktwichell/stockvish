@@ -1,0 +1,161 @@
+|t:|1798319939
+|gametype|doubles
+|player|p1|Stockvishy|170|1600
+|player|p2|Opponent|101|1595
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798319948
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798319950
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Tyranitar|39/100
+|-damage|p2b: Gholdengo|60/100
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|move|p2a: Tyranitar|Knock Off|p1b: Regidrago
+|-damage|p1b: Regidrago|109/277
+|-enditem|p1b: Regidrago|Life Orb|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p2b: Gholdengo|Make It Rain|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-unboost|p2b: Gholdengo|spa|2
+|faint|p1b: Regidrago
+|-damage|p2b: Gholdengo|51/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|129/137|[from] Sandstorm
+|upkeep
+|
+|t:|1798319952
+|switch|p1b: Charizard|Charizard, L50, F|155/155
+|turn|2
+|
+|t:|1798319955
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|5/100
+|move|p1b: Charizard|Heat Wave|p2b: Gholdengo|[spread] p2a
+|-activate|p2b: Gholdengo|move: Protect
+|-resisted|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|121/137|[from] Sandstorm
+|-damage|p1b: Charizard|146/155|[from] Sandstorm
+|upkeep
+|
+|t:|1798319955
+|switch|p2a: Excadrill|Excadrill, L50, M|100/100
+|turn|3
+|
+|t:|1798319958
+|move|p2b: Gholdengo|Protect||[still]
+|-fail|p2b: Gholdengo
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Charizard|Heat Wave|p2a: Excadrill|[spread] p2a,p2b
+|-supereffective|p2a: Excadrill|1
+|-supereffective|p2b: Gholdengo|1
+|-enditem|p2a: Excadrill|Focus Sash
+|-damage|p2a: Excadrill|1/100
+|-damage|p2b: Gholdengo|0 fnt
+|-status|p2a: Excadrill|brn
+|faint|p2b: Gholdengo
+|move|p2a: Excadrill|Rock Slide|p1b: Charizard|[spread] p1a,p1b
+|-supereffective|p1b: Charizard|2
+|-damage|p1a: Whimsicott|99/137
+|-damage|p1b: Charizard|44/155
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|91/137|[from] Sandstorm
+|-damage|p1b: Charizard|35/155|[from] Sandstorm
+|-damage|p2a: Excadrill|0 fnt|[from] brn
+|faint|p2a: Excadrill
+|upkeep
+|
+|t:|1798319958
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|4
+|
+|t:|1798319960
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Charizard|Weather Ball|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|83/137|[from] Sandstorm
+|-damage|p1b: Charizard|26/155|[from] Sandstorm
+|-damage|p2a: Staraptor|94/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798319962
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Charizard|Weather Ball|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Whimsicott|75/137|[from] Sandstorm
+|-damage|p1b: Charizard|17/155|[from] Sandstorm
+|-damage|p2a: Staraptor|88/100|[from] Sandstorm
+|upkeep
+|turn|6
+|
+|t:|1798319964
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1b: Charizard|Weather Ball|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Stockvishy

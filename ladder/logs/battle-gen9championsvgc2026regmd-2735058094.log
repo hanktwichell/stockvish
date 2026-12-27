@@ -1,0 +1,146 @@
+|t:|1798373470
+|gametype|doubles
+|player|p1|Opponent|101|1633
+|player|p2|Stockvishy|170|1744
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798373480
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Sinistcha|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|1
+|
+|t:|1798373483
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|162/172|[from] Sandstorm
+|-damage|p1b: Staraptor|94/100|[from] Sandstorm
+|-damage|p2b: Annihilape|176/187|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798373487
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Staraptor|[spread] p1b
+|-activate|p1a: Tyranitar|move: Protect
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|17/100
+|move|p1b: Staraptor|Brave Bird|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|78/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|124/187|[from] item: Sitrus Berry
+|-damage|p1b: Staraptor|1/100|[from] Recoil
+|move|p2b: Annihilape|Drain Punch|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|152/172|[from] Sandstorm
+|-damage|p1b: Staraptor|0 fnt|[from] Sandstorm
+|-damage|p2b: Annihilape|113/187|[from] Sandstorm
+|faint|p1b: Staraptor
+|upkeep
+|
+|t:|1798373487
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|turn|3
+|
+|t:|1798373489
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|move|p2a: Salamence|Hyper Voice|p1b: Milotic|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-crit|p1a: Sinistcha
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p1b: Milotic|73/100
+|faint|p1a: Sinistcha
+|move|p2b: Annihilape|Drain Punch|p1b: Milotic
+|-damage|p1b: Milotic|1/100
+|-heal|p2b: Annihilape|185/187|[from] drain|[of] p1b: Milotic
+|-enditem|p1b: Milotic|Sitrus Berry|[eat]
+|-heal|p1b: Milotic|26/100|[from] item: Sitrus Berry
+|move|p1b: Milotic|Scald|p2b: Annihilape
+|-damage|p2b: Annihilape|134/187
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|142/172|[from] Sandstorm
+|-damage|p2b: Annihilape|123/187|[from] Sandstorm
+|-damage|p1b: Milotic|20/100y|[from] Sandstorm
+|upkeep
+|
+|t:|1798373489
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|turn|4
+|
+|t:|1798373492
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Milotic|[spread] p1b
+|-activate|p1a: Tyranitar|move: Protect
+|-crit|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p2b: Annihilape|Drain Punch|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|132/172|[from] Sandstorm
+|-damage|p2b: Annihilape|112/187|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798373494
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Annihilape|Drain Punch|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-heal|p2b: Annihilape|187/187|[from] drain|[of] p1a: Tyranitar
+|faint|p1a: Tyranitar
+|
+|win|Stockvishy

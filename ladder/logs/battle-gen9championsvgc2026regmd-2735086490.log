@@ -1,0 +1,233 @@
+|t:|1798380006
+|gametype|doubles
+|player|p1|Opponent|266|1842
+|player|p2|StockvishDragonite|102|1941
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Farigiraf, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798380016
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|turn|1
+|
+|t:|1798380021
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Whimsicott|Moonblast|p1a: Primarina
+|-damage|p1a: Primarina|63/100
+|move|p1b: Regidrago|Earth Power|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1a: Primarina|Hyper Voice|p2a: Heatran|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-resisted|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|92/137
+|-damage|p1a: Primarina|54/100|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798380028
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Primarina|Moonblast|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|-damage|p1a: Primarina|44/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798380030
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|3
+|
+|t:|1798380037
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|62/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Basculegion|103/227
+|-damage|p2b: Staraptor|113/189
+|move|p2a: Basculegion|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|26/100
+|-damage|p2a: Basculegion|57/227|[from] Recoil
+|
+|upkeep
+|turn|4
+|
+|t:|1798380042
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1b: Regidrago
+|-crit|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|
+|t:|1798380044
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1798380048
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|182/198
+|move|p1a: Staraptor|Brave Bird|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-heal|p2a: Heatran|194/198|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798380052
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p1b: Rillaboom|U-turn|p2b: Staraptor
+|-resisted|p2b: Staraptor|2
+|-damage|p2b: Staraptor|105/189
+|
+|t:|1798380053
+|switch|p1b: Primarina|Primarina, L50, F|44/100|[from] U-turn
+|
+|-heal|p2a: Heatran|198/198|[from] Grassy Terrain
+|-heal|p1b: Primarina|50/100g|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798380056
+|switch|p2a: Basculegion|Basculegion, L50, M|57/227
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2b: Staraptor|88/189|[from] Recoil
+|
+|-heal|p2a: Basculegion|71/227|[from] Grassy Terrain
+|-heal|p1b: Primarina|57/100|[from] Grassy Terrain
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798380057
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|turn|8
+|
+|t:|1798380060
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Primarina|Hyper Voice|p2b: Staraptor|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-activate|p2b: Staraptor|move: Protect
+|
+|-heal|p2a: Basculegion|85/227|[from] Grassy Terrain
+|-heal|p1b: Primarina|63/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798380064
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Staraptor|Close Combat|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|42/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Primarina|Hyper Voice|p2b: Staraptor
+|-damage|p2b: Staraptor|30/189
+|-damage|p1b: Primarina|33/100|[from] item: Life Orb
+|
+|-heal|p1b: Primarina|39/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798380064
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|turn|10
+|
+|t:|1798380071
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|19/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Rillaboom|Wood Hammer|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|6/189
+|-damage|p1a: Rillaboom|15/100|[from] Recoil
+|move|p2a: Heatran|Flash Cannon|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798380076
+|move|p2b: Staraptor|Close Combat|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Rillaboom
+|move|p2a: Heatran|Flash Cannon|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|win|StockvishDragonite
