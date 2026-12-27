@@ -1,19 +1,19 @@
 # App: state
 
-Updated: 2026-12-27 14:30 UTC
+Updated: 2026-12-27 14:39 UTC
 Branch: `claude/nice-fermi-jbh448` · Folder: `app/` · Session: title not recorded (https://claude.ai/code/session_012Cc21Y7yzYrXVikmiCUeFj)
 
 ## In short
 Stockvish is the web and desktop-hosted app for Pokémon VGC: Team Finder, Battle Assistant (team preview, best move), Coach, Meta, Watch (a video with an eval bar),
 Fair Play and Play. TypeScript run by `tsx`, Showdown's simulator, WebAssembly engines; the static build `app/site` is served by GitHub Pages at
-https://hanktwichell.github.io/stockvish/app/site/. Play is finished. The release commit `5221aa053` (both releases) is with the integrator and not on `main` at the time above.
-What is left is the live check after deployment and a final summary to the owner. **The owner said to stop improving the app once these are released: after that only fixes, no new features, unless the owner asks.**
+https://hanktwichell.github.io/stockvish/app/site/. The release `5221aa053` (Play and the tuned sets) is merged to `main` and live, and the
+owner's tasks are done. **Work on the app has stopped: only fixes, no new features, unless the owner asks.**
 
 ## Versions
 | What | State | Commit | Evidence |
 |---|---|---|---|
 | Guided review of a Showdown or watched match, a whole best-of-three at once | live | `1c87d711b` | live check passed for both |
-| Release: Play, "How to play this team", "Why this lead" with learned points, tournament lists to Dec 26, tuned sets and stat points | sent to the integrator, not merged | `5221aa053` | timed tests pass on it (below); units and browser tests passed on the two commits it contains |
+| Release: Play, "How to play this team", "Why this lead" with learned points, tournament lists to Dec 26, tuned sets and stat points | live | `5221aa053` | on `origin/main`; all 216 files of `app/site` on the website equal it; live `play`, `points` and `guide` tests pass; timed tests (below); units and browser tests passed on the two commits it contains |
 
 `5221aa053` is `04dc75af5` (Play and the rest) + `3e0941d6c` (tuned sets and stat points) + `origin/main` + a fix to `test/play.cjs` only. The integrator's machine is too
 busy for the timed tests, so they were run here one at a time and all pass: `test/think.cjs`, `test/watch.cjs`, `test/play.cjs` (local and `--site`), `test/play-engines.ts`.
@@ -27,24 +27,19 @@ Trainer and Pokémon sprites are loaded by address (Showdown, PokeAPI Platinum; 
 7 min, `scripts/tune-spreads.ts --since`); lists: 61 events, 6,133 teams up to December 26.
 
 ## Running now
-- **Waiting for the deploy, then the live checks:** `bash scratch/live4.sh` from `app/`, this machine (process seen running; stopped once at its time limit and restarted, so check it is still there). It waits until the live `play.js`, `guide.js`,
-  `play.css` and `engines/index.json` equal those in `site/`, then runs `test/play.cjs`, `points.cjs` and `guide.cjs` against the live site. Git-ignored.
-  If cut off: once the integrator has merged, run the three tests against the live URL (see `live3.sh` under "Only on this machine" for how).
-  Rule: all three must pass; a failure is a fault to fix.
-
-Both helper agents are finished; no rating games or engine builds are running.
+Nothing. No test, build, rating games or helper session.
 
 ## Next steps
-1. Waits on the integrator: merge of `5221aa053` to `main`.
-2. After the deploy: read the live checks.
-3. Send the owner a final summary. Nothing else is planned; [ROADMAP.md](ROADMAP.md) items wait until the owner asks.
+None planned: fixes only. [ROADMAP.md](ROADMAP.md) items wait until the owner asks.
 
 **Waits on the owner:** testing Watch and its guided review on a real recording of theirs; whether "Built-in search" is a good name for the older TypeScript engine (keep it unless they say otherwise).
 
 **Owner's standing wishes:** the app is called Stockvish, with a Dracovish logo (logo A for the site header, icon B for the app); keep the `.md` files current;
-work with the other sessions; no pull requests unless asked; after the current releases, fixes only.
+work with the other sessions; no pull requests unless asked; fixes only.
 
 ## Open questions and known faults
+- Not fixed: when the first Best move answer takes longer than the thinking time (slow computer), the card arrives already finished and never shows a
+  Stop button. `test/think.cjs` then fails on a very busy machine.
 - Metagross 0.3 has no build: it is listed as 0.2 plus an opponent memory that the app doesn't use.
 - The bots' table in BENCHMARKS.md still says "Priya" and "Ilse"; on the page they are Artist Pascal (id `priya`) and Scientist Ilya (id `ilse`).
 - In a browser Salamence and Metagross look at about a quarter and a fifth as many positions as natively, so they should play below their published Elo there.
@@ -74,7 +69,8 @@ In `app/scratch/` (802 MB) and `app/cache/` (172 MB), neither in git.
 - `scratch/units.sh`: the unit tests one after another, `for t in ...; do npx tsx test/$t.ts > scratch/t/u-$t.log 2>&1; echo "$? $t" >> scratch/t/units; done`
   over lists closed spread-evidence spreads-worker fairplay preview lead-coach guided offline replay match team-image watch watch-text watch-fix watch-end
   watch-hits profile effects revive ps-fast salamence meta. It now includes the Play tests and `guide`.
-- `scratch/live4.sh`: the live check for Play (above).
+- `scratch/live4.sh`, live check for Play, run from `app/`: waits until the live `play.js`, `guide.js`, `play.css` and `engines/index.json` equal those in
+  `site/`, then runs copies of `test/play.cjs`, `points.cjs` and `guide.cjs` against the website (made the same way as for `live3.sh` below).
 - `scratch/live3.sh`, live check: wait until the live `watch-coach.js` and `match.js` equal those in `site/`, then run copies of `test/watch.cjs` and
   `test/match.cjs` whose `require('./serve.cjs')` is replaced by one with `base` = the live URL, `SITE: true` and no local server (fixtures from `../test/fixtures`).
 
