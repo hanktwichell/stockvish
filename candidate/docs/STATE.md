@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-27 12:07 UTC
+Updated: 2026-12-27 12:10 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -36,7 +36,7 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 - Rule, by the *share of the gain kept*: works at 75% or more with the lower end above 50%; doesn't work below 50%; otherwise one repair, the fading run below, by the same marks. Also 16,000 quick games apart against together, not clearly below 50. If training in one place shows no gain, the test says nothing. ([log](LOG.md), "Two helpers")
 - Also to report: games a second, disk, restarts, usage allowance an hour.
 - **Read at 12:07: not passed, "between".** Share kept 61% [46, 75]; 16,000 quick games 49.70 ± 0.64. Raw: `../results/phase1/swarm/`.
-- **Running since 12:08: the one repair**, fading outer momentum, `swarm/fade.sh ROLE W MYBRANCH OTHERBRANCH` on the same two machines, end about 12:55. Same marks: share at least 75%, lower end above 50%, quick games against `together` (`match.7202.txt`) not clearly below 50. Read `share.fade.txt` (helper 1's branch). **Pass: six more helpers at once. Miss: none; tell the manager and Salamence.** Rules: [log](LOG.md), "Averaging can overshoot", "Two-helper test: BETWEEN".
+- **Running since 12:08: the one repair**, fading outer momentum, `swarm/fade.sh ROLE W MYBRANCH OTHERBRANCH` on the same two machines, end about 12:55. Same marks: share at least 75%, lower end above 50%, quick games against `together` (`match.7202.txt`) not clearly below 50. Read `share.fade.txt` (helper 1's branch). **Pass: six more helpers at once. Miss: the one separate test ([log](LOG.md), "The separate test of training apart"), and even if that passes the six wait for the owner's own yes.** Rules: [log](LOG.md), "Averaging can overshoot", "Two-helper test: BETWEEN".
 - **The first helper 1 had no matrix unit (AMX) in its processor and was replaced at 09:19.** Cloud machines differ; expect this again when six more start.
 
 **Done: preview check** (09:08): averaging on `c128` −0.40 ± 0.92, dropped; no ladder model +0.56 ± 1.09, not shown, back of the queue; `c128` against v1.4's network +1.07 ± 1.04, Salamence's gain. Raw: `../results/phase1/preview/l25.txt`.
@@ -76,6 +76,7 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 - To show 3 / 2 / 1 points takes about 2,000 / 4,400 / 17,500 games.
 
 ## Open questions and known faults
+- An illegal answer of v1.5 in Showdown (turn 9, "move 4, move 4", both teams with Encore), cause unknown, code shared with our base: ask Salamence, put the position into our fault check before the freeze.
 - How far off the move we play is from the best one was never measured; the proposal for it was withdrawn (it failed on made-up data). `lab/src/bin/arms.rs`, `arms.py` are unused.
 - Anything against strong people is untested. Every network is about 14 points off perfect knowledge on who wins; that isn't known to be reachable.
 - `lab/src/bin/many.rs` and `many.py` were changed at 08:01 and have run on no real games. `after2.sh` builds `many` and `people` first; a failed build stops the whole script (see `build.out` in the scratch folder).

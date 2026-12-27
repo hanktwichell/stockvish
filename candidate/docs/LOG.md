@@ -1737,3 +1737,21 @@ One look. Raw files, networks, training logs and both checksum lists in `results
 Belief now: the repair passes 45%.
 
 **Written before the repair's number is known, for the manager:** the test holds the total number of steps equal (8 × 1,500 against 12,000). On eight real machines steps are cheap: 1,500 of them take four minutes, while making the games takes an hour and a half. What the big run needs is that eight machines with their own games and *as many steps as they like* do better than one. That is a different question from the one tested, and I raise it only now that the first answer is in, so it changes nothing in this rule. If the repair misses too, it would need its own rule and its own test: eight parts of 6,000 steps (about an hour and a half on two machines), against the same `together`, and against a network trained in one place on one eighth of the games, which is what a machine has without any exchange.
+
+
+## The separate test of training apart: the manager's rule, 12:10 UTC, before the repair's number is known
+Allowed once, and only if the repair misses its marks. The manager's text, word for word:
+
+> 1. ONE variant: eight parts, 6,000 steps each, an exchange every 250 (24 exchanges), start a64, shards 101-132. Momentum: fading if the repair shows it clearly better on loss, else fixed 0.9. Nothing else changed, no second setting tried.
+> 2. Comparison "alone": one part's shards only (101, 109, 117, 125), no exchange, once with 1,500 and once with 6,000 steps. The better of the two on loss is "alone". `together` stays as it is.
+> 3. Verdict on NEW held-out games only: 60,000 by c64, new shards and seeds, learned from by nobody (helper 1 makes them, about 20 minutes). The old held-out games have been looked at twice; report them, don't judge by them.
+> 4. PASSES only if all three hold: (a) share of together's gain at least 75%, lower end above 50%; (b) loss lower than "alone", paired interval clear of zero; (c) 32,000 quick games against "alone", new seeds, half on each helper: lower end above 50. (c) is the question that matters: are eight machines better than one in play?
+> 5. Any miss: training apart is dropped for good, no fourth try, and you send me the plan without it.
+> 6. If it passes, the big run uses at least these steps a machine and exchanges a lot, not the 3,000/4,000/6,000 now in run.sh. Recount hours and pushes first and send me both.
+
+**Its reason:** the change per exchange was small (2 to 2.6, against 19 for the first 3,000 steps in one place), which fits "too few steps", and steps are cheap. But it is a third try on the same games, so the marks get harder.
+**Details fixed now by the builder, no number seen:** new held-out shards 141 to 146, 10,000 games each, shard number = seed. "Alone" is chosen between its two lengths on the OLD held-out games, so that the new ones choose nothing; if that goes against rule 2's "better on loss", which doesn't name the games, the manager can say so before the run. Quick games on seeds 7301 (helper 1) and 7302 (helper 2), 8,000 pairs each, summed over pairs.
+**The six other helpers:** the owner's word covers the two-helper test and its repair. If only this separate test passes, they wait for the owner's own yes; the manager is asking.
+
+## For the fault check before the freeze, 12:10 UTC
+Salamence's log (11:45) reports an illegal answer of v1.5 in its Showdown match: turn 9, "move 4, move 4", both teams with Encore, cause unknown, the code that lists the moves is v1.4's. We build on that code and bar 6 allows no faults: ask Salamence's session for the cause when it has one, and put that position into our own fault check. Until then an open fault of our base too.

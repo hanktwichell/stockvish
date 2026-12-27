@@ -122,3 +122,6 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 27, 10:47: six more helpers start as soon as the two-helper test passes (overturns "six more only after the manager has seen their result")
 - **What:** pass by the rule of 08:45, or by its one repair with the same marks. No pass, no helpers. Never more than eight running. **Who:** the owner, directly to the builder.
+
+## Dec 27, 12:10: one separate test of training apart, only if the repair misses
+- **What:** eight parts of 6,000 steps against one machine alone, judged on 60,000 new games and 32,000 quick ones; any miss drops training apart for good. If only this one passes, the six helpers wait for the owner's yes. **Why:** steps are cheap on real machines, the first test held their total equal. **Rejected:** trying several settings. **Who:** the manager's rule (log, "The separate test of training apart").
