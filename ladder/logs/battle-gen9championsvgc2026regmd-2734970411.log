@@ -1,0 +1,129 @@
+|t:|1798349777
+|gametype|doubles
+|player|p1|Stockvishy|170|1791
+|player|p2|Opponent|266|1727
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798349786
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Annihilape|Annihilape, L50, F|187/187
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2b: Gardevoir|Gardevoir, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Indeedee|atk|1
+|-unboost|p2b: Gardevoir|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|1
+|
+|t:|1798349792
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|detailschange|p2b: Gardevoir|Gardevoir-Mega, L50, F
+|-mega|p2b: Gardevoir|Gardevoir|Gardevoirite
+|move|p2a: Indeedee|Helping Hand|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Helping Hand|[of] p2a: Indeedee
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2b: Gardevoir|Hyper Voice|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-damage|p1b: Rillaboom|69/204
+|
+|-heal|p1b: Rillaboom|81/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798349797
+|move|p2b: Gardevoir|Protect|p2b: Gardevoir
+|-singleturn|p2b: Gardevoir|Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Rillaboom|Wood Hammer|p2b: Gardevoir
+|-activate|p2b: Gardevoir|move: Protect
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldstart|move: Trick Room|[of] p2a: Indeedee
+|
+|-heal|p1b: Rillaboom|93/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798349801
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2b: Gardevoir
+|-damage|p2b: Gardevoir|26/100
+|move|p2b: Gardevoir|Hyper Voice|p1a: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|-damage|p1b: Rillaboom|8/204
+|faint|p1a: Salamence
+|
+|-heal|p2b: Gardevoir|32/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|20/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798349804
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|turn|4
+|
+|t:|1798349807
+|switch|p2a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|move|p2b: Gardevoir|Expanding Force|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Annihilape
+|faint|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1798349808
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|5
+|
+|t:|1798349810
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Gardevoir|Expanding Force|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2a: Indeedee|Trick Room|p2a: Indeedee
+|-fieldend|move: Trick Room
+|
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798349812
+|move|p2b: Gardevoir|Expanding Force|p1a: Arcanine
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/202
+|move|p1a: Arcanine|Flare Blitz|p2b: Gardevoir
+|-damage|p2b: Gardevoir|0 fnt
+|faint|p2b: Gardevoir
+|move|p2a: Indeedee|Psychic|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|win|Opponent
