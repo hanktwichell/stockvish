@@ -45,6 +45,15 @@ Same six teams, pairs, build (e635cc4bd) and network (n122) in both arms, both c
 
 Fewer than 600 games an arm. Both opponents together, weighted by precision (496 pairs, worked out after seeing both): **+4.2 [+0.4, +8.1]**.
 
+## Full time against Salamence, 600 games an arm
+Same six teams, 2 s a move, 8 s preview, the arms taking turns every 50 pairs on one machine (`run_sal.sh`), engine source of 54f7c92e6. No score read before both arms were full.
+
+| Opponent | without memory | with memory | with minus without, same 300 pairs |
+|---|---|---|---|
+| Salamence v1.1 (keeps no memory of us) | 50.0% [46.4, 53.6] | 59.3% [55.4, 63.2] | **+9.3 [+3.8, +14.8]** |
+
+By thirds of the match, v1.1: with 59.0 / 59.5 / 59.5, without 52.5 / 46.5 / 51.0. Both arms clean. v1.2 and v1.3, which remember us too: running.
+
 ## Not done
 The four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets. (Players never met: no harm seen, 51.2% [48.5, 53.8], `analysis/ladderbot/README.md`.)
 To resume: `versus/setup.sh` as in `match/mg.sh`'s head, a file with the first six teams of `teams/dev.txt`,

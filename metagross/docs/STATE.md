@@ -1,12 +1,12 @@
 # Metagross: state
 
-Updated: 2026-12-27 08:56 UTC
+Updated: 2026-12-27 09:46 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
 Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from scratch; it shares only the simulator and the match tools.
 v0.3 (opponent memory, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
-is no v1.0. Now running: whether opponent memory helps against Salamence v1.1, then v1.2 and v1.3.
+is no v1.0. Now running: whether opponent memory helps against Salamence v1.2, then v1.3 (v1.1 done: +9.3 points).
 Next after that: a stronger network.
 
 ## Versions
@@ -26,29 +26,28 @@ Dragonite v1.9's ladder program: the older one saves swapped items as the oppone
 (integrator, [PR 3](https://github.com/hanktwichell/stockvish/pull/3), 08:08 UTC Dec 27). They post the result at 250 games.
 
 ## Running now
-**Does opponent memory help against Salamence on closed sheets?** v1.1, then v1.2, then v1.3.
+**Does opponent memory help against Salamence on closed sheets?** v1.1 is done (+9.3 [+3.8, +14.8]); v1.2 runs since 09:47 UTC, then v1.3.
 The owner asked: "test memory against salamence on closed sheets", "keep going until both halves are done", "keep going through v1.3". The session
 reads the last as Salamence's v1.1, v1.2, v1.3 and told the owner so. If Metagross's own versions were meant, stop after v1.1.
 Salamence v1.1 keeps no memory of us; v1.2 and v1.3 do, so they are nearer the ladder.
 
-- Command, from `metagross/`: `bash results/memory/run_sal.sh s11 112`; run again until both arms hold 300 pairs, then `s12`, then `s13`.
-  The last stretch for v1.1 started 08:41 UTC with 940 games done.
-- Build s12 and s13 first, **between stretches, not during one**, from the repository root:
+- Command, from `metagross/`: `bash results/memory/run_sal.sh s12 114`; run again until both arms hold 300 pairs, then `s13`.
+- s12 and s13 are built here. To build them elsewhere, **not during a match**, from the repository root:
   `bash versus/setup.sh /home/user/w s12=975289046a0cd40dec4df01e518f55f2ff977da2 s13=c281c101944afd7d0ad973a315e079b50c87b5c4`.
-  They were not built at the time of writing. Their settings are in `../match/mg.sh`, taken from `salamence/docs/HANDOFF.md` on `main`.
+  Their settings are in `../match/mg.sh`, taken from `salamence/docs/HANDOFF.md` on `main`.
 - Commit: engine source as in `54f7c92e6`; network n122.
 - Settings: first six teams of `teams/dev.txt`, `SEED=pool`, 2 s a move, 8 s preview, closed sheets. Memory arm
   `MG_SET=belief=1:blind=0.3:past=1:own=1:recall=1`, `MG_SPEC=mem=MEM:bk:own:`; base arm `MG_SET=belief=1:blind=0.3`.
 - Where and when: this machine, 4 cores. About 250 games an hour, two at a time; never more, and nothing heavy beside it.
-  About 800 of v1.1's 1,200 games were done at 07:58 UTC Dec 27, no errors. Expected: v1.1 about 09:45, v1.2 about 14:45, v1.3 about 19:45 UTC.
-- Output: `/home/user/w/full-s11/{mem,base}` (later `full-s12`, `full-s13`), **not pushed**. When complete, copy to
-  `results/memory/full-s11-mem` and `full-s11-base` (likewise s12, s13), record and push.
+  Expected: v1.2 about 14:45, v1.3 about 19:45 UTC Dec 27.
+- Output: `/home/user/w/full-s12/{mem,base}` (later `full-s13`), **not pushed**. When complete, copy to
+  `results/memory/full-s12-mem` and `full-s12-base` (likewise s13; s11 is there), record and push.
 - Rule, set beforehand: no score is read or reported until both arms hold 300 pairs. Then
   `python3 match/compare_arms.py MEM_DIR BASE_DIR`: memory **helps** if the paired 95% range is above 0, **hurts** if below, otherwise **not shown**.
 - If cut off: run the same command again; it resumes at the next pair. Background jobs here stop after 2 hours, hence the stretches.
 
 ## Next steps
-1. Finish s11, s12, s13.
+1. Finish s12, s13.
 2. Record them in `results/memory/README.md` and `LOG.md`.
 3. A stronger network, aimed at Salamence with open sheets. Search time and search settings gave nothing: these engines are limited by their networks.
 4. Smaller: re-measure `blind=0.3` at full time (the integrator's suggestion); memory on open sheets; the four memory parts apart.
@@ -62,6 +61,7 @@ The integrator is reached through pull request 3.
 | Test | Result |
 |---|---|
 | Tyranitar v1.8, full time, returning teams | +7.1 [+1.7, +12.4], 233 shared pairs (under 600 games an arm) |
+| Salamence v1.1, the same | **+9.3 [+3.8, +14.8]**, 300 shared pairs |
 | Dragonite v1.8, the same | +1.1 [-4.4, +6.7], 263 shared pairs: not shown |
 | Mirror on the strong ladder bot's teams, full time, with memory | 67.0% [63.5, 70.5], 300 pairs |
 | Players never met | 51.2% [48.5, 53.8], 600 pairs, 400 steps: no harm seen |
@@ -87,9 +87,9 @@ level (about 50.1% closed, 47 to 52% open): the main obstacle.
 ## Only on this machine
 | What | Size, how to make again |
 |---|---|
-| `/home/user/w/full-s11` (later `full-s12`, `full-s13`): games in progress | under 1 MB of game records so far. Can't be recovered, only replayed: about 5 hours a version |
+| `/home/user/w/full-s12` (later `full-s13`): games in progress | under 1 MB of game records so far. Can't be recovered, only replayed: about 5 hours a version |
 | Match memory files (in the match output folders) | rebuilt only by replaying; the players in them are engines |
-| `/home/user/w`: Showdown (`sd`), `book`, worktrees `d18`, `t18`, `s11` | about 5 minutes with `versus/setup.sh` |
+| `/home/user/w`: Showdown (`sd`), `book`, worktrees `d18`, `t18`, `s11`, `s12`, `s13` | about 5 minutes with `versus/setup.sh` |
 | `/home/user/w/msrc` (worktree at `e635cc4bd`, used for the finished Tyranitar arm) | `git worktree add` at that commit, then build |
 | `/home/user/w/ladderbot` | records already pushed |
 
