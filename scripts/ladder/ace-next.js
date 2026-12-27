@@ -2,8 +2,8 @@
 //   node ace-next.js BOT [LADDER_DIR]   ends the round that is over and starts the next pick in ace-queue.json. For Dragonite, once the team × style search has finished a round, the best pair there that this account hasn't played comes first, unless the queue's first entry says "pinned".
 const fs=require('fs'),path=require('path'),S=__dirname,BOT=process.argv[2],R=process.argv[3]||'/home/user/vgc-engine/ladder/',PER=250,Grid=require('/home/user/vgc-engine/ladder/grid.js');
 const Q=JSON.parse(fs.readFileSync(S+'/ace-queue.json')),q=Q[BOT],vf=path.join(R,'versions.json'),d=JSON.parse(fs.readFileSync(vf)),now=new Date().toISOString().slice(0,19)+'Z';let from='';
-// a new version waiting in `next` ({version, queue, from, notes}) takes over now, between two rounds
-if(q.next){const o=d.versions.find(x=>x.version===q.version),l=o.aces.rounds.at(-1),n=d.versions.find(x=>x.version===q.next.version);if(!n)throw new Error('no version '+q.next.version);if(l&&!l.end)l.end=now;o.end=now;n.start||=now;n.notes=q.next.notes;from=q.next.from;q.version=q.next.version;q.queue=q.next.queue;delete q.next}
+// a new version waiting in `next` ({version, queue, from, notes}) takes over now, between two rounds; `keep`: the old one plays on elsewhere; `next.next`: another change of version after that one's round
+if(q.next){const o=d.versions.find(x=>x.version===q.version),l=o.aces.rounds.at(-1),n=d.versions.find(x=>x.version===q.next.version);if(!n)throw new Error('no version '+q.next.version);if(l&&!l.end)l.end=now;if(!q.next.keep)o.end=now;n.start||=now;n.end=null;n.notes=q.next.notes??n.notes;from=q.next.from;q.version=q.next.version;q.queue=q.next.queue;if(q.next.next)q.next=q.next.next;else delete q.next}
 // `also`: another version that shared the round; its round ends with it (its best of three may go on)
 if(q.also){for(const a of [q.also].flat()){const l=d.versions.find(x=>x.version===a).aces.rounds.at(-1);if(!l.end)l.end=now}delete q.also;var shared=true}
 const v=d.versions.find(x=>x.version===q.version),ty=!!v.kind,sal=v.kind==='salamence';

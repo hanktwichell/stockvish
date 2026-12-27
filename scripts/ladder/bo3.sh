@@ -7,6 +7,7 @@ set -a; . $S/credentials-$BOT.env; set +a
 export SHOWDOWN_DIR=$S/ps SHOWDOWN_LIVE=1 NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=/root/.ccr/ca-bundle.crt NODE_NO_WARNINGS=1
 export TYR_TRUST=$(node -p "require('$C').trust||''"); [ -n "$TYR_TRUST" ] || unset TYR_TRUST
 export TYR_TURN=0.95   # Tyranitar from v1.11 on: how far a turn counts on predictions (right on the ladder only)
+export TYR_LADDER=$(node -p "require('$C').ladder||''"); [ -n "$TYR_LADDER" ] || unset TYR_LADDER   # Tyranitar from v1.12 on: open = what it learned from best of three
 cd $S/v$(node -p "require('$C').client")/engine
 while :; do
   [ ! -e $S/STOP-$BOT-bo3 ] || { echo "=== stop file"; exit 0; }
