@@ -1693,3 +1693,18 @@ Expected: one or two switches go on, most of them false; the odds that the bundl
 4. Which one the big run takes: the better loss on the measuring games if the paired difference is clear of zero (95%, redrawn games); if not, the fixed one. Quick games (8,000, fading against fixed) can only veto: if the chosen one is clearly worse there, stop and ask.
 5. In the big run the held-out loss is taken after every exchange; three times worse in a row stops the training.
 Expected: fixed keeps 60 to 95%, fading 75 to 95%, no clear difference (60%).
+
+
+## Big-run scripts: repairs done, five breakdown trials through, 10:15 UTC
+Two miniature machines side by side here, `big/dry.sh DIR READY CASE`. In the first three cases both machines end with the same three networks, and with the same ones as each other's case, so a stop leaves no trace in the result.
+
+| Case | Outcome |
+|---|---|
+| a follower killed in training, started again | same networks |
+| the leader killed in training, started again | same networks |
+| a follower's folder lost in lot 2, a new machine takes over | same networks |
+| a follower comes when the first training is nearly over | both end alike (other networks than above, as they should) |
+| learning rate far too high | the training stops itself and says so |
+
+**Repaired** (found by two readers unless marked): (1) waiting longer than 30 minutes for another machine killed the training; (2) an absent machine cost 10 minutes in every exchange, now only once; (3) six minutes of trouble at GitHub ended a run, now three hours; (4) lock files left by a hard stop blocked everything for good; (5) a new machine wiped its branch before reading it, now it takes back what is there; (6) nothing named the attempt, so files of an earlier one could pass for this one's; (7) a leader stopped between saving and publishing left the others waiting for ever; (8) one-second matches kept nothing until the end, now lots of 100 pairs; (9) a set-up stopped halfway could never be finished; (10) shards damaged by a hard stop counted as finished; (11) the held-out loss was never looked at, now after every exchange; (12) seeds of the deciding match could repeat earlier ones, now from 40,000 up. Found by the trials: (13) in the exchange without a leader (fading run) the faster machine replaced its file before the other had it, and the other waited for ever; (14) a restart right after a kill found the old lock.
+**Not tried:** eight machines, real sizes, a hard power cut. One mistake of mine: five trials at once ran this machine out of memory; the switches' run lost time, no pairs.
