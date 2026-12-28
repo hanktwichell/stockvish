@@ -75,3 +75,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 28, session.** Singles 1.3 is 1.2 with the larger network `h1`, by the rule set before its match: 53.3% ±1.9 over 2,364 games, then a clean local server run (18 games, 1,786 choices, none refused or `default`).
 - **Dec 28, session.** Next: a faster look at a position for the larger network (same figures), then self-play round 7 by `h1` and a network trained on it. This takes up speed work again, dropped on Dec 27 for the small network, and self-play again: the Dec 27 entry ruled out
   only another round of the same kind, and the games are now by a different, larger network.
+- **Dec 28, session.** AVX-512 for the larger network's products was tried and taken out: same figures (0 of 10,000 positions off), 268 ms a choice against 264 (260 with the weights on cache lines). The faster look named above as next work is not pursued this way.
+- **Dec 28, session (rule set before the training).** `h2` (128 wide, 3 layers; `h1`'s games and recipe) is tried before round 7. It goes on only if its result loss on `g5-8` and `g6-24` is below `h1`'s with the whole 95% range, then a match at equal time
+  with its own rule. If not, size is not the lever with these games and round 7 by `h1` is next.

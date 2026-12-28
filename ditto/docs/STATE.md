@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-28 09:01 UTC
+Updated: 2026-12-28 09:21 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.2, both on the account StockvishDitto.
 Singles 1.2 (1.1 that also reads the foe's sets from the turns gone by) has played on the ladder since 00:33 UTC Dec 28.
 Doubles development is on hold until Jan 3, 2027 (owner).
-Singles 1.3 (the larger network `h1`) has passed and was sent to the integrator at about 09:03 UTC Dec 28; 1.2 stays on the ladder until the switch is confirmed. Next: a faster look at a position for the larger network, then self-play round 7 by `h1`.
+Singles 1.3 (the larger network `h1`) has passed and was sent to the integrator at about 09:03 UTC Dec 28; 1.2 stays on the ladder until the switch is confirmed. Running: training of a still larger network, `h2`. Next: judge it against `h1`.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -23,14 +23,19 @@ Singles 1.3 (the larger network `h1`) has passed and was sent to the integrator 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-No singles run is recorded as going.
+### 1. Singles: training `h2`, a larger network still
+- **Why**: on the ladder `h1` has some 11,000 lines in 2 s and 4,000 choose almost as well as 32,000, so there may be room for a dearer network.
+- **Command**: `bash ditto/singles/train/scripts/trh2.sh`, run detached ([trh2.sh](../singles/train/scripts/trh2.sh), works in `/home/user/cache/sin`): 128 wide, 3 layers, otherwise `h1`'s games and recipe, then `judge5.py` on `g5-8` and `g6-24` beside `h1`.
+- **Where and when**: this machine; started 09:14 UTC Dec 28, some 3 to 4 hours.
+- **Output**: `sp/trh2.out` (ends with "judged"), `sp/h2.log`, `sp/h2.pt` and `.bin` in the lab folder, not pushed. **If cut off**: start again.
+- **Rule, set beforehand**: it goes on only if its result loss there is below `h1`'s with the whole 95% range; then a match at equal time against `h1` with its own rule. If not, size is not the lever with these games, and new games by `h1` (round 7) are next.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
 1. **Singles: see that the integrator has 1.3 playing** (commit `476681597`, spec above).
-2. **Singles: make the larger network's look at a position faster** on the CPU, with the same figures as now (0.15 ms against the small one's 0.012).
-3. **Singles: self-play round 7 by `h1`**, then a next network trained on its games. Rules for judging it are to be written before its matches.
+2. **Singles: judge `h2`** by its rule when its training ends; if it goes on, write the match's rule before its games.
+3. **Singles: if `h2` does not go on, self-play round 7 by `h1`**, then a next network trained on its games. Rules for judging it are to be written before its matches.
 4. **Singles: look at the ladder figures** (1.2's or 1.3's first, at 200 games).
 5. Singles: look at ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
 6. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
@@ -48,7 +53,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 - Round 6: `f4` (36,000 new games) foresaw held-out games better than `f2` (result -0.0034 +-0.0029, policy -0.037 +-0.001) and scored 48.6% +-2.8 against 1.1 (1,110 games, [45.8, 51.4]): not passed.
   Twice now more self-play of the same kind has given a network that foresees its own games better and plays no better.
 - `train.py` printed held-out losses as means of batches, the short last batch counting as a full one (about 0.024 too high on `g5-8`, for all networks alike). Mended; older printed figures are not comparable.
-- Speed: for the small network it was no lever (a look was about 45% of the time). With `h1` a look is over ten times as dear, so a faster one is worth work again.
+- Speed: no lever for the small network (a look was about 45% of the time). For `h1`, AVX-512 arithmetic was tried: same figures, 268 ms a choice against 264, so it was taken out; the products are under half of the time and the rest is spread thin.
 - What knowing the foe's sets is worth to 1.1's network (1,600 lines, against the usual guesses): everything of the Pokemon seen 59.0% +-3.7 (622 games), item and ability 54.2% +-3.5, moves 53.2% +-3.4;
   `read=1` alone 51.5% +-3.5, not told from nothing.
 - Reading the foe's sets passed on its second test (1,600 lines: 51.3% +-0.8, about 9 rating points). Its first test failed at 0.15 s (49.2% +-2.8 over 1,072 games) under a rule that a thousand games
