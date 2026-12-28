@@ -49,6 +49,15 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Dragonite v1.14 against Salamence v1.5 and Tyranitar v1.12
+
+Running since December 28, 2026: Dragonite v1.14 (`57d75356`) against Salamence v1.5 (`79534031`) and Tyranitar v1.12 (`fb5280ef`), played exactly like the rounds below:
+2,025 games in sets of three with open sheets and 2,250 games with closed sheets for each pair.
+
+In these matches Salamence v1.5's program chooses all of Dragonite v1.14's battle moves and its team preview, with a patch of Dragonite's: 0.3 of a network trained on our ladder games is mixed into the preview
+(`engine/patches/salamence_v15_look.patch`). The memory of opponents is Dragonite's own, so against Salamence v1.5 it plays a close relative. Its book of openings is left out, as for v1.13.
+Its own tests against v1.13 had it ahead with closed sheets (554-446) and level with open ones (199-201). `moved` in `games.jsonl` counts the choices, team preview included.
+
 ## Dragonite v1.13, Salamence v1.5 and Tyranitar v1.12
 
 Played December 28, 2026: Dragonite v1.13 (`c3614310`), Salamence v1.5 (`79534031`) and Tyranitar v1.12 (`fb5280ef`) against each other, played exactly like the rounds below:
