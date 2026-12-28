@@ -49,6 +49,15 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Dragonite v1.14.1 against Salamence v1.6 and Tyranitar v1.12, without AMX
+
+Running since December 28, 2026: Dragonite v1.14.1 (`669ed34f`) against Salamence v1.6 (`8b0896f8`) and Tyranitar v1.12 (`fb5280ef`), played like the rounds below:
+2,025 games in sets of three with open sheets and 2,250 games with closed sheets for each pair.
+
+Dragonite v1.14.1 replaces v1.14 for machines without AMX, such as the ladder's. Salamence v1.6's program, with Dragonite's patch, chooses its battle moves and team preview. Salamence v1.6 is v1.5 for such machines, with two repairs.
+So AMX is turned off here (`SAL_NOTILES=1`) and both stop a preview at 35 searches, a little under what the ladder's machine usually manages (`preview` in `games.jsonl`). Battle moves still go by the clock, and these machines are faster than
+the ladder's. The results are for play without AMX: don't put them beside the rounds below without saying so.
+
 ## Dragonite v1.14 against Salamence v1.5 and Tyranitar v1.12
 
 Running since December 28, 2026: Dragonite v1.14 (`57d75356`) against Salamence v1.5 (`79534031`) and Tyranitar v1.12 (`fb5280ef`), played exactly like the rounds below:
