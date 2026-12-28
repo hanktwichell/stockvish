@@ -665,3 +665,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence:** builder's 83d21cb40; it reports one 3 MB file up and down unchanged. Deleting a branch is refused to these sessions, so each is emptied at the end and the owner deletes the names. The repository is public (checked), so the files are too while they wait: self-play numbers only.
 - **Decision:** accepted. Helpers 3 to 6 make games from round 4 with helper 1; 600,000 to about 760,000 new games a round, the rest unchanged. Stop sending if GitHub complains about size (it holds 0.9 GB now, about 8 GB may pass). Helpers 7 and 8 start for the price of drawing; eight is the limit. The exploiter's second step is shared by helper 2 and the builder's machine, read about 10:00 UTC.
 - **Builder's estimates (UTC, Dec 28):** round 3 about 05:20, then 2 hours a round, round 10 about 19:30, deciding match in the night to Dec 29.
+
+## 2026-12-28 00:55: no extra branches; games wait on the helpers' own branches
+
+- Builder's b19814e14 (code read by me): games wait in `swarm/games/` on each helper's own branch, one commit replaced each time; damaged files are refused by checksum. Helper 1 had declined to push to a second branch, rightly. Not yet tried through GitHub in this form; the first real files are the trial.
+- Left for the owner to delete: `claude/garchomp-games-trial-1` and `-2`, both empty. Helper branches may weigh over 100 MB while games wait: read their status with `gh api`, not with a fetch.
