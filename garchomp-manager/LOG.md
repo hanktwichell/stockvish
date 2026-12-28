@@ -676,3 +676,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence (builder's 4dab63401, printed result read, not redrawn):** held-back games better by 0.00054 [0.00023, 0.00082], new games by 0.00097 [0.00072, 0.00121]; both clear of zero, so the warning doesn't apply. Round 1: 0.00065 and 0.00147.
 - **Rough worth:** round 2 +0.25 to +0.45 quick points. Ten rounds: +2.5 to +4.5 if the pace holds, +1.5 to +2 if it keeps slowing; about half of that at one second. Builder's odds of the deciding match stay 47%.
 - **Decision:** goes on, by the rule.
+
+## 2026-12-28 04:55: Salamence's own round gained nothing; odds of the deciding match 40%
+
+- **Evidence (builder's 25a073191, quoting Salamence's log at 29cf5636d; not recomputed):** 300,000 games by the same recipe: narrow network 50.0 ± 1.2 over 4,000 quick games, held-out loss no better (-0.0003 ± 0.0016); wide one +0.0002 ± 0.0025. Salamence stops rounds of this kind.
+- **Reading:** no contradiction with our small loss gains, which its smaller sample couldn't see. But three rounds of this kind have now shown no gain in games. Builder's odds of the deciding match 40% (47% before).
+- **Decision:** the ten rounds go on by the rule; round 5's look and the checkpoint on c64's games decide earlier if it brings too little. For the 06:00 plan: longer searches for the training games, and a faster wide network (Salamence: 52.4 ± 1.3 at equal search size, 49.3 ± 2.2 at equal time).
+- **Helpers 3 to 6** finished their pairs 04:43 to 04:46, no slow choice, and make training games since.
