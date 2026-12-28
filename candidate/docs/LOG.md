@@ -2570,3 +2570,19 @@ Rule of 06:22: goes on if the lower end of 32,000 quick games is above 50. Same 
 
 - **Rehearsal, what "gains as much" means:** the corrected choice minus `c128`'s look alone, paired by pairing, must be at least **+0.5** points a game. Otherwise the rehearsal is NOT shown, whatever the rule line says. If the look alone passes +1.0, that is another, cheaper idea and needs its own test on new pairings. Built into `rehearse.py`; on made-up data an empty rehearsal is now caught.
 - **Teaching the wide network:** deciding match MISSED: **no**, closed with the rest, no rescue. PASSED: **yes, once**, as written above, on helper 1, after its units of the guard match if there is one. A pass there only earns a match at equal time against the plain wide network, with its rule written first; the loss alone puts nothing into the candidate.
+
+## Answering their likeliest reply: DROPPED (read once, 18:36 UTC)
+
+Rule of 05:11: goes on if the gain against Metagross's search is clear of zero **and** the copy of people isn't clearly worse (estimate at least -1, upper end not below 0). All pairs there, `reply.py` as announced.
+
+| Opponent | Pairs each | With | Without | Gain, pair by pair |
+|---|---|---|---|---|
+| Metagross's search, older network n76 | 5,000 | 56.8 ± 0.8 | 52.9 ± 0.8 | **+3.84 ± 1.08** |
+| Copy of ladder players, moves drawn | 2,500 | 70.6 ± 1.1 | 81.5 ± 1.0 | **-10.86 ± 1.35** |
+
+- **Expected:** +1.0 and 0. **Happened:** far more on both sides. The first half passes, the second fails by a wide margin. **Dropped as it is: no guard match, no second strength of leaning.**
+- **No accident of one machine:** +3.6, +2.6, +5.3 and -11.7, -11.5, -9.4 on the three; same steps, same second a move in both arms.
+- **Why:** it stakes the move on one guess of theirs. An engine that plays its likeliest move makes that guess come true; somebody who draws like a ladder player mostly doesn't, and then we have played a move that is good against one reply only.
+- **What it is worth knowing:** the largest gain against an engine of another family that we have found, and the largest loss against anybody else. It pays only if the opponent is an engine of this kind with better than about 74% (10.86 against 3.84). Nothing here says that we can know this in time; that would be another lever with its own rule.
+- **Limits:** open sheets, given fours, simulator, no model of ladder players in either arm; the +3.84 is not strength of our build.
+- Raw: `../results/phase1/reply/`. Command: `python3 candidate/lab/reply.py DIR 7701:1667:834 7702:1667:833 7703:1666:833`.
