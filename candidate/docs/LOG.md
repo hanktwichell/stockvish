@@ -2472,3 +2472,12 @@ The manager's answer (13:21): yes, on one condition. **This is decided on the lo
 - **Belief:** +0.5 (-0.2 to +1.2) at one second; odds that the lower end is above 50: **30%** (35% before).
 - The network learns nothing more from its own games at 24 and 6 steps, after about 5 million of them. Whether a longer search has more to teach is what the test on this machine asks (36 of 45 shards at 14:51).
 - Raw: `../results/phase1/rounds/` (`match.r8`, `loss.r8`, `train.r8.log`, `rounds.txt`).
+
+
+## The guard match, split: fixed before any game, the lab test unread (15:27 UTC)
+
+Only if the lab test of answering their likeliest reply passes. Rule and the manager's three additions: 08:44 above, unchanged.
+- **40 units of 50 pairs**, both arms (with and without `reply=1`) of a unit on the same machine one after the other, the arm that starts takes turns. Unit U has seed `guardU`. Units 1 to 8 Metagross v0.2 closed, 9 to 16 open; 17 to 40 Dragonite v1.8 closed, open, Salamence v1.3 closed, open, in turn. That is 800, 600 and 600 pairs an arm, half closed, half open.
+- **Five units a helper**, helper K: K, K + 8, and 3K + 14 to 3K + 16. Helpers 2, 7 and 8 start as soon as the lab test is read, 1 and 3 to 6 when the deciding match is done. About 3.8 hours each and 15 minutes to build. This machine plays none; it does our build's fault check at full time with normal teams meanwhile.
+- **Command:** `bash candidate/match/guard.sh /root/swarm claude/garchomp-helper-K K`; reading, once, all 40 units: `python3 candidate/match/real.py 1.on 1.off 2.on 2.off ...` (now takes the units of one engine together and refuses a seed that comes twice).
+- **Tried** with 2 pairs a unit at 100 ms, with a hard stop in the middle: goes on where it was, no faults. No strength was measured.
