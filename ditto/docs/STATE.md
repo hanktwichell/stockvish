@@ -1,14 +1,14 @@
 # Ditto: state
 
-Updated: 2026-12-28 00:10 UTC
+Updated: 2026-12-28 01:41 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
 Ditto is Stockvish's pair of players for Showdown's random formats, developed side by side: doubles (`gen9championsrandomdoublesbattle`, `ditto/`) and
-singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.1, both on the account StockvishDitto.
-Singles 1.2 (1.1 that also reads the foe's sets from the turns gone by) has passed and was sent to the integrator at about 00:12 UTC Dec 28; 1.1 plays until it is confirmed on the ladder.
+singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.2, both on the account StockvishDitto.
+Singles 1.2 (1.1 that also reads the foe's sets from the turns gone by) has played on the ladder since 00:33 UTC Dec 28.
 Doubles development is on hold until Jan 3, 2027 (owner).
-Running: a comparison of search settings on this machine, to find candidates. Next: confirm 1.2 is playing; put a candidate, if there is one, to a match with its own rule.
+Running: how hard the network's policy should pull (`steer`). Next: if one setting qualifies, a match against 1.2 with a rule set beforehand.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -16,24 +16,24 @@ Running: a comparison of search settings on this machine, to find candidates. Ne
 | Doubles 1.2 | in play since 05:37 UTC Dec 27 | `9587e468a` | `eng:2000:cts:ad`, one core. `ditto/data/net.bin` `500258baa480c11dcaab303a7ee71e5e21459834e8ab3e872bd7a1fe48f84b2a`, `people.bin` `64f8d929c5bd51ef7c99211d849e74f570a7e178a05760135094df3265f3ecce` | v1.1 plus two mends; [LOG](LOG.md) |
 | Doubles v1.1 | kept, to go back to | `c131faf7f` | as built at that commit | 119-81 against v1.0; [README](../README.md) |
 | Singles 1.0 | ended on the ladder; build and network kept by the integrator | `d8b468a36`, on main at `0a6b672f` | `mcts:steer=0.25:even=1:net=ditto/singles/data/net.bin:ms=2000`; network r3 (that file as of this commit) `7fc2fcc0e47824308ac461fb06e8135faaf12fd6eab94a52fb22bb933e6111b7` | Final: 286 games, 187-99, Elo 2306; [end of PLAN](../singles/PLAN.md) |
-| Singles 1.1 | in play until 1.2 is confirmed | built from `df56bfe21` (plays as `5ba2fc209`) | `mcts:steer=0.25:even=1:net=ditto/singles/data/net.bin:ms=2000`; network f2 `9f835ab1bbc81271e3d095303a67cd7e659ec956fe41a691d7d78c5b11201708` | 53.1% +-2.6 over 1,088 games against 1.0. Ladder, 485 games: 284-201, performance 2300 +-33, peak 2421; [PLAN](../singles/PLAN.md) |
-| Singles 1.2 | passed; sent to the integrator, not yet confirmed on the ladder | `1149bb506` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; 1.1's network | 51.3% +-0.8 over 12,440 games at 1,600 lines against 1.1; local server: 18 games, 1,215 choices, none refused or left to chance, six engines killed and replaced |
+| Singles 1.1 | ended on the ladder | built from `df56bfe21` (plays as `5ba2fc209`) | `mcts:steer=0.25:even=1:net=ditto/singles/data/net.bin:ms=2000`; network f2 `9f835ab1bbc81271e3d095303a67cd7e659ec956fe41a691d7d78c5b11201708` | 53.1% +-2.6 over 1,088 games against 1.0. Ladder, last count: 343-253 in 596 games, performance 2287 +-30, peak 2421; [PLAN](../singles/PLAN.md) |
+| Singles 1.2 | in play since 00:33 UTC Dec 28 | `1149bb506`; on main at `75c9f302a` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; 1.1's network | 51.3% +-0.8 over 12,440 games at 1,600 lines against 1.1; clean local server run. First ladder figures come at 200 games |
 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: search settings compared by what their choices give away (`regret`)
-- **Why**: the number of guesses, `steer` and `fine` were settled with fewer lines and older networks than the ladder's 2 s now give.
-- **Command**: [regret1.sh](../singles/train/scripts/regret1.sh) `5400 9100 sp/reg1.txt` (it works in `/home/user/cache/sin`, with the built `regret1` there): settings at 32,000 lines against a 200,000-line search.
-- **Where and when**: this machine; started 00:09 UTC Dec 28, 5,400 s, ends about 01:45.
-- **Output**: `sp/reg1.txt` in the lab folder, then a table printed by `regret.py`; not pushed. **If cut off**: start again.
-- **Rule**: it only suggests candidates. A setting is released only by a match with its own rule, set before its games.
+### 1. Singles: the policy's pull, by what the choices give away (`regret2`)
+- **Why**: the first run (962 choices) found `steer` 0.12, 0.25, 0.5 in order, 0.5 giving away 0.065 +-0.055 points a choice less than the present 0.25. One of eight tries, so not proof; more guesses and `fine=2` showed nothing.
+- **Command**: [regret2.sh](../singles/train/scripts/regret2.sh) `6600 9200 sp/reg2.txt` (works in `/home/user/cache/sin`): `steer` 0.25, 0.5, 1, 2 at 32,000 and at 4,000 lines.
+- **Where and when**: this machine; started 01:40 UTC Dec 28, 6,600 s, ends about 03:35.
+- **Output**: `sp/reg2.txt` in the lab folder, then a table printed by `regret.py`; not pushed. **If cut off**: start again.
+- **Rule, set beforehand**: the `steer` that gives away least at 32,000 lines, if it is not 0.25 and its 95% range less 0.25's is below nothing, plays 1.2 in a match whose rule is written before its games. Else `steer` stays.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: see that the integrator has 1.2 playing** (commit `1149bb506`, spec above).
-2. **Singles: read `regret`'s run**; a candidate, if any, gets a match with a rule set beforehand. No round 7 of self-play of the same kind.
+1. **Singles: read `regret2`'s run** by its rule; if a setting qualifies, write the match's rule before its games.
+2. **Singles: look at 1.2's first ladder figures** (at 200 games). No round 7 of self-play of the same kind.
 3. Singles: look at ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
 4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
