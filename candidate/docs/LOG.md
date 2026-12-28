@@ -2709,3 +2709,17 @@ The rule stays: goes on at +0.0022 or more over `c128`, lower end above zero, on
 - **Still true:** the rounds were judged on these 100 teams (quick matches against the parent). They chose little: a round was only thrown away if clearly worse, and none was.
 - **"Half of a quick gain survives" is dropped.** I don't know why one second showed more. The quick 51.1 ± 0.9 was round 5's network; round 8's was never played quick against `c64`.
 - **Salamence's replay (20:41 UTC, its message):** wide with 8 bits at 308 steps against narrow at 500: 51.1 ± 1.3, lower end 49.8, missed its rule. So v1.7 probably fights with `c64` and 8 bits.
+
+## The Showdown check of our network: rule, written before its first game (20:53 UTC)
+
+**Approved by the manager** (20:50 and 20:51 UTC). Our build with `r8` (`dcc70495`) against the same build with `c64` (`46a47ab6`) in battle; program, preview (`c128`), settings and memory alike.
+- **Play:** real Showdown, 2 s a move, preview 6.8 s, closed sheets, development teams (`dev.txt`, sixes not in any training pool), sides swapped, 40 units of 100 pairs = **8,000 games**, seeds `show1` to `show40`, memories of 50 pairs. Helpers 2 to 8 as machines 1 to 7: `bash candidate/match/show.sh /root/swarm claude/garchomp-helper-N K`. About 4.5 hours.
+- **Rule, one look when all seven say "show: ALL DONE":** `python3 candidate/match/show.py DIR`; lower end of the 95% interval above 50 = **shown in Showdown**. Otherwise "not shown in Showdown"; `r8` then stays a candidate only.
+- **Expected:** +1.0 (interval about ± 1.0). **Odds of "shown":** 50%.
+- **Trial:** 16 games at 150 ms on this machine (seeds `show1`, `show2`, four pairs each): ran through, no fault. Its score (8 of 16) says nothing.
+
+## Teaching the wide network: the manager softens the first step before anyone has seen a number (20:53 UTC)
+
+- **New rule:** the first course below 0.0008 or its lower end not above zero: closed for good. Otherwise three more courses of 12,000 steps and **one look at the end: 0.0022 or more in all over `c128`, lower end above zero**, or closed. No further change.
+- **Games for courses 2 to 4:** no fresh ones. The manager counts on the older 3.8 million of rounds 1 to 8 on helper 1. **They aren't there** (only the newest 1.2 million were kept); whether the helpers that made them still have theirs is being asked. If not, the manager decides again.
+- **After the Showdown check:** `r8` with 8 bits against `c128` with 8 bits, 8,000 games at one second, once an identity check shows that our 8-bit code plays as Salamence's does. Step ratio reported beside it.
