@@ -242,3 +242,5 @@ at 1,000 games. (An honest estimate does not show that better play was not there
 - **Then round 7**: games by `h1` against itself with hidden sets, on all four cores overnight.
 - **First run of 1.3 against 1.1** (9101-9104): 56.9% ±4.5 (418 games). The second began 14:14 UTC.
 - **Round 7** (`gen7.sh`, `selfplay7`): `h1` against itself at 400 lines, 500 games a file, begins when that match is over.
+- **1.3 against 1.1, both runs**: second run 50.0% ±4.5 (410 games); together **53.5% ±3.2 (828 games, [50.3, 56.7])**, some 24 rating points, between 2 and 47. 1.3 stays on the ladder. The two runs lie as far apart as chance does one time in thirty or so; nothing else differed but the seeds.
+- **Round 7 began 16:06 UTC Dec 28**: some 1,700 games an hour (`h1` is dear). At 40 files (20,000 games, some 760,000 positions, about 04:00 UTC) `h1` is trained on with them; the way and its rule are written before that.
