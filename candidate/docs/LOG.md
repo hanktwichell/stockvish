@@ -2412,3 +2412,17 @@ Rule from Dec 27: we search 400 steps and draw our move on four kinds of turn, t
 - **Belief unchanged:** +0.8 (0 to +1.6) at one second after round 10, deciding match 40%.
 - **Longer searches:** 8 of 45 shards made by 11:15, four at a time, 34 minutes for four. Games done about 16:30, read about 18:20 (I had said 19:30).
 - Raw: `../results/phase1/rounds/` (`match.r6`, `loss.r6`, `train.r6.log`, `rounds.txt`).
+
+
+## Round 7: 50.0 ± 1.8, goes on, but nothing learned that we can show (13:20 UTC)
+
+| | Result | |
+|---|---|---|
+| Round 7 v round 6, 2,000 quick games | 50.0 ± 1.8 | goes on, player `7863906f`, 446 shards |
+| Loss (a) held back | +0.00021 [-0.00007, 0.00048] | **not clear** |
+| (b) next four shards | +0.00002 [-0.00023, 0.00028] | **not clear** |
+
+- **Expected:** a small clear gain in (a). **Happened:** neither is clear. **This is the first of the two rounds in a row that warning 1 needs.** If round 8 (loss about 15:15) has neither clear as well, the rule says: talk with the manager.
+- **My advice for that case, written before round 8 is known:** end the rounds there and play the deciding match at once with round 8's network instead of round 10's, same 16,000 games, same bar. Two more rounds of about zero each cannot carry the match, and they cost five machines four hours. Against it: the longer searches are read about 18:20 and could give the rounds new life; if they pass, the rounds should go on with them and the match should wait. The manager decides; without a word from the manager the rounds go on to 10 as planned.
+- **Belief now:** +0.7 (-0.1 to +1.5) at one second after round 10; deciding match 35% (40% before).
+- Raw: `../results/phase1/rounds/` (`match.r7`, `loss.r7`, `train.r7.log`, `rounds.txt`).
