@@ -737,3 +737,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence (builder's 405f37547, recomputed by me from 4,000 raw pairs, seed 7602):** with both sides thinking four times as long, an exact copy still scores 59.0 [57.3, 60.7] at its best level against drawing; at most 53 asked. The first step had 58.8.
 - **Decision, by the rule:** no lead. Drawing was already dropped for its price. Bar 2 not met.
 - **Longer-search test:** games since 09:39, result about 19:30 UTC.
+
+## 2026-12-28 11:17: round 6 read, goes on
+
+- **Evidence (builder's 972fb1032, its summary files read, not recomputed from single games):** 51.9 ± 1.8 against round 5 in 2,000 quick games. Loss (a) better by 0.00033 [0.00008, 0.00062], (b) by 0.00033 [0.00010, 0.00059], both clear.
+- **Decision, by the rule:** goes on, no warning; player 304b8391, round 7 runs. The loss gain is worth about +0.15 quick points, so most of the +1.9 is probably luck. Odds unchanged: 40% for the deciding match.
+- **Dates (builder's):** longer-search test about 18:20 UTC (8 of 45 shards at 11:15), leaning test about 18:30 to 18:45.
