@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-28 02:58 UTC
+Updated: 2026-12-28 03:17 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
-(`cand13`) **failed** and was not sent. Nothing is running. Next: work on hidden team sheets against Salamence v1.4, the clearest weakness,
-starting with a test of how much knowing the sheets would gain.
+(`cand13`) **failed** and was not sent. Now: a screen on hidden team sheets (v1.12's clearest weakness is against Salamence), testing a repair
+of the guessed sets and how much knowing the sheets would gain.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -35,7 +35,17 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-Nothing. The `cand13` queue and its safety games were stopped.
+**Screen on set guesses**, since 03:10 UTC Dec 28, on the session's machine, outputs not pushed, about 2.5 hours. `S/w13/run1.sh` (detached;
+restart with `nohup setsid bash S/w13/run1.sh`, finished parts are skipped). Marker `S/w13/run1.done`; read `python3 S/w13/read.py mend sheet`.
+- Against Salamence v1.5 (from `main`, built in `S/sal/tgt15`), which never sees our sheet. 960 games an arm (16 parts of 60), the same games in
+  every arm, 0.7 s a move, `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` unset. Results in `S/w13/r`.
+- `base`: v1.12, hidden sheets. `mend`: v1.12 plus Salamence's repair of the harness's guessed sets (`TYR_MEND=1`, new file `ladder/src/mend.rs`,
+  **unpushed**). `sheet`: v1.12 seeing Salamence's team sheet; a ceiling on what better set guesses could gain, not a candidate.
+- Match program and engines run from `S/w13/root` (`git archive` of `origin/main`, `node_modules` linked from the repo).
+- **Reading, fixed beforehand:** a screen, not a pass check. `mend` goes to a fresh confirmation set (new seeds) only if it is ahead of `base`, and
+  enters a candidate only if the confirmation also holds. If `sheet` is not clearly ahead of `base`, work on set guesses is dropped.
+
+The `cand13` queue and its safety games were stopped earlier.
 
 **`cand13` against v1.12** (new `judge.net` tuned on ladder results and refitted ladder networks; no search code changed):
 
@@ -66,7 +76,7 @@ against +246 ± 66. Now 250 games with Team S.
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that. Same pass rules
 as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Hidden sheets against Salamence v1.4: first test how much knowing the opponent's sheets would gain. Not another judge refit.
+1. Read the screen on set guesses (see Running now) by its rule. Not another judge refit.
 2. Then a new candidate from what that shows, judged by the pass rule; then v1.14. Nothing after v1.14 is authorised.
 3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 
@@ -88,6 +98,7 @@ those measures used, so scores on them no longer count.
 | What | Size | To make again |
 |---|---|---|
 | `S/exp13`: **not pushed**. `tyra`: the failed `cand13`'s source, networks and the `a_long_game` fix (build `S/cand13`); `head`: `replies_h` | 25 MB when last measured | source can't be, except by writing it again |
+| `S/w13`: screen on set guesses; `root/tyranitar` holds `mend.rs` (**not pushed**) | size not measured | scripts described under Running now; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |
 | `S/lad`, `S/lad2`: ladder games as training rows | 1.4 GB, 744 MB | as for `S/v12/g`; time not recorded |
 | `S/v12/g`: training rows (about 18 million numbers) | 1.8 GB | about 15 min: `tools/ladder_decisions.js`, `engine/tools/logs/ingest.js`, `ladder/`'s `decisions` (from `fb5280ef8` on) |

@@ -184,3 +184,9 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-28: next, hidden sheets against Salamence v1.4, not another judge refit (session)
 - Why: it is the clearest weakness (v1.12: 44.8% ± 2.2 hidden, 48.4% ± 2.2 open); the judge refit gained nothing in games.
 - First step: a test of how much knowing the sheets would gain.
+
+## 2026-12-28: screen a repair of the guessed sets, and the ceiling of knowing the sheets (session)
+- Why: the first step on hidden sheets against Salamence. Arms against Salamence v1.5, which never sees our sheet: v1.12; v1.12 with Salamence's
+  repair of the guessed sets (`mend`); v1.12 seeing their sheet (a ceiling, not a candidate). 960 games each, the same games.
+- Rule, fixed beforehand: a screen, not a pass check. `mend` goes to a fresh confirmation (new seeds) only if ahead of v1.12, and into a candidate
+  only if that holds. If seeing the sheet is not clearly ahead, work on set guesses is dropped.
