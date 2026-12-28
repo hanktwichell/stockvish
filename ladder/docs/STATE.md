@@ -12,7 +12,7 @@ The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v
 
 | Account | Normal ladder | Bo3 |
 |---|---|---|
-| StockvishDragonite | Dragonite v1.13 (`c3614310b`) since 04:43 UTC Dec 28, cautious, Team S + Basculegion + Regidrago, 250 games; v1.9 (four more teams) next | v1.9, greedy, new Team S since 21:29 UTC Dec 27 (owner's yes; `setup/switch/d19s-bo3-*`). Before: Team A, 253-171 matches |
+| StockvishDragonite | Dragonite v1.13 (`c3614310b`) since 04:43 UTC Dec 28, cautious, Team S + Basculegion + Regidrago, 250 games; v1.9 (four more teams) next | v1.13, greedy, new Team S since 18:02 UTC Dec 28 (owner's yes; `setup/switch/d113-bo3-*`). Before: v1.9, 103-47 matches with it |
 | StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27; now Team A (run5 built-02), 250 games since 09:33 UTC Dec 28 | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
 | StockvishSalamence | v1.4 (`a2f16218e`), Mega Raichu-Y + Mega Staraptor Tailwind since about 11:50 UTC Dec 28, 250 games | v1.2 (`975289046`), Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`) |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Team A (run5 built-02, `team-01.txt`) since 17:52 UTC Dec 28, 250 games; memory of opponents on | v0.2 (`7c52c5f27`), Team S |
@@ -54,10 +54,11 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Finished 11:50 UTC Dec 28:** Salamence v1.4, Team A Fake Out 145-105: +37 ± 67 against Metagross v0.3 with it, −182 ± 88 against its own Team S Snow round (158-92). Next, by itself: Mega Raichu-Y + Mega Staraptor.
 - **Finished 17:52 UTC Dec 28:** Metagross v0.3, Mega Raichu-Y + Mega Staraptor 136-114: −240 ± 92 against its own Team S round (141-109), −59 ± 70 against its Team A Fake Out round (130-120). Posted on pull request 3.
 - **Salamence v1.6 (`8b0896f8a`) is ready but waits for the owner's yes**, which its session is asking for. Timed on the ladder machine at 13:20 UTC Dec 28 (`pv=7200`, 6 recorded previews, 8 runs each): the wide preview network was used in 47 of 48, median 39 searches (12-63), at most 7.4 s. Still to do here before a switch: its tests and practice games. It would start on Team S Snow.
+- **Salamence v1.7 is in development.** Its commit `240eefb29` (wide network everywhere, 8-bit weights) was only timed here: median 32 preview searches (25-41) at `pv=7200`, longest 7.34 s. Not for the ladder.
 - **Ditto singles 1.3 at 242 games** (17:06 UTC Dec 28): 126-116, performance 2293 ± 49, peak 2514 (our highest in singles). Level with 1.1 (2287 ± 30). It lost 27 of games 201-240; no technical fault found. Next figures to its session at 500 games.
 - Tyranitar's new team (N2) failed its check (+0.9 ± 3.3 over Team S, 1,600 games), as did its first v1.13 candidate; nothing to schedule. Its next engine version keeps the number v1.13 and the approval.
 - Dragonite v1.13.1 (one opening-book page, `b2aab975c`) waits for the owner's yes, asked by its session.
-- **Dragonite v1.13 takes over best of three** from v1.9 with the same team after v1.9's first 150 matches with it (owner's yes, Dec 27, 22:00 UTC; at the pace so far that takes about nine hours). `d113-bo3-switch.sh` waits for that and switches by itself (log `$S/d113-bo3-switch.log`; restart it after a container restart; call it off with `touch $S/STOP-d113-bo3`). Settings: `setup/v113-bo3.json`. Practice on a local server: 12 open-sheet games, no faults. After the switch: check that Salamence chooses the moves (info lines start with "worlds"), and send v1.9's record to the Dragonite session.
+- **Dragonite v1.13 plays best of three since 18:02 UTC Dec 28** (arm `bo3-3`, greedy, Team S + Basculegion + Regidrago; owner's yes, Dec 27, 22:00 UTC). v1.9 finished at 103-47 matches with the same team; Team A had 253-171. First 8 games of v1.13: no faults. That Salamence chooses its moves shows in the notes of a decision: `sims, steps, worlds, depth` is Salamence's, `sims, rows, cols, dets` would be Dragonite's own.
 
 ## Next steps
 1. Repeat the combined-bot test on newer games (see above).
