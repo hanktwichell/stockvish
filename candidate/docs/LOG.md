@@ -2078,3 +2078,24 @@ The manager's sentence:
 - **Training took 43 minutes** on 34 GB of games, no longer than round 1's 46 and far under the 100 at which I would have spoken up. My 60 to 70 were too careful.
 - **Pace on helper 1 alone:** 4.7 hours from round 1's end to round 2's. Round 10 then ends about 15:00 UTC on Dec 29, not 18:00.
 - The loss reading follows (warning 1 needs two rounds in a row without a clear gain).
+
+
+## An exploiter with a copy of us wins 66 in 100; drawing takes most of its reading away, not all. Drawing goes on
+
+00:45 UTC. Helper 2, 10,000 pairs, seed 7601, complete at 00:45, read once by `lab/exploiter.py` and the rule of 18:28. `b64`, victim 100 steps, exploiter 400 steps and six questions a turn, open sheets, development teams. Raw: `../results/phase1/exploiter/copy.txt.xz`, `read1.txt`.
+
+| The exploiter's score | asks, doesn't listen | trust 0.5 | trust 0.75 | trust 1 |
+|---|---|---|---|---|
+| we always play the likeliest move | 52.4 ± 1.6 | **65.9 ± 1.6** | 65.5 ± 1.6 | 64.6 ± 1.6 |
+| we draw on four kinds of turn | 55.8 ± 1.7 | **58.8 ± 1.6** | 58.6 ± 1.7 | 57.7 ± 1.6 |
+
+- **Bad news first:** played as every engine of ours plays, a copy beats us by far: 65.9 against bar 2's 55. The Metagross exploiter's 57.5 was no upper end. **With drawing it still stands at 58.8, so bar 2 isn't met here either.**
+- **The run counts** (best trust less no trust +13.5 [11.2, 15.7], at least 3 asked; score 65.9, at least 55 asked).
+- **Drawing goes on:** what reading gains falls from +13.0 [11.1, 14.8] to +2.6 [0.6, 4.5], a change of -10.4 [-13.1, -7.7] (at least 1 asked), and the highest score falls from 65.9 to 58.8.
+- **Drawing costs something:** against the exploiter that doesn't listen the score gets worse for us by 3.4 [1.0, 5.8]. The first run had found no visible cost for each kind alone, with both sides at equal depth. All four together, against a deeper searcher, do cost. That stands against using them as they are in normal games.
+- **How it can be so much with so little change:** the copy is right on 49% of the turns without drawing and on 41 to 42% with it. The turns drawn are the ones that matter (Protect, the first turn, close calls). That is my reading, not a measurement.
+- **Expected:** 57 to 60 without drawing (it is 66), 55% that drawing goes on.
+- **What it can't say:** 100 steps, open sheets, an exploiter that searches four times as long. At full time our search repeats itself more.
+
+**Second step, rule unchanged (18:28):** victim 400 steps with drawing on, exploiter 1,600, 4,000 pairs, seed 7602; a lead for bar 2 if the highest of the four levels is at 53 or less with its upper end below 55. Steps and no clock, and the dice come from the pair's number, so it can be shared: helper 2 plays 0 to 2059 from now; helper 3 2060 to 2544, helper 4 2545 to 3029, helper 5 3030 to 3514, helper 6 3515 to 3999 once their part of the full-time run is done and nothing more urgent waits (`swarm/copy2.sh`). Read once when all 4,000 are there, about 06:15 UTC.
+**Odds that it ends as a lead: 8%** (20% before): the exploiter is at 58.8 now, and it would have to lose six points through depth alone. I expect 57 (54 to 60).
