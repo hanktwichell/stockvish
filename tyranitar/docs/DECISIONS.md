@@ -258,3 +258,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   previews. No pass mark.
 - Reading, set beforehand: moves near 50% but whole clearly below means preview; moves clearly below means moves; fast much better than moves means
   search speed matters.
+
+## 2026-12-28: our moves are not the gap at 0.5 s; test Salamence's real preview and longer thinking (session)
+- Evidence, 800 games each, open sheets: same random fours 49.2% ± 2.9; Salamence at a quarter of the time 52.5% ± 3.1; own previews (its battle
+  network) 47.9% ± 3.0. Versus had 43.8% with open sheets.
+- What: (1) own previews with Salamence's wide preview network and 8 s; (2) same random fours at 2 s a move. No pass mark.
+- Reading, set beforehand: the first clearly below 47.9% means work on our preview; the second clearly below 49.2% means work on our search at 2 s;
+  neither means memory or the harness, to be checked next.
