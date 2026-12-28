@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2026-12-28 13:20 UTC
+Updated: 2026-12-28 15:21 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. **v1.6 is final and numbered (`8b0896f8a`), for machines without AMX only** (`pvgrid=1`); v1.5 is too slow at preview
-there. The owner is being asked about v1.6 now, **no yes yet**; the integrator has been asked to time it on the ladder machine, not to switch. Now: v1.7's first tests (8-bit weights, so that battles can use the wide network) are running here.
+there. **v1.6 is not approved for the ladder:** the owner has been asked and has not answered (the "yes" of 20:13 Dec 27 was for v1.5 and does not cover it). v1.4 plays on. The integrator has timed v1.6 there. Now: v1.7's first tests (8-bit weights, so that battles can use the wide network) are running here.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -20,7 +20,7 @@ The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it p
 ## Versions
 | Version | State | Build from | Settings, network files (sha256 start) | Evidence |
 |---|---|---|---|---|
-| v1.6 | final, numbered; **not on the ladder** (owner asked, no yes yet) | `8b0896f8a` | `SAL_SET` below `+pvnet=own:pvgrid=1`; `$SAL_NET` not set; `v15-battle.bin`, `v15-preview.bin` | without AMX, v v1.4: 52.9% ± 1.5 and 55.5% ± 1.4 (simulator); Showdown 698 v 679 of 1,200, +1.6 ± 3.7 (not shown stronger) |
+| v1.6 | final, numbered; **not on the ladder** (owner asked, no answer) | `8b0896f8a` | `SAL_SET` below `+pvnet=own:pvgrid=1`; `$SAL_NET` not set; `v15-battle.bin`, `v15-preview.bin` | without AMX, v v1.4: 52.9% ± 1.5 and 55.5% ± 1.4 (simulator); Showdown 698 v 679 of 1,200, +1.6 ± 3.7 (not shown stronger) |
 | v1.5 | not on the ladder: too slow at preview there | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | 53.4% ± 1.5 v v1.4 (simulator, with AMX); 733 of 1,200; one illegal answer. Without `pvnet=own`: 51.1% ± 1.5, failed |
 | v1.4 | on the ladder, stays | `a2f16218e` | `SAL_SET` below without `pvnet`; `salamence.bin` 718ef566, `ladder.bin` 85158684, `habit.json` 71f3b2e9 | level with v1.3 against engines |
 | v1.3, v1.2 | on the ladder (mixed) | `c281c1019`, `975289046` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
@@ -41,6 +41,7 @@ export SAL_NOTILES=1; X=ms=400:floor=1
 target/release/arena sal:nets/v15-preview.bin:$X:w8=1 sal:nets/v15-battle.bin:$X 2000 4 9701 teams/dev.txt same   # (a) wide, 8 bits
 target/release/arena sal:nets/v15-battle.bin:$X:w8=1 sal:nets/v15-battle.bin:$X 2000 4 9702 teams/dev.txt same    # (b) narrow, 8 bits
 ```
+- At 15:20 (a) was still running, no result; (b) starts by itself afterwards.
 - 4,000 games each, about 2.3 hours a part by a 20-game timing: expected end about 18:00. **Nothing else heavy meanwhile.**
 - Output `S/w/v17/a.log`, `b.log` (markers `a.ok`, `b.ok`, `done`), not pushed. A rerun skips finished parts.
 - **Rule, set before any game:** whichever of (a) and (b) scores more goes on if its lower end is above 50%; otherwise neither does.
@@ -75,8 +76,8 @@ target/release/arena sal:nets/v15-battle.bin:$X:w8=1 sal:nets/v15-battle.bin:$X 
   Salamence only after their strength test, by January 7 at the latest, so that they don't measure against themselves. If their test in eight parts fails, they tell us.
 
 ## Next steps
-1. **Owner:** yes or no on v1.6 for the ladder (being asked). No switch without it.
-2. Get the integrator's timing of `8b0896f8a` on the ladder machine.
+1. **Owner:** yes or no on v1.6 for the ladder (asked, not answered). No switch without it; v1.4 plays on.
+2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
 4. **v1.7:** read the 8-bit tests (Running now, 1) by their rule, record in LOG.md; give the Garchomp builder the result, good or bad.
 5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches (v1.4 +6.3 ± 7.0, v1.5 +3.3 ± 7.4 points, second half minus first); nothing changed for it.

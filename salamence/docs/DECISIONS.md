@@ -223,3 +223,8 @@ entry that overturns one names it.
 - What: `w8=1`, off by default. Rule for the first tests, set before any game: of (a) wide with 8 bits and (b) narrow with 8 bits, each against v1.6's battle play (equal time, 400 ms, no tiles, 4,000 games), the higher goes on if its lower end is above 50%; otherwise neither.
 - Why: the wide network judges better but costs about twice the time (D26, `e128` 52.4% ± 1.3 at equal search size). With 8 bits it takes 28.1 us a position against 61.2 without tiles.
 - Rejected: AMX int8, slower than VNNI for matrices this small (24.5 us against 17.9 for the wide network's products); one way serves every machine. Decided: session.
+
+## D48. v1.6 waits for the owner (Dec 28, about 15:20). Completes D46
+- What: v1.6 is not approved for the ladder; v1.4 plays on. The owner's yes of 20:13 Dec 27 (D35, D37) was for v1.5 and does not cover v1.6.
+- Why: the owner has been asked and has not answered. The integrator's timing of `8b0896f8a` there (13:19 Dec 28): wide preview network used in 47 of 48 previews, median 39 searches (12-63), six recorded positions only.
+- Decided: owner's to decide (no answer yet).
