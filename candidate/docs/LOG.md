@@ -2289,3 +2289,18 @@ Finished 05:01 UTC. 600,000 games by `33f065e7`, player now `c1e0e4bd`, 2,000 qu
 - **Ours:** closed sheets with `reply=1` 600 games, open sheets without it 600 games: 21,770 moves, no fallback, no refused, illegal or corrected answer, no error, no crash.
 - **What it is worth:** at the control's rate six such games were to be expected, but that rate rests on a single game. A good sign, no proof. The full position of v1.5's illegal answer is covered by the engine's own test, which passes.
 - **Still open for bar 6:** full time, normal teams, a quiet machine; times and long runs weren't tested here.
+
+## Round 4 of ten: 50.3 ± 1.8 against its parent, goes on; its loss reading is the first that isn't clear
+
+07:22 UTC. Finished 07:01, 74 new shards (8 by the network before, 66 by the newest), player `2f475a1f` (parent `c1e0e4bd`), 2,000 quick games, seed 50004. By the rule it plays on. Raw: `../results/phase1/rounds/` (`match.r4.txt`, `loss.r4.txt`, `train.r4.log`).
+
+| Better on unseen games | round 1 | round 2 | round 3 | round 4 |
+|---|---|---|---|---|
+| (a) held back from the training | 0.00065 | 0.00054 | 0.00033 | **-0.00012** [-0.00046, 0.00020] |
+| (b) by the new player itself | 0.00147 | 0.00097 | 0.00073 | **0.00024** [-0.00000, 0.00049] |
+
+- **Bad news: neither is clear of zero.** The gains have run out faster than I projected. It looks like what Salamence saw: the narrow network is nearly full for this kind of games.
+- **Warning 1 needs two such rounds in a row.** If round 5 isn't clear either, I talk to the manager before round 6 trains, beside the look against `c64` and the check on `c64`'s own games.
+- **Odds of the deciding match 30%** (37%).
+- **Pace:** two hours a round with five machines. Round 5 ends about 09:00, round 10 about 19:00 if they all are played.
+- **If the rounds stop after 5,** the test of longer searches still needs one ordinary round from the same network as its other side: then round 6 is trained for that purpose, or the test starts from round 4's network, whose next round exists.
