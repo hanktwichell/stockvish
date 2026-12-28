@@ -61,6 +61,7 @@ level with v1.4 on Showdown (+1.5 points, -2.0 to +5.0). Tyranitar's settings ar
 - **Salamence v1.5 beat Dragonite v1.13 1,108-917 (54.7% ± 2.0) with open sheets**, a smaller gap than between v1.4 and v1.12 (4.8 points, ± 2.9). See `results/salamence25/RESULTS.md`.
 - **Dragonite v1.13 and Tyranitar v1.12 were level, 1,021-1,004 (50.4% ± 2.3), with open sheets.** Dragonite did 8.1 points better (± 2.8) than v1.12 did. See `results/tyranitar21/RESULTS.md`.
 - **Salamence v1.5 beat Tyranitar v1.12 1,138-887 (56.2% ± 2.3) with open sheets.** Salamence did 4.6 points better (± 2.9) than v1.4 did. See `results/tyranitar23/RESULTS.md`.
+- **Salamence v1.5 beat Dragonite v1.13 1,243-1,007 (55.2% ± 2.2) with closed sheets**, a much smaller gap than between v1.4 and v1.12 (9.3 points, ± 2.8). See `results/salamence26/RESULTS.md`.
 
 ## Tyranitar v1.12, Dragonite v1.12 and Salamence v1.4
 
