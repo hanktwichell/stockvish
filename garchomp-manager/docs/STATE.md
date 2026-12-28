@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-28 15:20 UTC
+Updated: 2026-12-28 18:08 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -50,7 +50,7 @@ Calendar: final candidate frozen about Jan 8, final tests Jan 8 to 11, reserve t
 
 0. Swarm plan (`candidate/docs/SWARM.md`, checked with changes, see LOG.md): the builder starts two helper sessions for a 4-hour test of training apart. Six more start when it passes; check the raw files at once. First kill point about Dec 29, strength test Jan 5 to 7. The final test, brought up to date by Dec 30, goes to the owner, who must say yes by Jan 7.
 1. Each queued test: recompute from the raw file, apply its rule, add to [LOG.md](../LOG.md), tell the owner.
-2. Next readings (UTC, Dec 28): exploiter's second step (knowledge only), longer-search test about 18:20, leaning test between 18:45 and 21:00 (then the Showdown guard match, rule in LOG.md), deciding match about 20:30. The plan for both outcomes is accepted (LOG.md, "drawing costs too much, OUT").
+2. Next readings (UTC, Dec 28): exploiter's second step (knowledge only), longer-search test DROPPED (50.10 ± 0.45), no more training rounds whatever the deciding match says, leaning test about 18:40 (then the Showdown guard match, rule in LOG.md), deciding match about 20:30. The plan for both outcomes is accepted (LOG.md, "drawing costs too much, OUT").
 3. Salamence v1.5 won 733 of 1,200 (enough) but gave one illegal answer, so its rule is not met; v1.4 stays the base until the owner or a repaired version settles it. Follow its tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.
 
 ## Waiting on the owner (unanswered; don't nag)

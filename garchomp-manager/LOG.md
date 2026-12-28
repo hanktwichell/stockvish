@@ -764,3 +764,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence (builder's 4217ca78b, summary files read):** 49.5 ± 1.7 against round 7, not thrown out by its own rule. Loss (a) -0.00029 [-0.00056, -0.00002], a little worse; (b) 0.00014 [-0.00008, 0.00035], not clear. Second round in a row without a clear gain.
 - **Decision, by the rule of 13:23:** no rounds 9 and 10. Round 8's network dcc70495 plays c64, 16,000 games at one second, one look. Round 7's network may be as good or better; changing to it now would be picking, so it isn't done.
 - **Dates:** half look about 18:00 UTC (stop or go on, no score), end about 20:30. Builder's odds 30% (35% before).
+
+## 2026-12-28 18:08: longer searches in the training games DROPPED; no more rounds even after a pass
+
+- **Evidence (builder's 848f99865, its four match summaries read and averaged by me; no single games):** 49.9, 49.9, 50.6, 50.0 (each ± 0.9), together 50.10 ± 0.45 over 32,000 quick games against round 6. Lower end above 50 asked. On unseen games a little worse, even on its own kind: -0.00052 [-0.00099, -0.00001].
+- **Decision, by the rule:** dropped, one try. The open case of 13:40 can't happen any more.
+- **Question (builder, before the deciding match is read):** passed, still five more rounds? **Decision: no.** Neither kind of games teaches anything now. Passed: round 8's network goes into the candidate. Missed: base back to v1.5's networks. Training of this kind is closed either way.
+- **Deciding match:** half look 17:52 said go on, no score seen; end about 20:15 UTC.
+- **Asked of the builder for tonight:** at most three levers other than self-play that could carry us past the newest Salamence, with evidence, reachable gain, cost and first test.
