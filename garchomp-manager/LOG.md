@@ -724,3 +724,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence:** 4,000 games an arm leave ± 2.1 and cost 30 machine-hours; a true +1 would be shown only 16% of the time (builder's sums).
 - **Decision:** yes, only if the lab test passes. 2,000 pairs an arm against Metagross v0.2, Dragonite v1.8, Salamence v1.3 (none in the final test), half open and half closed sheets, 2 s. Into the candidate if the difference is above zero, without Salamence not below -1, no new faults; "shown" only if the lower end is above zero. Added by me: open and closed reported apart, and not used on a kind of sheet where it is clearly worse; a new fault stops it. Known price: a useless change gets in about half the time. The strength test stays the proof.
 - **Pace:** the lab test ends about 20:15 to 21:15 UTC by the helpers' status lines, not 18:45.
+
+## 2026-12-28 09:36: round 5 passes its check, the rounds go on
+
+- **Evidence (builder's 72662019c, result files read; games only on helper 1):** look against c64 51.1 ± 0.9 over 8,000 quick games (stop if the upper end is below 50.5). Five rounds together, loss against c64: better by 0.00321 [0.00265, 0.00379] on new games, 0.00191 [0.00127, 0.00258] on c64's own (0.0015 asked). Round 5 alone: (a) 0.00034 [0.00006, 0.00059] clear, (b) 0.00007 [-0.00017, 0.00030] not clear; against its parent 50.3 ± 1.8.
+- **Decision, by the rule:** none of the three stop conditions holds, round 6 goes on. No claim of strength: quick games only, and gains have halved or vanished at one second before. New learning is nearly gone in rounds 4 and 5.
+- **Builder's odds:** deciding match 40% (30% before); it expects about +0.5 at one second now, +1.3 is needed for the strength test.
+- **Longer-search test:** the builder's machine makes all 450,000 long games alone from round 5's player, against round 6.
