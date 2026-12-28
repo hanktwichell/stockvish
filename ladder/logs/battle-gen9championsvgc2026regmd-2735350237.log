@@ -1,0 +1,113 @@
+|t:|1798425180
+|gametype|doubles
+|player|p1|Opponent|169|1980
+|player|p2|StockvishTyranitar|265|2066
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798425188
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|-enditem|p1a: Sneasler|Psychic Seed
+|-boost|p1a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798425190
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p1b: Indeedee|Expanding Force|p2b: Ceruledge
+|-damage|p2b: Ceruledge|52/182
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|97/182|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|-heal|p2b: Ceruledge|176/182|[from] drain|[of] p1a: Sneasler
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798425192
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2a: Staraptor|Intimidate|boost
+|-fail|p1a: Metagross|unboost|[from] ability: Clear Body|[of] p1a: Metagross
+|-unboost|p1b: Indeedee|atk|1
+|turn|2
+|
+|t:|1798425194
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Indeedee|Expanding Force|p2b: Ceruledge|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Ceruledge|71/182
+|move|p1a: Metagross|Psychic Fangs|p2b: Ceruledge
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1798425195
+|switch|p2b: Glimmora|Glimmora, L50, F|184/184
+|turn|3
+|
+|t:|1798425197
+|move|p2b: Glimmora|Spiky Shield|p2b: Glimmora
+|-singleturn|p2b: Glimmora|move: Protect
+|move|p1b: Indeedee|Expanding Force|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Glimmora|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1a: Metagross|Psychic Fangs|p2b: Glimmora
+|-activate|p2b: Glimmora|move: Protect
+|-damage|p1a: Metagross|87/100|[from] Spiky Shield|[of] p2b: Glimmora
+|
+|upkeep
+|turn|4
+|
+|t:|1798425199
+|move|p1b: Indeedee|Expanding Force|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/184
+|move|p1a: Metagross|Steel Roller|p2b: Glimmora
+|-supereffective|p2b: Glimmora|1
+|-damage|p2b: Glimmora|0 fnt
+|-fieldend|move: Psychic Terrain
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2b: Glimmora
+|
+|win|Opponent

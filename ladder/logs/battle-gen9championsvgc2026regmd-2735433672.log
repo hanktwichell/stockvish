@@ -1,0 +1,192 @@
+|t:|1798442890
+|gametype|doubles
+|player|p1|Opponent|169|1930
+|player|p2|StockvishTyranitar|265|2117
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798442898
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|184/184
+|switch|p2b: Raichu|Raichu, L50, M|151/151
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Glimmora|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798442901
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1a: Sneasler|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|171/184
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2b: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|21/100
+|-status|p1a: Sneasler|par
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p2a: Glimmora|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798442904
+|move|p1b: Salamence|Hyper Voice|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-resisted|p2b: Raichu|1
+|-crit|p2b: Raichu
+|-damage|p2a: Glimmora|127/184
+|-damage|p2b: Raichu|99/151
+|move|p2b: Raichu|Zap Cannon|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Glimmora|Power Gem|p1b: Salamence
+|-supereffective|p1b: Salamence|1
+|-damage|p1b: Salamence|2/100
+|
+|upkeep
+|
+|t:|1798442904
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|-status|p1a: Basculegion|psn
+|turn|3
+|
+|t:|1798442907
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Basculegion|Wave Crash|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|-damage|p1a: Basculegion|78/100 psn|[from] Recoil
+|
+|-damage|p1a: Basculegion|66/100 psn|[from] psn
+|upkeep
+|
+|t:|1798442908
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|99/151
+|turn|4
+|
+|t:|1798442910
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p1a: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|47/151
+|move|p1b: Kingambit|Low Kick|p2b: Staraptor
+|-damage|p2b: Staraptor|124/182
+|move|p2a: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|6/100
+|
+|-damage|p1a: Basculegion|54/100 psn|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798442912
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|175/207
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p1b: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-damage|p1a: Basculegion|42/100 psn|[from] psn
+|upkeep
+|-enditem|p1a: Basculegion|Sitrus Berry|[eat]
+|-heal|p1a: Basculegion|67/100 psn|[from] item: Sitrus Berry
+|
+|t:|1798442913
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|47/151
+|turn|6
+|
+|t:|1798442915
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Raichu|Fake Out|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-damage|p1a: Basculegion|54/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798442917
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|
+|-damage|p1a: Basculegion|42/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798442919
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|move|p1a: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|
+|-damage|p1a: Basculegion|30/100 psn|[from] psn
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798442921
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p1a: Basculegion|Wave Crash|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-damage|p1a: Basculegion|9/100 psn|[from] Recoil
+|
+|win|Opponent

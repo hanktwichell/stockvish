@@ -1,0 +1,181 @@
+|t:|1798442324
+|gametype|doubles
+|player|p1|Opponent|169|1906
+|player|p2|StockvishMetagross|170|1970
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798442332
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798442335
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|85/100
+|move|p1a: Rillaboom|Fake Out|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|155/172
+|cant|p1b: Sneasler|flinch
+|cant|p2b: Arcanine|flinch
+|
+|-heal|p1b: Sneasler|91/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|165/172|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798442338
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|56/100
+|
+|-heal|p1b: Sneasler|96/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|172/172|[from] Grassy Terrain
+|-heal|p1a: Basculegion|62/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798442341
+|move|p1a: Basculegion|Aqua Jet|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|move|p2a: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Arcanine|Head Smash|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-heal|p2b: Arcanine|11/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798442342
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|turn|4
+|
+|t:|1798442344
+|move|p1a: Rillaboom|Fake Out|p2a: Raichu
+|-damage|p2a: Raichu|90/137
+|move|p1b: Kingambit|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|cant|p2a: Raichu|flinch
+|
+|-heal|p2a: Raichu|98/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798442345
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|5
+|
+|t:|1798442347
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-heal|p2a: Raichu|106/137|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798442349
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Staraptor|104/162|[from] Recoil
+|
+|upkeep
+|turn|7
+|
+|t:|1798442351
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Milotic
+|-damage|p2a: Milotic|51/202
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p2a: Milotic|63/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798442353
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Milotic|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|75/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798442354
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|106/137
+|turn|9
+|
+|t:|1798442356
+|cant|p1b: Kingambit|slp
+|move|p2b: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|8/100 slp
+|move|p2a: Milotic|Hypnosis|p1b: Kingambit
+|-fail|p1b: Kingambit|slp
+|
+|-heal|p2a: Milotic|87/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798442358
+|cant|p1b: Kingambit|slp
+|move|p2b: Raichu|Zap Cannon|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|StockvishMetagross
