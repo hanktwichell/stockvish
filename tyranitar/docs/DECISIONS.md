@@ -234,3 +234,15 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Why: in Versus's matches v1.12 scored 43.8% ± 2.3 open and 42.5% ± 2.2 hidden against it; it is the strongest engine we have been matched with.
   Against Dragonite v1.13: 49.6% ± 2.3 open, 47.7% ± 2.0 hidden.
 - Replaces Salamence v1.0 as the Salamence to measure against in new work. Rules already fixed for running tests are not changed.
+
+## 2026-12-28: `N2` failed its confirmation and is not sent (session, by the rule set beforehand)
+- Evidence: the same 1,600 new games each, Team S 62.6%, `N2` 63.4%, +0.9 ± 3.3, 0 errors.
+- What: not in `teams/ours.txt`, no ladder; the Integrator was told.
+- Lesson: the screen's +8.5 ± 5.8 was mostly picking the best of five; quick-game gains didn't carry over to Showdown.
+
+## 2026-12-28: v1.13 is engine work, starting with a diagnostic on the judge (session)
+- Why the engine and not teams: with the same team on both sides Salamence v1.5 beats v1.12 95-55 with hidden sheets; the team change showed nothing.
+- What: put Salamence's published network in as the judge inside our search and play v1.12 and Salamence v1.5. Clearly stronger: our judge is the
+  limit, and we train our own on much more self-play. Not: the limit is search or predictions. The swapped engine is not a release candidate.
+- This puts the diagnostic ahead of the earlier "first find out why test gains don't show on the ladder", which stays open.
+- To do before the run: record the reading rule and command.

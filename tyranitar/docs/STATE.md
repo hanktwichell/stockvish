@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-28 10:47 UTC
+Updated: 2026-12-28 11:41 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
-(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen. Now: a confirmation run of a new team, `N2`, for the current ladder field (the owner's original brief).
-If `N2` passes it is recorded as **v1.12 with a new team**, with no version bump: v1.13 is reserved for the next engine version that passes.
+(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. No run is going. Next: engine work for v1.13,
+starting with a diagnostic that puts Salamence's network in as the judge inside our search.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -34,31 +34,12 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-**Confirmation of team `N2`**, on the session's machine, outputs not pushed: from `S/w13`, `nohup setsid bash run3.sh`, started 09:16 UTC Dec 28,
-about 2.5 to 3 hours. Finished parts are skipped on restart. Marker `S/w13/run3.done`, results `S/w13/r3/`; read `python3 S/w13/read3.py N2`.
-- `N2` and Team S, 1,600 new games each, the same games for both, seeds 9101-9140; v1.12 (`S/te40`) at 0.5 s against Dragonite v1.7 with the test
-  teams, hidden (`S/w13/tm.sh`).
-- **Rule, set beforehand:** passes if `N2` is ahead of Team S by more than the 95% error, with no errors. Pass: add it to `tyranitar/teams/ours.txt` and the
-  docs (**no version bump**), tests and a short safety run, push, send the Integrator commit, team file, spreads and result. Fail: send the
-  Integrator the result; no ladder.
-- On the ladder: the Integrator chooses teams for normal-ladder rounds (it says the owner left that to it); best of three with a new team needs the
-  owner's yes first. Compare `N2`'s round with v1.12's Team S round (158-92): only the team differs.
-- Caution: Milotic in Team S gained in the same kind of test and showed nothing on the ladder, so **the ladder has the last word**.
+Nothing.
 
-`N2` (from `S/w13/t/N2.txt`, all level 50, format `gen9championsvgc2026regmd`):
-
-| Pokémon @ item | Ability | Nature | EVs: (stat points) | Moves |
-|---|---|---|---|---|
-| Sneasler @ Grassy Seed | Unburden | Adamant | 19 HP / 32 Atk / 10 Def / 5 Spe | Close Combat, Dire Claw, Acrobatics, Protect |
-| Heatran @ Shuca Berry | Flash Fire | Modest | 25 HP / 32 SpA / 9 Spe | Heat Wave, Earth Power, Flash Cannon, Protect |
-| Salamence @ Salamencite | Intimidate | Timid | 1 Def / 32 SpA / 1 SpD / 32 Spe | Hyper Voice, Draco Meteor, Tailwind, Protect |
-| Basculegion @ Focus Sash | Adaptability | Adamant | 9 HP / 32 Atk / 17 SpD / 8 Spe | Liquidation, Last Respects, Aqua Jet, Protect |
-| Rillaboom @ Assault Vest | Grassy Surge | Adamant | 22 HP / 31 Atk / 5 Def / 8 Spe | Wood Hammer, Grassy Glide, High Horsepower, Fake Out |
-| Floette-Eternal @ Floettite | Flower Veil | Modest | 17 HP / 26 SpA / 23 Spe | Moonblast, Dazzling Gleam, Calm Mind, Protect |
-
-**How `N2` was chosen:** quick games over 362 teams (+4.1 ± 1.5 over tuned Team S; `S/w13/rate2.txt` holds players' names, never commit), then a screen
-of 480 games a team (Team S 59.6%, `N2` +8.5 ± 5.8, inflated as best of five; [DECISIONS.md](DECISIONS.md)). Fields in `S/w13/f/`
-(`tools/ladder_field.py`, teams our bots met): `tune.txt` 400 teams to Dec 27 06:00 UTC for choosing and tuning, `test.txt` 400 later ones for testing.
+**Team `N2` failed** (done, `python3 S/w13/read3.py N2`): the same 1,600 new games each, Team S 62.6%, `N2` 63.4%, **+0.9 ± 3.3**, 0 errors. The rule
+needed a lead larger than the error. Not sent, not in `teams/ours.txt`, no ladder; the Integrator was told. The screen's +8.5 ± 5.8 was mostly
+from picking the best of five, and the quick-game gains (+4 before tuning, +2.7 from tuning) didn't carry over to Showdown. `N2`'s sets are in
+this file's history (commit `41730c6a4`).
 
 **v1.12 on the ladder** (Integrator, Dec 28 09:34 UTC), opponent-adjusted differences:
 
@@ -87,9 +68,11 @@ Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read the `N2` confirmation by its rule and act as above.
-2. Next engine work (v1.13): **first find out why gains in our tests don't show on the ladder**, before training anything else. Measure against
-   Salamence v1.5 (`S/sal/tgt15/release/salamence-engine`). Versus will match v1.13 when told it is final.
+1. **Diagnostic, not started:** put Salamence's published network (`salamence/nets/v15-battle.bin` on `main`) in as the judge of positions inside our
+   search, and play it against v1.12 and Salamence v1.5. If clearly stronger, our judge is the limit: train our own on much more self-play. If not,
+   the limit is search or predictions. Never a candidate for release. The reading rule and command are to be recorded **before** the run starts.
+   - Why the engine: with the same team on both sides Salamence v1.5 beats v1.12 95-55 with hidden sheets.
+2. Also for v1.13: find out why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 
 Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents, one shared memory of all our engines' games, why we use Protect less than Salamence.
@@ -107,7 +90,7 @@ Longer thinking and memory of earlier games gain nothing measurable on ladder tu
 | What | Size | To make again |
 |---|---|---|
 | `S/exp13`: **not pushed**. `tyra`: the failed `cand13`'s source, networks and the `a_long_game` fix (build `S/cand13`); `head`: `replies_h` | 25 MB when last measured | source can't be, except by writing it again |
-| `S/w13`: team fields, candidate teams and their spreads, screen scripts; `root/tyranitar` holds the dropped `mend.rs` | size not measured | scripts described under Running now; `mend.rs` only by writing it again |
+| `S/w13`: team fields, the dropped candidate teams, screen and confirmation scripts and results; `root/tyranitar` holds the dropped `mend.rs` | size not measured | scripts described under Running now; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |
 | `S/lad`, `S/lad2`: ladder games as training rows | 1.4 GB, 744 MB | as for `S/v12/g`; time not recorded |
 | `S/v12/g`: training rows (about 18 million numbers) | 1.8 GB | about 15 min: `tools/ladder_decisions.js`, `engine/tools/logs/ingest.js`, `ladder/`'s `decisions` (from `fb5280ef8` on) |
