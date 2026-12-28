@@ -1,0 +1,232 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735472179",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-28T10:18:57.000Z",
+ "version": "tyranitar-1.12",
+ "arm": "ace3",
+ "result": "win",
+ "turns": 3,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735472179",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p2",
+  "team": "Team A (run5 built-02)",
+  "ratingBefore": 1905,
+  "ratingAfter": 1928,
+  "preview": [
+   "Kingambit",
+   "Farigiraf",
+   "Basculegion",
+   "Indeedee-F",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Kingambit",
+   "Dragonite",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Kingambit",
+   "Dragonite"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Iron Head",
+     "Low Kick",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Dragon Pulse"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Psychic"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1949,
+  "preview": [
+   "Basculegion",
+   "Delphox",
+   "Kingambit",
+   "Salamence",
+   "Sneasler",
+   "Sylveon"
+  ],
+  "brought": [
+   "Sylveon",
+   "Salamence",
+   "Kingambit",
+   "Basculegion"
+  ],
+  "leads": [
+   "Sylveon",
+   "Salamence"
+  ],
+  "revealed": [
+   {
+    "species": "Sylveon",
+    "moves": [
+     "Hyper Voice"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Salamence",
+    "moves": [
+     "Tailwind"
+    ],
+    "item": "Salamencite",
+    "ability": "Intimidate",
+    "mega": "Salamence-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Last Respects",
+     "Liquidation"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:mem=mem-tyranitar-v1.8.json:mw=0.9/4:own:op:tp:path=tyranitar-v1.12/tyranitar-engine",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1526",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.635 met 13 results 1"
+   ],
+   "policy": [
+    {
+     "choice": "team 1526",
+     "p": 1
+    }
+   ],
+   "memory": 177
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 1, move 2 2 mega",
+   "engine": true,
+   "info": [
+    "sims 133859 nodes 713 worlds 8 depth 2.7 value 0.779 trust 0.94 ladder 0.44"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 2 2 mega",
+     "p": 0.606
+    },
+    {
+     "choice": "move 2 1, move 3 mega",
+     "p": 0.394
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 4 2, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.256",
+    "sims 168514 nodes 1184 worlds 8 depth 2.4 value 0.965 trust 0.93 ladder 0.39"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 2, move 3",
+     "p": 0.612
+    },
+    {
+     "choice": "move 3 1, move 3",
+     "p": 0.388
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 3",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.283",
+    "sims 203264 nodes 3496 worlds 8 depth 2.5 value 1.042 trust 0.93 ladder 0.10"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
