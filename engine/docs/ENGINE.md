@@ -2048,3 +2048,5 @@ The first three can't be told apart. On the normal ladder v1.9 won 64% with the 
   simulations really was several times that. The new Team S with one book page against f14, 400 games each on the same dice: 63.0% with the build before, 49.5% with the new one at 50 ms, 62.3% with the new one at
   200 ms (229, 76 and 312 s). A second page: 61.5% and 50.5%. Found because a page that had scored 62% when made scored 30% against the same picks. `tools/swarm` now uses 200 ms; what was simulated in between is made again.
   Matches at 1 s a move and more aren't affected (v1.13's own moves against v1.12's were level at both).
+- Dec 28, **v1.12 in Versus, final:** against Salamence v1.4 40.4 ±2.3% open and 35.4 ±2.1% closed, against Tyranitar v1.12 42.3 ±2.1% open and 43.3 ±2.3% closed. On the same pairings against Salamence that is v1.9's level (-0.1 ±2.8 open, -1.8 ±2.8
+  closed), so the preview changes of v1.10 to v1.12 don't show in matches between engines. v1.13 (Salamence's moves) is next there.
