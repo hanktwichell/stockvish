@@ -794,3 +794,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision, by the rule (at most -1 against people):** dropped, one look; no Showdown guard match. Expected were +1.0 and 0, both far off.
 - **What it teaches:** it pays only if the opponent is an engine of that kind with better than about 74%. The builder will propose a check whether we can tell the kind of opponent in time; that would be a new lever with its own rule, nothing allowed yet.
 - **Rehearsal check runs** on helpers 2, 7 and 8 since about 18:35, decided on 850 quick games a plan (measured on the slowest helper), result about 20:40 UTC.
+
+## 2026-12-28 18:42: new lever "tell an engine in time": the check may run
+
+- **Idea (builder's 26ff09417, nothing counted):** lean on the likeliest reply only when the opponent's moves have shown it is an engine (+3.84 against one, -10.86 against people).
+- **Rule:** 1,000 games against each of five opponents, no strength measured; on if after three known games both engines are leaned on in at least 75% of the turns, the copy of people in at most 3% and drawn first guesses in at most 10%; one look. Builder's odds: 45% for the check, 15% into the candidate.
+- **Decision:** may run tonight. Conditions: networks older than the finalists' if at hand, nothing fitted on them; also shown: an opponent that changes its way after three games, and the value by meeting.
+- **My reading of the bars, to be put to the owner with the final test:** a memory of an opponent's play is allowed (the final test gives both sides 50 pairs, bar 3 asks for it), only from moves seen; no names, versions, answer times or team lists. A gain that exists only through the memory is reported apart from strength at first meeting.
+- **Real players' moves:** the builder may ask Salamence's session for games kept back; no names or raw replays in the repository.
