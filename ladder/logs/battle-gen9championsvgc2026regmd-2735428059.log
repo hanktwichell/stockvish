@@ -1,0 +1,403 @@
+|t:|1798441410
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1987
+|player|p2|Opponent|169|1732
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Scovillain, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798441441
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Froslass|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1798441466
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2b: Garchomp|Rock Slide|p1a: Arcanine|[spread] p1a,p1b
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|116/172
+|-damage|p1b: Milotic|172/202
+|move|p2a: Froslass|Blizzard|p1a: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-resisted|p1b: Milotic|1
+|-damage|p1a: Arcanine|62/172
+|-damage|p1b: Milotic|144/202
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|156/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798441492
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Garchomp|Rock Slide|p1b: Milotic|[spread] 
+|-activate|p1a: Arcanine|move: Protect
+|-miss|p2b: Garchomp|p1b: Milotic
+|move|p2a: Froslass|Blizzard|p1a: Arcanine|[spread] p1b
+|-activate|p1a: Arcanine|move: Protect
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|129/202
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|141/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798441519
+|move|p1a: Arcanine|Protect||[still]
+|-fail|p1a: Arcanine
+|move|p2b: Garchomp|Rock Slide|p1b: Milotic|[spread] p1a,p1b
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|-damage|p1b: Milotic|125/202
+|faint|p1a: Arcanine
+|move|p2a: Froslass|Blizzard|p1b: Milotic
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|86/202
+|move|p1b: Milotic|Hypnosis|p2a: Froslass
+|-status|p2a: Froslass|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Milotic|98/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798441520
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|4
+|
+|t:|1798441546
+|move|p2b: Garchomp|Rock Slide|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|177/207
+|-damage|p1b: Milotic|82/202
+|cant|p2a: Froslass|slp
+|move|p1a: Rillaboom|Wood Hammer|p2a: Froslass
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|-damage|p1a: Rillaboom|128/207|[from] Recoil
+|move|p1b: Milotic|Hypnosis|p2b: Garchomp
+|-status|p2b: Garchomp|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Rillaboom|140/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|94/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|106/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798441572
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798441587
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|cant|p2b: Garchomp|slp
+|move|p1a: Rillaboom|Wood Hammer|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|none
+|-heal|p1a: Rillaboom|152/207|[from] Grassy Terrain
+|-heal|p1b: Milotic|118/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|130/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798441594
+|cant|p2b: Garchomp|slp
+|move|p2a: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Milotic|Hypnosis|p2a: Sneasler
+|-status|p2a: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|142/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|154/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798441594
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|7
+|
+|t:|1798441603
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|-curestatus|p2b: Garchomp|slp|[msg]
+|move|p2b: Garchomp|Rock Slide|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Staraptor|142/162
+|-damage|p1b: Milotic|143/202
+|move|p1a: Staraptor|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p1b: Milotic|Hypnosis|p2b: Garchomp
+|-status|p2b: Garchomp|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|155/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|167/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798441617
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|cant|p2b: Garchomp|slp
+|move|p1b: Milotic|Hypnosis|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p1b: Milotic|179/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|191/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798441644
+|-curestatus|p2b: Garchomp|slp|[msg]
+|move|p2b: Garchomp|Rock Slide|p1b: Milotic|[spread] p1a,p1b
+|-damage|p1a: Staraptor|123/162
+|-damage|p1b: Milotic|179/202
+|cant|p1a: Staraptor|flinch
+|move|p2a: Basculegion|Last Respects|p1a: Staraptor
+|-damage|p1a: Staraptor|5/162
+|move|p1b: Milotic|Hypnosis|p2a: Basculegion
+|-status|p2a: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|191/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798441670
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100 slp
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|cant|p2a: Basculegion|slp
+|move|p1b: Milotic|Hypnosis|p2b: Sneasler
+|-fail|p2b: Sneasler|slp
+|
+|-heal|p1b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798441697
+|cant|p2b: Sneasler|slp
+|move|p1a: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|25/100 slp
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|cant|p2a: Basculegion|slp
+|move|p1b: Milotic|Muddy Water|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|14/100 slp
+|-damage|p2b: Sneasler|69/100 slp
+|-unboost|p2a: Basculegion|accuracy|1
+|-unboost|p2b: Sneasler|accuracy|1
+|
+|upkeep
+|turn|12
+|
+|t:|1798441724
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|cant|p2b: Sneasler|slp
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|upkeep
+|turn|13
+|
+|t:|1798441747
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|-curestatus|p2b: Sneasler|slp|[msg]
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1798441768
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-damage|p1b: Milotic|166/202
+|move|p2b: Sneasler|Dire Claw|p1b: Milotic|[miss]
+|-miss|p2b: Sneasler|p1b: Milotic
+|move|p1b: Milotic|Hypnosis|p2b: Sneasler
+|-status|p2b: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|178/202|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798441786
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-damage|p1b: Milotic|142/202
+|cant|p2b: Sneasler|slp
+|move|p1b: Milotic|Hypnosis|p2a: Garchomp
+|-status|p2a: Garchomp|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|154/202|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798441802
+|cant|p2a: Garchomp|slp
+|cant|p2b: Sneasler|slp
+|move|p1b: Milotic|Muddy Water|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Garchomp|75/100 slp
+|-damage|p2b: Sneasler|36/100 slp
+|
+|-heal|p1b: Milotic|166/202|[from] item: Leftovers
+|upkeep
+|turn|17
+|
+|t:|1798441815
+|-curestatus|p2b: Sneasler|slp|[msg]
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|cant|p2a: Garchomp|slp
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p1b: Milotic|178/202|[from] item: Leftovers
+|upkeep
+|turn|18
+|
+|t:|1798441827
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|-curestatus|p2a: Garchomp|slp|[msg]
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|190/202|[from] item: Leftovers
+|upkeep
+|turn|19
+|
+|t:|1798441838
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-damage|p1b: Milotic|157/202
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|111/202
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|move|p1b: Milotic|Muddy Water|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Garchomp|48/100
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Milotic|123/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798441839
+|switch|p2b: Basculegion|Basculegion, L50, M|14/100 slp
+|turn|20
+|
+|t:|1798441848
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|-curestatus|p2b: Basculegion|slp|[msg]
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|135/202|[from] item: Leftovers
+|upkeep
+|turn|21
+|
+|t:|1798441856
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-damage|p1b: Milotic|104/202
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|30/202
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion
+|-status|p2b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|42/202|[from] item: Leftovers
+|upkeep
+|turn|22
+|
+|t:|1798441864
+|cant|p2b: Basculegion|slp
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|54/202|[from] item: Leftovers
+|upkeep
+|turn|23
+|
+|t:|1798441871
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-damage|p1b: Milotic|24/202
+|cant|p2b: Basculegion|slp
+|move|p1b: Milotic|Muddy Water|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Garchomp|21/100
+|-damage|p2b: Basculegion|3/100 slp
+|-unboost|p2b: Basculegion|accuracy|1
+|
+|-heal|p1b: Milotic|36/202|[from] item: Leftovers
+|upkeep
+|turn|24
+|
+|t:|1798441877
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Milotic
+|-damage|p1b: Milotic|8/202
+|-curestatus|p2b: Basculegion|slp|[msg]
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Opponent
