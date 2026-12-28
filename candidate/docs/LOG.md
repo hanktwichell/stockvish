@@ -2069,3 +2069,12 @@ The manager's sentence:
 ## The four new machines may join the full-time run
 
 00:01 UTC. All four passed the self-play check and played the 200 pairs as exactly the same games. Seconds a choice at 400 steps: helper 3 0.165, helper 4 0.167, helper 5 0.168, helper 6 0.190; this machine on the same pairs 0.140 (0.140 to 0.189 over that whole run). All are inside the band written before, all slower than this machine was on those pairs: so they search about 15 to 26% fewer steps in a second than it did then. Both sides of a pair share it. The time a choice of each machine is reported beside the result. Their pairs run since 23:58. Round 2 of the self-play trains since 23:52.
+
+
+## Round 2 of ten: 50.3 ± 1.9 against its parent, goes on
+
+00:44 UTC (played out 00:41). 600,000 games by `dcf6c8a2`, 12,000 steps from it on the newest 1.2 million, player `33f065e7`, 2,000 quick games, seed 50002. By the rule it plays on. Raw: `../results/phase1/rounds/train.r2.log`, `match.r2.txt`, `rounds.txt`.
+- **No gain is shown, and none is ruled out:** two rounds together say 0.0 or so, each ± 1.9. The matches can't see the +0.3 to +0.8 a round we hope for; they only catch damage.
+- **Training took 43 minutes** on 34 GB of games, no longer than round 1's 46 and far under the 100 at which I would have spoken up. My 60 to 70 were too careful.
+- **Pace on helper 1 alone:** 4.7 hours from round 1's end to round 2's. Round 10 then ends about 15:00 UTC on Dec 29, not 18:00.
+- The loss reading follows (warning 1 needs two rounds in a row without a clear gain).

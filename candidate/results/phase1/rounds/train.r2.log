@@ -1,0 +1,30 @@
+[W1227 23:55:01.703935622 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29535 (errno: 97 - Address family not supported by protocol).
+[W1227 23:55:01.704202987 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29535 (errno: 97 - Address family not supported by protocol).
+[W1227 23:55:01.704742665 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29535 (errno: 97 - Address family not supported by protocol).
+[W1227 23:55:01.715931160 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29535 (errno: 97 - Address family not supported by protocol).
+23:55:42 1 parts, 12000 steps each, 24 exchanges, 248481 weights; part 0: 12455731 positions
+23:57:15 exchange 1 of 24: 1 parts, 93 s of steps, 0 s of travel; loss of the last part 0.3615, size of the change 4.700
+23:58:59 exchange 2 of 24: 1 parts, 104 s of steps, 0 s of travel; loss of the last part 0.3623, size of the change 5.822
+00:00:43 exchange 3 of 24: 1 parts, 104 s of steps, 0 s of travel; loss of the last part 0.3619, size of the change 5.713
+00:02:35 exchange 4 of 24: 1 parts, 112 s of steps, 0 s of travel; loss of the last part 0.3624, size of the change 5.509
+00:04:24 exchange 5 of 24: 1 parts, 109 s of steps, 0 s of travel; loss of the last part 0.3628, size of the change 5.385
+00:06:26 exchange 6 of 24: 1 parts, 122 s of steps, 0 s of travel; loss of the last part 0.3594, size of the change 5.133
+00:08:13 exchange 7 of 24: 1 parts, 106 s of steps, 0 s of travel; loss of the last part 0.3618, size of the change 4.943
+00:09:57 exchange 8 of 24: 1 parts, 104 s of steps, 0 s of travel; loss of the last part 0.3607, size of the change 4.663
+00:11:47 exchange 9 of 24: 1 parts, 111 s of steps, 0 s of travel; loss of the last part 0.3601, size of the change 4.385
+00:13:31 exchange 10 of 24: 1 parts, 103 s of steps, 0 s of travel; loss of the last part 0.3603, size of the change 4.084
+00:15:16 exchange 11 of 24: 1 parts, 105 s of steps, 0 s of travel; loss of the last part 0.3603, size of the change 3.695
+00:17:10 exchange 12 of 24: 1 parts, 114 s of steps, 0 s of travel; loss of the last part 0.3596, size of the change 3.405
+00:18:49 exchange 13 of 24: 1 parts, 99 s of steps, 0 s of travel; loss of the last part 0.3583, size of the change 3.103
+00:20:29 exchange 14 of 24: 1 parts, 100 s of steps, 0 s of travel; loss of the last part 0.3590, size of the change 2.755
+00:22:14 exchange 15 of 24: 1 parts, 105 s of steps, 0 s of travel; loss of the last part 0.3589, size of the change 2.423
+00:24:00 exchange 16 of 24: 1 parts, 105 s of steps, 0 s of travel; loss of the last part 0.3578, size of the change 2.087
+00:25:45 exchange 17 of 24: 1 parts, 106 s of steps, 0 s of travel; loss of the last part 0.3578, size of the change 1.756
+00:27:27 exchange 18 of 24: 1 parts, 101 s of steps, 0 s of travel; loss of the last part 0.3587, size of the change 1.464
+00:29:05 exchange 19 of 24: 1 parts, 98 s of steps, 0 s of travel; loss of the last part 0.3570, size of the change 1.214
+00:30:44 exchange 20 of 24: 1 parts, 98 s of steps, 0 s of travel; loss of the last part 0.3587, size of the change 0.956
+00:32:22 exchange 21 of 24: 1 parts, 99 s of steps, 0 s of travel; loss of the last part 0.3569, size of the change 0.760
+00:34:05 exchange 22 of 24: 1 parts, 102 s of steps, 0 s of travel; loss of the last part 0.3580, size of the change 0.591
+00:35:54 exchange 23 of 24: 1 parts, 109 s of steps, 0 s of travel; loss of the last part 0.3571, size of the change 0.471
+00:37:51 exchange 24 of 24: 1 parts, 116 s of steps, 0 s of travel; loss of the last part 0.3578, size of the change 0.414
+00:37:51 done /root/swarm/nets/r2

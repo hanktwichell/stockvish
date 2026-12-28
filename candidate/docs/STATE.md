@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-27 23:50 UTC
+Updated: 2026-12-28 00:46 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -61,7 +61,7 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 00. **Full-time run on five machines** (log, "The full-time run on five machines"): this machine pairs 0 to 3679, helper 3: 3680 to 5259, helper 4: 5260 to 6839, helper 5: 6840 to 8419, helper 6: 8420 to 9999 (`swarm/pairs.sh W MYBRANCH FIRST LAST`, results `swarm/pairs.FIRST.txt` and `slow.FIRST.txt` on branches `claude/garchomp-helper-3` to `-6`). When this machine has all of 0 to 3679, stop `many2` here; join with `swarm/join.py` (each pair only from the machine its range belongs to), then `full.py` once. After that this machine is free: build the fault check of our build (Zoroark repair e8ad27070, a95bbd37d) and bar 3's habit half, and hand them to helpers.
 0. **Switches, first run read 17:43 (counts; four go on, leads only).** Now running: the full-time run in two arms (`lab/queue/switches2.sh`, 10,000 pairs at one second, seed 7013, about 29 hours, out: `S/many/full.txt`, `slow.txt`; rule in the log, "The full-time run: the manager's design"). It replaces the 400-step second run named above. Check time after 200 pairs with `full.py --time`; read once with `full.py`; then 8,000 games on our own network. Nothing else computes beside it.
 0b. **Helper 2, since 18:35:** the exploiter with a copy against drawing (`lab/swarm/copy.sh`, reader `lab/exploiter.py`, rule in the log, "with the manager's changes"). Goes back to the training at once if the owner allows the sending.
-1. Round 1 read at 20:00: 49.8 ± 1.8 against its parent, goes on; training 46 minutes, nothing changed for round 2 (34 GB, 60 to 70 minutes expected). Round 10 ends about 18:00 on Dec 29 on helper 1 alone. Loss on unseen games better by 0.00065 (a) and 0.00147 (b), both clear of zero (`lab/rounds/loss.py` runs on helper 1 after every round). Odds of the kill point 47%.
+1. Round 1 read at 20:00: 49.8 ± 1.8 against its parent, goes on; training 46 minutes, nothing changed for round 2 (34 GB, 60 to 70 minutes expected). Round 2 read 00:45 Dec 28: 50.3 ± 1.9, goes on, training 43 minutes. Round 10 ends about 15:00 on Dec 29 on helper 1 alone. Loss on unseen games better by 0.00065 (a) and 0.00147 (b), both clear of zero (`lab/rounds/loss.py` runs on helper 1 after every round). Odds of the kill point 47%.
 2. After round 5 one look for drift (8,000 quick games against `c64`; can only stop). After round 10 the wide network once, for preview only, from `c128`.
 3. **Kill point, result late on Dec 29 if split over seven machines:** the network still playing after round 10 against `c64`, 16,000 games at one second (`../lab/big/match.sh`, seeds from 40000), lower end above 50; after half it may stop for failure only (upper end under +0.5). Before or after it: the switches' second run on that network.
 4. **Dec 30 and Jan 3:** [`FINAL_TEST.md`](FINAL_TEST.md) is at its fifth version (Dec 27, 16:20); check the newest engines again, count fresh teams, reserve the final test's set first. If games go through a draft release, `store.txt` must name the repository `hanktwichell/vgc-engine` (the new name is refused from here).
