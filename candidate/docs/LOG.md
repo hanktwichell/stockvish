@@ -2131,3 +2131,13 @@ The manager's sentence:
 ## Changed before use: each machine sends its games on the branch it already has
 
 00:55 UTC. Helper 1 took the new `store.py` (its test ended without a fault) but declined to be set up for writing to a second branch: its instructions allow pushes to `claude/garchomp-helper-1` only, and the owner's words reached it through me. That is right for it to decide, and nothing was pushed there. So the transfer now needs no second branch (`store.py`, `own:W:N`): games wait in `swarm/games/` on the sender's own `claude/garchomp-helper-N`, in the same single commit as its status; the names that have arrived stand in `swarm/taken.txt` on helper 1's own branch. Tried with three stand-in machines (send, status in between, take, compare, leave out, clear): right. No `claude/garchomp-games-N` branch is made. Everything else in the entry above stays, and `clear` at the end takes the games off without deleting a branch.
+
+
+## Loss reading of round 2: better on unseen games again, a little less than round 1
+
+01:04 UTC (measured 01:01, `loss.r2.txt`). `33f065e7` against its parent `dcf6c8a2`:
+- **(a)** 29,996 games held back from the training: better by 0.00054 [0.00023, 0.00082] (round 1: 0.00065).
+- **(b)** the next four shards, 40,000 games by the new player itself: better by 0.00097 [0.00072, 0.00121] (round 1: 0.00147).
+- **Reading:** both clear of zero, so the first warning doesn't apply. By our rough yardstick (0.0029 of loss is about 1.3 quick points) round 2 is worth +0.25 to +0.45, both rounds together +0.5 to +1.1. It is information about judging positions, not proof of strength; the matches show nothing yet.
+- **It slows down.** If each later round gave as much as round 2, ten rounds would make about +2.5 to +4.5 quick points; if the fall from round 1 to 2 goes on (a fifth to a third less each time), +1.3 to +2. At one second gains have come out at about half. Odds of the kill point stay at **47%**.
+- Helpers 7 and 8 passed the same-play check and play the price of drawing since 01:02. Helpers 3 to 6 had 323 to 331 of their 1,580 pairs after an hour, no slow choice.
