@@ -278,3 +278,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 
 ## 2026-12-28: another retrained judge is not the first choice for v1.13 (session)
 - Why: earlier better judges (three v1.11 candidates, `cand13`) came out even in matches.
+
+## 2026-12-28: the gap to Salamence is looked for on the harness side, not in the teams (session, by the reading set beforehand)
+- Evidence: in the simulator on Versus's 15 teams v1.12 scores 48.9% ± 2.3 over 1,600 games, against 43.8% ± 2.3 in Versus's open match (which was at
+  2 s with memory and other trust settings, a caveat).
+- What: test through the harness with 8, 3 and 1 guesses of the hidden sets, and with the true stat points (800 games an arm).
+- Reading, set beforehand: true stats near 48% or more with 8 guesses near 44% means the loss is from guessing; true stats also near 44% means a fault
+  in how positions reach the engine. A lead for 1 or 3 guesses is a pick from a screen, to be confirmed at 2 s, open and hidden, by the v1.13 pass rule.
