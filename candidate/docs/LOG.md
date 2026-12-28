@@ -2113,3 +2113,16 @@ The manager's sentence:
 - **Expected:** -1.0 (0 to -2). Odds: cheap enough 30%, between 25%, out 45%. The first run had each kind alone between nothing and little; the exploiter's control had all four at -3.4 [1.0, 5.8] against a deeper searcher.
 - **Any later form of drawing** pays the same toll first. If the second step misses, one form is chosen beforehand, with its reason: drawing on every turn from all shares of 15 in 100 or more, or drawing only once the opponent has shown that it reads us. I choose in the plan due about 06:00.
 - **Bar 2 as it stands: not met.** An exact copy scores 65.9 against the way our engine plays today.
+
+
+## Training games travel over branches of our own repository
+
+00:53 UTC. The owner, to me: "keep cooking, just make a branch instead of a new repo".
+- **How** (`lab/rounds/store.py`, `git:W:N`): each machine that makes games has one branch `claude/garchomp-games-N`. It always holds a single commit without a parent, with the files that still wait, and is replaced each time. The training machine writes the names it is done with on `claude/garchomp-games-1`, and the sender leaves them out of its next commit. One branch a machine and not one for all, because two machines writing to the same one would throw each other's files out.
+- **The files are public while they wait,** because the repository is; they hold numbers from games the bot plays against itself, nothing else. GitHub keeps replaced files for a while: about 8 GB may pass through.
+- **Trials:** three stand-in machines here (send, take, compare, done, leave out): right. One file of 3 MB through GitHub: up in 3.5 s, listed and down in 1.8 s, the same file. **Deleting a branch is refused to these sessions (403),** so at the end each branch is replaced by a single line that says it can be deleted (`clear`); the names stay until the owner deletes them. Two empty ones are there from the trial: `claude/garchomp-games-trial-1` and `-2`.
+- **Who joins, from round 4 on** (as the manager set it: five machines with the training one): helpers 3 to 6, with `rounds/games.sh`, when their part of the full-time run is done. Shards (number = seed): helper 3 6001 up, helper 4 7001 up, helper 5 8001 up, helper 6 9001 up; helper 1 goes on from its own. None was used for self-play before.
+- **Unchanged:** the newest player makes the games (at most 8 shards by the one before), 12,000 steps on the newest 1.2 million, 2,000 quick games, the look after round 5, the kill point. **One small difference:** the training machine looks for files after each four of its own, so a round may hold somewhat more than 600,000 new games (up to about 760,000).
+- **Expected:** about 2 hours a round. Round 3 ends about 05:20 on helper 1 alone; round 10 then about 19:30 UTC on Dec 28 instead of 15:00 on Dec 29.
+- **If sending fails,** make.sh keeps the shards and tries again; the training machine then goes on with its own.
+- **The exploiter's second step** then isn't shared with helpers 3 to 6: this machine plays pairs 2060 to 3999 when its part of the full-time run is done (about 05:05). **The price of drawing** needs two machines of its own (helpers 7 and 8), 10,000 pairs each.
