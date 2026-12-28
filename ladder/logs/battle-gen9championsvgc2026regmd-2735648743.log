@@ -1,0 +1,180 @@
+|t:|1798484625
+|gametype|doubles
+|player|p1|Opponent|101|1678
+|player|p2|StockvishSalamence|102|1966
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798484633
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798484636
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Gholdengo|Shadow Ball|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|152/162|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798484641
+|move|p1b: Excadrill|Protect||[still]
+|-fail|p1b: Excadrill
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Gholdengo|Shadow Ball|p2b: Gholdengo
+|-activate|p2b: Gholdengo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|142/162|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798484644
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Excadrill
+|-activate|p1b: Excadrill|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|132/162|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798484646
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|move|p1b: Excadrill|Protect||[still]
+|-fail|p1b: Excadrill
+|move|p2a: Staraptor|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Excadrill
+|move|p2b: Gholdengo|Shadow Ball|p1a: Staraptor
+|-immune|p1a: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|122/162|[from] Sandstorm
+|-damage|p1a: Staraptor|94/100|[from] Sandstorm
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798484646
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1798484648
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798484650
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|move|p2a: Staraptor|Brave Bird|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Staraptor|63/162|[from] Recoil
+|move|p2b: Gholdengo|Shadow Ball|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|81/100
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|53/162|[from] Sandstorm
+|upkeep
+|
+|t:|1798484650
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|7
+|
+|t:|1798484652
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|-damage|p2b: Gholdengo|132/164|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|43/162|[from] Sandstorm
+|upkeep
+|turn|8
+|
+|t:|1798484656
+|move|p2b: Gholdengo|Protect|p2b: Gholdengo
+|-singleturn|p2b: Gholdengo|Protect
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2a: Staraptor|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-damage|p1b: Tyranitar|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Tyranitar
+|
+|win|StockvishSalamence

@@ -2,12 +2,12 @@
  "version": "metagross-0.3",
  "per": 250,
  "spec": {
-  "ace3": "eng:2000:cts:pv=8000:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-metagross-v0.3.json:bk:own:tp=/tmp/claude-0/s/101101452924/scratchpad/ladder/metagross-v0.3/engine/data/teams_md.json:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/metagross-v0.3/engine.sh"
+  "ace4": "eng:2000:cts:pv=8000:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/mem-metagross-v0.3.json:bk:own:tp=/tmp/claude-0/s/101101452924/scratchpad/ladder/metagross-v0.3/engine/data/teams_md.json:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/metagross-v0.3/engine.sh"
  },
  "combos": [
   {
-   "file": "team-08.txt",
-   "arm": "ace3"
+   "file": "team-01.txt",
+   "arm": "ace4"
   }
  ]
 }

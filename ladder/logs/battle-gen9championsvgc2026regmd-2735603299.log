@@ -1,0 +1,238 @@
+|t:|1798477997
+|gametype|doubles
+|player|p1|Opponent|170|1805
+|player|p2|StockvishSalamence|102|1952
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798478005
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798478008
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798478012
+|switch|p1b: Delphox|Delphox, L50, F|100/100
+|move|p1a: Sneasler|Poison Jab|p2a: Staraptor
+|-damage|p2a: Staraptor|116/162
+|move|p2a: Staraptor|Close Combat|p1b: Delphox
+|-resisted|p1b: Delphox|1
+|-damage|p1b: Delphox|61/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798478017
+|detailschange|p1b: Delphox|Delphox-Mega, L50, F
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Delphox|Nasty Plot|p1b: Delphox
+|-boost|p1b: Delphox|spa|2
+|move|p1a: Sneasler|Poison Jab|p2b: Milotic
+|-damage|p2b: Milotic|163/202
+|-status|p2b: Milotic|psn
+|move|p2b: Milotic|Muddy Water|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Delphox|1
+|-damage|p1a: Sneasler|67/100
+|-damage|p1b: Delphox|20/100y
+|-unboost|p1a: Sneasler|accuracy|1
+|
+|-heal|p2b: Milotic|175/202 psn|[from] item: Leftovers
+|-damage|p2b: Milotic|150/202 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798478020
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Delphox|Heat Wave|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|105/202 psn
+|move|p1a: Sneasler|Poison Jab|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Muddy Water|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Delphox|1
+|-damage|p1a: Sneasler|34/100
+|-damage|p1b: Delphox|0 fnt
+|-unboost|p1a: Sneasler|accuracy|1
+|faint|p1b: Delphox
+|
+|-heal|p2b: Milotic|117/202 psn|[from] item: Leftovers
+|-damage|p2b: Milotic|92/202 psn|[from] psn
+|upkeep
+|
+|t:|1798478020
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|5
+|
+|t:|1798478023
+|move|p1a: Sneasler|Poison Jab|p2a: Staraptor
+|-damage|p2a: Staraptor|85/162
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|47/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|72/100|[from] item: Sitrus Berry
+|move|p2b: Milotic|Hypnosis|p1a: Sneasler
+|-status|p1a: Sneasler|slp|[from] move: Hypnosis
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p2b: Milotic|104/202 psn|[from] item: Leftovers
+|-damage|p2b: Milotic|79/202 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798478027
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|23/162
+|move|p2b: Milotic|Muddy Water|p1a: Sneasler|[spread] p1a,p1b
+|-damage|p1a: Sneasler|5/100 slp
+|-damage|p1b: Farigiraf|52/100
+|-unboost|p1a: Sneasler|accuracy|1
+|move|p2a: Staraptor|Brave Bird|p1b: Farigiraf
+|-damage|p1b: Farigiraf|4/100
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|cant|p1a: Sneasler|slp
+|
+|-heal|p2b: Milotic|91/202 psn|[from] item: Leftovers
+|-damage|p2b: Milotic|66/202 psn|[from] psn
+|upkeep
+|
+|t:|1798478028
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|7
+|
+|t:|1798478031
+|move|p1b: Farigiraf|Psychic|p2a: Arcanine
+|-damage|p2a: Arcanine|97/172
+|move|p2b: Milotic|Muddy Water|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1a: Sneasler
+|faint|p1b: Farigiraf
+|move|p2a: Arcanine|Flare Blitz|p1: Sneasler|[notarget]
+|-fail|p2a: Arcanine
+|
+|-heal|p2b: Milotic|78/202 psn|[from] item: Leftovers
+|-damage|p2b: Milotic|53/202 psn|[from] psn
+|upkeep
+|
+|t:|1798478031
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|8
+|
+|t:|1798478033
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|74/207
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|move|p2b: Milotic|Hypnosis|p1a: Kingambit|[miss]
+|-miss|p2b: Milotic|p1a: Kingambit
+|
+|-heal|p1a: Kingambit|96/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|65/202 psn|[from] Grassy Terrain
+|-heal|p2b: Milotic|77/202 psn|[from] item: Leftovers
+|-heal|p2a: Rillaboom|86/207|[from] Grassy Terrain
+|-damage|p2b: Milotic|52/202 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798478035
+|move|p2a: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|90/100
+|cant|p1a: Kingambit|flinch
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p1a: Kingambit|96/100|[from] Grassy Terrain
+|-heal|p2b: Milotic|64/202 psn|[from] Grassy Terrain
+|-heal|p2b: Milotic|76/202 psn|[from] item: Leftovers
+|-heal|p2a: Rillaboom|98/207|[from] Grassy Terrain
+|-damage|p2b: Milotic|51/202 psn|[from] psn
+|-fieldend|move: Trick Room
+|upkeep
+|turn|10
+|
+|t:|1798478037
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|47/100
+|move|p2b: Milotic|Hypnosis|p1a: Kingambit
+|-status|p1a: Kingambit|slp|[from] move: Hypnosis
+|cant|p1a: Kingambit|slp
+|
+|-heal|p2a: Rillaboom|110/207|[from] Grassy Terrain
+|-heal|p2b: Milotic|63/202 psn|[from] Grassy Terrain
+|-heal|p2b: Milotic|75/202 psn|[from] item: Leftovers
+|-heal|p1a: Kingambit|53/100 slp|[from] Grassy Terrain
+|-damage|p2b: Milotic|50/202 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798478040
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|cant|p1a: Kingambit|slp
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|StockvishSalamence

@@ -1,0 +1,186 @@
+|t:|1798477511
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1933
+|player|p2|Opponent|266|1779
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|teampreview|4
+|
+|t:|1798477519
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Volcarona|Volcarona, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Volcarona|atk|1
+|-unboost|p2b: Garchomp|atk|1
+|turn|1
+|
+|t:|1798477521
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2b: Garchomp|Power Gem|p1a: Staraptor
+|-damage|p1a: Staraptor|93/162
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|move|p2a: Volcarona|Quiver Dance|p2a: Volcarona
+|-boost|p2a: Volcarona|spa|1
+|-boost|p2a: Volcarona|spd|1
+|-boost|p2a: Volcarona|spe|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798477524
+|move|p1a: Staraptor|Brave Bird|p2a: Volcarona
+|-supereffective|p2a: Volcarona|1
+|-damage|p2a: Volcarona|0 fnt
+|-status|p1a: Staraptor|brn|[from] ability: Flame Body|[of] p2a: Volcarona
+|faint|p2a: Volcarona
+|-damage|p1a: Staraptor|35/162 brn|[from] Recoil
+|move|p2b: Garchomp|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1798477526
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798477529
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2b: Garchomp|Earth Power|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Rillaboom
+|-status|p2a: Rillaboom|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|4
+|
+|t:|1798477531
+|cant|p2a: Rillaboom|slp
+|move|p1a: Arcanine|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Garchomp|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/172
+|move|p1b: Milotic|Hypnosis|p2b: Garchomp
+|-status|p2b: Garchomp|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Arcanine|11/172|[from] Grassy Terrain
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798477531
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|5
+|
+|t:|1798477533
+|cant|p2b: Garchomp|slp
+|move|p2a: Sneasler|Dire Claw|p1b: Milotic
+|-damage|p1b: Milotic|153/202
+|-status|p1b: Milotic|slp
+|move|p1a: Arcanine|Flare Blitz|p2a: Sneasler
+|-crit|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|cant|p1b: Milotic|slp
+|
+|-heal|p1a: Arcanine|21/172|[from] Grassy Terrain
+|-heal|p1b: Milotic|165/202 slp|[from] Grassy Terrain
+|-heal|p1b: Milotic|177/202 slp|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798477535
+|-curestatus|p1b: Milotic|slp|[msg]
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|cant|p2b: Garchomp|slp
+|move|p1a: Arcanine|Head Smash|p2b: Garchomp|[miss]
+|-miss|p1a: Arcanine|p2b: Garchomp
+|
+|-heal|p1a: Arcanine|31/172|[from] Grassy Terrain
+|-heal|p1b: Milotic|189/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|201/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798477537
+|move|p1a: Arcanine|Extreme Speed|p2b: Garchomp
+|-crit|p2b: Garchomp
+|-damage|p2b: Garchomp|50/100g slp
+|-curestatus|p2b: Garchomp|slp|[msg]
+|move|p2b: Garchomp|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Milotic|Hypnosis|p2b: Garchomp
+|-status|p2b: Garchomp|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|202/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798477538
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|turn|8
+|
+|t:|1798477540
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|cant|p2b: Garchomp|slp
+|move|p1b: Milotic|Muddy Water|p2b: Garchomp
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|33/100 slp
+|-unboost|p2b: Garchomp|accuracy|1
+|
+|upkeep
+|turn|9
+|
+|t:|1798477542
+|cant|p2b: Garchomp|slp
+|move|p1a: Gholdengo|Shadow Ball|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|faint|p2b: Garchomp
+|-damage|p1a: Gholdengo|148/164|[from] item: Life Orb
+|
+|win|StockvishMetagross

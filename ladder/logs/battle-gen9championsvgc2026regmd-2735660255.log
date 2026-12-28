@@ -1,0 +1,182 @@
+|t:|1798486305
+|gametype|doubles
+|player|p1|Opponent|169|1858
+|player|p2|StockvishSalamence|102|1971
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798486314
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798486317
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Indeedee|Helping Hand|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Gholdengo|Make It Rain|p1b: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Regidrago|19/100
+|-damage|p1b: Indeedee|39/100
+|-unboost|p2b: Gholdengo|spa|2
+|-enditem|p1b: Indeedee|Sitrus Berry|[eat]
+|-heal|p1b: Indeedee|64/100|[from] item: Sitrus Berry
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|move|p1a: Regidrago|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1a: Regidrago|9/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798486319
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|2
+|
+|t:|1798486321
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Regidrago
+|-activate|p1a: Regidrago|move: Protect
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|move|p1b: Indeedee|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|22/162
+|
+|upkeep
+|turn|3
+|
+|t:|1798486324
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p2a: Staraptor|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Indeedee
+|move|p2b: Milotic|Muddy Water|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|75/100
+|-unboost|p1a: Whimsicott|accuracy|1
+|
+|upkeep
+|
+|t:|1798486324
+|switch|p1b: Metagross|Metagross, L50|100/100
+|turn|4
+|
+|t:|1798486327
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Milotic|Hypnosis|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798486330
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Milotic
+|-damage|p2b: Milotic|166/202
+|move|p1b: Metagross|Psychic Fangs|p2b: Milotic
+|-damage|p2b: Milotic|42/202
+|move|p2b: Milotic|Muddy Water|p1b: Metagross|[spread] p1a,p1b
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|58/100
+|-damage|p1b: Metagross|79/100
+|
+|-heal|p2b: Milotic|54/202|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798486332
+|move|p1a: Whimsicott|Encore|p2a: Arcanine
+|-start|p2a: Arcanine|Encore
+|move|p2a: Arcanine|Protect||[still]
+|-fail|p2a: Arcanine
+|move|p1b: Metagross|Psychic Fangs|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|upkeep
+|
+|t:|1798486333
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|22/162
+|turn|7
+|
+|t:|1798486335
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Metagross|Psychic Fangs|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798486337
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1b: Metagross|Psychic Fangs|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-end|p2a: Arcanine|Encore
+|upkeep
+|turn|9
+|
+|t:|1798486339
+|move|p1a: Whimsicott|Moonblast|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|134/172
+|move|p1b: Metagross|Stomping Tantrum|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent
