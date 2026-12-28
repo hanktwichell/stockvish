@@ -705,3 +705,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Needed over c64 at full time by Jan 5 (builder's simulation, guesses):** +1.3 for an even chance in the strength test, +1.8 for five in six. Ten rounds alone: +0.4 expected.
 - **Plan accepted:** (1) in both cases one test of longer searches in the training games, 300,000 at 96 and 24 steps against 1.2 million at 24 and 6, 32,000 quick games, lower end above 50; odds 30%; may start before round 10. (2) Deciding match passed: five more rounds, then 16,000 games against round 10's network; end by Jan 3. (3) Missed: no more rounds of this kind, base back to v1.5's networks, first lever "lean on their likeliest move".
 - **Asked:** whether the table's odds already include the chance that each lever holds; the 40% for the strength test depends on it.
+
+## 2026-12-28 06:23: longer searches start today; the 40% stands
+
+- **Builder's answers:** the table's rows include the chance that each lever holds; first try alone. With a second try 44%, called about 40%. Accepted.
+- **Longer-search test, rule before any game:** 96 and 24 steps cost 2.6 times as much, not 4 (measured), so 450,000 long games against 1.2 million normal ones at equal machine time. Made from about 09:20 on the builder's machine by the newest player, 12,000 training steps, 32,000 quick games against the next ordinary round's player, seeds 7801 to 7804, lower end above 50, one look. Odds 30%, about 16:45 UTC. Accepted unchanged.
+- **Fault check** of our build (Salamence's v1.6 candidate with the Zoroark repairs) runs, v1.4 as the control that should fail.
