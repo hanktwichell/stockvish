@@ -808,3 +808,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Flaw found by the builder in a small trial (1621d7d4b):** the reader told engines from the copy of people, but took a player who draws good moves for an engine.
 - **Decision:** such a player (a64's drawn guess) is taught as "don't lean"; a second one not taught (b64's) must stay under 10% too. Thresholds unchanged, frozen before the run, fresh seed, no third form. Builder's odds 25% (45% before).
 - **Also allowed:** what leaning costs against a player who draws well (2,000 pairs each, 400 fixed steps), a price only; it can't loosen the 10%.
+
+## 2026-12-28 20:30: the deciding match is PASSED, first lever kept
+
+- **Evidence (builder's 6b9848510, recomputed by me from all 16,000 single games):** round 8's network dcc70495 against c64, one second a move: 51.54 ± 0.65 [50.88, 52.19], 8,000 pairs, 80 different seeds, 1,111 ms a turn on both sides; the five machines 51.9, 51.2, 51.0, 52.1, 51.4.
+- **Decision, by the rule (lower end above 50, network fixed beforehand, one look):** KEEP, into the candidate's battles. Expected were +0.4 to +0.7 at odds of 30%.
+- **Not shown:** real Showdown, other teams than the development teams that the training games used too, people, or anything against Salamence v1.7, whose candidate reports 52.0 ± 1.3 against the same c64 battle play.
+- **Next:** no more rounds; the wide network is taught once on helper 1 (rule of 18:22). Asked of the builder: a check on teams no training game used, before the strength test.
+- **Fault check (builder's report):** our build at full time, 600 games, no fault, slowest preview 7.1 s.
+- **Count:** 10 levers finished, 1 kept.
