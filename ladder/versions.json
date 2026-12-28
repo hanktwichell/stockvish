@@ -1028,8 +1028,16 @@
       "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-27T14:28:42Z",
-      "end": null,
+      "end": "2026-12-28T00:14:09Z",
       "why": "the team v1.11 was playing when v1.12 took over, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-28T00:14:09Z",
+      "end": null,
+      "why": "v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared"
      }
     ]
    }
@@ -1782,6 +1790,11 @@
    "date": "2026-12-27T22:28:00Z",
    "takes_effect": "now",
    "change": "StockvishMetagross, round 2: Team A Fake Out (forge), its own, for 250 games (v0.2 went 134-116 with it)."
+  },
+  {
+   "date": "2026-12-28T00:14:09Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared)."
   }
  ]
 }
