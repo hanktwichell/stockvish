@@ -2185,3 +2185,16 @@ Question: does it work against players who are not our twin? The switch alone, n
 Finished 05:01 UTC. 600,000 games by `33f065e7`, player now `c1e0e4bd`, 2,000 quick games, seed 50003, by the rule it plays on. No gain shown: the three rounds are at 49.8, 50.3 and 50.8, each ± 1.9. Raw: `../results/phase1/rounds/`. The loss reading follows.
 - **Five machines make games from round 4 on:** helpers 3 to 6 finished their part of the full-time run between 04:43 and 04:46 and started by themselves.
 - **This machine** plays pairs 2060 to 3999 of the exploiter's second step since 05:07.
+
+## The rule for answering their likeliest reply, before any game
+
+05:11 UTC. A new lever, not part of the switches. The manager, 05:09, after recounting both arms from the raw lines: yes, with changes; they are worked in here. The +4.25 against our twin is quoted by nobody as strength.
+- **What:** `b64` with `reply=1` (switch 21 alone, `lab/src/sal.rs`) and the same without. One second a move for both sides, open sheets, random fours, development teams, both sides seeing everything. No model of ladder players on either side of the comparison. One strength of the leaning; no second try.
+- **Against Metagross's search with the older network n76:** 5,000 pairs with and 5,000 without. **Against the network that copies ladder players, drawing its moves:** 2,500 and 2,500.
+- **The same pair numbers for both** (teams, fours, the opponent's seeds); the gain is read pair by pair. With and without take turns every 100 pairs on the same machine.
+- **Goes on** if the gain against Metagross's search has its lower end above zero (95%), and against the copy of people the estimate is not under -1 and the upper end not below zero. **Dropped** otherwise.
+- **One look,** when everything is there (`reply.py`, refuses anything incomplete).
+- **Machines:** helper 7 seed 7701 (1,667 and 834 pairs), helper 8 seed 7702 (1,667 and 833), helper 2 seed 7703 (1,666 and 833), each when its present job is done (`swarm/reply.sh`). About 12½ hours each, result about 18:30 UTC. This machine and the training machines take no part.
+- **Expected:** +1.0 (-0.5 to +2.5) against Metagross's search, 0 (-2 to +1.5) against the copy of people. A true +1 passes less than half the time (about ± 1.1). Odds 40% that it goes on.
+- **If it goes on:** real Showdown first, 2 s, hidden fours, at least 600 paired games against engines outside the final test, more if the expected gain needs it (the number from the gain found, taken down because it was selected). Then the exploiter with the same settings. Leaning and drawing pull against each other, so then I also say which of the two I would drop.
+- **Tool tried:** seven pairs in miniature here, all four files whole, the reader refuses an incomplete set.
