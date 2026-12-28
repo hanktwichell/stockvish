@@ -240,3 +240,5 @@ at 1,000 games. (An honest estimate does not show that better play was not there
 - **1.3 against 1.1 at the ladder's depth, set before any of its games.** The ladder's machine gives 1.3 some 5,000 lines in 2 s and the small network some 21,000; here 0.9 s gives about as many. So: 1.3's spec against 1.1's (`f2`, `read` and `again` off), 0.9 s a choice, two runs of 6,600 s on four free cores (seeds 9101-9104, 9201-9204), some 750 games, read together, no added games.
   1.3 is on the ladder already, so this asks whether that was right: the whole 95% interval below 50%: 1.1 goes back on. Else 1.3 stays, and the figure is the best estimate of what the last two versions brought.
 - **Then round 7**: games by `h1` against itself with hidden sets, on all four cores overnight.
+- **First run of 1.3 against 1.1** (9101-9104): 56.9% ±4.5 (418 games). The second began 14:14 UTC.
+- **Round 7** (`gen7.sh`, `selfplay7`): `h1` against itself at 400 lines, 500 games a file, begins when that match is over.
