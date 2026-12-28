@@ -51,7 +51,7 @@ games are played that way, and open sheets change who wins (Salamence does 6 to 
 
 ## Tyranitar v1.12, Dragonite v1.12 and Salamence v1.4
 
-Running since December 27, 2026: Tyranitar v1.12 (`fb5280ef`), Dragonite v1.12 (`c4dcef45`) and Salamence v1.4 (`a2f16218`) against each other, played exactly like the rounds below:
+Played December 27 and 28, 2026: Tyranitar v1.12 (`fb5280ef`), Dragonite v1.12 (`c4dcef45`) and Salamence v1.4 (`a2f16218`) against each other, played exactly like the rounds below:
 2,025 games in sets of three with open sheets and 2,250 games with closed sheets for each pair.
 
 Tyranitar v1.12 plays with exactly v1.11's match settings. Its changes are made for the ladder, and its session expects no gain against engines. Dragonite v1.12 mostly changes team preview: its race is played
@@ -61,6 +61,7 @@ by Salamence's policy, and a network trained on our ladder games has a say. Its 
 - **Salamence v1.4 and Tyranitar v1.12 are about level with open sheets: 1,044-981** (51.6% ± 2.2 for Salamence), 348-327 in sets. Tyranitar did about as well as v1.11 (1.1 points fewer, ± 2.9). See `results/tyranitar18/RESULTS.md`.
 - **Salamence v1.4 beat Dragonite v1.12 1,453-797 (64.6% ± 2.1) with closed sheets.** Dragonite did no better than v1.9 (1.8 points fewer, ± 2.8). See `results/salamence24/RESULTS.md`.
 - **Tyranitar v1.12 beat Dragonite v1.12 1,275-975 (56.7% ± 2.3) with closed sheets.** The gap is about the same as between v1.11 and v1.9 (0.8 points smaller, ± 2.9). See `results/tyranitar19/RESULTS.md`.
+- **Salamence v1.4 beat Tyranitar v1.12 1,241-1,009 (55.2% ± 2.2) with closed sheets.** Tyranitar did about as well as v1.11 (1.3 points fewer, ± 2.9). See `results/tyranitar20/RESULTS.md`.
 
 ## Tyranitar v1.11 against Dragonite v1.9 and Salamence v1.4
 
