@@ -207,3 +207,11 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Pass: the same 1,600 new games (new seeds) as Team S, ahead by more than the 95% error, no errors.
 - The engine's play stays v1.12's, so v1.13 would then be a team update; the owner is to be told.
 - Caution: Milotic in Team S gained in the same kind of test and showed nothing on the ladder; the ladder has the last word.
+
+## 2026-12-28: `N2` goes to confirmation; the other four candidates are dropped (session, by the rule set beforehand)
+- Screen, 480 games each on the same games, Team S 59.6%: `N1` +1.2 ± 6.2, `N2` +8.5 ± 5.8, `N3` +1.0 ± 5.9, `N4` +4.2 ± 6.1, `N5` -7.9 ± 6.3.
+  `N2`'s lead is inflated by being picked as best of five.
+- `N2`: Heatran (Shuca Berry), Floette-Eternal (Floettite), Sneasler (Grassy Seed), Rillaboom (Assault Vest), Basculegion (Focus Sash), Salamence
+  (Salamencite); sets in [STATE.md](STATE.md).
+- Confirmation: `N2` and Team S, the same 1,600 new games each (seeds 9101-9140); passes if ahead by more than the 95% error, with no errors. If it
+  passes, v1.13 is this team with v1.12's play; if not, the owner is told and it is not sent.

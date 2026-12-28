@@ -1,12 +1,12 @@
 # Tyranitar: state
 
-Updated: 2026-12-28 06:51 UTC
+Updated: 2026-12-28 09:18 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
-(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen. Now: teams and stat-point spreads for the current ladder field (the owner's original brief).
+(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen. Now: a confirmation run of a new team, `N2`, for the current ladder field (the owner's original brief).
 The engine stays v1.12's play; a team that passes would make v1.13 a **team update**, and the owner is to be told so.
 
 ## Versions
@@ -35,30 +35,35 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-**Team screen in Showdown**, on the session's machine, outputs not pushed: `bash S/w13/run2.sh`, started 06:50 UTC Dec 28, marker `S/w13/run2.done`,
-2 to 3 hours; read `python3 S/w13/read2.py N1 N2 N3 N4 N5`. It first waits for the spreads of `N1`-`N5` to finish tuning (`tyrcli optimize`, writing
-`new5_t.txt`), then plays.
-- v1.12 (`S/te40`) at 0.5 s with Team S and with `N1`-`N5`, 480 games each, the same games, against Dragonite v1.7 playing the teams of
-  `S/w13/test_f.txt`, hidden sheets (`S/w13/tm.sh`, results `S/w13/r2`).
-- **Rule, fixed before any Showdown result:** only the best team of the screen goes on, and only if ahead of Team S. It then plays Team S's same 1,600
-  new games (new seeds) and passes if ahead by more than the 95% error there, with no errors.
+**Confirmation of team `N2`**, on the session's machine, outputs not pushed: from `S/w13`, `nohup setsid bash run3.sh`, started 09:16 UTC Dec 28,
+about 2.5 to 3 hours. Finished parts are skipped on restart. Marker `S/w13/run3.done`, results `S/w13/r3/`; read `python3 S/w13/read3.py N2`.
+- `N2` and Team S, 1,600 new games each, the same games for both, seeds 9101-9140; v1.12 (`S/te40`) at 0.5 s against Dragonite v1.7 with the test
+  teams, hidden (`S/w13/tm.sh`).
+- **Rule, set beforehand:** passes if `N2` is ahead of Team S by more than the 95% error, with no errors. Pass: v1.13 = this team in
+  `tyranitar/teams/ours.txt`, engine playing as v1.12; then docs, version, tests, merge `main`, safety run, push, Integrator. Fail: tell the owner,
+  not sent.
 - Caution: Milotic in Team S gained in the same kind of test and showed nothing on the ladder, so **the ladder has the last word**.
+
+`N2` (from `S/w13/t/N2.txt`, all level 50, format `gen9championsvgc2026regmd`):
+
+| Pokémon @ item | Ability | Nature | EVs: (stat points) | Moves |
+|---|---|---|---|---|
+| Sneasler @ Grassy Seed | Unburden | Adamant | 19 HP / 32 Atk / 10 Def / 5 Spe | Close Combat, Dire Claw, Acrobatics, Protect |
+| Heatran @ Shuca Berry | Flash Fire | Modest | 25 HP / 32 SpA / 9 Spe | Heat Wave, Earth Power, Flash Cannon, Protect |
+| Salamence @ Salamencite | Intimidate | Timid | 1 Def / 32 SpA / 1 SpD / 32 Spe | Hyper Voice, Draco Meteor, Tailwind, Protect |
+| Basculegion @ Focus Sash | Adaptability | Adamant | 9 HP / 32 Atk / 17 SpD / 8 Spe | Liquidation, Last Respects, Aqua Jet, Protect |
+| Rillaboom @ Assault Vest | Grassy Surge | Adamant | 22 HP / 31 Atk / 5 Def / 8 Spe | Wood Hammer, Grassy Glide, High Horsepower, Fake Out |
+| Floette-Eternal @ Floettite | Flower Veil | Modest | 17 HP / 26 SpA / 23 Spe | Moonblast, Dazzling Gleam, Calm Mind, Protect |
+
+**Screen** (done, `python3 S/w13/read2.py N1 N2 N3 N4 N5`): 480 games each, the same games, 0 errors. Team S 59.6%; difference from it: `N1`
++1.2 ± 6.2, **`N2` +8.5 ± 5.8**, `N3` +1.0 ± 5.9, `N4` +4.2 ± 6.1, `N5` -7.9 ± 6.3. `N2`'s lead is inflated by being picked as best of five; the
+other four are dropped.
 
 **Fields** (`S/w13/f/` is a `git archive` of `origin/main`; `tools/ladder_field.py` on the teams our bots met): `f/tune.txt` 400 teams, Dec 23 to Dec 27
 06:00 UTC, for choosing and tuning; `f/test.txt` 400 teams from Dec 27 06:00 UTC, only for testing (`test_f.txt` has likely spreads filled in).
 
-**Choosing** (quick games, `tyrcli rate` over 362 teams: ours, Dragonite's, 2026-12 tournament lists, the highest rated public best-of-three ladder
-teams; best 30 again in new games, `S/w13/rate2.txt`, which holds players' names: never commit). Points over tuned Team S:
-
-| | team | quick games | spreads tuned on `tune.txt` |
-|---|---|---|---|
-| `N1` | Salamence, Floette, Sneasler, Rillaboom, Basculegion, Incineroar | +4.4 ± 1.5 | +3.6 ± 0.5 |
-| `N2` | the same with Heatran for Incineroar | +4.1 ± 1.5 | +2.7 ± 0.5 |
-| `N3` | Alolan Ninetales, Staraptor, Farigiraf, Regidrago, Heatran, Basculegion | +3.0 | `opt5.txt` |
-| `N4` | | +2.9 | `opt5.txt` |
-| `N5` | | +2.9 | `opt5.txt` |
-
-Our own Froslass + Regieleki team was +2.3 ± 1.5.
+**Choosing** (quick games, `tyrcli rate` over 362 teams, best 30 again in `S/w13/rate2.txt`, which holds players' names: never commit): `N2` was
++4.1 ± 1.5 points over tuned Team S, and its spreads tuned on `tune.txt` gained +2.7 ± 0.5.
 
 **Before this** (done): the set-guess screen (dropped: repair -0.8 ± 4.0, seeing their sheet +2.9 ± 4.0) and `cand13` (failed: 798-802 against
 v1.12); both in [DECISIONS.md](DECISIONS.md).
@@ -73,7 +78,7 @@ now 250 games with Team S.
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that. Same pass rules
 as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read the team screen by its rule; if a team goes on, run its 1,600 games. If it passes, tell the owner that v1.13 is a team update.
+1. Read the confirmation by its rule. If it passes, make v1.13 as above and tell the owner that it is a team update. If it fails, tell the owner.
 2. Then v1.14. Nothing after v1.14 is authorised. Not another judge refit, no more work on set guesses.
 3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 
