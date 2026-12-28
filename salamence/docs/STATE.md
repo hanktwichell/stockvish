@@ -1,12 +1,12 @@
 # Salamence: state
 
-Updated: 2026-12-28 22:05 UTC
+Updated: 2026-12-28 23:03 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. **v1.6 is final and numbered (`8b0896f8a`), for machines without AMX only** (`pvgrid=1`); v1.5 is too slow at preview
-there. **v1.6 is not approved for the ladder:** the owner has been asked and has not answered (the "yes" of 20:13 Dec 27 was for v1.5 and does not cover it). v1.4 plays on. The integrator has timed v1.6 there. **v1.7 has no shown gain yet and no number:** 8 bits give the ladder machine nothing in battles;
-its base is the all-wide preview, and Dragonite's look in the preview is being tested here now.
+there. **v1.6 is not approved for the ladder:** the owner has been asked and has not answered (the "yes" of 20:13 Dec 27 was for v1.5 and does not cover it). v1.4 plays on. The integrator has timed v1.6 there.
+**v1.7 has no number. For the ladder machine nothing in it is shown better than v1.6.** It is now possible only as a version for machines with AMX, compared with v1.5; its last test is running.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -34,17 +34,17 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### 1. v1.7: Dragonite's look in the preview (`S/v17.look.sh`, detached; started about 22:04 Dec 28)
-All-wide preview with 0.3 of Dragonite's look network against the same without, 30 preview searches each, battles alike (narrow network, 48 steps), own previews, 3,600 games, seed 9706. Their patch for v1.6
-(`salamence_v16_look.patch`, `b6f5d612c`, merged by hand, commit `5d674dca1`; settings `look=FILE:lshare=0.3`, nothing changes without them). Network `look_v114.bin` (sha256 `43880537c1a5...`), **not in our folder**:
-copy at `S/w/v17/look_v114.bin`, original in `engine/data/candidates/` on `claude/cool-planck-6y2thk`. From `salamence/`, build of `5d674dca1` (`S/bin/arena-v17b`):
+### 1. v1.7's last test: wide with 8 bits against v1.5's battle play, tiles on (`S/v17.amx.sh`, detached; started about 23:03 Dec 28)
+400 ms a move, given leads, development teams, 4,000 games, seed 9707. From `salamence/`, build `S/bin/arena-v17b` (`5d674dca1`), no `SAL_NOTILES`:
 ```
-target/release/arena sal:nets/v15-battle.bin:$Q:pv=60000:w8=1:pn=30:pvnet=own:look=LOOK:lshare=0.3 sal:nets/v15-battle.bin:$Q:pv=60000:w8=1:pn=30:pvnet=own 1800 4 9706 teams/dev.txt
+target/release/arena sal:nets/v15-preview.bin:ms=400:floor=1:w8=1 sal:nets/v15-battle.bin:ms=400:floor=1 2000 4 9707 teams/dev.txt same
 ```
-- Output `S/w/v17/look.log`, marker `look.ok`, not pushed. A rerun skips it when finished, otherwise starts again.
-- **Rule, set before any game:** lower end above 50% and it goes into v1.7. Otherwise it isn't counted as a gain in strength, whatever it explains of ladder games.
+- Output `S/w/v17/amx.log`, marker `amx.ok`, not pushed. A rerun skips it when finished, otherwise starts again.
+- **Rule, set before any game:** lower end above 50% and v1.7 is a version for machines with AMX, compared with v1.5, and goes to the Showdown match on fresh locked teams. If not, there is no v1.7 from this work.
 
 ### Finished (LOG.md has each)
+- **Dragonite's look in the preview: failed** (23:02 Dec 28, seed 9706): 48.5% ± 1.5 over 3,600 games, 0.3 of `look_v114` against without, 30 searches each. Not in v1.7; the settings (`look=FILE:lshare=0.3`, commit `5d674dca1`)
+  stay in the program, off. Dragonite's session has been told. Whether it helps against people on the ladder this test can't say. `S/v17.look.sh` ran it.
 - **v1.7 battles at the ladder machine's ratio of steps: both failed** (lower end above 50% asked; 4,000 games each). Wide with 8 bits, 308 steps against 500, seed 9704: 51.1% ± 1.3 (lower end 49.8). Narrow with 8 bits,
   561 against 500, seed 9705: 50.2% ± 1.3. **Battles on the ladder machine stay as in v1.6.** 8 bits stay in the program, off by default. `S/v17.lad.sh` ran them.
 - **v1.7's preview test passed** (19:12 Dec 28, seed 9703): wide network for the whole preview, 27 searches, against v1.6's preview, 39: 51.1% ± 1.5 over 3,600 games, lower end 49.6 (48.5 asked). **Not shown stronger.**
@@ -66,7 +66,7 @@ target/release/arena sal:nets/v15-battle.bin:$Q:pv=60000:w8=1:pn=30:pvnet=own:lo
 - v1.5's final match: `match/results/v1.5/`.
 
 ### Ladder (other machine, run by the integrator)
-- v1.4: Team S Snow 158 of 250 (63.2%); Team A Fake Out 145 of 250 (58.0%), over. Third round (Mega Raichu-Y and Mega Staraptor Tailwind team, 250 games) began 11:51 Dec 28.
+- v1.4: Team S Snow 158 of 250 (63.2%); Team A Fake Out 145 of 250 (58.0%), over. Third round (Mega Raichu-Y and Mega Staraptor Tailwind team, 250 games) began 11:51 Dec 28; 90 of 140 (64.3%) at 23:02, not finished.
 - `8b0896f8a` is to be timed there by the integrator. Any switch needs the owner's yes first (also the integrator's suggestion to shuffle it with v1.4).
 
 ### Other projects
@@ -85,8 +85,8 @@ target/release/arena sal:nets/v15-battle.bin:$Q:pv=60000:w8=1:pn=30:pvnet=own:lo
 1. **Owner:** yes or no on v1.6 for the ladder (asked, not answered). No switch without it; v1.4 plays on.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** read the look test (Running now, 1) by its rule; base = all-wide preview (51.1% ± 1.5 v v1.6's, not shown stronger). Once something shows a gain: a new locked team set (`tools/heldout.py`), a Showdown
-   match of v1.7 and v1.6 against the newest Dragonite and Tyranitar, the number, then ask the owner. Give the Garchomp builder the commit when v1.7 is frozen.
+4. **v1.7:** read the AMX test (Running now, 1) by its rule. If it passes: a new locked team set (`tools/heldout.py`), the Showdown match against the newest Dragonite and Tyranitar (compared with v1.5), then the number.
+   If not: no v1.7 from this work. Give the Garchomp builder the commit if v1.7 is frozen.
 5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches (v1.4 +6.3 ± 7.0, v1.5 +3.3 ± 7.4 points, second half minus first); nothing changed for it.
 
 ## Open questions and known faults

@@ -253,3 +253,13 @@ entry that overturns one names it.
 - What: all-wide preview with 0.3 of `look_v114.bin` against the same without, 30 searches each, 3,600 games, seed 9706. Lower end above 50%: it goes into v1.7; otherwise it isn't counted as a gain.
 - Why: its effect by itself isn't known; Dragonite's matches changed the whole preview at once. It was first noted as a v1.8 candidate (D50); it moved to v1.7 because v1.7 had no gain to show (D53).
 - Decided: session.
+
+## D55. Dragonite's look is not in v1.7; nothing in v1.7 is for the ladder machine (Dec 28, 23:02). Settles D54
+- What: the settings stay in the program, off. For the ladder machine v1.7 has nothing shown better than v1.6.
+- Why: by D54's rule it failed: 48.5% ± 1.5 over 3,600 games. The other three tries for that machine failed (wide battles 51.1 ± 1.3, narrow with 8 bits 50.2 ± 1.3; D53) or only showed no harm (all-wide preview 51.1 ± 1.5; D51).
+- Decided: session, by the rule.
+
+## D56. v1.7 is only possible for machines with AMX, against v1.5; last test (Dec 28, about 23:03, rule set before any game)
+- What: wide with 8 bits against v1.5's battle play, tiles on, 400 ms, 4,000 games, seed 9707. Lower end above 50%: v1.7 is a version for machines with AMX, compared with v1.5, and goes to the Showdown match on fresh locked teams. Otherwise no v1.7 from this work.
+- Why: on machines like this one the wide network with 8 bits passed with the tiles off (52.0% ± 1.3, D49), and our engine matches are played on such machines; with the tiles on it has not been tried.
+- Decided: session.
