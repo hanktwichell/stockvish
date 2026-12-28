@@ -190,3 +190,12 @@ entry that overturns one names it.
 - What: `pvnet=own:pvgrid=1` (`d08099d32`); three rules set beforehand (LOG.md "v1.6, the second plan").
 - Why: the ladder machine can afford it: here without tiles 48 to 62 searches against 61 to 71 with no wide network.
 - Rejected: the preview as in v1.5 (too slow there), the narrow preview (D38). Decided: session.
+
+## D41. v1.6 candidate and rule 3 in full (Dec 27-28, before rule 3's games)
+- What: candidate `823bb98dc` (main `9481acd0b` merged). Rule 1 passed: 52.9% ± 1.5 against v1.4 at the ladder machine's counted searches (28 to 45). Added before its games: 15 searches against 35, lower end above 48.5%. Rule 3: fresh locked `teams/final3.txt`, v1.6 and v1.4 each 1,200 games against Dragonite v1.12 and Tyranitar v1.12, `SAL_NOTILES=1`; at least as many wins and no fault of its own.
+- Why: the newest opponents that play on the ladder or were made for it; the four matches in turn share the machine's better and worse hours. Decided: session.
+
+## D42. The one-world preview is for the ladder machine only (Dec 28, about 00:40). Completes D40
+- What: with tiles the candidate plays `pvnet=own` alone (v1.5's preview); `pvgrid=1` only without tiles. v1.6, if it comes, is an improvement for the ladder machine, not a stronger engine than v1.5 with tiles, and has to be described so.
+- Why: rule 2 failed: 49.3% ± 1.5 against v1.5 here (lower end 47.8, 48.5 asked).
+- Note: **decided after seeing that result.** D40's rule 2 was not met and is not rewritten; rule 3 stays as it was. The program is unchanged. Decided: session.
