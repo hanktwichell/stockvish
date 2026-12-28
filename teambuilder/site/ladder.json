@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 98,
+  "up": 97,
   "at": "2026-12-28T06"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -169,15 +169,15 @@
       "pts": 8
      },
      {
-      "mon": "Arcanine-Hisui",
-      "w": 36,
-      "l": 11,
-      "pts": 8
-     },
-     {
       "mon": "Gardevoir",
       "w": 59,
       "l": 27,
+      "pts": 8
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 36,
+      "l": 11,
       "pts": 8
      }
     ]
@@ -714,7 +714,7 @@
       "mon": "Tyranitar",
       "w": 43,
       "l": 48,
-      "pts": -12
+      "pts": -11
      },
      {
       "mon": "Milotic",
@@ -1133,9 +1133,9 @@
       "pts": 10
      },
      {
-      "mon": "Froslass",
-      "w": 71,
-      "l": 35,
+      "mon": "Rillaboom",
+      "w": 188,
+      "l": 86,
       "pts": 10
      }
     ]
@@ -1642,15 +1642,15 @@
       "pts": -9
      },
      {
-      "mon": "Golisopod",
-      "w": 32,
-      "l": 46,
-      "pts": -8
-     },
-     {
       "mon": "Metagross",
       "w": 12,
       "l": 17,
+      "pts": -8
+     },
+     {
+      "mon": "Golisopod",
+      "w": 32,
+      "l": 46,
       "pts": -8
      }
     ],
@@ -1973,7 +1973,7 @@
     }
    ],
    "foes": {
-    "games": 587,
+    "games": 595,
     "weak": [
      {
       "mon": "Charizard",
@@ -1982,36 +1982,36 @@
       "pts": -9
      },
      {
+      "mon": "Sylveon",
+      "w": 11,
+      "l": 29,
+      "pts": -6
+     },
+     {
       "mon": "Dragapult",
       "w": 11,
       "l": 16,
       "pts": -6
-     },
-     {
-      "mon": "Sylveon",
-      "w": 11,
-      "l": 26,
-      "pts": -5
      }
     ],
     "good": [
      {
       "mon": "Milotic",
-      "w": 51,
+      "w": 52,
       "l": 13,
       "pts": 13
-     },
-     {
-      "mon": "Excadrill",
-      "w": 34,
-      "l": 6,
-      "pts": 11
      },
      {
       "mon": "Indeedee-F",
       "w": 39,
       "l": 23,
       "pts": 11
+     },
+     {
+      "mon": "Excadrill",
+      "w": 34,
+      "l": 6,
+      "pts": 10
      },
      {
       "mon": "Sinistcha",
@@ -2169,7 +2169,7 @@
       "mon": "Milotic",
       "w": 15,
       "l": 5,
-      "pts": 8
+      "pts": 7
      }
     ]
    },
@@ -3015,7 +3015,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-28T07:13:34.000Z",
+ "trialsTo": "2026-12-28T07:25:18.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3034,23 +3034,23 @@
    },
    "sim": null,
    "foes": {
-    "games": 552,
+    "games": 554,
     "weak": [
      {
       "mon": "Delphox",
-      "w": 125,
+      "w": 127,
       "l": 119,
       "pts": -6
      },
      {
       "mon": "Salamence",
-      "w": 143,
+      "w": 145,
       "l": 129,
       "pts": -6
      },
      {
       "mon": "Sylveon",
-      "w": 142,
+      "w": 144,
       "l": 127,
       "pts": -6
      }
@@ -3069,16 +3069,16 @@
       "pts": 9
      },
      {
-      "mon": "Dondozo",
+      "mon": "Tatsugiri",
       "w": 52,
       "l": 13,
       "pts": 9
      },
      {
-      "mon": "Tatsugiri",
+      "mon": "Dondozo",
       "w": 52,
       "l": 13,
-      "pts": 9
+      "pts": 8
      }
     ]
    },
@@ -3204,7 +3204,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 774,
+    "games": 779,
     "weak": [
      {
       "mon": "Arcanine-Hisui",
@@ -3532,7 +3532,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1896,
+    "games": 1902,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3553,9 +3553,9 @@
       "pts": -7
      },
      {
-      "mon": "Cobalion",
-      "w": 21,
-      "l": 22,
+      "mon": "Gardevoir",
+      "w": 31,
+      "l": 34,
       "pts": -7
      }
     ],
@@ -3702,7 +3702,7 @@
    "w": 131,
    "l": 120,
    "now": {
-    "rating": 1969,
+    "rating": 1968,
     "se": 27,
     "w": 131,
     "l": 120
@@ -3712,22 +3712,22 @@
     "games": 251,
     "weak": [
      {
-      "mon": "Sylveon",
-      "w": 50,
-      "l": 96,
-      "pts": -8
-     },
-     {
       "mon": "Delphox",
       "w": 51,
       "l": 96,
-      "pts": -7
+      "pts": -8
      },
      {
       "mon": "Salamence",
       "w": 54,
       "l": 100,
-      "pts": -7
+      "pts": -8
+     },
+     {
+      "mon": "Sylveon",
+      "w": 50,
+      "l": 96,
+      "pts": -8
      }
     ],
     "good": [
@@ -3879,7 +3879,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1896,
+    "games": 1902,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3900,9 +3900,9 @@
       "pts": -7
      },
      {
-      "mon": "Cobalion",
-      "w": 21,
-      "l": 22,
+      "mon": "Gardevoir",
+      "w": 31,
+      "l": 34,
       "pts": -7
      }
     ],
@@ -4049,7 +4049,7 @@
    "w": 162,
    "l": 90,
    "now": {
-    "rating": 1908,
+    "rating": 1907,
     "se": 28,
     "w": 162,
     "l": 90
@@ -4442,15 +4442,15 @@
       "pts": 8
      },
      {
-      "mon": "Arcanine-Hisui",
-      "w": 36,
-      "l": 11,
-      "pts": 8
-     },
-     {
       "mon": "Gardevoir",
       "w": 59,
       "l": 27,
+      "pts": 8
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 36,
+      "l": 11,
       "pts": 8
      }
     ]
@@ -4619,15 +4619,15 @@
       "pts": 8
      },
      {
-      "mon": "Arcanine-Hisui",
-      "w": 36,
-      "l": 11,
-      "pts": 8
-     },
-     {
       "mon": "Gardevoir",
       "w": 59,
       "l": 27,
+      "pts": 8
+     },
+     {
+      "mon": "Arcanine-Hisui",
+      "w": 36,
+      "l": 11,
       "pts": 8
      }
     ]
@@ -5422,7 +5422,7 @@
    "w": 83,
    "l": 111,
    "now": {
-    "rating": 1643,
+    "rating": 1642,
     "se": 27,
     "w": 83,
     "l": 111
