@@ -4,7 +4,7 @@ cd /home/user/vgc-engine/versus; S=/tmp/claude-0/s/749515523639/scratchpad; [ "$
 python3 $S/putin.py $S/r.md $2 "$H" results/$1/RESULTS.md || exit 1
 python3 - <<P || exit 1
 S='/tmp/claude-0/s/749515523639/scratchpad/'
-t=open('README.md').read();a="\n## Tyranitar v1.11 against Dragonite v1.9 and Salamence v1.4\n" if "$1" in ("tyranitar17","tyranitar18","tyranitar19","tyranitar20","salamence23","salamence24") else "\n## Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10\n" if "$1".startswith("metagross") else "\n## Metagross v0.2 against Dragonite v1.9, Salamence v1.4 and Tyranitar v1.10\n";assert t.count(a)==1
+t=open('README.md').read();a="\n## Tyranitar v1.12, Dragonite v1.12 and Salamence v1.4\n" if "$1" in ("tyranitar21","tyranitar22","tyranitar23","tyranitar24","salamence25","salamence26") else "\n## Tyranitar v1.11 against Dragonite v1.9 and Salamence v1.4\n" if "$1" in ("tyranitar17","tyranitar18","tyranitar19","tyranitar20","salamence23","salamence24") else "\n## Salamence v1.4 against Dragonite v1.9 and Tyranitar v1.10\n" if "$1".startswith("metagross") else "\n## Metagross v0.2 against Dragonite v1.9, Salamence v1.4 and Tyranitar v1.10\n";assert t.count(a)==1
 b=open(S+'bullet.md').read(); prev=t[:t.index(a)].rstrip('\n').split('\n')[-1]
 open('README.md','w').write(t.replace(a,b+a))
 P
