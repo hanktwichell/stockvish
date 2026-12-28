@@ -15,7 +15,7 @@ The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v
 | StockvishDragonite | Dragonite v1.13 (`c3614310b`) since 04:43 UTC Dec 28, cautious, Team S + Basculegion + Regidrago, 250 games; v1.9 (four more teams) next | v1.9, greedy, new Team S since 21:29 UTC Dec 27 (owner's yes; `setup/switch/d19s-bo3-*`). Before: Team A, 253-171 matches |
 | StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27; now Team S with Tyranitar's spreads, 250 games | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
 | StockvishSalamence | v1.3 (`c281c1019`) 104-62 and v1.4 (`a2f16218e`) 59-39, shuffled in one round with Team S, 250 each. v1.2 finished 145-105 | v1.2 (`975289046`), Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`) |
-| StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Team S, memory of opponents on: 45-22 of 250 | v0.2 (`7c52c5f27`), Team S |
+| StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Mega Raichu-Y + Mega Staraptor Tailwind since 06:26 UTC Dec 28, 250 games; memory of opponents on | v0.2 (`7c52c5f27`), Team S |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.2 (`1149bb506`) since 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
 | Stockvishy | Dragonite v1.5 (`059d7bc3`): the search for the best team and play style, `grid.sh`. | none |
 | Stockvish Bot | Idle; kept for Garchomp's early games | none |
