@@ -2604,3 +2604,12 @@ Quick games a second on one core, four at a time, slowest tenth (middle): helper
 - **Second danger:** whoever knows this can play like an engine for three games and then not. The odds must be able to fall again, and the exploiter must be given that chance.
 - **Seen already, honestly:** two tries of the tool (4 and 8 games a kind, 48 and 24 steps, other seed) to see that it runs. In the first, the likeliest move came 25 to 28% of the time from the engines and 13% from the copy of people, and one turn proves little. The form of the reader was chosen after that.
 - **Cost:** about half a machine-hour, here, after the fault check (20:30).
+
+## "Can we tell an engine in time?" approved, with conditions built in before it runs (18:40 UTC)
+
+**The manager (18:39 UTC): yes, tonight, on this machine, one look, rule as written.** It recomputed the reply test from the raw pairs: same numbers.
+1. **Older networks:** Salamence's search and the drawn guess now play with `a64`, not `c64`. Metagross's search keeps n76. No network of a finalist takes part; wherever the rule says `c64` read `a64`.
+2. **The falling:** the reader also prints an opponent who plays three games like an engine and then like the copy of people, and in how many turns of its next three games we still lean; with log odds that are free and with odds held within 6, 4 or 2 of the bar, together with what the holding costs against an engine that stays one. Described only. The rule itself is read with free odds, as written. The later match must contain such an opponent.
+3. **By meeting:** games 1, 2, 3, 4 and later, each with its rough worth by the measured +3.84 and -10.86. For the ladder only the first counts.
+- **What memory may use (the manager's reading, not the owner's word; it goes to the owner with the final test):** only moves seen in play. No names, versions, answer times or team lists; one rule for all opponents; fitted only on engines outside the final test. A gain that lives only by the 50-pair memory is reported apart from strength against an opponent met for the first time.
+- **Real players' moves:** Salamence's session is asked whether it kept games back that `ladder.bin` never learned from. Only counts without names would come into the repository.
