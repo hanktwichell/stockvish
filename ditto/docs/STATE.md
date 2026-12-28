@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-28 12:22 UTC
+Updated: 2026-12-28 16:10 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.3, both on the account StockvishDitto.
 Singles 1.3 (1.2 with the larger network `h1`) has played on the ladder since 09:38 UTC Dec 28.
 Doubles development is on hold until Jan 3, 2027 (owner).
-A still larger network (`h2`) was not taken on. Running: 1.3 against 1.1 at about the ladder machine's depth. Next: self-play round 7 by `h1`. The next version reads the foe's choices with less trust (`read=0.3`).
+1.3 stays on the ladder after a match against 1.1 at the ladder's depth (53.5% +-3.2). Running: self-play round 7 by `h1`. Next: train `h1` on with those games; the next version reads the foe's choices with less trust (`read=0.3`).
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -23,20 +23,19 @@ A still larger network (`h2`) was not taken on. Running: 1.3 against 1.1 at abou
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: 1.3 against 1.1 at the ladder's depth
-- **Why**: 1.2 ran 55 +-52 below 1.1 on the ladder; 1.3 is already there, so this asks whether that was right. 0.9 s here gives about the lines the ladder's machine gives in 2 s.
-- **Command**: from `/home/user/cache/sin`, `bash vsl.sh ./arena16 mcts:steer=0.25:even=1:read=1:again=1:net=sp/h1.bin:ms=900 mcts:steer=0.25:even=1:net=sp/f2.bin:ms=900 9100 6600 4`
-  ([vsl.sh](../singles/train/scripts/vsl.sh); seeds 9101-9104). **Second run**, after it: the same with `9200` (seeds 9201-9204).
-- **Where and when**: this machine, all four cores (keep it otherwise idle); started 12:21 UTC Dec 28, 6,600 s a run, both end about 16:10.
-- **Output**: one line at the end of each run; not pushed. **If cut off**: that run starts again from nothing.
-- **Rule, set beforehand**: both runs read together (some 750 games), no added games. The whole 95% interval below 50%: 1.1 goes back on the ladder. Else 1.3 stays, and the figure is the best estimate of what the last two versions brought.
+### 1. Singles round 7: self-play of `h1`
+- **Why**: size was not the lever with the games there are (`h2`), so new games, by the larger network.
+- **Command**: `bash train/scripts/gen7.sh 01 80`, from `ditto/singles/`, run detached ([gen7.sh](../singles/train/scripts/gen7.sh), works in `/home/user/cache/sin`, with `selfplay7` there): `h1` against itself at 400 lines, 500 games a file, four at a time.
+- **Where and when**: this machine; started 16:06 UTC Dec 28, about 70 minutes for four files (some 1,700 games an hour). 40 files (20,000 games, some 760,000 positions) about 04:00 UTC Dec 29.
+- **Output**: `sp/g7-NN.bin` and `.pr` in the lab folder, not pushed. **If cut off**: run the same command; finished files are kept.
+- **Then**: at about 40 files `h1` is trained on with them. The way and its rule are **still to be written** in PLAN, before that.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: after the first run, start the second**; do not judge one alone.
-2. **Singles: read both together** by the rule and record it in PLAN; tell the integrator if 1.1 is to go back.
-3. **Singles: round 7**, `h1` against itself with hidden sets, on all four cores overnight, then a next network trained on those games. Rules for judging it are to be written before its matches. The next version takes `read=0.3`, and its match is played with it.
+1. **Singles: write in PLAN how round 7's network is trained and judged**, before training.
+2. **Singles: at about 40 files, train `h1` on with them** (about 04:00 UTC Dec 29).
+3. **Singles: the next version takes `read=0.3`**, and its match is played with it.
 4. **Singles: look at 1.3's ladder figures** when the integrator sends them (at 200 games).
 5. Singles: look at ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
 6. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
@@ -47,7 +46,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 ## Open questions and known faults
 - `h2` (128 wide, 3 layers) failed its rule: result loss less `h1` -0.0001 +-0.0023 (policy -0.0113 +-0.0007) at some twice the cost. Size is not the lever with these games.
 - `read=1` trusts the foe to choose as the engine does: on 19,545 people's replays (`read_people`) trust 1 is worse than none (+0.0106 +-0.0066 bits) and 0.3 best (-0.0067 +-0.0019). Small: it does not explain 1.2's ladder figures. `again=1` does not lean on how people choose.
-- 1.2 on the ladder was 55 +-52 below 1.1 (other times, other opponents: a hint, not proof). 1.3 against 1.1 is being played (above).
+- 1.2 on the ladder was 55 +-52 below 1.1 (other times, other opponents: a hint, not proof). At about the ladder's depth 1.3 then scored 53.5% +-3.2 against 1.1 (828 games, [50.3, 56.7]; two runs 56.9% and 50.0%, as far apart as chance does one time in thirty or so).
 - The ladder's machine gives under half the lines of this one (1.3: 5,184 at 2 s there, 0.24 of 1.2's; here 0.18 at 0.3 s, so the match charged `h1` more than the ladder does). A network twice as dear as `h1` has some 2,500 there, below the 4,000 `regret` tried.
 - Doubles round 5 (a deeper teacher) did not pass: `n2.1000` 52.9% +-3.2 against `data/net.bin` over 800 arena games ([49.7, 56.0]), so no Showdown match ([LOG](LOG.md)).
 - **Singles 1.0 has a fault** (kept vectors mistaken for one another when place and Tera type cancel; [PLAN](../singles/PLAN.md), Dec 27). Mended in 1.1's code. It cost nothing that
@@ -76,7 +75,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |
-| Same folder: self-play games g0-g6 | several GB | `selfplay`, as in [gen4.sh](../singles/train/scripts/gen4.sh), [gen5.sh](../singles/train/scripts/gen5.sh), [gen6.sh](../singles/train/scripts/gen6.sh); g4 (12,000 games) about 1 h 40 min on 4 cores, g5 (12,000) about 3 h, g6 (36,000) some hours, g1-g3 several hours. `.pr` files: `pairs`, minutes |
+| Same folder: self-play games g0-g6, and g7 as it comes | several GB | `selfplay`, as in [gen4.sh](../singles/train/scripts/gen4.sh), [gen5.sh](../singles/train/scripts/gen5.sh), [gen6.sh](../singles/train/scripts/gen6.sh), [gen7.sh](../singles/train/scripts/gen7.sh); g4 (12,000 games) about 1 h 40 min on 4 cores, g5 (12,000) about 3 h, g6 (36,000) some hours, g1-g3 several hours. `.pr` files: `pairs`, minutes |
 | `/home/user/cache/sin/sp/h1.pt` (`h1.bin` is in the repository as `net.bin`, same weights) | 4 MB | [trh1.sh](../singles/train/scripts/trh1.sh), about 1 h 25 min on 4 cores; needs the games above |
 | `/home/user/cache/sin`: binaries, one-off scripts, ladder and local-server files | about 1 GB | builds from the branch; kept scripts are in [train/scripts](../singles/train/scripts/README.md) |
 | `ditto/singles/target/release/pool-40000.bin`: the dealt teams 1.1 guesses from | 9 MB | made by the first run of the built program |

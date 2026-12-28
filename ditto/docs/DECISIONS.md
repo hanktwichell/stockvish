@@ -83,3 +83,5 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 28, session (plan; on the integrator's suggestion).** 1.3 against 1.1 at 2 s a move after `h2` is judged; its size and rule are written before it. Why: 1.2 ran 55 ±52 below 1.1 on the ladder.
 - **Dec 28, session.** `h2` is not taken on, by the rule set before: result loss less `h1` -0.0001 ±0.0023 (policy -0.0113 ±0.0007) at some twice the cost. Size is not the lever with these games; round 7, games by `h1`, is next.
 - **Dec 28, session (rule set before its games; replaces the plan of 2 s a move).** 1.3 against 1.1 at 0.9 s a choice, which here gives about the lines of the ladder's machine in 2 s, two runs of 6,600 s read together: the whole 95% interval below 50% puts 1.1 back on the ladder, else 1.3 stays.
+- **Dec 28, session.** 1.3 stays on the ladder, by the rule set before: against 1.1 at 0.9 s a choice 53.5% ±3.2 over 828 games ([50.3, 56.7]), not wholly below 50%.
+- **Dec 28, session.** Round 7 is self-play of `h1` at 400 lines, after which `h1` is trained on with the games at about 40 files. The training's way and rule are to be written before it.
