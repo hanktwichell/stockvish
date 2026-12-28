@@ -2141,3 +2141,12 @@ The manager's sentence:
 - **Reading:** both clear of zero, so the first warning doesn't apply. By our rough yardstick (0.0029 of loss is about 1.3 quick points) round 2 is worth +0.25 to +0.45, both rounds together +0.5 to +1.1. It is information about judging positions, not proof of strength; the matches show nothing yet.
 - **It slows down.** If each later round gave as much as round 2, ten rounds would make about +2.5 to +4.5 quick points; if the fall from round 1 to 2 goes on (a fifth to a third less each time), +1.3 to +2. At one second gains have come out at about half. Odds of the kill point stay at **47%**.
 - Helpers 7 and 8 passed the same-play check and play the price of drawing since 01:02. Helpers 3 to 6 had 323 to 331 of their 1,580 pairs after an hour, no slow choice.
+
+## Salamence's own round taught its networks nothing; what that means for our ten
+
+03:06 UTC. Read in Salamence's log (its branch at 29cf5636d); its numbers, not recomputed by us.
+- **Its round 11** (300,000 games, the same recipe as ours): the narrow network `e64` scored 50.0 ± 1.2 against `c64` in 4,000 quick games and judged held-out games no better (-0.0003 ± 0.0016). The wide one, `e128`, gained nothing either (+0.0002 ± 0.0025). Salamence's reading: the narrow network is full, no more rounds of this kind.
+- **Does it contradict our two rounds? No.** Its loss was measured on 2,436 games and can't see less than 0.0016. Ours on 30,000 to 40,000 games showed 0.0005 to 0.0015 a round. Both say: a round brings little, if anything that shows in games.
+- **It still counts against us.** Three rounds of this kind have now been played (theirs, our 1 and 2), all level with their parent. **Odds of the kill point 40%** (47% before). The ten rounds go on by their rule; nothing is cut short.
+- **The bar hasn't risen so far.** Its v1.6 candidate is an improvement for the ladder machine only; on machines like ours it is no stronger than v1.5 (49.3 ± 1.5). So for the strength test the newest Salamence would today still be v1.5's play. Its next idea is a wide network made faster by 8-bit weights: at equal search size the wide one scored 52.4 ± 1.3, at equal time 49.3 ± 2.2.
+- **Seen while reading `gen.sh`, for the plan due at 06:00:** our training games are made with very short searches: 24 steps on three turns in ten, 6 steps on the others. I found no test in any project's log of games made with longer ones.
