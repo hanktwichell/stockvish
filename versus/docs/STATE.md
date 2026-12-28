@@ -84,7 +84,7 @@ Not known to be missing otherwise: match games and hourly memory copies are on t
 - A match on a new machine: `versus/RUNNING.md`. Setup about 10 minutes (`versus/setup.sh /tmp/w NAME=COMMIT...`), a 3-minute dry run, then
   8 to 9 hours of play, two games at a time on at least 4 processors. Salamence and Metagross need AMX (`lscpu | grep amx_tile`).
 - Live page, from `versus/`: `PLANNED=<games> ./live.sh results/<name> <name> "<title>"`. Background commands stop after 2 hours: restart both.
-- Report: `python3 report.py results/<name>/games.jsonl`. Elo: command in step 3 of Next steps (needs numpy).
+- Report: `python3 report.py results/<name>/games.jsonl`. Elo: command in step 4 of Next steps (needs numpy).
 - Only the integrator merges to `main`.
 
 ## What to read
