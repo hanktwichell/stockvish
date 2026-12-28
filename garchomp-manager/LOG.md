@@ -772,3 +772,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Question (builder, before the deciding match is read):** passed, still five more rounds? **Decision: no.** Neither kind of games teaches anything now. Passed: round 8's network goes into the candidate. Missed: base back to v1.5's networks. Training of this kind is closed either way.
 - **Deciding match:** half look 17:52 said go on, no score seen; end about 20:15 UTC.
 - **Asked of the builder for tonight:** at most three levers other than self-play that could carry us past the newest Salamence, with evidence, reachable gain, cost and first test.
+
+## 2026-12-28 18:18: new lever, rehearsing our plans at preview: first check allowed
+
+- **Idea (builder's a31950104, nothing has run):** in our own preview, play the few best plans out in very quick games without search and let that correct the choice of four and lead.
+- **Evidence:** old preview games looked at again: plans differ by 9.5 points (standard deviation) where our ways disagreed, the networks see almost none of it. A hint found afterwards, not a strength.
+- **Rule:** 600 new pairings, seed 31, about 6 machine-hours; on if the corrected choice gains at least +1.0 a game with the lower end above zero; one look; then a match with own previews, 8,000 games at one second. Builder's odds: 35% for the check, 20% for the match.
+- **Decision:** may start when machines are free. Conditions: decided with the number of rehearsals that really fits into the preview, not 2,000 a plan; gain over all pairings; the two opponents shown apart.
+- **The bar rises:** Salamence's log says its v1.7 candidate (wide network, 8-bit weights) beats v1.6's battle play 52.0 ± 1.3 at equal time, 4,000 games (its number, unchecked; second test running). Asked the builder what that means for our base.
