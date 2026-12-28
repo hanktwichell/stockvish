@@ -199,3 +199,11 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Why: it is the owner's original brief.
 - First step: find which of our teams do worst against what the ladder brings now. The test and its pass rule are fixed and told to the owner
   before any result.
+
+## 2026-12-28: how a new team is chosen and passed, fixed before any Showdown result (session)
+- Field: teams our bots met. Tune and choose on those up to Dec 27 06:00 UTC, test only on those after it.
+- Screen: Team S and five candidates (`N1`-`N5`), v1.12 at 0.5 s, 480 games each on the same games against Dragonite v1.7 with the test teams,
+  hidden. Only the best goes on, and only if ahead of Team S.
+- Pass: the same 1,600 new games (new seeds) as Team S, ahead by more than the 95% error, no errors.
+- The engine's play stays v1.12's, so v1.13 would then be a team update; the owner is to be told.
+- Caution: Milotic in Team S gained in the same kind of test and showed nothing on the ladder; the ladder has the last word.

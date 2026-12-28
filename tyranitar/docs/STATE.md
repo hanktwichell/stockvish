@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-28 05:33 UTC
+Updated: 2026-12-28 06:51 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
-(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen. Nothing is running. Next: teams and stat-point
-spreads for the current ladder field (the owner's original brief).
+(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen. Now: teams and stat-point spreads for the current ladder field (the owner's original brief).
+The engine stays v1.12's play; a team that passes would make v1.13 a **team update**, and the owner is to be told so.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -35,43 +35,37 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-Nothing.
+**Team screen in Showdown**, on the session's machine, outputs not pushed: `bash S/w13/run2.sh`, started 06:50 UTC Dec 28, marker `S/w13/run2.done`,
+2 to 3 hours; read `python3 S/w13/read2.py N1 N2 N3 N4 N5`. It first waits for the spreads of `N1`-`N5` to finish tuning (`tyrcli optimize`, writing
+`new5_t.txt`), then plays.
+- v1.12 (`S/te40`) at 0.5 s with Team S and with `N1`-`N5`, 480 games each, the same games, against Dragonite v1.7 playing the teams of
+  `S/w13/test_f.txt`, hidden sheets (`S/w13/tm.sh`, results `S/w13/r2`).
+- **Rule, fixed before any Showdown result:** only the best team of the screen goes on, and only if ahead of Team S. It then plays Team S's same 1,600
+  new games (new seeds) and passes if ahead by more than the 95% error there, with no errors.
+- Caution: Milotic in Team S gained in the same kind of test and showed nothing on the ladder, so **the ladder has the last word**.
 
-**Screen on set guesses** (done, `python3 S/w13/read.py mend sheet`): v1.12 against Salamence v1.5, 0.7 s a move, 960 games an arm, the same games,
-0 errors.
+**Fields** (`S/w13/f/` is a `git archive` of `origin/main`; `tools/ladder_field.py` on the teams our bots met): `f/tune.txt` 400 teams, Dec 23 to Dec 27
+06:00 UTC, for choosing and tuning; `f/test.txt` 400 teams from Dec 27 06:00 UTC, only for testing (`test_f.txt` has likely spreads filled in).
 
-| arm | score | difference from `base` |
-|---|---|---|
-| `base`: v1.12, hidden sheets | 45.7% | |
-| `mend`: with Salamence's repair of the guessed sets | 44.9% | -0.8 ± 4.0 |
-| `sheet`: sees their team sheet (a ceiling) | 48.6% | +2.9 ± 4.0 (was +6.6 ± 5.7 at 483 games, an early swing) |
+**Choosing** (quick games, `tyrcli rate` over 362 teams: ours, Dragonite's, 2026-12 tournament lists, the highest rated public best-of-three ladder
+teams; best 30 again in new games, `S/w13/rate2.txt`, which holds players' names: never commit). Points over tuned Team S:
 
-By the rule fixed beforehand `mend` is dropped, and so is work on hidden-set guesses.
+| | team | quick games | spreads tuned on `tune.txt` |
+|---|---|---|---|
+| `N1` | Salamence, Floette, Sneasler, Rillaboom, Basculegion, Incineroar | +4.4 ± 1.5 | +3.6 ± 0.5 |
+| `N2` | the same with Heatran for Incineroar | +4.1 ± 1.5 | +2.7 ± 0.5 |
+| `N3` | Alolan Ninetales, Staraptor, Farigiraf, Regidrago, Heatran, Basculegion | +3.0 | `opt5.txt` |
+| `N4` | | +2.9 | `opt5.txt` |
+| `N5` | | +2.9 | `opt5.txt` |
 
-The `cand13` queue and its safety games were stopped earlier.
+Our own Froslass + Regieleki team was +2.3 ± 1.5.
 
-**`cand13` against v1.12** (new `judge.net` tuned on ladder results and refitted ladder networks; no search code changed):
+**Before this** (done): the set-guess screen (dropped: repair -0.8 ± 4.0, seeing their sheet +2.9 ± 4.0) and `cand13` (failed: 798-802 against
+v1.12); both in [DECISIONS.md](DECISIONS.md).
 
-| Test | Result |
-|---|---|
-| Direct match `m13`, 2 s a move, 1,600 games | **798-802, 49.9% ± 2.4** (open 50.0, hidden 49.8), z -0.10, 0 errors |
-| Ladder setup, 800 games | 385-415, 48.1% ± 3.5 (open 51.2 ± 4.9, hidden 45.0 ± 4.9) |
-| Salamence v1.0, the same games | open 45.4% against 44.2% (+1.2 ± 5.7), hidden 43.5% against 47.1% (-3.5 ± 5.4), both -1.1 ± 3.9 |
-| Dragonite v1.7, the same games | 59.9% against 61.4% (-1.5 ± 3.9) |
-
-Condition 2 of the pass rule was met, condition 1 was not. The refitted judge and predictors showed small gains on replayed ladder turns and
-none in games.
-
-**v1.12 elsewhere.** Versus, final, with v1.11's match settings:
-
-| against | open sheets | hidden |
-|---|---|---|
-| Dragonite | 57.7% ± 2.1 | 56.7% ± 2.3 |
-| Salamence v1.4 | 48.4% ± 2.2 (-1.1 ± 2.9 from v1.11) | 44.8% ± 2.2 (-1.3 ± 2.9) |
-
-Elo 1918 ± 25 (v1.11 1934 ± 24). The feared drop against Salamence **is not confirmed**. Integrator, normal ladder: the round with Team A-Volcarona
-ended 130-120 (52.0%); adjusted for opponents, v1.12 minus v1.11 = -17 ± 75, v1.12 minus v1.10 = +23 ± 76; performance over rating +305 ± 63
-against +246 ± 66. Now 250 games with Team S.
+**v1.12 elsewhere:** Versus, v1.11's match settings: Dragonite 57.7% open / 56.7% hidden, Salamence v1.4 48.4% / 44.8% (no drop from v1.11 confirmed);
+Elo 1918 ± 25 (v1.11 1934 ± 24). Integrator: normal-ladder round with Team A-Volcarona 130-120; adjusted for opponents v1.12 minus v1.11 = -17 ± 75;
+now 250 games with Team S.
 
 **Match settings** (Versus's): `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` and `TYR_LADDER` unset, for v1.12 as for v1.10 and v1.11.
 
@@ -79,9 +73,8 @@ against +246 ± 66. Now 250 games with Team S.
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that. Same pass rules
 as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Teams and stat-point spreads for the current ladder field: first find which of our teams do worst against what the ladder brings now. The test
-   and its pass rule are to be fixed and told to the owner **before any result**. Not another judge refit, no more work on set guesses.
-2. Then a new candidate from what that shows; then v1.14. Nothing after v1.14 is authorised.
+1. Read the team screen by its rule; if a team goes on, run its 1,600 games. If it passes, tell the owner that v1.13 is a team update.
+2. Then v1.14. Nothing after v1.14 is authorised. Not another judge refit, no more work on set guesses.
 3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 
 Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents; one shared memory of all our engines' games; why we use Protect less than Salamence. What v1.12 changed and how it was measured: [PLAYER.md](PLAYER.md), "v1.12"; its networks learned from the games
@@ -102,7 +95,7 @@ those measures used, so scores on them no longer count.
 | What | Size | To make again |
 |---|---|---|
 | `S/exp13`: **not pushed**. `tyra`: the failed `cand13`'s source, networks and the `a_long_game` fix (build `S/cand13`); `head`: `replies_h` | 25 MB when last measured | source can't be, except by writing it again |
-| `S/w13`: the finished set-guess screen; `root/tyranitar` holds `mend.rs` (dropped, not pushed) | size not measured | scripts described under Running now; `mend.rs` only by writing it again |
+| `S/w13`: team fields, candidate teams and their spreads, screen scripts; `root/tyranitar` holds the dropped `mend.rs` | size not measured | scripts described under Running now; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |
 | `S/lad`, `S/lad2`: ladder games as training rows | 1.4 GB, 744 MB | as for `S/v12/g`; time not recorded |
 | `S/v12/g`: training rows (about 18 million numbers) | 1.8 GB | about 15 min: `tools/ladder_decisions.js`, `engine/tools/logs/ingest.js`, `ladder/`'s `decisions` (from `fb5280ef8` on) |
