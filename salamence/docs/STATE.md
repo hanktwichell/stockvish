@@ -1,11 +1,12 @@
 # Salamence: state
 
-Updated: 2026-12-28 00:39 UTC
+Updated: 2026-12-28 03:19 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. v1.5 is not: its wide preview is too slow there (no AMX). The **v1.6 candidate** (`823bb98dc`) asks the
-wide network about one world only; it beat v1.4 at the ladder machine's speed but not v1.5 here, so it is **an improvement for the ladder machine only**. Now: a slow-machine test and builds; next, its Showdown match.
+wide network about one world only; it beat v1.4 at the ladder machine's speed but not v1.5 here, so it is **an improvement for the ladder machine only**. Now: its Showdown match (rule 3), with 2 illegal answers / fallbacks so far,
+so the no-fault condition is in question.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -20,7 +21,7 @@ The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it p
 ## Versions
 | Version | State | Build from | Settings, network files (sha256 start) | Evidence |
 |---|---|---|---|---|
-| v1.6 | candidate, not numbered until it passes | `823bb98dc` (with main `9481acd0b`) | `SAL_SET` below `+pvnet=own:pvgrid=1` on the ladder machine, `+pvnet=own` with AMX; `v15-battle.bin`, `v15-preview.bin` | rule 1: 52.9% ± 1.5 v v1.4 at 28 searches to 45 (passed). Rule 2: 49.3% ± 1.5 v v1.5 here (failed). Rule 3 not played |
+| v1.6 | candidate, not numbered until it passes | `823bb98dc` (with main `9481acd0b`) | `SAL_SET` below `+pvnet=own:pvgrid=1` on the ladder machine, `+pvnet=own` with AMX; `v15-battle.bin`, `v15-preview.bin` | rule 1: 52.9% ± 1.5 v v1.4 at 28 searches to 45 (passed). Rule 2: 49.3% ± 1.5 v v1.5 here (failed). At 15 searches to 35: 55.5% ± 1.4 (passed). Rule 3 running |
 | v1.5 | not on the ladder: too slow at preview there | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | 53.4% ± 1.5 v v1.4 (simulator, with AMX); 733 of 1,200; one illegal answer. Without `pvnet=own`: 51.1% ± 1.5, failed |
 | v1.4 | on the ladder, stays | `a2f16218e` | `SAL_SET` below without `pvnet`; `salamence.bin` 718ef566, `ladder.bin` 85158684, `habit.json` 71f3b2e9 | level with v1.3 against engines |
 | v1.3, v1.2 | on the ladder (mixed) | `c281c1019`, `975289046` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
@@ -33,23 +34,14 @@ Player spec, release notes: [HANDOFF.md](HANDOFF.md), v1.5. Don't play it with a
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### 1. Slow-machine test (`S/v16.slow.sh`, detached): 15 preview searches against v1.4's 35, the ladder machine's slowest runs
-From `salamence/`, build of `d08099d32` or later (`S/bin/arena-v16b`); added before its games:
-```
-target/release/arena sal:nets/v15-battle.bin:pvnet=own:pvgrid=1:$Q:pv=60000:pn=15 sal:nets/salamence.bin:$Q:pv=60000:pn=35 1800 4 9305 teams/dev.txt
-```
-- Log `S/w/v15t/logs/arena.slow_v14.log` (one line at the end), not pushed. Does not resume; failure marker `S/w/v15t/v16.fail`.
-- **Rule:** lower end above 48.5%, or v1.6 isn't put to the owner for that machine.
-
-### 2. Builds (`S/v16.build.sh`, detached, beside 1 at low priority)
-Worktrees and builds `S/w/d112` (Dragonite v1.12, `c4dcef458`), `S/w/t112` (Tyranitar v1.12, `fb5280ef8`), `S/w/v16rel` (the commit in `S/v16.commit`, `823bb98dc`).
-Marker `S/w/v16.built`, log `S/w/v16.build.log`. Run again if cut off.
-
-### 3. Next: rule 3, the Showdown match (`S/v16.final3.sh 6`, about 9 hours)
+### 1. Rule 3, the Showdown match (`S/v16.final3.sh 6`, detached; started 01:22 Dec 28, expected end about 10-11)
+- **Partial at 03:19, not a verdict:** on the same 100 pairs v1.6 minus v1.4 is -7.0 ± 8.2 points. v1.6 has **2 illegal answers / fallbacks against Tyranitar v1.12**; cause under
+  investigation. Don't read the score before all games are played. The no-fault condition is in question.
+- Builds: v1.6 from `823bb98dc` (engine sha256 `d46da840...` here), v1.4 from `a2f16218e`. A 24-game quick trial beforehand had no faults.
 - v1.6 and v1.4, each 300 pairs against Dragonite v1.12 and against Tyranitar v1.12 (1,200 games a version), 2 s / 8 s, closed sheets, `teams/final3.txt` (110 fresh locked
   teams), seed `final3`, `SAL_NOTILES=1` for both Salamences, both through the harness merged at `9481acd0b`. Six rounds, 50 pairs of each of the four in turn.
 - **Rule (set before any game):** v1.6 passes with at least as many wins as v1.4 and no fault of its own.
-- The script waits for the file `S/w/v16.go`; a rerun resumes; stop file `S/v16.stop`; output `S/w/v16/final3` (`done` when finished), not pushed. Nothing heavy beside it.
+- A rerun resumes; stop file `S/v16.stop`; output `S/w/v16/final3` (`done` when finished), not pushed. Nothing heavy beside it.
 - By hand (`W` from `versus/setup.sh` with `v15=059d7bc36c81a482229018bb58fb8d8dcbb82f7b d112=c4dcef458b26f68b84c15c54fca088e4c74f5567 t112=fb5280ef8c84b9f03cd882c9067837fdb8edb90e`;
   `R6`, `R4` = `salamence/` of built worktrees at `823bb98dc` and `a2f16218e`; run from `R6`, `O` = output):
 ```
@@ -61,6 +53,8 @@ for k in 1 2 3 4 5 6; do for o in dragonite112 tyranitar112; do for v in 16 14; 
 ```
 
 ### Finished (LOG.md has each)
+- **v1.6 slowest-counts check passed** (seed 9305): 15 searches against v1.4's 35, 55.5% ± 1.4 (3,600 games). From `salamence/`:
+  `target/release/arena sal:nets/v15-battle.bin:pvnet=own:pvgrid=1:$Q:pv=60000:pn=15 sal:nets/salamence.bin:$Q:pv=60000:pn=35 1800 4 9305 teams/dev.txt`
 - **v1.6 rule 1 passed** (seed 9303): 52.9% ± 1.5 against v1.4, 3,600 games, 28 searches against 45, the ladder machine's counted means (ranges 14-57 and 33-57; v1.4 45).
 - **Rule 2 failed** (seed 9304): 49.3% ± 1.5 against v1.5 at `pv=1500`, lower end 47.8. Decided after seeing it: `pvgrid=1` only without tiles.
 - `e128` against `c64` at equal search size: 52.4% ± 1.3 (diagnostic).
@@ -69,11 +63,11 @@ for k in 1 2 3 4 5 6; do for o in dragonite112 tyranitar112; do for v in 16 14; 
 - v1.5's final match: `match/results/v1.5/`.
 
 ### 4. Ladder (other machine, run by the integrator)
-- Team S Snow is over for both (integrator, 00:39 Dec 28): v1.4 158 of 250 (63.2%), v1.3 155 of 251. Fit allowing for opponents: v1.4 over v1.3 +18 ± 66 rating points, no
-  difference shown (earlier, v1.3 over v1.2 +73 ± 68). **v1.4 goes on with Team A Fake Out, 250 games.** The integrator suggests shuffling the next version with v1.4: **needs the owner's yes**.
+- Team S Snow is over: v1.4 158 of 250 (63.2%), v1.3 155 of 251; v1.4 over v1.3 +18 ± 66 rating points, no difference shown. **v1.4 has begun Team A Fake Out** (250 games).
+  v1.5 stays off the ladder. Any v1.6 switch needs the owner's yes first (also the integrator's suggestion to shuffle it with v1.4).
 
 ### 5. Other projects
-- Versus, v1.4 against the newest (final 00:30 Dec 28): Tyranitar v1.12 closed 55.2% ± 2.2, open 51.6% ± 2.2; Dragonite v1.12 closed 64.6% ± 2.1, open 59.6% ± 2.3.
+- Versus, v1.4 against the newest (final 00:30 Dec 28): Tyranitar v1.12 closed 55.2% ± 2.2, open 51.6% ± 2.2; Dragonite v1.12 closed 64.6% ± 2.1, open 59.6% ± 2.3; no fallbacks. Versus is starting v1.5 against Tyranitar v1.12 and Dragonite v1.13.
 - Versus earlier: v1.4 against Metagross v0.2, closed 67.6% ± 2.4, open 52.8% ± 2.3; against Tyranitar v1.11, closed 53.9% ± 1.9, open 50.4% ± 2.2 (against v1.10: 60.0% and 54.9%).
 - Dragonite's v1.13 candidate plays Salamence v1.4's moves with v1.12's preview (59.0% ± 4.8 against v1.12).
 - Garchomp's big self-play run does not start for now; no objection to round 11 (session 17:23-17:25, manager 17:26). **Tell both builder and manager before any second round.** If a network of round 11 goes into v1.6, give them the commit; their strength test stays against `c64`.
@@ -82,7 +76,7 @@ for k in 1 2 3 4 5 6; do for o in dragonite112 tyranitar112; do for v in 16 14; 
   Salamence only after their strength test, by January 7 at the latest, so that they don't measure against themselves. If their test in eight parts fails, they tell us.
 
 ## Next steps
-1. Read the slow test by its rule. If it holds and `S/w/v16.built` exists, start rule 3 (create `S/w/v16.go`); score both versions on the same games (`match/compare.py`).
+1. Find the cause of v1.6's faults; when the match is done, score both versions on the same games (`match/compare.py`, `match/score.py`), read by rule 3, record in LOG.md.
 2. If v1.6 passes: number it, describe it as an improvement for the ladder machine only (not stronger than v1.5 with tiles), write its HANDOFF.md section. **Ask the owner** before any switch,
    and about the integrator's suggestion to shuffle it with v1.4.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.

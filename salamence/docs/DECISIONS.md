@@ -199,3 +199,6 @@ entry that overturns one names it.
 - What: with tiles the candidate plays `pvnet=own` alone (v1.5's preview); `pvgrid=1` only without tiles. v1.6, if it comes, is an improvement for the ladder machine, not a stronger engine than v1.5 with tiles, and has to be described so.
 - Why: rule 2 failed: 49.3% ± 1.5 against v1.5 here (lower end 47.8, 48.5 asked).
 - Note: **decided after seeing that result.** D40's rule 2 was not met and is not rewritten; rule 3 stays as it was. The program is unchanged. Decided: session.
+
+## D43. v1.6 goes to rule 3's match (Dec 28, 01:22)
+- What: the match of D41 started. Why: the check added before its games passed, 15 preview searches against v1.4's 35: 55.5% ± 1.4 over 3,600 games (rule 1: 52.9% ± 1.5). Decided: session, by the rules.
