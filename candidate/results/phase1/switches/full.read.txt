@@ -1,0 +1,5 @@
+arm 1: 5000 pairs, seconds a choice 1.0052 with, 1.0055 without, difference -0.0002 +- 0.0000, slowest pair mean 1.008
+arm 2: 5000 pairs, seconds a choice 1.0053 with, 1.0053 without, difference +0.0000 +- 0.0000, slowest pair mean 1.008
+choices over 1.15 s: 0 of 432022 {} longest 0
+arm 1, the set of three against none, 95%: 50.24 [49.41, 51.07] over 10000 games: DOES NOT PASS (95%: +- 0.83)
+arm 2, their likeliest replies on top, 99%: 54.25 [53.17, 55.33] over 10000 games: PASSES (95%: +- 0.82)

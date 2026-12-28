@@ -2150,3 +2150,38 @@ The manager's sentence:
 - **It still counts against us.** Three rounds of this kind have now been played (theirs, our 1 and 2), all level with their parent. **Odds of the kill point 40%** (47% before). The ten rounds go on by their rule; nothing is cut short.
 - **The bar hasn't risen so far.** Its v1.6 candidate is an improvement for the ladder machine only; on machines like ours it is no stronger than v1.5 (49.3 ± 1.5). So for the strength test the newest Salamence would today still be v1.5's play. Its next idea is a wide network made faster by 8-bit weights: at equal search size the wide one scored 52.4 ± 1.3, at equal time 49.3 ± 2.2.
 - **Seen while reading `gen.sh`, for the plan due at 06:00:** our training games are made with very short searches: 24 steps on three turns in ten, 6 steps on the others. I found no test in any project's log of games made with longer ones.
+
+## Switches at full time: the set of three FAILS, the lever is closed; one other switch passes far above its mark
+
+05:08 UTC. Complete at 05:06, joined with `join.py` (each pair only from its own machine), read once by `full.py`. 10,000 pairs, seed 7013, `b64`, one second a choice, open sheets, development teams. Raw: `../results/phase1/switches/full.txt.xz`, `full.read.txt`.
+
+| | Score | Rule |
+|---|---|---|
+| Arm 1: two throws first, cheap throws, best win chance, against none | **50.24 ± 0.83** [49.41, 51.07] | lower end above 50 at 95%: **misses** |
+| Arm 2: the same set with "answers their likeliest replies" against the same set without | **54.25 ± 0.82** (99%: [53.17, 55.33]) | lower end above 50 at 99%: passes |
+
+- **By the rule the lever is closed as failed**, whatever arm 2 says. The 8,000-game match on round 10's network isn't played. The third lever of the build that fails. The gains of +3.7 to +4.1 in quick games are gone at one second.
+- **Clean run:** 1.005 s a choice on all five machines (1.0054, 1.0053, 1.0051, 1.0053, 1.0053), both sides alike, no choice over 1.15 s among 432,022.
+- **Expected:** arm 1 +0.8 with an even chance; arm 2 one in five. Wrong about arm 2's size: I had never seen more than +1.55.
+- **Arm 2 is no fluke of one machine:** 54.8, 54.8, 53.4, 55.0, 53.8, 53.5 in the six parts (each ± 2; looked at after the reading, decides nothing).
+
+**What that switch does, and why +4 here may be worth much less elsewhere.** The search ends with shares for our moves and for theirs. The switch squares their shares, so it leans on the move they will most likely play, and favours our moves that do well against that.
+1. **The opponent here is our twin:** same network, same search, and it always plays its likeliest move. Our search therefore guesses it as well as anyone can. It is a mild form of the exploiter with a copy (65.9). That it grows with thinking time (-0.3 at 100 steps, +1.55 at 400, +4.25 at one second) fits: two long searches agree more.
+2. **In the simulator both sides see everything,** the other side's chosen four included. In a real game the guess is poorer.
+3. **It was only tried on top of the set of three,** never alone.
+4. **What speaks for it:** all our engines always play their likeliest move, and the newest Salamence is our nearest relative. A gain could remain against exactly the opponents of bar 1. Against people, or a player that draws its moves, it may cost.
+So: a strong lead for a **new** lever with a rule of its own. No strength may be quoted from it.
+
+### Proposal for that lever ("lean on their likeliest move"), for the manager; nothing started
+Question: does it work against players who are not our twin? The switch alone, not the set.
+- **Against Metagross's search with its older network n76** (allowed; other search, other network), one second each: 5,000 pairs with the switch and the same 5,000 without; about ± 1.2 on the difference.
+- **Against the network that copies people, drawing its moves:** 1,500 pairs with and without.
+- **Goes on** if the gain against Metagross's search is clear of zero and against the copy of people it doesn't lose clearly (upper end not below zero, point estimate not under -1). **Dropped** otherwise. No second strength of the leaning is tried.
+- **If it goes on:** real Showdown at 2 s, closed and open sheets, against engines outside the final test, rule before it; then the exploiter, because leaning may make us easier to read.
+- **Cost:** about 35 machine-hours, 9 hours on four machines (helpers 2, 7, 8 when free, this one). **Odds:** 40% that it goes on; +1 (0 to +2.5) expected against Metagross's search.
+
+## Round 3 of ten: 50.8 ± 1.8 against its parent, goes on
+
+Finished 05:01 UTC. 600,000 games by `33f065e7`, player now `c1e0e4bd`, 2,000 quick games, seed 50003, by the rule it plays on. No gain shown: the three rounds are at 49.8, 50.3 and 50.8, each ± 1.9. Raw: `../results/phase1/rounds/`. The loss reading follows.
+- **Five machines make games from round 4 on:** helpers 3 to 6 finished their part of the full-time run between 04:43 and 04:46 and started by themselves.
+- **This machine** plays pairs 2060 to 3999 of the exploiter's second step since 05:07.
