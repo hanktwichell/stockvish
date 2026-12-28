@@ -2565,3 +2565,8 @@ Rule of 06:22: goes on if the lower end of 32,000 quick games is above 50. Same 
 **Two things I add myself:**
 - Three seconds of rehearsal leave the search only 3.8. Each line also says which plan a preview of 3.8 s would have played, and what that costs. Described only; the match later decides on the whole.
 - **A weakness seen on made-up data:** if `c128`'s look alone already picks better plans than today's preview does, the rule can pass with an empty rehearsal (+1.68 ± 0.84 there). The reader therefore shows the look alone beside it. If the look alone gains as much, the rehearsal has shown nothing: then it isn't built, and the look would be a lever of its own, with its own test on new pairings.
+
+## Two decisions of the manager, before anything is read (18:20 UTC)
+
+- **Rehearsal, what "gains as much" means:** the corrected choice minus `c128`'s look alone, paired by pairing, must be at least **+0.5** points a game. Otherwise the rehearsal is NOT shown, whatever the rule line says. If the look alone passes +1.0, that is another, cheaper idea and needs its own test on new pairings. Built into `rehearse.py`; on made-up data an empty rehearsal is now caught.
+- **Teaching the wide network:** deciding match MISSED: **no**, closed with the rest, no rescue. PASSED: **yes, once**, as written above, on helper 1, after its units of the guard match if there is one. A pass there only earns a match at equal time against the plain wide network, with its rule written first; the loss alone puts nothing into the candidate.
