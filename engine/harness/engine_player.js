@@ -63,6 +63,7 @@
 //   mv=FILE    moves by another engine that speaks the same protocol (Salamence's binary), team preview by this one. Both get
 //              the same states and memory; if FILE's engine fails or answers badly, this engine chooses that move itself
 //   ms=K=V,K=V...   mv='s settings ($SAL_SET, with commas for its colons)
+//   mb         mv='s engine chooses at team preview too, except against a six the preview book has a page for
 //   mp=MS      mv='s engine also thinks for MS at team preview, before this one: it guesses from that who they have in the back
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
 //   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
@@ -515,9 +516,10 @@ function enginePlayer(o = {}) {
       : `${pre}position ${json}\ngo movetime ${budget} threads ${o.threads}${o.dets ? ` dets ${o.dets}` : ''}${adapt}\n`;
     m.lastCmd = cmd;
     const t0 = Date.now();
-    let r = o.mover && !pv ? await askMover(cmd, request, budget) : null;
+    // with mb, team preview too, unless the preview book has a page (only this engine reads it)
+    let r = o.mover && (!pv || o.moverBrings && !state.previewBook) ? await askMover(cmd, request, budget) : null;
     // started at team preview, so that turn 1 doesn't wait for it
-    if (o.mover && pv) {
+    if (o.mover && pv && !r) {
       try {
         const e2 = await moverEngine();
         // it plans its own preview too, though ours counts: from it comes its guess at who they have in the back
@@ -731,6 +733,7 @@ function single(spec) {
     else if (p.startsWith('fb=')) o.fallback = p.slice(3);
     else if (p.startsWith('path=')) o.cmd = p.slice(5);
     else if (p.startsWith('mv=')) o.mover = path.isAbsolute(p.slice(3)) ? p.slice(3) : path.join(REPO, p.slice(3));
+    else if (p === 'mb') o.moverBrings = true;
     else if (/^mp=\d+$/.test(p)) o.moverPreview = +p.slice(3);
     else if (p.startsWith('ms=')) o.moverEnv = {SAL_SET: p.slice(3).replace(/,/g, ':')};
     else if (p.startsWith('slack=')) o.slack = +p.slice(6);
