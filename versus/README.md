@@ -58,6 +58,8 @@ Dragonite v1.13 is Dragonite's team preview and memory with Salamence v1.4's mov
 Salamence v1.5 has new networks for the battle and for team preview. It isn't on the ladder, as its preview is too slow on the ladder's machine; the machines of these matches have the processor it needs. Its own tests had it
 level with v1.4 on Showdown (+1.5 points, -2.0 to +5.0). Tyranitar's settings are those of the round below.
 
+- **Salamence v1.5 beat Dragonite v1.13 1,108-917 (54.7% ± 2.0) with open sheets**, a smaller gap than between v1.4 and v1.12 (4.8 points, ± 2.9). See `results/salamence25/RESULTS.md`.
+
 ## Tyranitar v1.12, Dragonite v1.12 and Salamence v1.4
 
 Played December 27 and 28, 2026: Tyranitar v1.12 (`fb5280ef`), Dragonite v1.12 (`c4dcef45`) and Salamence v1.4 (`a2f16218`) against each other, played exactly like the rounds below:
