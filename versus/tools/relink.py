@@ -1,9 +1,8 @@
 # the list of current matches into every match.json and page
 import json,re,glob
 O,C=', open sheets',', closed sheets'
-CUR=[('tyranitar17','Dragonite v1.12 against Tyranitar v1.12'+O),('tyranitar18','Salamence v1.4 against Tyranitar v1.12'+O),('salamence23','Dragonite v1.12 against Salamence v1.4'+O),
-     ('tyranitar19','Dragonite v1.12 against Tyranitar v1.12'+C),('tyranitar20','Salamence v1.4 against Tyranitar v1.12'+C),('salamence24','Dragonite v1.12 against Salamence v1.4'+C),
-     ('metagross2','Salamence v1.4 against Metagross v0.2'+O),('metagross5','Salamence v1.4 against Metagross v0.2'+C)]
+CUR=[('tyranitar21','Dragonite v1.13 against Tyranitar v1.12'+O),('tyranitar23','Salamence v1.5 against Tyranitar v1.12'+O),('salamence25','Dragonite v1.13 against Salamence v1.5'+O),
+     ('tyranitar22','Dragonite v1.13 against Tyranitar v1.12'+C),('tyranitar24','Salamence v1.5 against Tyranitar v1.12'+C),('salamence26','Dragonite v1.13 against Salamence v1.5'+C)]
 import os
 for p in sorted(glob.glob('results/*/match.json')+['results/match.json']):
     n='site' if p=='results/match.json' else p.split('/')[1]; t=open(p).read(); links=[['../elo/','Engine Elo']]+[[f'../{k}/',v] for k,v in CUR if k!=n]
