@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-28 05:05 UTC
+Updated: 2026-12-28 06:56 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.2, both on the account StockvishDitto.
 Singles 1.2 (1.1 that also reads the foe's sets from the turns gone by) has played on the ladder since 00:33 UTC Dec 28.
 Doubles development is on hold until Jan 3, 2027 (owner).
-Running: a match of a larger network that is given the damage and speed facts (`h1`) against 1.2's network. Next: its second run, if the first is not below 50%.
+Running: a match of a larger network that is given the damage and speed facts (`h1`) against 1.2's network. The first run scored 52.3% +-2.6; the second is running. Next: read both together.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -23,11 +23,12 @@ Running: a match of a larger network that is given the damage and speed facts (`
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: `h1` against `f2` at equal time, first of two runs
+### 1. Singles: `h1` against `f2` at equal time, second of two runs
 - **Why**: on the ladder there is time for a much dearer network that judges better; `h1` passed the judge (finished 04:59 UTC Dec 28). A look takes 0.15 ms against 0.012.
 - **Command**: from `/home/user/cache/sin`, with `X=mcts:steer=0.25:even=1:read=1:again=1`: `bash vsl.sh ./arena16 $X:net=sp/h1.bin:ms=300 $X:net=sp/f2.bin:ms=300 8900 6600 4`
-  ([vsl.sh](../singles/train/scripts/vsl.sh); seeds 8901-8904). **Second run**, started after it: the same with `9000` (seeds 9001-9004).
-- **Where and when**: this machine, all four cores (keep it otherwise idle); first run started 05:05 UTC Dec 28, 6,600 s, ends about 06:55; the second takes as long.
+  ([vsl.sh](../singles/train/scripts/vsl.sh); seeds 8901-8904). This is the second run: the same with `9000` in place of `8900` (seeds 9001-9004).
+- **Where and when**: this machine, all four cores (keep it otherwise idle); started 06:56 UTC Dec 28, 6,600 s, ends about 08:47.
+- **First run** (started 05:05 UTC): 52.3% +-2.6 over 1,184 games, not below 50%, so the second is played. Not read as a result on its own.
 - **Output**: one line at the end of each run; not pushed. **If cut off**: that run starts again from nothing.
 - **Rule, set beforehand**: first run below 50%: `h1` has failed, no second run. Otherwise both are played and read together: the whole 95% interval above 50%, and a clean run on the local Showdown server
   at 2 s a move: 1.3. No added games.
@@ -35,7 +36,7 @@ The integrator's session plays the ladder games, not this one.
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: read the first run**; if not below 50%, start the second, then read both by the rule. If it passes, the local server run, then hand 1.3 to the integrator.
+1. **Singles: when the second run ends, read both together** by the rule. If it passes, the local server run, then hand 1.3 to the integrator.
 2. **Singles: look at 1.2's first ladder figures** (at 200 games). No round 7 of self-play of the same kind.
 3. Singles: look at ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
 4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
