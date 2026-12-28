@@ -57,3 +57,4 @@ and the day it was decided is not. Where no reason is written, none was given.
 | No. | Date | Decision | Why, evidence | Rejected |
 |---|---|---|---|---|
 | 25 | Dec 28 | Dragonite v1.14 is matched against Salamence v1.5 and Tyranitar v1.12, open and closed, before it is on the ladder; its match against v1.13 isn't repeated here | The owner's standing request to match the newest versions (4). Its own session played 1,000 games of v1.14 against v1.13 | Repeating v1.14 against v1.13 |
+| 26 | Dec 28 | Dragonite v1.14's four matches are left running, although its session asked to hold them and v1.14 will not go on the ladder | The owner asked not to skip or cut short battles (see 1). The owner was asked whether to stop them; no answer yet. The Dragonite session agrees finishing is no loss | Holding or stopping the matches |
