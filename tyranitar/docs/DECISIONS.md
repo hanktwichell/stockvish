@@ -269,3 +269,12 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-28: Salamence's wide preview network isn't shown to be the cause (session, by the reading set beforehand)
 - Evidence: 800 games with own previews, its wide preview network and 8 s: v1.12 46.8% ± 3.0, not clearly below 47.9% ± 3.0 with its battle network.
 - What next: the 2 s arm. If it isn't clearly below 49.2% either, check memory of earlier games in a match and the harness setup.
+
+## 2026-12-28: thinking time and memory aren't the cause; test Versus's teams in the arena (session)
+- Evidence: 2 s a move 46.7% ± 3.5 over 600 games, not clearly below 49.2%; the four equal-time arms pooled after the fact 47.7% ± 1.6 (3,000 games)
+  against Versus's 43.8% ± 2.3; Versus's first games of a set already 298-377 (44.1%).
+- What: 1,600 arena games on Versus's 15 teams. No pass mark. Reading, set beforehand: near 44% the gap comes with the teams (find what we play
+  badly); near 48% something is lost between the harness and our engine (look for a fault).
+
+## 2026-12-28: another retrained judge is not the first choice for v1.13 (session)
+- Why: earlier better judges (three v1.11 candidates, `cand13`) came out even in matches.
