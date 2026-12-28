@@ -1,0 +1,149 @@
+|t:|1798474216
+|gametype|doubles
+|player|p1|Opponent|169|1786
+|player|p2|StockvishTyranitar|265|1924
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798474224
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798474228
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Whimsicott|[spread] 
+|-activate|p1a: Whimsicott|move: Protect
+|-activate|p1b: Charizard|move: Protect
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798474231
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Whimsicott|Encore|p2a: Dragonite
+|-start|p2a: Dragonite|Encore
+|move|p2b: Sneasler|Rock Slide|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1b: Charizard|2
+|-damage|p1a: Whimsicott|54/100
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Tailwind||[still]
+|-fail|p2a: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798474231
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798474234
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Dragonite|Tailwind||[still]
+|-fail|p2a: Dragonite
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798474237
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Sneasler|Close Combat|p1a: Indeedee
+|-damage|p1a: Indeedee|14/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1a: Indeedee|Sitrus Berry|[eat]
+|-heal|p1a: Indeedee|38/100|[from] item: Sitrus Berry
+|-damage|p2b: Sneasler|125/155|[from] item: Life Orb
+|move|p1b: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|110/207
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798474238
+|switch|p2b: Dragonite|Dragonite-Mega, L50, F|168/168
+|turn|5
+|
+|t:|1798474243
+|move|p1a: Indeedee|Follow Me|p1a: Indeedee
+|-singleturn|p1a: Indeedee|move: Follow Me
+|move|p2b: Dragonite|Heat Wave|p1a: Indeedee|[spread] p1a,p1b
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Regidrago|68/100
+|faint|p1a: Indeedee
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Kingambit|44/207
+|-damage|p2b: Dragonite|78/168
+|-damage|p1b: Regidrago|58/100|[from] item: Life Orb
+|move|p2a: Kingambit|Iron Head|p1b: Regidrago
+|-damage|p1b: Regidrago|5/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798474244
+|switch|p1a: Whimsicott|Whimsicott, L50, M|54/100
+|turn|6
+|
+|t:|1798474246
+|move|p1a: Whimsicott|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Dragonite|Heat Wave|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1a: Whimsicott
+|faint|p1b: Regidrago
+|
+|win|StockvishTyranitar

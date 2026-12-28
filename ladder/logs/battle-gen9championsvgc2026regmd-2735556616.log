@@ -1,0 +1,141 @@
+|t:|1798470778
+|gametype|doubles
+|player|p1|Opponent|2|1871
+|player|p2|StockvishTyranitar|265|1955
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798470786
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798470788
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|48/168
+|move|p2a: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798470790
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Basculegion|209/210
+|-damage|p2b: Sneasler|154/155
+|move|p1b: Sneasler|Gunk Shot|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|131/210
+|move|p2b: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|24/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|139/155|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798470793
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Basculegion|128/210
+|-damage|p2b: Sneasler|138/155
+|move|p2b: Sneasler|Rock Slide|p1a: Regidrago|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2b: Sneasler|123/155|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|
+|t:|1798470793
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|4
+|
+|t:|1798470796
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Basculegion|Aqua Jet|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|81/100
+|move|p2b: Sneasler|Close Combat|p1a: Golisopod
+|-damage|p1a: Golisopod|46/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|108/155|[from] item: Life Orb
+|move|p1a: Golisopod|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|upkeep
+|
+|t:|1798470797
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798470800
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|26/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|upkeep
+|
+|t:|1798470801
+|switch|p1a: Sneasler|Sneasler, L50, F|24/100
+|turn|6
+|
+|t:|1798470803
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishTyranitar
