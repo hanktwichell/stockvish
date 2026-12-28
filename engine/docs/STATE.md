@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-28 10:30 UTC
+Updated: 2026-12-28 10:50 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -45,6 +45,7 @@ The owner wants this work in one session (Dec 27): no helper sessions.
 Waits on the owner: any new version, and any team with changed items, moves or members, before it plays on the ladder.
 
 ## Open questions and known faults
+- **Versus, v1.13 (Dec 28):** against Tyranitar v1.12 50.4 ±2.3% open, 52.3 ±2.0% closed (v1.12: 42.3, 43.3); against Salamence v1.5 45.3 ±2.0% open, 44.8 ±2.2% closed; Elo 1921 ±27 (v1.12 1854 ±25). v1.5's moves alone gave v1.13 only +1.6 ±3.1, so part of v1.5's lead may be its own preview (its preview network): to be tested after the running match.
 - **Open sheets are v1.9's weaker side against our other engines** (Versus, final Dec 27): against Metagross v0.2 44.2 ±2.4% with open sheets (2,025 games), 59.1 ±2.6% with closed ones (2,250); against Salamence v1.4 40.5% open, 37.2% closed. Best of three plays with open sheets, so look here for v1.14.
 - Simulated win rates are too high for the ladder and don't rank our versions there. **Games between our engines do seem to** (corrected Dec 27): with the same team, Recommended S, `ladder_fit.py` puts Salamence v1.4 +148 ±92 and Metagross v0.3 +190 ±104 above Dragonite v1.8, as in Versus. Compare engines only with the same team. Compare ladder rounds with `tools/ladder_fit.py`, and preview ideas with `lookcheck` and `tools/look/weigh.py` on real games.
 - The f14 team (Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon) beats most of our bots. v1.9 rates The Martyrs' matchup at 40 to 54% itself.
