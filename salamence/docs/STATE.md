@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2026-12-28 10:52 UTC
+Updated: 2026-12-28 13:12 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
-A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. v1.5 is not: too slow at preview there (no AMX). The **v1.6 candidate** (an improvement for the ladder machine only)
-ended rule 3's match with 698 of 1,200 to v1.4's 679, but `823bb98dc` fails the no-fault half. Now: the repaired build's 400-game fault check. Next: with no fault, number it v1.6 and ask the owner.
+A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. **v1.6 is final and numbered (`8b0896f8a`), for machines without AMX only** (`pvgrid=1`); v1.5 is too slow at preview
+there. The owner is being asked about v1.6 now, **no yes yet**; the integrator has been asked to time it on the ladder machine, not to switch. Nothing is running here. Next: 8-bit weights, not started.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -20,35 +20,27 @@ The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it p
 ## Versions
 | Version | State | Build from | Settings, network files (sha256 start) | Evidence |
 |---|---|---|---|---|
-| v1.6 | candidate; **no number until the fault check passes** | repaired: `8b0896f8a` (`823bb98dc` as frozen fails: 2 illegal answers) | `SAL_SET` below `+pvnet=own:pvgrid=1` on the ladder machine, `+pvnet=own` with AMX; `v15-battle.bin`, `v15-preview.bin` | v v1.4 at ladder-machine counts 52.9% ± 1.5 (28 to 45), 55.5% ± 1.4 (15 to 35); v v1.5 here 49.3% ± 1.5 (failed). Showdown 698 v 679 of 1,200 |
+| v1.6 | final, numbered; **not on the ladder** (owner asked, no yes yet) | `8b0896f8a` | `SAL_SET` below `+pvnet=own:pvgrid=1`; `$SAL_NET` not set; `v15-battle.bin`, `v15-preview.bin` | without AMX, v v1.4: 52.9% ± 1.5 and 55.5% ± 1.4 (simulator); Showdown 698 v 679 of 1,200, +1.6 ± 3.7 (not shown stronger) |
 | v1.5 | not on the ladder: too slow at preview there | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | 53.4% ± 1.5 v v1.4 (simulator, with AMX); 733 of 1,200; one illegal answer. Without `pvnet=own`: 51.1% ± 1.5, failed |
 | v1.4 | on the ladder, stays | `a2f16218e` | `SAL_SET` below without `pvnet`; `salamence.bin` 718ef566, `ladder.bin` 85158684, `habit.json` 71f3b2e9 | level with v1.3 against engines |
 | v1.3, v1.2 | on the ladder (mixed) | `c281c1019`, `975289046` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
 | v1.1, v1.0 | replaced | `58886938b`, main `a23de0de` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
 
-v1.5 (v1.4: without `pvnet`): `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own"`.
-Player spec, release notes: [HANDOFF.md](HANDOFF.md), v1.5. Don't play it with a team that has a Zoroark, or on a machine without AMX (HANDOFF.md's v1.5 section doesn't warn of this yet). `nets/` are found from the folder the program was built in.
+v1.5 (v1.4: without `pvnet`; v1.6: add `:pvgrid=1`): `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own"`.
+Player spec, release notes and what to check on the ladder machine (preview info line ends in `judge both`): [HANDOFF.md](HANDOFF.md), v1.6. v1.6 is for machines without AMX; with AMX leave `pvgrid=1` out (it is then v1.5 with two repairs). `nets/` are found from the folder the program was built in.
 
 ## Running now
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### 1. Fault check of the repaired build (`S/v16.fix.sh`, detached; started about 10:50 Dec 28, about 1.5 hours)
-- 400 games of v1.6 alone: 100 pairs each against Dragonite v1.12 and Tyranitar v1.12, `teams/final3.txt`, seed `final3b`, `SAL_NOTILES=1`, logs kept (`LOGS=1`). Clean build of `8b0896f8a` in `S/w/v16fix`.
-- From that commit's `salamence/`, after `RUSTFLAGS="-C target-cpu=native" cargo build --release` (`W` as below, `O` = output):
-```
-export TEAMS=$PWD/teams/final3.txt SEED=final3b SAL_NOTILES=1 LOGS=1 SAL_SPEC=mem=MEM:mw=0.9/8@0.8:own:op:bk: BIN=$PWD/target/release/salamence-engine
-export SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own:pvgrid=1
-for k in 1 2; do for o in dragonite112 tyranitar112; do for p in 0 1; do match/sal.sh $W $o $((k*50)) $O/v16.$o $p 2 >> $O/v16.$o.$p.log 2>&1 & done; wait; done; done
-```
-- `W`: `versus/setup.sh $W v15=059d7bc36c81a482229018bb58fb8d8dcbb82f7b d112=c4dcef458b26f68b84c15c54fca088e4c74f5567 t112=fb5280ef8c84b9f03cd882c9067837fdb8edb90e`.
-- Output `S/w/v16/final3b` (`done` when finished), not pushed. A rerun resumes. Faults and score: `python3 -I S/v16.fixscore.py` (or `match/score.py`).
-- **Rule:** any fault = no number yet. None = number it v1.6. Wins here decide nothing.
+Nothing. No match or training of this session is running.
 
 ### Finished (LOG.md has each)
+- **v1.6's fault check:** the repaired build's 400 games (`final3b`, ended 12:24 Dec 28; `match/results/v1.6/repair/`): 239 won, 59.8% ± 4.4, no illegal answer or fallback. Imprison never came up in them.
+- **The illegal answer, caught** (12:49, `match/cases/imprison_struggle.json`): a real Imprison seal, Farigiraf our last Pokémon, its other moves used up; the engine answered Struggle, which Showdown's list doesn't
+  show. It cost nothing (Showdown made the fallback Struggle). v1.4 and `823bb98dc` fail all six positions, `8b0896f8a` none; 1,203 fast replays with it, 19,318 decisions, no fault. v1.4 has it on the ladder.
 - **Rule 3's match** (01:22-10:46 Dec 28, `final3`, seed `final3`; games in `match/results/v1.6/`): v1.6 candidate 698 of 1,200 (58.2% ± 2.6), v1.4 679 (56.6% ± 2.7); +1.6 ± 3.7 on the same 600 pairs.
   Dragonite v1.12: 366 v 360 of 600; Tyranitar v1.12: 332 v 319. Not fewer wins (that half met); the match alone doesn't show it stronger. Only faults: the 2 illegal answers (pair 13, game 2).
-- **The repair** (guessed Imprison seals all usable moves, engine answers Struggle; v1.4 has it too, on the ladder): committed in `8b0896f8a`, unit test `the_request_overrules_a_seal` passes. Likely cause: reproduced on constructed positions only.
 - **v1.6 slowest-counts check passed** (seed 9305): 15 searches against v1.4's 35, 55.5% ± 1.4 (3,600 games). From `salamence/`:
   `target/release/arena sal:nets/v15-battle.bin:pvnet=own:pvgrid=1:$Q:pv=60000:pn=15 sal:nets/salamence.bin:$Q:pv=60000:pn=35 1800 4 9305 teams/dev.txt`
 - **v1.6 rule 1 passed** (seed 9303): 52.9% ± 1.5 against v1.4, 3,600 games, 28 searches against 45, the ladder machine's counted means (ranges 14-57 and 33-57; v1.4 45).
@@ -58,12 +50,13 @@ for k in 1 2; do for o in dragonite112 tyranitar112; do for p in 0 1; do match/s
 - v1.5's illegal answer (own Zoroark's disguise; v1.4 has it too): repaired in the v1.6 candidate, with main's tracker fix merged. Neither ladder team has a Zoroark.
 - v1.5's final match: `match/results/v1.5/`.
 
-### 4. Ladder (other machine, run by the integrator)
-- Team S Snow is over: v1.4 158 of 250 (63.2%), v1.3 155 of 251; v1.4 over v1.3 +18 ± 66 rating points, no difference shown. **v1.4 has begun Team A Fake Out** (250 games).
-  v1.5 stays off the ladder. Any v1.6 switch needs the owner's yes first (also the integrator's suggestion to shuffle it with v1.4).
+### Ladder (other machine, run by the integrator)
+- v1.4: Team S Snow 158 of 250 (63.2%); Team A Fake Out 145 of 250 (58.0%), over. Third round (Mega Raichu-Y and Mega Staraptor Tailwind team, 250 games) began 11:51 Dec 28.
+- `8b0896f8a` is to be timed there by the integrator. Any switch needs the owner's yes first (also the integrator's suggestion to shuffle it with v1.4).
 
-### 5. Other projects
-- Versus, v1.4 against the newest (final 00:30 Dec 28): Tyranitar v1.12 closed 55.2% ± 2.2, open 51.6% ± 2.2; Dragonite v1.12 closed 64.6% ± 2.1, open 59.6% ± 2.3; no fallbacks. Versus is starting v1.5 against Tyranitar v1.12 and Dragonite v1.13.
+### Other projects
+- Versus, v1.5 (final 10:47 Dec 28, with tiles): Tyranitar v1.12 closed 57.5% ± 2.2, open 56.2% ± 2.3; Dragonite v1.13 closed 55.2% ± 2.2, open 54.7% ± 2.0; a gain in closed games isn't shown. v1.6 needs no games on AMX machines.
+- Versus, v1.4 against the newest (final 00:30 Dec 28): Tyranitar v1.12 closed 55.2% ± 2.2, open 51.6% ± 2.2; Dragonite v1.12 closed 64.6% ± 2.1, open 59.6% ± 2.3; no fallbacks.
 - Versus earlier: v1.4 against Metagross v0.2, closed 67.6% ± 2.4, open 52.8% ± 2.3; against Tyranitar v1.11, closed 53.9% ± 1.9, open 50.4% ± 2.2 (against v1.10: 60.0% and 54.9%).
 - Dragonite's v1.13 candidate plays Salamence v1.4's moves with v1.12's preview (59.0% ± 4.8 against v1.12).
 - Garchomp's big self-play run does not start for now; no objection to round 11 (session 17:23-17:25, manager 17:26). **Tell both builder and manager before any second round.** If a network of round 11 goes into v1.6, give them the commit; their strength test stays against `c64`.
@@ -72,17 +65,15 @@ for k in 1 2; do for o in dragonite112 tyranitar112; do for p in 0 1; do match/s
   Salamence only after their strength test, by January 7 at the latest, so that they don't measure against themselves. If their test in eight parts fails, they tell us.
 
 ## Next steps
-1. When `final3b` is done: any fault, find and repair it, no number yet. None: number v1.6, write its README.md and [HANDOFF.md](HANDOFF.md) notes (improvement for the ladder machine only,
-   not stronger than v1.5 with tiles), record in LOG.md, report to the owner, tell the Garchomp builder the result.
-2. **Ask the owner before any ladder switch**, and about the integrator's suggestion to shuffle v1.6 with v1.4.
+1. **Owner:** yes or no on v1.6 for the ladder (being asked). No switch without it.
+2. Get the integrator's timing of `8b0896f8a` on the ladder machine.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. Next work after v1.6: 8-bit weights (AMX int8 here, VNNI on the ladder machine), so that battles can use the wide network. The Garchomp builder left it to us.
+4. **Next work, not started:** 8-bit weights so that battles can use the wide network (AMX int8 here, VNNI on the ladder machine). The Garchomp builder left it to us and gets the result, good or bad.
 5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches (v1.4 +6.3 ± 7.0, v1.5 +3.3 ± 7.4 points, second half minus first); nothing changed for it.
 
 ## Open questions and known faults
-- v1.4 (on the ladder) can answer `move 1` illegally under Imprison; repaired in the v1.6 candidate (`8b0896f8a`), being checked.
+- v1.4 (on the ladder) can answer `move 1` illegally when Imprison seals what is left (costs nothing) and, with a Zoroark on our team, after its disguise; both repaired in v1.6.
 - Without AMX the wide network is too slow at preview: v1.0's notes warned of it; v1.5 was handed over without being tried that way.
-- v1.4 and v1.5 answer illegally when our own Zoroark's disguise merges two Pokémon in the tracker (repaired in the v1.6 candidate only; needs a Zoroark on our team). 
 - Target (65% against each) not met; v1.4 about 62% on the first locked teams, v1.5 61.1% on `final2` against the newest two.
 - `ladder.bin`, `habit.json` were judged partly by our own network and picked on data they were measured on (LOG).
 - Damage estimates still wrong in cases Ditto's session listed (LOG, "For a next version"); some were corrected in v1.2.
@@ -94,11 +85,12 @@ for k in 1 2; do for o in dragonite112 tyranitar112; do for p in 0 1; do match/s
 | `.pt` checkpoints in `S/w/v15t/nets` and `S/data/nets` (r8, `human`, ...), needed to carry training on (`c64.pt` and `c128.pt` are pushed in `nets/round10/`, the others are not) | 1-3 MB each | retrain; without the older data the early ones can't be made identically |
 | `S/data` human logs and records | 5 GB | download the VGC-Bench logs again, then `engine/tools/logs/` and `bin/human` (`S/data/ing.sh`) |
 | `S/w/v15t/tables.json` | 170 KB | `target/release/tables tables.json` |
+| `S/w/v16fix` (the clean v1.6 build) | small | `cargo build` at `8b0896f8a`, minutes |
 | `S/w/repro` (the hunts), `S/w/look`, `S/w/v16` (trial inputs, output, `look_*.bin`), `S/w/v15/final2` (match logs) | 200 MB+ | rerun; see Running now |
 | `S/bin`, `S/w/v15rel`, `S/target-*`: builds | about 2 GB | `cargo build` from the commits above; minutes |
 | `S/w/{d19,t110,v15,arena,v17,t16,t12,...}`: worktrees of the engines' versions, `S/w/sd` Showdown (`6b6a5c7b`) | GBs | `versus/setup.sh W name=commit...` (`match/ref.sh` runs a match in them, it does not make them) |
 | `S/py/venv`: PyTorch 2.16.0 CPU, numpy 2.5.5 | 1 GB | `python3 -m venv`, `pip install torch numpy` |
-| Scripts `S/*.sh`, `S/*.py` | small | not needed: `v15.train.sh`, `v15.arena.sh`, `v15.build.sh`, `v15.final2.sh`, `v15.gen.sh`, `v16.r11.sh` (round 11, see DECISIONS D34) and `r11.loss.py` (held-out value loss on one shard) did round 11; `v16.d64/look/pv/pw.sh` were the failed trials (LOG.md, and this file's history); `v16.fix.sh` is written out under Running now (`v16.fixscore.py` counts it); `v16.slow.sh`, `v16.build.sh`, `v16.final3.sh` did rule 3 and its checks; `repro.sh`, `hunt.sh` were for the illusion fault; `v15.chain/after/c128*/stop6/wait` only sequence them; `lad.v.sh`, `lad.mix.py` count ladder games; `ens.py` compares networks' held-out loss |
+| Scripts `S/*.sh`, `S/*.py` | small | not needed: `v15.train.sh`, `v15.arena.sh`, `v15.build.sh`, `v15.final2.sh`, `v15.gen.sh`, `v16.r11.sh` (round 11, see DECISIONS D34) and `r11.loss.py` (held-out value loss on one shard) did round 11; `v16.d64/look/pv/pw.sh` were the failed trials (LOG.md, and this file's history); `v16.fix.sh` (the 400-game check, `v16.fixscore.py` counts it), `v16.slow.sh`, `v16.build.sh`, `v16.final3.sh` did rule 3 and its checks; `repro.sh`, `hunt.sh` were for the illusion fault; `v15.chain/after/c128*/stop6/wait` only sequence them; `lad.v.sh`, `lad.mix.py` count ladder games; `ens.py` compares networks' held-out loss |
 
 Pushed: the networks of round 10 (`nets/round10/`, with the weights of `c64` and `c128`), the self-play team pools without names (`train/pool/`, see its README) and `nets/human.bin` (commit `9bc6b134f`). The data for the ladder models and the live memory files are not in the repository (names).
 

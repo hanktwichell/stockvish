@@ -212,3 +212,9 @@ entry that overturns one names it.
 - What: the repaired build (`8b0896f8a`) plays D44's 400 games (`final3b`). With no fault it is numbered v1.6; the owner is asked before any ladder switch. Next work: 8-bit weights so that battles can use the wide network.
 - Why: D44's condition applies: 698 of 1,200 against v1.4's 679 (+1.6 ± 3.7 on the same pairs), not fewer wins; `823bb98dc` itself fails on two illegal answers. For 8-bit: `e128` against `c64` at equal search size 52.4% ± 1.3. The Garchomp builder left that work to this session.
 - Decided: session (by D44's rule).
+
+## D46. v1.6 is numbered: `8b0896f8a`, for machines without AMX only (Dec 28, about 13:00)
+- What: v1.6 gets its number. With AMX `pvgrid=1` is left out (D42). The integrator is asked to time it on the ladder machine, not to switch; the owner is asked before any switch.
+- Why: not fewer wins than v1.4 (698 to 679 of 1,200), 400 games of the repaired build without a fault (D44), and the illegal answer caught in real games, explained and repaired. Imprison never came up in the 400 games; numbering waited for the catch.
+- Evidence of the repair: six caught positions, illegal with v1.4 and `823bb98dc`, legal with `8b0896f8a`; 1,203 replays without a fault. Not shown stronger than v1.4 by the Showdown match alone (+1.6 ± 3.7).
+- Decided: session.
