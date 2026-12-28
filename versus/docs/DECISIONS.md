@@ -44,3 +44,9 @@ and the day it was decided is not. Where no reason is written, none was given.
 |---|---|---|---|---|
 | 21 | Dec 27 | Dragonite v1.12's opening book (`book=`) is left out of matches | Its session said it does nothing with our 15 teams | |
 | 22 | Dec 27 | The new round uses Dragonite v1.12 before its ladder round | It is frozen | Playing Tyranitar v1.12 against Dragonite v1.9 |
+
+## Session, the round with Dragonite v1.13 and Salamence v1.5
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 23 | Dec 28 | Salamence v1.5 is matched although it isn't on the ladder | Its session says it is finished and the version worth matching on machines with AMX, and v1.6 would play about like it there | |
