@@ -692,3 +692,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **New lever, "lean on their likeliest move":** the 54.25 was against an exact twin that always plays its likeliest move, with the chosen four known: the best case. New test before anything is claimed: the switch alone, one second, against Metagross's search with n76 (5,000 pairs with, the same 5,000 without) and against the copy of people (2,500 and 2,500, raised by me from 1,500). Goes on if the first gain is clear of zero and the second doesn't lose clearly (upper end not below zero, estimate not under -1). One look, no second strength tried. Builder's odds 40%.
 - **Round 3:** 50.8 ± 1.8 against its parent, goes on; loss reading awaited.
 - **Asked for the plan:** longer searches in the training games; the faster wide network, not built twice with Salamence.
+
+## 2026-12-28 06:01: round 3 learned a little, each round less
+
+- **Evidence (builder's 29214a1db, result file read):** held-back games better by 0.00033 [0.00003, 0.00066], new games by 0.00073 [0.00049, 0.00097]. Rounds 1 to 3: 0.00065, 0.00054, 0.00033 and 0.00147, 0.00097, 0.00073: falling. No warning by the rule. Builder's odds of the deciding match 37%.
+- **Leaning test** runs since 05:16 with my changes in the rule (bcf8ca90b), result about 18:30 UTC. **8-bit weights:** Salamence builds them and reports either way.
+- **Decision:** goes on by the rule; the look after round 5 stays the place to stop.
