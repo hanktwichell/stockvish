@@ -711,3 +711,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Builder's answers:** the table's rows include the chance that each lever holds; first try alone. With a second try 44%, called about 40%. Accepted.
 - **Longer-search test, rule before any game:** 96 and 24 steps cost 2.6 times as much, not 4 (measured), so 450,000 long games against 1.2 million normal ones at equal machine time. Made from about 09:20 on the builder's machine by the newest player, 12,000 training steps, 32,000 quick games against the next ordinary round's player, seeds 7801 to 7804, lower end above 50, one look. Odds 30%, about 16:45 UTC. Accepted unchanged.
 - **Fault check** of our build (Salamence's v1.6 candidate with the Zoroark repairs) runs, v1.4 as the control that should fail.
+
+## 2026-12-28 07:22: round 4 shows no clear learning; what happens at round 5 is set beforehand
+
+- **Evidence (result file read):** (a) -0.00012 [-0.00046, 0.00020], (b) +0.00024 [-0.00000, 0.00049], neither clear; match 50.3 ± 1.8. Builder's odds of the deciding match 30%.
+- **Decision before round 5 is known:** the rounds stop after round 5 if its reading isn't clear either, or c64's own games are better by less than 0.0015, or the 8,000-game look has its upper end below 50.5. Then round 6 is trained only as the other side of the longer-search test, helpers 3 to 6 make long games for it, and the deciding match is talked over first. Otherwise round 6 goes on.
+- **Fault check (builder's report):** our build 1,200 games with Zoroark teams at 200 ms, no fault; v1.4 as control failed in 1 of 200. Full time still to come.
