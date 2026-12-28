@@ -21,33 +21,9 @@ impl Reader<'_> {
     }
     fn norm(&mut self, d: usize) -> Norm { Norm { a: self.take(d), b: self.take(d) } }
 }
-/// `out[r] += x[r] * panels` for `rows` rows; `out` has `op` places a row, a multiple of 16. With AVX-512, where the machine has it, the same sums in the same order: the same figures.
-#[inline] fn kernel(out: &mut [f32], op: usize, x: &[f32], xp: usize, rows: usize, w: &[f32], i: usize) {
-    #[cfg(target_arch = "x86_64")]
-    if std::arch::is_x86_feature_detected!("avx512f") {
-        assert!(op % 16 == 0 && rows > 0 && i <= xp && out.len() >= rows * op && x.len() >= (rows - 1) * xp + i && w.len() >= op * i);
-        // the machine has the instructions, and all places lie within the lengths checked above
-        return unsafe { wide(out.as_mut_ptr(), op, x.as_ptr(), xp, rows, w.as_ptr(), i) }
-    }
-    narrow(out, op, x, xp, rows, w, i)
-}
-#[cfg(target_arch = "x86_64")]
-#[target_feature(enable = "avx512f")]
-unsafe fn wide(out: *mut f32, op: usize, x: *const f32, xp: usize, rows: usize, w: *const f32, i: usize) {
-    use std::arch::x86_64::*;
-    #[inline] #[target_feature(enable = "avx512f")]
-    unsafe fn block<const R: usize>(o: *mut f32, op: usize, x: *const f32, xp: usize, w: *const f32, i: usize) { unsafe {
-        let mut a = [_mm512_setzero_ps(); R]; for k in 0..R { a[k] = _mm512_loadu_ps(o.add(k * op)) }
-        for j in 0..i { let l = _mm512_loadu_ps(w.add(j * 16)); for k in 0..R { a[k] = _mm512_fmadd_ps(_mm512_set1_ps(*x.add(k * xp + j)), l, a[k]) } }
-        for k in 0..R { _mm512_storeu_ps(o.add(k * op), a[k]) }
-    } }
-    unsafe { for p in 0..op / 16 {
-        let w = w.add(p * i * 16); let mut r = 0;
-        while r < rows { let (o, x) = (out.add(r * op + p * 16), x.add(r * xp)); r += match rows - r { 14 => { block::<14>(o, op, x, xp, w, i); 14 } 8.. => { block::<8>(o, op, x, xp, w, i); 8 } 4.. => { block::<4>(o, op, x, xp, w, i); 4 } 2.. => { block::<2>(o, op, x, xp, w, i); 2 } _ => { block::<1>(o, op, x, xp, w, i); 1 } } }
-    } }
-}
+/// `out[r] += x[r] * panels` for `rows` rows; `out` has `op` places a row, a multiple of 16.
 #[cfg(all(target_arch = "x86_64", target_feature = "avx2", target_feature = "fma"))]
-#[inline] fn narrow(out: &mut [f32], op: usize, x: &[f32], xp: usize, rows: usize, w: &[f32], i: usize) {
+#[inline] fn kernel(out: &mut [f32], op: usize, x: &[f32], xp: usize, rows: usize, w: &[f32], i: usize) {
     use std::arch::x86_64::*; assert!(op % 16 == 0 && rows > 0 && i <= xp && out.len() >= rows * op && x.len() >= (rows - 1) * xp + i && w.len() >= op * i);
     // all places below lie within the lengths checked above
     unsafe { for p in 0..op / 16 {
@@ -65,7 +41,7 @@ unsafe fn wide(out: *mut f32, op: usize, x: *const f32, xp: usize, rows: usize, 
     } }
 }
 #[cfg(not(all(target_arch = "x86_64", target_feature = "avx2", target_feature = "fma")))]
-fn narrow(out: &mut [f32], op: usize, x: &[f32], xp: usize, rows: usize, w: &[f32], i: usize) {
+fn kernel(out: &mut [f32], op: usize, x: &[f32], xp: usize, rows: usize, w: &[f32], i: usize) {
     for r in 0..rows { for p in 0..op / 16 { for j in 0..i { let v = x[r * xp + j]; for k in 0..16 { out[r * op + p * 16 + k] += v * w[(p * i + j) * 16 + k] } } } }
 }
 impl Mat {
