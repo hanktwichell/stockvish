@@ -265,3 +265,7 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - What: (1) own previews with Salamence's wide preview network and 8 s; (2) same random fours at 2 s a move. No pass mark.
 - Reading, set beforehand: the first clearly below 47.9% means work on our preview; the second clearly below 49.2% means work on our search at 2 s;
   neither means memory or the harness, to be checked next.
+
+## 2026-12-28: Salamence's wide preview network isn't shown to be the cause (session, by the reading set beforehand)
+- Evidence: 800 games with own previews, its wide preview network and 8 s: v1.12 46.8% ± 3.0, not clearly below 47.9% ± 3.0 with its battle network.
+- What next: the 2 s arm. If it isn't clearly below 49.2% either, check memory of earlier games in a match and the harness setup.

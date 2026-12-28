@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-28 13:26 UTC
+Updated: 2026-12-28 15:25 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
@@ -34,13 +34,13 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-**Where v1.12 loses to Salamence v1.5, part 2**, on the session's machine, outputs not pushed: from `S/w14`, `nohup setsid bash split2.sh`, running since
-13:25 UTC Dec 28, 3 to 4 hours. Marker `S/w14/split2.done`; finished arms are skipped on restart. (A first launch at 13:24 failed at once, on an
-unknown setting `pvn`, now `pvnet`; it wrote `split2.done` with no results, so **trust the output files, not the marker alone**.)
-- `split_wide.txt`, 800 games: own previews, ours 7.5 s, Salamence 8 s with `nets/v15-preview.bin`, 0.5 s a move.
-- `split_long.txt`, 600 games: the same random fours, 2 s a move.
-- A diagnostic with **no pass mark**. Reading: `wide` clearly below 47.9%: its preview is what beats us, work on our preview. `long` clearly below
-  49.2%: it uses longer thinking better, work on our search at 2 s. Neither: the gap comes from memory or the harness, to be checked next.
+**Where v1.12 loses to Salamence v1.5, part 2**, on the session's machine, outputs not pushed: from `S/w14`, `nohup setsid bash split2.sh`, started
+13:25 UTC Dec 28. Marker `S/w14/split2.done`; finished arms are skipped on restart. (A first launch at 13:24 failed at once on a wrong setting name and
+still wrote the marker: **trust the output files, not the marker alone**.) A diagnostic with **no pass mark**.
+- `wide`: **done 14:52**, v1.12 **46.8% ± 3.0** over 800 games (own previews, ours 7.5 s, Salamence 8 s with its wide preview network
+  `nets/v15-preview.bin`, 0.5 s a move). Not clearly below the 47.9% ± 3.0 of part 1's preview arm, so **its preview network isn't shown to be the cause**.
+- `split_long.txt`: **running** since 14:52, due about 17:00 UTC: 600 games, the same random fours, 2 s a move. If clearly below 49.2%, work on our
+  search at 2 s. If not, the next suspects are memory of earlier games in a match and the harness setup (Versus, open sheets: 43.8% ± 2.3).
 
 **Part 1** (done 13:24 UTC, `split.sh`): v1.12's score against Salamence v1.5 in its simulator arena (`salamence/panel`, patched to play our likeliest
 action; open sheets, no memory, `salamence/teams/dev.txt`, seed 7101), 800 games each:
