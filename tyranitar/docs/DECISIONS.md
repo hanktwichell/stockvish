@@ -173,3 +173,14 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - What is left: beat v1.12 in the 2 s match `m13` (1,600 games at z >= 2.80, else 3,200 at z >= 1.977; not behind in open or hidden), plus
   conditions 2 and 3 of the rule above. The replay on newer ladder turns is only information.
 - If it fails: not sent, the owner is told why, and work goes on with a new candidate.
+
+## 2026-12-28: `cand13` failed and is not sent; the extension to 3,200 games is not run (session)
+- Result against v1.12: 798-802 of 1,600 at 2 s a move (49.9% ± 2.4, z -0.10, open 50.0, hidden 49.8). Condition 2 was met (Salamence -1.1 ± 3.9,
+  Dragonite -1.5 ± 3.9), condition 1 was not.
+- Why stopped at 1,600: passing would have needed about 53.6% in the next 1,600. Stopping early can only make passing harder, not easier.
+- What: the queue and safety games are stopped; v1.12 stays in play; the number v1.13 goes to the next candidate that passes.
+- Lesson: the refitted judge and predictors showed small gains on replayed ladder turns and none in games.
+
+## 2026-12-28: next, hidden sheets against Salamence v1.4, not another judge refit (session)
+- Why: it is the clearest weakness (v1.12: 44.8% ± 2.2 hidden, 48.4% ± 2.2 open); the judge refit gained nothing in games.
+- First step: a test of how much knowing the sheets would gain.
