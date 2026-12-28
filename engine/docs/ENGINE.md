@@ -2063,3 +2063,11 @@ The first three can't be told apart. On the normal ladder v1.9 won 64% with the 
   pick give on average by 16 points (one standard deviation). Best on average is the plan of the remade page (Kingambit and Ceruledge, then Ninetales-Alola and Staraptor), on other dice and picks. Played back over f14's 158 real picks against the new
   Team S, in order, each plan chosen from the games before: that plan always 59.3%; its recent picks weighed 0.8 to 1 a game 58.3 to 60.3%; games that followed the same pick as its last one counting 4 to 12 times 61.4 to 61.7%; the last result or our own last leads nothing; the pick known 72.3%.
   It brings the same again after 47% of our wins and 58% of our losses. (Cells shrunk toward plan plus pick; the same table chooses and scores, so all are a little high.)
+
+**v1.14 (Dec 28).** Salamence v1.5's preview in Dragonite's harness (`mb`): all 90 by 90 plans valued by its preview network, then real searches from the likeliest starts, with 0.3 of a look trained on 19,511 of our ladder games mixed in (`engine/patches/salamence_v15_look.patch`), and v1.5's moves. Memory and book stay Dragonite's; a page in the book goes first.
+| against v1.13 | games | score |
+|---|---|---|
+| closed sheets, 1 s a move, 4 s previews | 1,000 | 591-409 (59.1 ±3.0%) |
+| closed sheets, 2 s, 8 s (the ladder's) | 1,000 | 554-446 (55.4 ±3.1%) |
+| open sheets, 1 s, 4 s | 400 | 199-201 (49.8 ±4.9%) |
+All on the eleven ladder teams, without book and memory. With them on, 86 games for faults: none, slowest preview 8.1 s. Real ladder games: its searches explain 2.09% of who won against 1.55% for v1.13's race, with the look 2.32% against 2.02%. Rust and harness suites pass (81/81).
