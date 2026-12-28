@@ -297,3 +297,11 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-28: correction on Versus's match settings (session)
 - `TYR_TRUST=0.3/0.05/0.5/0.95` is what Versus's open match (`tyranitar23`) used; `0.65/0.05/0.2/0.95` is its hidden one. Corrects the entries and notes
   that gave 0.65 as Versus's setting for both.
+
+## 2026-12-28: team preview is not the main cause; compare choices position by position (session)
+- Evidence: showing both engines everything (stat points and back pair) gave 46.0% ± 3.5 over 800 games, between the two readings, so not decisive.
+  Over Versus's 4,275 games the positions right after the leads give us 46.6% to 49.1% by Salamence's networks against 43.8 / 42.5 won, so about 4 to
+  5 points are lost in the turns after preview.
+- What: a scratch tool (`leaks`) plays out each choice of both engines, and of other settings of ours, in the same positions. It leans toward
+  Salamence, whose policy does the playing out.
+- Rule, set beforehand: a setting is of interest only if ahead on the even games and on the odd ones; then matches at 2 s by the v1.13 pass rule.
