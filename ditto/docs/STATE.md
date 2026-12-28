@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-28 16:10 UTC
+Updated: 2026-12-28 18:08 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.3, both on the account StockvishDitto.
 Singles 1.3 (1.2 with the larger network `h1`) has played on the ladder since 09:38 UTC Dec 28.
 Doubles development is on hold until Jan 3, 2027 (owner).
-1.3 stays on the ladder after a match against 1.1 at the ladder's depth (53.5% +-3.2). Running: self-play round 7 by `h1`. Next: train `h1` on with those games; the next version reads the foe's choices with less trust (`read=0.3`).
+1.3 stays on the ladder after a match against 1.1 at the ladder's depth (53.5% +-3.2). Running: self-play round 7 by `h1`. Next: train `h3` on its games by the rule below; the next version reads the foe's choices with less trust (`read=0.3`).
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -18,7 +18,7 @@ Doubles development is on hold until Jan 3, 2027 (owner).
 | Singles 1.0 | ended on the ladder; build and network kept by the integrator | `d8b468a36`, on main at `0a6b672f` | `mcts:steer=0.25:even=1:net=ditto/singles/data/net.bin:ms=2000`; network r3 (that file as of this commit) `7fc2fcc0e47824308ac461fb06e8135faaf12fd6eab94a52fb22bb933e6111b7` | Final: 286 games, 187-99, Elo 2306; [end of PLAN](../singles/PLAN.md) |
 | Singles 1.1 | ended on the ladder | built from `df56bfe21` (plays as `5ba2fc209`) | `mcts:steer=0.25:even=1:net=ditto/singles/data/net.bin:ms=2000`; network f2 `9f835ab1bbc81271e3d095303a67cd7e659ec956fe41a691d7d78c5b11201708` | 53.1% +-2.6 over 1,088 games against 1.0. Ladder, last count: 343-253 in 596 games, performance 2287 +-30, peak 2421; [PLAN](../singles/PLAN.md) |
 | Singles 1.2 | ended on the ladder | `1149bb506`; on main at `75c9f302a` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; 1.1's network (`f2`, that file as of this commit) | 51.3% +-0.8 over 12,440 games at 1,600 lines against 1.1. Ladder, final: 182-118 in 300 games, performance 2232 +-42, peak 2366; [PLAN](../singles/PLAN.md) |
-| Singles 1.3 | in play since 09:38 UTC Dec 28 | `476681597`; on main at `158534604` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; `ditto/singles/data/net.bin` (`h1`) `904765c6a31b2c52340cab9a8c2202d93f79454f678348d0edfd255a8f81da8f` | against `f2` at 0.3 s: 53.3% +-1.9 (2,364 games, [51.5, 55.2]); clean local server run. Ladder figures come at 200 games |
+| Singles 1.3 | in play since 09:38 UTC Dec 28 | `476681597`; on main at `158534604` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; `ditto/singles/data/net.bin` (`h1`) `904765c6a31b2c52340cab9a8c2202d93f79454f678348d0edfd255a8f81da8f` | against `f2` at 0.3 s: 53.3% +-1.9 (2,364 games, [51.5, 55.2]); clean local server run. Ladder at 242 games (17:07 UTC Dec 28): 126-116, performance 2293 +-49, mean opponent 2273, peak 2514; next figures at 500 |
 
 The integrator's session plays the ladder games, not this one.
 
@@ -26,17 +26,19 @@ The integrator's session plays the ladder games, not this one.
 ### 1. Singles round 7: self-play of `h1`
 - **Why**: size was not the lever with the games there are (`h2`), so new games, by the larger network.
 - **Command**: `bash train/scripts/gen7.sh 01 80`, from `ditto/singles/`, run detached ([gen7.sh](../singles/train/scripts/gen7.sh), works in `/home/user/cache/sin`, with `selfplay7` there): `h1` against itself at 400 lines, 500 games a file, four at a time.
-- **Where and when**: this machine; started 16:06 UTC Dec 28, about 70 minutes for four files (some 1,700 games an hour). 40 files (20,000 games, some 760,000 positions) about 04:00 UTC Dec 29.
+- **Where and when**: this machine; started 16:06 UTC Dec 28, about 70 minutes for four files (some 1,700 games an hour). 40 files (20,000 games, some 760,000 positions) about 04:00 UTC Dec 29. At 18:08 files 01-04 were finished, 05-08 nearly.
+- **Stop it by hand at 40 files**: `gen7.sh` goes on to 80 by itself. End the `gen7.sh`, its `xargs` and the `selfplay7` processes (by process id).
 - **Output**: `sp/g7-NN.bin` and `.pr` in the lab folder, not pushed. **If cut off**: run the same command; finished files are kept.
-- **Then**: at about 40 files `h1` is trained on with them. The way and its rule are **still to be written** in PLAN, before that.
+- **Then, rule set before any file was finished**: `h3` starts from `h1`'s weights (`--init`), two passes over rounds 6 and 7 (files 01 to 39; `g6-24`, `g5-8` and `g7-40` left out) at a third of `h1`'s first learning rate; judged beside `h1` on `g7-40` with `g6-24` and `g5-8`.
+  It goes on only if its result loss there is below `h1`'s with the whole 95% range. Then a match against `h1` at equal time (0.3 s, two runs of 6,600 s, read together), `h3` with `read=0.3:again=1` against 1.3's spec word for word: the whole 95% interval above 50% and a clean local server run: 1.4.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: write in PLAN how round 7's network is trained and judged**, before training.
-2. **Singles: at about 40 files, train `h1` on with them** (about 04:00 UTC Dec 29).
-3. **Singles: the next version takes `read=0.3`**, and its match is played with it.
-4. **Singles: look at 1.3's ladder figures** when the integrator sends them (at 200 games).
+1. **Singles: at 40 files (about 04:00 UTC Dec 29), stop `gen7.sh`** by hand.
+2. **Singles: train `h3`** and judge it by the rule under "Running now".
+3. **Singles: if `h3` goes on, its match** (with `read=0.3`), then the local server run.
+4. **Singles: look at 1.3's ladder figures at 500 games** when the integrator sends them.
 5. Singles: look at ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
 6. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
@@ -44,6 +46,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 7. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
 
 ## Open questions and known faults
+- 1.3 on the ladder is level with 1.1 so far (2293 +-49 against 2287 +-30), with the highest peak of any version (2514). Its last 40 games were 13-27; no technical fault was found, and the lost games were not examined.
 - `h2` (128 wide, 3 layers) failed its rule: result loss less `h1` -0.0001 +-0.0023 (policy -0.0113 +-0.0007) at some twice the cost. Size is not the lever with these games.
 - `read=1` trusts the foe to choose as the engine does: on 19,545 people's replays (`read_people`) trust 1 is worse than none (+0.0106 +-0.0066 bits) and 0.3 best (-0.0067 +-0.0019). Small: it does not explain 1.2's ladder figures. `again=1` does not lean on how people choose.
 - 1.2 on the ladder was 55 +-52 below 1.1 (other times, other opponents: a hint, not proof). At about the ladder's depth 1.3 then scored 53.5% +-3.2 against 1.1 (828 games, [50.3, 56.7]; two runs 56.9% and 50.0%, as far apart as chance does one time in thirty or so).
