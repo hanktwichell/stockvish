@@ -70,7 +70,6 @@ to be. Our judge is about as good as Salamence's battle network. Team `N2` faile
 | Team S (our spreads), mean opponent 1953 | 158-92 | v1.9, same team (175-75, mean opponent 1914): -76 ± 96, not shown different |
 | the same round | 158-92 | Salamence v1.4 with Team S Snow: **-156 ± 88, clearly behind** |
 | Team A (run5 built-02), original spreads, since 09:33 UTC | running | v1.10 went 152-99 |
-
 Over 500 games **v1.12 isn't shown ahead of v1.9 to v1.11 on the ladder**: the gains in self-play and simulation haven't been showing up there.
 
 **v1.12 in Versus's matches** (v1.11's match settings; the score is ours; Elo 1906 ± 24; no trouble or fallbacks in the latest):
@@ -93,7 +92,6 @@ The owner's authorisation: send v1.13 to the Integrator when it passes, both lad
 1. Read `hn_all2.sh`, then `leaks1.sh`, and work on what they point to. A retrained judge is not the first choice: earlier better judges came out even in matches. The judge-swap diagnostic is replaced by the direct comparison above.
 2. Also for v1.13: find out why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
-
 Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents, one shared memory of all our engines' games, why we use Protect less than Salamence.
 
 ## Open questions and known faults
