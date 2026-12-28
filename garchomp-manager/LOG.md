@@ -731,3 +731,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision, by the rule:** none of the three stop conditions holds, round 6 goes on. No claim of strength: quick games only, and gains have halved or vanished at one second before. New learning is nearly gone in rounds 4 and 5.
 - **Builder's odds:** deciding match 40% (30% before); it expects about +0.5 at one second now, +1.3 is needed for the strength test.
 - **Longer-search test:** the builder's machine makes all 450,000 long games alone from round 5's player, against round 6.
+
+## 2026-12-28 09:40: exploiter's second step, no lead
+
+- **Evidence (builder's 405f37547, recomputed by me from 4,000 raw pairs, seed 7602):** with both sides thinking four times as long, an exact copy still scores 59.0 [57.3, 60.7] at its best level against drawing; at most 53 asked. The first step had 58.8.
+- **Decision, by the rule:** no lead. Drawing was already dropped for its price. Bar 2 not met.
+- **Longer-search test:** games since 09:39, result about 19:30 UTC.
