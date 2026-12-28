@@ -60,6 +60,7 @@ by Salamence's policy, and a network trained on our ladder games has a say. Its 
 - **Tyranitar v1.12 beat Dragonite v1.12 1,168-857 (57.7% ± 2.1) with open sheets**, 406-269 in sets (60.1% ± 3.3). The gap is the same as between v1.11 and v1.9 (± 2.8 points). See `results/tyranitar17/RESULTS.md`.
 - **Salamence v1.4 and Tyranitar v1.12 are about level with open sheets: 1,044-981** (51.6% ± 2.2 for Salamence), 348-327 in sets. Tyranitar did about as well as v1.11 (1.1 points fewer, ± 2.9). See `results/tyranitar18/RESULTS.md`.
 - **Salamence v1.4 beat Dragonite v1.12 1,453-797 (64.6% ± 2.1) with closed sheets.** Dragonite did no better than v1.9 (1.8 points fewer, ± 2.8). See `results/salamence24/RESULTS.md`.
+- **Tyranitar v1.12 beat Dragonite v1.12 1,275-975 (56.7% ± 2.3) with closed sheets.** The gap is about the same as between v1.11 and v1.9 (0.8 points smaller, ± 2.9). See `results/tyranitar19/RESULTS.md`.
 
 ## Tyranitar v1.11 against Dragonite v1.9 and Salamence v1.4
 
