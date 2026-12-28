@@ -2540,3 +2540,17 @@ Rule of 06:22: goes on if the lower end of 32,000 quick games is above 50. Same 
 - `r8` still fits the searches' mixes best (1.198; `c128` 1.207, `c64` 1.261): the rounds taught the policy more than the judgement.
 - **What it means:** by our yardstick (0.0029 is about 1.3 quick points) the wide network would be about 3 points better at equal steps, and it was: 52.4 ± 1.3. At one second a move its slowness ate that (49.3 ± 2.2). With Salamence's 8-bit code it takes 28 µs a position, not 36 to 61. So speed is what stands between us and that gain, and Salamence is already building it: this raises the opponent, too.
 - Not a game result. Loss proposes, games decide. Raw: `../results/phase1/potential.txt`; `lab/swarm/potential.py`.
+
+## Teaching the wide network: tool and rule, proposed, nothing run (18:18 UTC)
+
+**Why:** the wide network judges games better than eight rounds made the narrow one (section above), and Salamence's 8-bit code may soon make it fast enough for battle. That code will be in the newest Salamence too, so only what we teach the network beyond `c128` counts for us.
+**Against it:** Salamence tried it once: 300,000 games by `c64`, 12,000 steps, `e128` +0.0002 ± 0.0025 against `c128`. That interval is too wide to rule out what we need, but it is no good sign. Our rounds 7 and 8 taught the narrow network nothing more either.
+**Different here:** four times the games (1.2 million, the window of round 8, still on helper 1), by better players, and a reading several times sharper.
+
+- **First check, no games:** `lab/rounds/wide.sh /root/swarm claude/garchomp-helper-1` after the deciding match. `c128`, 12,000 steps, same recipe, about 2.5 hours (a guess from the network's size; the first exchange will show it). `wide.py` reads the loss on games neither learned from: the twentieth held back and all shards after the window, together.
+- **Goes on if it is better than `c128` by at least 0.0022 (about one quick point) with the lower end above zero;** otherwise closed. One look.
+- **If it goes on:** 16,000 quick games at equal steps against `c128`, new seeds, lower end above 50. Then at one second with the 8-bit code against `c128` with the same code.
+- **Expected:** +0.0012 (0 to +0.003). **Odds:** the check 20%, all three steps 10%.
+- Not tried yet, only checked for syntax: this machine measures slow answers until about 20:30 and I don't want to disturb it. A trial in miniature comes before the real run. **Needs the manager's yes.**
+
+**A mistake of mine, corrected:** in my notes I counted on "5 to 6.5 million games" for this. Only the newest 1.2 million are kept; the older ones were deleted, as agreed.
