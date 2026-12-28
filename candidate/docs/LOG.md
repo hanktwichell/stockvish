@@ -2281,3 +2281,11 @@ Finished 05:01 UTC. 600,000 games by `33f065e7`, player now `c1e0e4bd`, 2,000 qu
 ## Our build, so that nothing waits for it later
 
 06:22 UTC. `../build/`: Salamence's v1.6 candidate (823bb98dc, which holds the repairs we wanted) with one setting of ours, `reply=1`, off by default and here over all guessed worlds. Its numbers agree with the lab's formula in every search of 80 quick games. A fault check with teams in which a Zoroark stands beside holders of choice items is running, with v1.4 as the control that should fail.
+
+## Fault check with Zoroark teams: our build clean in 1,200 games, v1.4 at fault in 1 of 200
+
+06:55 UTC. Real Showdown, 200 ms a move, each build against itself, 12 teams made for this (`build/zoroark_teams.py`). Raw: `../results/phase1/faults/zoroark.txt`.
+- **v1.4 (control):** one game in 200 with two answers against a wrongly remembered lock, which the harness put right. So the check can see the fault, but it is rare.
+- **Ours:** closed sheets with `reply=1` 600 games, open sheets without it 600 games: 21,770 moves, no fallback, no refused, illegal or corrected answer, no error, no crash.
+- **What it is worth:** at the control's rate six such games were to be expected, but that rate rests on a single game. A good sign, no proof. The full position of v1.5's illegal answer is covered by the engine's own test, which passes.
+- **Still open for bar 6:** full time, normal teams, a quiet machine; times and long runs weren't tested here.
