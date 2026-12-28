@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T20:46:36.111Z",
+ "updated": "2026-12-28T20:56:43.678Z",
  "versions": [
   {
    "version": "1.0",
@@ -1440,6 +1440,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735694193",
+   "date": "2026-12-28T20:54:38.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "salamence-1.4",
+   "arm": "ace3",
+   "bot": "StockvishSalamence",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 1969,
+   "ratingAfter": 1988,
+   "oppRating": 1953,
+   "opp": "9d08865348",
+   "oppBot": null,
+   "ourBrought": [
+    "Raichu",
+    "Gholdengo",
+    "Milotic"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Whimsicott",
+    "Heatran",
+    "Raichu",
+    "Rillaboom",
+    "Staraptor"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Raichu",
+    "Heatran",
+    "Whimsicott"
+   ],
+   "archetype": "Mega Raichu Y / Heatran / Regidrago / Rillaboom",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735694193",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735694193.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735694193.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735692700",
+   "date": "2026-12-28T20:50:54.000Z",
+   "result": "loss",
+   "turns": 8,
+   "version": "salamence-1.4",
+   "arm": "ace3",
+   "bot": "StockvishSalamence",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 1994,
+   "ratingAfter": 1969,
+   "oppRating": 1896,
+   "opp": "c65ff84338",
+   "oppBot": true,
+   "ourBrought": [
+    "Staraptor",
+    "Milotic",
+    "Rillaboom",
+    "Arcanine-Hisui"
+   ],
+   "oppTeam": [
+    "Farigiraf",
+    "Sneasler",
+    "Dragonite",
+    "Kingambit",
+    "Basculegion",
+    "Charizard"
+   ],
+   "oppBrought": [
+    "Farigiraf",
+    "Sneasler",
+    "Charizard",
+    "Basculegion"
+   ],
+   "archetype": "Mega Floette / Basculegion / Dragonite / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735692700-f5n6qnzd6wtw55g7nrt7mdez7qkm657pw",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735692700.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735692700.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735686825",
    "date": "2026-12-28T20:35:59.000Z",
