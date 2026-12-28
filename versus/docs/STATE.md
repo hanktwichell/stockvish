@@ -74,6 +74,8 @@ start empty and last the whole match.
 - The scratch folder's working copies of the finishing scripts; copies are in `versus/tools/`. They hold the scratch path (`S=...`): change it.
   `done.sh` also expects, in that folder, the report as `r.md` and the README bullet as `bullet.md`, both written by hand or with
   `report.py` for each match. `chk6.js` needs Playwright.
+- `versus/results/tyranitar21/` (open) and `22/` (closed), Dragonite v1.13 against Tyranitar v1.12: `run.sh` and `match.json` were being
+  written at 00:31 UTC Dec 28, not committed or run. Made again by adapting `tools/gen12b.py`; time not recorded.
 - Builds in `/tmp/w`: made again with `setup.sh` (about 10 minutes).
 
 Not known to be missing otherwise: match games and hourly memory copies are on the match branches.
