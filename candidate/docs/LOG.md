@@ -2099,3 +2099,17 @@ The manager's sentence:
 
 **Second step, rule unchanged (18:28):** victim 400 steps with drawing on, exploiter 1,600, 4,000 pairs, seed 7602; a lead for bar 2 if the highest of the four levels is at 53 or less with its upper end below 55. Steps and no clock, and the dice come from the pair's number, so it can be shared: helper 2 plays 0 to 2059 from now; helper 3 2060 to 2544, helper 4 2545 to 3029, helper 5 3030 to 3514, helper 6 3515 to 3999 once their part of the full-time run is done and nothing more urgent waits (`swarm/copy2.sh`). Read once when all 4,000 are there, about 06:15 UTC.
 **Odds that it ends as a lead: 8%** (20% before): the exploiter is at 58.8 now, and it would have to lose six points through depth alone. I expect 57 (54 to 60).
+
+
+## The unevenly filled trust levels are chance
+
+00:47 UTC. The manager recomputed the exploiter's run from the raw lines (all numbers hold, both halves alike) and asked why the four levels with drawing got 1,169 / 1,343 / 1,217 / 1,299 pairs. In `many.rs` a pair's generator gives, one after the other, the two teams, drawing on or off, the trust, the preview, and then fresh seeds for each side's search and for the game's dice: separate draws, nothing is reused, and the settings are drawn before a game exists. `lab/dice.py` draws them again from the seed alone: the same 10,000 pairs exactly. Over 3,000 other seeds the average unevenness is what a fair draw gives (7.07 against 7 for all eight cells, 3.01 against 3 for the four). This seed is an unusual one: as uneven or more in 2.5% of seeds over all eight cells, 0.4% for these four. No harm to the result.
+
+## The price of drawing: rule before any game
+
+00:47 UTC, asked for by the manager. Bar 2 must hold at the settings that win bar 1, so the price in normal play comes before any further exploiter.
+- **Run:** `b64` with all four kinds of drawing against `b64` without, both 400 steps, random fours, open sheets, development teams, 20,000 pairs, seed 7603 (about ± 0.41). Helpers 3 to 6, 5,000 pairs each, after their share of the exploiter's second step: about 2¼ hours (`swarm/price.sh`, one look with `price.py`).
+- **Out** if the four together lose more than 1 point. **Cheap enough** if the whole interval lies above a loss of 1 point. **Between** otherwise: the manager and I decide.
+- **Expected:** -1.0 (0 to -2). Odds: cheap enough 30%, between 25%, out 45%. The first run had each kind alone between nothing and little; the exploiter's control had all four at -3.4 [1.0, 5.8] against a deeper searcher.
+- **Any later form of drawing** pays the same toll first. If the second step misses, one form is chosen beforehand, with its reason: drawing on every turn from all shares of 15 in 100 or more, or drawing only once the opponent has shown that it reads us. I choose in the plan due about 06:00.
+- **Bar 2 as it stands: not met.** An exact copy scores 65.9 against the way our engine plays today.
