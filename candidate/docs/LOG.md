@@ -2735,3 +2735,11 @@ The rule stays: goes on at +0.0022 or more over `c128`, lower end above zero, on
 - **Expected:** 50.3 ± 1.2 or so. **Odds** that `r8` is shown better: 25%.
 
 **A block, and what it showed.** My first trial of this script would have pushed a small test branch to the real repository; the session's guard refused. It was right: helpers push only to their own branches, and I only to mine. Trials here use a stand-in repository in the scratch folder.
+
+## Price B: leaning on the likeliest reply costs 11 points against a player who varies moves (read 21:33 UTC)
+
+Our search with `b64`, 400 steps, open sheets, against `a64`'s first guess drawn: 78.10 ± 1.14 without leaning, 66.95 ± 1.27 with it, **-11.15 ± 1.47** (2,000 pairs each, the same games, seed 7801). Raw: `candidate/results/phase1/tell/priceB.{1,0}.txt.xz`.
+- **Expected:** I had no number; I had asked whether it costs nothing. **Happened:** as dear as against the copy of people (-10.86 ± 1.35).
+- So the 10% limit guarded something real, and closing the lever was right: at 11% of the turns leaned on wrongly, about a point would go, before anybody tries to deceive us.
+- A price only; nothing is decided by it and nothing reopened.
+- The first run was stopped by a time limit of my own background job after 683 pairs; this is the whole match played again from its start with the same seed.
