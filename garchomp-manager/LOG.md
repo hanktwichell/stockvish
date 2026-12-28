@@ -717,3 +717,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence (result file read):** (a) -0.00012 [-0.00046, 0.00020], (b) +0.00024 [-0.00000, 0.00049], neither clear; match 50.3 ± 1.8. Builder's odds of the deciding match 30%.
 - **Decision before round 5 is known:** the rounds stop after round 5 if its reading isn't clear either, or c64's own games are better by less than 0.0015, or the 8,000-game look has its upper end below 50.5. Then round 6 is trained only as the other side of the longer-search test, helpers 3 to 6 make long games for it, and the deciding match is talked over first. Otherwise round 6 goes on.
 - **Fault check (builder's report):** our build 1,200 games with Zoroark teams at 200 ms, no fault; v1.4 as control failed in 1 of 200. Full time still to come.
+
+## 2026-12-28 08:44: Showdown match for "lean on their likeliest move" is a guard, not a proof
+
+- **Question (builder, 473c5a132, before the lab result is known):** may the Showdown step decide by a rule that can't prove a gain of one point?
+- **Evidence:** 4,000 games an arm leave ± 2.1 and cost 30 machine-hours; a true +1 would be shown only 16% of the time (builder's sums).
+- **Decision:** yes, only if the lab test passes. 2,000 pairs an arm against Metagross v0.2, Dragonite v1.8, Salamence v1.3 (none in the final test), half open and half closed sheets, 2 s. Into the candidate if the difference is above zero, without Salamence not below -1, no new faults; "shown" only if the lower end is above zero. Added by me: open and closed reported apart, and not used on a kind of sheet where it is clearly worse; a new fault stops it. Known price: a useless change gets in about half the time. The strength test stays the proof.
+- **Pace:** the lab test ends about 20:15 to 21:15 UTC by the helpers' status lines, not 18:45.
