@@ -653,3 +653,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Open check:** the trust levels under drawing are uneven (1,169 to 1,343 pairs); builder to confirm that the draws are separate.
 - **Round 2:** 50.3 ± 1.9 against its parent, goes on; loss reading awaited. The builder expects round 10 about 15:00 UTC on Dec 29.
 - **Helpers 3 to 6:** builder reports the 200 check pairs identical, 0.165 to 0.190 s a choice, runs since 23:58 (not checked by me).
+
+## 2026-12-28 00:48: uneven trust levels were chance; rule for the price of drawing
+
+- **Check (builder's e676e4428, its report):** drawing, trust and dice are separate draws, made before the game; redrawing from the seed gives the same pairs. The open check is closed.
+- **Rule, before any game:** all four kinds against none, 400 steps each, 20,000 pairs, seed 7603, about ± 0.41. Out if it loses more than 1 point; cheap enough if the whole interval is above -1; otherwise builder and manager decide. Accepted unchanged. About 08:30 UTC; builder's odds 45% out, 25% between, 30% cheap enough.
