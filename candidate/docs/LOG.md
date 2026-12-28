@@ -2256,3 +2256,28 @@ Finished 05:01 UTC. 600,000 games by `33f065e7`, player now `c1e0e4bd`, 2,000 qu
 - **Leaning and drawing together:** leaning answers a predictable opponent, drawing keeps us from being one. Of the two I would drop the drawing.
 
 **7. What this comes to:** better than the newest Salamence, shown by January 8 in one or two tries: about 40%, unchanged. The rounds look weaker, the new lever makes up for it.
+
+## The manager on the price of drawing and the plan
+
+06:22 UTC. The manager recomputed the price from the raw lines (-1.71 ± 0.41, halves -1.81 and -1.60): out is right.
+- **No further form of drawing; that road ends.** The exploiter's second step is read once, for knowledge only.
+- **Bar 2 stays in the final test exactly as the owner wrote it.** It isn't softened or dropped. Today it is **not met, and I know no way to meet it together with bar 1.** That is a report, not a change of the goal.
+- **The plan for both outcomes is accepted.**
+- **The table of chances:** the second and third row *include* the odds that the lever holds (25% that answering their likeliest reply survives the lab and Showdown, 30% that longer searches pay). They are not the chance if it holds. All three rows are for the first try alone; with a second try at 99% the last row comes to 44% over both outcomes, which I call "about 40%".
+
+## Longer searches in the training games: the rule, before any of its games
+
+06:22 UTC. Agreed with the manager (one try, rule first); it may start before round 10.
+- **Question:** our training games are made with 24 search steps on three turns in ten and 6 on the others. Do games made with **96 and 24** teach more for the same machine time?
+- **Equal machine time, measured, not guessed:** 600 games of each kind here, in turns: 20.1 s against 53.1 s for 300 games, so 2.6 times and not 4. 1.2 million normal games, what a round learns from, therefore cost what **450,000** long ones do.
+- **Run** (`swarm/deep.sh`), on this machine alone, when the exploiter's second step is done (about 09:20): the newest player of the ten rounds at that moment, P, makes 450,000 games (shards 10001 to 10045). Then 12,000 steps from P on them, settings as in a round.
+- **Against:** what the next ordinary round makes of the same P with the same number of steps on its newest 1.2 million games. That network exists anyway.
+- **Goes on** if the lower end of 32,000 quick games (16,000 pairs, seeds 7801 to 7804, ± about 0.5) is above 50. Otherwise dropped, and no other number of steps is tried. One look, when all four parts are there. The loss on unseen games of both kinds is reported beside it and decides nothing.
+- **If it goes on,** the five rounds after the deciding match use such games. The ten rounds themselves don't change.
+- **What it can't say:** what is left at one second (about half, so far), and the long games get about 5 passes over each position where the normal ones get 2, which may count against them.
+- **Why here and now:** this machine has the memory and disk for the training (15 GB, 43 GB free; the games are about 13 GB), plays the reference games exactly, and delays no round and no clock.
+- **Expected:** +0.4 (-0.5 to +1.3), odds 30%. Games until about 15:00, training until 15:45, match until about 16:45 UTC.
+
+## Our build, so that nothing waits for it later
+
+06:22 UTC. `../build/`: Salamence's v1.6 candidate (823bb98dc, which holds the repairs we wanted) with one setting of ours, `reply=1`, off by default and here over all guessed worlds. Its numbers agree with the lab's formula in every search of 80 quick games. A fault check with teams in which a Zoroark stands beside holders of choice items is running, with v1.4 as the control that should fail.

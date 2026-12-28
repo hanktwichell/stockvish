@@ -1,0 +1,13 @@
+#!/bin/bash
+# deep.sh W PARENT CONTROL FIRST LAST [GAMES]: do longer searches in the training games make a stronger player? Rule: LOG.md, "Longer searches in the training games". W is set up by setup.sh and has passed check.sh.
+# PARENT: the newest player of the ten rounds when this starts; it makes shards FIRST..LAST of GAMES (10,000) with 96 steps on three turns in ten and 24 on the others (the rounds: 24 and 6). Then 12,000 steps from PARENT on them, as in a round. CONTROL: what the next round made of the same PARENT on its newest 1.2 million normal games.
+# Then 32,000 quick games of the one against the other. Resumable: finished shards, the training and each quarter of the match are skipped. The score goes to W/deep/match.*.txt and is read once.
+W=$1; P=$2; C=$3; F=$4; L=$5; G=${6:-10000}; H=$(cd "$(dirname "$0")" && pwd); D=$W/deep; mkdir -p $D/sp; say() { echo "$(date -u '+%m-%d %H:%M') $*" | tee -a $D/status.txt; }; export W P G D
+exec 9> $D/lock; flock -n 9 || { echo "already running"; exit; }; [ -s $P ] || { say "FAILED, no parent"; exit 1; }
+one() { k=$1; o=$D/sp/deep.$k; [ -s $o.ok ] && return; cd $W/sal/salamence
+  target/release/gen $P $W/pool/train_all.txt $o.rec $G 1 $k other=nets/human.bin other=nets/ladder.bin more=$W/pool/own.txt:0.12 more=$W/pool/lad.txt:0.25 odd=30 full=0.3 td=0.75 steps=96 mine=12 inner=5 extra=2 fsteps=24 fmine=8 > $o.log 2>&1 && sync $o.rec $o.rec.val && cat $o.rec $o.rec.val | sha256sum | cut -c1-16 > $o.ok.tmp && mv $o.ok.tmp $o.ok; }; export -f one
+say "start: parent $(sha256sum $P | cut -c1-8), shards $F to $L"; t=$(date +%s); seq $F $L | xargs -P 4 -I{} bash -c 'one {}'; for k in $(seq $F $L); do [ -s $D/sp/deep.$k.ok ] || { say "FAILED, shard $k: $(tail -1 $D/sp/deep.$k.log)"; exit 1; }; done; say "games done, $(($(date +%s) - t)) s"
+i=0; for k in $(seq $F $L); do i=$((i + 1)); for e in .rec .rec.val; do ln -sf $D/sp/deep.$k$e $W/sp/deepwin.$i$e; done; done
+[ -s $D/deep.bin ] || { $W/venv/bin/python $H/apart.py $W $D/deep --init $P --files deepwin.{} --shards 1:$i --parts 1 --mine 0 --procs 4 --local ${ST:-12000} --every ${EVERY:-500} --seed 77 --port 29541 > $D/train.log 2>&1 || { say "FAILED, training: $(tail -1 $D/train.log)"; exit 1; }; }; say "trained: $(sha256sum $D/deep.bin | cut -c1-8)"
+while [ ! -s $C ]; do sleep 60; done; say "control $(sha256sum $C | cut -c1-8)"; Q=steps=48:mine=14:theirs=14:inner=5:floor=1
+for s in 7801 7802 7803 7804; do [ -s $D/match.$s.txt ] || { (cd $W/sal/salamence; target/release/arena sal:$D/deep.bin:$Q sal:$C:$Q ${PAIRS:-4000} 4 $s teams/dev.txt same) > $D/match.tmp 2>&1 && mv $D/match.tmp $D/match.$s.txt || { say "FAILED, match $s"; exit 1; }; }; done; say "ALL DONE"
