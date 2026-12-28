@@ -750,3 +750,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Question (builder):** if round 8 has neither clear as well, end the rounds and play the deciding match with round 8's network?
 - **Decision, before round 8 is read:** yes. Same opponent, 16,000 games at one second, new seeds, lower end above 50, one look; it replaces the match after round 10. If either reading is clear, on to round 10. The match doesn't wait for the longer-search test. No one-second result of these rounds was seen, and an earlier network makes passing no easier.
 - **Asked of the builder, before either reading:** what happens if the match is missed and the longer searches pass (a new lever with its own rule and match); single games of the deciding match committed.
+
+## 2026-12-28 13:40: deciding match plan checked; the open case is settled before any reading
+
+- **Match (builder's 07031a47a, scripts read):** 80 lots of 100 pairs on helpers 1, 3, 4, 5, 6, seeds 40101 to 40616, about 4.8 hours, single games committed; half way it can only stop for failure (upper end under 50.5). Accepted.
+- **Question:** match missed, longer-search test passed: are rounds with longer searches allowed?
+- **Decision:** yes, as a new lever: only if the match's estimate is above 50.0; five rounds from the test's own network; about 64 machine-hours with its match; ends after two rounds in a row clearly worse or without clear learning, or on January 3; one match of 16,000 games at one second against c64, seeds from 41000, 97.5% interval because it is a second try. **Added by me:** after its third round 8,000 quick games against c64, estimate under 51.5 ends it. Builder's odds: 30% if we get there, 12% that we get there.
+- **Not a proof against the newest Salamence:** that stays with the strength test, still at most two tries.
+- **Reply test:** 18:45 only if the people pairs run twice as fast (not measured), otherwise about 21:00.
