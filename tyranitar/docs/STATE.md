@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-28 11:41 UTC
+Updated: 2026-12-28 11:44 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
-(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. No run is going. Next: engine work for v1.13,
-starting with a diagnostic that puts Salamence's network in as the judge inside our search.
+(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13, a diagnostic of where
+v1.12 loses to Salamence v1.5 (`split.sh`). Judges compared directly: ours doesn't look like most of the gap.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -34,7 +34,26 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-Nothing.
+**Where v1.12 loses to Salamence v1.5**, on the session's machine, outputs not pushed: from `S/w14`, `nohup setsid bash split.sh`, started 11:43 UTC
+Dec 28, about 1 to 2 hours. Marker `S/w14/split.done`; `split_moves.txt`, `split_fast.txt`, `split_whole.txt`, one line each with v1.12's score.
+- Salamence's simulator arena (`salamence/panel`, patched to play our likeliest action as v1.12 does; `S/w14/root`, binary `S/w14/tgt`), open sheets,
+  no memory, `salamence/teams/dev.txt`, seed 7101, 800 games an arm. Finished arms are skipped on restart.
+- `moves`: both start from the same random fours, 0.5 s each. `fast`: the same, but Salamence gets 0.125 s. `whole`: own previews of 1.5 s, 0.5 s each.
+- A diagnostic with **no pass mark**. Reading: `moves` near 50% but `whole` clearly below: team preview is the weakness. `moves` clearly below: the
+  moves. `fast` much better than `moves`: search speed matters.
+
+**Judges compared** (done; tool `S/w14/root/tyranitar/ladder/src/versus_net.rs`, not in the repository): log loss on real ladder positions our v1.12
+judge wasn't trained on, lower is better; differences from ours, ± 95% by game.
+
+| Judge | best of one: 12,224 positions, 1,642 games | best of three: 14,915 positions, 1,787 games |
+|---|---|---|
+| ours | 0.4192 | 0.4594 |
+| Salamence `v15-battle` | +0.0010 ± 0.0056 | -0.0104 ± 0.0078 |
+| Salamence `v15-preview` (the wide one) | -0.0066 ± 0.0061 | -0.0140 ± 0.0076 |
+| average of ours and `v15-battle` | -0.0043 ± 0.0028 | -0.0114 ± 0.0040 |
+| average of ours and `v15-preview` | -0.0095 ± 0.0031 | -0.0137 ± 0.0039 |
+
+Ours is about as good as Salamence's battle network on best of one and a little behind on best of three: **not most of the gap**.
 
 **Team `N2` failed** (done, `python3 S/w13/read3.py N2`): the same 1,600 new games each, Team S 62.6%, `N2` 63.4%, **+0.9 ± 3.3**, 0 errors. The rule
 needed a lead larger than the error. Not sent, not in `teams/ours.txt`, no ladder; the Integrator was told. The screen's +8.5 ± 5.8 was mostly
@@ -68,10 +87,7 @@ Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. **Diagnostic, not started:** put Salamence's published network (`salamence/nets/v15-battle.bin` on `main`) in as the judge of positions inside our
-   search, and play it against v1.12 and Salamence v1.5. If clearly stronger, our judge is the limit: train our own on much more self-play. If not,
-   the limit is search or predictions. Never a candidate for release. The reading rule and command are to be recorded **before** the run starts.
-   - Why the engine: with the same team on both sides Salamence v1.5 beats v1.12 95-55 with hidden sheets.
+1. Read the `split.sh` diagnostic and work on what it points to. The judge-swap diagnostic is replaced by the direct comparison above.
 2. Also for v1.13: find out why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 
@@ -90,6 +106,7 @@ Longer thinking and memory of earlier games gain nothing measurable on ladder tu
 | What | Size | To make again |
 |---|---|---|
 | `S/exp13`: **not pushed**. `tyra`: the failed `cand13`'s source, networks and the `a_long_game` fix (build `S/cand13`); `head`: `replies_h` | 25 MB when last measured | source can't be, except by writing it again |
+| `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split.sh` diagnostic with its patched arena | size not measured | scripts described under Running now; code only by writing it again |
 | `S/w13`: team fields, the dropped candidate teams, screen and confirmation scripts and results; `root/tyranitar` holds the dropped `mend.rs` | size not measured | `w13/tm.sh`, `run3.sh`, `read3.py`; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |
 | `S/lad`, `S/lad2`: ladder games as training rows | 1.4 GB, 744 MB | as for `S/v12/g`; time not recorded |

@@ -246,3 +246,15 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   limit, and we train our own on much more self-play. Not: the limit is search or predictions. The swapped engine is not a release candidate.
 - This puts the diagnostic ahead of the earlier "first find out why test gains don't show on the ladder", which stays open.
 - To do before the run: record the reading rule and command.
+
+## 2026-12-28: compare the judges directly instead of swapping Salamence's into our search (session; replaces the plan above)
+- Evidence, log loss on real ladder positions, difference from ours (0.4192 best of one, 0.4594 best of three): Salamence `v15-battle` +0.0010 ± 0.0056
+  and -0.0104 ± 0.0078; `v15-preview` -0.0066 ± 0.0061 and -0.0140 ± 0.0076; averages with ours -0.0043 to -0.0137.
+- What: ours is about as good on best of one and a little behind on best of three, so the judge doesn't look like most of the gap. The swap is not run.
+- Why the direct comparison was preferred: reason not given.
+
+## 2026-12-28: split the gap to Salamence v1.5 into preview, moves and speed (session)
+- What: 800 games an arm in Salamence's arena, open sheets: same random fours at equal time; the same with Salamence at a quarter of the time; own
+  previews. No pass mark.
+- Reading, set beforehand: moves near 50% but whole clearly below means preview; moves clearly below means moves; fast much better than moves means
+  search speed matters.
