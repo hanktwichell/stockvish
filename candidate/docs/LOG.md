@@ -2629,3 +2629,16 @@ Quick games a second on one core, four at a time, slowest tenth (middle): helper
 - **The manager's remark, kept for the reading:** `a64` and `b64` are close relatives, so `b64` is a mild stranger. A pass doesn't show that real strong players are recognised.
 - **Real players' moves exist** (Salamence, 18:41): 1,332 games, 8,142 positions of opponents `ladder.bin` never saw, and 1,859 games, 13,459 positions less clean. Its loss there is 1.976 a turn, the policy of v1.2 has 2.230: a clearly imperfect picture of a person, so our check is too kind. Their machine is taken by timed tests; asked for numbers per move once it is free, needed only if the check passes.
 - **Salamence v1.7, from the same message:** wide with 8 bits 52.0 ± 1.3, narrow with 8 bits 51.2 ± 1.3, at equal time on its machine. On the ladder machine the wide one gets only 0.62 of the narrow one's steps, fewer than in that test, so it is played again at that ratio before anything is decided.
+
+## Fault check of our build at full time: clean (read 20:23 UTC)
+
+Our build against itself in real Showdown, development teams, 2 s a move, two games at once on this machine, 18:05 to 20:14 UTC, 300 games closed and 300 open sheets (`candidate/build/faults.sh`; raw per game `candidate/results/phase1/faults_full/*.jsonl.xz`).
+
+| Sheets | Games | Moves | Fallbacks, refused or illegal answers, timeouts, crashes | Slowest move | Slowest preview |
+|---|---|---|---|---|---|
+| closed | 300 | 6,109 | none | 2,301 ms | 7,139 ms |
+| open | 300 | 6,502 | none | 2,023 ms | 6,855 ms |
+
+- **Expected:** no faults, moves about 2.1 s. **Happened:** that. Bar 6 (moves within 3 s, preview under 8 s) holds in these games. Small trials of mine ran beside it at times (18:08 to 18:13, 18:36 to 18:42), so the single slowest answers are if anything too high.
+- **What it doesn't show:** 600 clean games allow a true rate of up to about 1 fault in 200 games (95%). The fault known from v1.5 (disguised Zoroark) had its own games on Dec 27. A new base means doing this again.
+- No score is printed or kept as evidence: it's the same build on both sides.
