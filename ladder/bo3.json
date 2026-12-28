@@ -1,7 +1,71 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-28T06:24:52.643Z",
+ "updated": "2026-12-28T06:25:59.698Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2735418386",
+   "date": "2026-12-28T06:23:23.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 0,
+   "version": "1.9",
+   "arm": "bo3-2",
+   "bot": "StockvishDragonite",
+   "team": "Team S + Basculegion + Regidrago; Dragonite members",
+   "rating": 1699,
+   "ratingAfter": 1708,
+   "oppRating": 1479,
+   "opp": "b1a37e6d89",
+   "oppBot": null,
+   "oppTeam": [
+    "Aerodactyl",
+    "Chandelure",
+    "Hydreigon",
+    "Mawile",
+    "Scrafty",
+    "Rotom-Wash"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 6,
+     "ourBrought": [
+      "Regidrago",
+      "Kingambit",
+      "Staraptor",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Aerodactyl",
+      "Mawile",
+      "Scrafty",
+      "Hydreigon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2735418387"
+    },
+    {
+     "result": "win",
+     "turns": 9,
+     "ourBrought": [
+      "Regidrago",
+      "Kingambit",
+      "Staraptor",
+      "Basculegion"
+     ],
+     "oppBrought": [
+      "Aerodactyl",
+      "Scrafty",
+      "Mawile",
+      "Hydreigon"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2735418599"
+    }
+   ],
+   "archetype": null
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2735418010",
    "date": "2026-12-28T06:21:50.000Z",
