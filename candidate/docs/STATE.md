@@ -1,10 +1,10 @@
 # Garchomp: state
 
-Updated: 2026-12-28 09:39 UTC
+Updated: 2026-12-28 18:38 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
-Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot is proven yet.** Dropped so far: planning for an opponent who can't see our sets (49.3 ± 2.4), the judge taught from finished games (51.06 ± 2.01), averaging judges at preview (−0.40 ± 0.92), the habit reader (+0.92 ± 0.63, needed 2), the set of three switches (50.24 ± 0.83 at one second), drawing moves (costs 1.71 ± 0.41).
+Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot is proven yet.** Dropped so far: planning for an opponent who can't see our sets (49.3 ± 2.4), the judge taught from finished games (51.06 ± 2.01), averaging judges at preview (−0.40 ± 0.92), the habit reader (+0.92 ± 0.63, needed 2), the set of three switches (50.24 ± 0.83 at one second), drawing moves (costs 1.71 ± 0.41), longer searches in the training games (50.10 ± 0.45), answering everybody's likeliest reply (+3.84 ± 1.08 against Metagross's search, **-10.86 ± 1.35** against the copy of people).
 **First clear gain, quick games only:** the network after five rounds of self-play scores 51.1 ± 0.9 against `c64`, v1.5's battle network (Dec 28, 09:10). At one second I expect about half of that. Needed over `c64` for an even chance in the strength test: +1.3.
 **Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 58.8 and 59.0 when we draw our moves (allowed: 55).
 **The plan** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more. Failed levers no longer stop the work but are written down as failed.
@@ -12,10 +12,10 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 | Running (Dec 28) | Where | Read | Odds |
 |---|---|---|---|
 | **Deciding match:** network after round 8 (`dcc70495`) against `c64`, 16,000 games at one second (`lab/rounds/final.sh`, `final.py`); the rounds ended after round 8, nothing learned in 7 and 8 | helpers 1, 3 to 6 | half look about 18:00 (STOP or GO ON), end about 20:30 | 30% |
-| "Answering their likeliest reply" (`reply=1`), one second (`lab/swarm/reply.sh`) | helpers 2, 7, 8 | once, about 18:45: `python3 candidate/lab/reply.py DIR 7701:1667:834 7702:1667:833 7703:1666:833` | 40% |
-| Fault check of our build at full time, development teams, 600 games (`build/faults.sh`); the longer searches are DROPPED, 50.10 ± 0.45 | this machine | about 20:30 | |
+| Rehearsing our plans at preview, first check, no match (`lab/swarm/rehearse.sh`, 850 quick games a plan decide) | helpers 2, 7, 8, pairings 1 to 200, 201 to 400, 401 to 600 | once, about 20:45: `python3 candidate/lab/rehearse.py rehearse.1.txt rehearse.201.txt rehearse.401.txt` | 35% |
+| Fault check of our build at full time, development teams, 600 games (`build/faults.sh`) | this machine | about 20:30 | |
 
-**Next:** if the reply lever passes, the guard match in real Showdown starts at once (`match/real.sh`, `real.py`; rule and the manager's three additions in the log, 08:44; it proves no gain). **What follows the deciding match, for both outcomes:** log, "What happens after the deciding match".
+**Next:** a page for the manager with the deciding match's reading: what carries us past the newest Salamence. Teaching the wide network once (`lab/rounds/wide.sh`) only if the match is passed. **What follows the deciding match, for both outcomes:** log, "What happens after the deciding match".
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
