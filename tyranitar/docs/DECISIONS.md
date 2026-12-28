@@ -285,3 +285,15 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - What: test through the harness with 8, 3 and 1 guesses of the hidden sets, and with the true stat points (800 games an arm).
 - Reading, set beforehand: true stats near 48% or more with 8 guesses near 44% means the loss is from guessing; true stats also near 44% means a fault
   in how positions reach the engine. A lead for 1 or 3 guesses is a pick from a screen, to be confirmed at 2 s, open and hidden, by the v1.13 pass rule.
+
+## 2026-12-28: stop the guesses test early and test the back pair (session)
+- Stopped at 520 of 800 games an arm, after looking, so it is a diagnosis and not a pass check: `open_w8` 44.4 ± 4.3, `open_w1` 43.8, `open_w3` 44.0,
+  `truth_w1` 44.6. Neither the number of guesses nor unknown stat points explains the gap at 0.5 s.
+- Flaw found: `truth_w1` showed only stat points, while the simulator's engines also know the other's two back Pokémon.
+- What: the same games with stat points and back pair shown; the rest of parts 14-20; the simulator with Salamence's full match settings.
+- Reading, fixed beforehand: full near 48-49% means the back pair; full near 44% and simulator near 44% means Salamence's people and habit settings;
+  full near 44% and simulator near 49% means a fault between the harness and our engine.
+
+## 2026-12-28: correction on Versus's match settings (session)
+- `TYR_TRUST=0.3/0.05/0.5/0.95` is what Versus's open match (`tyranitar23`) used; `0.65/0.05/0.2/0.95` is its hidden one. Corrects the entries and notes
+  that gave 0.65 as Versus's setting for both.
