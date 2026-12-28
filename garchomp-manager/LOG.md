@@ -683,3 +683,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Reading:** no contradiction with our small loss gains, which its smaller sample couldn't see. But three rounds of this kind have now shown no gain in games. Builder's odds of the deciding match 40% (47% before).
 - **Decision:** the ten rounds go on by the rule; round 5's look and the checkpoint on c64's games decide earlier if it brings too little. For the 06:00 plan: longer searches for the training games, and a faster wide network (Salamence: 52.4 ± 1.3 at equal search size, 49.3 ± 2.2 at equal time).
 - **Helpers 3 to 6** finished their pairs 04:43 to 04:46, no slow choice, and make training games since.
+
+## 2026-12-28 05:09: switches at full time FAIL; one new lead gets its own test
+
+- **Question:** do the changes to how a move is picked still help at one second a move?
+- **Evidence:** builder's 1b0e36f17, 10,000 pairs, seed 7013, counts redone by me from the raw file. Set of three against none 50.24 ± 0.83: misses (lower end above 50 asked). "Answers their likeliest replies" on top 54.25, 99% [53.17, 55.33]: passes its mark. 1.005 s a choice on all machines, no choice over 1.15 s.
+- **Decision, by the rule:** lever closed as failed; the match on round 10's network isn't played. The gains of quick games were gone at full time.
+- **New lever, "lean on their likeliest move":** the 54.25 was against an exact twin that always plays its likeliest move, with the chosen four known: the best case. New test before anything is claimed: the switch alone, one second, against Metagross's search with n76 (5,000 pairs with, the same 5,000 without) and against the copy of people (2,500 and 2,500, raised by me from 1,500). Goes on if the first gain is clear of zero and the second doesn't lose clearly (upper end not below zero, estimate not under -1). One look, no second strength tried. Builder's odds 40%.
+- **Round 3:** 50.8 ± 1.8 against its parent, goes on; loss reading awaited.
+- **Asked for the plan:** longer searches in the training games; the faster wide network, not built twice with Salamence.
