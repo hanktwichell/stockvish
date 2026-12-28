@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 30,
+  "up": 36,
   "at": "2026-12-28T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -175,9 +175,9 @@
       "pts": 8
      },
      {
-      "mon": "Torkoal",
-      "w": 158,
-      "l": 48,
+      "mon": "Arcanine-Hisui",
+      "w": 36,
+      "l": 11,
       "pts": 8
      }
     ]
@@ -367,9 +367,9 @@
       "pts": 9
      },
      {
-      "mon": "Incineroar",
-      "w": 236,
-      "l": 91,
+      "mon": "Dondozo",
+      "w": 172,
+      "l": 74,
       "pts": 8
      }
     ]
@@ -559,9 +559,9 @@
       "pts": 9
      },
      {
-      "mon": "Incineroar",
-      "w": 236,
-      "l": 91,
+      "mon": "Dondozo",
+      "w": 172,
+      "l": 74,
       "pts": 8
      }
     ]
@@ -711,9 +711,9 @@
       "pts": -13
      },
      {
-      "mon": "Tyranitar",
-      "w": 43,
-      "l": 48,
+      "mon": "Gholdengo",
+      "w": 57,
+      "l": 58,
       "pts": -11
      },
      {
@@ -723,9 +723,9 @@
       "pts": -11
      },
      {
-      "mon": "Gholdengo",
-      "w": 57,
-      "l": 58,
+      "mon": "Tyranitar",
+      "w": 43,
+      "l": 48,
       "pts": -11
      }
     ],
@@ -743,15 +743,15 @@
       "pts": 8
      },
      {
-      "mon": "Heatran",
-      "w": 108,
-      "l": 63,
-      "pts": 6
-     },
-     {
       "mon": "Primarina",
       "w": 58,
       "l": 32,
+      "pts": 6
+     },
+     {
+      "mon": "Regidrago",
+      "w": 93,
+      "l": 66,
       "pts": 6
      }
     ]
@@ -941,9 +941,9 @@
       "pts": 9
      },
      {
-      "mon": "Incineroar",
-      "w": 236,
-      "l": 91,
+      "mon": "Dondozo",
+      "w": 172,
+      "l": 74,
       "pts": 8
      }
     ]
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
-      "mon": "Heatran",
-      "w": 113,
-      "l": 59,
-      "pts": 10
-     },
-     {
       "mon": "Whimsicott",
       "w": 53,
       "l": 26,
+      "pts": 10
+     },
+     {
+      "mon": "Froslass",
+      "w": 71,
+      "l": 35,
       "pts": 10
      }
     ]
@@ -1320,9 +1320,9 @@
       "pts": 9
      },
      {
-      "mon": "Incineroar",
-      "w": 236,
-      "l": 91,
+      "mon": "Dondozo",
+      "w": 172,
+      "l": 74,
       "pts": 8
      }
     ]
@@ -1996,15 +1996,15 @@
     ],
     "good": [
      {
-      "mon": "Milotic",
-      "w": 50,
-      "l": 13,
-      "pts": 13
-     },
-     {
       "mon": "Indeedee-F",
       "w": 38,
       "l": 20,
+      "pts": 13
+     },
+     {
+      "mon": "Milotic",
+      "w": 50,
+      "l": 13,
       "pts": 13
      },
      {
@@ -2335,15 +2335,15 @@
       "pts": 14
      },
      {
-      "mon": "Milotic",
-      "w": 208,
-      "l": 62,
-      "pts": 14
-     },
-     {
       "mon": "Tyranitar",
       "w": 199,
       "l": 60,
+      "pts": 14
+     },
+     {
+      "mon": "Milotic",
+      "w": 208,
+      "l": 62,
       "pts": 14
      },
      {
@@ -2665,15 +2665,15 @@
       "pts": -8
      },
      {
-      "mon": "Froslass",
-      "w": 24,
-      "l": 30,
-      "pts": -6
-     },
-     {
       "mon": "Salamence",
       "w": 23,
       "l": 33,
+      "pts": -6
+     },
+     {
+      "mon": "Froslass",
+      "w": 24,
+      "l": 30,
       "pts": -6
      }
     ],
@@ -2685,6 +2685,12 @@
       "pts": 10
      },
      {
+      "mon": "Raichu",
+      "w": 40,
+      "l": 18,
+      "pts": 8
+     },
+     {
       "mon": "Floette-Eternal",
       "w": 33,
       "l": 14,
@@ -2694,12 +2700,6 @@
       "mon": "Incineroar",
       "w": 29,
       "l": 14,
-      "pts": 8
-     },
-     {
-      "mon": "Raichu",
-      "w": 40,
-      "l": 18,
       "pts": 8
      }
     ]
@@ -3015,7 +3015,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-28T02:27:22.000Z",
+ "trialsTo": "2026-12-28T02:36:36.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3034,24 +3034,24 @@
    },
    "sim": null,
    "foes": {
-    "games": 479,
+    "games": 483,
     "weak": [
      {
       "mon": "Delphox",
-      "w": 91,
-      "l": 107,
+      "w": 92,
+      "l": 108,
       "pts": -7
      },
      {
       "mon": "Sylveon",
-      "w": 108,
-      "l": 115,
+      "w": 109,
+      "l": 116,
       "pts": -7
      },
      {
       "mon": "Salamence",
-      "w": 103,
-      "l": 113,
+      "w": 105,
+      "l": 114,
       "pts": -6
      }
     ],
@@ -3076,7 +3076,7 @@
      },
      {
       "mon": "Indeedee-F",
-      "w": 27,
+      "w": 28,
       "l": 17,
       "pts": 7
      }
@@ -3204,31 +3204,31 @@
    },
    "sim": null,
    "foes": {
-    "games": 669,
+    "games": 671,
     "weak": [
      {
       "mon": "Arcanine-Hisui",
       "w": 10,
-      "l": 20,
+      "l": 21,
       "pts": -14
      },
      {
       "mon": "Milotic",
       "w": 28,
-      "l": 26,
-      "pts": -11
+      "l": 27,
+      "pts": -12
      },
      {
       "mon": "Metagross",
       "w": 16,
-      "l": 22,
-      "pts": -10
+      "l": 23,
+      "pts": -11
      },
      {
       "mon": "Indeedee",
       "w": 8,
-      "l": 15,
-      "pts": -9
+      "l": 16,
+      "pts": -10
      }
     ],
     "good": [
@@ -3239,22 +3239,22 @@
       "pts": 8
      },
      {
-      "mon": "Torkoal",
-      "w": 30,
-      "l": 5,
-      "pts": 8
-     },
-     {
       "mon": "Froslass",
       "w": 128,
       "l": 37,
       "pts": 8
      },
      {
+      "mon": "Torkoal",
+      "w": 30,
+      "l": 5,
+      "pts": 8
+     },
+     {
       "mon": "Pelipper",
       "w": 46,
       "l": 11,
-      "pts": 6
+      "pts": 7
      }
     ]
    },
@@ -3532,7 +3532,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1725,
+    "games": 1730,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3547,15 +3547,15 @@
       "pts": -13
      },
      {
-      "mon": "Froslass",
-      "w": 151,
-      "l": 169,
+      "mon": "Torkoal",
+      "w": 60,
+      "l": 58,
       "pts": -7
      },
      {
-      "mon": "Torkoal",
-      "w": 59,
-      "l": 58,
+      "mon": "Froslass",
+      "w": 151,
+      "l": 169,
       "pts": -7
      }
     ],
@@ -3879,7 +3879,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1725,
+    "games": 1730,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3894,15 +3894,15 @@
       "pts": -13
      },
      {
-      "mon": "Froslass",
-      "w": 151,
-      "l": 169,
+      "mon": "Torkoal",
+      "w": 60,
+      "l": 58,
       "pts": -7
      },
      {
-      "mon": "Torkoal",
-      "w": 59,
-      "l": 58,
+      "mon": "Froslass",
+      "w": 151,
+      "l": 169,
       "pts": -7
      }
     ],
@@ -4065,21 +4065,21 @@
       "pts": -11
      },
      {
-      "mon": "Tyranitar",
-      "w": 7,
-      "l": 13,
-      "pts": -9
-     },
-     {
       "mon": "Indeedee-F",
       "w": 12,
       "l": 18,
       "pts": -9
      },
      {
-      "mon": "Whimsicott",
-      "w": 22,
-      "l": 16,
+      "mon": "Tyranitar",
+      "w": 7,
+      "l": 13,
+      "pts": -9
+     },
+     {
+      "mon": "Gardevoir",
+      "w": 9,
+      "l": 12,
       "pts": -6
      }
     ],
@@ -4272,9 +4272,9 @@
       "pts": 9
      },
      {
-      "mon": "Incineroar",
-      "w": 236,
-      "l": 91,
+      "mon": "Dondozo",
+      "w": 172,
+      "l": 74,
       "pts": 8
      }
     ]
@@ -4448,9 +4448,9 @@
       "pts": 8
      },
      {
-      "mon": "Torkoal",
-      "w": 158,
-      "l": 48,
+      "mon": "Arcanine-Hisui",
+      "w": 36,
+      "l": 11,
       "pts": 8
      }
     ]
@@ -4625,9 +4625,9 @@
       "pts": 8
      },
      {
-      "mon": "Torkoal",
-      "w": 158,
-      "l": 48,
+      "mon": "Arcanine-Hisui",
+      "w": 36,
+      "l": 11,
       "pts": 8
      }
     ]
@@ -4802,9 +4802,9 @@
       "pts": 8
      },
      {
-      "mon": "Gholdengo",
-      "w": 108,
-      "l": 42,
+      "mon": "Tyranitar",
+      "w": 90,
+      "l": 37,
       "pts": 8
      }
     ]
