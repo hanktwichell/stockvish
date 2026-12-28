@@ -2057,4 +2057,5 @@ The first three can't be told apart. On the normal ladder v1.9 won 64% with the 
   | against v1.12, first 49 games (the page is made from these) | 49.8 | 50.2 | **63.5** (+13.3 ±5.6 over the old page) |
   | against v1.12, the next 59 games | 44.0 | 53.8 | **61.2** (+7.3 ±5.5) |
   | against v1.9 | 55.3 | 61.7 | 64.7 (+3.0 ±5.4) |
+  | over all our teams | 52.0 | 62.5 | 62.3 (-0.2 ±5.4) |
   Its first plan, Kingambit and Ceruledge in front with Ninetales-Alola and Staraptor behind, v1.12 never played against f14. The simulation is kinder than the ladder: 50 to 54% for the old page, 39% won.
