@@ -2684,3 +2684,20 @@ The rule stays: goes on at +0.0022 or more over `c128`, lower end above zero, on
 - **Not a rescue, said so nobody is tempted later:** "but the newest Salamence would be recognised in 95%" is true and would be tuning to one opponent, which the brief forbids. It would be worth nothing against strangers.
 - **Count now:** 10 levers failed, 1 kept.
 - Price B (what leaning costs against `a64`'s drawn guess) still runs, about an hour; only a price.
+
+## Rehearsing our plans at preview: DROPPED (read once, 20:49 UTC)
+
+600 fresh pairings, seed 31, helpers 2, 7 and 8. Command: `python3 candidate/lab/rehearse.py rehearse.1.txt rehearse.201.txt rehearse.401.txt`. Raw and reading: `candidate/results/phase1/rehearse/`.
+
+| Choosing the plan by | Gain a game over today's preview | Another plan in |
+|---|---|---|
+| **the rule: `c128`'s look and 850 rehearsal games** | **-0.17 ± 0.56** (needed +1.0) | 216 of 600 |
+| the same, 2,000 games (doesn't fit into a preview) | +0.03 ± 0.55 | 220 |
+| `c128`'s look alone | **-0.97 ± 0.54** | 191 |
+| 24 true games against the one opponent, scored against the other | -0.27 ± 0.67 | |
+
+- **Expected:** 35% to pass. **Happened:** nothing at all, and with the second opponent the same (v1.4's kind of preview -0.35 ± 0.83, Metagross +0.01 ± 0.74).
+- **Decision by the rule: DROPPED.** The second condition (better than the look alone, +0.80 ± 0.58) only holds because the look alone is worse than today's choice; it means nothing here.
+- **A hint of mine was wrong.** From old data I had read that plans differ by 9.5 points and that `c128`'s look picks better ones (+1.19 ± 0.92). On fresh pairings plans differ by 5.6 points and the look picks worse ones. The old number came from looking again at used data; it was marked as a hint and never quoted as strength, and that caution was right.
+- **What it teaches:** among the plans our preview already lists, today's choice can't be improved by anything we can do in time. Even 24 true games a plan don't help. What a preview that finds plans outside its list could win is not measured.
+- **Count now:** 11 levers failed, 1 kept.
