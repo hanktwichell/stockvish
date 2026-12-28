@@ -24,6 +24,10 @@ Its replay at the ladder machine's speed came in at 20:41: wide with 8 bits 51.1
 - **Closed or open sheets:** no difference shown; v1.5 in Versus 57.5 and 56.2 against Tyranitar, 55.2 and 54.7 against Dragonite (each ± 2 or so).
 - **Judging who wins:** the one place where work has paid. Loss better than `c64`: `r8` 0.0035 (gave +1.5 at one second), `c128` 0.0064. So 0.0023 is worth about a point.
 
+**Which machines count:** the strength test and, as proposed, the final test run on cloud machines like our helpers: four cores with AMX and VNNI. There the wide network with 8 bits gets 0.52 of the steps of the narrow one with 8 bits (ladder machine: 0.55).
+
+**After this page (22:10):** the wide network's first course brought +0.00228 [0.00202, 0.00255] over `c128`; three more follow on games the helpers still hold. Then 16,000 games against `r8` decide which one fights.
+
 **The levers, best first**
 
 | | 1. Teach the wide network properly | 2. The right network in battle |

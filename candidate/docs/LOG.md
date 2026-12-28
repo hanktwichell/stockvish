@@ -2772,3 +2772,11 @@ Salamence's own count (`match/steps.sh`, its 36 recorded moves), its program at 
 - **Compared by eye with earlier readings** (other games, so roughly): `c64` 0, `r8` +0.0035, `c128` +0.0064, `w1` about +0.0087.
 - **What it isn't:** strength. Not one game has been played by it, and the wide network gets only about half the steps on our machines. A network is judged by games.
 - **Belief now:** that the taught wide network ends as our battle network: 45% (15% before).
+
+## Decided by the manager before course 2 and before any 8-bit game (22:06 UTC)
+
+1. **`r8` against `c128`, both 8 bits, starts now, split fixed:** machine 0 (this one) lots 1 to 20, machine 1 (helper 1) lots 1 to 20, 100 pairs each, **8,000 games**, seeds 43001 to 43020 and 43101 to 43120. Nothing is read before all are there. `python3 candidate/lab/rounds/final.py all DIR 0,1 20 100` on `N.I.games` (it calls A "new", here `r8`, and B "c64", here `c128`). Rule as written: lower end above 50, `r8` fights. Speeds of both sides are given for each machine; a difference in the ratio is a finding.
+2. **The match that decides which network fights: taught wide against `r8`,** both 8 bits, one second, **16,000 games**, new seeds from 45001, one look. Lower end above 50: the wide one is kept and fights. Otherwise `r8` fights. It replaces the 16,000 against `c128`. If `r8` loses to `c128` in match 1 (upper end below 50), the opponent is `c128` instead.
+3. **Which wide network plays it:** the last one if the look after course 4 passes (0.0022 in all, lower end above zero). If that fails, `w1`, which has met the stricter old bar. One of the two, no choosing by eye.
+4. If the wide one wins, a Showdown check of it, same form as tonight's.
+5. **Which machines:** all matches here, the strength test and, as proposed, the final test run on cloud machines of one kind: four cores with AMX and VNNI. There the wide network with 8 bits gets 0.52 of the steps of the narrow one with 8 bits. On a machine without AMX, such as the ladder's, the ratio is 0.55, close to it.
