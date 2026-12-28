@@ -743,3 +743,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence (builder's 972fb1032, its summary files read, not recomputed from single games):** 51.9 ± 1.8 against round 5 in 2,000 quick games. Loss (a) better by 0.00033 [0.00008, 0.00062], (b) by 0.00033 [0.00010, 0.00059], both clear.
 - **Decision, by the rule:** goes on, no warning; player 304b8391, round 7 runs. The loss gain is worth about +0.15 quick points, so most of the +1.9 is probably luck. Odds unchanged: 40% for the deciding match.
 - **Dates (builder's):** longer-search test about 18:20 UTC (8 of 45 shards at 11:15), leaning test about 18:30 to 18:45.
+
+## 2026-12-28 13:23: round 7 shows nothing new; the deciding match may come forward
+
+- **Evidence (builder's 17c9f21dd, summary files read, no single games there to recompute):** 50.0 ± 1.8 against round 6. Loss (a) 0.00021 [-0.00007, 0.00048], (b) 0.00002 [-0.00023, 0.00028], neither clear. Goes on by the rule, player 7863906f; first of the two in a row for the warning. Builder's odds for the deciding match: 35% (40% before).
+- **Question (builder):** if round 8 has neither clear as well, end the rounds and play the deciding match with round 8's network?
+- **Decision, before round 8 is read:** yes. Same opponent, 16,000 games at one second, new seeds, lower end above 50, one look; it replaces the match after round 10. If either reading is clear, on to round 10. The match doesn't wait for the longer-search test. No one-second result of these rounds was seen, and an earlier network makes passing no easier.
+- **Asked of the builder, before either reading:** what happens if the match is missed and the longer searches pass (a new lever with its own rule and match); single games of the deciding match committed.
