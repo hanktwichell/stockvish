@@ -2665,3 +2665,22 @@ The network after round 8 (`dcc70495`) against `c64` (v1.5's battle network), de
 - **0.3 s a step, not the 0.75 I guessed:** 12,000 steps take about an hour, the whole run about 1.5.
 - **120,000 games came after the window,** so the reading will be sharp: about ± 0.0004.
 The rule stays: goes on at +0.0022 or more over `c128`, lower end above zero, one look (`swarm/loss.w1.txt` on helper 1's branch).
+
+## Telling an engine in time: DROPPED, narrowly on both counts (read once, 20:34 UTC)
+
+6,000 games (1,000 a kind, seed 77, 100 steps), read on the 500 odd ones of each. Reader and program as frozen (`ef6935b5af2f`, `68cd09529c52`). Command: `python3 candidate/lab/tell.py tell77.txt`. Raw and reading: `candidate/results/phase1/tell/`.
+
+| Share of turns in which we would lean | 0 known games | 1 | 2 | 3 and more | Rule after three |
+|---|---|---|---|---|---|
+| Metagross's search | 13% | 39% | 57% | **68%** [65, 72] | at least 75: **missed** |
+| Salamence's search (`a64`) | 23% | 66% | 88% | 95% [94, 97] | at least 75: held |
+| copy of people, draws | 0% | 0% | 0% | 0% | at most 3: held |
+| `a64`'s guess drawn (taught) | 2% | 8% | 10% | **11%** [8, 13] | at most 10: **missed** |
+| `b64`'s guess drawn (stranger) | 2% | 7% | 9% | 10% [8, 13] | at most 10: held at its edge |
+
+- **Expected:** 25% to pass. **Happened:** missed on both sides at once, so a different bar couldn't have saved it: a stricter one leans on fewer engines, a softer one on more people who draw.
+- **Decision by the rule: DROPPED.** No third form, as agreed. Leaning on the likeliest reply is thereby closed in all its forms.
+- **What it did show:** an engine whose search is our own is recognised after three games (95%), and the copy of people is never taken for one. An opponent who plays three games like an engine and then like the copy would still be leaned on in 82, 60 and 41% of the turns of its next three games; that alone would have cost several points a game each time.
+- **Not a rescue, said so nobody is tempted later:** "but the newest Salamence would be recognised in 95%" is true and would be tuning to one opponent, which the brief forbids. It would be worth nothing against strangers.
+- **Count now:** 10 levers failed, 1 kept.
+- Price B (what leaning costs against `a64`'s drawn guess) still runs, about an hour; only a price.
