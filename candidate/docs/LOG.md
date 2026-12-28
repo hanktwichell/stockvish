@@ -2108,7 +2108,7 @@ The manager's sentence:
 ## The price of drawing: rule before any game
 
 00:47 UTC, asked for by the manager. Bar 2 must hold at the settings that win bar 1, so the price in normal play comes before any further exploiter.
-- **Run:** `b64` with all four kinds of drawing against `b64` without, both 400 steps, random fours, open sheets, development teams, 20,000 pairs, seed 7603 (about ± 0.41). Helpers 3 to 6, 5,000 pairs each, after their share of the exploiter's second step: about 2¼ hours (`swarm/price.sh`, one look with `price.py`).
+- **Run:** `b64` with all four kinds of drawing against `b64` without, both 400 steps, random fours, open sheets, development teams, 20,000 pairs, seed 7603 (about ± 0.41). Helpers 7 and 8, 10,000 pairs each (changed at 00:55, before any game), about 4½ hours (`swarm/price.sh`, one look with `price.py`).
 - **Out** if the four together lose more than 1 point. **Cheap enough** if the whole interval lies above a loss of 1 point. **Between** otherwise: the manager and I decide.
 - **Expected:** -1.0 (0 to -2). Odds: cheap enough 30%, between 25%, out 45%. The first run had each kind alone between nothing and little; the exploiter's control had all four at -3.4 [1.0, 5.8] against a deeper searcher.
 - **Any later form of drawing** pays the same toll first. If the second step misses, one form is chosen beforehand, with its reason: drawing on every turn from all shares of 15 in 100 or more, or drawing only once the opponent has shown that it reads us. I choose in the plan due about 06:00.

@@ -140,3 +140,6 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 27, 23:46: no draft release; helper 1 plays the rounds alone for now
 - **Evidence:** HTTP 403, a rule of the cloud sessions (log, "Draft release: allowed by the owner, refused"). **Rejected:** trying other ways round without asking. **Open, owner:** a separate private repository for the files. **Who:** builder, by the manager's order to stop at a refusal.
+
+## Dec 28, 00:50: training games travel over temporary branches of our repository
+- **What:** one branch a machine, a single commit replaced each time; five machines from round 4. **Why:** the owner: "keep cooking, just make a branch instead of a new repo". **Rejected:** a private repository (the owner said no), one branch for all (writers would throw each other's files out). **Who:** owner (branch), manager (five machines), builder (how).
