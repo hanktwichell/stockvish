@@ -123,7 +123,12 @@ impl Table {
         let me = v[0].1.side;
         let opts = self.allowed();
         let mended = fitting(&v[0].1.battle, me, &opts).is_empty();
-        if mended { for q in &mut v { relock(&mut q.1.battle, me, &opts) } }
+        // (first a seal: a guessed set of theirs with Imprison may close moves that the request leaves open)
+        if mended {
+            let mut s = v[0].1.battle; unseal(&mut s, me);
+            if fitting(&s, me, &opts).is_empty() { for q in &mut v { relock(&mut q.1.battle, me, &opts) } }
+            if fitting(&v[0].1.battle, me, &opts).is_empty() { for q in &mut v { unseal(&mut q.1.battle, me) } }
+        }
         let b = v[0].1.battle;
         let text = |c: &Choice| b.choice_string(me, c);
         let open = fitting(&b, me, &opts);
@@ -169,6 +174,8 @@ fn relock(b: &mut Battle, me: usize, opts: &[Vec<String>]) {
         if let [i] = open[..] { if i < m.nmoves as usize { if choice { m.vol.choice_lock = Some(m.moves[i]) } else { m.vol.encore_turns = 1; m.vol.encore_move = i as u8 } } }
     }
 }
+/// Takes Imprison's seal off our moves. Showdown hides a true seal from our last active Pokémon: it then refuses the move and asks again.
+fn unseal(b: &mut Battle, me: usize) { for slot in 0..2 { if let Some(m) = b.mon_mut(Pos::new(1 - me, slot)) { m.vol.imprison = false } } }
 fn main() {
     let path = std::env::var("SAL_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin").into());
     let set = std::env::var("SAL_SET").unwrap_or_default();
@@ -215,6 +222,19 @@ mod tests {
                 for s in 0..2 { let m = p.battle.sides[s].mons.iter().find(|m| m.status == Status::Slp).unwrap(); if m.status_turns + 1 == left { early[s] += w } else { assert_eq!(m.status_turns, left) } }
             } }
             for e in early { assert!((e / all - share).abs() < 0.03, "{slept} turns asleep, {moves:?}: {} of the worlds, not {share}", e / all) }
+        }
+    }
+    /// Moves we think sealed by Imprison but which the request leaves open are played, not Struggle.
+    #[test]
+    fn the_request_overrules_a_seal() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+        for (theirs, pp, right) in [(["Psychic", "Protect", "Trick Room", "Imprison"], [5, 5, 5, 0], vec!["move 1", "move 2", "move 3"]), (["Expanding Force", "Protect", "Trick Room", "Imprison"], [0, 5, 5, 0], vec!["move 2", "move 3"])] {
+            let right: Vec<&str> = right.into_iter().map(|x| if x == "move 1" { "move 1 1" } else { x }).collect();
+            t.state = serde_json::json!({"side": 0, "request": "move", "turn": 26, "options": [right, ["pass"]], "sides": [
+                {"pokemon": [{"species": "Farigiraf", "active": 0, "hpPercent": 60, "status": "", "item": "sitrusberry", "moves": ["Psychic", "Protect", "Trick Room", "Sunny Day"], "pp": pp, "volatiles": []}]},
+                {"pokemon": [{"species": "Farigiraf", "active": 0, "hpPercent": 60, "status": "", "item": "colburberry", "moves": theirs, "volatiles": ["imprison"]}]}]});
+            let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
+            assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == best), "{say}"); assert!(say.contains(" mended"), "{say}");
         }
     }
     /// A lock remembered wrongly must not lead to a choice Showdown refuses: its request decides.

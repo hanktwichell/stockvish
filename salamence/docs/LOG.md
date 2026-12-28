@@ -702,3 +702,15 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 - **v1.4 gives the same illegal answer** on both positions. The fault is older than v1.6, and v1.4 has it on the ladder too. It should be rare: it needs Imprison and hardly any PP left.
 - **What it means for rule 3.** The rule said no fault of its own, and it is not rewritten because v1.4 shares the fault: **`823bb98dc` as frozen does not pass.** Decided now, after seeing the fault and the score above: the match goes on to its 1,200 games a version, and its wins count as they fall. With fewer wins than v1.4 the candidate fails, and the repair is no reason to play it again. With at least as many, the repaired build, which differs only where the engine's answer would have been refused, must first play 400 more games of the same kind (both opponents, final3 teams, seed `final3b`) without any fault before it gets the number.
 - **The repair** (written, not yet built or tested, since the match is timed): when none of our choices fits the request, the seal is taken off first, then the locks are repaired as before. Test: `the_request_overrules_a_seal`.
+
+**Rule 3's match is over** (01:22-10:46 UTC, Dec 28; `match/results/v1.6/`). 1,200 games a version on the same teams and seeds, no tiles:
+
+| against | v1.6 candidate | v1.4 |
+|---|---|---|
+| Dragonite v1.12 | 366 of 600, 61.0% +- 3.5 | 360 of 600, 60.0% +- 3.6 |
+| Tyranitar v1.12 | 332 of 600, 55.3% +- 3.7 | 319 of 600, 53.2% +- 4.0 |
+| together | 698 of 1,200, 58.2% +- 2.6 | 679 of 1,200, 56.6% +- 2.7 |
+
+- Difference on the same 600 pairs: +1.6 +- 3.7 points. Not fewer wins, so that half of the rule is met; the match by itself doesn't show that v1.6 is stronger.
+- Faults: only the two illegal answers in one game described above; so `823bb98dc` does not pass as it is.
+- The repair is built: the first draft didn't compile, now `the_request_overrules_a_seal` passes, both constructed positions get a move the request allows, and nothing changes where the engine's choices fit the request. It now plays the 400 games set down above (100 pairs against each opponent, seed `final3b`, logs kept).
