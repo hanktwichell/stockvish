@@ -198,3 +198,5 @@ at 1,000 games. (An honest estimate does not show that better play was not there
 - **A sharper measure of the search's settings**: `regret` lets each setting choose in the same positions and takes a much longer search's figures for what the choice gives away. The guesses (32),
   steer and `fine` were settled at 1,000 to 4,000 lines and with `r1` or `r3`; on the ladder 2 s give several times as many, where more guesses may matter. First run: `regret1.sh`, 5,400 s.
   It only says what to play: a setting goes on the ladder by a match with its own rule, as always.
+- **Reading the foe's sets holds with longer thinking: the match is passed.** `read=1:again=1` against without, `f2`, 1,600 lines: 50.9% ±1.2 (5,968 games) and 51.7% ±1.1 (6,472), read together once both were done: **51.3% ±0.8** (12,440 games, [50.5, 52.1]).
+  About 9 rating points. For 1.2 the run on a local Showdown server must still be clean (`train/scripts/sd13.sh`, begun 00:01 UTC Dec 28); until then `VERSION` stays 1.1. The first run of `regret1.sh` was stopped for it after a minute and is begun again after it.
