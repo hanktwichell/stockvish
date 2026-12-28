@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-28 20:58 UTC
+Updated: 2026-12-28 22:06 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -50,7 +50,7 @@ Calendar: final candidate frozen about Jan 8, final tests Jan 8 to 11, reserve t
 
 0. Swarm plan (`candidate/docs/SWARM.md`, checked with changes, see LOG.md): the builder starts two helper sessions for a 4-hour test of training apart. Six more start when it passes; check the raw files at once. First kill point about Dec 29, strength test Jan 5 to 7. The final test, brought up to date by Dec 30, goes to the owner, who must say yes by Jan 7.
 1. Each queued test: recompute from the raw file, apply its rule, add to [LOG.md](../LOG.md), tell the owner.
-2. Next readings: wide network's first course about 22:00 on Dec 28 (rule in LOG.md, "the plan past the newest Salamence"); Showdown check of dcc70495 against c64 in the night (8,000 paired games, helpers 2 to 8); then dcc70495 against the wide network, both 8 bits. Closed on Dec 28: training rounds, longer searches, leaning on the likeliest reply, rehearsal at preview, telling an engine by its moves. Plan: `candidate/docs/PAST_SALAMENCE.md` on the builder's branch.
+2. Next readings: Showdown check of dcc70495 against c64 about 01:10 on Dec 29 (8,000 paired games, helpers 2 to 8; lower end above 50 = shown); dcc70495 against the wide network c128, both 8 bits, 8,000 games, running; the wide network's first course passed (+0.00228), courses 2 to 4 on helpers 3, 4, 5 until about 05:30, then one look and 16,000 games against dcc70495 (rules in LOG.md, "the wide network learns"). Closed on Dec 28: training rounds, longer searches, leaning on the likeliest reply, rehearsal at preview, telling an engine by its moves. Plan: `candidate/docs/PAST_SALAMENCE.md` on the builder's branch.
 3. Salamence v1.5 won 733 of 1,200 (enough) but gave one illegal answer, so its rule is not met; v1.4 stays the base until the owner or a repaired version settles it. Follow its tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.
 
 ## Waiting on the owner (unanswered; don't nag)

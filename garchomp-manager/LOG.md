@@ -835,3 +835,13 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Correction (builder's e9ddec08d; pool.py and gen.sh read by me):** the training games take their teams from three pools from which every development and locked team is taken out. The builder's log line and my entry of 20:30 were wrong. 59 of the 100 match teams share five of six Pokemon with a training team; the gain doesn't follow that (neither close +1.05 ± 1.55, one +1.79 ± 0.93, both +1.42 ± 1.14; described only).
 - **Decision:** the Showdown check needs no half with fresh teams: all 8,000 paired games with development teams. New teams come with the strength test.
 - **Builder's odds** of passing the strength test by Jan 7: 45% (50% against a narrow v1.7, 20% against a wide one).
+
+## 2026-12-28 22:06: the wide network learns: first course +0.00228, goes on
+
+- **Evidence (builder's reading, result file read, not recomputed; no games played by it):** after one course c128 judges 150,002 unseen games better by 0.00228 [0.00202, 0.00255]. Asked: 0.0008; this afternoon's stricter 0.0022 is met too.
+- **Decision, by the rule:** three more courses, one after another on helpers 3, 4 and 5, which still have the older games; the network travels, not the games. They start after the Showdown check (about 01:10), done about 05:30. Then one look.
+- **Gap closed before course 2:** the last network plays the match if the look passes; if not, the first course's network w1 plays, having met the stricter rule. Never both.
+- **The match that decides (changed before any game):** taught wide against r8, both 8 bits, one second, 16,000 games, lower end above 50 = the wide one fights, otherwise r8. It replaces 16,000 games against c128. If r8 loses to c128, c128 is the opponent.
+- **r8 against c128, both 8 bits, 8,000 games:** helper 1 and the builder's machine start now, one look at the end. On our machines the wide one makes about 0.52 of r8's steps.
+- **Price of leaning against a player who draws well:** -11.15 ± 1.47 (builder's number). The lever stays closed.
+- **Showdown check of r8:** no fault so far, done about 01:10 UTC.
