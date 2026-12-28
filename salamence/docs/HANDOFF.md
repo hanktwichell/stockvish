@@ -7,7 +7,7 @@
   - player, memory file and `pv=7200` as v1.4
   - keep the folder it was built in: the networks, `nets/ladder.bin` and `nets/habit.json` are found from there
 - With AMX leave `pvgrid=1` out. It then plays v1.5's preview and networks, and is v1.5 with the repairs below.
-- **To check on the ladder machine before any game**: at the preview the info line should end in `judge both`. `judge battle` means the machine was too slow for the wide network and it plays without it. Expect about 28 searches (14-57 were counted there with the build `d08099d32`); this very commit has not been timed there.
+- **To check on the ladder machine before any game**: at the preview the info line should end in `judge both`. `judge battle` means the machine was too slow for the wide network and it plays without it. This commit was timed there on December 28: `judge both` in 47 of 48 previews, median 39 searches (12-63), 7.2-7.4 s with start-up.
 - Results without AMX: against v1.4 in the simulator 52.9% +- 1.5 at 28 searches to 45, 55.5% +- 1.4 at 15 to 35. In Showdown against Dragonite v1.12 and Tyranitar v1.12, 1,200 games: 698 wins, v1.4 679 on the same games, +1.6 +- 3.7 points, **which alone does not show it to be stronger.**
 - Those 1,200 games were played by `823bb98dc`, which gave two illegal answers in one of them. `8b0896f8a` adds only the repair, which acts when none of the engine's choices is one the request allows. It played 400 more such games without a fault (239 won).
 - Repaired, both older than v1.6 (v1.4 has them too):
