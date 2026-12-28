@@ -1,6 +1,23 @@
 # For the integrator: Stockvish Salamence
 
+## v1.6
+- **Build it from commit `8b0896f8a`**, not from the tip or from main: that source made the program that was tested (sha256 `6f7ea2d67a5246ec18272791fb784fcfff9c4a14edcab554db53cce6af69806b` on the machine it was tested on; the folder it is built in changes the sum).
+- **For machines without AMX, such as the ladder's.** Same two networks as v1.5 (sums below), and one more setting, `pvgrid=1`:
+  - `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own:pvgrid=1"`; **`$SAL_NET` not set**
+  - player, memory file and `pv=7200` as v1.4
+  - keep the folder it was built in: the networks, `nets/ladder.bin` and `nets/habit.json` are found from there
+- With AMX leave `pvgrid=1` out. It then plays v1.5's preview and networks, and is v1.5 with the repairs below.
+- **To check on the ladder machine before any game**: at the preview the info line should end in `judge both`. `judge battle` means the machine was too slow for the wide network and it plays without it. Expect about 28 searches (14-57 were counted there with the build `d08099d32`); this very commit has not been timed there.
+- Results without AMX: against v1.4 in the simulator 52.9% +- 1.5 at 28 searches to 45, 55.5% +- 1.4 at 15 to 35. In Showdown against Dragonite v1.12 and Tyranitar v1.12, 1,200 games: 698 wins, v1.4 679 on the same games, +1.6 +- 3.7 points, **which alone does not show it to be stronger.**
+- Those 1,200 games were played by `823bb98dc`, which gave two illegal answers in one of them. `8b0896f8a` adds only the repair, which acts when none of the engine's choices is one the request allows. It played 400 more such games without a fault (239 won).
+- Repaired, both older than v1.6 (v1.4 has them too):
+  - a Zoroark of ours beside the Pokémon it is disguised as (v1.5's illegal answer)
+  - every move we have left sealed by Imprison: Showdown still lists them for the last active Pokémon, the engine answered Struggle and the harness fell back. It cost nothing, since Showdown makes it Struggle anyway. Six such positions, caught in real games: v1.4 gives the illegal answer in all six, `8b0896f8a` in none.
+- Slowest move 2.4 s, slowest preview 8.3 s at `pv=8000`; 7200 was not played in a match.
+- Not tested: people, best of three with open sheets, Dragonite v1.13.
+
 ## v1.5
+- **Kept off the ladder** (December 27): it needs AMX to have time for its preview, and the ladder machine has none. The switch was stopped before it took effect. Use v1.6 there.
 - **Build it from commit `79534031b`**, not from the tip or from main: that source made the program that was tested (sha256 `0fd0431d8a52e5c44c430ad76765711d5c9d2d100539f59165778beec6f6b25b` on the machine it was tested on; the folder it is built in changes the sum). Later commits hold documents, results and v1.6's unfinished work.
 - **Two new networks and one new setting (`pvnet=own`), or it plays as something untested:**
   - `salamence/nets/v15-battle.bin` (sha256 `46a47ab693b508e1b9360b57335503a60ff9013268de551b2bafe6f3c75bb050`), now the default network. **`$SAL_NET` must not be set**, or must point to this file: `nets/salamence.bin` is still v1.4's

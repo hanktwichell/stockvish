@@ -23,10 +23,23 @@ On 147 other locked teams, drawn afresh for v1.5, against newer versions:
 | Dragonite v1.9 | 362-238 | **60.3%** | 369-231 | **61.5%** | 57.8-65.2 |
 | Tyranitar v1.10 | 353-247 | **58.8%** | 364-236 | **60.7%** | 57.0-64.3 |
 
+On 110 more locked teams, drawn afresh for v1.6, against newer versions still, both without the processor's matrix tiles, as on the ladder machine:
+
+| Opponent | v1.4 won-lost | Score | v1.6 won-lost | Score | Interval |
+|---|---|---|---|---|---|
+| Dragonite v1.12 | 360-240 | **60.0%** | 366-234 | **61.0%** | 57.5-64.5 |
+| Tyranitar v1.12 | 319-281 | **53.2%** | 332-268 | **55.3%** | 51.6-59.0 |
+
 It beat all it played, but **the target isn't met**: 65% against each of Dragonite v1.5 and v1.6 and Tyranitar v1.2 and v1.3, with the
 interval above 60%, over 2,000 games. Only Dragonite v1.5 reaches 65%, and over 600 games; v1.2 and later haven't played those four. Preparing for
 the opponent didn't help v1.0 (736 of 1,200 against 738 of the same games without). Dragonite v1.7 and Tyranitar v1.6 played their
 ladder settings, with their memory of earlier games.
+
+**v1.6** is v1.5 made to run on the ladder machine, whose processor has no matrix tiles, so that v1.5's preview hardly got to search there. With
+`pvgrid=1` the wide network judges only the likeliest world and the battle network does the rest. At that machine's counted numbers of preview searches it beats v1.4 in the
+simulator with 52.9% +- 1.5 (28 searches to 45) and 55.5% +- 1.4 (15 to 35), 3,600 games each. In the 1,200 Showdown games above it won 698 and v1.4 679:
++1.6 +- 3.7 points, no gain that shows by itself. **On a machine with tiles it is no stronger than v1.5**: `pvgrid=1` scored 49.3% +- 1.5 against it, so leave that setting out there.
+It also no longer gives an illegal answer when what it remembers of locked or sealed moves disagrees with Showdown's request.
 
 **v1.5** has two new networks from 900,000 more games against itself: one for battles, and a wider one that judges better but slower, for team preview.
 It won 733 of those 1,200 games and v1.4 715: +1.5 [-2.0, +5.0] points, no gain that shows by itself; in the simulator it beats v1.4 with 53.4% +- 1.5
@@ -73,7 +86,7 @@ expect less of it against someone met for the first time. Where the same two tea
 Build with the machine's own instructions, or it is several times slower: `RUSTFLAGS="-C target-cpu=native" cargo build --release`.
 `target/release/salamence-engine` speaks the command protocol of `engine/docs/ARCHITECTURE.md`, so the harness plays it with
 `eng:2000:cts:pv=8000:ad:mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=TEAMS:path=.../salamence-engine` and
-`SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own` (v1.5). `$SAL_NET`: another network than `nets/v15-battle.bin`; `$SAL_SET`:
+`SAL_SET=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own` (v1.5, v1.6 on a machine with AMX; v1.6 without AMX adds `:pvgrid=1`). `$SAL_NET`: another network than `nets/v15-battle.bin`; `$SAL_SET`:
 settings as `key=value:key=value` (`src/player.rs`; also `worlds=`, `pworlds=`). It uses one core.
 `mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk` is the memory of opponents, one file for all of them, kept by the harness and shared with our other engines; `past=0` and `mend=0` in `$SAL_SET`
 turn off the engine's use of it and the mending of guesses. On the ladder the file holds names: never in the repository.
