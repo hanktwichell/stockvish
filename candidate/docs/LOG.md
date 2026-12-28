@@ -2586,3 +2586,9 @@ Rule of 05:11: goes on if the gain against Metagross's search is clear of zero *
 - **What it is worth knowing:** the largest gain against an engine of another family that we have found, and the largest loss against anybody else. It pays only if the opponent is an engine of this kind with better than about 74% (10.86 against 3.84). Nothing here says that we can know this in time; that would be another lever with its own rule.
 - **Limits:** open sheets, given fours, simulator, no model of ladder players in either arm; the +3.84 is not strength of our build.
 - Raw: `../results/phase1/reply/`. Command: `python3 candidate/lab/reply.py DIR 7701:1667:834 7702:1667:833 7703:1666:833`.
+
+## Rehearsal check starts: 850 quick games a plan decide (18:36 UTC)
+
+Quick games a second on one core, four at a time, slowest tenth (middle): helper 2 1,530 (1,757), helper 7 **1,181** (1,408), helper 8 1,206 (1,544). Three seconds of the slowest, divided by four plans: 885, rounded down **DECIDE = 850**. Fixed before the first pairing.
+- Helper 2 pairings 1 to 200, helper 7 201 to 400, helper 8 401 to 600: `bash candidate/lab/swarm/rehearse.sh /root/swarm claude/garchomp-helper-K FIRST LAST 850`.
+- Reading, once, when all three say ALL DONE: `python3 candidate/lab/rehearse.py rehearse.1.txt rehearse.201.txt rehearse.401.txt`.
