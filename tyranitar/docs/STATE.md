@@ -1,20 +1,20 @@
 # Tyranitar: state
 
-Updated: 2026-12-28 09:18 UTC
+Updated: 2026-12-28 09:35 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
 (`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen. Now: a confirmation run of a new team, `N2`, for the current ladder field (the owner's original brief).
-The engine stays v1.12's play; a team that passes would make v1.13 a **team update**, and the owner is to be told so.
+If `N2` passes it is recorded as **v1.12 with a new team**, with no version bump: v1.13 is reserved for the next engine version that passes.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
 | v1.12.0 | in play, normal and best-of-three ladders, since 2026-12-27 14:30 UTC | `fb5280ef8`, merged to `main` as `c4cf797ed` | below | see [PLAYER.md](PLAYER.md), v1.12: gain on real ladder turns; 422-378 against v1.11 (not behind; lead within the error); Salamence -3.6 ± 4.1 (-2.9 ± 2.8 with a recheck), Dragonite +0.6 ± 4.0 |
 | v1.11.0 | replaced by v1.12; still the baseline in the matches below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
-| `cand13` | **failed and dropped**, not sent; the number v1.13 goes to the next candidate that passes | none (not pushed) | see Running now | 798-802 against v1.12 at 2 s a move |
+| `cand13` | **failed and dropped**, not sent; the number v1.13 goes to the next engine version that passes | none (not pushed) | see Running now | 798-802 against v1.12 at 2 s a move |
 | v1.10.0 | replaced by v1.11 | `c1970a17d` | | 849-751 against v1.9 |
 
 v1.12 ladder settings (`FILE` is the memory file, `.../` the build folder):
@@ -39,9 +39,11 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 about 2.5 to 3 hours. Finished parts are skipped on restart. Marker `S/w13/run3.done`, results `S/w13/r3/`; read `python3 S/w13/read3.py N2`.
 - `N2` and Team S, 1,600 new games each, the same games for both, seeds 9101-9140; v1.12 (`S/te40`) at 0.5 s against Dragonite v1.7 with the test
   teams, hidden (`S/w13/tm.sh`).
-- **Rule, set beforehand:** passes if `N2` is ahead of Team S by more than the 95% error, with no errors. Pass: v1.13 = this team in
-  `tyranitar/teams/ours.txt`, engine playing as v1.12; then docs, version, tests, merge `main`, safety run, push, Integrator. Fail: tell the owner,
-  not sent.
+- **Rule, set beforehand:** passes if `N2` is ahead of Team S by more than the 95% error, with no errors. Pass: add it to `tyranitar/teams/ours.txt` and the
+  docs (**no version bump**), tests and a short safety run, push, send the Integrator commit, team file, spreads and result. Fail: send the
+  Integrator the result; no ladder.
+- On the ladder: the Integrator chooses teams for normal-ladder rounds (it says the owner left that to it); best of three with a new team needs the
+  owner's yes first. Compare `N2`'s round with v1.12's Team S round (158-92): only the team differs.
 - Caution: Milotic in Team S gained in the same kind of test and showed nothing on the ladder, so **the ladder has the last word**.
 
 `N2` (from `S/w13/t/N2.txt`, all level 50, format `gen9championsvgc2026regmd`):
@@ -68,18 +70,28 @@ other four are dropped.
 **Before this** (done): the set-guess screen (dropped: repair -0.8 ± 4.0, seeing their sheet +2.9 ± 4.0) and `cand13` (failed: 798-802 against
 v1.12); both in [DECISIONS.md](DECISIONS.md).
 
-**v1.12 elsewhere:** Versus, v1.11's match settings: Dragonite 57.7% open / 56.7% hidden, Salamence v1.4 48.4% / 44.8% (no drop from v1.11 confirmed);
-Elo 1918 ± 25 (v1.11 1934 ± 24). Integrator: normal-ladder round with Team A-Volcarona 130-120; adjusted for opponents v1.12 minus v1.11 = -17 ± 75;
-now 250 games with Team S.
+**v1.12 on the ladder** (Integrator, Dec 28 09:34 UTC), opponent-adjusted differences:
+
+| Round, 250 games | Result | Compared with |
+|---|---|---|
+| Team A-Volcarona | 130-120 | v1.11 -17 ± 75; v1.10 +23 ± 76 |
+| Team S (our spreads), mean opponent 1953 | 158-92 | v1.9, same team (175-75, mean opponent 1914): -76 ± 96, not shown different |
+| the same round | 158-92 | Salamence v1.4 with Team S Snow: **-156 ± 88, clearly behind** |
+| Team A (run5 built-02), original spreads, since 09:33 UTC | running | v1.10 went 152-99 |
+
+Over 500 games **v1.12 isn't shown ahead of v1.9 to v1.11 on the ladder**: the gains in self-play and simulation haven't been showing up there.
+
+**v1.12 in Versus's matches** (v1.11's match settings): Dragonite 57.7% open / 56.7% hidden, Salamence v1.4 48.4% / 44.8% (no drop from v1.11
+confirmed); Elo 1918 ± 25 (v1.11 1934 ± 24).
 
 **Match settings** (Versus's): `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` and `TYR_LADDER` unset, for v1.12 as for v1.10 and v1.11.
 
-## Next steps: v1.13
-The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged, then v1.14; nothing after that. Same pass rules
-as before ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
+## Next steps
+The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged. Same pass rules as before
+([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read the confirmation by its rule. If it passes, make v1.13 as above and tell the owner that it is a team update. If it fails, tell the owner.
-2. Then v1.14. Nothing after v1.14 is authorised. Not another judge refit, no more work on set guesses.
+1. Read the `N2` confirmation by its rule and act as above.
+2. Next engine work (v1.13): **first find out why gains in our tests don't show on the ladder**, before training anything else.
 3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 
 Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents; one shared memory of all our engines' games; why we use Protect less than Salamence. What v1.12 changed and how it was measured: [PLAYER.md](PLAYER.md), "v1.12"; its networks learned from the games
@@ -88,7 +100,7 @@ those measures used, so scores on them no longer count.
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
 - With hidden sheets v1.12 is behind Salamence v1.4 (44.8% ± 2.2). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
-- The v1.12 gains on ladder turns are replayed turns, not games.
+- The v1.12 gains on ladder turns are replayed turns, not games; on the ladder v1.12 isn't shown ahead of earlier versions.
 - `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed (3 s; checks unchanged) only in
   `S/exp13/tyra`: carry that into the next candidate.
 - "errors" counted in some runs are refused Protects under a hidden Imprison: harmless.

@@ -215,3 +215,17 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   (Salamencite); sets in [STATE.md](STATE.md).
 - Confirmation: `N2` and Team S, the same 1,600 new games each (seeds 9101-9140); passes if ahead by more than the 95% error, with no errors. If it
   passes, v1.13 is this team with v1.12's play; if not, the owner is told and it is not sent.
+
+## 2026-12-28: a passing `N2` is v1.12 with a new team, not v1.13 (suggested by the Integrator, agreed by the session, 09:35 UTC)
+- Replaces the "v1.13 is this team" and "v1.13 would then be a team update" parts of the two entries above about `N2` and new teams.
+- Why: the engine is unchanged, and the site compares versions and teams separately. No version bump; v1.13, and the owner's approval for it on both
+  ladders, stays reserved for the next engine version that passes.
+- If `N2` passes: add it to `teams/ours.txt` and the docs, tests and a short safety run, push, send the Integrator commit, team file, spreads and
+  result. The Integrator chooses teams for normal-ladder rounds (it says the owner left that to it). Best of three with a new team needs the owner's
+  yes first. If it fails: send the Integrator the result; no ladder.
+- On the ladder, compare its round with v1.12's Team S round (158-92), as only the team differs.
+
+## 2026-12-28: v1.13 starts by finding why test gains don't show on the ladder (session)
+- Why: over 500 ladder games v1.12 isn't shown ahead of v1.9 to v1.11 (with Team S, minus v1.9 = -76 ± 96; with Team A-Volcarona, minus v1.11 =
+  -17 ± 75), and it is clearly behind Salamence v1.4 with Team S Snow (-156 ± 88), though self-play and simulation showed gains.
+- What: do this before training anything else.
