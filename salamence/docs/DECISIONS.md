@@ -202,3 +202,8 @@ entry that overturns one names it.
 
 ## D43. v1.6 goes to rule 3's match (Dec 28, 01:22)
 - What: the match of D41 started. Why: the check added before its games passed, 15 preview searches against v1.4's 35: 55.5% ± 1.4 over 3,600 games (rule 1: 52.9% ± 1.5). Decided: session, by the rules.
+
+## D44. Rule 3 after two illegal answers (Dec 28, about 03:30). Completes D41
+- What: the frozen `823bb98dc` does not pass rule 3 (no fault). The match still runs to its 1,200 games a version and its wins count. Fewer wins than v1.4: the candidate fails, with no replay. At least as many: the repaired build must play 400 more games (both opponents, `teams/final3.txt`, seed `final3b`) without any fault before it gets the number v1.6.
+- Why: the rule is not rewritten because v1.4 shares the fault. Likely cause, reproduced on constructed positions only: the engine believes Imprison seals all usable moves and answers Struggle. The repaired build differs only where the answer would have been refused.
+- Note: **decided after seeing the fault and a partial score** (v1.6 minus v1.4 -7.0 ± 8.2 on 100 pairs). Decided: session.
