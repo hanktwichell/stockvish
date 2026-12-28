@@ -59,6 +59,7 @@ Salamence v1.5 has new networks for the battle and for team preview. It isn't on
 level with v1.4 on Showdown (+1.5 points, -2.0 to +5.0). Tyranitar's settings are those of the round below.
 
 - **Salamence v1.5 beat Dragonite v1.13 1,108-917 (54.7% ± 2.0) with open sheets**, a smaller gap than between v1.4 and v1.12 (4.8 points, ± 2.9). See `results/salamence25/RESULTS.md`.
+- **Dragonite v1.13 and Tyranitar v1.12 were level, 1,021-1,004 (50.4% ± 2.3), with open sheets.** Dragonite did 8.1 points better (± 2.8) than v1.12 did. See `results/tyranitar21/RESULTS.md`.
 
 ## Tyranitar v1.12, Dragonite v1.12 and Salamence v1.4
 
