@@ -1,14 +1,15 @@
 # Versus: state
 
-Updated: 2026-12-28 00:48 UTC
+Updated: 2026-12-28 01:04 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
 
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
 final scores and keeps the engine Elo page. The round between Dragonite v1.13, Salamence v1.5 and Tyranitar v1.12 (six matches) started
-about 00:49 UTC Dec 28, expected to end about 09:30-10:30 UTC. The last round (with Dragonite v1.12 and Salamence v1.4) is final and on
-`main` (`966b8a19f`, merge `b884af5e3`). Next: take each match as it finishes, then refit the Elo.
+about 00:58-01:03 UTC Dec 28 and is running, expected to end about 09:30-11:00 UTC. Its live pages are on `main` (`5e6352ab4`) and live, per
+the integrator. The last round (with Dragonite v1.12 and Salamence v1.4) is final and on `main` (`966b8a19f`, merge `b884af5e3`).
+Next: take each match as it finishes, then refit the Elo. The owner asked to keep going and to be told when it's done.
 
 ## Versions
 
@@ -31,7 +32,9 @@ recorded here.
 ## Running now
 
 The round of Dec 28, set up in `1428b56a0`. Tests how the three newest versions do against each other. Each match has one cloud session
-(title not recorded) on branch `claude/versus-<name>`; started about 00:49 UTC Dec 28, expected end about 09:30-10:30 UTC.
+on branch `claude/versus-<name>`, titled "Versus: <A> vs <B>, open/closed sheets", with "(2nd machine)" added for `tyranitar21`,
+`salamence25` and `salamence26`. All six reported a clean short test, AMX present and a first push; all six branches had match games pushed
+by 01:04 UTC. Started about 00:58-01:03 UTC Dec 28, expected end about 09:30-11:00 UTC.
 
 | Name | Match | Sheets, games | Compare with | Setup commits (`run.sh` header) |
 |---|---|---|---|---|
@@ -42,13 +45,16 @@ The round of Dec 28, set up in `1428b56a0`. Tests how the three newest versions 
 | `salamence25` | Dragonite v1.13 - Salamence v1.5 | open, 2,025 | `salamence23` | `d113`, `s14`, `s15` |
 | `salamence26` | Dragonite v1.13 - Salamence v1.5 | closed, 2,250 | `salamence24` | `d113`, `s14`, `s15` |
 
-- Test games on the Versus machine were clean for `tyranitar21`, `22`, `salamence25` and `26`. The match sessions' own short tests had not
-  reported, and none of the six branches was on the remote when this was written.
+- Session ids: `tyranitar21` `session_012Cc21VKEa2LZja6pMNEph1`; `tyranitar22` `session_012Cc21WtnUFw7YeGTSJLcYN`; `tyranitar23`
+  `session_012Cc21YpvLrRJ1dTrXziAas`; `tyranitar24` `session_012Cc21V52KFDwARN6yS3JdK`; `salamence25` `session_012Cc21W4wsLZgfJpVAWX8Td`;
+  `salamence26` `session_012Cc21YbMmSCcm1ZE3JiHDV`.
+- The first sessions for `tyranitar21`, `salamence25` and `salamence26` landed on machines without AMX and stopped before setup with no games
+  played; they were told not to start or push.
 - Dragonite is side A in `salamence23` to `26` alike.
 
 ## Next steps
 
-1. **Check that each match session started:** its branch appears and its short test is clean.
+1. **Watch the six matches** until they end (expected about 09:30-11:00 UTC).
 2. **As each match finishes:** `tools/take.sh <name>` (`PLANNED=2025` for open sheets); `tools/fin3.py` (open) or `tools/fin2.py` (closed),
    compared as in the table above; `python3 report.py results/<name>/games.jsonl`; write the "How to read it" notes (examples in
    `tools/`); `tools/done.sh`; tell the owner the final score. `take.sh` resolves a merge conflict in `elo/elo.json` with `main`'s copy.
@@ -60,11 +66,12 @@ The round of Dec 28, set up in `1428b56a0`. Tests how the three newest versions 
 
    then from `versus/` run `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 elo.py ../ladder/games.json elo/elo.json`; update the notes in
    `elo/index.html` and the README; send the commit to the integrator and the results to the engine sessions.
-4. **Waits on the integrator:** merging `1428b56a0` (sent; not on `main` at this update).
-5. **Waits on the owner:** whether to play matches with Metagross v0.3. Asked, no answer yet.
+4. **Waits on the owner:** whether to play matches with Metagross v0.3. Asked, no answer yet.
 
 ## Open questions and known faults
 
+- **`met` in open sheets:** `RUNNING.md` says it is 2 and 3 in a set's second and third game, but the `salamence25` session reports 1 and 2,
+  the same as finished matches such as `salamence23`. The document is not fixed yet.
 - **Salamence v1.5 without AMX** has a slow preview; its matches and Dragonite v1.13's need a machine with AMX.
 - **Salamence v1.5 fault:** a Zoroark on its own team can lead to an illegal move. Look at the fallbacks for teams with one.
 - **Dragonite v1.13's moves** are Salamence v1.4's: `moved` in `games.jsonl` counts them, `moverFailed` in `trouble` its failures.
@@ -88,6 +95,7 @@ Not known to be missing otherwise: match games and hourly memory copies are on t
 ## How to work on it
 
 - When an expected match report is late, check the match branches and sessions: a session stopped by a usage limit may not resume by itself.
+- A new cloud session can land on a machine without AMX: start another session with the same settings and branch.
 - A match on a new machine: `versus/RUNNING.md`. Setup about 10 minutes (`versus/setup.sh /tmp/w NAME=COMMIT...`), a 3-minute dry run, then
   8 to 9 hours of play, two games at a time on at least 4 processors. Salamence and Metagross need AMX (`lscpu | grep amx_tile`).
 - Live page, from `versus/`: `PLANNED=<games> ./live.sh results/<name> <name> "<title>"`. Background commands stop after 2 hours: restart both.
