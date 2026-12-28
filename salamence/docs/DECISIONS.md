@@ -218,3 +218,8 @@ entry that overturns one names it.
 - Why: not fewer wins than v1.4 (698 to 679 of 1,200), 400 games of the repaired build without a fault (D44), and the illegal answer caught in real games, explained and repaired. Imprison never came up in the 400 games; numbering waited for the catch.
 - Evidence of the repair: six caught positions, illegal with v1.4 and `823bb98dc`, legal with `8b0896f8a`; 1,203 replays without a fault. Not shown stronger than v1.4 by the Showdown match alone (+1.6 ± 3.7).
 - Decided: session.
+
+## D47. v1.7 starts with 8-bit weights by VNNI, on every machine (Dec 28, about 13:15)
+- What: `w8=1`, off by default. Rule for the first tests, set before any game: of (a) wide with 8 bits and (b) narrow with 8 bits, each against v1.6's battle play (equal time, 400 ms, no tiles, 4,000 games), the higher goes on if its lower end is above 50%; otherwise neither.
+- Why: the wide network judges better but costs about twice the time (D26, `e128` 52.4% ± 1.3 at equal search size). With 8 bits it takes 28.1 us a position against 61.2 without tiles.
+- Rejected: AMX int8, slower than VNNI for matrices this small (24.5 us against 17.9 for the wide network's products); one way serves every machine. Decided: session.

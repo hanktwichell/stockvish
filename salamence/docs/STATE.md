@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2026-12-28 13:12 UTC
+Updated: 2026-12-28 13:20 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. **v1.6 is final and numbered (`8b0896f8a`), for machines without AMX only** (`pvgrid=1`); v1.5 is too slow at preview
-there. The owner is being asked about v1.6 now, **no yes yet**; the integrator has been asked to time it on the ladder machine, not to switch. Nothing is running here. Next: 8-bit weights, not started.
+there. The owner is being asked about v1.6 now, **no yes yet**; the integrator has been asked to time it on the ladder machine, not to switch. Now: v1.7's first tests (8-bit weights, so that battles can use the wide network) are running here.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -33,7 +33,17 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-Nothing. No match or training of this session is running.
+### 1. v1.7's first tests (`S/v17.arena.sh`, detached; started about 13:20 Dec 28)
+8-bit weights by AVX-512 VNNI (`src/big.rs`, player setting `w8=1`, `$SAL_EIGHT=1` for the tools; off by default; commits `0ff519b72`, `6fd012789`). Per position without tiles: wide network 61.2 -> 28.1 us,
+narrow 15.4 -> 11.9. AMX int8 was slower and is dropped. From `salamence/`, build of `6fd012789` (`S/bin/arena-v17a`):
+```
+export SAL_NOTILES=1; X=ms=400:floor=1
+target/release/arena sal:nets/v15-preview.bin:$X:w8=1 sal:nets/v15-battle.bin:$X 2000 4 9701 teams/dev.txt same   # (a) wide, 8 bits
+target/release/arena sal:nets/v15-battle.bin:$X:w8=1 sal:nets/v15-battle.bin:$X 2000 4 9702 teams/dev.txt same    # (b) narrow, 8 bits
+```
+- 4,000 games each, about 2.3 hours a part by a 20-game timing: expected end about 18:00. **Nothing else heavy meanwhile.**
+- Output `S/w/v17/a.log`, `b.log` (markers `a.ok`, `b.ok`, `done`), not pushed. A rerun skips finished parts.
+- **Rule, set before any game:** whichever of (a) and (b) scores more goes on if its lower end is above 50%; otherwise neither does.
 
 ### Finished (LOG.md has each)
 - **v1.6's fault check:** the repaired build's 400 games (`final3b`, ended 12:24 Dec 28; `match/results/v1.6/repair/`): 239 won, 59.8% ± 4.4, no illegal answer or fallback. Imprison never came up in them.
@@ -68,7 +78,7 @@ Nothing. No match or training of this session is running.
 1. **Owner:** yes or no on v1.6 for the ladder (being asked). No switch without it.
 2. Get the integrator's timing of `8b0896f8a` on the ladder machine.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **Next work, not started:** 8-bit weights so that battles can use the wide network (AMX int8 here, VNNI on the ladder machine). The Garchomp builder left it to us and gets the result, good or bad.
+4. **v1.7:** read the 8-bit tests (Running now, 1) by their rule, record in LOG.md; give the Garchomp builder the result, good or bad.
 5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches (v1.4 +6.3 ± 7.0, v1.5 +3.3 ± 7.4 points, second half minus first); nothing changed for it.
 
 ## Open questions and known faults
