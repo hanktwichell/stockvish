@@ -207,3 +207,8 @@ entry that overturns one names it.
 - What: the frozen `823bb98dc` does not pass rule 3 (no fault). The match still runs to its 1,200 games a version and its wins count. Fewer wins than v1.4: the candidate fails, with no replay. At least as many: the repaired build must play 400 more games (both opponents, `teams/final3.txt`, seed `final3b`) without any fault before it gets the number v1.6.
 - Why: the rule is not rewritten because v1.4 shares the fault. Likely cause, reproduced on constructed positions only: the engine believes Imprison seals all usable moves and answers Struggle. The repaired build differs only where the answer would have been refused.
 - Note: **decided after seeing the fault and a partial score** (v1.6 minus v1.4 -7.0 ± 8.2 on 100 pairs). Decided: session.
+
+## D45. After rule 3's match: fault check, then 8-bit weights (Dec 28, about 10:50)
+- What: the repaired build (`8b0896f8a`) plays D44's 400 games (`final3b`). With no fault it is numbered v1.6; the owner is asked before any ladder switch. Next work: 8-bit weights so that battles can use the wide network.
+- Why: D44's condition applies: 698 of 1,200 against v1.4's 679 (+1.6 ± 3.7 on the same pairs), not fewer wins; `823bb98dc` itself fails on two illegal answers. For 8-bit: `e128` against `c64` at equal search size 52.4% ± 1.3. The Garchomp builder left that work to this session.
+- Decided: session (by D44's rule).
