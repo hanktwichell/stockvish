@@ -1,0 +1,118 @@
+|t:|1798445477
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2226
+|player|p2|Opponent|169|2047
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Gardevoir, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Rhyperior, L50, F|
+|teampreview|4
+|
+|t:|1798445486
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Gardevoir|Gardevoir, L50, M|100/100
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798445488
+|detailschange|p2a: Gardevoir|Gardevoir-Mega, L50, M
+|-mega|p2a: Gardevoir|Gardevoir|Gardevoirite
+|move|p2b: Indeedee|Helping Hand|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Helping Hand|[of] p2b: Indeedee
+|move|p1a: Ninetales|Blizzard|p2a: Gardevoir|[spread] p2a,p2b
+|-damage|p2a: Gardevoir|64/100
+|-damage|p2b: Indeedee|61/100
+|move|p2a: Gardevoir|Expanding Force|p1b: Ceruledge|[spread] p1a,p1b
+|-damage|p1a: Ninetales|0 fnt
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1a: Ninetales
+|faint|p1b: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798445489
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Gardevoir|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|turn|2
+|
+|t:|1798445491
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Gardevoir|Protect|p2a: Gardevoir
+|-singleturn|p2a: Gardevoir|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Gardevoir|[spread] p2b
+|-activate|p2a: Gardevoir|move: Protect
+|-damage|p2b: Indeedee|0 fnt
+|faint|p2b: Indeedee
+|move|p1b: Staraptor|Brave Bird|p2a: Gardevoir
+|-activate|p2a: Gardevoir|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798445492
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Psychic Seed
+|-boost|p2b: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798445494
+|move|p2b: Sneasler|Acrobatics|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|40/192
+|move|p1a: Regidrago|Dragon Energy|p2a: Gardevoir|[spread] p2b
+|-immune|p2a: Gardevoir
+|-damage|p2b: Sneasler|29/100
+|move|p1b: Staraptor|Brave Bird|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Staraptor|25/192|[from] Recoil
+|move|p2a: Gardevoir|Expanding Force|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Regidrago|60/277
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798445495
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798445496
+|move|p1a: Regidrago|Dragon Energy|p2a: Gardevoir|[spread] p2b
+|-immune|p2a: Gardevoir
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|63/100
+|move|p2b: Regidrago|Dragon Energy|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|win|Opponent
