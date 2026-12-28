@@ -69,8 +69,8 @@ for k in 1 2 3 4 5 6; do for o in dragonite112 tyranitar112; do for v in 16 14; 
 - v1.5's final match: `match/results/v1.5/`.
 
 ### 4. Ladder (other machine, run by the integrator)
-- Team S Snow: v1.3 finished, 155 of 250 (62.0%); v1.2 147 of 253; v1.4 114 of 184 and goes on. Integrator's fit, allowing for opponents: v1.3 over v1.2 +73 ± 68 rating points,
-  v1.4 over v1.3 +1 ± 71. Then Team A Fake Out. The integrator suggests shuffling the next version with v1.4: **needs the owner's yes**.
+- Team S Snow is over for both (integrator, 00:39 Dec 28): v1.4 158 of 250 (63.2%), v1.3 155 of 251. Fit allowing for opponents: v1.4 over v1.3 +18 ± 66 rating points, no
+  difference shown (earlier, v1.3 over v1.2 +73 ± 68). **v1.4 goes on with Team A Fake Out, 250 games.** The integrator suggests shuffling the next version with v1.4: **needs the owner's yes**.
 
 ### 5. Other projects
 - Versus, v1.4 against the newest (final 00:30 Dec 28): Tyranitar v1.12 closed 55.2% ± 2.2, open 51.6% ± 2.2; Dragonite v1.12 closed 64.6% ± 2.1, open 59.6% ± 2.3.
