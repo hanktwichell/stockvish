@@ -2503,3 +2503,6 @@ Rule of 06:22: goes on if the lower end of 32,000 quick games is above 50. Same 
 - Raw: `../results/phase1/deep/`. Commands: `lab/swarm/deep.sh`, `lab/swarm/deeploss.py`.
 
 **Started here meanwhile:** our build against itself at full time with the development teams, 2 s a move and 6.8 s at preview, 300 games with closed and 300 with open sheets, looking for faults and slow answers only (`build/faults.sh`, without `reply=1`).
+
+
+**The manager (18:06 UTC):** longer searches dropped, agreed. **If the deciding match is passed: no more rounds of either kind,** round 8's network goes into the candidate; this replaces the "five more rounds" of 06:10. If missed: training of this kind is closed, the base goes back to v1.5's networks. Decided before the match is read. Wanted with its reading: one page on what carries us past the newest Salamence if tonight brings one pass or none.
