@@ -759,3 +759,7 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 
 **Steps of a 2 s move on the ladder machine** (integrator, 18:34 UTC, Dec 28; `match/steps.sh`, live games beside it; geometric means over 36 moves, medians in brackets): narrow 1,623 (1,300) and, again, 1,628 (1,216); wide with 8 bits 1,001 (700); narrow with 8 bits 1,822 (1,276). The other two of the 38 moves gave no line with steps. So the wide network gets 0.616 of the narrow one's steps there, and the narrow one with 8 bits 1.12 times.
 - **The replay as set down above, numbers fixed before any game:** wide with 8 bits, 308 steps, against narrow without, 500 (about what 400 ms gave in test (a)), 4,000 games, seed 9704. If the lower end isn't above 50%: narrow with 8 bits, 561 steps, against 500, 4,000 games, seed 9705, same rule. Both after the preview test.
+
+**v1.7's preview: passed** (19:12 UTC, Dec 28; seed 9703). The wide network for the whole preview, 27 searches, against v1.6's preview, 39 searches: **51.1% +- 1.5** (3,600 games). The lower end, 49.6, is above the 48.5 asked for, so v1.7 uses the wide network for the whole preview. That it is stronger than v1.6's isn't shown. The ladder machine managed 32 searches (25-41), more than the 27 played here.
+- If battles stay with the narrow network, that is `pvnet=own:w8=1` without `pvgrid`; if they get the wide one, `SAL_NET=nets/v15-preview.bin` and `w8=1`.
+- The replay of test (a) at the ladder machine's ratio (308 steps against 500, seed 9704) began right after.
