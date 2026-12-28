@@ -2640,5 +2640,21 @@ Our build against itself in real Showdown, development teams, 2 s a move, two ga
 | open | 300 | 6,502 | none | 2,023 ms | 6,855 ms |
 
 - **Expected:** no faults, moves about 2.1 s. **Happened:** that. Bar 6 (moves within 3 s, preview under 8 s) holds in these games. Small trials of mine ran beside it at times (18:08 to 18:13, 18:36 to 18:42), so the single slowest answers are if anything too high.
-- **What it doesn't show:** 600 clean games allow a true rate of up to about 1 fault in 200 games (95%). The fault known from v1.5 (disguised Zoroark) had its own games on Dec 27. A new base means doing this again.
+- **What it doesn't show:** 600 clean games allow a true rate of up to about 1 fault in 200 games (95%). The fault known from v1.5 (disguised Zoroark) had its own games this morning (06:55 UTC, Dec 28). A new base means doing this again.
 - No score is printed or kept as evidence: it's the same build on both sides.
+
+## The deciding match: PASSED, 51.54 ± 0.65 over 16,000 games at one second (read once, 20:27 UTC)
+
+The network after round 8 (`dcc70495`) against `c64` (v1.5's battle network), development teams, given leads, one second a move, helpers 1, 3, 4, 5 and 6, seeds 40101 to 40616, by pairs. Rule, written before: lower end above 50. Command: `python3 candidate/lab/rounds/final.py all DIR`. Every single game: `candidate/results/phase1/final_match/games.tar.xz`.
+
+| | Score of the new network |
+|---|---|
+| all | **51.54 ± 0.65** [50.88, 52.19], 8,246 of 16,000 |
+| helper 1 / 3 / 4 / 5 / 6 | 51.9 ± 1.5 / 51.2 ± 1.4 / 51.0 ± 1.5 / 52.1 ± 1.5 / 51.4 ± 1.4 |
+| time a turn | 1,111 ms and 1,111 ms |
+
+- **Expected:** +0.4 to +0.7, odds 30%. **Happened:** more than expected, on all five machines, above the best quick reading (51.1 ± 0.9 after round 5). My rule of thumb "one second shows half of the quick gain" was wrong here.
+- **Decision by the rule: KEEP.** The first lever of ours that is kept. `dcc70495` goes into the candidate's battles. No more rounds of this kind. Teaching the wide network is allowed once.
+- **What it doesn't show:** nothing about real Showdown, hidden sets, preview, people, or v1.7. The network and `c64` are close relatives, searching alike on the same teams that the training games used; both are strangers to nothing here. It's a lead from the simulator; the decision on strength is the 8,000 games in Showdown.
+- **Count of levers with a finished test:** 9 failed (planning for a blind opponent, judge from finished games, averaging at preview, habit reader, keeping what won, three switches, drawing, longer searches in training, everybody's likeliest reply), 1 passed. At 2.5% false alarms each, one pass in ten tests by luck has about a 22% chance before looking at how clear it is; at 4.6 standard errors this one is not luck.
+- **Belief now:** true gain at one second +1.5, in Showdown about +1 (gains have shrunk there before).
