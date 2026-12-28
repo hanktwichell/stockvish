@@ -829,3 +829,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
   2. No 5 million fresh games: courses 2 to 4 use the older games already on helper 1. Saves 33 machine-hours and about 11 GB through the public repository (GitHub counts 2.5 GB).
   3. Showdown check of round 8's network against c64 tonight on helpers 2 to 8: 8,000 paired games, 2 s, closed sheets, one look, lower end above 50; half with development teams, half with teams no training game used.
   4. After that round 8's network against the wide one, both 8 bits, 8,000 games at one second.
+
+## 2026-12-28 20:58: correction: the deciding match's teams were NOT training teams
+
+- **Correction (builder's e9ddec08d; pool.py and gen.sh read by me):** the training games take their teams from three pools from which every development and locked team is taken out. The builder's log line and my entry of 20:30 were wrong. 59 of the 100 match teams share five of six Pokemon with a training team; the gain doesn't follow that (neither close +1.05 ± 1.55, one +1.79 ± 0.93, both +1.42 ± 1.14; described only).
+- **Decision:** the Showdown check needs no half with fresh teams: all 8,000 paired games with development teams. New teams come with the strength test.
+- **Builder's odds** of passing the strength test by Jan 7: 45% (50% against a narrow v1.7, 20% against a wide one).
