@@ -2064,3 +2064,8 @@ The manager's sentence:
 ## The repository's new name isn't the cause
 
 23:47 UTC. The owner wrote to me: "repo is now /stockvish". Checked with reads only: GitHub's programming interface answers from here to the old name alone, and calls it `hanktwichell/stockvish` itself (the same repository); `git` reaches it under both names. So the refusal of 23:46 stands, and nothing was tried again. New helper sessions get the new address once it is shown to work for them.
+
+
+## The four new machines may join the full-time run
+
+00:01 UTC. All four passed the self-play check and played the 200 pairs as exactly the same games. Seconds a choice at 400 steps: helper 3 0.165, helper 4 0.167, helper 5 0.168, helper 6 0.190; this machine on the same pairs 0.140 (0.140 to 0.189 over that whole run). All are inside the band written before, all slower than this machine was on those pairs: so they search about 15 to 26% fewer steps in a second than it did then. Both sides of a pair share it. The time a choice of each machine is reported beside the result. Their pairs run since 23:58. Round 2 of the self-play trains since 23:52.
