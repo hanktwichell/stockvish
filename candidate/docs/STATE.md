@@ -13,7 +13,7 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 |---|---|---|---|
 | Rounds 6 to 10 of self-play (`lab/rounds/`), then the deciding match against `c64`, 16,000 games at one second | helpers 1, 3 to 6; match on all | round 10 about 18:30 to 19:30, match in the night | 40% |
 | "Answering their likeliest reply" (`reply=1`), one second (`lab/swarm/reply.sh`) | helpers 2, 7, 8 | once, about 18:45: `python3 candidate/lab/reply.py DIR 7701:1667:834 7702:1667:833 7703:1666:833` | 40% |
-| Longer searches in the training games (`lab/swarm/deep.sh`), parent `6c590582`, control round 6 | this machine | once, about 19:30, all four `W/deep/match.*.txt`, lower end above 50 | 30% |
+| Longer searches in the training games (`lab/swarm/deep.sh`), parent `6c590582`, control round 6 | this machine | once, about 18:20, all four `W/deep/match.*.txt`, lower end above 50 | 30% |
 
 **Next:** if the reply lever passes, the guard match in real Showdown starts at once (`match/real.sh`, `real.py`; rule and the manager's three additions in the log, 08:44; it proves no gain). **What follows the deciding match, for both outcomes:** log, "What happens after the deciding match".
 
@@ -43,7 +43,7 @@ Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; bet
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Next steps
-1. Read the three running tests by their rules (table above), log, send to the manager. The rounds stop early only by the manager's rules of 07:22 (log): none held after round 5.
+1. Read the three running tests by their rules (table above), log, send to the manager. The rounds stop early only by the manager's rules of 07:22 (log): none held after round 5; round 6: 51.9 ± 1.8, both losses clear.
 2. After round 10 the wide network once, for preview only, from `c128`, with a check of its own.
 3. Still owed: fault check of our build at full time on normal teams on a quiet machine; bar 3's habit half; `store.py own:W:N clear` on every helper at the end.
 4. **Dec 30 and Jan 3:** [`FINAL_TEST.md`](FINAL_TEST.md) is at its fifth version (Dec 27, 16:20); check the newest engines again, count fresh teams, reserve the final test's set first. If games go through a draft release, `store.txt` must name the repository `hanktwichell/vgc-engine` (the new name is refused from here).

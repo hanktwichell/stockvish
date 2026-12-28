@@ -2397,3 +2397,18 @@ Rule from Dec 27: we search 400 steps and draw our move on four kinds of turn, t
 - Command: `python3 candidate/lab/exploiter.py FILE 4000`; raw: `../results/phase1/exploiter/copy2.txt.xz`, reading `read2.txt`.
 
 **Longer searches have started** (09:39): parent `6c590582`, control round 6, shards 10001 to 10045, this machine alone. About 8 hours of games, 45 minutes of training, an hour of match: read about 19:30 UTC.
+
+
+## Round 6: 51.9 ± 1.8, goes on; both losses clear (11:16 UTC)
+
+| | Result | |
+|---|---|---|
+| Round 6 v round 5, 2,000 quick games | **51.9 ± 1.8** | goes on, player `304b8391`, 382 shards |
+| Loss (a) held back | +0.00033 [0.00008, 0.00062] | clear |
+| (b) next four shards | +0.00033 [0.00010, 0.00059] | clear |
+
+- **Expected:** a little over 50, (b) near zero as in round 5. **Happened:** (b) is back to the size of round 4, now clear. Warning 1 doesn't fire. **Round 7 goes on.**
+- By the yardstick this loss is worth about +0.15 quick points. The match's +1.9 has an interval of ± 1.8, so most of it is probably luck. The loss is the better witness for one round.
+- **Belief unchanged:** +0.8 (0 to +1.6) at one second after round 10, deciding match 40%.
+- **Longer searches:** 8 of 45 shards made by 11:15, four at a time, 34 minutes for four. Games done about 16:30, read about 18:20 (I had said 19:30).
+- Raw: `../results/phase1/rounds/` (`match.r6`, `loss.r6`, `train.r6.log`, `rounds.txt`).
