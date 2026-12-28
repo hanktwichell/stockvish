@@ -2426,3 +2426,27 @@ Rule from Dec 27: we search 400 steps and draw our move on four kinds of turn, t
 - **My advice for that case, written before round 8 is known:** end the rounds there and play the deciding match at once with round 8's network instead of round 10's, same 16,000 games, same bar. Two more rounds of about zero each cannot carry the match, and they cost five machines four hours. Against it: the longer searches are read about 18:20 and could give the rounds new life; if they pass, the rounds should go on with them and the match should wait. The manager decides; without a word from the manager the rounds go on to 10 as planned.
 - **Belief now:** +0.7 (-0.1 to +1.5) at one second after round 10; deciding match 35% (40% before).
 - Raw: `../results/phase1/rounds/` (`match.r7`, `loss.r7`, `train.r7.log`, `rounds.txt`).
+
+
+## The deciding match moved forward: rule fixed before round 8 is read (13:38 UTC)
+
+The manager's answer (13:21): yes, on one condition. **This is decided on the loss readings of rounds 7 and 8 alone; no result at one second of any network of these rounds has been seen.**
+1. **Round 8 with neither (a) nor (b) clear:** the ordinary rounds end, and round 8's network plays the deciding match at once, whatever its quick match says, unless its own rule throws it out; then its parent (`7863906f`) plays. This replaces the match after round 10; there is no second one later with another network.
+2. **Either one clear:** on to round 10, same warning rule, match after it.
+3. **The match:** against `c64`, one second a move, the likeliest move, same fours and leads on both sides, development teams, 16,000 games = 80 lots of 100 pairs, five machines with 16 lots each: helpers 1, 3, 4, 5, 6, lot i of helper N with seed 40000 + 100 N + i (40101 to 40616). Lower end above 50, one look. After the first 8 lots of every machine (8,000 games) it may stop for failure only: upper end under 50.5; the script then says STOP or GO ON and no score. About 4.8 hours.
+4. **Helpers 2, 7 and 8 don't join.** They are free only when the reply test is read; if that passes, the Showdown guard match has first call on them, and if not they would save about half an hour.
+5. The longer searches aren't waited for.
+- **Commands:** on helper N `bash candidate/lab/rounds/final.sh /root/swarm N r8.bin SHA8 16 40000`; here `python3 candidate/lab/rounds/final.py half|all DIR`. Every single game is kept (seed, pair, game, teams, score, turns, milliseconds of both) and will be committed. The arena gets two lines for that (`each.patch`); each machine first checks that it plays 20 pairs at fixed steps exactly like the old one.
+- **Tried in miniature:** ends the running games script, survives a hard stop in the middle, refuses missing or double games. Found on the way: a fetch without a time limit; it has one now.
+- **Rounds 6 and 7 can't be recomputed game by game:** their quick matches kept only the score line. That is a gap in `round.sh`. They can be played again exactly (fixed steps, seeds 50006 and 50007, both networks are on helper 1's branch).
+
+## If the match is missed and the longer searches pass: written before either is read (13:38 UTC)
+
+"No more rounds of this kind" then ends the ordinary rounds. Rounds with longer searches are a **new lever**, for the manager to allow or refuse:
+- **Gate:** only if the match's estimate is above 50.0. At or below it, what quick games gain doesn't arrive at one second, and longer searches were only tested in quick games: then training is closed.
+- **Starts from** the network the longer-search test made (`deep.bin`): it is the one shown stronger in quick games, and its parent is on the same road. Not the best of several: no other is tried.
+- **Rounds:** five, each 450,000 new games at 96 and 24 steps, 12,000 steps on the newest 900,000, 2,000 quick games against the parent.
+- **Cost:** about 7 machine-hours of games and 1 of training a round: 40, and 24 for the match, together **about 64 machine-hours; 16 to 18 hours by the clock on five machines.**
+- **Stops for good** when a round is clearly worse than its parent twice in a row, or when two rounds in a row have neither (a) nor (b) clear (here an end, not a talk), or on January 3.
+- **One deciding match:** the last network against `c64`, 16,000 games at one second, seeds from 41000. **Because it would be the second try of training against `c64`, the interval is 97.5%** (± 0.75 instead of ± 0.65), lower end above 50.
+- **Odds that it passes: 30%** if we get there; that we get there, about 12%. The guard match of the reply lever goes first on every machine.

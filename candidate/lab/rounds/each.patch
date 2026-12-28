@@ -1,0 +1,20 @@
+diff --git a/salamence/src/arena.rs b/salamence/src/arena.rs
+index 3791173e6..6509735ea 100644
+--- a/salamence/src/arena.rs
++++ b/salamence/src/arena.rs
+@@ -34,6 +34,7 @@ pub fn run(make: &(dyn Fn(&str, u64) -> Box<dyn Player> + Sync)) {
+     let same = a.get(7).map_or(false, |x| x == "same");
+     let hint = [a[1].contains("oracle"), a[2].contains("oracle")];
+     let watch = std::env::var("WATCH").ok().map(|f| Mutex::new([".rec", ".raw"].map(|e| std::io::BufWriter::new(std::fs::File::create(format!("{f}{e}")).unwrap()))));
++    let each = std::env::var("EACH").ok().map(|f| Mutex::new(std::fs::File::create(f).unwrap()));
+     let next = AtomicUsize::new(0); let out = Mutex::new((vec![], 0u64, [0f64; 2]));
+     std::thread::scope(|s| for _ in 0..threads { s.spawn(|| loop {
+         let g = next.fetch_add(1, Ordering::SeqCst); if g >= pairs { break; }
+@@ -47,6 +48,7 @@ pub fn run(make: &(dyn Fn(&str, u64) -> Box<dyn Player> + Sync)) {
+             let mut z = [0f64; 2]; let mut log = vec![];
+             let (w, n) = if k == 0 { play([p.as_mut(), q.as_mut()], [&teams[x].1, &teams[y].1], gs, fixed, &mut z, if k == 0 { hint } else { [hint[1], hint[0]] }, &mut log) } else { let (w, n) = play([q.as_mut(), p.as_mut()], [&teams[x].1, &teams[y].1], gs, fixed, &mut z, if k == 0 { hint } else { [hint[1], hint[0]] }, &mut log); z.swap(0, 1); (1.0 - w, n) };
+             if let Some(f) = &watch { record(&log, 1 - k, if k == 0 { w } else { 1.0 - w }, (seed as u32).wrapping_mul(97_003).wrapping_add(2 * g as u32 + k as u32), &mut f.lock().unwrap()) }
++            if let Some(f) = &each { use std::io::Write; writeln!(f.lock().unwrap(), "{seed} {g} {k} {x} {y} {w} {n} {:.0} {:.0}", z[0] * 1e3, z[1] * 1e3).unwrap() }
+             sc += w as f64; t += n as u64; tm[0] += z[0]; tm[1] += z[1];
+         }
+         let mut o = out.lock().unwrap(); o.0.push(sc / 2.0); o.1 += t; for i in 0..2 { o.2[i] += tm[i] }
