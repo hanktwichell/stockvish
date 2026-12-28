@@ -698,3 +698,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence (builder's 29214a1db, result file read):** held-back games better by 0.00033 [0.00003, 0.00066], new games by 0.00073 [0.00049, 0.00097]. Rounds 1 to 3: 0.00065, 0.00054, 0.00033 and 0.00147, 0.00097, 0.00073: falling. No warning by the rule. Builder's odds of the deciding match 37%.
 - **Leaning test** runs since 05:16 with my changes in the rule (bcf8ca90b), result about 18:30 UTC. **8-bit weights:** Salamence builds them and reports either way.
 - **Decision:** goes on by the rule; the look after round 5 stays the place to stop.
+
+## 2026-12-28 06:11: drawing costs too much, OUT; plan for after the deciding match accepted
+
+- **Price of drawing (builder's d10488259, recomputed by me from 20,000 raw pairs):** -1.71 ± 0.41 points in normal play; more than 1 is out. **Decision, by the rule: OUT.** Neither other form is tested: drawing every turn must cost more, and drawing only once we are read notices it after more than 200 games (builder, tested Dec 26). **Bar 2 is not met and no way to it is known that keeps bar 1.** It stays in the final test. The exploiter's second step is finished for knowledge only.
+- **Needed over c64 at full time by Jan 5 (builder's simulation, guesses):** +1.3 for an even chance in the strength test, +1.8 for five in six. Ten rounds alone: +0.4 expected.
+- **Plan accepted:** (1) in both cases one test of longer searches in the training games, 300,000 at 96 and 24 steps against 1.2 million at 24 and 6, 32,000 quick games, lower end above 50; odds 30%; may start before round 10. (2) Deciding match passed: five more rounds, then 16,000 games against round 10's network; end by Jan 3. (3) Missed: no more rounds of this kind, base back to v1.5's networks, first lever "lean on their likeliest move".
+- **Asked:** whether the table's odds already include the chance that each lever holds; the 40% for the strength test depends on it.
