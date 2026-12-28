@@ -1133,9 +1133,9 @@
       "pts": 10
      },
      {
-      "mon": "Froslass",
-      "w": 71,
-      "l": 35,
+      "mon": "Heatran",
+      "w": 113,
+      "l": 59,
       "pts": 10
      }
     ]
@@ -2691,15 +2691,15 @@
       "pts": 8
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 33,
-      "l": 14,
-      "pts": 8
-     },
-     {
       "mon": "Raichu",
       "w": 40,
       "l": 18,
+      "pts": 8
+     },
+     {
+      "mon": "Floette-Eternal",
+      "w": 33,
+      "l": 14,
       "pts": 8
      }
     ]
@@ -3015,7 +3015,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-28T03:52:29.000Z",
+ "trialsTo": "2026-12-28T04:03:10.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3034,24 +3034,24 @@
    },
    "sim": null,
    "foes": {
-    "games": 495,
+    "games": 496,
     "weak": [
      {
       "mon": "Delphox",
       "w": 100,
-      "l": 109,
+      "l": 110,
+      "pts": -7
+     },
+     {
+      "mon": "Sylveon",
+      "w": 117,
+      "l": 118,
       "pts": -7
      },
      {
       "mon": "Salamence",
       "w": 115,
-      "l": 115,
-      "pts": -6
-     },
-     {
-      "mon": "Sylveon",
-      "w": 117,
-      "l": 117,
+      "l": 116,
       "pts": -6
      }
     ],
@@ -3204,7 +3204,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 697,
+    "games": 699,
     "weak": [
      {
       "mon": "Arcanine-Hisui",
@@ -3239,15 +3239,15 @@
       "pts": 8
      },
      {
-      "mon": "Froslass",
-      "w": 128,
-      "l": 37,
-      "pts": 8
-     },
-     {
       "mon": "Archaludon",
       "w": 69,
       "l": 18,
+      "pts": 8
+     },
+     {
+      "mon": "Froslass",
+      "w": 128,
+      "l": 37,
       "pts": 8
      },
      {
@@ -3532,7 +3532,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1775,
+    "games": 1780,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3553,9 +3553,9 @@
       "pts": -7
      },
      {
-      "mon": "Kangaskhan",
-      "w": 32,
-      "l": 37,
+      "mon": "Torkoal",
+      "w": 60,
+      "l": 58,
       "pts": -7
      }
     ],
@@ -3718,16 +3718,16 @@
       "pts": -8
      },
      {
+      "mon": "Salamence",
+      "w": 54,
+      "l": 100,
+      "pts": -8
+     },
+     {
       "mon": "Sylveon",
       "w": 50,
       "l": 96,
       "pts": -8
-     },
-     {
-      "mon": "Salamence",
-      "w": 54,
-      "l": 100,
-      "pts": -7
      }
     ],
     "good": [
@@ -3879,7 +3879,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1775,
+    "games": 1780,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3900,9 +3900,9 @@
       "pts": -7
      },
      {
-      "mon": "Kangaskhan",
-      "w": 32,
-      "l": 37,
+      "mon": "Torkoal",
+      "w": 60,
+      "l": 58,
       "pts": -7
      }
     ],
