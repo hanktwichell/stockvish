@@ -78,3 +78,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 28, session.** AVX-512 for the larger network's products was tried and taken out: same figures (0 of 10,000 positions off), 268 ms a choice against 264 (260 with the weights on cache lines). The faster look named above as next work is not pursued this way.
 - **Dec 28, session (rule set before the training).** `h2` (128 wide, 3 layers; `h1`'s games and recipe) is tried before round 7. It goes on only if its result loss on `g5-8` and `g6-24` is below `h1`'s with the whole 95% range, then a match at equal time
   with its own rule. If not, size is not the lever with these games and round 7 by `h1` is next.
+- **Dec 28, session.** The next version reads the foe's choices with `read=0.3`, not `read=1`; `again=1` stays. Why: on 19,545 people's replays trust 0.3 is best (-0.0067 ±0.0019 bits) and trust 1 worse than none (+0.0106 ±0.0066); self-play favours 1 by its nature, so people's games
+  settle it, not a match. The next version's match is played with it, so that its cost against ourselves is counted. The effect is small.
+- **Dec 28, session (plan; on the integrator's suggestion).** 1.3 against 1.1 at 2 s a move after `h2` is judged; its size and rule are written before it. Why: 1.2 ran 55 ±52 below 1.1 on the ladder.
