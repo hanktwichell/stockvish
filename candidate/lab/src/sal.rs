@@ -1,5 +1,6 @@
 //! Salamence in the bench: `sw:NET:key=value:...` plays its own search over guessed worlds, as its engine does (a quarter of the steps for a replacement, its belief about
 //! the kind of opponent moved by what they do), with its own keys (`salamence::player`) and `sets=Q back=Q worlds=N` (`Level`), and `val=NET`: the win chance of another network, at preview too.
+//! `reply=1`: leans on their likeliest move, exactly as switch 21 of `bin/many.rs` alone ("answers their likeliest replies"); only when a single world is searched.
 //! And records of positions for teaching such a network (`bin/srolls.rs`, `train_judge.py --kind sal`).
 use crate::*;
 use salamence::enc::*;
@@ -9,17 +10,18 @@ use salamence::player::{net, Sal};
 use salamence::search::{take, Search};
 use vgc::sim::choice::{Choice, TeamChoice};
 
-pub struct Sw { pub s: Sal, pub lv: Level, worth: Option<(&'static Net, Store)>, r: Xoshiro, seen: Vec<(f32, Vec<(Choice, [f32; 4])>)>, /** searches of whole turns, growth steps, worlds, seconds; previews, searches in them */ pub t: [f64; 6] }
+pub struct Sw { pub s: Sal, pub lv: Level, worth: Option<(&'static Net, Store)>, reply: bool, r: Xoshiro, seen: Vec<(f32, Vec<(Choice, [f32; 4])>)>, /** searches of whole turns, growth steps, worlds, seconds; previews, searches in them */ pub t: [f64; 6] }
 impl Sw {
     pub fn new(spec: &str, seed: u64) -> Sw {
-        let mut lv = Level { sets: 1.0, back: 1.0, n: 1 }; let mut worth = None;
+        let mut lv = Level { sets: 1.0, back: 1.0, n: 1 }; let mut worth = None; let mut reply = false;
         let rest: Vec<&str> = spec.strip_prefix("sw:").unwrap().split(':').filter(|x| match x.split_once('=') {
             Some(("sets", v)) => { lv.sets = v.parse().unwrap(); false }
             Some(("back", v)) => { lv.back = v.parse().unwrap(); false }
             Some(("worlds", v)) => { lv.n = v.parse().unwrap(); false }
             Some(("val", v)) => { worth = Some((net(v), Store::new())); false }
+            Some(("reply", v)) => { reply = v == "1"; false }
             _ => true }).collect();
-        Sw { s: Sal::new(&format!("sal:{}", rest.join(":")), seed), lv, worth, r: Xoshiro::new(seed ^ 0x5a1), seen: vec![], t: [0.0; 6] }
+        Sw { s: Sal::new(&format!("sal:{}", rest.join(":")), seed), lv, worth, reply, r: Xoshiro::new(seed ^ 0x5a1), seen: vec![], t: [0.0; 6] }
     }
     pub fn choose(&mut self, b: &Battle, side: usize, g: &Guess, k: &Known) -> Choice {
         self.seen.clear();
@@ -39,8 +41,9 @@ impl Sw {
         let f = z.run(&w, side, None);
         if std::env::var("STEPS").is_ok() && b.request == RequestKind::Move { eprintln!("turn {} left {} worlds {} steps {} ms {:.0} second {}", b.turn, (0..2).map(|s| (0..b.sides[s].n as usize).filter(|&i| b.sides[s].mons[i].hp > 0).count()).sum::<usize>(), w.len(), f.steps, 1e3 * t0.elapsed().as_secs_f64(), self.worth.is_some()) }
         if b.request == RequestKind::Move { for (a, x) in self.t.iter_mut().zip([1.0, f.steps as f64, w.len() as f64, t0.elapsed().as_secs_f64()]) { *a += x } }
+        let lean = if self.reply { assert!(w.len() == 1, "reply=1 with several worlds"); Some(replied(&f)) } else { None };
         if b.request == RequestKind::Move && !f.types.is_empty() { self.seen = w.iter().map(|x| x.0).zip(f.types).collect() }
-        take(&f.mix, self.s.floor, &mut self.r)
+        lean.unwrap_or_else(|| take(&f.mix, self.s.floor, &mut self.r))
     }
     /// As `Sal::team_preview`: all sheets open, `pv` milliseconds of searches after the table.
     pub fn preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
@@ -50,6 +53,13 @@ impl Sw {
         salamence::preview::take(&f.mix, self.s.pfloor, &mut self.r)
     }
     pub fn observe(&mut self, c: Choice) { let m = std::mem::take(&mut self.seen); if !m.is_empty() { self.s.belief.saw(&m.iter().map(|x| (x.0, &x.1)).collect::<Vec<_>>(), |x| *x == c) } }
+}
+
+/// Our likeliest move once each share is moved by what the move is worth against the square of their shares, less what it is worth against the shares themselves (0.03 of win chance is a factor of e, at most three of them).
+fn replied(f: &salamence::search::Found) -> Choice {
+    let y = &f.theirs[0]; let t: f32 = y.iter().map(|x| x.1 * x.1).sum(); let k = y.len();
+    let w: Vec<f32> = f.mix.iter().enumerate().map(|(i, x)| { let s: f32 = y.iter().enumerate().map(|(j, z)| z.1 * z.1 / t * f.game[i * k + j]).sum(); x.1.max(1e-6) * ((s - f.each[i]) / 0.03).clamp(-3.0, 3.0).exp() }).collect();
+    f.mix[(0..w.len()).max_by(|&a, &b| w[a].total_cmp(&w[b])).unwrap()].0
 }
 
 /// Bytes of a position's record.
