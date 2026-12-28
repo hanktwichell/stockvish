@@ -72,3 +72,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
   server run at 2 s a move: 1.3. No added games. Why 0.3 s and not the ladder's 2 s: for the number of games; that the dearer network loses least by more time is expected, not measured.
 - **Dec 28, session.** `h1` passed its match by the rule set before: both runs together 53.3% ±1.9 over 2,364 games ([51.5, 55.2]) against `f2` at 0.3 s. It is the 1.3 candidate and is now `ditto/singles/data/net.bin`; `VERSION` stays 1.2 and 1.3 is handed
   over only after a clean run on the local server at 2 s a move.
+- **Dec 28, session.** Singles 1.3 is 1.2 with the larger network `h1`, by the rule set before its match: 53.3% ±1.9 over 2,364 games, then a clean local server run (18 games, 1,786 choices, none refused or `default`).
+- **Dec 28, session.** Next: a faster look at a position for the larger network (same figures), then self-play round 7 by `h1` and a network trained on it. This takes up speed work again, dropped on Dec 27 for the small network, and self-play again: the Dec 27 entry ruled out
+  only another round of the same kind, and the games are now by a different, larger network.
