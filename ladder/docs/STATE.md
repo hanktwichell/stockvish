@@ -48,6 +48,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 
 - **Finished by 04:43 UTC Dec 28:** Salamence v1.4, Team S Snow 158-92 (`ladder_fit.py`: +18 ± 66 over v1.3). Tyranitar v1.12, Team A-Volcarona 130-120 (−17 ± 75 against v1.11).
   Dragonite v1.12, new Team S 144-106: −102 ± 79 against v1.9 with the same team (159-91). It went 58-74 against the f14 six and 86-32 against the rest; v1.9 41-35 and 118-56. The opening book chose every recorded f14 preview, so this doesn't show whether the book is the cause; its session is asked to test that.
+- **Finished 06:26 UTC Dec 28:** Metagross v0.3, Team A Fake Out 130-120: −17 ± 80 against v0.2 (134-116). Next, by itself: Mega Raichu-Y + Mega Staraptor.
 - **Dragonite v1.13 takes over best of three** from v1.9 with the same team after v1.9's first 150 matches with it (owner's yes, Dec 27, 22:00 UTC; at the pace so far that takes about nine hours). `d113-bo3-switch.sh` waits for that and switches by itself (log `$S/d113-bo3-switch.log`; restart it after a container restart; call it off with `touch $S/STOP-d113-bo3`). Settings: `setup/v113-bo3.json`. Practice on a local server: 12 open-sheet games, no faults. After the switch: check that Salamence chooses the moves (info lines start with "worlds"), and send v1.9's record to the Dragonite session.
 
 ## Next steps
