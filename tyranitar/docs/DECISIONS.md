@@ -305,3 +305,9 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - What: a scratch tool (`leaks`) plays out each choice of both engines, and of other settings of ours, in the same positions. It leans toward
   Salamence, whose policy does the playing out.
 - Rule, set beforehand: a setting is of interest only if ahead on the even games and on the odd ones; then matches at 2 s by the v1.13 pass rule.
+
+## 2026-12-28: hidden information and Salamence's settings don't explain the deficit (session)
+- Against Salamence v1.5, 0.5 s, open sheets. Harness: normal 44.2% ± 3.4, their stat points told 46.4 ± 3.5, stat points and back pair 46.0 ± 3.5
+  (800 games each). Simulator with Salamence's full match settings: 47.9 ± 2.3 over 1,600 games against 48.9 ± 2.3 without.
+- Hidden information is at most a couple of points, unproven. The simulator-harness gap is within the error: no harness fault shown, none ruled out.
+- Next: use the turn-by-turn comparison (`leaks1`, reading rule above) to choose the v1.13 candidate.

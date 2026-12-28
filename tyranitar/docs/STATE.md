@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-28 21:01 UTC
+Updated: 2026-12-28 23:00 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
-(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13, a test through the harness
-of why v1.12 loses to Salamence v1.5: the loss comes in the turns after team preview; guesses, thinking time and teams don't explain it. Judges compared directly: ours doesn't look like most of the gap.
+(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13. Harness tests of why v1.12 loses to Salamence v1.5 are done: the loss comes in the turns after
+team preview, and hidden information, Salamence's settings, thinking time and teams don't explain it. A turn-by-turn comparison is running to choose the candidate.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -34,16 +34,8 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 ```
 
 ## Running now
-**Harness test against Salamence v1.5, part 2**, on the session's machine, outputs not pushed: `S/w14/hn_all2.sh`, since about 20:14 UTC Dec 28.
-Read `python3 S/w14/hn_read.py`; marker `S/w14/hn2.done` (all). Finished harness parts are skipped if started again.
-- (a) **done 20:57:** `full_w1` (both engines told the stat points **and the back pair**, 1 guess): **46.0% ± 3.5** over 800 games. Between the two
-  readings, so **not decisive**; on the first 520 games about 3 points ahead of the other arms, ± 5.8 (not shown).
-- (b) running: parts 14-20 of `truth_w1` and `open_w8`, to make 800.
-- (c) then the simulator again (1,600 games, Versus's teams, seed 7301, Salamence with its full match settings), `split_set.txt`, until about 22:40.
-- **Rule, fixed beforehand:** `full_w1` near 48-49%: the back pair. `full_w1` and (c) both near 44%: Salamence's people and habit settings.
-  `full_w1` near 44% and (c) near 49%: a fault between the harness and our engine.
-
-**Queued: `S/w14/leaks1.sh`**, starts after `hn2.done`, about 70 to 90 minutes; marker `leaks1.done`; read `python3 S/w14/leaks_read.py leaks1.txt`.
+**`S/w14/leaks1.sh`**, on the session's machine, running since 22:59 UTC Dec 28; marker `S/w14/leaks1.done`, due about 00:30 UTC Dec 29; read
+`python3 S/w14/leaks_read.py leaks1.txt`. Output not pushed.
 - New tool, **scratch only** (`S/w14/root/salamence/panel/src/bin/leaks.rs`, binary `S/w14/tgt2/release/leaks`): both engines, and other settings of
   ours, choose in the same positions and each choice is played out 400 times by Salamence's policy. **It leans toward Salamence**, whose policy plays out.
 - 700 games, about 2 positions each, both seats, ten specs: v1.12 and Salamence v1.5 at 0.5 s, v1.12 at 2 s, `root=40`, `root=14`, `one=8:joint=14`,
@@ -55,8 +47,18 @@ network gives us 49.1% open / 47.6% hidden, its wide one 48.7 / 46.6, our judge 
 cause**: about 4 to 5 points are lost in the turns after it, as Salamence's judge sees it. Both engines' win estimates in those games have about the
 same log loss (within ±0.014 for turns 1-5), though ours starts about 8 points too hopeful.
 
-**Harness test, part 1** (stopped early, after looking: 520 games an arm, open, 0.5 s): 8 guesses 44.4 ± 4.3, 1 guess 43.8, 3 guesses 44.0, stat
-points told 44.6: neither guesses nor unknown stat points explain the gap to the simulator's 48.9%.
+**Harness and simulator tests against Salamence v1.5** (done; 0.5 s, open sheets; `python3 S/w14/hn_read.py`, outputs not pushed):
+
+| Arm (harness unless said) | Score | Against normal, same games |
+|---|---|---|
+| normal, 8 guesses (`open_w8`) | 44.2% ± 3.4 (800) | |
+| told their stat points (`truth_w1`) | 46.4% ± 3.5 (800) | +2.1 ± 4.5 |
+| told stat points and unseen back pair (`full_w1`) | 46.0% ± 3.5 (800) | +1.8 ± 4.7 |
+| 1 guess (`open_w1`); 3 guesses (`open_w3`) | 43.8 and 44.0% ± 4.3 (520) | -0.6 and -0.4 ± 5.7 |
+| simulator, Salamence's full match settings | 47.9% ± 2.3 (1,600) | without them 48.9 ± 2.3 |
+
+So hidden information is at most a couple of points (unproven), and Salamence's people and habit settings don't explain the deficit either. The
+simulator-harness gap (3.7 ± 4.1 against normal, 1.9 ± 4.2 against all shown) is within the error: no harness fault is shown or ruled out.
 
 **Before that** (done; numbers in [DECISIONS.md](DECISIONS.md)): in Salamence's arena on Versus's 15 teams v1.12 scores 48.9% ± 2.3 (43.8% ± 2.3 in
 Versus's open match, played at 2 s with memory), so the teams are not the main cause; neither its wide preview network nor longer thinking is shown
@@ -89,7 +91,7 @@ Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/
 The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `hn_all2.sh`, then `leaks1.sh`, and work on what they point to. A retrained judge is not the first choice: earlier better judges came out even in matches. The judge-swap diagnostic is replaced by the direct comparison above.
+1. Read `leaks1.sh` and use it to choose the v1.13 candidate. A retrained judge is not the first choice: earlier better judges came out even in matches. The judge-swap diagnostic is replaced by the direct comparison above.
 2. Also for v1.13: find out why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents, one shared memory of all our engines' games, why we use Protect less than Salamence.
