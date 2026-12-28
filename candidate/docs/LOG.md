@@ -2723,3 +2723,15 @@ The rule stays: goes on at +0.0022 or more over `c128`, lower end above zero, on
 - **New rule:** the first course below 0.0008 or its lower end not above zero: closed for good. Otherwise three more courses of 12,000 steps and **one look at the end: 0.0022 or more in all over `c128`, lower end above zero**, or closed. No further change.
 - **Games for courses 2 to 4:** no fresh ones. The manager counts on the older 3.8 million of rounds 1 to 8 on helper 1. **They aren't there** (only the newest 1.2 million were kept); whether the helpers that made them still have theirs is being asked. If not, the manager decides again.
 - **After the Showdown check:** `r8` with 8 bits against `c128` with 8 bits, 8,000 games at one second, once an identity check shows that our 8-bit code plays as Salamence's does. Step ratio reported beside it.
+
+## Our network against the wide one, both with 8 bits: rule and tool (21:10 UTC, no game played)
+
+**Approved by the manager** (20:50 UTC) once the program is shown to play as Salamence's. It decides which network fights in our build when Salamence's 8-bit code is taken over.
+- **Play:** `r8` (`dcc70495`) against `c128` (`aff47bdc`), both `w8=1`, one second a move, given fours and leads, development teams, 40 lots of 100 pairs = **8,000 games**, seeds from 43001: `lab/rounds/eight.sh /root/swarm claude/garchomp-helper-N N claude/garchomp-helper-1/r8.bin:dcc70495 c128.bin:aff47bdc LOTS 43000`. After the Showdown check, on machines that are free then.
+- **Rule, one look:** lower end above 50: `r8` fights. Otherwise v1.7's own choice for battle stays the base's, and `r8` replaces only the narrow network there.
+- **Holds only for machines like ours.** The ladder machine is slower with the wide network; the speeds are written beside every share.
+- **Identity:** the program is Salamence's commit `240eefb29`; only `each.patch` is added, two lines that write games down (the script refuses any other change). Without 8 bits it plays twenty pairs exactly as the older program does (65.0% over 40 games, 9.2 turns, both). With 8 bits a run repeats itself game for game. `eight.reference.txt` holds the score every machine must give first.
+- **What rounding costs `r8`:** the win chance moves by 0.33 points on average, at most 2.7 (579 positions); `c64` 0.28 and 1.7, `c128` 0.45 and 4.6. No reason for worry.
+- **Expected:** 50.3 ± 1.2 or so. **Odds** that `r8` is shown better: 25%.
+
+**A block, and what it showed.** My first trial of this script would have pushed a small test branch to the real repository; the session's guard refused. It was right: helpers push only to their own branches, and I only to mine. Trials here use a stand-in repository in the scratch folder.

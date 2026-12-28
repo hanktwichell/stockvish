@@ -1,21 +1,21 @@
 # Garchomp: state
 
-Updated: 2026-12-28 18:38 UTC
+Updated: 2026-12-28 21:15 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
-Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot is proven yet.** Dropped so far: planning for an opponent who can't see our sets (49.3 ± 2.4), the judge taught from finished games (51.06 ± 2.01), averaging judges at preview (−0.40 ± 0.92), the habit reader (+0.92 ± 0.63, needed 2), the set of three switches (50.24 ± 0.83 at one second), drawing moves (costs 1.71 ± 0.41), longer searches in the training games (50.10 ± 0.45), answering everybody's likeliest reply (+3.84 ± 1.08 against Metagross's search, **-10.86 ± 1.35** against the copy of people).
-**First clear gain, quick games only:** the network after five rounds of self-play scores 51.1 ± 0.9 against `c64`, v1.5's battle network (Dec 28, 09:10). At one second I expect about half of that. Needed over `c64` for an even chance in the strength test: +1.3.
-**Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 58.8 and 59.0 when we draw our moves (allowed: 55).
-**The plan** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more. Failed levers no longer stop the work but are written down as failed.
+Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain is proven in the simulator:** the network after eight rounds of self-play, `r8` (`dcc70495`), beats `c64` (v1.5's battle network) with **51.54 ± 0.65** over 16,000 games at one second a move. Not yet shown: real Showdown, people, anything against Salamence v1.7.
+**11 levers have failed, 1 is kept.** Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply (+3.84 against an engine, **-10.86** against the copy of people), telling an engine in time, rehearsing plans at preview (-0.17 ± 0.56). Numbers: [`LOG.md`](LOG.md).
+**Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 59 when we draw our moves (allowed: 55).
+**The plan** ([`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)): Salamence v1.7 becomes our base once it has passed its tests; our own difference is what we teach its networks. The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more.
 
-| Running (Dec 28) | Where | Read | Odds |
+| Running (Dec 28, 21:15 UTC) | Where | Read | Odds |
 |---|---|---|---|
-| **Deciding match:** network after round 8 (`dcc70495`) against `c64`, 16,000 games at one second (`lab/rounds/final.sh`, `final.py`); the rounds ended after round 8, nothing learned in 7 and 8 | helpers 1, 3 to 6 | half look about 18:00 (STOP or GO ON), end about 20:30 | 30% |
-| Rehearsing our plans at preview, first check, no match (`lab/swarm/rehearse.sh`, 850 quick games a plan decide) | helpers 2, 7, 8, pairings 1 to 200, 201 to 400, 401 to 600 | once, about 20:45: `python3 candidate/lab/rehearse.py rehearse.1.txt rehearse.201.txt rehearse.401.txt` | 35% |
-| Fault check of our build at full time, development teams, 600 games (`build/faults.sh`) | this machine | about 20:30 | |
+| **Showdown check of `r8`:** our build with `r8` against the same build with `c64`, 2 s, closed sheets, 8,000 games (`match/show.sh`) | helpers 2 to 8 | once, about 01:45: fetch `swarm/show.U.txz` (units 1 to 40), unpack into one folder, `python3 candidate/match/show.py DIR` | 50% |
+| **Wide network, first course** (`lab/rounds/wide.sh`), 12,000 steps from `c128` | helper 1 | once, `swarm/loss.w1.txt`: under 0.0008 better or lower end not above zero: closed for good. Else three more courses on older games that helpers 3 to 6 still hold (about 650 files), one look at the end: 0.0022 in all | 55% first step, 30% the whole |
+| Price B: what leaning on the likeliest reply costs against a player who draws; a price only, the lever is closed | this machine | `priceB.1.txt`, `priceB.0.txt` in the scratch folder | |
 
-**Next:** a page for the manager with the deciding match's reading: what carries us past the newest Salamence. Teaching the wide network once (`lab/rounds/wide.sh`) only if the match is passed. **What follows the deciding match, for both outcomes:** log, "What happens after the deciding match".
+**Next:** `r8` against `c128`, both with 8 bits, 8,000 games at one second (`lab/rounds/eight.sh`, rule in the log), after the Showdown check. Then v1.7 as base with our network, a new fault check, and the strength test.
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -33,7 +33,7 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 | Lever 1 (plan for an opponent who can't see our sets) | dropped | in the lab | `blind=0.3:bback=1` | 49.3 ± 2.4 |
 | Lever 2 (judge taught from finished games) | dropped, stays dropped | | `candidate/nets/J0.bin` sha256 `3ce4868f3593a95e535b82de7e240107723f1442cbd157a12fbf5dbcf979bcbd`; the one tested was `J0.5` | `J0.5` 51.06 ± 2.01 |
 
-Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; better than the newest Salamence, shown by Jan 8: 40% since Salamence plans its own round, 17:23 ([`SWARM.md`](SWARM.md) and log).
+Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; better than the newest Salamence, shown by Jan 7: 45% (Dec 28, 21:00; [`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)).
 
 ## How the running work is arranged
 - **Helpers** are cloud sessions, each with one branch `claude/garchomp-helper-N` that is one commit, replaced each time. `swarm/status.txt` there says what each does. Scripts: [`../lab/swarm/`](../lab/swarm/HELPER.md) and `../lab/rounds/`; every one can be started again after a stop.
@@ -43,9 +43,9 @@ Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; bet
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Next steps
-1. Read the three running tests by their rules (table above), log, send to the manager. The ordinary rounds are over. What follows for each outcome: log, "What happens after the deciding match" and "If the match is missed and the longer searches pass".
-2. After round 10 the wide network once, for preview only, from `c128`, with a check of its own.
-3. Still owed: fault check of our build at full time on normal teams on a quiet machine; bar 3's habit half; `store.py own:W:N clear` on every helper at the end.
+1. Read the running tests by their rules (table above), log, send to the manager. The ordinary rounds are over.
+2. Take over Salamence v1.7 when it has its number (its session sends the commit), with `r8`, or the wide network if its courses and a match at equal time say so.
+3. Fault check at full time: clean (600 games, Dec 28); again after every change of base. Still owed: bar 3's habit half; `store.py own:W:N clear` on every helper at the end.
 4. **Dec 30 and Jan 3:** [`FINAL_TEST.md`](FINAL_TEST.md) is at its fifth version (Dec 27, 16:20); check the newest engines again, count fresh teams, reserve the final test's set first. If games go through a draft release, `store.txt` must name the repository `hanktwichell/vgc-engine` (the new name is refused from here).
 5. **About Jan 5 to 7:** strength test against the newest Salamence that has passed its tests: real Showdown, 2 s, 8,000 paired games, lower end above 50, at most two tries.
 6. **About Jan 8:** freeze; then the final test.
