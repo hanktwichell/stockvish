@@ -1,0 +1,179 @@
+|t:|1798416326
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1927
+|player|p2|Opponent|2|2085
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798416329
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798416332
+|move|p1b: Regidrago|Earth Power|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|43/100
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|21/100
+|-damage|p2b: Sylveon|68/100
+|-status|p2a: Kingambit|frz
+|cant|p2a: Kingambit|frz
+|move|p2b: Sylveon|Hyper Voice|p1a: Ninetales|[spread] p1a,p1b
+|-supereffective|p1b: Regidrago|1
+|-damage|p1a: Ninetales|67/149
+|-damage|p1b: Regidrago|1/277
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798416334
+|cant|p2a: Kingambit|frz
+|move|p1b: Regidrago|Earth Power|p2b: Sylveon
+|-damage|p2b: Sylveon|48/100
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|1/100 frz
+|-damage|p2b: Sylveon|18/100
+|move|p2b: Sylveon|Yawn|p1a: Ninetales
+|-start|p1a: Ninetales|move: Yawn|[of] p2b: Sylveon
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798416337
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Sylveon|move: Protect
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-end|p1a: Ninetales|move: Yawn|[silent]
+|-status|p1a: Ninetales|slp
+|upkeep
+|
+|t:|1798416337
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|4
+|
+|t:|1798416340
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|cant|p1a: Ninetales|slp
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Sylveon|Quick Attack|p1a: Ninetales
+|-damage|p1a: Ninetales|46/149 slp
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798416342
+|switch|p1b: Regidrago|Regidrago, L50|1/277
+|move|p2b: Sylveon|Quick Attack|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p2a: Salamence|Hyper Voice|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|
+|-weather|none
+|upkeep
+|
+|t:|1798416344
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|6
+|
+|t:|1798416346
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Salamence|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|147/207
+|-damage|p1b: Basculegion|114/195
+|move|p2b: Sylveon|Yawn|p1a: Kingambit
+|-start|p1a: Kingambit|move: Yawn|[of] p2b: Sylveon
+|move|p1b: Basculegion|Last Respects|p2a: Salamence
+|-damage|p2a: Salamence|27/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798416348
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Sylveon|Quick Attack|p1b: Basculegion
+|-damage|p1b: Basculegion|81/195
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Basculegion|Liquidation|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|-end|p1a: Kingambit|move: Yawn|[silent]
+|-status|p1a: Kingambit|slp
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798416351
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|cant|p1a: Kingambit|slp
+|move|p2a: Salamence|Hyper Voice|p1b: Basculegion|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|87/207 slp
+|move|p2b: Sylveon|Hyper Voice|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798416353
+|move|p2a: Salamence|Hyper Voice|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Opponent
