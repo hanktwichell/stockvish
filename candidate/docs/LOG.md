@@ -2524,3 +2524,19 @@ Rule of 06:22: goes on if the lower end of 32,000 quick games is above 50. Same 
 - **Goes on if the choice so made gains at least +1.0 points a game over today's plan and the lower end is above zero;** otherwise dropped. One look. Only the drawn games count; the version with likeliest moves is described and decides nothing. The reader was tried on made-up data: a useful rehearsal passes (+1.25 ± 0.47), an empty one doesn't (-0.08 ± 0.14).
 - **If it goes on:** built into the preview (3 of 6.8 s), then on against off with own previews at one second a move, 8,000 games, new seeds, lower end above 50; then the Showdown check.
 - **Expected:** +0.7 (-0.3 to +2). **Odds that the check passes: 35%; that it survives a match: 20%.** Likeliest reason to fail: games without search value plans by what weak play does with them.
+
+## What the networks we have know: read on 40,000 unseen games (18:17 UTC, no games played)
+
+40,000 normal games (438,127 positions) by round 7's network, helper 3's shards 6161 to 6164; none of the networks learned from them. Loss of who won, better than `c64` (v1.5's battle network, 0.37649) by:
+
+| Network | All turns | Against `r8` |
+|---|---|---|
+| `r8`, after eight rounds | +0.0035 [0.0029, 0.0042] | |
+| **`c128`, the wide one, no rounds** | **+0.0064 [0.0057, 0.0070]** | +0.0029 [0.0021, 0.0035] |
+| `r8` and `c128` averaged | +0.0073 [0.0068, 0.0078] | +0.0038 [0.0034, 0.0041] |
+| `a64` / `b64` | -0.0037 / -0.0011 | |
+
+- **Expected:** the wide one ahead of `c64`, about level with `r8`. **Happened:** it is ahead of both, at every phase of the game. Width gave nearly twice what eight rounds of games did. The games are of `r8`'s own family, so `r8` has the home advantage here, if anybody has.
+- `r8` still fits the searches' mixes best (1.198; `c128` 1.207, `c64` 1.261): the rounds taught the policy more than the judgement.
+- **What it means:** by our yardstick (0.0029 is about 1.3 quick points) the wide network would be about 3 points better at equal steps, and it was: 52.4 ± 1.3. At one second a move its slowness ate that (49.3 ± 2.2). With Salamence's 8-bit code it takes 28 µs a position, not 36 to 61. So speed is what stands between us and that gain, and Salamence is already building it: this raises the opponent, too.
+- Not a game result. Loss proposes, games decide. Raw: `../results/phase1/potential.txt`; `lab/swarm/potential.py`.
