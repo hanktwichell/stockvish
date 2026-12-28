@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T23:51:57.723Z",
+ "updated": "2026-12-28T23:57:15.289Z",
  "versions": [
   {
    "version": "1.0",
@@ -1440,6 +1440,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735765301",
+   "date": "2026-12-28T23:54:16.000Z",
+   "result": "loss",
+   "turns": 12,
+   "version": "salamence-1.4",
+   "arm": "ace3",
+   "bot": "StockvishSalamence",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 2066,
+   "ratingAfter": 2036,
+   "oppRating": 1886,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Staraptor",
+    "Rillaboom",
+    "Arcanine-Hisui",
+    "Gholdengo"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Sneasler",
+    "Primarina",
+    "Golisopod",
+    "Excadrill",
+    "Tyranitar"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Excadrill",
+    "Golisopod",
+    "Sneasler"
+   ],
+   "archetype": "Mega Tyranitar / Mega Staraptor / Excadrill / Primarina",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735765301",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735765301.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735765301.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735764954",
+   "date": "2026-12-28T23:53:21.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "tyranitar-1.12",
+   "arm": "ace3",
+   "bot": "StockvishTyranitar",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 1880,
+   "ratingAfter": 1895,
+   "oppRating": 1785,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Dragonite",
+    "Sneasler",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Sinistcha",
+    "Staraptor",
+    "Gholdengo"
+   ],
+   "oppBrought": [
+    "Tyranitar",
+    "Excadrill",
+    "Milotic",
+    "Staraptor"
+   ],
+   "archetype": "Mega Tyranitar / Mega Salamence / Excadrill / Gholdengo",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735764954",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735764954.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735764954.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735763774",
    "date": "2026-12-28T23:50:13.000Z",
