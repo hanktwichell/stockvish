@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 137,
+  "up": 135,
   "at": "2026-12-28T18"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2327,
+    "games": 2339,
     "weak": [
      {
       "mon": "Volcarona",
@@ -143,15 +143,15 @@
       "pts": -7
      },
      {
-      "mon": "Tyranitar",
-      "w": 144,
-      "l": 97,
+      "mon": "Floette-Eternal",
+      "w": 122,
+      "l": 69,
       "pts": -6
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 120,
-      "l": 69,
+      "mon": "Tyranitar",
+      "w": 145,
+      "l": 97,
       "pts": -6
      }
     ],
@@ -711,12 +711,6 @@
       "pts": -13
      },
      {
-      "mon": "Milotic",
-      "w": 46,
-      "l": 46,
-      "pts": -11
-     },
-     {
       "mon": "Gholdengo",
       "w": 57,
       "l": 58,
@@ -726,6 +720,12 @@
       "mon": "Tyranitar",
       "w": 43,
       "l": 48,
+      "pts": -11
+     },
+     {
+      "mon": "Milotic",
+      "w": 46,
+      "l": 46,
       "pts": -11
      }
     ],
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
-      "mon": "Whimsicott",
-      "w": 53,
-      "l": 26,
-      "pts": 10
-     },
-     {
       "mon": "Froslass",
       "w": 71,
       "l": 35,
+      "pts": 10
+     },
+     {
+      "mon": "Whimsicott",
+      "w": 53,
+      "l": 26,
       "pts": 10
      }
     ]
@@ -1973,7 +1973,7 @@
     }
    ],
    "foes": {
-    "games": 897,
+    "games": 900,
     "weak": [
      {
       "mon": "Sylveon",
@@ -2335,6 +2335,12 @@
     ],
     "good": [
      {
+      "mon": "Milotic",
+      "w": 208,
+      "l": 62,
+      "pts": 14
+     },
+     {
       "mon": "Excadrill",
       "w": 189,
       "l": 53,
@@ -2344,12 +2350,6 @@
       "mon": "Tyranitar",
       "w": 199,
       "l": 60,
-      "pts": 14
-     },
-     {
-      "mon": "Milotic",
-      "w": 208,
-      "l": 62,
       "pts": 14
      },
      {
@@ -3021,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-28T19:10:34.000Z",
+ "trialsTo": "2026-12-28T19:19:31.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3040,7 +3040,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 690,
+    "games": 691,
     "weak": [
      {
       "mon": "Delphox",
@@ -3724,15 +3724,15 @@
       "pts": -8
      },
      {
-      "mon": "Delphox",
-      "w": 51,
-      "l": 96,
-      "pts": -7
-     },
-     {
       "mon": "Salamence",
       "w": 54,
       "l": 100,
+      "pts": -7
+     },
+     {
+      "mon": "Delphox",
+      "w": 51,
+      "l": 96,
       "pts": -7
      }
     ],
@@ -4407,7 +4407,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2327,
+    "games": 2339,
     "weak": [
      {
       "mon": "Volcarona",
@@ -4422,15 +4422,15 @@
       "pts": -7
      },
      {
-      "mon": "Tyranitar",
-      "w": 144,
-      "l": 97,
+      "mon": "Floette-Eternal",
+      "w": 122,
+      "l": 69,
       "pts": -6
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 120,
-      "l": 69,
+      "mon": "Tyranitar",
+      "w": 145,
+      "l": 97,
       "pts": -6
      }
     ],
@@ -4584,7 +4584,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2327,
+    "games": 2339,
     "weak": [
      {
       "mon": "Volcarona",
@@ -4599,15 +4599,15 @@
       "pts": -7
      },
      {
-      "mon": "Tyranitar",
-      "w": 144,
-      "l": 97,
+      "mon": "Floette-Eternal",
+      "w": 122,
+      "l": 69,
       "pts": -6
      },
      {
-      "mon": "Floette-Eternal",
-      "w": 120,
-      "l": 69,
+      "mon": "Tyranitar",
+      "w": 145,
+      "l": 97,
       "pts": -6
      }
     ],
@@ -4940,15 +4940,15 @@
     "games": 758,
     "weak": [
      {
-      "mon": "Milotic",
-      "w": 77,
-      "l": 107,
-      "pts": -14
-     },
-     {
       "mon": "Excadrill",
       "w": 67,
       "l": 96,
+      "pts": -14
+     },
+     {
+      "mon": "Milotic",
+      "w": 77,
+      "l": 107,
       "pts": -14
      },
      {
