@@ -2481,3 +2481,25 @@ Only if the lab test of answering their likeliest reply passes. Rule and the man
 - **Five units a helper**, helper K: K, K + 8, and 3K + 14 to 3K + 16. Helpers 2, 7 and 8 start as soon as the lab test is read, 1 and 3 to 6 when the deciding match is done. About 3.8 hours each and 15 minutes to build. This machine plays none; it does our build's fault check at full time with normal teams meanwhile.
 - **Command:** `bash candidate/match/guard.sh /root/swarm claude/garchomp-helper-K K`; reading, once, all 40 units: `python3 candidate/match/real.py 1.on 1.off 2.on 2.off ...` (now takes the units of one engine together and refuses a seed that comes twice).
 - **Tried** with 2 pairs a unit at 100 ms, with a hard stop in the middle: goes on where it was, no faults. No strength was measured.
+
+
+## Longer searches in the training games: DROPPED, 50.10 ± 0.45 (read once, 18:05 UTC)
+
+Rule of 06:22: goes on if the lower end of 32,000 quick games is above 50. Same parent (`6c590582`), same 12,000 steps, about the same machine time for the games: 450,000 at 96 and 24 steps (network `757e1373`) against 1.2 million at 24 and 6 (`304b8391`, round 6).
+
+| Seed | Score of the longer searches, 8,000 games each |
+|---|---|
+| 7801 | 49.9 ± 0.9 |
+| 7802 | 49.9 ± 0.9 |
+| 7803 | 50.6 ± 0.9 |
+| 7804 | 50.0 ± 0.9 |
+| **together** | **50.10 ± 0.45 [49.65, 50.55]** |
+
+- **Expected:** +0.4, odds 30%. **Happened:** nothing. Dropped; no other number of steps is tried.
+- **Loss on games none of the networks learned from** (for information): on 40,000 normal games the longer searches are at -0.00032 [-0.00069, +0.00008] against round 6, and on 22,504 long games held back at -0.00052 [-0.00099, -0.00001]: a little worse even on their own kind of games. Likeliest reason: each position was seen about five times, a normal one twice. A fairer supply (as many long games as normal ones) would cost 2.6 times the machine time; I don't propose it.
+- **The open case (match missed, longer searches passed) can't happen any more.** If the deciding match is missed, training is closed.
+- **If it is passed,** the plan of 06:10 says five more rounds with whichever games won. Neither kind teaches anything now: long games by this test, normal ones by rounds 7 and 8. **My advice, before the match is read: no more rounds in that case either;** the network after round 8 goes into the candidate and the machines go to the reply lever and the strength test. For the manager to decide.
+- Halfway through the deciding match (17:52, 8,000 games) the reader said GO ON; no score was seen.
+- Raw: `../results/phase1/deep/`. Commands: `lab/swarm/deep.sh`, `lab/swarm/deeploss.py`.
+
+**Started here meanwhile:** our build against itself at full time with the development teams, 2 s a move and 6.8 s at preview, 300 games with closed and 300 with open sheets, looking for faults and slow answers only (`build/faults.sh`, without `reply=1`).

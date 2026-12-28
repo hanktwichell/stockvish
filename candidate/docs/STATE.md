@@ -13,7 +13,7 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 |---|---|---|---|
 | **Deciding match:** network after round 8 (`dcc70495`) against `c64`, 16,000 games at one second (`lab/rounds/final.sh`, `final.py`); the rounds ended after round 8, nothing learned in 7 and 8 | helpers 1, 3 to 6 | half look about 18:00 (STOP or GO ON), end about 20:30 | 30% |
 | "Answering their likeliest reply" (`reply=1`), one second (`lab/swarm/reply.sh`) | helpers 2, 7, 8 | once, about 18:45: `python3 candidate/lab/reply.py DIR 7701:1667:834 7702:1667:833 7703:1666:833` | 40% |
-| Longer searches in the training games (`lab/swarm/deep.sh`), parent `6c590582`, control round 6 | this machine | once, about 18:20, all four `W/deep/match.*.txt`, lower end above 50 | 30% |
+| Fault check of our build at full time, development teams, 600 games (`build/faults.sh`); the longer searches are DROPPED, 50.10 ± 0.45 | this machine | about 20:30 | |
 
 **Next:** if the reply lever passes, the guard match in real Showdown starts at once (`match/real.sh`, `real.py`; rule and the manager's three additions in the log, 08:44; it proves no gain). **What follows the deciding match, for both outcomes:** log, "What happens after the deciding match".
 

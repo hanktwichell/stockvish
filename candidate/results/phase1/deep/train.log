@@ -1,0 +1,30 @@
+[W1228 16:32:33.502299942 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29541 (errno: 97 - Address family not supported by protocol).
+[W1228 16:32:33.517819186 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29541 (errno: 97 - Address family not supported by protocol).
+[W1228 16:32:33.722348621 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29541 (errno: 97 - Address family not supported by protocol).
+[W1228 16:32:33.728847463 socket.cpp:764] [c10d] The client socket cannot be initialized to connect to [localhost]:29541 (errno: 97 - Address family not supported by protocol).
+16:33:35 1 parts, 12000 steps each, 24 exchanges, 248481 weights; part 0: 4680898 positions
+16:34:58 exchange 1 of 24: 1 parts, 83 s of steps, 0 s of travel; loss of the last part 0.3564, size of the change 5.102
+16:36:25 exchange 2 of 24: 1 parts, 87 s of steps, 0 s of travel; loss of the last part 0.3571, size of the change 6.020
+16:37:52 exchange 3 of 24: 1 parts, 87 s of steps, 0 s of travel; loss of the last part 0.3557, size of the change 5.953
+16:39:19 exchange 4 of 24: 1 parts, 86 s of steps, 0 s of travel; loss of the last part 0.3563, size of the change 5.828
+16:40:42 exchange 5 of 24: 1 parts, 84 s of steps, 0 s of travel; loss of the last part 0.3550, size of the change 5.550
+16:42:06 exchange 6 of 24: 1 parts, 83 s of steps, 0 s of travel; loss of the last part 0.3560, size of the change 5.429
+16:43:37 exchange 7 of 24: 1 parts, 91 s of steps, 0 s of travel; loss of the last part 0.3565, size of the change 5.111
+16:45:17 exchange 8 of 24: 1 parts, 100 s of steps, 0 s of travel; loss of the last part 0.3551, size of the change 4.883
+16:46:45 exchange 9 of 24: 1 parts, 88 s of steps, 0 s of travel; loss of the last part 0.3561, size of the change 4.508
+16:48:15 exchange 10 of 24: 1 parts, 91 s of steps, 0 s of travel; loss of the last part 0.3546, size of the change 4.298
+16:50:00 exchange 11 of 24: 1 parts, 104 s of steps, 0 s of travel; loss of the last part 0.3544, size of the change 3.887
+16:51:33 exchange 12 of 24: 1 parts, 93 s of steps, 0 s of travel; loss of the last part 0.3537, size of the change 3.564
+16:53:04 exchange 13 of 24: 1 parts, 91 s of steps, 0 s of travel; loss of the last part 0.3534, size of the change 3.179
+16:54:36 exchange 14 of 24: 1 parts, 92 s of steps, 0 s of travel; loss of the last part 0.3530, size of the change 2.825
+16:56:06 exchange 15 of 24: 1 parts, 90 s of steps, 0 s of travel; loss of the last part 0.3532, size of the change 2.484
+16:57:31 exchange 16 of 24: 1 parts, 85 s of steps, 0 s of travel; loss of the last part 0.3507, size of the change 2.125
+16:58:51 exchange 17 of 24: 1 parts, 80 s of steps, 0 s of travel; loss of the last part 0.3517, size of the change 1.781
+17:00:14 exchange 18 of 24: 1 parts, 82 s of steps, 0 s of travel; loss of the last part 0.3520, size of the change 1.511
+17:01:41 exchange 19 of 24: 1 parts, 87 s of steps, 0 s of travel; loss of the last part 0.3531, size of the change 1.247
+17:03:11 exchange 20 of 24: 1 parts, 90 s of steps, 0 s of travel; loss of the last part 0.3519, size of the change 0.971
+17:04:41 exchange 21 of 24: 1 parts, 90 s of steps, 0 s of travel; loss of the last part 0.3530, size of the change 0.770
+17:06:11 exchange 22 of 24: 1 parts, 90 s of steps, 0 s of travel; loss of the last part 0.3515, size of the change 0.593
+17:07:36 exchange 23 of 24: 1 parts, 84 s of steps, 0 s of travel; loss of the last part 0.3507, size of the change 0.483
+17:08:58 exchange 24 of 24: 1 parts, 83 s of steps, 0 s of travel; loss of the last part 0.3518, size of the change 0.415
+17:08:58 done deep/deep
