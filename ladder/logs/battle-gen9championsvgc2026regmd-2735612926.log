@@ -1,0 +1,201 @@
+|t:|1798479401
+|gametype|doubles
+|player|p1|Opponent|266|1778
+|player|p2|StockvishMetagross|170|1838
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798479409
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|1
+|
+|t:|1798479411
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Kingambit|Sucker Punch|p2a: Arcanine
+|-damage|p2a: Arcanine|58/172
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p1a: Froslass|Shadow Ball|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798479412
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|2
+|
+|t:|1798479414
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Froslass|Blizzard|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Milotic|1
+|-damage|p2b: Milotic|178/202
+|move|p2b: Milotic|Hypnosis|p1a: Froslass
+|-status|p1a: Froslass|slp|[from] move: Hypnosis
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|190/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798479416
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2b: Milotic|Hypnosis|p1b: Rillaboom
+|-status|p1b: Rillaboom|slp|[from] move: Hypnosis
+|cant|p1a: Froslass|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Milotic|202/202|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798479419
+|cant|p1b: Rillaboom|slp
+|move|p2a: Staraptor|Brave Bird|p1a: Froslass
+|-damage|p1a: Froslass|28/100 slp
+|-damage|p2a: Staraptor|125/162|[from] Recoil
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|cant|p1a: Froslass|slp
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|34/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798479422
+|switch|p1b: Kingambit|Kingambit, L50, F|90/100
+|move|p2a: Staraptor|Brave Bird|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Staraptor|107/162|[from] Recoil
+|move|p2b: Milotic|Hypnosis|p1b: Kingambit
+|-status|p1b: Kingambit|slp|[from] move: Hypnosis
+|
+|-weather|none
+|-heal|p1b: Kingambit|96/100 slp|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798479422
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100 slp
+|turn|6
+|
+|t:|1798479424
+|cant|p1a: Rillaboom|slp
+|move|p2a: Staraptor|Close Combat|p1a: Rillaboom
+|-damage|p1a: Rillaboom|31/100 slp
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Milotic|Muddy Water|p1a: Rillaboom|[spread] p1a,p1b
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|23/100 slp
+|-damage|p1b: Kingambit|72/100 slp
+|cant|p1b: Kingambit|slp
+|
+|-heal|p1a: Rillaboom|29/100 slp|[from] Grassy Terrain
+|-heal|p1b: Kingambit|78/100 slp|[from] Grassy Terrain
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798479426
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p2b: Milotic|Hypnosis|p1a: Sneasler
+|-status|p1a: Sneasler|slp|[from] move: Hypnosis
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798479427
+|switch|p1b: Rillaboom|Rillaboom, L50, F|29/100 slp
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|8
+|
+|t:|1798479429
+|cant|p1a: Sneasler|slp
+|-curestatus|p1b: Rillaboom|slp|[msg]
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|94/162
+|cant|p2a: Staraptor|flinch
+|move|p2b: Milotic|Hypnosis|p1b: Rillaboom
+|-status|p1b: Rillaboom|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Rillaboom|35/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798479431
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|32/162|[from] Recoil
+|cant|p1b: Rillaboom|slp
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|-heal|p1b: Rillaboom|41/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798479433
+|move|p2a: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Staraptor|5/162|[from] Recoil
+|
+|win|StockvishMetagross
