@@ -143,3 +143,12 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 28, 00:50: training games travel over temporary branches of our repository
 - **What:** each helper sends on the branch it already has, a single commit replaced each time; five machines from round 4. **Why:** the owner: "keep cooking, just make a branch instead of a new repo". **Rejected:** a private repository (the owner said no), one branch for all (writers would throw each other's files out). **Who:** owner (branch), manager (five machines), builder (how).
+
+## Dec 28, 05:06: the switches are closed as failed; one of them becomes a lever of its own
+- **Evidence:** the set of three 50.24 ± 0.83 at one second (10,000 games); "answers their likeliest replies" on top 54.25 ± 0.82, against our own twin. **What:** no match of the set; the second, alone, is tested against Metagross's search and the network that copies people. **Rejected:** quoting the +4.25; saving the lever with it. **Who:** by the rule; the new test by the manager (05:09).
+
+## Dec 28, 05:12: 8-bit weights for the wide network are Salamence's work
+- **Why:** it is its next piece of work and nothing should be built twice. It tells us the result either way. **Who:** both sessions, asked for by the manager.
+
+## Dec 28, 06:10: drawing on four kinds of turn is out
+- **Evidence:** -1.71 ± 0.41 over 40,000 games, allowed was 1. **Proposed, not decided:** no other form of drawing is tested, bar 2 is reported as not met. **Who:** by the rule; the proposal waits for the manager.

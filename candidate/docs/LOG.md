@@ -2212,3 +2212,47 @@ Finished 05:01 UTC. 600,000 games by `33f065e7`, player now `c1e0e4bd`, 2,000 qu
 - **Odds of the deciding match 37%** (40%).
 - **Transfer between machines works:** helper 1 takes in the shards of helpers 3 to 6 from round 4 on, and leaves out what goes over 8 shards by the network before. The first eight shards of each helper were still by that one, so about 24 of 32 are thrown away.
 - **The exploiter's second step:** helper 2's 2,060 pairs are done (05:16, saved unread); this machine's 1,940 end about 09:40. Helper 2 plays the test of answering their likeliest reply since 05:16.
+
+## The price of drawing: OUT, -1.71 ± 0.41
+
+06:10 UTC. Complete at 06:10, read once by `price.py` and the rule of 00:47. `b64` with all four kinds of drawing against `b64` without, 400 steps each, 20,000 pairs, seed 7603, helpers 7 and 8. Raw: `../results/phase1/price/`.
+- **-1.71 [-2.12, -1.30] points over 40,000 games.** The rule said out at a loss of more than 1 point: **out**. The two machines say -1.82 and -1.60.
+- **Expected:** -1.0, 45% that it is out.
+- **What it means:** the drawing that takes most of the reading away from an exploiter (65.9 to 58.8) can't go into the player that has to win bar 1. Nor is 58.8 enough for bar 2.
+- **The first run of all switches had seen no cost** for each kind alone, each about ± 0.45. Four small costs that don't show add up to one that does.
+- **The exploiter's second step plays on** to about 09:20 (no test is cut short) and is read once. It can no longer lead to this form being used; it says what depth does to an exploiter.
+
+## What happens after the deciding match, for both outcomes
+
+06:10 UTC, asked for by the manager; written before round 10 and before any of these tests. The odds are my own guesses put through a small simulation, not measurements.
+
+**1. What gain is needed.** Strength test: 8,000 games, ± 1.0, lower end above 50. Chance to pass one try by the true lead over the newest Salamence: 0 -> 2%, 0.5 -> 16%, 1.0 -> 50%, 1.5 -> 84%, 2.0 -> 98%. On machines like ours the newest Salamence still plays as v1.5 does (`c64` in battle, `c128` at preview); I add 0.3 for what it may find by January 5. **So by January 5 we need about +1.3 over `c64` at full time for an even chance, +1.8 for five in six.**
+**Can ten rounds alone give that? Not likely:** I expect +0.4 (-1.0 to +1.8), and a true +1.3 or more about once in ten. The deciding match can be passed with a true +0.65, so passing it is not enough.
+
+| Chance to pass the first strength try | deciding match passed (37%) | missed (63%) |
+|---|---|---|
+| the ten rounds alone | 39% | 7% |
+| and answering their likeliest reply, if it holds | 51% | 20% |
+| and longer searches in the training games, if they pay | 59% | 27% |
+
+**2. In both cases, first: longer searches in the training games** (the manager's point (a)). Our games are made with 24 steps on three turns in ten and 6 on the others. No log of ours compares that with more. For it: 100 steps take away 48% of the network's squared error, so a longer search has more to teach. Against it: the lesson may be the same, only cleaner, and there are fewer games for the same time.
+- **Test at equal machine time:** the player after round 10 makes 300,000 games at 96 and 24 steps. That costs what 1.2 million normal ones do: 8 machine-hours, 2 on four machines. Twelve thousand steps from that player on them, against the same training on the newest 1.2 million normal games (those exist already). Then 32,000 quick games between the two and the loss on unseen games of both kinds.
+- **Rule:** goes on if the lower end of the quick match is above 50. Otherwise dropped; no other number of steps is tried. About 11 machine-hours, 4 hours by the clock. **Odds 30%.**
+- It can start before the deciding match ends, on machines that don't play it, but never beside its clock.
+
+**3. The deciding match is passed: five more rounds, not ten.** With whichever kind of games won in 2. About 10 to 13 hours on five machines. Rounds 16 to 20 only if the network after round 15 judges unseen games better than the one after round 10 by 0.0015 or more, clear of zero. Everything stops by January 3. Then the last network plays the one after round 10, 16,000 games at one second (24 machine-hours), lower end above 50; else the one after round 10 is kept. **Odds that these rounds add something shown: 30%.**
+
+**4. It is missed: no more rounds of today's kind.** The base goes back to v1.5's networks. **The single lever with the best reachable gain against the newest Salamence is then answering their likeliest reply** (already running, result about 18:45 UTC): Salamence always plays its likeliest move and searches as we do, so it is the opponent we can guess best. Cheapest test: the one running, about 37 machine-hours, odds 40%; then Showdown with hidden fours, 25% that it survives both. Longer searches (2) are second: they pass, five rounds with them and one new deciding match; they miss, training is closed.
+
+**5. Not chosen.**
+- **A wide network made faster by 8-bit weights** (point (b)): Salamence builds it as its next piece of work, after about 10:30 UTC today, and tells us the result, good or bad (its answer, 05:12). We don't. If it works, the bar rises: at equal search the wide one had 52.4 ± 1.3.
+- **Ending the ten rounds after round 5** (point (c)): if the gain on `c64`'s own games is below 0.0015 I ask the manager before round 6 trains. My advice then would be to stop and run test 2 with the free machines.
+
+**6. Drawing: I choose neither form and advise ending this road.** Asked was one form, (a) drawing on every turn from all shares of 15 in 100 or more, or (b) drawing only once the opponent has shown that it reads us.
+- **(a) must cost more than today's form,** which draws on fewer turns and has just lost 1.71 ± 0.41 (entry above). Metagross's tests say the same: the price follows how often we leave the likeliest move. Chance that (a) stays within the 1 point: under 5%. Four machine-hours twice over for a known answer.
+- **(b) can't work as it is:** tested on December 26, being read is noticed only after more than 200 games at the median ("Noticing that we are being read"). By then an exploiter has taken nearly all it can.
+- **So bar 2 isn't met and I know no way to it that keeps bar 1.** Odds 2% (5%). The final test measures it all the same. The owner should hear this now, not in January.
+- **If (a) is wanted anyway,** its price comes first, by the same rule.
+- **Leaning and drawing together:** leaning answers a predictable opponent, drawing keeps us from being one. Of the two I would drop the drawing.
+
+**7. What this comes to:** better than the newest Salamence, shown by January 8 in one or two tries: about 40%, unchanged. The rounds look weaker, the new lever makes up for it.

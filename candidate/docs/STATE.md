@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-28 05:10 UTC
+Updated: 2026-12-28 06:14 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -8,8 +8,9 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 **Bar 2 is not met by the present engine:** an opponent with an exact copy scores 65.9 ± 1.6 against it (allowed: 55), and still 58.8 ± 1.6 when it draws its moves on four kinds of turn (quick games, Dec 28).
 **The plan since Dec 27, 08:05** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. The way there is far more self-play on helper machines (cloud sessions, at most eight). Two failed levers no longer stop the work; failures are still written down as failures.
 **Now:** ten rounds of self-play, 600,000 games each, five machines from round 4 on (helpers 1, 3 to 6). Rounds 1 to 3: 49.8, 50.3, 50.8 against their parents, each ± 1.9, no gain shown. Odds of the kill point 37%: Salamence's own round of this kind gained nothing. **Switches closed as failed (Dec 28, 05:06): 50.24 ± 0.83 at one second.** One switch on top of them, "answers their likeliest replies", scored 54.25 ± 0.82 against its own twin: a lead for a new lever, not a gain (proposal in the log, waits for the manager).
-**Running:** exploiter's second step (helper 2 pairs 0 to 2059, this machine 2060 to 3999, `$S/copy2/run.sh`), price of drawing (helpers 7 and 8).
-**Next:** price of drawing about 05:45; the plan for both outcomes about 06:00; the exploiter about 10:00; round 10 about 19:30; **kill point in the night to Dec 29**.
+**Price of drawing: OUT** (06:10): -1.71 ± 0.41 at 400 steps, 40,000 games. No known way to bar 2 that keeps bar 1; odds of bar 2 now 2%.
+**Running:** "answering their likeliest reply" (`reply=1`), one second, helpers 2, 7, 8 (`swarm/reply.sh`, seeds 7703, 7701, 7702), read once with `python3 candidate/lab/reply.py DIR 7701:1667:834 7702:1667:833 7703:1666:833` about 18:45; exploiter's second step, last 1,940 pairs here (`$S/copy2/run.sh`); round 4.
+**Next:** the exploiter about 09:20; the look after round 5; round 10 about 19:30 to 21:00; **deciding match in the night to Dec 29**. **What follows after it, for both outcomes:** log, "What happens after the deciding match".
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -27,7 +28,7 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 | Lever 1 (plan for an opponent who can't see our sets) | dropped | in the lab | `blind=0.3:bback=1` | 49.3 ± 2.4 |
 | Lever 2 (judge taught from finished games) | dropped, stays dropped | | `candidate/nets/J0.bin` sha256 `3ce4868f3593a95e535b82de7e240107723f1442cbd157a12fbf5dbcf979bcbd`; the one tested was `J0.5` | `J0.5` 51.06 ± 2.01 |
 
-Bar odds as last given (bars 1 to 6): 15%, 5%, 5% as written, 75%, 10%, 60%; better than the newest Salamence, shown by Jan 8: 40% since Salamence plans its own round, 17:23 ([`SWARM.md`](SWARM.md) and log).
+Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; better than the newest Salamence, shown by Jan 8: 40% since Salamence plans its own round, 17:23 ([`SWARM.md`](SWARM.md) and log).
 
 ## Running now
 On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
@@ -62,7 +63,7 @@ On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/q
 ## Next steps
 00. **Switches: done and closed** (05:06 Dec 28; log, "Switches at full time"). This machine still owes: fault check of our build (Zoroark repair e8ad27070, a95bbd37d) and bar 3's habit half.
 0b. **Exploiter with a copy, read 00:45 Dec 28:** 65.9 ± 1.6 against us when we always play the likeliest move, 58.8 ± 1.6 when we draw on four kinds of turn; drawing costs 3.4 [1.0, 5.8] against one that doesn't listen. Counts, drawing goes on; bar 2 (55) not met. Second step: 4,000 pairs, seed 7602, `swarm/copy2.sh W MYBRANCH FIRST LAST`: helper 2 plays 0 to 2059, this machine 2060 to 3999 after its part of the full-time run. Join, read once with `exploiter.py FILE 4000`: a lead if the highest level is at 53 or less with its upper end below 55.
-0c. **Price of drawing** (log, same name): 20,000 pairs at 400 steps, seed 7603, `swarm/price.sh W MYBRANCH FIRST LAST`, helpers 7 (0 to 9999) and 8 (10000 to 19999), started through `swarm/ready.sh`; read once with `price.py`. Out if it loses more than 1 point.
+0c. **Price of drawing:** read 06:10, out (log, "The price of drawing: OUT").
 1. Round 1 read at 20:00: 49.8 ± 1.8 against its parent, goes on; training 46 minutes, nothing changed for round 2 (34 GB, 60 to 70 minutes expected). Round 2 read 00:45 Dec 28: 50.3 ± 1.9, goes on, training 43 minutes. Round 10 ends about 19:30 on Dec 28 with five machines, 15:00 on Dec 29 on helper 1 alone. Loss on unseen games better by 0.00065 (a) and 0.00147 (b), both clear of zero (`lab/rounds/loss.py` runs on helper 1 after every round). Odds of the kill point 47%.
 2. After round 5 one look for drift (8,000 quick games against `c64`; can only stop). After round 10 the wide network once, for preview only, from `c128`.
 3. **Kill point, result late on Dec 29 if split over seven machines:** the network still playing after round 10 against `c64`, 16,000 games at one second (`../lab/big/match.sh`, seeds from 40000), lower end above 50; after half it may stop for failure only (upper end under +0.5). Before or after it: the switches' second run on that network.
