@@ -2345,3 +2345,17 @@ So a match we can pay for will most likely say "not shown", even if the gain is 
 - After it the exploiter with the same settings, as already written.
 
 **Tool:** `match/real.sh`, `match/real.py`, tried with two pairs an arm against each of the three engines at 100 ms: runs through, no faults, the reader works. No strength was measured.
+
+
+## The manager's yes to the Showdown match, with three additions (08:44 UTC, before any game, the lab test unread)
+
+Accepted as a guard, with the numbers of the proposal. Added:
+1. **This match is a guard and proves no gain,** because a true +1 can't be proven in real Showdown at a price we can pay. If it passes, the setting "goes into the candidate". It is never called "shown" unless the lower end is above zero. The proof stays the strength test.
+2. Closed and open sheets are reported apart. They decide nothing, except: if one is clearly worse (upper end below zero), the setting isn't used on that kind of sheet.
+3. Any illegal or late choice with the setting that the arm without it doesn't have stops the lever until it is explained.
+
+It starts when the lab test passes by its rule. The strength test after it uses seeds and teams this match hasn't touched. `real.py` prints both kinds of sheet apart and the total without Salamence v1.3.
+
+**Lab test's end:** about 18:45 UTC stays my estimate. The helpers play about 335 pairs an hour against Metagross's search; against the copy of people only our side thinks, so those should go about twice as fast. If they don't, the manager's 20:15 to 21:15 is right.
+
+**Long games:** each helper fetches its first shard back from GitHub and compares it before it makes more than four (`deepgames.sh`); this machine checks every shard by checksum as well.

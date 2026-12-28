@@ -7,5 +7,7 @@ touch $W/make.stop; exec 9> $W/lock; flock -w 2400 9 || die "make.sh didn't end"
 hub status "deep: start $F to $L by $ID"
 for a in $(seq $F 4 $L); do b=$((a + 3 < L ? a + 3 : L)); t=$(date +%s); seq $a $b | xargs -P 4 -I{} bash $H/deepone.sh $W $D/parent.bin $G $D/sp {}
   for k in $(seq $a $b); do o=$D/sp/deep.$k; [ -s $o.ok ] || die "shard $k: $(tail -1 $o.log)"; [ -s $W/keep/deep/$k.pack ] || { $PY $H/pack.py $W pack $o $D/$k.pack > /dev/null && $PY $H/pack.py $W unpack $D/$k.pack $D/back && cmp $o.rec $D/back.rec && cmp $o.rec.val $D/back.rec.val && mv $D/$k.pack $W/keep/deep/$k.pack && cp $o.ok $W/keep/deep/$k.ok || die "packing $k"; rm -f $D/back.rec $D/back.rec.val; }; done
-  hub status "deep: $((b - F + 1)) of $((L - F + 1)) shards, last four $(($(date +%s) - t)) s"; done
+  hub status "deep: $((b - F + 1)) of $((L - F + 1)) shards, last four $(($(date +%s) - t)) s"
+  # the first shard is fetched back the way deep.sh fetches it, before any more are made
+  [ $a != $F ] || { ok=; for i in 1 2 3 4 5; do gh api "repos/${REPO:-hanktwichell/vgc-engine}/contents/swarm/deep/$F.pack?ref=$ME" -H "Accept: application/vnd.github.raw" > $D/back.pack 2>/dev/null && cmp -s $D/back.pack $W/keep/deep/$F.pack && { ok=1; break; }; sleep 30; done; rm -f $D/back.pack; [ -n "$ok" ] || die "shard $F doesn't come back whole from GitHub"; hub status "deep: shard $F came back whole, $(cat $W/keep/deep/$F.ok)"; }; done
 hub status "deep: ALL DONE, $F to $L"
