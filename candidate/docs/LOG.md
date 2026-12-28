@@ -2506,3 +2506,21 @@ Rule of 06:22: goes on if the lower end of 32,000 quick games is above 50. Same 
 
 
 **The manager (18:06 UTC):** longer searches dropped, agreed. **If the deciding match is passed: no more rounds of either kind,** round 8's network goes into the candidate; this replaces the "five more rounds" of 06:10. If missed: training of this kind is closed, the base goes back to v1.5's networks. Decided before the match is read. Wanted with its reading: one page on what carries us past the newest Salamence if tonight brings one pass or none.
+
+
+## Rehearsing our plans at preview: a lead from games we have, and the rule of its first check (18:15 UTC, nothing of it has run)
+
+**The lead** (the 600 pairings of Dec 27's preview check read again; its question was another one, so this is a hint, not a result):
+- Where two of our ways chose different plans for the same teams, the plans truly differ by **9.5 points** (standard deviation, by what both opponents' games have in common), about 7.6 on average.
+- The networks see almost nothing of that: `c128`'s win chances explain 7% [2, 14] of it, the narrow network's 0% [0, 2]. (The plans were picked for looking good, which makes any judge look worse here.)
+- Picking by only 12 games against one opponent, and scoring in the games against the other, gains **+1.19 ± 0.92 points a game** on today's plan. Those were searched games, far too slow for a preview.
+
+**The idea:** in our own preview, play the few best plans out in very quick games (the narrow network's policy alone, both sides drawing their moves) against the four and leads we expect, and let that correct the choice. One core plays 1,000 to 2,000 such games a second, so three of our 6.8 seconds are enough for several hundred games a plan. It needs nothing about the opponent, works with both kinds of sheets and in every bar.
+**What isn't known:** whether games without any search rank plans as strong play does. Against it: on Dec 26 quick games as a judge beat a network one turn ahead (54.5 ± 6.4) but lost to a full search (37 ± 5.5). At preview the search is only one turn deep in 170 of 8,100 starts.
+
+**First check, no match, about 6 machine-hours** (`lab/src/bin/rehearse.rs`, `lab/swarm/rehearse.sh`, `lab/rehearse.py`):
+- 600 new pairings of development teams, seed 31. Our side prepares as v1.5 does (`c128`, 6.8 s, leaning on the ladder model). Its four likeliest plans (from 2 in 100 up) are each looked at by `c128` and rehearsed 2,000 times against what our preview expects of them. Then the truth: 24 searched games each against v1.4's kind of preview with `c64`, and 24 against Metagross's preview and search with the older network n76.
+- A plan's score is a weighted sum of `c128`'s look and the rehearsal; the two weights are fitted on nine tenths of the pairings and used in the last tenth, ten times.
+- **Goes on if the choice so made gains at least +1.0 points a game over today's plan and the lower end is above zero;** otherwise dropped. One look. Only the drawn games count; the version with likeliest moves is described and decides nothing. The reader was tried on made-up data: a useful rehearsal passes (+1.25 ± 0.47), an empty one doesn't (-0.08 ± 0.14).
+- **If it goes on:** built into the preview (3 of 6.8 s), then on against off with own previews at one second a move, 8,000 games, new seeds, lower end above 50; then the Showdown check.
+- **Expected:** +0.7 (-0.3 to +2). **Odds that the check passes: 35%; that it survives a match: 20%.** Likeliest reason to fail: games without search value plans by what weak play does with them.
