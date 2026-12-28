@@ -238,3 +238,10 @@ entry that overturns one names it.
 - What: wide network for the whole preview (27 searches) against v1.6's preview (39), 3,600 games, seed 9703. Lower end above 48.5%: wide for everything; otherwise v1.6's preview stays. Replayed with the ladder machine's counts if they are more than a third off. Then a new locked team set, a Showdown match of v1.7 and v1.6 against the newest Dragonite and Tyranitar, the number, and the owner is asked.
 - Why: one network for everything leaves no speed check to fail, only the count of searches. Dragonite's preview mix waits for v1.8 because v1.7's tests are under way.
 - Decided: session.
+
+## D51. v1.7 uses the wide network for the whole preview (Dec 28, 19:12). Settles D50
+- Why: by D50's rule: 51.1% ± 1.5 over 3,600 games, lower end 49.6, above 48.5. Not shown to be stronger than v1.6's preview. The ladder machine manages 32 searches (25-41), more than the 27 played. Decided: session, by the rule.
+
+## D52. v1.7's battle test is replayed at the ladder machine's ratio of steps (Dec 28, about 18:30, before any count or game). Qualifies D49
+- What: wide network with 8 bits, 308 steps, against narrow without, 500, 4,000 games, seed 9704; lower end above 50%. Otherwise narrow with 8 bits, 561 against 500, seed 9705, same rule; otherwise battles on that machine stay as in v1.6.
+- Why: D49's 52.0% was at equal time here, where the wide network with 8 bits costs 1.8 times the narrow one; on the ladder machine it costs 2.7 times (0.616 of the steps). Decided: session.

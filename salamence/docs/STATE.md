@@ -1,11 +1,12 @@
 # Salamence: state
 
-Updated: 2026-12-28 18:22 UTC
+Updated: 2026-12-28 19:14 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. **v1.6 is final and numbered (`8b0896f8a`), for machines without AMX only** (`pvgrid=1`); v1.5 is too slow at preview
-there. **v1.6 is not approved for the ladder:** the owner has been asked and has not answered (the "yes" of 20:13 Dec 27 was for v1.5 and does not cover it). v1.4 plays on. The integrator has timed v1.6 there. **v1.7** plays battles with the wide network and 8-bit weights (`w8=1`); its preview test is running here.
+there. **v1.6 is not approved for the ladder:** the owner has been asked and has not answered (the "yes" of 20:13 Dec 27 was for v1.5 and does not cover it). v1.4 plays on. The integrator has timed v1.6 there. **v1.7** takes the wide network for the whole preview (test passed); whether battles on the ladder machine
+use the wide network with 8-bit weights is being replayed here at that machine's speed.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -33,17 +34,20 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### 1. v1.7's preview test (`S/v17.pv.sh 27 39`, detached; started about 18:21 Dec 28 by this machine's clock)
-Wide network for the whole preview, 8 bits, 27 searches, against v1.6's preview, 39 searches; battles alike (narrow network, 48 steps), own previews, 3,600 games, seed 9703. From `salamence/`, build of `6fd012789` or later (`S/bin/arena-v17a`):
+### 1. v1.7's battle test again, in the ladder machine's ratio of steps (`S/v17.lad.sh`, detached; began about 19:12 Dec 28)
+Why: there the wide network with 8 bits gets only 0.616 of the narrow one's steps in a 2 s move (narrow with 8 bits 1.12), so test (a)'s equal-time 52.0% is too kind for that machine. From `salamence/`, build of `6fd012789` or later (`S/bin/arena-v17a`), `SAL_NOTILES` not needed (fixed steps):
 ```
-target/release/arena sal:nets/v15-battle.bin:pvnet=own:$Q:pv=60000:w8=1:pn=27 sal:nets/v15-battle.bin:pvnet=own:pvgrid=1:$Q:pv=60000:w8=1:pn=39 1800 4 9703 teams/dev.txt
+target/release/arena sal:nets/v15-preview.bin:steps=308:floor=1:w8=1 sal:nets/v15-battle.bin:steps=500:floor=1 2000 4 9704 teams/dev.txt same
+# only if that lower end is not above 50%:
+target/release/arena sal:nets/v15-battle.bin:steps=561:floor=1:w8=1 sal:nets/v15-battle.bin:steps=500:floor=1 2000 4 9705 teams/dev.txt same
 ```
-- Output `S/w/v17/pv.27.39.log`, marker `pv.27.39.ok`, not pushed. A rerun skips it when finished, otherwise starts again.
-- **Rule, set before any game:** lower end above 48.5% = the wide network for everything; otherwise v1.6's preview stays.
-- 27 and 39: what the ladder machine should manage, from counts here (no tiles, 7.2 s: all-wide median 93 searches, v1.6 135) and v1.6's median of 39 there. The integrator has been asked to time `240eefb29`
-  on it; if its counts are more than a third off, replay with those (`S/v17.pv.sh A B`).
+- 4,000 games each. Output `S/w/v17/lad.*.log`, markers `lad.wide.ok`, `lad.narrow.ok`, `lad.done`; not pushed. **Rerun the script if the machine restarts** (finished parts are skipped).
+- **Rule, set before any count or game:** lower end above 50% for the wide one; otherwise narrow with 8 bits by the same rule; otherwise battles on that machine stay as in v1.6.
+- Settings that follow: narrow battles `pvnet=own:w8=1` without `pvgrid`; wide battles `SAL_NET=nets/v15-preview.bin` with `w8=1`.
 
 ### Finished (LOG.md has each)
+- **v1.7's preview test passed** (19:12 Dec 28, seed 9703): wide network for the whole preview, 27 searches, against v1.6's preview, 39: 51.1% ± 1.5 over 3,600 games, lower end 49.6 (48.5 asked). **Not shown stronger.**
+  The ladder machine manages 32 searches (25-41, `240eefb29`), so no replay. Command: `target/release/arena sal:nets/v15-battle.bin:pvnet=own:$Q:pv=60000:w8=1:pn=27 sal:nets/v15-battle.bin:pvnet=own:pvgrid=1:$Q:pv=60000:w8=1:pn=39 1800 4 9703 teams/dev.txt`
 - **v1.7 first tests** (rule set before any game), each 4,000 games against v1.6's battle play at 400 ms, no tiles: (a) wide network with 8 bits, seed 9701, 52.0% ± 1.3; (b) narrow with 8 bits, seed 9702, 51.2% ± 1.3. The higher,
   (a), had its lower end above 50%, so it goes on. The two weren't played against each other. 8 bits: `src/big.rs`; 61.2 -> 28.1 us a position for the wide network without tiles.
 - **v1.6's fault check:** the repaired build's 400 games (`final3b`, ended 12:24 Dec 28; `match/results/v1.6/repair/`): 239 won, 59.8% ± 4.4, no illegal answer or fallback. Imprison never came up in them.
@@ -68,6 +72,7 @@ target/release/arena sal:nets/v15-battle.bin:pvnet=own:$Q:pv=60000:w8=1:pn=27 sa
 - Versus, v1.5 (final 10:47 Dec 28, with tiles): Tyranitar v1.12 closed 57.5% ± 2.2, open 56.2% ± 2.3; Dragonite v1.13 closed 55.2% ± 2.2, open 54.7% ± 2.0; a gain in closed games isn't shown. v1.6 needs no games on AMX machines.
 - Versus, v1.4 against the newest (final 00:30 Dec 28): Tyranitar v1.12 closed 55.2% ± 2.2, open 51.6% ± 2.2; Dragonite v1.12 closed 64.6% ± 2.1, open 59.6% ± 2.3; no fallbacks.
 - Versus earlier: v1.4 against Metagross v0.2, closed 67.6% ± 2.4, open 52.8% ± 2.3; against Tyranitar v1.11, closed 53.9% ± 1.9, open 50.4% ± 2.2 (against v1.10: 60.0% and 54.9%).
+- Possible request from the Garchomp builder, only if their own check passes: numbers per move on the ladder games `ladder.bin` never trained on (`S/w/v13/foe.new.rec` 1,332 games, `foe.late.rec` 1,859). After v1.7's timed tests; **numbers only** (the files stay here).
 - Dragonite's v1.13 candidate plays Salamence v1.4's moves with v1.12's preview (59.0% ± 4.8 against v1.12).
 - Garchomp's big self-play run does not start for now; no objection to round 11 (session 17:23-17:25, manager 17:26). **Tell both builder and manager before any second round.** If a network of round 11 goes into v1.6, give them the commit; their strength test stays against `c64`.
 - Garchomp's session (`claude/youthful-thompson-ap1qo2`) measured `c128` at preview against v1.4's network: +1.07 ± 1.04 points of winning chance (600 pairings; LOG.md).
@@ -78,8 +83,8 @@ target/release/arena sal:nets/v15-battle.bin:pvnet=own:$Q:pv=60000:w8=1:pn=27 sa
 1. **Owner:** yes or no on v1.6 for the ladder (asked, not answered). No switch without it; v1.4 plays on.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** read the preview test by its rule; then draw a new locked team set (`tools/heldout.py`), play a Showdown match of v1.7 and v1.6 against the newest Dragonite and Tyranitar, then the number, then ask the owner
-   about the ladder. Give the Garchomp builder the 8-bit result.
+4. **v1.7:** read the battle replay (Running now, 1) by its rule; then draw a new locked team set (`tools/heldout.py`), play a Showdown match of v1.7 and v1.6 against the newest Dragonite and Tyranitar, then the
+   number, then ask the owner about the ladder. Give the Garchomp builder the 8-bit result.
    - v1.8 candidate, not in v1.7: Dragonite's idea of a ladder-trained network mixed into the preview (`engine/patches/salamence_v15_look.patch` at `297a852f6` on their branch; their result not checked here).
 5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches (v1.4 +6.3 ± 7.0, v1.5 +3.3 ± 7.4 points, second half minus first); nothing changed for it.
 
@@ -98,6 +103,7 @@ target/release/arena sal:nets/v15-battle.bin:pvnet=own:$Q:pv=60000:w8=1:pn=27 sa
 | `S/data` human logs and records | 5 GB | download the VGC-Bench logs again, then `engine/tools/logs/` and `bin/human` (`S/data/ing.sh`) |
 | `S/w/v15t/tables.json` | 170 KB | `target/release/tables tables.json` |
 | `S/w/v16fix` (the clean v1.6 build) | small | `cargo build` at `8b0896f8a`, minutes |
+| `S/w/v13/foe.new.rec`, `foe.late.rec` (held-out ladder games) | (in `S/w/v13`, 1.2 GB) | from the public ladder records with the v1.3 pipeline (LOG.md, `bin/foe`); exact commands not recorded |
 | `S/w/repro` (the hunts), `S/w/look`, `S/w/v16` (trial inputs, output, `look_*.bin`), `S/w/v15/final2` (match logs) | 200 MB+ | rerun; see Running now |
 | `S/bin`, `S/w/v15rel`, `S/target-*`: builds | about 2 GB | `cargo build` from the commits above; minutes |
 | `S/w/{d19,t110,v15,arena,v17,t16,t12,...}`: worktrees of the engines' versions, `S/w/sd` Showdown (`6b6a5c7b`) | GBs | `versus/setup.sh W name=commit...` (`match/ref.sh` runs a match in them, it does not make them) |
