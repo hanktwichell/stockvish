@@ -802,3 +802,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision:** may run tonight. Conditions: networks older than the finalists' if at hand, nothing fitted on them; also shown: an opponent that changes its way after three games, and the value by meeting.
 - **My reading of the bars, to be put to the owner with the final test:** a memory of an opponent's play is allowed (the final test gives both sides 50 pairs, bar 3 asks for it), only from moves seen; no names, versions, answer times or team lists. A gain that exists only through the memory is reported apart from strength at first meeting.
 - **Real players' moves:** the builder may ask Salamence's session for games kept back; no names or raw replays in the repository.
+
+## 2026-12-28 18:43: "tell an engine in time": reader made stricter before the run
+
+- **Flaw found by the builder in a small trial (1621d7d4b):** the reader told engines from the copy of people, but took a player who draws good moves for an engine.
+- **Decision:** such a player (a64's drawn guess) is taught as "don't lean"; a second one not taught (b64's) must stay under 10% too. Thresholds unchanged, frozen before the run, fresh seed, no third form. Builder's odds 25% (45% before).
+- **Also allowed:** what leaning costs against a player who draws well (2,000 pairs each, 400 fixed steps), a price only; it can't loosen the 10%.
