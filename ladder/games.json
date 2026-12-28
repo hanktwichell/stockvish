@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T11:49:31.835Z",
+ "updated": "2026-12-28T11:50:30.167Z",
  "versions": [
   {
    "version": "1.0",
@@ -1249,8 +1249,16 @@
       "team": "Team A Fake Out (forge)",
       "style": "its own",
       "start": "2026-12-28T00:27:46Z",
-      "end": null,
+      "end": "2026-12-28T11:49:56Z",
       "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
+     },
+     {
+      "arm": "ace3",
+      "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+      "style": "its own",
+      "start": "2026-12-28T11:49:56Z",
+      "end": null,
+      "why": "59% of v1.1’s 300 closed-sheet games with it against Dragonite v1.8 and Tyranitar v1.9"
      }
     ]
    }
@@ -1424,6 +1432,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735494237",
+   "date": "2026-12-28T11:48:02.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "metagross-0.3",
+   "arm": "ace3",
+   "bot": "StockvishMetagross",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 2028,
+   "ratingAfter": 2042,
+   "oppRating": 1914,
+   "opp": "a837f3a887",
+   "oppBot": true,
+   "ourBrought": [
+    "Raichu",
+    "Milotic",
+    "Arcanine-Hisui",
+    "Rillaboom"
+   ],
+   "oppTeam": [
+    "Basculegion",
+    "Delphox",
+    "Kingambit",
+    "Salamence",
+    "Sneasler",
+    "Sylveon"
+   ],
+   "oppBrought": [
+    "Kingambit",
+    "Sneasler",
+    "Salamence",
+    "Basculegion"
+   ],
+   "archetype": "Mega Scovillain / Mega Salamence / Basculegion / Kingambit",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735494237",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735494237.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735494237.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735494145",
    "date": "2026-12-28T11:47:42.000Z",
