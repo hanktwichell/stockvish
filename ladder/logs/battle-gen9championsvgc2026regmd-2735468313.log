@@ -1,0 +1,147 @@
+|t:|1798452137
+|gametype|doubles
+|player|p1|Opponent|170|1792
+|player|p2|StockvishMetagross|170|1878
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798452146
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Volcarona|Volcarona, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798452188
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|move|p1a: Raichu|Fake Out|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|163/172
+|cant|p2a: Arcanine|flinch
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|
+|-heal|p2a: Arcanine|172/172|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798452231
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Volcarona|Flamethrower|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1a: Raichu|Focus Blast|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Raichu
+|-status|p1a: Raichu|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|3
+|
+|t:|1798452272
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|cant|p1a: Raichu|slp
+|move|p2a: Arcanine|Head Smash|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1798452273
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798452314
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1b: Volcarona|Flamethrower|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p2b: Milotic|Hypnosis|p1a: Basculegion
+|-status|p1a: Basculegion|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|5
+|
+|t:|1798452345
+|move|p1b: Volcarona|Protect|p1b: Volcarona
+|-singleturn|p1b: Volcarona|Protect
+|cant|p1a: Basculegion|slp
+|move|p2a: Arcanine|Head Smash|p1a: Basculegion
+|-damage|p1a: Basculegion|6/100 slp
+|move|p2b: Milotic|Hypnosis|p1b: Volcarona
+|-activate|p1b: Volcarona|move: Protect
+|
+|-heal|p1a: Basculegion|12/100 slp|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798452368
+|cant|p1a: Basculegion|slp
+|move|p1b: Volcarona|Flamethrower|p2a: Arcanine
+|-resisted|p2a: Arcanine|2
+|-damage|p2a: Arcanine|134/172
+|move|p2a: Arcanine|Flare Blitz|p1b: Volcarona
+|-damage|p1b: Volcarona|30/100
+|move|p2b: Milotic|Muddy Water|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-supereffective|p1b: Volcarona|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Volcarona|4/100
+|faint|p1a: Basculegion
+|
+|-heal|p1b: Volcarona|10/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798452369
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798452412
+|move|p1b: Volcarona|Quiver Dance|p1b: Volcarona
+|-boost|p1b: Volcarona|spa|1
+|-boost|p1b: Volcarona|spd|1
+|-boost|p1b: Volcarona|spe|1
+|move|p2a: Arcanine|Flare Blitz|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Milotic|Muddy Water|p1b: Volcarona
+|-supereffective|p1b: Volcarona|1
+|-damage|p1b: Volcarona|0 fnt
+|faint|p1b: Volcarona
+|
+|win|StockvishMetagross
