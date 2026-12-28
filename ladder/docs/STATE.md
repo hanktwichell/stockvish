@@ -57,7 +57,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Salamence v1.7 is in development.** Its commit `240eefb29` (wide network everywhere, 8-bit weights) was only timed here: median 32 preview searches (25-41) at `pv=7200`, longest 7.34 s. Not for the ladder.
 - **Ditto singles 1.3 at 242 games** (17:06 UTC Dec 28): 126-116, performance 2293 ± 49, peak 2514 (our highest in singles). Level with 1.1 (2287 ± 30). It lost 27 of games 201-240; no technical fault found. Next figures to its session at 500 games.
 - Tyranitar's new team (N2) failed its check (+0.9 ± 3.3 over Team S, 1,600 games), as did its first v1.13 candidate; nothing to schedule. Its next engine version keeps the number v1.13 and the approval.
-- Dragonite v1.13.1 (one opening-book page, `b2aab975c`) waits for the owner's yes, asked by its session.
+- Dragonite v1.13.1 (one opening-book page) was withdrawn by its session on Dec 28: v1.13 plays its rounds unchanged. A v1.14 candidate is being tested; if it passes, its session sends commit, settings and hashes, and it needs the owner's yes before it plays.
 - **Dragonite v1.13 plays best of three since 18:02 UTC Dec 28** (arm `bo3-3`, greedy, Team S + Basculegion + Regidrago; owner's yes, Dec 27, 22:00 UTC). v1.9 finished at 103-47 matches with the same team; Team A had 253-171. First 8 games of v1.13: no faults. That Salamence chooses its moves shows in the notes of a decision: `sims, steps, worlds, depth` is Salamence's, `sims, rows, cols, dets` would be Dragonite's own.
 
 ## Next steps
