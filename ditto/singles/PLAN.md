@@ -200,3 +200,5 @@ at 1,000 games. (An honest estimate does not show that better play was not there
   It only says what to play: a setting goes on the ladder by a match with its own rule, as always.
 - **Reading the foe's sets holds with longer thinking: the match is passed.** `read=1:again=1` against without, `f2`, 1,600 lines: 50.9% ±1.2 (5,968 games) and 51.7% ±1.1 (6,472), read together once both were done: **51.3% ±0.8** (12,440 games, [50.5, 52.1]).
   About 9 rating points. For 1.2 the run on a local Showdown server must still be clean (`train/scripts/sd13.sh`, begun 00:01 UTC Dec 28); until then `VERSION` stays 1.1. The first run of `regret1.sh` was stopped for it after a minute and is begun again after it.
+- **Dec 28: singles 1.2 has passed.** 18 games on a local Showdown server as on the ladder (three at once, 2 s a move, main's client): all ended, 1,215 choices, none refused, none left to chance, an engine killed six times and replaced each time; median 2.01 s a move, longest 2.9 s. The network is 1.1's.
+  Spec: `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`.
