@@ -2359,3 +2359,22 @@ It starts when the lab test passes by its rule. The strength test after it uses 
 **Lab test's end:** about 18:45 UTC stays my estimate. The helpers play about 335 pairs an hour against Metagross's search; against the copy of people only our side thinks, so those should go about twice as fast. If they don't, the manager's 20:15 to 21:15 is right.
 
 **Long games:** each helper fetches its first shard back from GitHub and compares it before it makes more than four (`deepgames.sh`); this machine checks every shard by checksum as well.
+
+
+## Round 5, the look and the common ground: a small real gain, the rounds go on (09:35 UTC)
+
+| Reading | Result | Mark | |
+|---|---|---|---|
+| Round 5 against its parent, 2,000 quick games, seed 50005 | 50.3 ± 1.8 | upper end not under 50 | plays on, player `6c590582` |
+| **Look: player against `c64`**, 8,000 quick games, seed 50100 | **51.1 ± 0.9** | upper end not under 50.5 | doesn't stop |
+| Loss of round 5 (a) held back | +0.00034 [0.00006, 0.00059] | | clear |
+| (b) next four shards | +0.00007 [-0.00017, 0.00030] | | not clear |
+| **All five rounds together, same games:** new games | **+0.00321** [0.00265, 0.00379] | | |
+| on `c64`'s own games | **+0.00191** [0.00127, 0.00258] | 0.0015 | above |
+
+- **Expected:** I had written that round 5 might teach nothing again and that I would then advise to stop. **Happened:** warning 1 doesn't fire (it needs both (a) and (b) unclear twice in a row; (a) of round 5 is clear). None of the manager's three conditions for stopping holds. **Round 6 goes on as planned.**
+- **The first clear gain over `c64`,** in quick games only. By the yardstick (0.0029 of loss is about 1.3 quick points) the loss says +0.9 to +1.4, the games +1.1, so they agree. At one second about half of a quick gain was left before: about +0.5, against the +1.3 needed for an even chance in the strength test.
+- **Bad news:** the rounds learn less each time. (a) by round: 0.00065, 0.00054, 0.00033, -0.00012, 0.00034; (b): 0.00147, 0.00097, 0.00073, 0.00024, 0.00007. Five more of the same will hardly double the gain.
+- **Belief now:** +0.8 (0 to +1.6) at one second after round 10. The deciding match has an interval of about ± 0.7, so its odds are 40% (30% before this). Passing it would still not mean better than the newest Salamence.
+- **Longer searches:** this machine makes all 45 shards alone, as first planned, from this player (`6c590582`), against round 6 as the control. The helpers keep to the ordinary rounds.
+- Raw: `../results/phase1/rounds/` (`match.r5`, `match.look`, `loss.r5`, `ground`).
