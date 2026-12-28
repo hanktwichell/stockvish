@@ -1,0 +1,281 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735303966",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-28T00:16:30.000Z",
+ "version": "1.12",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735303966",
+ "us": {
+  "name": "StockvishDragonite",
+  "side": "p2",
+  "team": "Team S + Basculegion + Regidrago; Dragonite members",
+  "ratingBefore": 2018,
+  "ratingAfter": 2035,
+  "preview": [
+   "Ninetales-Alola",
+   "Basculegion",
+   "Regidrago",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "leads": [
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "revealed": [
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Bitter Blade",
+     "Shadow Sneak"
+    ],
+    "item": "Sitrus Berry",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat",
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1970,
+  "preview": [
+   "Tatsugiri",
+   "Dondozo",
+   "Golisopod",
+   "Heatran",
+   "Cobalion",
+   "Sneasler"
+  ],
+  "brought": [
+   "Sneasler",
+   "Golisopod",
+   "Dondozo",
+   "Tatsugiri"
+  ],
+  "leads": [
+   "Sneasler",
+   "Golisopod"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw"
+    ],
+    "item": "White Herb",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Golisopod",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": "Golisopite",
+    "ability": null,
+    "mega": "Golisopod-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Dondozo",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tatsugiri",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@v1.12/engine/data/candidates/salamence_net.bin:lk=0.3/v1.12/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:tp:own:rp=data/candidates/reply_v17.json:ag=1:um:book=v1.12/engine/data/candidates/book_team_s.jsonl:path=v1.12/engine",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5612",
+   "engine": true,
+   "info": [
+    "playouts 6318 value 0.748",
+    "own +0.047",
+    "oppbring {\"mons\":[{\"name\":\"Tatsugiri\",\"lead\":0.354,\"bring\":0.720},{\"name\":\"Dondozo\",\"lead\":0.281,\"bring\":0.623},{\"name\":\"Golisopod\",\"lead\":0.354,\"bring\":0.720},{\"name\":\"Heatran\",\"lead\":0.292,\"bring\":0.603},{\"name\":\"Cobalion\",\"lead\":0.354,\"bring\":0.720},{\"name\":\"Sneasler\",\"lead\":0.364,\"bring\":0.615}],\"leads\":[{\"lead\":[\"Tatsugiri\",\"Sneasler\"],\"p\":0.083},{\"lead\":[\"Golisopod\",\"Sneasler\"],\"p\":0.083},{\"lead\":[\"Cobalion\",\"Sneasler\"],\"p\":0.083},{\"lead\":[\"Tatsugiri\",\"Golisopod\"],\"p\":0.076},{\"lead\":[\"Golisopod\",\"Cobalion\"],\"p\":0.076}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5612",
+     "p": 0.559
+    },
+    {
+     "choice": "team 5623",
+     "p": 0.248
+    },
+    {
+     "choice": "team 5613",
+     "p": 0.114
+    },
+    {
+     "choice": "team 5614",
+     "p": 0.062
+    },
+    {
+     "choice": "team 5634",
+     "p": 0.016
+    }
+   ],
+   "memory": 28
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 2, move 1 2 mega",
+   "engine": true,
+   "info": [
+    "sims 37291 rows 62 cols 61 dets 4 value 0.779 time 2020 human 0.473"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 1 2 mega",
+     "p": 0.983
+    },
+    {
+     "choice": "switch 3, move 1 2 mega",
+     "p": 0.012
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.984",
+    "sims 27073 rows 62 cols 46 dets 4 value 0.774 time 2009 human 0.885"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 2",
+     "p": 0.608
+    },
+    {
+     "choice": "move 2 2, move 1 2",
+     "p": 0.323
+    },
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.033
+    },
+    {
+     "choice": "switch 3, move 3 1",
+     "p": 0.02
+    },
+    {
+     "choice": "switch 3, move 1 1",
+     "p": 0.014
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 2, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.993",
+    "sims 35178 rows 62 cols 39 dets 4 value 0.870 time 2007 human 0.893"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 2",
+     "p": 0.384
+    },
+    {
+     "choice": "move 2 1, move 1 2",
+     "p": 0.362
+    },
+    {
+     "choice": "move 2 1, move 2",
+     "p": 0.154
+    },
+    {
+     "choice": "switch 3, move 1 2",
+     "p": 0.087
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.989",
+    "sims 38884 rows 62 cols 28 dets 4 value 0.992 time 2004 human 0.890"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.543
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.283
+    },
+    {
+     "choice": "switch 3, move 3 1",
+     "p": 0.059
+    },
+    {
+     "choice": "switch 4, move 3 1",
+     "p": 0.054
+    },
+    {
+     "choice": "move 2 2, move 1 1",
+     "p": 0.053
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

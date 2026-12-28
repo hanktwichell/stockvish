@@ -1028,8 +1028,16 @@
       "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-27T14:28:42Z",
-      "end": null,
+      "end": "2026-12-28T00:14:09Z",
       "why": "the team v1.11 was playing when v1.12 took over, so the two versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-28T00:14:09Z",
+      "end": null,
+      "why": "v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared"
      }
     ]
    }
@@ -1151,7 +1159,7 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-25T21:49:03Z",
-      "end": null,
+      "end": "2026-12-28T00:27:46Z",
       "why": "v1.1’s best team in the closed-sheet matches between our engines, 59% of 300 games, and v1.1’s last round here: the same team shows what v1.2 changed"
      }
     ]
@@ -1181,7 +1189,7 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-26T04:35:09Z",
-      "end": null,
+      "end": "2026-12-28T00:27:46Z",
       "why": "v1.2 is playing its round with this team; shuffled together, the two versions can be compared fairly"
      }
     ]
@@ -1211,8 +1219,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-26T11:01:14Z",
-      "end": null,
+      "end": "2026-12-28T00:27:46Z",
       "why": "v1.2 and v1.3 are playing this team; shuffled together, the versions can be compared fairly"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2026-12-28T00:27:46Z",
+      "end": null,
+      "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
      }
     ]
    }
@@ -1782,6 +1798,16 @@
    "date": "2026-12-27T22:28:00Z",
    "takes_effect": "now",
    "change": "StockvishMetagross, round 2: Team A Fake Out (forge), its own, for 250 games (v0.2 went 134-116 with it)."
+  },
+  {
+   "date": "2026-12-28T00:14:09Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 2: Team S (ladder Snow); Tyranitar spreads, mixed, for 250 games (v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared)."
+  },
+  {
+   "date": "2026-12-28T00:27:46Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 2: Team A Fake Out (forge), its own, for 250 games (v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110)."
   }
  ]
 }
