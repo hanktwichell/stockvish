@@ -2457,3 +2457,18 @@ The manager's answer (13:21): yes, on one condition. **This is decided on the lo
 - **A pass there proves better than `c64`, not better than the newest Salamence.** That stays with the strength test, and its tries don't grow because of this lever.
 - If the deciding match is passed, the plan of 06:10 stands (five more rounds with whichever games won).
 - Rounds 6 and 7 aren't replayed. Any new rounds keep the single games of their quick matches: `round.sh` gets `each.patch`'s arena before they start. Rounds 8 to 10 run on helper 1 as they are; their script isn't changed in the middle.
+
+
+## Round 8: 49.5 ± 1.7, nothing learned; the rounds end and the deciding match starts (15:17 UTC)
+
+| | Result | |
+|---|---|---|
+| Round 8 v round 7, 2,000 quick games | 49.5 ± 1.7 | not thrown out, network `dcc70495`, 506 shards |
+| Loss (a) held back | -0.00029 [-0.00056, -0.00002] | **a little worse** |
+| (b) next four shards | +0.00014 [-0.00008, 0.00035] | not clear |
+
+- **Expected:** (a) small and unclear. **Happened:** worse than that. Second round in a row without a clear gain in (a) or (b): warning 1. By the rule fixed at 13:38 **the ordinary rounds end after round 8**, and its network plays `c64` now, although the readings say that round 7's is no worse. Taking another one now would be picking.
+- **Started:** helpers 1, 3, 4, 5, 6 with `final.sh /root/swarm N r8.bin dcc70495 16 40000`. Half look about 18:00, end about 20:30 UTC.
+- **Belief:** +0.5 (-0.2 to +1.2) at one second; odds that the lower end is above 50: **30%** (35% before).
+- The network learns nothing more from its own games at 24 and 6 steps, after about 5 million of them. Whether a longer search has more to teach is what the test on this machine asks (36 of 45 shards at 14:51).
+- Raw: `../results/phase1/rounds/` (`match.r8`, `loss.r8`, `train.r8.log`, `rounds.txt`).

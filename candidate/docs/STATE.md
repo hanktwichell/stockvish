@@ -11,7 +11,7 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 
 | Running (Dec 28) | Where | Read | Odds |
 |---|---|---|---|
-| Rounds 6 to 10 of self-play (`lab/rounds/`), then the deciding match against `c64`, 16,000 games at one second | helpers 1, 3 to 6; match on all | round 8 read about 15:15 decides whether the match starts then; else round 10 about 18:30 to 19:30, match in the night | 35% |
+| **Deciding match:** network after round 8 (`dcc70495`) against `c64`, 16,000 games at one second (`lab/rounds/final.sh`, `final.py`); the rounds ended after round 8, nothing learned in 7 and 8 | helpers 1, 3 to 6 | half look about 18:00 (STOP or GO ON), end about 20:30 | 30% |
 | "Answering their likeliest reply" (`reply=1`), one second (`lab/swarm/reply.sh`) | helpers 2, 7, 8 | once, about 18:45: `python3 candidate/lab/reply.py DIR 7701:1667:834 7702:1667:833 7703:1666:833` | 40% |
 | Longer searches in the training games (`lab/swarm/deep.sh`), parent `6c590582`, control round 6 | this machine | once, about 18:20, all four `W/deep/match.*.txt`, lower end above 50 | 30% |
 
@@ -43,7 +43,7 @@ Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; bet
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Next steps
-1. Read the three running tests by their rules (table above), log, send to the manager. The rounds stop early only by the manager's rules of 07:22 (log): none held after round 5; round 6: 51.9 ± 1.8, both losses clear; round 7: 50.0 ± 1.8, neither clear (first of two for warning 1; advice in the log). If round 8 has neither clear: rounds end, deciding match at once with `lab/rounds/final.sh` on helpers 1, 3 to 6 (log, "The deciding match moved forward").
+1. Read the three running tests by their rules (table above), log, send to the manager. The ordinary rounds are over. What follows for each outcome: log, "What happens after the deciding match" and "If the match is missed and the longer searches pass".
 2. After round 10 the wide network once, for preview only, from `c128`, with a check of its own.
 3. Still owed: fault check of our build at full time on normal teams on a quiet machine; bar 3's habit half; `store.py own:W:N clear` on every helper at the end.
 4. **Dec 30 and Jan 3:** [`FINAL_TEST.md`](FINAL_TEST.md) is at its fifth version (Dec 27, 16:20); check the newest engines again, count fresh teams, reserve the final test's set first. If games go through a draft release, `store.txt` must name the repository `hanktwichell/vgc-engine` (the new name is refused from here).
