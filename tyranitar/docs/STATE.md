@@ -15,7 +15,6 @@ If `N2` passes it is recorded as **v1.12 with a new team**, with no version bump
 | v1.12.0 | in play, normal and best-of-three ladders, since 2026-12-27 14:30 UTC | `fb5280ef8`, merged to `main` as `c4cf797ed` | below | see [PLAYER.md](PLAYER.md), v1.12: gain on real ladder turns; 422-378 against v1.11 (not behind; lead within the error); Salamence -3.6 ± 4.1 (-2.9 ± 2.8 with a recheck), Dragonite +0.6 ± 4.0 |
 | v1.11.0 | replaced by v1.12; still the baseline in the matches below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
 | `cand13` | **failed and dropped**, not sent; the number v1.13 goes to the next engine version that passes | none (not pushed) | see Running now | 798-802 against v1.12 at 2 s a move |
-| v1.10.0 | replaced by v1.11 | `c1970a17d` | | 849-751 against v1.9 |
 
 v1.12 ladder settings (`FILE` is the memory file, `.../` the build folder):
 - Normal ladder: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95`
@@ -64,11 +63,7 @@ other four are dropped.
 **Fields** (`S/w13/f/` is a `git archive` of `origin/main`; `tools/ladder_field.py` on the teams our bots met): `f/tune.txt` 400 teams, Dec 23 to Dec 27
 06:00 UTC, for choosing and tuning; `f/test.txt` 400 teams from Dec 27 06:00 UTC, only for testing (`test_f.txt` has likely spreads filled in).
 
-**Choosing** (quick games, `tyrcli rate` over 362 teams, best 30 again in `S/w13/rate2.txt`, which holds players' names: never commit): `N2` was
-+4.1 ± 1.5 points over tuned Team S, and its spreads tuned on `tune.txt` gained +2.7 ± 0.5.
-
-**Before this** (done): the set-guess screen (dropped: repair -0.8 ± 4.0, seeing their sheet +2.9 ± 4.0) and `cand13` (failed: 798-802 against
-v1.12); both in [DECISIONS.md](DECISIONS.md).
+**Choosing** (quick games over 362 teams; `S/w13/rate2.txt` holds players' names, never commit): `N2` +4.1 ± 1.5 over tuned Team S, spreads tuned on `tune.txt` +2.7 ± 0.5.
 
 **v1.12 on the ladder** (Integrator, Dec 28 09:34 UTC), opponent-adjusted differences:
 
