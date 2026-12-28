@@ -67,3 +67,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 28, session.** `steer` stays at 0.25 by the rule set before `regret2`: no setting's range was wholly below it. No more work on the search's settings: at most about 0.04 points a choice was to be had.
 - **Dec 28, session (rule set before the training).** Next is a larger network with the damage and speed facts (`h1`): 4,000 lines choose almost as well as 32,000, so a dearer network that judges better is affordable. The engine learns to read it only if its
   result loss on `g5-8` and `g6-24` is below `f4`'s with the whole 95% range; then matches at equal time with their own rule.
+- **Dec 28, session.** `h1` goes on to matches: it passed the judge on `g5-8` and `g6-24` (result loss less `f4` -0.0101 ±0.0036), as the rule set before its training asked.
+- **Dec 28, session (rule set before its games).** `h1` against `f2`, both with `read=1:again=1`, at equal time, 0.3 s a choice, two runs of 6,600 s. A first run below 50% fails it; else both read together, the whole 95% interval above 50% and a clean local
+  server run at 2 s a move: 1.3. No added games. Why 0.3 s and not the ladder's 2 s: for the number of games; that the dearer network loses least by more time is expected, not measured.
