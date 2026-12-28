@@ -228,3 +228,13 @@ entry that overturns one names it.
 - What: v1.6 is not approved for the ladder; v1.4 plays on. The owner's yes of 20:13 Dec 27 (D35, D37) was for v1.5 and does not cover v1.6.
 - Why: the owner has been asked and has not answered. The integrator's timing of `8b0896f8a` there (13:19 Dec 28): wide preview network used in 47 of 48 previews, median 39 searches (12-63), six recorded positions only.
 - Decided: owner's to decide (no answer yet).
+
+## D49. v1.7 plays battles with the wide network and 8-bit weights (Dec 28, 18:19). Overtakes D26 for v1.7
+- What: battle play (a) of D47 goes on: the wide network with `w8=1`.
+- Why: by D47's rule: 52.0% ± 1.3 against v1.6's battle play (4,000 games, equal time, no tiles), the higher of the two, lower end above 50%. Narrow with 8 bits: 51.2% ± 1.3; the difference between them (0.8 ± 1.8) is not shown.
+- Decided: session, by the rule.
+
+## D50. v1.7's preview test and what follows (Dec 28, about 18:20, before its games)
+- What: wide network for the whole preview (27 searches) against v1.6's preview (39), 3,600 games, seed 9703. Lower end above 48.5%: wide for everything; otherwise v1.6's preview stays. Replayed with the ladder machine's counts if they are more than a third off. Then a new locked team set, a Showdown match of v1.7 and v1.6 against the newest Dragonite and Tyranitar, the number, and the owner is asked.
+- Why: one network for everything leaves no speed check to fail, only the count of searches. Dragonite's preview mix waits for v1.8 because v1.7's tests are under way.
+- Decided: session.

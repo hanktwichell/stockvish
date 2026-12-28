@@ -1,11 +1,11 @@
 # Salamence: state
 
-Updated: 2026-12-28 15:21 UTC
+Updated: 2026-12-28 18:22 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. **v1.6 is final and numbered (`8b0896f8a`), for machines without AMX only** (`pvgrid=1`); v1.5 is too slow at preview
-there. **v1.6 is not approved for the ladder:** the owner has been asked and has not answered (the "yes" of 20:13 Dec 27 was for v1.5 and does not cover it). v1.4 plays on. The integrator has timed v1.6 there. Now: v1.7's first tests (8-bit weights, so that battles can use the wide network) are running here.
+there. **v1.6 is not approved for the ladder:** the owner has been asked and has not answered (the "yes" of 20:13 Dec 27 was for v1.5 and does not cover it). v1.4 plays on. The integrator has timed v1.6 there. **v1.7** plays battles with the wide network and 8-bit weights (`w8=1`); its preview test is running here.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
@@ -33,20 +33,19 @@ Player spec, release notes and what to check on the ladder machine (preview info
 `S` = `/tmp/claude-0/s/536001202522/scratchpad`, a scratch folder that dies with the machine.
 `Q=steps=48:mine=14:theirs=14:inner=5:floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9`
 
-### 1. v1.7's first tests (`S/v17.arena.sh`, detached; started about 13:20 Dec 28)
-8-bit weights by AVX-512 VNNI (`src/big.rs`, player setting `w8=1`, `$SAL_EIGHT=1` for the tools; off by default; commits `0ff519b72`, `6fd012789`). Per position without tiles: wide network 61.2 -> 28.1 us,
-narrow 15.4 -> 11.9. AMX int8 was slower and is dropped. From `salamence/`, build of `6fd012789` (`S/bin/arena-v17a`):
+### 1. v1.7's preview test (`S/v17.pv.sh 27 39`, detached; started about 18:21 Dec 28 by this machine's clock)
+Wide network for the whole preview, 8 bits, 27 searches, against v1.6's preview, 39 searches; battles alike (narrow network, 48 steps), own previews, 3,600 games, seed 9703. From `salamence/`, build of `6fd012789` or later (`S/bin/arena-v17a`):
 ```
-export SAL_NOTILES=1; X=ms=400:floor=1
-target/release/arena sal:nets/v15-preview.bin:$X:w8=1 sal:nets/v15-battle.bin:$X 2000 4 9701 teams/dev.txt same   # (a) wide, 8 bits
-target/release/arena sal:nets/v15-battle.bin:$X:w8=1 sal:nets/v15-battle.bin:$X 2000 4 9702 teams/dev.txt same    # (b) narrow, 8 bits
+target/release/arena sal:nets/v15-battle.bin:pvnet=own:$Q:pv=60000:w8=1:pn=27 sal:nets/v15-battle.bin:pvnet=own:pvgrid=1:$Q:pv=60000:w8=1:pn=39 1800 4 9703 teams/dev.txt
 ```
-- At 15:20 (a) was still running, no result; (b) starts by itself afterwards.
-- 4,000 games each, about 2.3 hours a part by a 20-game timing: expected end about 18:00. **Nothing else heavy meanwhile.**
-- Output `S/w/v17/a.log`, `b.log` (markers `a.ok`, `b.ok`, `done`), not pushed. A rerun skips finished parts.
-- **Rule, set before any game:** whichever of (a) and (b) scores more goes on if its lower end is above 50%; otherwise neither does.
+- Output `S/w/v17/pv.27.39.log`, marker `pv.27.39.ok`, not pushed. A rerun skips it when finished, otherwise starts again.
+- **Rule, set before any game:** lower end above 48.5% = the wide network for everything; otherwise v1.6's preview stays.
+- 27 and 39: what the ladder machine should manage, from counts here (no tiles, 7.2 s: all-wide median 93 searches, v1.6 135) and v1.6's median of 39 there. The integrator has been asked to time `240eefb29`
+  on it; if its counts are more than a third off, replay with those (`S/v17.pv.sh A B`).
 
 ### Finished (LOG.md has each)
+- **v1.7 first tests** (rule set before any game), each 4,000 games against v1.6's battle play at 400 ms, no tiles: (a) wide network with 8 bits, seed 9701, 52.0% ± 1.3; (b) narrow with 8 bits, seed 9702, 51.2% ± 1.3. The higher,
+  (a), had its lower end above 50%, so it goes on. The two weren't played against each other. 8 bits: `src/big.rs`; 61.2 -> 28.1 us a position for the wide network without tiles.
 - **v1.6's fault check:** the repaired build's 400 games (`final3b`, ended 12:24 Dec 28; `match/results/v1.6/repair/`): 239 won, 59.8% ± 4.4, no illegal answer or fallback. Imprison never came up in them.
 - **The illegal answer, caught** (12:49, `match/cases/imprison_struggle.json`): a real Imprison seal, Farigiraf our last Pokémon, its other moves used up; the engine answered Struggle, which Showdown's list doesn't
   show. It cost nothing (Showdown made the fallback Struggle). v1.4 and `823bb98dc` fail all six positions, `8b0896f8a` none; 1,203 fast replays with it, 19,318 decisions, no fault. v1.4 has it on the ladder.
@@ -79,7 +78,9 @@ target/release/arena sal:nets/v15-battle.bin:$X:w8=1 sal:nets/v15-battle.bin:$X 
 1. **Owner:** yes or no on v1.6 for the ladder (asked, not answered). No switch without it; v1.4 plays on.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** read the 8-bit tests (Running now, 1) by their rule, record in LOG.md; give the Garchomp builder the result, good or bad.
+4. **v1.7:** read the preview test by its rule; then draw a new locked team set (`tools/heldout.py`), play a Showdown match of v1.7 and v1.6 against the newest Dragonite and Tyranitar, then the number, then ask the owner
+   about the ladder. Give the Garchomp builder the 8-bit result.
+   - v1.8 candidate, not in v1.7: Dragonite's idea of a ladder-trained network mixed into the preview (`engine/patches/salamence_v15_look.patch` at `297a852f6` on their branch; their result not checked here).
 5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches (v1.4 +6.3 ± 7.0, v1.5 +3.3 ± 7.4 points, second half minus first); nothing changed for it.
 
 ## Open questions and known faults
