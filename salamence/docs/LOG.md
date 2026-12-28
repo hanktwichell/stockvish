@@ -730,3 +730,15 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 
 **v1.6 = `8b0896f8a`.** Not fewer wins than v1.4 (698 to 679), 400 games of the repaired build without a fault, and the fault explained and repaired. For machines without AMX only.
 - The same pairing with the repaired build, as fast, 13:11 UTC: 1,203 games, 74 of them over 18 turns, 19,318 decisions, no illegal answer and no fallback. (`823bb98dc` gave six in about 20 minutes on the same four processes.)
+
+## v1.7, begun December 28: 8-bit weights, so that battles can use the wide network
+**The arithmetic** (`src/big.rs`, `Eight`; player setting `w8=1`, `$SAL_EIGHT=1` for the tools). Weights are rounded to 8 bits with a scale for each output, each row of inputs gets its own scale, and the sums are whole numbers (AVX-512 VNNI, which the ladder machine has too). Time for a position here (`netcheck`, "see"):
+
+| network | 16-bit tiles | no tiles | 8 bits |
+|---|---|---|---|
+| narrow (`v15-battle`) | 14.8 us | 15.4 | **11.9** |
+| wide (`v15-preview`) | 36.0 us | 61.2 | **28.1** |
+
+- 8 bits by the tiles (AMX int8) was tried too and was slower than VNNI for matrices this small (24.5 us against 17.9 a position for the wide network's products), so it was dropped: one way for every machine.
+- What the rounding costs: over 579 positions the win chance moves by 0.27 points on average with the narrow network (at most 1.6) and 0.45 with the wide one (at most 4.5).
+- **Tests, set before any game.** Simulator, given leads, development teams, no tiles, 400 ms a move, 4,000 games each, against v1.6's way of playing battles (narrow network, no 8 bits): (a) wide with 8 bits, seed 9701; (b) narrow with 8 bits, seed 9702. Whichever scores more goes on if its lower end is above 50%; otherwise neither does.

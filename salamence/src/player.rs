@@ -15,13 +15,14 @@ use vgc::state::*;
 pub fn net(path: &str) -> &'static Net {
     static N: OnceLock<Mutex<HashMap<String, &'static Net>>> = OnceLock::new();
     let mut m = N.get_or_init(Default::default).lock().unwrap();
-    m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
+    m.entry(format!("{} {path}", crate::big::eight())).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
 }
 
 pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
 impl Sal {
     pub fn new(spec: &str, seed: u64) -> Sal {
         let mut it = spec.split(':'); it.next();
+        crate::big::EIGHT.set(spec.split(':').any(|x| x == "w8=1") || std::env::var("SAL_EIGHT").map_or(false, |x| x != "0"));
         let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
         s.p.time = Duration::from_millis(100);
         for kv in it {

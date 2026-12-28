@@ -4,7 +4,7 @@ use crate::enc::*;
 use crate::net::Mat;
 
 /// A weight matrix cut into strips of 32 outputs, so that all tokens go through it at once.
-pub struct Pack { pub i: usize, pub o: usize, w: Vec<f32>, pub b: Vec<f32>, t: Vec<Row> }
+pub struct Pack { pub i: usize, pub o: usize, w: Vec<f32>, pub b: Vec<f32>, t: Vec<Row>, e: Option<Eight> }
 /// A row of a tile of 16-bit weights: two inputs' weights for each of sixteen outputs.
 #[derive(Copy, Clone)]
 #[repr(C, align(64))]
@@ -38,12 +38,13 @@ impl Pack {
         assert!(m.o % 32 == 0 && (b.is_empty() || b.len() == m.o), "width {} is not a multiple of 32", m.o);
         let mut w = vec![0.0; m.i * m.o];
         for p in 0..m.o / 32 { for j in 0..m.i { let at = (p * m.i + j) * 32; w[at..at + 32].copy_from_slice(&m.w[j * m.o + p * 32..j * m.o + p * 32 + 32]) } }
+        let e = if eight() && m.i % 64 == 0 && m.o % 64 == 0 { Some(Eight::new(m)) } else { None };
         let mut t = vec![];
-        if tiles() && m.i % 32 == 0 && m.o % 64 == 0 {
+        if e.is_none() && tiles() && m.i % 32 == 0 && m.o % 64 == 0 {
             // groups of 64 outputs, 32 inputs at a time, four tiles of sixteen outputs
             for g in 0..m.o / 64 { for k in 0..m.i / 32 { for q in 0..4 { for j in 0..16 { let mut r = [0u16; 32]; for a in 0..16 { let o = g * 64 + q * 16 + a; let i = k * 32 + j * 2; r[a * 2] = half(m.w[i * m.o + o]); r[a * 2 + 1] = half(m.w[(i + 1) * m.o + o]); } t.push(Row(r)); } } } }
         }
-        Pack { i: m.i, o: m.o, w, b, t }
+        Pack { i: m.i, o: m.o, w, b, t, e }
     }
     #[cfg(target_arch = "x86_64")]
     unsafe fn amx(&self, n: usize, x: &[f32], out: &mut [f32]) {
@@ -77,6 +78,8 @@ impl Pack {
     /// out = x·W + b for `n` rows.
     pub fn run(&self, n: usize, x: &[f32], out: &mut [f32]) {
         assert!(x.len() >= n * self.i && out.len() >= n * self.o);
+        #[cfg(target_arch = "x86_64")]
+        if let Some(e) = &self.e { return unsafe { e.run(self, n, x, out) }; }
         for t in 0..n { if self.b.is_empty() { out[t * self.o..(t + 1) * self.o].fill(0.0) } else { out[t * self.o..(t + 1) * self.o].copy_from_slice(&self.b) } }
         #[cfg(target_arch = "x86_64")]
         if !self.t.is_empty() { return unsafe { self.amx(n, x, out) }; }
@@ -124,6 +127,88 @@ impl Pack {
                 w = w.add(32);
             }
             for t in 0..N { for q in 0..2 { _mm512_storeu_ps(out.add(t * o + p * 32 + q * 16), a[t][q]) } }
+        }
+    }
+}
+
+/// 8-bit weights: each output's weights share a scale, each row of inputs gets its own as it comes. The sums are whole
+/// numbers; four inputs' products go into one 32-bit sum (VPDPBUSD: inputs without a sign,
+/// weights with one). For these small matrices that is faster than the tiles, with 16-bit floats or with bytes.
+struct Eight { w: Vec<Row>, scale: Vec<f32>, sum: Vec<i32> }
+thread_local! { /// Whether networks loaded from here on get 8-bit weights (the player's `w8=1`; $SAL_EIGHT for the tools).
+pub static EIGHT: std::cell::Cell<bool> = std::cell::Cell::new(std::env::var("SAL_EIGHT").map_or(false, |x| x != "0")); }
+/// 8-bit weights are wanted, and the processor can do them.
+pub fn eight() -> bool {
+    #[cfg(target_arch = "x86_64")]
+    return EIGHT.get() && std::is_x86_feature_detected!("avx512vnni") && std::is_x86_feature_detected!("avx512bw");
+    #[allow(unreachable_code)]
+    false
+}
+#[derive(Clone, Copy)]
+#[repr(C, align(64))]
+struct Sums([i32; 16]);
+thread_local! { static BYTES: std::cell::RefCell<(Vec<Row>, Vec<Sums>, Vec<(f32, bool)>)> = const { std::cell::RefCell::new((vec![], vec![], vec![])) }; }
+impl Eight {
+    fn new(m: &Mat) -> Eight {
+        let scale: Vec<f32> = (0..m.o).map(|o| ((0..m.i).map(|i| m.w[i * m.o + o].abs()).fold(0.0, f32::max) / 127.0).max(1e-12)).collect();
+        let q = |i: usize, o: usize| (m.w[i * m.o + o] / scale[o]).round() as i8;
+        let sum = (0..m.o).map(|o| (0..m.i).map(|i| q(i, o) as i32).sum()).collect();
+        // one line of cache: four inputs' weights for each of sixteen outputs
+        let line = |i: usize, o: usize| { let mut r = [0u16; 32]; for a in 0..16 { for h in 0..2 { r[a * 2 + h] = u16::from_le_bytes([q(i + h * 2, o + a) as u8, q(i + h * 2 + 1, o + a) as u8]) } } Row(r) };
+        let mut w = Vec::with_capacity(m.i * m.o / 64);
+        for g in 0..m.o / 32 { for j in 0..m.i / 4 { for t in 0..2 { w.push(line(j * 4, g * 32 + t * 16)) } } }
+        Eight { w, scale, sum }
+    }
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx512f,avx512bw,avx512vnni")]
+    unsafe fn run(&self, p: &Pack, n: usize, x: &[f32], out: &mut [f32]) {
+        use std::arch::x86_64::*;
+        let (i, o) = (p.i, p.o);
+        BYTES.with(|r| {
+            let mut r = r.borrow_mut(); let (h, s, c) = &mut *r;
+            if h.len() < n * i / 64 { h.resize(n * i / 64, Row([0; 32])) } if s.len() < n * o / 16 { s.resize(n * o / 16, Sums([0; 16])) } c.clear();
+            for t in 0..n {
+                let x = x.as_ptr().add(t * i); let (mut lo, mut hi) = (_mm512_setzero_ps(), _mm512_setzero_ps());
+                for k in 0..i / 16 { let v = _mm512_loadu_ps(x.add(k * 16)); lo = _mm512_min_ps(lo, v); hi = _mm512_max_ps(hi, v); }
+                let (lo, hi) = (_mm512_reduce_min_ps(lo), _mm512_reduce_max_ps(hi));
+                // after a ReLU nothing is negative: all 255 steps go up
+                let signed = lo < 0.0; let (m, z) = if signed { (hi.max(-lo) / 127.0, 128) } else { (hi / 255.0, 0) }; let m = m.max(1e-12);
+                let (k1, z) = (_mm512_set1_ps(1.0 / m), _mm512_set1_epi32(z)); let to = (h.as_mut_ptr() as *mut u8).add(t * i);
+                for k in 0..i / 16 { _mm_storeu_si128(to.add(k * 16) as *mut __m128i, _mm512_cvtusepi32_epi8(_mm512_add_epi32(_mm512_cvtps_epi32(_mm512_mul_ps(_mm512_loadu_ps(x.add(k * 16)), k1)), z))) }
+                c.push((m, signed));
+            }
+            let (hp, sp) = (h.as_ptr() as *const u8, s.as_mut_ptr() as *mut i32);
+            let mut t = 0;
+            while t < n {
+                let k = (n - t).min(12); let (x, s) = (hp.add(t * i), sp.add(t * o));
+                match k { 1 => self.vnni::<1>(i, o, x, s), 2 => self.vnni::<2>(i, o, x, s), 3 => self.vnni::<3>(i, o, x, s), 4 => self.vnni::<4>(i, o, x, s), 5 => self.vnni::<5>(i, o, x, s), 6 => self.vnni::<6>(i, o, x, s),
+                    7 => self.vnni::<7>(i, o, x, s), 8 => self.vnni::<8>(i, o, x, s), 9 => self.vnni::<9>(i, o, x, s), 10 => self.vnni::<10>(i, o, x, s), 11 => self.vnni::<11>(i, o, x, s), _ => self.vnni::<12>(i, o, x, s) }
+                t += k;
+            }
+            for t in 0..n {
+                let (m, signed) = c[t]; let m = _mm512_set1_ps(m);
+                for a in (0..o).step_by(16) {
+                    let mut v = _mm512_loadu_si512(sp.add(t * o + a) as *const _);
+                    if signed { v = _mm512_sub_epi32(v, _mm512_slli_epi32::<7>(_mm512_loadu_si512(self.sum.as_ptr().add(a) as *const _))) }
+                    let b = if p.b.is_empty() { _mm512_setzero_ps() } else { _mm512_loadu_ps(p.b.as_ptr().add(a)) };
+                    _mm512_storeu_ps(out.as_mut_ptr().add(t * o + a), _mm512_fmadd_ps(_mm512_cvtepi32_ps(v), _mm512_mul_ps(m, _mm512_loadu_ps(self.scale.as_ptr().add(a))), b));
+                }
+            }
+        })
+    }
+    #[cfg(target_arch = "x86_64")]
+    #[target_feature(enable = "avx512f,avx512bw,avx512vnni")]
+    #[inline]
+    unsafe fn vnni<const N: usize>(&self, i: usize, o: usize, x: *const u8, s: *mut i32) {
+        use std::arch::x86_64::*;
+        for g in 0..o / 32 {
+            let mut a = [[_mm512_setzero_si512(); 2]; N]; let mut w = self.w.as_ptr().add(g * i / 2) as *const __m512i;
+            for j in 0..i / 4 {
+                let (w0, w1) = (_mm512_load_si512(w), _mm512_load_si512(w.add(1)));
+                for t in 0..N { let v = _mm512_set1_epi32((x.add(t * i + j * 4) as *const i32).read_unaligned()); a[t][0] = _mm512_dpbusd_epi32(a[t][0], v, w0); a[t][1] = _mm512_dpbusd_epi32(a[t][1], v, w1); }
+                w = w.add(2);
+            }
+            for t in 0..N { for q in 0..2 { _mm512_storeu_si512(s.add(t * o + g * 32 + q * 16) as *mut _, a[t][q]) } }
         }
     }
 }
@@ -344,5 +429,26 @@ fn exps(p: &mut [f32; 16], m: f32) {
         let i = x.floor(); let f = (x - i) * std::f32::consts::LN_2;
         let e = 1.0 + f * (1.0 + f * (0.5 + f * (1.0 / 6.0 + f * (1.0 / 24.0 + f * (1.0 / 120.0 + f / 720.0 * 1.06)))));
         *v = e * f32::from_bits(((unsafe { i.to_int_unchecked::<i32>() } + 127) << 23) as u32);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    /// 8-bit sums agree with the exact product of the rounded numbers' values, for signed and unsigned rows and any number of rows.
+    #[test]
+    fn eight_bits_are_close() {
+        EIGHT.set(true); if !eight() { return; }
+        for (i, o) in [(64, 64), (128, 384), (256, 128)] { for n in [1, 5, 12, 13, 16, 17, 60] {
+            let mut r = 12345u32; let mut f = || { r = r.wrapping_mul(1664525).wrapping_add(1013904223); (r >> 8) as f32 / 8388608.0 - 1.0 };
+            let m = Mat { i, o, w: (0..i * o).map(|_| f() * 0.2).collect() }; let b: Vec<f32> = (0..o).map(|_| f()).collect();
+            let x: Vec<f32> = (0..n * i).map(|k| { let v = f() * (1.0 + (k / i) as f32); if k / i % 2 == 1 { v.max(0.0) } else { v } }).collect();
+            let p = Pack::new(&m, b.clone()); assert!(p.e.is_some()); let mut y = vec![0f32; n * o]; p.run(n, &x, &mut y);
+            for t in 0..n { let big = x[t * i..(t + 1) * i].iter().fold(0f32, |a, b| a.max(b.abs())); for q in 0..o {
+                let want: f32 = b[q] + (0..i).map(|j| x[t * i + j] * m.w[j * o + q]).sum::<f32>();
+                // half a step of each input and weight at the worst, much less by chance
+                assert!((y[t * o + q] - want).abs() < 6.0 * big * 0.2 * (i as f32).sqrt() / 127.0, "{i} {o} {n}: {} {want}", y[t * o + q]);
+            } }
+        } }
     }
 }
