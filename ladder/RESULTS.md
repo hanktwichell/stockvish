@@ -2,15 +2,15 @@
 
 Stockvish plays the Pokémon Showdown ladder with these accounts: **Stockvish 1.0** and **Stockvishy** and **Stockvish Bot** and **StockvishTyranitar** and **StockvishSalamence** and **StockvishDragonite** and **StockvishMetagross**: [Gen 9 Champions] VGC 2026 Reg M-D, playing team S, the best team we have, or (from Stockvishy's second 1.1 run on) a rotation of all 11 of our teams, one dealt per game. Each plays up to three games at a time with closed team sheets (it declines open team sheets), the battle timer on, and each move sent 1-3 s after the request, or as soon as the engine decides when the move is obvious (the Version history says which engine played and when). Our accounts take turns searching, so they don't meet each other; 13 games in which they did, on December 23, are left out. Written by `ladder/record.js` from the ladder client's game files.
 
-**Record: 14017-10899** in 24916 games (all accounts).
+**Record: 14026-10907** in 24933 games (all accounts).
 
 - Stockvish 1.0: **44-32** in 76 games · ladder rating 1104
 - Stockvishy: **8772-7527** in 16299 games · ladder rating 1742
 - Stockvish Bot: **729-306** in 1035 games · ladder rating 1917
-- StockvishTyranitar: **1439-863** in 2302 games · ladder rating 1912
-- StockvishSalamence: **1245-901** in 2146 games · ladder rating 2216
-- StockvishDragonite: **876-547** in 1423 games · ladder rating 2035
-- StockvishMetagross: **912-723** in 1635 games · ladder rating 1855
+- StockvishTyranitar: **1442-865** in 2307 games · ladder rating 1912
+- StockvishSalamence: **1246-903** in 2149 games · ladder rating 2169
+- StockvishDragonite: **877-549** in 1426 games · ladder rating 2017
+- StockvishMetagross: **916-725** in 1641 games · ladder rating 1886
 
 ## Version history
 
@@ -19,15 +19,15 @@ Stockvish is the engine. It has three models, and all play here: Dragonite, whic
 | Version | Played (UTC) | Accounts | Engine | Record | What it was |
 |---|---|---|---|---|---|
 | **Pilot campaign** | 2026-12-20 19:46 – now | Stockvishy | `f34204f` | **198-369** in 567 games · ladder rating 1143<br>greedy: 101-166<br>lookahead: 23-34<br>aggressive: 20-45<br>cautious: 11-40<br>minimax: 21-42<br>erratic: 22-42 | The teambuilder's six play styles (teambuilder/src/ai.mjs, ported to Showdown as teambuilder/showdown/pilots.cjs), not the engine: one style and one of our 11 teams dealt per game from a shuffled deck of every team × style pair; rotation of all 11 of our teams (teams/showdown-teams.txt); Reg M-D only, up to 3 games at a time, open team sheets declined, battle timer on, each move sent as soon as the style picks it. Goal: about 1,000 games per team, about 167 per team × style pair (11 teams × 6 styles, about 11,000 games). Engine versions pause on Stockvishy while it runs (Showdown allows one search per account). Its games are kept out of the engine versions' records. From v1.2's start the deck also deals v1.2's six engine-backed styles (11 teams × 12 styles). Styles refrozen at 7cbb24f from Stockvishy's next connection after 21:45 UTC: opponents' formes the styles don't know (e.g. Sinistcha-Masterpiece) now play as their base species instead of falling back to a random move. The choices themselves are unchanged. Refrozen at 3e88bd7 from 03:50 UTC Dec 21: an opponent's Mega Floette no longer breaks the opponent model (before, it made the style fall back to a random move). From Dec 21 (the owner): one combo at a time, 10 games at once, 250 games per combo; a combo that loses 126 games before 250 is marked unviable and dropped. |
-| **Stockvish Metagross v0.3** | 2026-12-27 07:39 – now | StockvishMetagross | `54f7c92` | **189-160** in 349 games · ladder rating 1855 | v0.2 with a memory of opponents: against a player who returns with the same team it expects the leads and Pokémon they brought before, counts the items, abilities and moves it saw as known, and prefers plans that worked; normal ladder: one team at a time, 250 games each; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 8 s. Took over from v0.2 on the normal ladder on Dec 27, as the owner asked; best of three stays on v0.2. Its memory started empty and holds only its own games. |
+| **Stockvish Metagross v0.3** | 2026-12-27 07:39 – now | StockvishMetagross | `54f7c92` | **193-162** in 355 games · ladder rating 1886 | v0.2 with a memory of opponents: against a player who returns with the same team it expects the leads and Pokémon they brought before, counts the items, abilities and moves it saw as known, and prefers plans that worked; normal ladder: one team at a time, 250 games each; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 8 s. Took over from v0.2 on the normal ladder on Dec 27, as the owner asked; best of three stays on v0.2. Its memory started empty and holds only its own games. |
 | **Stockvish Metagross v0.2** | 2026-12-26 06:54 – now | StockvishMetagross | `7c52c5f` | **298-237** in 535 games · ladder rating 1843 | v0.1 with a newer network (n122, from more games against itself); it now always plays the move it rates most likely to be best instead of drawing from several, and keeps better time; normal ladder: one team at a time, 250 games each; best of three: Team S (ladder Snow); Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 8 s. Best of three: one match at a time, both team sheets open (that ladder’s rule). Took over from v0.1 on Dec 26, as the owner asked: best of three first, the normal ladder when v0.1’s round was over. It keeps no memory of opponents. Always playing its likeliest move makes it more predictable: an exact copy of the engine would win about 58% against it. It had only begun its round with Mega Raichu-Y and Mega Staraptor when v0.3 took over the normal ladder; best of three stays with it. |
 | **Stockvish Metagross v0.1** | 2026-12-25 19:59 – 06:58 | StockvishMetagross | `5950260` | **425-326** in 751 games · ladder rating 1812 | A fourth engine for Reg M-D, written from scratch: its own neural network (network n76), search and team preview, trained by playing itself. Still a candidate: it has not taken its final test; one team at a time, 250 games each; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.. The first Metagross on the ladder, on its own account, as the owner asked. It keeps no memory of opponents. Best of three went to v0.2 on Dec 26. |
-| **Stockvish Salamence v1.4** | 2026-12-26 11:01 – now | StockvishSalamence | `a2f1621` | **157-90** in 247 games · ladder rating 2216 | v1.3 that expects what ladder opponents bring: at team preview it leans on a model of how ladder players pick their four and their leads, and on the memory of opponents that all our bots share; normal ladder: one team at a time, 250 games each; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.. On the normal ladder since Dec 26, as the owner asked. It joined v1.2 and v1.3 with the same team: they are shuffled together, so they meet the same opponents at the same hours, until each has 250 games. Best of three stays with v1.2. |
+| **Stockvish Salamence v1.4** | 2026-12-26 11:01 – now | StockvishSalamence | `a2f1621` | **158-92** in 250 games · ladder rating 2169 | v1.3 that expects what ladder opponents bring: at team preview it leans on a model of how ladder players pick their four and their leads, and on the memory of opponents that all our bots share; normal ladder: one team at a time, 250 games each; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.. On the normal ladder since Dec 26, as the owner asked. It joined v1.2 and v1.3 with the same team: they are shuffled together, so they meet the same opponents at the same hours, until each has 250 games. Best of three stays with v1.2. |
 | **Stockvish Salamence v1.3** | 2026-12-26 04:35 – now | StockvishSalamence | `c281c10` | **155-96** in 251 games · ladder rating 2052 | v1.2 that no longer expects only best play: it leans, up to half, on a network of what ladder opponents choose, trained on 17,446 public ladder games. The rest is the same, and it goes on with v1.2’s memory of opponents; normal ladder: one team at a time, 250 games each; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s.. On the normal ladder since Dec 26, as the owner asked. It joined v1.2’s round with the same team: the two are shuffled together, so they meet the same opponents at the same hours, until each has 250 games. Best of three stays with v1.2. From later that day v1.4 plays beside them. |
 | **Stockvish Salamence v1.2** | 2026-12-25 21:49 – now | StockvishSalamence | `9752890` | **147-106** in 253 games · ladder rating 2225 | v1.1 that remembers its opponents: what they brought and led, how its own plans did against them and how they opened. Its team preview learns from its own searches, and its guesses at hidden sets agree with the item, ability and move odds. Same neural network; normal ladder: one team at a time, 250 games each; best of three: one team; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule). Took over from v1.1 between two rounds, as the owner asked. The first Salamence that remembers its opponents; its memory started empty. On Dec 26 at 01:38:24 UTC 4 wrong items in its best-of-three memory of opponents were corrected (an item an opponent only got by a swap). The normal ladder’s memory had none. From Dec 26 v1.3 plays the same team beside it, shuffled together, while v1.2 finishes its 250 games. |
 | **Stockvish Salamence v1.1** | 2026-12-25 08:01 – 21:49 | StockvishSalamence | `5888693` | **271-230** in 501 games · ladder rating 1857 | v1.0 with the right sleep length (Champions draws 2, 3 or 3 turns; v1.0 always counted 3) and corrected damage estimates for Final Gambit, Supreme Overlord, Freeze-Dry and Friend Guard. Same neural network and settings; normal ladder: one team at a time, 250 games each; best of three: Mega Tyranitar Sand; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule). Took over both ladders from v1.0 on Dec 25, between two rounds, as the owner asked. Like v1.0, it keeps no memory of opponents. |
 | **Stockvish Salamence v1.0** | 2026-12-24 09:12 – 08:01 | StockvishSalamence, Stockvishy | `c25e1e5` | **577-423** in 1000 games · ladder rating 1881 | the first Salamence: a third engine with its own neural network, search and team preview, trained by playing itself. It keeps no memory of opponents; normal ladder: one team at a time, 250 games each; best of three: Mega Tyranitar Sand; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious; team preview takes about 7.5 s. Best of three, on StockvishSalamence: one match at a time, both team sheets open (that ladder’s rule). The owner opened the StockvishSalamence account for it on Dec 24. It played on Stockvishy on Dec 24, as the owner asked, until StockvishSalamence had its bot rank that day. |
-| **Stockvish Tyranitar v1.12** | 2026-12-27 14:28 – now | StockvishTyranitar | `fb5280e` | **131-120** in 251 games · ladder rating 1912 | v1.11 with a much larger network that predicts the opponent’s next move, learned from real ladder games, one for each ladder; it relies on those predictions more; normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule). Took over from v1.11 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.11 was playing, so the two can be compared. |
+| **Stockvish Tyranitar v1.12** | 2026-12-27 14:28 – now | StockvishTyranitar | `fb5280e` | **134-122** in 256 games · ladder rating 1912 | v1.11 with a much larger network that predicts the opponent’s next move, learned from real ladder games, one for each ladder; it relies on those predictions more; normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule). Took over from v1.11 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.11 was playing, so the two can be compared. |
 | **Stockvish Tyranitar v1.11** | 2026-12-27 05:09 – 14:28 | StockvishTyranitar | `61d3694` | **80-66** in 146 games · ladder rating 1961 | v1.10 with a larger judge of positions, and it always plays the move it likes best instead of drawing one from its mix; normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule). Took over from v1.10 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.10 was playing, so the two can be compared on the same days. It had not finished its round with Team A-Volcarona when v1.12 took over. Best of three went to v1.12 on Dec 27. |
 | **Stockvish Tyranitar v1.10** | 2026-12-26 00:31 – 05:10 | StockvishTyranitar | `c1970a1` | **255-170** in 425 games · ladder rating 1976 | v1.9 with its judge of positions taught by the results of quick games instead of Salamence’s opinion; the rest is the same; normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule). Took over from v1.9 on Dec 26 on both ladders, as the owner asked, with its memory of opponents. Its first round is with Team A, which v1.9 had only begun: a gain this small over v1.9 wouldn’t show in 250 games with the same team, and a team it hasn’t played tells more. Best of three went to v1.11 on Dec 27. It had not finished its round with Team A-Volcarona when v1.11 took over. |
 | **Stockvish Tyranitar v1.9** | 2026-12-25 07:59 – 00:32 | StockvishTyranitar | `a47ea9f` | **192-77** in 269 games · ladder rating 2124 | v1.8 with a larger network that judges positions, taught largely by Salamence’s; fixes for Protect, Supreme Overlord and Revival Blessing; and predictions of the opponent’s moves learned again from more games; normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule). Took over from v1.8 on Dec 25, as the owner asked, with its memory of opponents: best of three first, the normal ladder when v1.8’s round was over. Team S has Glimmora again: on the ladder Milotic showed no gain (154-96 against 167-83). On Dec 25 at 22:20:49 UTC, as the owner asked, wrong items in its memory of opponents were corrected (6 on the normal ladder, 6 in best of three): after an opponent's Trick it had stored our item as theirs. Its round at the time has a part before and a part after. Best of three went to v1.10 on Dec 26. It had only begun its round with Team A when v1.10 took over. |
@@ -39,7 +39,7 @@ Stockvish is the engine. It has three models, and all play here: Dragonite, whic
 | **Stockvish Tyranitar v1.3** | not started | StockvishTyranitar | `f5af550` | **153-97** in 250 games · ladder rating 1653 | v1.2 with a third pair of prediction networks, learned from public games of ordinary players, beside those for the ladder's regulars and for Dragonite; one team at a time, 250 games each; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Starts when StockvishTyranitar has Showdown's bot rank. |
 | **Stockvish Tyranitar v1.2** | 2026-12-23 06:33 – now | Stockvishy | `c44e8f9` | **73-37** in 110 games · ladder rating 1771 | Stockvish Tyranitar, the rebuild from scratch: 2 s search per move against 8 guesses at the hidden sets at once (7.5 s and 6 guesses at team preview), with its own simulator and networks that predict the moves and picks of the ladder's regular opponents; Team A, Team S and Garchomp-Z Floette with their original spreads; Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Its first games on the ladder: 10 games on its own to check that it works, then a run with Dragonite v1.5, the two playing the same three teams in one shuffle. |
 | **Stockvish Dragonite v1.13** | not started | StockvishDragonite | `c361431` | – | v1.12’s team preview, memory and opening book, with Salamence v1.4 choosing the moves; its own search, which steps in if Salamence can’t answer, now keeps to its time; the new Team S, 250 games; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Plays one round of 250 games with the new Team S, as the owner approved, right after v1.12’s round with the same team. v1.9 then goes on with its own list, and keeps best of three. |
-| **Stockvish Dragonite v1.12** | 2026-12-27 18:47 – now | StockvishDragonite | `c4dcef4` | **80-74** in 154 games · ladder rating 2035 | v1.9 with a new team preview: each plan is tried in short games played by Salamence’s model of people, a network that learned from our own ladder games adds its view, and 24 openings against common teams were worked out beforehand for the new Team S; the new Team S, 250 games; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Plays one round of 250 games with the new Team S, as the owner approved, so it can be compared with v1.9’s round with the same team. v1.9 then goes on with its own list, and keeps best of three. |
+| **Stockvish Dragonite v1.12** | 2026-12-27 18:47 – now | StockvishDragonite | `c4dcef4` | **81-76** in 157 games · ladder rating 2017 | v1.9 with a new team preview: each plan is tried in short games played by Salamence’s model of people, a network that learned from our own ladder games adds its view, and 24 openings against common teams were worked out beforehand for the new Team S; the new Team S, 250 games; Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Plays one round of 250 games with the new Team S, as the owner approved, so it can be compared with v1.9’s round with the same team. v1.9 then goes on with its own list, and keeps best of three. |
 | **Stockvish Dragonite v1.9** | 2026-12-26 02:04 – now | StockvishDragonite | `1d1c9eb` | **290-211** in 501 games · ladder rating 1949 | v1.8 with a memory of opponents shared by all our bots; what earlier games said of an opponent’s stat points is kept; swapped items are no longer taken for the opponent’s own; and it looks past a switch in the middle of a turn; normal ladder: one team at a time, 250 games each; best of three: the new Team S, greedy (Team A until Dec 27); Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three: one match at a time, both team sheets open (that ladder’s rule). Took over the normal ladder from v1.8 on Dec 26, as the owner approved. It remembers opponents from the closed-sheet ladder games of all our bots, not only its own, and learns from the others’ new games every half hour. It took over best of three later on Dec 26, as the owner asked, with v1.8’s team, settings and best-of-three memory; the shared memory is for the normal ladder only. On Dec 27 its best of three changed from Team A to the new Team S, as the owner asked: in 800 simulated open-sheet games a team it won 5.2 ± 4.2 points more. |
 | **Stockvish Dragonite v1.8** | 2026-12-24 08:12 – 05:46 | Stockvish Bot, Stockvishy, StockvishDragonite | `47d7aeb` | **703-340** in 1043 games · ladder rating 1926 | v1.7 for best of three: it uses its memory of the match’s earlier games and the natures on the opponent’s team sheet; normal ladder: one team at a time, 250 games each; best of three: Team A, greedy; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Best of three, on Stockvish Bot: one match at a time, both team sheets open (that ladder’s rule). On the normal ladder from v1.7 on Dec 24, as the owner asked, with its memory of opponents. Its changes are for open team sheets: with closed ones it is meant to play like v1.7, so games of both with the same team can be read together. On Dec 25 at 22:20:49 UTC, as the owner asked, wrong items in its memory of opponents were corrected (6 on the normal ladder, 5 in best of three): after an opponent's Trick it had stored our item as theirs. Its round at the time has a part before and a part after. While it had one opponent’s item wrong, it lost 18 of 19 games against them. On Dec 26 v1.9 took over the normal ladder and its 5th round there stopped early; v1.8 went on with best of three, which v1.9 took over later that day. |
 | **Stockvish Dragonite v1.7** | 2026-12-23 19:00 – 09:30 | Stockvish Bot, StockvishDragonite | `6a9105e` | **236-105** in 341 games · ladder rating 1926 | v1.6 with a second look at the opponent's reply: once every pair of moves has been tried, another network corrects its guess of what they will do from what the search has seen, and it expects a second Protect in a row; one team and play style at a time, 250 games each; Reg M-D only, combos shuffled together, up to 10 games at once, open team sheets declined, battle timer on, each move sent 1-3 s after the request, or as soon as decided when obvious; team preview takes about 8 s (the owner approved it). Took over Stockvish Bot from v1.6 on Dec 23, as the owner asked, and goes on from its memory of opponents. Its last round ended early, when Dragonite v1.8 took over the normal ladder on Dec 24. |
@@ -24973,6 +24973,23 @@ Each game links to its replay on Showdown (uploaded at the end of the game), a r
 | 24914 | 2026-12-28 00:16 | 1.12 ace1 | StockvishDragonite | **Win** | 4 | 2018 → 2035 | 1970 | Ceruledge, Staraptor | Sneasler, Golisopod, Dondozo, Tatsugiri | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735303966) · [file](replays/battle-gen9championsvgc2026regmd-2735303966.html) · [log](logs/battle-gen9championsvgc2026regmd-2735303966.log) |
 | 24915 | 2026-12-28 00:16 | metagross-0.3 ace2 | StockvishMetagross | **Win** | 7 | 1855 → 1863 | 1589 | Dragonite, Sneasler, Basculegion, Farigiraf | Charizard, Garchomp, Floette-Eternal, Kingambit | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735303982) · [file](replays/battle-gen9championsvgc2026regmd-2735303982.html) · [log](logs/battle-gen9championsvgc2026regmd-2735303982.log) |
 | 24916 | 2026-12-28 00:16 | metagross-0.3 ace2 | StockvishMetagross | **Win** | 10 | 1838 → 1855 | 1791 | Dragonite, Sneasler, Basculegion, Kingambit | Pelipper, Archaludon, Basculegion, Gardevoir | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735304056) · [file](replays/battle-gen9championsvgc2026regmd-2735304056.html) · [log](logs/battle-gen9championsvgc2026regmd-2735304056.log) |
+| 24917 | 2026-12-28 00:17 | salamence-1.4 ace1 | StockvishSalamence | Loss | 8 | 2216 → 2187 | 2048 | Ninetales-Alola, Kingambit, Staraptor, Ceruledge | Delphox, Kingambit, Basculegion, Sneasler | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735304348) · [file](replays/battle-gen9championsvgc2026regmd-2735304348.html) · [log](logs/battle-gen9championsvgc2026regmd-2735304348.log) |
+| 24918 | 2026-12-28 00:17 | metagross-0.3 ace2 | StockvishMetagross | **Win** | 11 | 1863 → 1887 | 1938 | Farigiraf, Sneasler, Kingambit, Basculegion | Arcanine-Hisui, Metagross, Milotic, Indeedee | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735304374) · [file](replays/battle-gen9championsvgc2026regmd-2735304374.html) · [log](logs/battle-gen9championsvgc2026regmd-2735304374.log) |
+| 24919 | 2026-12-28 00:18 | tyranitar-1.12 ace2 | StockvishTyranitar | **Win** | 5 | 1912 → 1925 | 1785 | Glimmora, Staraptor, Ninetales-Alola | Pelipper, Indeedee-F, Basculegion, Archaludon | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735304526) · [file](replays/battle-gen9championsvgc2026regmd-2735304526.html) · [log](logs/battle-gen9championsvgc2026regmd-2735304526.log) |
+| 24920 | 2026-12-28 00:18 | metagross-0.3 ace2 | StockvishMetagross | **Win** | 6 | 1887 → 1901 | 1785 | Dragonite, Sneasler, Indeedee-F, Basculegion | Whimsicott, Glimmora, Garchomp, Charizard | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735304550) · [file](replays/battle-gen9championsvgc2026regmd-2735304550.html) · [log](logs/battle-gen9championsvgc2026regmd-2735304550.log) |
+| 24921 | 2026-12-28 00:20 | tyranitar-1.12 ace2 | StockvishTyranitar | Loss | 7 | 1925 → 1914 | 2087 | Glimmora, Ceruledge, Staraptor, Kingambit | Kingambit, Salamence, Basculegion, Sneasler | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735305242) · [file](replays/battle-gen9championsvgc2026regmd-2735305242.html) · [log](logs/battle-gen9championsvgc2026regmd-2735305242.log) |
+| 24922 | 2026-12-28 00:20 | 1.12 ace1 | StockvishDragonite | Loss | 7 | 2035 → 2019 | 2098 | Kingambit, Staraptor, Ninetales-Alola, Basculegion | Kingambit, Sylveon, Salamence, Basculegion | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735305409) · [file](replays/battle-gen9championsvgc2026regmd-2735305409.html) · [log](logs/battle-gen9championsvgc2026regmd-2735305409.log) |
+| 24923 | 2026-12-28 00:20 | tyranitar-1.12 ace2 | StockvishTyranitar | Loss | 4 | 1914 → 1891 | 1870 | Kingambit, Staraptor, Ceruledge, Raichu | Sneasler, Indeedee | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735305424) · [file](replays/battle-gen9championsvgc2026regmd-2735305424.html) · [log](logs/battle-gen9championsvgc2026regmd-2735305424.log) |
+| 24924 | 2026-12-28 00:21 | metagross-0.3 ace2 | StockvishMetagross | Loss | 8 | 1901 → 1881 | 1893 | Farigiraf, Dragonite, Kingambit, Basculegion | Dondozo, Froslass, Tatsugiri, Rillaboom | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735305576) · [file](replays/battle-gen9championsvgc2026regmd-2735305576.html) · [log](logs/battle-gen9championsvgc2026regmd-2735305576.log) |
+| 24925 | 2026-12-28 00:21 | tyranitar-1.12 ace2 | StockvishTyranitar | **Win** | 6 | 1891 → 1904 | 1781 | Glimmora, Staraptor, Ceruledge, Kingambit | Sneasler, Kingambit, Farigiraf, Torkoal | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735305590) · [file](replays/battle-gen9championsvgc2026regmd-2735305590.html) · [log](logs/battle-gen9championsvgc2026regmd-2735305590.log) |
+| 24926 | 2026-12-28 00:21 | salamence-1.4 ace1 | StockvishSalamence | **Win** | 12 | 2187 → 2203 | 2114 | Ninetales-Alola, Kingambit, Staraptor, Ceruledge | Delphox, Kingambit, Basculegion, Sneasler | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735305610) · [file](replays/battle-gen9championsvgc2026regmd-2735305610.html) · [log](logs/battle-gen9championsvgc2026regmd-2735305610.log) |
+| 24927 | 2026-12-28 00:21 | 1.12 ace1 | StockvishDragonite | **Win** | 9 | 2019 → 2033 | 1913 | Ceruledge, Staraptor, Ninetales-Alola, Basculegion | Sneasler, Golisopod, Dondozo, Tatsugiri | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735305798) · [file](replays/battle-gen9championsvgc2026regmd-2735305798.html) · [log](logs/battle-gen9championsvgc2026regmd-2735305798.log) |
+| 24928 | 2026-12-28 00:22 | metagross-0.3 ace2 | StockvishMetagross | **Win** | 7 | 1881 → 1892 | 1722 | Dragonite, Sneasler, Basculegion, Farigiraf | Gengar, Rillaboom, Kommo-o, Primarina | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735305930) · [file](replays/battle-gen9championsvgc2026regmd-2735305930.html) · [log](logs/battle-gen9championsvgc2026regmd-2735305930.log) |
+| 24929 | 2026-12-28 00:23 | tyranitar-1.12 ace2 | StockvishTyranitar | **Win** | 7 | 1904 → 1912 | 1656 | Kingambit, Ceruledge, Staraptor, Raichu | Sneasler, Metagross, Tyranitar, Rillaboom | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735306246) · [file](replays/battle-gen9championsvgc2026regmd-2735306246.html) · [log](logs/battle-gen9championsvgc2026regmd-2735306246.log) |
+| 24930 | 2026-12-28 00:23 | metagross-0.3 ace2 | StockvishMetagross | Loss | 10 | 1892 → 1872 | 1889 | Kingambit, Sneasler, Dragonite, Basculegion | Sneasler, Basculegion, Heatran, Salamence | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735306277) · [file](replays/battle-gen9championsvgc2026regmd-2735306277.html) · [log](logs/battle-gen9championsvgc2026regmd-2735306277.log) |
+| 24931 | 2026-12-28 00:23 | metagross-0.3 ace2 | StockvishMetagross | **Win** | 10 | 1872 → 1886 | 1762 | Kingambit, Sneasler, Dragonite, Basculegion | Pelipper, Basculegion-F, Garchomp, Archaludon | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735306359) · [file](replays/battle-gen9championsvgc2026regmd-2735306359.html) · [log](logs/battle-gen9championsvgc2026regmd-2735306359.log) |
+| 24932 | 2026-12-28 00:25 | salamence-1.4 ace1 | StockvishSalamence | Loss | 5 | 2203 → 2169 | 1918 | Kingambit, Ceruledge, Staraptor, Raichu | Sneasler, Indeedee, Metagross, Arcanine-Hisui | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735306951) · [file](replays/battle-gen9championsvgc2026regmd-2735306951.html) · [log](logs/battle-gen9championsvgc2026regmd-2735306951.log) |
+| 24933 | 2026-12-28 00:25 | 1.12 ace1 | StockvishDragonite | Loss | 10 | 2033 → 2017 | 2108 | Kingambit, Staraptor, Ninetales-Alola, Basculegion | Kingambit, Sylveon, Basculegion, Salamence | [Showdown](https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735306970) · [file](replays/battle-gen9championsvgc2026regmd-2735306970.html) · [log](logs/battle-gen9championsvgc2026regmd-2735306970.log) |
 
 ## Opponents' teams
 
@@ -246913,6 +246930,157 @@ Team preview: Basculegion, Pelipper, Gardevoir, Golisopod, Archaludon, Indeedee-
 - Basculegion (fainted): Flip Turn
 - Gardevoir (fainted): @ Gardevoirite · → Gardevoir-Mega · Hyper Voice
 
+### 24917. Loss in 8 turns (2026-12-28)
+
+Team preview: Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon
+
+- Delphox (fainted): @ Delphoxite · → Delphox-Mega · Protect, Encore, Psychic
+- Kingambit: Defiant · Iron Head, Sucker Punch, Protect
+- Basculegion (fainted): @ Focus Sash · Aqua Jet, Last Respects, Protect
+- Sneasler: @ White Herb · Close Combat
+
+### 24918. Win in 11 turns (2026-12-28)
+
+Team preview: Salamence, Arcanine-Hisui, Indeedee, Milotic, Metagross, Sneasler
+
+- Arcanine-Hisui (fainted): @ Focus Sash · Protect, Flare Blitz, Head Smash
+- Metagross (fainted): Psychic Fangs, Body Press, Protect
+- Milotic (fainted): Protect
+- Indeedee (fainted): Expanding Force
+
+### 24919. Win in 5 turns (2026-12-28)
+
+Team preview: Basculegion, Pelipper, Gardevoir, Golisopod, Archaludon, Indeedee-F
+
+- Pelipper (fainted)
+- Indeedee-F (fainted)
+- Basculegion (fainted): Flip Turn, Last Respects
+- Archaludon (fainted): Stamina · Electro Shot, Aura Sphere
+
+### 24920. Win in 6 turns (2026-12-28)
+
+Team preview: Whimsicott, Glimmora, Kingambit, Garchomp, Charizard, Metagross
+
+- Whimsicott (fainted): Tailwind
+- Glimmora (fainted): @ Focus Sash · Power Gem, Sludge Bomb, Earth Power
+- Garchomp (fainted): Stomping Tantrum
+- Charizard (fainted): @ Charizardite Y · → Charizard-Mega-Y · Protect
+
+### 24921. Loss in 7 turns (2026-12-28)
+
+Team preview: Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon
+
+- Kingambit (fainted)
+- Salamence: @ Salamencite · Intimidate · → Salamence-Mega · Protect, Hyper Voice
+- Basculegion (fainted): Liquidation, Aqua Jet, Protect, Last Respects
+- Sneasler (fainted): @ White Herb · Fake Out
+
+### 24922. Loss in 7 turns (2026-12-28)
+
+Team preview: Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon
+
+- Kingambit (fainted): Defiant · Sucker Punch, Protect, Kowtow Cleave, Iron Head
+- Sylveon (fainted): Hyper Voice
+- Salamence (fainted): @ Salamencite · Intimidate · → Salamence-Mega · Tailwind, Hyper Voice
+- Basculegion: @ Focus Sash · Liquidation, Last Respects
+
+### 24923. Loss in 4 turns (2026-12-28)
+
+Team preview: Salamence, Arcanine-Hisui, Indeedee, Milotic, Metagross, Sneasler
+
+- Sneasler: @ Psychic Seed · Close Combat, Throat Chop, Rock Slide
+- Indeedee: Expanding Force
+
+### 24924. Loss in 8 turns (2026-12-28)
+
+Team preview: Froslass, Tatsugiri, Dondozo, Sneasler, Kingambit, Rillaboom
+
+- Dondozo (fainted): Protect, Earthquake, Order Up
+- Froslass: @ Froslassite · → Froslass-Mega · Blizzard, Aurora Veil
+- Tatsugiri: Draco Meteor
+- Rillaboom: Grassy Glide
+
+### 24925. Win in 6 turns (2026-12-28)
+
+Team preview: Farigiraf, Staraptor, Sneasler, Kingambit, Torkoal, Delphox
+
+- Sneasler (fainted): Fake Out
+- Kingambit (fainted): Defiant · Iron Head, Sucker Punch
+- Farigiraf (fainted): Trick Room, Psychic
+- Torkoal (fainted): Earth Power, Eruption
+
+### 24926. Win in 12 turns (2026-12-28)
+
+Team preview: Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon
+
+- Delphox (fainted): @ Delphoxite · → Delphox-Mega · Protect, Encore
+- Kingambit (fainted): Defiant · Iron Head, Sucker Punch, Protect
+- Basculegion (fainted): Aqua Jet, Last Respects
+- Sneasler (fainted): Close Combat
+
+### 24927. Win in 9 turns (2026-12-28)
+
+Team preview: Tatsugiri, Dondozo, Golisopod, Heatran, Cobalion, Sneasler
+
+- Sneasler (fainted): @ White Herb · Dire Claw
+- Golisopod (fainted)
+- Dondozo (fainted): Order Up, Protect, Wave Crash
+- Tatsugiri (fainted): @ Tatsugirinite · Special Order · → Tatsugiri-Curly-Mega · Protect
+
+### 24928. Win in 7 turns (2026-12-28)
+
+Team preview: Gengar, Kommo-o, Incineroar, Primarina, Rillaboom, Raichu
+
+- Gengar (fainted): @ Gengarite · → Gengar-Mega · Perish Song, Protect, Sludge Bomb
+- Rillaboom (fainted)
+- Kommo-o (fainted): Clangorous Soul
+- Primarina (fainted): @ Grassy Seed · Protect
+
+### 24929. Win in 7 turns (2026-12-28)
+
+Team preview: Rillaboom, Sneasler, Regidrago, Tyranitar, Metagross, Volcarona
+
+- Sneasler (fainted): Close Combat, Fake Out
+- Metagross (fainted): @ Metagrossite · → Metagross-Mega · Psychic Fangs, Protect
+- Tyranitar (fainted): Low Kick
+- Rillaboom (fainted): Fake Out, High Horsepower, Grassy Glide
+
+### 24930. Loss in 10 turns (2026-12-28)
+
+Team preview: Salamence, Rillaboom, Kingambit, Basculegion, Heatran, Sneasler
+
+- Sneasler (fainted): Fake Out, Close Combat, Protect
+- Basculegion (fainted): Wave Crash, Aqua Jet, Protect, Last Respects
+- Heatran: Heat Wave, Protect, Earth Power
+- Salamence (fainted): @ Salamencite · Intimidate · → Salamence-Mega · Protect, Draco Meteor
+
+### 24931. Win in 10 turns (2026-12-28)
+
+Team preview: Pelipper, Archaludon, Golisopod, Basculegion-F, Charizard, Garchomp
+
+- Pelipper (fainted): Tailwind
+- Basculegion-F (fainted): @ Focus Sash · Protect, Ice Beam
+- Garchomp (fainted): Earthquake, Stomping Tantrum
+- Archaludon (fainted): @ Sitrus Berry · Stamina · Dragon Pulse, Electro Shot, Protect
+
+### 24932. Loss in 5 turns (2026-12-28)
+
+Team preview: Salamence, Arcanine-Hisui, Indeedee, Milotic, Metagross, Sneasler
+
+- Sneasler (fainted): @ Psychic Seed · Rock Slide, Close Combat
+- Indeedee (fainted): Expanding Force
+- Metagross: @ Metagrossite · → Metagross-Mega · Body Press, Psychic Fangs
+- Arcanine-Hisui: Flare Blitz, Extreme Speed
+
+### 24933. Loss in 10 turns (2026-12-28)
+
+Team preview: Basculegion, Delphox, Kingambit, Salamence, Sneasler, Sylveon
+
+- Kingambit (fainted): Defiant · Sucker Punch, Protect, Kowtow Cleave
+- Sylveon (fainted): Hyper Voice
+- Basculegion: Liquidation, Aqua Jet, Protect
+- Salamence: @ Salamencite · Intimidate · → Salamence-Mega · Protect, Hyper Voice
+
 ## Stockvish Bot: Stockvish Dragonite v1.5 (the best six)'s picks
 
 One team and play style at a time, 250 games each, then the next pick.
@@ -246965,7 +247133,7 @@ One team and play style at a time, 250 games each, then the next pick.
 
 | Round | Team | Style | Record | Why |
 |---|---|---|---|---|
-| 1 | Team S + Basculegion + Regidrago; Dragonite members | cautious | 80-74 | v1.9 went 159-91 with this team, a performance of 2116 ± 79, so the two versions can be compared |
+| 1 | Team S + Basculegion + Regidrago; Dragonite members | cautious | 81-76 | v1.9 went 159-91 with this team, a performance of 2116 ± 79, so the two versions can be compared |
 
 ## StockvishTyranitar: Stockvish Tyranitar v1.3's picks
 
@@ -247051,7 +247219,7 @@ One team and play style at a time, 250 games each, then the next pick.
 | Round | Team | Style | Record | Why |
 |---|---|---|---|---|
 | 1 | Team A-Volcarona (run6 built-04); Tyranitar spreads | mixed | 130-120 | the team v1.11 was playing when v1.12 took over, so the two versions can be compared |
-| 2 | Team S (ladder Snow); Tyranitar spreads | mixed | 1-0 | v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared |
+| 2 | Team S (ladder Snow); Tyranitar spreads | mixed | 4-2 | v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared |
 
 ## StockvishSalamence: Stockvish Salamence v1.0's picks
 
@@ -247095,7 +247263,7 @@ One team and play style at a time, 250 games each, then the next pick.
 
 | Round | Team | Style | Record | Why |
 |---|---|---|---|---|
-| 1 | Recommended S (ladder Snow) | its own | 157-90 | v1.2 and v1.3 are playing this team; shuffled together, the versions can be compared fairly |
+| 1 | Recommended S (ladder Snow) | its own | 158-92 | v1.2 and v1.3 are playing this team; shuffled together, the versions can be compared fairly |
 
 ## StockvishMetagross: Stockvish Metagross v0.1's picks
 
@@ -247124,7 +247292,7 @@ One team and play style at a time, 250 games each, then the next pick.
 | Round | Team | Style | Record | Why |
 |---|---|---|---|---|
 | 1 | Recommended S (ladder Snow) | its own | 141-109 | v0.2 went 147-103 with this team, so the two versions can be compared |
-| 2 | Team A Fake Out (forge) | its own | 47-51 | v0.2 went 134-116 with it |
+| 2 | Team A Fake Out (forge) | its own | 51-53 | v0.2 went 134-116 with it |
 
 ## Best team and play style: Stockvish Dragonite v1.5
 
@@ -247400,10 +247568,10 @@ The engine's games with each team (the pilot campaign has its own table above).
 
 | Team | Record | Win rate |
 |---|---|---|
-| Recommended S (ladder Snow) | 3332-2422 | 58% |
+| Recommended S (ladder Snow) | 3333-2424 | 58% |
 | Team A (run5 built-02) | 1430-766 | 65% |
 | Mega Floette + Mega Garchomp-Z (Dragapult) | 998-819 | 55% |
-| Team A Fake Out (forge) | 937-655 | 59% |
+| Team A Fake Out (forge) | 941-657 | 59% |
 | Mega Salamence + Kingambit + Arcanine-Hisui | 878-684 | 56% |
 | Mega Floette Goodstuff | 639-600 | 52% |
 | Charizard sun: Mega Charizard-Y + Mega Metagross | 406-352 | 54% |
@@ -247411,13 +247579,13 @@ The engine's games with each team (the pilot campaign has its own table above).
 | Mega Raichu-Y + Mega Salamence + Basculegion (match-built) | 420-316 | 57% |
 | Mega Tyranitar Sand | 391-290 | 57% |
 | Team A-Volcarona (run6 built-04) | 385-290 | 57% |
+| Team S (ladder Snow); Tyranitar spreads | 407-187 | 69% |
 | The Martyrs | 294-299 | 50% |
-| Team S (ladder Snow); Tyranitar spreads | 404-185 | 69% |
 | Mega Raichu-Y + Mega Staraptor Tailwind (Pereira) | 306-266 | 53% |
 | Team A-Volcarona (run6 built-04); Tyranitar spreads | 313-257 | 55% |
 | Mega Gengar + Incineroar Perish Trap (Taoka) | 229-261 | 47% |
 | Team B (run3 built-02) | 227-206 | 52% |
-| Team S + Basculegion + Regidrago; Dragonite members | 239-165 | 59% |
+| Team S + Basculegion + Regidrago; Dragonite members | 240-167 | 59% |
 | Mega Floette Goodstuff (Kingambit) | 189-171 | 53% |
 | Mega Raichu-Y + Mega Salamence Offense | 181-164 | 52% |
 | Mega Froslass + Regieleki Aurora Veil | 151-159 | 49% |
