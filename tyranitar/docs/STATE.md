@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-28 09:35 UTC
+Updated: 2026-12-28 10:47 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
@@ -56,14 +56,9 @@ about 2.5 to 3 hours. Finished parts are skipped on restart. Marker `S/w13/run3.
 | Rillaboom @ Assault Vest | Grassy Surge | Adamant | 22 HP / 31 Atk / 5 Def / 8 Spe | Wood Hammer, Grassy Glide, High Horsepower, Fake Out |
 | Floette-Eternal @ Floettite | Flower Veil | Modest | 17 HP / 26 SpA / 23 Spe | Moonblast, Dazzling Gleam, Calm Mind, Protect |
 
-**Screen** (done, `python3 S/w13/read2.py N1 N2 N3 N4 N5`): 480 games each, the same games, 0 errors. Team S 59.6%; difference from it: `N1`
-+1.2 ± 6.2, **`N2` +8.5 ± 5.8**, `N3` +1.0 ± 5.9, `N4` +4.2 ± 6.1, `N5` -7.9 ± 6.3. `N2`'s lead is inflated by being picked as best of five; the
-other four are dropped.
-
-**Fields** (`S/w13/f/` is a `git archive` of `origin/main`; `tools/ladder_field.py` on the teams our bots met): `f/tune.txt` 400 teams, Dec 23 to Dec 27
-06:00 UTC, for choosing and tuning; `f/test.txt` 400 teams from Dec 27 06:00 UTC, only for testing (`test_f.txt` has likely spreads filled in).
-
-**Choosing** (quick games over 362 teams; `S/w13/rate2.txt` holds players' names, never commit): `N2` +4.1 ± 1.5 over tuned Team S, spreads tuned on `tune.txt` +2.7 ± 0.5.
+**How `N2` was chosen:** quick games over 362 teams (+4.1 ± 1.5 over tuned Team S; `S/w13/rate2.txt` holds players' names, never commit), then a screen
+of 480 games a team (Team S 59.6%, `N2` +8.5 ± 5.8, inflated as best of five; [DECISIONS.md](DECISIONS.md)). Fields in `S/w13/f/`
+(`tools/ladder_field.py`, teams our bots met): `tune.txt` 400 teams to Dec 27 06:00 UTC for choosing and tuning, `test.txt` 400 later ones for testing.
 
 **v1.12 on the ladder** (Integrator, Dec 28 09:34 UTC), opponent-adjusted differences:
 
@@ -76,8 +71,15 @@ other four are dropped.
 
 Over 500 games **v1.12 isn't shown ahead of v1.9 to v1.11 on the ladder**: the gains in self-play and simulation haven't been showing up there.
 
-**v1.12 in Versus's matches** (v1.11's match settings): Dragonite 57.7% open / 56.7% hidden, Salamence v1.4 48.4% / 44.8% (no drop from v1.11
-confirmed); Elo 1918 ± 25 (v1.11 1934 ± 24).
+**v1.12 in Versus's matches** (v1.11's match settings; the score is ours; Elo 1906 ± 24; no trouble or fallbacks in the latest):
+
+| against | open sheets | hidden |
+|---|---|---|
+| Salamence v1.5 | 887-1,138 (43.8% ± 2.3) | 956-1,294 (42.5% ± 2.2) |
+| Dragonite v1.13 (Salamence v1.4's moves; its own preview and memory) | 1,004-1,021 (49.6% ± 2.3) | 1,074-1,176 (47.7% ± 2.0) |
+
+Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/results/tyranitar21` to `tyranitar24/RESULTS.md` on branch
+`claude/optimistic-fermi-8y2jab`. **Salamence v1.5 is the strongest engine we have been matched with, and we are clearly behind it.**
 
 **Match settings** (Versus's): `TYR_TRUST=0.65/0.05/0.2/0.95`, `TYR_TURN` and `TYR_LADDER` unset, for v1.12 as for v1.10 and v1.11.
 
@@ -86,20 +88,21 @@ The owner's authorisation: send v1.13 to the Integrator when it passes, both lad
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
 1. Read the `N2` confirmation by its rule and act as above.
-2. Next engine work (v1.13): **first find out why gains in our tests don't show on the ladder**, before training anything else.
+2. Next engine work (v1.13): **first find out why gains in our tests don't show on the ladder**, before training anything else. Measure against
+   Salamence v1.5 (`S/sal/tgt15/release/salamence-engine`). Versus will match v1.13 when told it is final.
 3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 
-Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents; one shared memory of all our engines' games; why we use Protect less than Salamence. What v1.12 changed and how it was measured: [PLAYER.md](PLAYER.md), "v1.12"; its networks learned from the games
-those measures used, so scores on them no longer count.
+Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents,
+one shared memory of all our engines' games, why we use Protect less than Salamence.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
-- With hidden sheets v1.12 is behind Salamence v1.4 (44.8% ± 2.2). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
+- v1.12 is clearly behind Salamence v1.5 (see Running now). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
 - The v1.12 gains on ladder turns are replayed turns, not games; on the ladder v1.12 isn't shown ahead of earlier versions.
 - `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed (3 s; checks unchanged) only in
   `S/exp13/tyra`: carry that into the next candidate.
 - "errors" counted in some runs are refused Protects under a hidden Imprison: harmless.
-- Stale predictors lose value within days; the old `ladder.picks` (7,439 older games) had.
+- Stale predictors lose value within days.
 
 ## Only on this machine
 `S` = `/tmp/claude-0/s/709236539211/scratchpad`. Sizes by `du` on 2026-12-27.

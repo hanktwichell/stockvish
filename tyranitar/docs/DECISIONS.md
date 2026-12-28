@@ -229,3 +229,8 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Why: over 500 ladder games v1.12 isn't shown ahead of v1.9 to v1.11 (with Team S, minus v1.9 = -76 ± 96; with Team A-Volcarona, minus v1.11 =
   -17 ± 75), and it is clearly behind Salamence v1.4 with Team S Snow (-156 ± 88), though self-play and simulation showed gains.
 - What: do this before training anything else.
+
+## 2026-12-28: measure the next engine work against Salamence v1.5 (session)
+- Why: in Versus's matches v1.12 scored 43.8% ± 2.3 open and 42.5% ± 2.2 hidden against it; it is the strongest engine we have been matched with.
+  Against Dragonite v1.13: 49.6% ± 2.3 open, 47.7% ± 2.0 hidden.
+- Replaces Salamence v1.0 as the Salamence to measure against in new work. Rules already fixed for running tests are not changed.
