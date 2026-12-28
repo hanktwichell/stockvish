@@ -2554,3 +2554,14 @@ Rule of 06:22: goes on if the lower end of 32,000 quick games is above 50. Same 
 - Not tried yet, only checked for syntax: this machine measures slow answers until about 20:30 and I don't want to disturb it. A trial in miniature comes before the real run. **Needs the manager's yes.**
 
 **A mistake of mine, corrected:** in my notes I counted on "5 to 6.5 million games" for this. Only the newest 1.2 million are kept; the older ones were deleted, as agreed.
+
+## Rehearsal check approved, with three conditions built in before it starts (18:20 UTC)
+
+**The manager (18:17 UTC): yes.** Helpers 2, 7, 8 if the reply lever is dropped, this machine alone if it passes. The rule stays: +1.0 or more over all pairings and the lower end above zero, one look. Its conditions, and how they are met:
+1. **Only what fits into a preview decides.** The rate is measured first (`rehearse.sh W BRANCH 1 12 speed`: 12 pairings of another seed, four at a time on four cores, no true games, no result). DECIDE = 3 s times the slowest helper's rate in its slowest tenth, divided by four plans, rounded down to 50. The number goes into this log before the check starts. Each line then holds the share won in the first DECIDE games, and that is what the rule reads. All 2,000 are described only.
+2. **The hint is not strength.** 9.5 points and +1.19 ± 0.92 come from looking again at old data, and only from pairings where plans differed. The reading gives the gain over all 600 pairings and says in how many the choice changes.
+3. **Weights are fitted afresh for each tenth,** a pairing always wholly on one side (it was so already). The truth against v1.4's kind of preview and against Metagross is shown apart; a gain from only one of them is a warning for the match.
+
+**Two things I add myself:**
+- Three seconds of rehearsal leave the search only 3.8. Each line also says which plan a preview of 3.8 s would have played, and what that costs. Described only; the match later decides on the whole.
+- **A weakness seen on made-up data:** if `c128`'s look alone already picks better plans than today's preview does, the rule can pass with an empty rehearsal (+1.68 ± 0.84 there). The reader therefore shows the look alone beside it. If the look alone gains as much, the rehearsal has shown nothing: then it isn't built, and the look would be a lever of its own, with its own test on new pairings.
