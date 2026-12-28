@@ -70,3 +70,5 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 28, session.** `h1` goes on to matches: it passed the judge on `g5-8` and `g6-24` (result loss less `f4` -0.0101 ±0.0036), as the rule set before its training asked.
 - **Dec 28, session (rule set before its games).** `h1` against `f2`, both with `read=1:again=1`, at equal time, 0.3 s a choice, two runs of 6,600 s. A first run below 50% fails it; else both read together, the whole 95% interval above 50% and a clean local
   server run at 2 s a move: 1.3. No added games. Why 0.3 s and not the ladder's 2 s: for the number of games; that the dearer network loses least by more time is expected, not measured.
+- **Dec 28, session.** `h1` passed its match by the rule set before: both runs together 53.3% ±1.9 over 2,364 games ([51.5, 55.2]) against `f2` at 0.3 s. It is the 1.3 candidate and is now `ditto/singles/data/net.bin`; `VERSION` stays 1.2 and 1.3 is handed
+  over only after a clean run on the local server at 2 s a move.
