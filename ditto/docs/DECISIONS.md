@@ -64,3 +64,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 27, session.** No training on people's results: on 60,000 positions of their ladder games no kind of position is seen to be misjudged (a coarse test).
 - **Dec 28, session.** From the first `regret` run only the policy's pull (`steer`) is followed: 0.5 gave away 0.065 ±0.055 points a choice less than 0.25, which was settled with much poorer policies. More guesses and `fine=2` showed nothing and are not followed.
 - **Dec 28, session (rule set before the run).** The `steer` that gives away least at 32,000 lines in `regret2` plays 1.2 only if it is not 0.25 and its 95% range less 0.25's is below nothing; else `steer` stays.
+- **Dec 28, session.** `steer` stays at 0.25 by the rule set before `regret2`: no setting's range was wholly below it. No more work on the search's settings: at most about 0.04 points a choice was to be had.
+- **Dec 28, session (rule set before the training).** Next is a larger network with the damage and speed facts (`h1`): 4,000 lines choose almost as well as 32,000, so a dearer network that judges better is affordable. The engine learns to read it only if its
+  result loss on `g5-8` and `g6-24` is below `f4`'s with the whole 95% range; then matches at equal time with their own rule.

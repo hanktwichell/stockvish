@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-28 01:41 UTC
+Updated: 2026-12-28 03:35 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.2, both on the account StockvishDitto.
 Singles 1.2 (1.1 that also reads the foe's sets from the turns gone by) has played on the ladder since 00:33 UTC Dec 28.
 Doubles development is on hold until Jan 3, 2027 (owner).
-Running: how hard the network's policy should pull (`steer`). Next: if one setting qualifies, a match against 1.2 with a rule set beforehand.
+Running: training of a larger network that is given the damage and speed facts (`h1`). Next: judge it on held-out games by the rule below.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -22,17 +22,17 @@ Running: how hard the network's policy should pull (`steer`). Next: if one setti
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: the policy's pull, by what the choices give away (`regret2`)
-- **Why**: the first run (962 choices) found `steer` 0.12, 0.25, 0.5 in order, 0.5 giving away 0.065 +-0.055 points a choice less than the present 0.25. One of eight tries, so not proof; more guesses and `fine=2` showed nothing.
-- **Command**: [regret2.sh](../singles/train/scripts/regret2.sh) `6600 9200 sp/reg2.txt` (works in `/home/user/cache/sin`): `steer` 0.25, 0.5, 1, 2 at 32,000 and at 4,000 lines.
-- **Where and when**: this machine; started 01:40 UTC Dec 28, 6,600 s, ends about 03:35.
-- **Output**: `sp/reg2.txt` in the lab folder, then a table printed by `regret.py`; not pushed. **If cut off**: start again.
-- **Rule, set beforehand**: the `steer` that gives away least at 32,000 lines, if it is not 0.25 and its 95% range less 0.25's is below nothing, plays 1.2 in a match whose rule is written before its games. Else `steer` stays.
+### 1. Singles: training `h1`, the larger attention network with damage and speed facts
+- **Why**: 4,000 lines choose almost as well as 32,000, so on the ladder there is time for a much dearer network that judges better. The larger one of Dec 26 beat the small one at equal lines and never had the facts.
+- **Command**: `bash ditto/singles/train/scripts/trh1.sh` ([trh1.sh](../singles/train/scripts/trh1.sh), works in `/home/user/cache/sin`): `big.py --pair 32`, three passes over rounds 2 to 6 from scratch, `g5-8` left out and `g6-24` held out, then `judge5.py` beside `f2` and `f4`.
+- **Where and when**: this machine; started 03:34 UTC Dec 28, about an hour or somewhat more.
+- **Output**: `sp/h1.pt`, `sp/h1.log` in the lab folder, not pushed (an older `h1` of Dec 26 had the same name and is written over). **If cut off**: start again.
+- **Rule, set beforehand**: the engine learns to read it only if its result loss on `g5-8` and `g6-24` is below `f4`'s with the whole 95% range; then matches at equal time near the ladder's, with their own rule.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: read `regret2`'s run** by its rule; if a setting qualifies, write the match's rule before its games.
+1. **Singles: judge `h1`** by its rule; if it qualifies, teach the engine to read it and set the match's rule before its games.
 2. **Singles: look at 1.2's first ladder figures** (at 200 games). No round 7 of self-play of the same kind.
 3. Singles: look at ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
 4. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
@@ -56,6 +56,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 - Reading the foe's sets passed on its second test (1,600 lines: 51.3% +-0.8, about 9 rating points). Its first test failed at 0.15 s (49.2% +-2.8 over 1,072 games) under a rule that a thousand games
   fail one time in six even if the gain is real.
 - People's ladder positions show no kind of position that `f2` misjudges, only that it is too sure for games between players who err more ([PLAN](../singles/PLAN.md); a coarse test). Long ladder games are no special weakness of 1.1.
+- Search settings are settled for now: in `regret2` no `steer`'s range was wholly below 0.25's, so it stays; at most about 0.04 points a choice was to be had. 4,000 lines choose almost as well as 32,000 (0.03 +-0.06 points a choice).
 - Singles with hidden sets gains little from longer search. A foe's Zoroark is taken for what it shows.
 - The ladder client turns no battle timer on without a team preview (reported to the Dragonite session; whether mended is not known here).
 - Strength against others is measured only by the ladder. 2700 is far: singles first place was 2478 on Dec 27.
