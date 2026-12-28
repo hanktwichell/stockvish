@@ -35,8 +35,7 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 
 ## Running now
 **Harness test against Salamence v1.5, part 2**, on the session's machine, outputs not pushed: `S/w14/hn_all2.sh`, running since about 20:14 UTC
-Dec 28, ends about 01:15 UTC Dec 29. Read `python3 S/w14/hn_read.py`; markers `S/w14/hn2a.done` (a and b), `S/w14/hn2.done` (all). Finished harness
-parts are skipped if started again.
+Dec 28, ends about 01:15 UTC Dec 29. Read `python3 S/w14/hn_read.py`; markers `S/w14/hn2a.done` (a and b), `S/w14/hn2.done` (all). Finished harness parts are skipped if started again.
 - (a) `full_w1`: both engines told the stat points **and the two the other has in the back** (`FULL=1`, a patch in `S/w14/root/engine/harness/
   engine_player.js`), 1 guess, the same 800 games. (b) parts 14-20 of `truth_w1` and `open_w8`, to make 800.
 - (c) the simulator again, 1,600 games, Versus's teams, seed 7301, Salamence with its full match settings (`people=ladder`, `habit=ladder`, `ph=0.6`
