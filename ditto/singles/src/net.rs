@@ -10,24 +10,24 @@ pub struct Small { d: Shape, mon: Vec<f32>, act: Vec<f32>, fld: Vec<f32>, num: V
 /// What a network with damage and speed facts adds (`pair`): by kind of place (both on the field, ours, theirs, neither), a small layer of width `p` for each two Pokemon, its sum into
 /// the first layer; and what the facts add to a move's and a switch's vector.
 struct Two { p: usize, p1: Vec<Vec<f32>>, p0: Vec<Vec<f32>>, p2: Vec<Vec<f32>>, pm: Vec<f32>, pm_b: Vec<f32>, ps: Vec<f32>, ps_b: Vec<f32> }
-const KP: usize = 12;
+pub(crate) const KP: usize = 12;
 /// Either network.
 pub enum Net { Small(Box<Small>), Big { net: big::Big, mv: Vec<f32>, mb: Vec<f32> } }
 /// What one look at a position gives: the value, and what the policy needs.
 pub struct Look { pub value: f32, wide: usize, sw: Vec<f32>, q: Vec<f32>, on: Option<Box<On>> }
 /// The two on the field, for the damage of a move, and by side what the foe's best attack does and who is faster.
-struct On { t: [Option<pair::M>; 2], x: [[f32; KP]; 2] }
-#[inline] fn cent(x: f32) -> u8 { (x * 100.0).round().min(200.0) as u8 }
+pub(crate) struct On { pub t: [Option<pair::M>; 2], pub x: [[f32; KP]; 2] }
+#[inline] pub(crate) fn cent(x: f32) -> u8 { (x * 100.0).round().min(200.0) as u8 }
 #[inline] fn steps(o: &mut [f32], r: u8) { o[0] = r.min(100) as f32 / 100.0; for (o, t) in o[1..5].iter_mut().zip([100, 87, 50, 34]) { *o = (r >= t) as u8 as f32 } }
-fn facts(mine: u8, his: u8, fast: i8) -> [f32; KP] { let mut x = [0.0; KP]; steps(&mut x[..5], mine); steps(&mut x[5..10], his); x[10] = (fast > 0) as u8 as f32; x[11] = (fast < 0) as u8 as f32; x }
+pub(crate) fn facts(mine: u8, his: u8, fast: i8) -> [f32; KP] { let mut x = [0.0; KP]; steps(&mut x[..5], mine); steps(&mut x[5..10], his); x[10] = (fast > 0) as u8 as f32; x[11] = (fast < 0) as u8 as f32; x }
 /// The same from the other side.
-fn back(x: &[f32; KP]) -> [f32; KP] { let mut y = [0.0; KP]; y[..5].copy_from_slice(&x[5..10]); y[5..10].copy_from_slice(&x[..5]); y[10] = x[11]; y[11] = x[10]; y }
+pub(crate) fn back(x: &[f32; KP]) -> [f32; KP] { let mut y = [0.0; KP]; y[..5].copy_from_slice(&x[5..10]); y[5..10].copy_from_slice(&x[..5]); y[10] = x[11]; y[11] = x[10]; y }
 
 #[inline(always)] fn add(o: &mut [f32], x: &[f32]) { for (a, b) in o.iter_mut().zip(x) { *a += *b } }
 #[inline(always)] fn relu(o: &mut [f32]) { for a in o { *a = a.max(0.0) } }
 /// `w` holds the matrix by input column (turned round when read), so nothing is spent on inputs that are zero.
 #[cfg(all(target_arch = "x86_64", target_feature = "avx2", target_feature = "fma"))]
-#[inline(always)] fn mul(o: &mut [f32], w: &[f32], x: &[f32]) {
+#[inline(always)] pub(crate) fn mul(o: &mut [f32], w: &[f32], x: &[f32]) {
     use std::arch::x86_64::*; let n = o.len(); assert!(w.len() >= n * x.len() && x.len() <= 2048);
     let mut nz = [0u16; 2048]; let mut m = 0; for (i, v) in x.iter().enumerate() { nz[m] = i as u16; m += (*v != 0.0) as usize }
     // every index below is under n * x.len(), checked above
@@ -43,7 +43,7 @@ fn back(x: &[f32; KP]) -> [f32; KP] { let mut y = [0.0; KP]; y[..5].copy_from_sl
     }
 }
 #[cfg(not(all(target_arch = "x86_64", target_feature = "avx2", target_feature = "fma")))]
-fn mul(o: &mut [f32], w: &[f32], x: &[f32]) { let n = o.len(); for (i, v) in x.iter().enumerate() { if *v != 0.0 { for (a, b) in o.iter_mut().zip(&w[i * n..(i + 1) * n]) { *a += v * b } } } }
+pub(crate) fn mul(o: &mut [f32], w: &[f32], x: &[f32]) { let n = o.len(); for (i, v) in x.iter().enumerate() { if *v != 0.0 { for (a, b) in o.iter_mut().zip(&w[i * n..(i + 1) * n]) { *a += v * b } } } }
 struct Kept { key: u64, lin: f32, sw: Vec<f32>, c: Vec<f32> }
 const KEPT: usize = 4096;
 struct Met { key: u64, x: [f32; KP], none: bool, h: Vec<f32> }
@@ -57,11 +57,11 @@ thread_local! { static KEEP: std::cell::RefCell<Room> = std::cell::RefCell::new(
 impl Net {
     pub fn read(path: &str) -> std::io::Result<Net> {
         let b = std::fs::read(path)?; let v: Vec<f32> = b.chunks_exact(4).map(|c| f32::from_le_bytes(c.try_into().unwrap())).collect();
-        if v.first() != Some(&7777.0) { return Ok(Net::Small(Box::new(Small::read(path)?))) }
+        if !matches!(v.first(), Some(&7777.0 | &7776.0)) { return Ok(Net::Small(Box::new(Small::read(path)?))) }
         let mut r = big::Reader { v: &v, at: 0 }; let net = big::Big::read(&mut r); let mv = r.take(2000 * net.width()); let mb = r.take(2000); assert_eq!(r.at, v.len(), "{path}: another shape"); Ok(Net::Big { net, mv, mb })
     }
     pub fn look(&self, f: &Feat) -> Look {
-        match self { Net::Small(n) => n.look(f), Net::Big { net, .. } => { let d = net.width(); let mut l = Look { value: 0.0, wide: d, sw: vec![0.0; 12 * (d + 1)], q: vec![0.0; 2 * d], on: None }; let v = net.look(f, &mut l.q, &mut l.sw); l.value = 1.0 / (1.0 + (-v).exp()); l } }
+        match self { Net::Small(n) => n.look(f), Net::Big { net, .. } => { let d = net.width(); let mut l = Look { value: 0.0, wide: d, sw: vec![0.0; 12 * (d + 1)], q: vec![0.0; 2 * d], on: None }; let v; (v, l.on) = net.look(f, &mut l.q, &mut l.sw); l.value = 1.0 / (1.0 + (-v).exp()); l } }
     }
     /// The policy's figure (before the softmax) for one choice, as numbered in the records.
     pub fn score(&self, l: &Look, s: usize, kind: u16) -> f32 {
@@ -69,9 +69,9 @@ impl Net {
         if kind >= 2000 { let t = &l.sw[(6 * s + (kind - 2000).min(5) as usize) * (d + 1)..][..d + 1]; q.iter().zip(t).map(|x| x.0 * x.1).sum::<f32>() + t[d] }
         else {
             let mut more = 0.0;
-            if let (Some(on), Net::Small(n)) = (&l.on, self) && let Some(w) = &n.two {
+            if let Some(on) = &l.on && let Some((pm, pm_b)) = match self { Net::Small(n) => n.two.as_ref().map(|w| (&w.pm, &w.pm_b)), Net::Big { net, .. } => net.pm() } {
                 let r = match (&on.t[s], &on.t[1 - s]) { (Some(a), Some(b)) => cent(pair::hit(a, b, kind % 1000, kind >= 1000)), _ => 0 }; let mut x = on.x[s]; steps(&mut x[..5], r);
-                let mut o = w.pm_b.clone(); mul(&mut o, &w.pm, &x); more = q.iter().zip(&o).map(|x| x.0 * x.1).sum::<f32>() + o[d];
+                let mut o = pm_b.clone(); mul(&mut o, pm, &x); more = q.iter().zip(&o).map(|x| x.0 * x.1).sum::<f32>() + o[d];
             }
             let k = kind as usize; more + mb[k] + q.iter().zip(&mv[k * d..(k + 1) * d]).map(|x| x.0 * x.1).sum::<f32>() }
     }
