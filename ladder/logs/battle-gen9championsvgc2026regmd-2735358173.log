@@ -1,0 +1,153 @@
+|t:|1798426593
+|gametype|doubles
+|player|p1|Opponent|169|1787
+|player|p2|StockvishTyranitar|265|2049
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798426601
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|1
+|
+|t:|1798426603
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ceruledge|atk|1
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Staraptor
+|-damage|p1a: Staraptor|56/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798426605
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Staraptor|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p2b: Kingambit|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|upkeep
+|
+|t:|1798426606
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|turn|3
+|
+|t:|1798426608
+|move|p2b: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|21/100
+|move|p1b: Regidrago|Draco Meteor|p2a: Ceruledge|[miss]
+|-miss|p1b: Regidrago|p2a: Ceruledge
+|move|p1a: Heatran|Heat Wave|p2b: Kingambit|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|39/207
+|move|p2a: Ceruledge|Bitter Blade|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|
+|t:|1798426609
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|4
+|
+|t:|1798426611
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Ceruledge|Bitter Blade|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798426613
+|move|p2b: Kingambit|Sucker Punch|p1a: Heatran
+|-damage|p1a: Heatran|22/100
+|move|p1b: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1a: Heatran|Earth Power|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|62/182
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|107/182|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|-heal|p2a: Ceruledge|175/182|[from] drain|[of] p1b: Whimsicott
+|
+|upkeep
+|
+|t:|1798426616
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Heatran|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|6
+|
+|t:|1798426619
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Whimsicott
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798426621
+|switch|p2a: Raichu|Raichu, L50, F|151/151
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p2b: Staraptor|Brave Bird|p1a: Heatran
+|-resisted|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Staraptor|169/182|[from] Recoil
+|
+|win|StockvishTyranitar
