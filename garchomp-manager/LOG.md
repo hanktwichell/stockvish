@@ -817,3 +817,15 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Next:** no more rounds; the wide network is taught once on helper 1 (rule of 18:22). Asked of the builder: a check on teams no training game used, before the strength test.
 - **Fault check (builder's report):** our build at full time, 600 games, no fault, slowest preview 7.1 s.
 - **Count:** 10 levers finished, 1 kept.
+
+## 2026-12-28 20:55: two more levers dropped; the plan past the newest Salamence
+
+- **Rehearsing plans at preview: DROPPED.** -0.17 ± 0.56 points a game over 600 pairings (+1.0 asked). Even 24 searched games a plan find nothing better (-0.27 ± 0.67): the hint from old games didn't hold. Builder's raw files run through its reader by me, same numbers.
+- **Telling an engine in time: DROPPED.** After three games leaned on in 68% of the turns against Metagross's search (75 asked), drawn guesses 11% (10 allowed). Same check by me. No third form.
+- **Count:** 12 levers finished, 1 kept.
+- **Page (builder's fe703c87e, candidate/docs/PAST_SALAMENCE.md):** v1.7 becomes our base once it has passed; our only own difference is what we teach the networks. Builder's odds of passing the strength test by Jan 7: 55% if v1.7 fights with the narrow network, 20% if with the wide one, 35% together. Salamence's log of 20:41: the wide one failed at the ladder machine's ratio (51.1 ± 1.3), so narrow there.
+- **Decisions, before any number of the wide network's first course is seen:**
+  1. First course under 0.0008 or not clear: closed. Otherwise three more courses, one look, 0.0022 in all, or closed. A softer first step than this afternoon's (0.0022 at once); reason: none of eight courses of the narrow network brought more than 0.0015.
+  2. No 5 million fresh games: courses 2 to 4 use the older games already on helper 1. Saves 33 machine-hours and about 11 GB through the public repository (GitHub counts 2.5 GB).
+  3. Showdown check of round 8's network against c64 tonight on helpers 2 to 8: 8,000 paired games, 2 s, closed sheets, one look, lower end above 50; half with development teams, half with teams no training game used.
+  4. After that round 8's network against the wide one, both 8 bits, 8,000 games at one second.
