@@ -670,3 +670,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - Builder's b19814e14 (code read by me): games wait in `swarm/games/` on each helper's own branch, one commit replaced each time; damaged files are refused by checksum. Helper 1 had declined to push to a second branch, rightly. Not yet tried through GitHub in this form; the first real files are the trial.
 - Left for the owner to delete: `claude/garchomp-games-trial-1` and `-2`, both empty. Helper branches may weigh over 100 MB while games wait: read their status with `gh api`, not with a fetch.
+
+## 2026-12-28 01:04: round 2 learned a little, less than round 1
+
+- **Evidence (builder's 4dab63401, printed result read, not redrawn):** held-back games better by 0.00054 [0.00023, 0.00082], new games by 0.00097 [0.00072, 0.00121]; both clear of zero, so the warning doesn't apply. Round 1: 0.00065 and 0.00147.
+- **Rough worth:** round 2 +0.25 to +0.45 quick points. Ten rounds: +2.5 to +4.5 if the pace holds, +1.5 to +2 if it keeps slowing; about half of that at one second. Builder's odds of the deciding match stay 47%.
+- **Decision:** goes on, by the rule.
