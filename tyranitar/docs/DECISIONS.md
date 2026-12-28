@@ -190,3 +190,12 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   repair of the guessed sets (`mend`); v1.12 seeing their sheet (a ceiling, not a candidate). 960 games each, the same games.
 - Rule, fixed beforehand: a screen, not a pass check. `mend` goes to a fresh confirmation (new seeds) only if ahead of v1.12, and into a candidate
   only if that holds. If seeing the sheet is not clearly ahead, work on set guesses is dropped.
+
+## 2026-12-28: drop the set repair and work on hidden-set guesses (session, by the rule fixed beforehand)
+- Evidence, 960 games an arm against Salamence v1.5: v1.12 45.7%; with the repair 44.9% (-0.8 ± 4.0); seeing their sheet 48.6% (+2.9 ± 4.0).
+- Why: the repair is not ahead, and even seeing the sheet is not clearly ahead.
+
+## 2026-12-28: next, teams and stat-point spreads for the current ladder field (session)
+- Why: it is the owner's original brief.
+- First step: find which of our teams do worst against what the ladder brings now. The test and its pass rule are fixed and told to the owner
+  before any result.
