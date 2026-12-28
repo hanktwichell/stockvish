@@ -2658,3 +2658,10 @@ The network after round 8 (`dcc70495`) against `c64` (v1.5's battle network), de
 - **What it doesn't show:** nothing about real Showdown, hidden sets, preview, people, or v1.7. The network and `c64` are close relatives, searching alike on the same teams that the training games used; both are strangers to nothing here. It's a lead from the simulator; the decision on strength is the 8,000 games in Showdown.
 - **Count of levers with a finished test:** 9 failed (planning for a blind opponent, judge from finished games, averaging at preview, habit reader, keeping what won, three switches, drawing, longer searches in training, everybody's likeliest reply), 1 passed. At 2.5% false alarms each, one pass in ten tests by luck has about a 22% chance before looking at how clear it is; at 4.6 standard errors this one is not luck.
 - **Belief now:** true gain at one second +1.5, in Showdown about +1 (gains have shrunk there before).
+
+## Teaching the wide network: miniature passed as a program, the real run started (20:33 UTC)
+
+`STEPS=40 EVERY=20 WIN=2 NAME=try wide.sh` ran through on helper 1 (20:27 to 20:33). Its loss reading (+0.00010) is of no use to anyone: 40 steps. Two things learned:
+- **0.3 s a step, not the 0.75 I guessed:** 12,000 steps take about an hour, the whole run about 1.5.
+- **120,000 games came after the window,** so the reading will be sharp: about ± 0.0004.
+The rule stays: goes on at +0.0022 or more over `c128`, lower end above zero, one look (`swarm/loss.w1.txt` on helper 1's branch).
