@@ -12,8 +12,8 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain
 | Running (Dec 28, 21:15 UTC) | Where | Read | Odds |
 |---|---|---|---|
 | **Showdown check of `r8`:** our build with `r8` against the same build with `c64`, 2 s, closed sheets, 8,000 games (`match/show.sh`) | helpers 2 to 8 | once, about 01:45: fetch `swarm/show.U.txz` (units 1 to 40), unpack into one folder, `python3 candidate/match/show.py DIR` | 50% |
-| **Wide network, first course** (`lab/rounds/wide.sh`), 12,000 steps from `c128` | helper 1 | once, `swarm/loss.w1.txt`: under 0.0008 better or lower end not above zero: closed for good. Else three more courses on older games that helpers 3 to 6 still hold (about 650 files), one look at the end: 0.0022 in all | 55% first step, 30% the whole |
-| Price B: what leaning on the likeliest reply costs against a player who draws; a price only, the lever is closed | this machine | `priceB.1.txt`, `priceB.0.txt` in the scratch folder | |
+| **Wide network:** first course read 22:03: +0.00228 over `c128` [0.00202, 0.00255], goes on. Three more courses (`lab/rounds/course.sh`) on helpers 3, 4, 5 in turn after the Showdown check, about 4 hours, then one look with `wide.py`: 0.0022 in all | helpers 3 to 5, from about 01:10 | once | 85% |
+| Price B, read: leaning costs 11.15 ± 1.47 against a player who draws; the lever stays closed | | | |
 
 **Next:** `r8` against `c128`, both with 8 bits, 8,000 games at one second (`lab/rounds/eight.sh`, rule in the log), after the Showdown check. Then v1.7 as base with our network, a new fault check, and the strength test.
 

@@ -2756,3 +2756,19 @@ Salamence's own count (`match/steps.sh`, its 36 recorded moves), its program at 
 
 - **A correction to the page:** I counted v1.7's wide network at 52.0 ± 1.3 "on machines like ours". That was measured on a machine without AMX. Ours have it, so `c64` is faster here and the wide one gets 0.57 of its steps, fewer than on the ladder machine (0.62), where it had 51.1 ± 1.3. So here I expect the wide network at +1 or a little less over `c64`, not +2, and `r8` with 8 bits ahead of it.
 - 8 bits give the narrow network only a tenth more steps here. Little to expect from that.
+
+## The wide network's first course: +0.00228, clears the softer AND the old bar (read once, 22:03 UTC)
+
+`w1` (`ea50e9aa`), 12,000 steps from `c128` on the 1.2 million games of round 8's window, helper 1, 20:37 to 21:52. Raw: `candidate/results/phase1/wide/`.
+
+| On games neither network learned from | Games | Better than `c128` by |
+|---|---|---|
+| held back from the window | 30,002 | +0.00222 [0.00159, 0.00288] |
+| made after the window | 120,000 | +0.00230 [0.00198, 0.00261] |
+| **together, for the rule** | 150,002 | **+0.00228 [0.00202, 0.00255]** |
+
+- **Expected:** +0.0012, odds 20% for the old bar of 0.0022 in one course. **Happened:** the old bar, just. So softening the first step wasn't needed in the end.
+- **By the rule: goes on.** Three more courses of 12,000 steps on older games, then one look, 0.0022 in all over `c128`, lower end above zero; then the match at equal time.
+- **Compared by eye with earlier readings** (other games, so roughly): `c64` 0, `r8` +0.0035, `c128` +0.0064, `w1` about +0.0087.
+- **What it isn't:** strength. Not one game has been played by it, and the wide network gets only about half the steps on our machines. A network is judged by games.
+- **Belief now:** that the taught wide network ends as our battle network: 45% (15% before).
