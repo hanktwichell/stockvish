@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 43,
+  "up": 44,
   "at": "2026-12-28T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
-      "mon": "Whimsicott",
-      "w": 53,
-      "l": 26,
-      "pts": 10
-     },
-     {
       "mon": "Heatran",
       "w": 113,
       "l": 59,
+      "pts": 10
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 188,
+      "l": 86,
       "pts": 10
      }
     ]
@@ -1642,15 +1642,15 @@
       "pts": -9
      },
      {
-      "mon": "Golisopod",
-      "w": 32,
-      "l": 46,
-      "pts": -8
-     },
-     {
       "mon": "Metagross",
       "w": 12,
       "l": 17,
+      "pts": -8
+     },
+     {
+      "mon": "Golisopod",
+      "w": 32,
+      "l": 46,
       "pts": -8
      }
     ],
@@ -3015,7 +3015,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-28T04:03:10.000Z",
+ "trialsTo": "2026-12-28T04:13:33.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3204,7 +3204,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 699,
+    "games": 701,
     "weak": [
      {
       "mon": "Arcanine-Hisui",
@@ -3219,15 +3219,15 @@
       "pts": -13
      },
      {
-      "mon": "Indeedee",
-      "w": 8,
-      "l": 18,
-      "pts": -12
-     },
-     {
       "mon": "Metagross",
       "w": 16,
       "l": 25,
+      "pts": -12
+     },
+     {
+      "mon": "Indeedee",
+      "w": 8,
+      "l": 18,
       "pts": -12
      }
     ],
@@ -3239,15 +3239,15 @@
       "pts": 8
      },
      {
-      "mon": "Archaludon",
-      "w": 69,
-      "l": 18,
+      "mon": "Froslass",
+      "w": 129,
+      "l": 37,
       "pts": 8
      },
      {
-      "mon": "Froslass",
-      "w": 128,
-      "l": 37,
+      "mon": "Archaludon",
+      "w": 70,
+      "l": 18,
       "pts": 8
      },
      {
@@ -3532,7 +3532,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1780,
+    "games": 1782,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3574,7 +3574,7 @@
      },
      {
       "mon": "Metagross",
-      "w": 63,
+      "w": 64,
       "l": 19,
       "pts": 12
      },
@@ -3879,7 +3879,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 1780,
+    "games": 1782,
     "weak": [
      {
       "mon": "Tatsugiri",
@@ -3921,7 +3921,7 @@
      },
      {
       "mon": "Metagross",
-      "w": 63,
+      "w": 64,
       "l": 19,
       "pts": 12
      },
@@ -4972,15 +4972,15 @@
       "pts": 12
      },
      {
-      "mon": "Charizard",
-      "w": 109,
-      "l": 53,
-      "pts": 11
-     },
-     {
       "mon": "Pelipper",
       "w": 43,
       "l": 17,
+      "pts": 11
+     },
+     {
+      "mon": "Charizard",
+      "w": 109,
+      "l": 53,
       "pts": 11
      }
     ]
