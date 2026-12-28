@@ -2050,3 +2050,11 @@ The first three can't be told apart. On the normal ladder v1.9 won 64% with the 
   Matches at 1 s a move and more aren't affected (v1.13's own moves against v1.12's were level at both).
 - Dec 28, **v1.12 in Versus, final:** against Salamence v1.4 40.4 ±2.3% open and 35.4 ±2.1% closed, against Tyranitar v1.12 42.3 ±2.1% open and 43.3 ±2.3% closed. On the same pairings against Salamence that is v1.9's level (-0.1 ±2.8 open, -1.8 ±2.8
   closed), so the preview changes of v1.10 to v1.12 don't show in matches between engines. v1.13 (Salamence's moves) is next there.
+- Dec 28, **f14's book page made again** (`book_team_s_f14.jsonl`; half of v1.12's ladder games are against that six: 42-66, against everybody else 72-32). Its picks changed: Kingambit in 79% of games with v1.12, 51% with v1.9. New Team S, 600
+  games a figure, same dice across a row, by a build whose 50 ms a move are enough:
+  | f14's picks | own preview | the page in v1.12 and v1.13 | made again |
+  |---|---|---|---|
+  | against v1.12, first 49 games (the page is made from these) | 49.8 | 50.2 | **63.5** (+13.3 ±5.6 over the old page) |
+  | against v1.12, the next 59 games | 44.0 | 53.8 | **61.2** (+7.3 ±5.5) |
+  | against v1.9 | 55.3 | 61.7 | 64.7 (+3.0 ±5.4) |
+  Its first plan, Kingambit and Ceruledge in front with Ninetales-Alola and Staraptor behind, v1.12 never played against f14. The simulation is kinder than the ladder: 50 to 54% for the old page, 39% won.
