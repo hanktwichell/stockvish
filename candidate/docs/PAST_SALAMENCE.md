@@ -1,16 +1,23 @@
 # What carries us past the newest Salamence?
 
-One page for the manager. Dec 28, 20:55 UTC. Odds are my guesses, everything with ± is measured.
+One page for the manager. Dec 28, 21:00 UTC, corrected 21:10. Odds are my guesses, everything with ± is measured.
 
 **Bad news first.** Of 12 levers with a finished test, 11 failed and 1 is kept: our taught network, +1.54 ± 0.65 over `c64` at one second. Tonight also closed the rehearsal at preview (-0.17 ± 0.56) and telling an engine in time (68% of 75 needed, 11% of 10 allowed). Our only difference from Salamence is what we teach its networks. I know no third lever with +1 in reach and won't invent one.
 
-**Does v1.7 become our base? Yes,** once it has passed its tests: 8-bit code, all-wide preview, repairs. That's +2.0 ± 1.3 (battle, equal time, its machine) for nothing. It also takes most of our lead away:
+**Does v1.7 become our base? Yes,** once it has passed its tests: 8-bit code, all-wide preview, repairs.
+Its replay at the ladder machine's speed came in at 20:41: wide with 8 bits 51.1 ± 1.3, lower end 49.8, so by its own rule **v1.7 keeps the narrow network in battle** there. That's good for us: our network is the better narrow one, and it loads into the 8-bit code as it is.
 
 | v1.7 fights with | Our lead in the simulator, about | We pass the strength test by Jan 7 |
 |---|---|---|
-| the narrow network, 8 bits (if its replay at 308 to 500 steps fails) | +1.5: `r8` against `c64`, both 8 bits | 55% |
-| the wide network, 8 bits | +0.3 (-1.5 to +2): `r8` with 8 bits against `c128` with 8 bits, never played | 20% |
-| **together** | | **about 35%** (40% before) |
+| the narrow network, 8 bits (now likely, 85%) | +1.5: `r8` against `c64`, both 8 bits | 50% |
+| the wide network, 8 bits (it had 52.0 ± 1.3 at equal time on machines like ours) | +0.3 (-1.5 to +2), never played | 20% |
+| **together** | | **about 45%** (40% before); a v1.8 before Jan 5 would lower it |
+
+**What do we have that v1.7 has not?** `r8` with its 8-bit code. If the check passes, a taught wide network with that code, which would be better still on machines like ours.
+
+**Does our +1.54 rest on knowing the teams? Nothing points to it.** I had written that the match used the training games' teams; that was wrong. None of the 100 match teams' sixes stands in the training pools (`swarm/pool.py` takes them out; counted again tonight against 6,949 training sixes). Many are alike, as real teams are: 59 of 100 share five Pokémon with some training team. Pairs with no such team: +1.05 ± 1.55; one: +1.79 ± 0.93; two: +1.42 ± 1.14 (`lab/near.py`). The Showdown check below then adds hidden sets.
+
+**Why did one second show more than quick games? I don't know.** It may be no riddle: the quick 51.1 ± 0.9 was the network after round 5, and round 8's was never played quick against `c64`. The rule "half survives" is dropped, in both directions.
 
 **Where points are lost**
 - **Preview:** not in choosing among the plans it lists (fresh pairings: even 24 true games a plan pick nothing better, -0.27 ± 0.67). Plans it doesn't list: not measured.

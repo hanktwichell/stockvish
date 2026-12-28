@@ -2655,7 +2655,7 @@ The network after round 8 (`dcc70495`) against `c64` (v1.5's battle network), de
 
 - **Expected:** +0.4 to +0.7, odds 30%. **Happened:** more than expected, on all five machines, above the best quick reading (51.1 ± 0.9 after round 5). My rule of thumb "one second shows half of the quick gain" was wrong here.
 - **Decision by the rule: KEEP.** The first lever of ours that is kept. `dcc70495` goes into the candidate's battles. No more rounds of this kind. Teaching the wide network is allowed once.
-- **What it doesn't show:** nothing about real Showdown, hidden sets, preview, people, or v1.7. The network and `c64` are close relatives, searching alike on the same teams that the training games used; both are strangers to nothing here. It's a lead from the simulator; the decision on strength is the 8,000 games in Showdown.
+- **What it doesn't show:** nothing about real Showdown, hidden sets, preview, people, or v1.7. The network and `c64` are close relatives, searching alike. (Here I first wrote that the training games used the same teams. **Wrong:** see the next correction.) It's a lead from the simulator; the decision on strength is the 8,000 games in Showdown.
 - **Count of levers with a finished test:** 9 failed (planning for a blind opponent, judge from finished games, averaging at preview, habit reader, keeping what won, three switches, drawing, longer searches in training, everybody's likeliest reply), 1 passed. At 2.5% false alarms each, one pass in ten tests by luck has about a 22% chance before looking at how clear it is; at 4.6 standard errors this one is not luck.
 - **Belief now:** true gain at one second +1.5, in Showdown about +1 (gains have shrunk there before).
 
@@ -2701,3 +2701,11 @@ The rule stays: goes on at +0.0022 or more over `c128`, lower end above zero, on
 - **A hint of mine was wrong.** From old data I had read that plans differ by 9.5 points and that `c128`'s look picks better ones (+1.19 ± 0.92). On fresh pairings plans differ by 5.6 points and the look picks worse ones. The old number came from looking again at used data; it was marked as a hint and never quoted as strength, and that caution was right.
 - **What it teaches:** among the plans our preview already lists, today's choice can't be improved by anything we can do in time. Even 24 true games a plan don't help. What a preview that finds plans outside its list could win is not measured.
 - **Count now:** 11 levers failed, 1 kept.
+
+## Correction: the deciding match's teams were NOT in the training games (20:50 UTC)
+
+- **My mistake:** in the entry "The deciding match: PASSED" I wrote that both networks had been trained on the match's teams. The manager rightly asked how much of the +1.54 that explains. Counted now: of the 100 development teams **none** has its six Pokémon in the training pools (`lab/swarm/pool.py` takes every development and locked six out). What is true: 59 of 100 share five of six Pokémon with some training team, 30 share four, 11 three or fewer.
+- **Does the lead come from such likeness?** The match's 8,000 pairs by how many of the two teams have a near relative in training: none +1.05 ± 1.55 (1,337 pairs), one +1.79 ± 0.93 (3,888), both +1.42 ± 1.14 (2,775). No sign of it. Looked at after the match, described only (`python3 candidate/lab/near.py`).
+- **Still true:** the rounds were judged on these 100 teams (quick matches against the parent). They chose little: a round was only thrown away if clearly worse, and none was.
+- **"Half of a quick gain survives" is dropped.** I don't know why one second showed more. The quick 51.1 ± 0.9 was round 5's network; round 8's was never played quick against `c64`.
+- **Salamence's replay (20:41 UTC, its message):** wide with 8 bits at 308 steps against narrow at 500: 51.1 ± 1.3, lower end 49.8, missed its rule. So v1.7 probably fights with `c64` and 8 bits.
