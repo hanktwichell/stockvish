@@ -5,7 +5,7 @@ if(!yes||!/yes/i.test(yes))throw Error('needs the owner\'s yes');
 const w=(f,x,e='')=>{fs.writeFileSync(f+'.tmp',JSON.stringify(x,null,1)+e);fs.renameSync(f+'.tmp',f)},d=JSON.parse(fs.readFileSync(vf)),o=d.versions.find(v=>v.version==='1.13');
 const q=JSON.parse(fs.readFileSync(qf)),Q=q.stockvishdragonite;if(d.versions.some(v=>v.version==='1.14.1')||Q.version!=='1.13'||Q.next?.version!=='1.9'||Q.next.next)throw Error('not now');
 const spec=JSON.parse(fs.readFileSync(S+"/v1141.json")).spec.cautious.replaceAll(S,'…');
-if(!fs.existsSync(S+'/mem-v1.14.1.json'))throw Error('no memory file yet');
+// v1141.json reads the live shared memory, as v1.13 does. If the owner says no to that: copy it to mem-v1.14.1.json and name that file in v1141.json's mem=
 const NOTES='Plays one round of 250 games with the new Team S, as the owner approved, right after v1.13’s round with the same team. v1.9 then goes on with its own list.';
 d.versions.splice(d.versions.indexOf(o)+1,0,{version:'1.14.1',label:'Stockvish Dragonite v1.14.1',start:null,end:null,accounts:['StockvishDragonite'],engine:'669ed34',
  player:'Salamence v1.6 now chooses the team preview as well as the moves, with a network trained on our ladder games mixed into the preview; v1.13’s opening book still comes first where it has a page',team:'the new Team S, 250 games',settings:'Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious',
