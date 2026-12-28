@@ -2059,3 +2059,7 @@ The first three can't be told apart. On the normal ladder v1.9 won 64% with the 
   | against v1.9 | 55.3 | 61.7 | 64.7 (+3.0 ±5.4) |
   | over all our teams | 52.0 | 62.5 | 62.3 (-0.2 ±5.4) |
   Its first plan, Kingambit and Ceruledge in front with Ninetales-Alola and Staraptor behind, v1.12 never played against f14. The simulation is kinder than the ladder: 50 to 54% for the old page, 39% won.
+- Dec 28, **a table of our plans against f14's picks** (`previewtable`, 14 plans by its 12 commonest picks, 24 games a cell at 200 ms a move, 57 minutes). Which plan is right depends a lot on the pick: beyond the noise a cell differs from what plan and
+  pick give on average by 16 points (one standard deviation). Best on average is the plan of the remade page (Kingambit and Ceruledge, then Ninetales-Alola and Staraptor), on other dice and picks. Played back over f14's 158 real picks against the new
+  Team S, in order, each plan chosen from the games before: that plan always 59.3%; its recent picks weighed 0.8 to 1 a game 58.3 to 60.3%; games that followed the same pick as its last one counting 4 to 12 times 61.4 to 61.7%; the last result or our own last leads nothing; the pick known 72.3%.
+  It brings the same again after 47% of our wins and 58% of our losses. (Cells shrunk toward plan plus pick; the same table chooses and scores, so all are a little high.)
