@@ -2743,3 +2743,16 @@ Our search with `b64`, 400 steps, open sheets, against `a64`'s first guess drawn
 - So the 10% limit guarded something real, and closing the lever was right: at 11% of the turns leaned on wrongly, about a point would go, before anybody tries to deceive us.
 - A price only; nothing is decided by it and nothing reopened.
 - The first run was stopped by a time limit of my own background job after 683 pairs; this is the whole match played again from its start with the same seed.
+
+## Steps of a two-second move on our kind of machine (21:39 UTC, this machine alone)
+
+Salamence's own count (`match/steps.sh`, its 36 recorded moves), its program at `240eefb29`, geometric means, the two with 8 bits counted twice:
+
+| Battle network | Steps | Of `c64` today | Of `r8` with 8 bits |
+|---|---|---|---|
+| `c64`, 16 bits (v1.5's and v1.6's battle play) | 5,471 | 1 | 0.91 |
+| `r8`, 8 bits | 5,967 and 6,054 | 1.10 | 1 |
+| `c128`, 8 bits | 3,098 and 3,179 | **0.57** | **0.52** |
+
+- **A correction to the page:** I counted v1.7's wide network at 52.0 ± 1.3 "on machines like ours". That was measured on a machine without AMX. Ours have it, so `c64` is faster here and the wide one gets 0.57 of its steps, fewer than on the ladder machine (0.62), where it had 51.1 ± 1.3. So here I expect the wide network at +1 or a little less over `c64`, not +2, and `r8` with 8 bits ahead of it.
+- 8 bits give the narrow network only a tenth more steps here. Little to expect from that.

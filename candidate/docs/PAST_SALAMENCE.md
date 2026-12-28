@@ -10,7 +10,7 @@ Its replay at the ladder machine's speed came in at 20:41: wide with 8 bits 51.1
 | v1.7 fights with | Our lead in the simulator, about | We pass the strength test by Jan 7 |
 |---|---|---|
 | the narrow network, 8 bits (now likely, 85%) | +1.5: `r8` against `c64`, both 8 bits | 50% |
-| the wide network, 8 bits (it had 52.0 ± 1.3 at equal time on machines like ours) | +0.3 (-1.5 to +2), never played | 20% |
+| the wide network, 8 bits (corrected 21:40: its 52.0 ± 1.3 came from a machine without AMX; on ours it gets 0.57 of `c64`'s steps, on the ladder machine 0.62, where it had 51.1 ± 1.3) | +0.6 (-1.5 to +2.5), never played | 25% |
 | **together** | | **about 45%** (40% before); a v1.8 before Jan 5 would lower it |
 
 **What do we have that v1.7 has not?** `r8` with its 8-bit code. If the check passes, a taught wide network with that code, which would be better still on machines like ours.
