@@ -1,0 +1,161 @@
+|t:|1798459566
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1893
+|player|p2|Opponent|169|1970
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798459574
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|1
+|
+|t:|1798459576
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Sneasler|Dire Claw|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|155/210
+|move|p1b: Dragonite|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|26/100
+|move|p1a: Basculegion|Liquidation|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|69/100
+|
+|-heal|p2a: Sneasler|32/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|75/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|168/210|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798459579
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2b: Rillaboom|Grassy Glide||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2b: Rillaboom
+|move|p2a: Sneasler|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|83/224
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-status|p1a: Farigiraf|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|139/224 psn|[from] item: Sitrus Berry
+|move|p1b: Dragonite|Heat Wave|p2b: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Rillaboom|18/100
+|faint|p2a: Sneasler
+|
+|-heal|p2b: Rillaboom|24/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|153/224 psn|[from] Grassy Terrain
+|-damage|p1a: Farigiraf|125/224 psn|[from] psn
+|upkeep
+|
+|t:|1798459580
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Dragonite|atk|1
+|turn|3
+|
+|t:|1798459582
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Dragonite|Dragon Pulse|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1a: Farigiraf|139/224 psn|[from] Grassy Terrain
+|-damage|p1a: Farigiraf|111/224 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798459584
+|move|p2a: Salamence|Protect||[still]
+|-fail|p2a: Salamence
+|move|p1a: Farigiraf|Psychic|p2a: Salamence
+|-damage|p2a: Salamence|59/100
+|move|p2b: Heatran|Flash Cannon|p1b: Dragonite
+|-damage|p1b: Dragonite|134/168
+|move|p1b: Dragonite|Dragon Pulse|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|-heal|p1a: Farigiraf|125/224 psn|[from] Grassy Terrain
+|-damage|p1a: Farigiraf|97/224 psn|[from] psn
+|upkeep
+|
+|t:|1798459584
+|switch|p2a: Rillaboom|Rillaboom, L50, F|24/100
+|turn|5
+|
+|t:|1798459586
+|move|p2a: Rillaboom|Fake Out||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Fake Out|[of] p2a: Rillaboom
+|move|p1a: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Heatran|Heat Wave|p1b: Dragonite|[spread] p1a,p1b
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Farigiraf|21/224 psn
+|-damage|p1b: Dragonite|104/168
+|move|p1b: Dragonite|Dragon Pulse|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|75/100
+|
+|-heal|p1a: Farigiraf|35/224 psn|[from] Grassy Terrain
+|-heal|p2b: Heatran|80/100|[from] Grassy Terrain
+|-damage|p1a: Farigiraf|7/224 psn|[from] psn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798459589
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p1b: Dragonite|Dragon Pulse|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|-damage|p1a: Farigiraf|0 fnt|[from] psn
+|faint|p1a: Farigiraf
+|upkeep
+|
+|t:|1798459591
+|switch|p1a: Basculegion|Basculegion, L50, M|168/210
+|turn|7
+|
+|t:|1798459593
+|move|p1a: Basculegion|Liquidation|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|win|StockvishTyranitar
