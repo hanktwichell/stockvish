@@ -2304,3 +2304,19 @@ Finished 05:01 UTC. 600,000 games by `33f065e7`, player now `c1e0e4bd`, 2,000 qu
 - **Odds of the deciding match 30%** (37%).
 - **Pace:** two hours a round with five machines. Round 5 ends about 09:00, round 10 about 19:00 if they all are played.
 - **If the rounds stop after 5,** the test of longer searches still needs one ordinary round from the same network as its other side: then round 6 is trained for that purpose, or the test starts from round 4's network, whose next round exists.
+
+
+## Longer searches: how the games are shared if the rounds stop after round 5 (07:26 UTC, before any game of this test)
+
+Addition to the rule "Longer searches in the training games", nothing in it changes: same parent P, 45 shards (10001 to 10045, 450,000 games), 12,000 steps, control = the next ordinary round from the same P, 32,000 quick games on seeds 7801 to 7804, one look. The manager agreed to it on Dec 28.
+
+If the ordinary rounds stop after round 5:
+- helpers 3 to 6 first finish the 60 ordinary shards of round 6 (the control). Helper 1 trains it and ends there. No claim is made for round 6.
+- then the long games: this machine 10001 to 10013, helper 3 10014 to 10021, helper 4 10022 to 10029, helper 5 10030 to 10037, helper 6 10038 to 10045 (`deepgames.sh`). A shard's number is its seed and it is played with fixed steps, so it does not matter which machine makes it.
+- this machine fetches theirs, checks each by checksum, trains and plays the match (`deep.sh`, list of the others in `W/deep/others.txt`).
+
+"Equal machine time" in the reading is counted in machine-hours, not hours on the clock.
+
+If the rounds go on, this machine makes all 45 alone, as first planned.
+
+Tried in miniature (40 games a shard, 4 training steps, 16 games a match, stand-in for GitHub): a helper's shard is the same file as this machine's own; packing, checking, fetching, training and match run through. The path over the real GitHub is the one already used for the ordinary shards' results, but these files (about 23 MB) have not gone that way yet.
