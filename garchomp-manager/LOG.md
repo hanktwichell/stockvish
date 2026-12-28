@@ -787,3 +787,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Question:** may c128 learn 12,000 steps from round 8's games (2.5 hours on helper 1; on if at least 0.0022 better on unseen games, lower end above 0)? Builder's odds 20%.
 - **Decision, before the match is read:** missed: no, training is closed and a smaller gain in loss promises nothing. Passed: once, after helper 1's part of the guard match; a pass only earns a match at equal time.
 - **Rehearsal check:** the builder found that it could pass on c128's look alone. Added: corrected choice must beat the look alone by at least 0.5 (estimate), otherwise the rehearsal is not shown.
+
+## 2026-12-28 18:38: answering their likeliest reply is DROPPED
+
+- **Evidence (builder's b896d124f, recomputed by me from the raw pairs):** against the copy of ladder players 81.5 without, 70.6 with: -10.86 ± 1.35 (2,500 pairs each). Against Metagross's search with n76 52.9 without, 56.8 with: +3.84 ± 1.08 (5,000 pairs each). Same signs on all three machines.
+- **Decision, by the rule (at most -1 against people):** dropped, one look; no Showdown guard match. Expected were +1.0 and 0, both far off.
+- **What it teaches:** it pays only if the opponent is an engine of that kind with better than about 74%. The builder will propose a check whether we can tell the kind of opponent in time; that would be a new lever with its own rule, nothing allowed yet.
+- **Rehearsal check runs** on helpers 2, 7 and 8 since about 18:35, decided on 850 quick games a plan (measured on the slowest helper), result about 20:40 UTC.
