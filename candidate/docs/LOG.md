@@ -2198,3 +2198,17 @@ Finished 05:01 UTC. 600,000 games by `33f065e7`, player now `c1e0e4bd`, 2,000 qu
 - **Expected:** +1.0 (-0.5 to +2.5) against Metagross's search, 0 (-2 to +1.5) against the copy of people. A true +1 passes less than half the time (about ± 1.1). Odds 40% that it goes on.
 - **If it goes on:** real Showdown first, 2 s, hidden fours, at least 600 paired games against engines outside the final test, more if the expected gain needs it (the number from the gain found, taken down because it was selected). Then the exploiter with the same settings. Leaning and drawing pull against each other, so then I also say which of the two I would drop.
 - **Tool tried:** seven pairs in miniature here, all four files whole, the reader refuses an incomplete set.
+
+## Loss reading of round 3: better again, and less again
+
+05:22 UTC (measured 05:21, `loss.r3.txt`). `c1e0e4bd` against its parent `33f065e7`:
+
+| Better on unseen games | round 1 | round 2 | round 3 |
+|---|---|---|---|
+| (a) held back from the training | 0.00065 | 0.00054 | **0.00033** [0.00003, 0.00066] |
+| (b) by the new player itself | 0.00147 | 0.00097 | **0.00073** [0.00049, 0.00097] |
+
+- Both clear of zero, so the first warning doesn't apply. But every round teaches about a quarter to a third less than the one before. If that goes on, all ten together come to 0.002 to 0.005, by our rough yardstick +1 to +2 quick points and about half of that at one second.
+- **Odds of the deciding match 37%** (40%).
+- **Transfer between machines works:** helper 1 takes in the shards of helpers 3 to 6 from round 4 on, and leaves out what goes over 8 shards by the network before. The first eight shards of each helper were still by that one, so about 24 of 32 are thrown away.
+- **The exploiter's second step:** helper 2's 2,060 pairs are done (05:16, saved unread); this machine's 1,940 end about 09:40. Helper 2 plays the test of answering their likeliest reply since 05:16.
