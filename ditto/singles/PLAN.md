@@ -220,3 +220,4 @@ at 1,000 games. (An honest estimate does not show that better play was not there
 - **Rule for its match, set before any of its games** (a dozen quick games to see the timing aside, not counted): `h1` against `f2`, both `steer=0.25:even=1:read=1:again=1`, at **equal time**, 0.3 s a choice, two runs of 6,600 s on four free cores (seeds 8901-8904, 9001-9004), some 1,800 games in all.
   If the first run is below 50% the second is not played and `h1` has failed. Otherwise both are played and read together: the whole 95% interval above 50%, and a clean run on the local Showdown server at 2 s a move: 1.3. No added games.
   0.3 s rather than the ladder's 2 s for the number of games; the dearer network should lose least by more time, but that is an expectation, not measured.
+- **First run (seeds 8901-8904)**: `h1` 52.3% ±2.6 (1,184 games). Above 50%, so the second run (9001-9004) began at 06:56 UTC; nothing is decided before both are read together.
