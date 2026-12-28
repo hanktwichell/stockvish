@@ -1,0 +1,140 @@
+|t:|1798423684
+|gametype|doubles
+|player|p1|Opponent|169|1976
+|player|p2|StockvishSalamence|102|2065
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798423693
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798423696
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Psychic Fangs|p2b: Dragonite
+|-damage|p2b: Dragonite|113/168
+|move|p1a: Arcanine|Head Smash|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798423697
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798423700
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798423702
+|switch|p1b: Milotic|Milotic, L50, M|100/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Arcanine
+|-damage|p1a: Arcanine|42/100
+|move|p2b: Basculegion|Last Respects|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|upkeep
+|
+|t:|1798423703
+|switch|p1a: Metagross|Metagross-Mega, L50|100/100
+|turn|4
+|
+|t:|1798423705
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2a: Kingambit|Low Kick|p1b: Milotic
+|-damage|p1b: Milotic|57/100
+|move|p1b: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|153/207
+|move|p2b: Basculegion|Last Respects|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|-heal|p1b: Milotic|63/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798423707
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|move|p1a: Metagross|Protect||[still]
+|-fail|p1a: Metagross
+|move|p1b: Milotic|Scald|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|180/210
+|move|p2b: Basculegion|Last Respects|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|-heal|p1b: Milotic|69/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798423708
+|switch|p1a: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|6
+|
+|t:|1798423710
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p1a: Indeedee|Expanding Force|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|177/224
+|-damage|p2b: Basculegion|51/210
+|move|p2b: Basculegion|Liquidation|p1a: Indeedee
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|
+|-heal|p1b: Milotic|75/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798423712
+|move|p2a: Farigiraf|Helping Hand|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Helping Hand|[of] p2a: Farigiraf
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|StockvishSalamence

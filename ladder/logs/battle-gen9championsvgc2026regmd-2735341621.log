@@ -1,0 +1,123 @@
+|t:|1798423654
+|gametype|doubles
+|player|p1|Opponent|169|1990
+|player|p2|StockvishDragonite|102|2093
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798423663
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798423667
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Rillaboom|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|235/277
+|-damage|p1a: Rillaboom|90/100|[from] item: Life Orb
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|141/192
+|cant|p2a: Regidrago|flinch
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|89/192|[from] Recoil
+|
+|-heal|p2a: Regidrago|252/277|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798423667
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|2
+|
+|t:|1798423670
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|move|p2a: Regidrago|Dragon Energy|p1b: Dondozo
+|-damage|p1b: Dondozo|49/100
+|move|p2b: Staraptor|Brave Bird|p1b: Dondozo
+|-damage|p1b: Dondozo|30/100
+|-damage|p2b: Staraptor|75/192|[from] Recoil
+|move|p1b: Dondozo|Order Up|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|-boost|p1b: Dondozo|atk|1
+|
+|-heal|p2a: Regidrago|269/277|[from] Grassy Terrain
+|-heal|p1b: Dondozo|36/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|42/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798423672
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|3
+|
+|t:|1798423674
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Dondozo
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Regidrago|277/277|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798423675
+|switch|p1b: Rillaboom|Rillaboom, L50, M|96/100
+|turn|4
+|
+|t:|1798423677
+|detailschange|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1a: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|move|p1b: Rillaboom|Fake Out|p2b: Ninetales
+|-damage|p2b: Ninetales|120/149
+|-damage|p1b: Rillaboom|87/100|[from] item: Life Orb
+|move|p2a: Regidrago|Dragon Energy|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Tatsugiri|1
+|-damage|p1a: Tatsugiri|0 fnt
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1a: Tatsugiri
+|faint|p1b: Rillaboom
+|
+|win|StockvishDragonite
