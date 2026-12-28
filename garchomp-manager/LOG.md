@@ -758,3 +758,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision:** yes, as a new lever: only if the match's estimate is above 50.0; five rounds from the test's own network; about 64 machine-hours with its match; ends after two rounds in a row clearly worse or without clear learning, or on January 3; one match of 16,000 games at one second against c64, seeds from 41000, 97.5% interval because it is a second try. **Added by me:** after its third round 8,000 quick games against c64, estimate under 51.5 ends it. Builder's odds: 30% if we get there, 12% that we get there.
 - **Not a proof against the newest Salamence:** that stays with the strength test, still at most two tries.
 - **Reply test:** 18:45 only if the people pairs run twice as fast (not measured), otherwise about 21:00.
+
+## 2026-12-28 15:20: round 8 teaches nothing, the ordinary rounds end, the deciding match starts
+
+- **Evidence (builder's 4217ca78b, summary files read):** 49.5 ± 1.7 against round 7, not thrown out by its own rule. Loss (a) -0.00029 [-0.00056, -0.00002], a little worse; (b) 0.00014 [-0.00008, 0.00035], not clear. Second round in a row without a clear gain.
+- **Decision, by the rule of 13:23:** no rounds 9 and 10. Round 8's network dcc70495 plays c64, 16,000 games at one second, one look. Round 7's network may be as good or better; changing to it now would be picking, so it isn't done.
+- **Dates:** half look about 18:00 UTC (stop or go on, no score), end about 20:30. Builder's odds 30% (35% before).
