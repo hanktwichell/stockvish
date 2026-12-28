@@ -1,0 +1,153 @@
+|t:|1798444216
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2141
+|player|p2|Opponent|2|2037
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798444224
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798444226
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|86/100
+|cant|p2b: Salamence|flinch
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p2a: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|31/155
+|
+|upkeep
+|turn|2
+|
+|t:|1798444229
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2a
+|-miss|p1a: Dragonite|p2b: Sylveon
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|32/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798444231
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Dragonite
+|-damage|p1a: Dragonite|126/168
+|move|p1a: Dragonite|Heat Wave|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Sylveon|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1b: Kingambit|Iron Head|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|upkeep
+|
+|t:|1798444231
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798444233
+|move|p1a: Dragonite|Heat Wave|p2a: Basculegion|[spread] p2a
+|-miss|p1a: Dragonite|p2b: Sylveon
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|84/100
+|move|p1b: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|11/100
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|119/207
+|move|p2b: Sylveon|Hyper Voice|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|-damage|p1b: Kingambit|23/207
+|faint|p1a: Dragonite
+|
+|-sideend|p1: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798444234
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798444236
+|move|p2a: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Sylveon|Hyper Voice|p1a: Basculegion
+|-damage|p1a: Basculegion|75/210
+|
+|upkeep
+|
+|t:|1798444237
+|switch|p2a: Salamence|Salamence-Mega, L50, M|86/100
+|switch|p1b: Sneasler|Sneasler, L50, F|31/155
+|turn|6
+|
+|t:|1798444239
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Salamence
+|-activate|p2a: Salamence|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798444241
+|move|p2b: Sylveon|Protect||[still]
+|-fail|p2b: Sylveon
+|move|p2a: Salamence|Hyper Voice|p1b: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Sneasler|1
+|-damage|p1a: Basculegion|0 fnt
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1a: Basculegion
+|faint|p1b: Sneasler
+|
+|win|Opponent
