@@ -1,16 +1,21 @@
 # Garchomp: state
 
-Updated: 2026-12-28 06:14 UTC
+Updated: 2026-12-28 09:39 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
-Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot exists yet:** two levers failed their tests (49.3 ± 2.4 and 51.06 ± 2.01), averaging judges at preview was dropped too (−0.40 ± 0.92), and so was the habit reader (+0.92 ± 0.63, needed 2).
-**Bar 2 is not met by the present engine:** an opponent with an exact copy scores 65.9 ± 1.6 against it (allowed: 55), and still 58.8 ± 1.6 when it draws its moves on four kinds of turn (quick games, Dec 28).
-**The plan since Dec 27, 08:05** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. The way there is far more self-play on helper machines (cloud sessions, at most eight). Two failed levers no longer stop the work; failures are still written down as failures.
-**Now:** ten rounds of self-play, 600,000 games each, five machines from round 4 on (helpers 1, 3 to 6). Rounds 1 to 4: 49.8, 50.3, 50.8, 50.3 against their parents, each ± 1.9, no gain shown. Odds of the kill point 30% after round 4, which taught nothing clear: Salamence's own round of this kind gained nothing. **Switches closed as failed (Dec 28, 05:06): 50.24 ± 0.83 at one second.** One switch on top of them, "answers their likeliest replies", scored 54.25 ± 0.82 against its own twin: a lead for a new lever, not a gain (proposal in the log, waits for the manager).
-**Price of drawing: OUT** (06:10): -1.71 ± 0.41 at 400 steps, 40,000 games. No known way to bar 2 that keeps bar 1; odds of bar 2 now 2%.
-**Running:** "answering their likeliest reply" (`reply=1`), one second, helpers 2, 7, 8 (`swarm/reply.sh`, seeds 7703, 7701, 7702), read once with `python3 candidate/lab/reply.py DIR 7701:1667:834 7702:1667:833 7703:1666:833` about 18:45; exploiter's second step, last 1,940 pairs here (`$S/copy2/run.sh`); round 4.
-**Next:** the exploiter about 09:20; the look after round 5; round 10 about 19:30 to 21:00; **deciding match in the night to Dec 29**. **What follows after it, for both outcomes:** log, "What happens after the deciding match".
+Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bot is proven yet.** Dropped so far: planning for an opponent who can't see our sets (49.3 ± 2.4), the judge taught from finished games (51.06 ± 2.01), averaging judges at preview (−0.40 ± 0.92), the habit reader (+0.92 ± 0.63, needed 2), the set of three switches (50.24 ± 0.83 at one second), drawing moves (costs 1.71 ± 0.41).
+**First clear gain, quick games only:** the network after five rounds of self-play scores 51.1 ± 0.9 against `c64`, v1.5's battle network (Dec 28, 09:10). At one second I expect about half of that. Needed over `c64` for an even chance in the strength test: +1.3.
+**Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 58.8 and 59.0 when we draw our moves (allowed: 55).
+**The plan** ([`SWARM.md`](SWARM.md)): the owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more. Failed levers no longer stop the work but are written down as failed.
+
+| Running (Dec 28) | Where | Read | Odds |
+|---|---|---|---|
+| Rounds 6 to 10 of self-play (`lab/rounds/`), then the deciding match against `c64`, 16,000 games at one second | helpers 1, 3 to 6; match on all | round 10 about 18:30 to 19:30, match in the night | 40% |
+| "Answering their likeliest reply" (`reply=1`), one second (`lab/swarm/reply.sh`) | helpers 2, 7, 8 | once, about 18:45: `python3 candidate/lab/reply.py DIR 7701:1667:834 7702:1667:833 7703:1666:833` | 40% |
+| Longer searches in the training games (`lab/swarm/deep.sh`), parent `6c590582`, control round 6 | this machine | once, about 19:30, all four `W/deep/match.*.txt`, lower end above 50 | 30% |
+
+**Next:** if the reply lever passes, the guard match in real Showdown starts at once (`match/real.sh`, `real.py`; rule and the manager's three additions in the log, 08:44; it proves no gain). **What follows the deciding match, for both outcomes:** log, "What happens after the deciding match".
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -30,43 +35,17 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **No stronger bo
 
 Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; better than the newest Salamence, shown by Jan 8: 40% since Salamence plans its own round, 17:23 ([`SWARM.md`](SWARM.md) and log).
 
-## Running now
-On this machine only the switches' first run. Copies: [`../lab/queue/`](../lab/queue/README.md); set `S` in them to your own scratch folder. All commands below run from `candidate/lab`, `R=w/mg/salamence/nets/salamence.bin`, `M=w/mg/metagross/nets/metagross.bin`, `D=w/mg/metagross/teams/dev.txt`, `N` = a folder with Salamence's round-10 networks (see "Only on this machine"), `J=../nets/J0.bin`. Binaries: build line under "How to work on it".
-
-**1. Two-helper test**, on two other machines (cloud sessions "Garchomp helper 1" and "2"). Branches `claude/garchomp-helper-1` (trains in one place) and `claude/garchomp-helper-2` (in eight parts); each is one commit that is replaced each time; read `swarm/status.txt` there. 
-- Scripts and instructions: [`../lab/swarm/`](../lab/swarm/HELPER.md); one command a helper: `test.sh ROLE W MYBRANCH OTHERBRANCH`, resumable.
-- Both make the same 350,000 games by `c64` (shards 101 to 135, 10,000 each; shard number = seed) and train from `a64`: 12,000 steps in one place, or 8 parts of 1,500 steps with an exchange every 250.
-- Rule, by the *share of the gain kept*: works at 75% or more with the lower end above 50%; doesn't work below 50%; otherwise one repair, the fading run below, by the same marks. Also 16,000 quick games apart against together, not clearly below 50. If training in one place shows no gain, the test says nothing. ([log](LOG.md), "Two helpers")
-- Also to report: games a second, disk, restarts, usage allowance an hour.
-- **Read at 12:07: not passed, "between".** Share kept 61% [46, 75]; 16,000 quick games 49.70 ± 0.64. Raw: `../results/phase1/swarm/`.
-- **The repair (fading momentum) missed too, read 12:37:** 64% [53, 75], quick games 50.7 ± 0.9 against one place.
-- **Eight times the games (13:36): passes**, 51.5 [51.0, 52.0].
-- **Thin games (14:48): missed outright**, −4% [−29, 15] of the gain.
-- **`together` against its parent (14:17): 51.3 ± 0.6**, round 1 may start. Helper 2 makes games again: `rounds/make.sh W MYBRANCH 5001 5060` with `LEAD`, `AFTER=send.sh`, packed in `W/out`, nothing sent as long as `W/store.txt` doesn't exist; done about 17:45.
-- **Running since 14:52 on helper 1: ten rounds**, from the top of the repository: `KIND=whole AFTER="bash $PWD/candidate/lab/rounds/round.sh" bash candidate/lab/rounds/make.sh W MYBRANCH 1001 1700`; a round about 4 hours alone, 2 with helper 2. `rounds.txt` on its branch: one line a round (number, shards so far, shards in the window, parent, network, score, on or worse). Rule and seeds: log, "Ten small rounds on two machines".
+## How the running work is arranged
+- **Helpers** are cloud sessions, each with one branch `claude/garchomp-helper-N` that is one commit, replaced each time. `swarm/status.txt` there says what each does. Scripts: [`../lab/swarm/`](../lab/swarm/HELPER.md) and `../lab/rounds/`; every one can be started again after a stop.
+- **Helper 1** trains (`rounds/round.sh` after every four shards of `make.sh`; `rounds.txt`: number, shards so far, shards in the window, parent, network, score, on or worse). After each round `rounds/loss.py` reads the loss on unseen games.
 - **Training games travel on the helpers' own branches** (the owner, Dec 28: "just make a branch instead of a new repo"; a draft release and deleting branches are refused to these sessions). `rounds/store.py` with `own:W:N`: files wait in `swarm/games/` on `claude/garchomp-helper-N`, what has arrived is listed in `swarm/taken.txt` on helper 1's branch. Helper 1 takes them in from round 4 (`W/store.txt`: `own:/root/swarm:1 whole`), helpers 3 to 6 make them with `rounds/games.sh W MYBRANCH N FIRST LAST` (shards 6001, 7001, 8001, 9001 up). At the end `store.py own:W:N clear` on each machine. The owner may delete the empty `claude/garchomp-games-trial-1` and `-2`. **These branches can weigh 100 MB or more: read a status with `gh api "repos/hanktwichell/vgc-engine/contents/swarm/status.txt?ref=BRANCH" -H "Accept: application/vnd.github.raw"`, not with a fetch.** Log, "Changed before use".
-- Parked: `swarm/third.sh` (the separate test of training apart), only if the owner refuses games on GitHub. `../lab/big/` is the older plan with eight machines, not used now.
-- **The first helper 1 had no matrix unit (AMX) in its processor and was replaced at 09:19.** Cloud machines differ; expect this again when six more start.
-
-**Done: preview check** (09:08): averaging on `c128` −0.40 ± 0.92, dropped; no ladder model +0.56 ± 1.09, not shown, back of the queue; `c128` against v1.4's network +1.07 ± 1.04, Salamence's gain. Raw: `../results/phase1/preview/l25.txt`.
-
-**Done: check 2 step 2** (09:35): the habit reader gains +0.92 ± 0.63 over eight habits, rule asked for 2: dropped. Raw: `../results/phase1/habits/`.
-
-**Done: count (b)** (09:37): fails; people repeat a winning plan 38% of the time against 25% expected by v1.4, worth +0.99 [+0.54, +1.45] points a preview by one measure and +0.43 to +0.60 by the other; asked was +1.0 on both. Totals: `../results/phase1/people/people.out`.
-
-**2. Switches' first run**, since 09:41 UTC Dec 27, end about 18:00. All switches at once, 34,000 pairs at 100 steps (seed 7011), then 8,500 at 400 (seed 7012). Resumable, same command: `bash candidate/lab/queue/switches1.sh` (needs `S/many1` built from `lab/src/bin/many.rs` and `N/b64.bin`, `N/a64.bin`). Output `S/many/run100.txt`, `run400.txt`; **one look, when both are complete**: `python3 many.py run100.txt run400.txt`.
-- The trial went through without faults (log, "Switches: trial through").
-- Base `b64`, control `a64` (`c64` is v1.5's battle network). The run counts if, in the first half (100 steps), `a64` or "a third fewer steps" is clearly below zero (95%), neither is clearly above it in either half, and neither empty switch is clear of it at 99% in either half. Both controls are reported whichever carried the run. Time is priced by "a third fewer steps" of the same half; where that isn't clearly below zero, slower switches pay the dear end of its interval and faster ones get nothing. `many.py` does all this. A switch goes on if its time-corrected gain has its lower end above zero in one half, is above zero in both and at least +0.4 on average.
-- Survivors go to a second run **on our own new network** (`ONLY=<hex mask>`, each on at 0.5, new seed; the mask always gets `7<<28` added: "a third fewer steps" and both empty switches), **only whose numbers may be quoted**; those clear of zero form one bundle (`ON=<mask> MS=1000`): 4,400 games at one second, lower end above 50, otherwise a failed lever. ([log](LOG.md), "All switches in one run", "Four decisions")
-- Limits: `b64` is `c64`'s parent, and a gain must still be shown on the network we would play with. `a64` is a weaker control than `b64` was, hence the second one beside it (agreed with the manager, 08:02; log, "The controls of the switches' run, final rule"). No other change after the trial, apart from faults.
+- Cloud machines differ: one without the matrix unit (AMX) can't play the same games. `swarm/check.sh` finds out.
+- Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Next steps
-00. **Switches: done and closed** (05:06 Dec 28; log, "Switches at full time"). This machine still owes: fault check of our build (Zoroark repair e8ad27070, a95bbd37d) and bar 3's habit half.
-0b. **Exploiter with a copy, read 00:45 Dec 28:** 65.9 ± 1.6 against us when we always play the likeliest move, 58.8 ± 1.6 when we draw on four kinds of turn; drawing costs 3.4 [1.0, 5.8] against one that doesn't listen. Counts, drawing goes on; bar 2 (55) not met. Second step: 4,000 pairs, seed 7602, `swarm/copy2.sh W MYBRANCH FIRST LAST`: helper 2 plays 0 to 2059, this machine 2060 to 3999 after its part of the full-time run. Join, read once with `exploiter.py FILE 4000`: a lead if the highest level is at 53 or less with its upper end below 55.
-0c. **Price of drawing:** read 06:10, out (log, "The price of drawing: OUT").
-1. Round 1 read at 20:00: 49.8 ± 1.8 against its parent, goes on; training 46 minutes, nothing changed for round 2 (34 GB, 60 to 70 minutes expected). Round 2 read 00:45 Dec 28: 50.3 ± 1.9, goes on, training 43 minutes. Round 10 ends about 19:30 on Dec 28 with five machines, 15:00 on Dec 29 on helper 1 alone. Loss on unseen games better by 0.00065 (a) and 0.00147 (b), both clear of zero (`lab/rounds/loss.py` runs on helper 1 after every round). Odds of the kill point 47%.
-2. After round 5 one look for drift (8,000 quick games against `c64`; can only stop). After round 10 the wide network once, for preview only, from `c128`.
-3. **Kill point, result late on Dec 29 if split over seven machines:** the network still playing after round 10 against `c64`, 16,000 games at one second (`../lab/big/match.sh`, seeds from 40000), lower end above 50; after half it may stop for failure only (upper end under +0.5). Before or after it: the switches' second run on that network.
+1. Read the three running tests by their rules (table above), log, send to the manager. The rounds stop early only by the manager's rules of 07:22 (log): none held after round 5.
+2. After round 10 the wide network once, for preview only, from `c128`, with a check of its own.
+3. Still owed: fault check of our build at full time on normal teams on a quiet machine; bar 3's habit half; `store.py own:W:N clear` on every helper at the end.
 4. **Dec 30 and Jan 3:** [`FINAL_TEST.md`](FINAL_TEST.md) is at its fifth version (Dec 27, 16:20); check the newest engines again, count fresh teams, reserve the final test's set first. If games go through a draft release, `store.txt` must name the repository `hanktwichell/vgc-engine` (the new name is refused from here).
 5. **About Jan 5 to 7:** strength test against the newest Salamence that has passed its tests: real Showdown, 2 s, 8,000 paired games, lower end above 50, at most two tries.
 6. **About Jan 8:** freeze; then the final test.

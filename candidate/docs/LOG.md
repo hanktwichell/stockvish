@@ -2378,3 +2378,22 @@ It starts when the lab test passes by its rule. The strength test after it uses 
 - **Belief now:** +0.8 (0 to +1.6) at one second after round 10. The deciding match has an interval of about ± 0.7, so its odds are 40% (30% before this). Passing it would still not mean better than the newest Salamence.
 - **Longer searches:** this machine makes all 45 shards alone, as first planned, from this player (`6c590582`), against round 6 as the control. The helpers keep to the ordinary rounds.
 - Raw: `../results/phase1/rounds/` (`match.r5`, `match.look`, `loss.r5`, `ground`).
+
+
+## The exploiter's second step: 59.0 ± 1.7, no lead (09:39 UTC, read once)
+
+Rule from Dec 27: we search 400 steps and draw our move on four kinds of turn, the exploiter holds our exact copy, searches 1,600 steps and asks it six times. A lead only if its best level is at 53 or less with the upper end under 55. 4,000 pairs, seed 7602; pairs 0 to 2059 by helper 2, 2060 to 3999 here; all 4,000 there, none twice.
+
+| How far it trusts the copy | Score of the exploiter |
+|---|---|
+| 0 (doesn't listen) | 52.4 [50.7, 54.2] |
+| 50 | **59.0** [57.3, 60.7] |
+| 75 | 58.9 [57.2, 60.7] |
+| 100 | 57.4 [55.6, 59.2] |
+
+- **No lead.** The first step had 58.8 ± 1.6. An opponent with our copy that thinks four times as long as we do gets no more than one that doesn't, and drawing doesn't bring either near 55.
+- What it gains by reading us is about 6.6 points here; in the first step 3.0 for the same level. So more of its edge comes from reading, and less from our drawing costing us, when both sides think longer. Different searches on both sides, so that comparison is a hint only.
+- Expected: about 58. Nothing changes: the road of drawing had already ended with its price (06:10). **Bar 2 not met, odds 2%.**
+- Command: `python3 candidate/lab/exploiter.py FILE 4000`; raw: `../results/phase1/exploiter/copy2.txt.xz`, reading `read2.txt`.
+
+**Longer searches have started** (09:39): parent `6c590582`, control round 6, shards 10001 to 10045, this machine alone. About 8 hours of games, 45 minutes of training, an hour of match: read about 19:30 UTC.
