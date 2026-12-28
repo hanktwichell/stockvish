@@ -1,0 +1,259 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735239392",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-27T21:16:36.000Z",
+ "version": "tyranitar-1.12",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735239392",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p2",
+  "team": "Team A-Volcarona (run6 built-04); Tyranitar spreads",
+  "ratingBefore": 1888,
+  "ratingAfter": 1900,
+  "preview": [
+   "Volcarona",
+   "Farigiraf",
+   "Kingambit",
+   "Basculegion",
+   "Dragonite",
+   "Sneasler"
+  ],
+  "brought": [
+   "Dragonite",
+   "Sneasler",
+   "Kingambit"
+  ],
+  "leads": [
+   "Dragonite",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Dragonite",
+    "moves": [
+     "Dragon Pulse",
+     "Heat Wave",
+     "Tailwind"
+    ],
+    "item": "Dragoninite",
+    "ability": null,
+    "mega": "Dragonite-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Protect",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Low Kick",
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1735,
+  "preview": [
+   "Rillaboom",
+   "Sneasler",
+   "Regidrago",
+   "Tyranitar",
+   "Metagross",
+   "Volcarona"
+  ],
+  "brought": [
+   "Regidrago",
+   "Metagross",
+   "Tyranitar",
+   "Rillaboom"
+  ],
+  "leads": [
+   "Regidrago",
+   "Metagross"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Metagross",
+    "moves": [
+     "Psychic Fangs",
+     "Stomping Tantrum",
+     "Protect"
+    ],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tyranitar",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:mem=mem-tyranitar-v1.8.json:mw=0.9/4:own:op:tp:path=tyranitar-v1.12/tyranitar-engine",
+  "decisions": 7,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5613",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.694 met 21 results 7"
+   ],
+   "policy": [
+    {
+     "choice": "team 5613",
+     "p": 1
+    }
+   ],
+   "memory": 7
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 1 mega, move 4",
+   "engine": true,
+   "info": [
+    "sims 103533 nodes 521 worlds 8 depth 2.7 value 0.896 trust 0.94 ladder 0.96"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1 mega, move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.093",
+    "sims 98683 nodes 495 worlds 8 depth 2.5 value 0.883 trust 0.93 ladder 0.93"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3, move 4 1",
+   "engine": true,
+   "info": [
+    "belief 0.081",
+    "sims 62590 nodes 302 worlds 8 depth 2.5 value 0.997 trust 0.93 ladder 0.81"
+   ],
+   "policy": [
+    {
+     "choice": "move 3, move 4 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.077",
+    "sims 72215 nodes 1455 worlds 8 depth 2.8 value 1.048 trust 0.92 ladder 0.77"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.082",
+    "sims 76646 nodes 4072 worlds 8 depth 2.2 value 1.050 trust 0.93 ladder 0.82"
+   ],
+   "policy": [
+    {
+     "choice": "move 2, move 1 1",
+     "p": 0.747
+    },
+    {
+     "choice": "switch 3, move 1 1",
+     "p": 0.253
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

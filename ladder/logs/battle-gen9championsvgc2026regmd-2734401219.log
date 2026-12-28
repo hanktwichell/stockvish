@@ -1,0 +1,316 @@
+|t:|1798234264
+|gametype|doubles
+|player|p1|Opponent|101|1684
+|player|p2|StockvishSalamence|1|1775
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798234272
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|1
+|
+|t:|1798234276
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Kangaskhan|Hammer Arm|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|56/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798234280
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Kangaskhan|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|189/207
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|184/207
+|-hitcount|p2b: Kingambit|2
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|4/100
+|move|p1b: Farigiraf|Psychic Noise|p2b: Kingambit
+|-immune|p2b: Kingambit
+|
+|upkeep
+|turn|3
+|
+|t:|1798234284
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge
+|move|p1a: Kangaskhan|Sucker Punch||[still]
+|-fail|p1a: Kangaskhan
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|0 fnt
+|faint|p1a: Kangaskhan
+|move|p1b: Farigiraf|Psychic Noise|p2a: Ceruledge
+|-damage|p2a: Ceruledge|104/150
+|-start|p2a: Ceruledge|move: Heal Block
+|
+|upkeep
+|
+|t:|1798234284
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Torkoal
+|turn|4
+|
+|t:|1798234288
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Torkoal|Eruption|p2b: Ceruledge|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-start|p2b: Ceruledge|ability: Flash Fire
+|move|p1b: Farigiraf|Psychic Noise|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p2b: Ceruledge|move: Heal Block
+|upkeep
+|turn|5
+|
+|t:|1798234292
+|move|p2a: Kingambit|Protect||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Torkoal|Eruption|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1b: Farigiraf|Psychic Noise|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798234293
+|switch|p2a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Torkoal|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|6
+|
+|t:|1798234297
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Sylveon
+|-resisted|p1a: Sylveon|1
+|-crit|p1a: Sylveon
+|-damage|p1a: Sylveon|58/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|-heal|p2b: Ceruledge|150/150|[from] drain|[of] p1a: Sylveon
+|faint|p1a: Sylveon
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798234298
+|switch|p1a: Torkoal|Torkoal, L50, F|100/100
+|turn|7
+|
+|t:|1798234302
+|move|p1b: Farigiraf|Helping Hand|p1a: Torkoal
+|-singleturn|p1a: Torkoal|Helping Hand|[of] p1b: Farigiraf
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Torkoal|Earth Power|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798234306
+|move|p1b: Farigiraf|Helping Hand|p1a: Torkoal
+|-singleturn|p1a: Torkoal|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Torkoal|Earth Power|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p2a: Staraptor|Close Combat|p1a: Torkoal
+|-damage|p1a: Torkoal|60/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|
+|-weather|none
+|upkeep
+|
+|t:|1798234306
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|9
+|
+|t:|1798234310
+|move|p1a: Torkoal|Earth Power|p2b: Ninetales
+|-damage|p2b: Ninetales|78/150
+|move|p1b: Farigiraf|Psychic Noise|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|139/189
+|-start|p2a: Staraptor|move: Heal Block
+|move|p2b: Ninetales|Blizzard|p1a: Torkoal|[spread] p1a,p1b
+|-resisted|p1a: Torkoal|1
+|-damage|p1a: Torkoal|35/100
+|-damage|p1b: Farigiraf|63/100
+|-status|p1b: Farigiraf|frz
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|26/100 frz
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|51/100 frz|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798234314
+|move|p1a: Torkoal|Earth Power|p2b: Ninetales
+|-damage|p2b: Ninetales|5/150
+|cant|p1b: Farigiraf|frz
+|move|p2b: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Torkoal|1
+|-damage|p1a: Torkoal|11/100
+|-damage|p1b: Farigiraf|11/100 frz
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|-end|p2a: Staraptor|move: Heal Block
+|-fieldend|move: Trick Room
+|upkeep
+|turn|11
+|
+|t:|1798234316
+|move|p2a: Staraptor|Close Combat|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p2b: Ninetales
+|move|p1a: Torkoal|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798234318
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p1a: Torkoal|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|13
+|
+|t:|1798234320
+|move|p2a: Staraptor|Tailwind||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Torkoal|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|
+|-weather|none
+|upkeep
+|turn|14
+|
+|t:|1798234322
+|move|p2a: Staraptor|Tailwind||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Torkoal|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|
+|upkeep
+|turn|15
+|
+|t:|1798234325
+|move|p2a: Staraptor|Tailwind||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Torkoal|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|16
+|
+|t:|1798234327
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p1a: Torkoal|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|
+|upkeep
+|turn|17
+|
+|t:|1798234329
+|move|p2a: Staraptor|Tailwind||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Torkoal|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|
+|upkeep
+|turn|18
+|
+|t:|1798234331
+|move|p2a: Staraptor|Tailwind||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Torkoal|Earth Power|p2a: Staraptor
+|-immune|p2a: Staraptor
+|
+|upkeep
+|turn|19
+|
+|t:|1798234333
+|move|p2a: Staraptor|Tailwind||[still]
+|-fail|p2a: Staraptor
+|-activate|p1a: Torkoal|move: Struggle
+|move|p1a: Torkoal|Struggle|p2a: Staraptor
+|-damage|p2a: Staraptor|132/189
+|-damage|p1a: Torkoal|0 fnt|[from] recoil
+|faint|p1a: Torkoal
+|
+|win|StockvishSalamence

@@ -1,0 +1,143 @@
+|t:|1798266930
+|gametype|doubles
+|player|p1|Opponent|102|1813
+|player|p2|StockvishMetagross|265|1812
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798266938
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1798266960
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|71/100
+|move|p2a: Annihilape|Drain Punch|p1b: Rillaboom
+|-damage|p1b: Rillaboom|36/100
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p1b: Rillaboom|42/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798266985
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Primarina|Calm Mind|p1a: Primarina
+|-boost|p1a: Primarina|spa|1
+|-boost|p1a: Primarina|spd|1
+|
+|-heal|p1b: Rillaboom|47/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798267006
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Raichu|Zap Cannon|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|25/100
+|-status|p1b: Rillaboom|par
+|move|p2a: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Rillaboom|187/204|[from] Recoil
+|
+|-heal|p2a: Rillaboom|199/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798267007
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|turn|4
+|
+|t:|1798267016
+|move|p2b: Raichu|Zap Cannon|p1b: Heatran
+|-damage|p1b: Heatran|37/100
+|-status|p1b: Heatran|par
+|move|p2a: Rillaboom|Wood Hammer|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|-damage|p2a: Rillaboom|141/204|[from] Recoil
+|move|p1b: Heatran|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|1/137
+|
+|-heal|p2b: Raichu|9/137|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|153/204|[from] Grassy Terrain
+|-heal|p1b: Heatran|43/100 par|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798267017
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|5
+|
+|t:|1798267022
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Heatran|Heat Wave|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Raichu|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|51/207
+|
+|-heal|p2b: Raichu|17/137|[from] Grassy Terrain
+|-heal|p2a: Kingambit|63/207|[from] Grassy Terrain
+|-heal|p1b: Heatran|50/100y par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798267024
+|move|p1a: Staraptor|Protect||[still]
+|-fail|p1a: Staraptor
+|move|p2b: Raichu|Zap Cannon|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|-damage|p2a: Kingambit|43/207|[from] item: Life Orb
+|
+|win|StockvishMetagross

@@ -1,0 +1,166 @@
+|t:|1798237061
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1758
+|player|p2|Opponent|102|1667
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798237068
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798237072
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|85/100
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|cant|p2a: Sneasler|flinch
+|move|p1a: Ninetales|Blizzard|p2a: Sneasler|[spread] p2a,p2b
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Sneasler|31/100
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798237074
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Sneasler|Gunk Shot|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798237076
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Sneasler|Gunk Shot|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|72/150
+|-status|p1a: Ceruledge|psn
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|109/150 psn|[from] item: Sitrus Berry
+|move|p1b: Ninetales|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Sneasler|0 fnt
+|-damage|p2b: Kingambit|82/100
+|faint|p2a: Sneasler
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Ninetales
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|111/150
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Ceruledge|91/150 psn|[from] psn
+|upkeep
+|
+|t:|1798237079
+|switch|p2a: Whimsicott|Whimsicott, L50, M|1/100
+|turn|4
+|
+|t:|1798237082
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: Ninetales|Blizzard|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Whimsicott|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|66/100
+|move|p2b: Kingambit|Iron Head|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|move|p1a: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1a: Ceruledge|150/150 psn|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Ceruledge|132/150 psn|[from] psn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798237086
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|137/137
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|5
+|
+|t:|1798237088
+|move|p2a: Whimsicott|Protect||[still]
+|-fail|p2a: Whimsicott
+|move|p1b: Raichu|Fake Out|p2b: Garchomp
+|-damage|p2b: Garchomp|90/100
+|-damage|p1b: Raichu|120/137|[from] ability: Rough Skin|[of] p2b: Garchomp
+|cant|p2b: Garchomp|flinch
+|move|p1a: Ceruledge|Bitter Blade|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|1
+|-damage|p2a: Whimsicott|0 fnt
+|-heal|p1a: Ceruledge|133/150 psn|[from] drain|[of] p2a: Whimsicott
+|faint|p2a: Whimsicott
+|
+|-weather|none
+|-damage|p1a: Ceruledge|115/150 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798237094
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Garchomp
+|-damage|p2b: Garchomp|69/100
+|-damage|p1a: Ceruledge|97/150 psn|[from] ability: Rough Skin|[of] p2b: Garchomp
+|move|p1b: Raichu|Focus Blast|p2b: Garchomp
+|-damage|p2b: Garchomp|37/100
+|move|p2b: Garchomp|Earthquake|p1b: Raichu|[spread] p1a,p1b
+|-supereffective|p1a: Ceruledge|1
+|-supereffective|p1b: Raichu|1
+|-damage|p1a: Ceruledge|0 fnt
+|-damage|p1b: Raichu|0 fnt
+|faint|p1a: Ceruledge
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798237096
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2b: Garchomp|atk|1
+|turn|7
+|
+|t:|1798237097
+|move|p1a: Staraptor|Brave Bird|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1a: Staraptor|166/189|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|-damage|p1a: Staraptor|142/189|[from] Recoil
+|
+|win|StockvishMetagross

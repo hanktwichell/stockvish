@@ -1,0 +1,119 @@
+|t:|1798349654
+|gametype|doubles
+|player|p1|Opponent|2|2066
+|player|p2|StockvishTyranitar|265|1992
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798349662
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|172/172
+|turn|1
+|
+|t:|1798349664
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p2a: Kingambit|Iron Head|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798349667
+|switch|p2b: Farigiraf|Farigiraf, L50, M|227/227
+|move|p1a: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Sylveon|Hyper Voice|p2b: Farigiraf
+|-damage|p2b: Farigiraf|115/227
+|
+|upkeep
+|
+|t:|1798349669
+|switch|p2a: Basculegion|Basculegion, L50, M|197/197
+|turn|3
+|
+|t:|1798349671
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|move|p2a: Basculegion|Last Respects|p1b: Sylveon
+|-damage|p1b: Sylveon|57/100
+|move|p2b: Farigiraf|Psychic|p1a: Salamence
+|-damage|p1a: Salamence|61/100
+|move|p1b: Sylveon|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|109/197
+|-damage|p2b: Farigiraf|37/227
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|93/227|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|4
+|
+|t:|1798349673
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2a: Basculegion|Last Respects|p1b: Sylveon
+|-damage|p1b: Sylveon|14/100
+|move|p1a: Salamence|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Basculegion|40/197
+|-damage|p2b: Farigiraf|23/227
+|move|p1b: Sylveon|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Farigiraf
+|
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|
+|t:|1798349676
+|switch|p2a: Dragonite|Dragonite-Mega, L50, M|172/172
+|turn|5
+|
+|t:|1798349678
+|move|p1b: Sylveon|Quick Attack|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|153/172
+|move|p1a: Salamence|Draco Meteor|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|-unboost|p1a: Salamence|spa|2
+|faint|p2a: Dragonite
+|
+|win|Opponent

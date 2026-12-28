@@ -1,0 +1,159 @@
+|t:|1798387840
+|gametype|doubles
+|player|p1|Stockvishy|170|1863
+|player|p2|Opponent|266|1795
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798387849
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798387857
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Heatran|Earth Power|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|-damage|p2b: Rillaboom|68/100|[from] Recoil
+|
+|-heal|p2b: Rillaboom|74/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798387859
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1798387865
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Rillaboom|Grassy Glide|p1b: Arcanine
+|-damage|p1b: Arcanine|141/202
+|move|p1a: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Heatran|78/100
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Earth Power|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p2a: Heatran|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798387868
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798387872
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Sucker Punch|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|59/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Salamence|Hyper Voice|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Heatran|63/100
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Heatran|Flash Cannon|p1a: Salamence
+|-damage|p1a: Salamence|88/172
+|-unboost|p1a: Salamence|spd|1
+|
+|-heal|p2a: Heatran|69/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798387873
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|4
+|
+|t:|1798387881
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Kingambit|Brick Break|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Kingambit|179/207|[from] item: Life Orb
+|move|p2a: Heatran|Heat Wave|p1a: Salamence|[spread] p1a,p1b
+|-resisted|p1a: Salamence|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Salamence|30/172
+|-damage|p1b: Kingambit|5/207
+|-status|p1b: Kingambit|brn
+|
+|-heal|p1b: Kingambit|17/207 brn|[from] Grassy Terrain
+|-heal|p2a: Heatran|75/100|[from] Grassy Terrain
+|-damage|p1b: Kingambit|5/207 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798387883
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Kingambit|Brick Break|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|-heal|p1b: Kingambit|17/207 brn|[from] Grassy Terrain
+|-heal|p2a: Heatran|81/100|[from] Grassy Terrain
+|-damage|p1b: Kingambit|5/207 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798387885
+|move|p2a: Heatran|Protect||[still]
+|-fail|p2a: Heatran
+|move|p1a: Salamence|Hyper Voice|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|52/100
+|move|p1b: Kingambit|Brick Break|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|-damage|p1b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p1b: Kingambit
+|
+|win|Stockvishy

@@ -1,0 +1,172 @@
+|t:|1798358387
+|gametype|doubles
+|player|p1|Opponent|101|1739
+|player|p2|StockvishDragonite|102|2053
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798358396
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798358398
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Basculegion|Aqua Jet|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p1b: Sneasler|Gunk Shot|p2a: Staraptor
+|-damage|p2a: Staraptor|60/189
+|move|p2a: Staraptor|Brave Bird|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798358404
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Sneasler|Gunk Shot|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|145/227
+|move|p1a: Floette|Dazzling Gleam|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Basculegion|21/227
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798358410
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, F|198/198
+|turn|3
+|
+|t:|1798358421
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p1a: Floette|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798358421
+|switch|p2a: Whimsicott|Whimsicott, L50, M|137/137
+|turn|4
+|
+|t:|1798358427
+|move|p2a: Whimsicott|Moonblast|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|32/100
+|move|p2b: Heatran|Flash Cannon|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Floette|Moonblast|p2a: Whimsicott
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/137
+|
+|upkeep
+|
+|t:|1798358429
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1798358433
+|move|p2a: Whimsicott|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|48/100
+|-unboost|p1b: Kingambit|spa|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2b: Heatran|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Floette|Dazzling Gleam|p2a: Whimsicott|[spread] p2a,p2b
+|-resisted|p2b: Heatran|2
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Heatran|177/198
+|faint|p2a: Whimsicott
+|
+|upkeep
+|turn|6
+|
+|t:|1798358435
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Floette|Protect||[still]
+|-fail|p1a: Floette
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798358440
+|move|p1a: Floette|Light of Ruin|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|129/198
+|-damage|p1a: Floette|84/100|[from] Recoil
+|move|p2b: Heatran|Flash Cannon|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|12/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798358442
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Floette|Light of Ruin|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798358444
+|move|p1a: Floette|Light of Ruin|p2b: Heatran
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|76/198
+|-damage|p1a: Floette|0 fnt|[from] Recoil
+|faint|p1a: Floette
+|
+|win|StockvishDragonite

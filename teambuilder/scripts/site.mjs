@@ -40,6 +40,8 @@ const name = id => {
 	return header(path.join(ROOT, t.file))[0];
 };
 
+// Our tournament pick: this file's paste stands in for the ladder team of the same six, whose spreads it improves.
+const PICK = { row: 'Mega Salamence + Kingambit + Arcanine-Hisui', file: 'teams/salamence-kingambit-arcanine-spreads.txt', name: 'Mega Salamence / Kingambit / Arcanine-Hisui' };
 const ids = R.teams.filter(t => !t.file.includes('ablation')).map(t => t.id);
 const teams = ids.map(id => {
 	const t = R.teams.find(x => x.id === id), f = path.join(ROOT, t.file);
@@ -136,6 +138,9 @@ const data = {
 			return { name: [...members.filter(m => m.mega).map(m => m.mega.replace(/^(.+?)-(?:Eternal-)?Mega(-\w)?$/, 'Mega $1$2')).sort(), ...extra].join(' + '), built: true, wr: r1(r.wr - over), se: r.se, members, paste: exportTeam(sets) };
 		});
 		const mine = P.rows.map(r => [r, ladder.rows.find(t => t.team === r.id)]).filter(([, t]) => t).map(([r, t]) => ({ name: r.id, built: false, wr: r.wr, se: r.se, members: t.members, paste: t.paste }));
+		const pick = mine.find(r => r.name === PICK.row), pickSets = loadTeamFile(path.join(ROOT, PICK.file)).sets;
+		if (!pick) throw new Error(`no row for the tournament pick ${PICK.row}`);
+		Object.assign(pick, { pick: true, members: pickSets.map(member), paste: exportTeam(pickSets) });
 		const rows = [...built, ...mine].sort((a, b) => b.wr - a.wr);
 		// Matchups of the best ones (scripts/match-prep.py): real matches plus what the simulator knows about each matchup.
 		const pf = path.join(ROOT, 'results/matches/prep.json');
@@ -149,8 +154,10 @@ const data = {
 				r.prep = { hard: q.slice(0, 5), good: q.slice(-3).reverse(), watch: g.watch.filter(x => x[1] < 0).map(x => x[0]), easy: g.easy.filter(x => x[1] > 0).map(x => x[0]) };
 			}
 		}
-		return { matches: P.matches, events: P.events, over, rows: rows.filter((r, i) => rows.findIndex(x => x.name === r.name) === i) };
+		return { pick: PICK.name, matches: P.matches, events: P.events, over, rows: rows.filter((r, i) => rows.findIndex(x => x.name === r.name) === i) };
 	})(),
+	// Pages on how to play a team (scripts/guides.mjs): six Pokémon -> page
+	guides: Object.fromEntries(fs.readdirSync(path.join(ROOT, 'guides/teams')).filter(f => f.endsWith('.txt')).sort().reverse().map(f => [loadTeamFile(path.join(ROOT, 'guides/teams', f)).sets.map(s => s.species).sort().join('/'), f.slice(0, -4).replace(/^\d+-/, '')])),
 	ladder: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/ladder.json'), 'utf8')),
 	changelog: JSON.parse(fs.readFileSync(path.join(ROOT, 'site/changelog.json'), 'utf8')),
 };
@@ -164,7 +171,11 @@ const at = process.argv.indexOf('--artifact');
 if (at > 0) {
 	const out = process.argv[at + 1];
 	if (!out) throw new Error('--artifact needs a file name');
+	const { guideViews } = await import('./guides.mjs'), views = guideViews();
 	const alone = page
+		.replace('</body>', () => `${views}\n</body>`)
+		.replaceAll('href="guides/${g}.html"', 'href="#guide-${g}"')
+		.replaceAll('href="guides/"', 'href="#guides"')
 		.replace(/<header class="site-head"[\s\S]*?<\/header>\n?/, '')
 		.replace(/^\$\('site-head'\)\.hidden.*\n/m, '')
 		.replace(/url\("(\.\.\/[^"]+\.woff2)"\)/g, (_, f) => `url("data:font/woff2;base64,${fs.readFileSync(path.join(ROOT, 'site', f)).toString('base64')}")`);

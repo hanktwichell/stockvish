@@ -1,0 +1,159 @@
+|t:|1798237397
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1792
+|player|p2|Opponent|266|1948
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798237404
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Delphox|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|turn|1
+|
+|t:|1798237408
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2a: Delphox|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|75/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|112/150|[from] item: Sitrus Berry
+|move|p1a: Glimmora|Power Gem|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|27/100
+|move|p2b: Sylveon|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-resisted|p1a: Glimmora|1
+|-resisted|p1b: Ceruledge|1
+|-damage|p1a: Glimmora|115/160
+|-damage|p1b: Ceruledge|79/150
+|
+|upkeep
+|turn|2
+|
+|t:|1798237411
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Delphox
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p1a: Glimmora|Power Gem|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|upkeep
+|
+|t:|1798237412
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798237415
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|
+|upkeep
+|
+|t:|1798237415
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|4
+|
+|t:|1798237419
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Glimmora|Spiky Shield||[still]
+|-fail|p1a: Glimmora
+|move|p2b: Sneasler|Fake Out|p1b: Staraptor
+|-damage|p1b: Staraptor|163/189
+|cant|p1b: Staraptor|flinch
+|move|p2a: Basculegion|Liquidation|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798237419
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798237423
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p2a: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|77/189
+|
+|upkeep
+|turn|6
+|
+|t:|1798237425
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|-status|p2b: Sylveon|psn
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p1b: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Staraptor|76/189|[from] Recoil
+|
+|-damage|p2b: Sylveon|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1798237426
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2a: Sneasler
+|turn|7
+|
+|t:|1798237430
+|move|p1b: Staraptor|Brave Bird|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Staraptor|24/189|[from] Recoil
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|win|StockvishMetagross

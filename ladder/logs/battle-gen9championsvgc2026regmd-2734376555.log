@@ -1,0 +1,167 @@
+|t:|1798230130
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1650
+|player|p2|Opponent|101|1721
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798230137
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798230141
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Glimmora|Sludge Bomb|p2b: Farigiraf
+|-damage|p2b: Farigiraf|48/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|73/100|[from] item: Sitrus Berry
+|move|p2a: Kangaskhan|Hammer Arm|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798230145
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p2a: Kangaskhan|Hammer Arm|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Kangaskhan|spe|1
+|faint|p1b: Kingambit
+|move|p1a: Glimmora|Sludge Bomb|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|57/100
+|-status|p2a: Kangaskhan|psn
+|
+|-damage|p2a: Kangaskhan|44/100 psn|[from] psn
+|upkeep
+|
+|t:|1798230146
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2b: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Torkoal
+|turn|3
+|
+|t:|1798230150
+|move|p2a: Kangaskhan|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|32/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|69/150|[from] item: Sitrus Berry
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|39/150
+|-hitcount|p1b: Ceruledge|2
+|move|p2b: Torkoal|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Glimmora|Power Gem|p2b: Torkoal
+|-supereffective|p2b: Torkoal|1
+|-damage|p2b: Torkoal|0 fnt
+|faint|p2b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p2a: Kangaskhan|32/100 psn|[from] psn
+|upkeep
+|
+|t:|1798230150
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kangaskhan|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|turn|4
+|
+|t:|1798230155
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Glimmora|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|116/160
+|move|p2a: Kangaskhan|Hammer Arm|p1a: Glimmora
+|-damage|p1a: Glimmora|75/160
+|-unboost|p2a: Kangaskhan|spe|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-damage|p1a: Glimmora|65/160
+|-unboost|p2a: Kangaskhan|spe|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|-hitcount|p1a: Glimmora|2
+|move|p1a: Glimmora|Sludge Bomb|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|0 fnt
+|faint|p2a: Kangaskhan
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798230157
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1a: Glimmora|[spread] p1b
+|-activate|p1a: Glimmora|move: Protect
+|-damage|p1b: Staraptor|77/189
+|move|p1b: Staraptor|Brave Bird|p2b: Sylveon
+|-damage|p2b: Sylveon|54/100
+|-damage|p1b: Staraptor|47/189|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798230159
+|move|p2b: Sylveon|Protect|p2b: Sylveon
+|-singleturn|p2b: Sylveon|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|move|p1a: Glimmora|Sludge Bomb|p2b: Sylveon
+|-activate|p2b: Sylveon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798230160
+|move|p1b: Staraptor|Brave Bird|p2b: Sylveon
+|-damage|p2b: Sylveon|8/100
+|-damage|p1b: Staraptor|16/189|[from] Recoil
+|move|p1a: Glimmora|Sludge Bomb|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-crit|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|win|StockvishMetagross

@@ -1,0 +1,280 @@
+|t:|1798371989
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2170
+|player|p2|Opponent|2|2018
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, F|
+|teampreview|4
+|
+|t:|1798371999
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798372002
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Kingambit|Iron Head|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|upkeep
+|
+|t:|1798372002
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|2
+|
+|t:|1798372004
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Kingambit|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|170/207
+|move|p2b: Sneasler|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p1a: Kingambit|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|24/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798372007
+|switch|p2b: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798372009
+|switch|p2a: Sneasler|Sneasler, L50, M|24/100
+|detailschange|p2b: Delphox|Delphox-Mega, L50, F
+|-mega|p2b: Delphox|Delphox|Delphoxite
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Delphox|Encore|p1a: Kingambit
+|-start|p1a: Kingambit|Encore
+|move|p1b: Ninetales|Encore||[still]
+|-fail|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798372013
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p2b: Delphox|Heat Wave|p1b: Ninetales|[spread] 
+|-activate|p1b: Ninetales|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798372016
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|43/100
+|move|p2b: Delphox|Encore|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798372018
+|switch|p1b: Kingambit|Kingambit, L50, F|170/207
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2b: Delphox|Encore||[still]
+|-fail|p2b: Delphox
+|move|p2a: Basculegion|Liquidation|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798372020
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|39/100
+|move|p1b: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Delphox|Heat Wave|p1a: Ceruledge|[spread] p1b
+|-immune|p1a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|12/207
+|
+|upkeep
+|
+|t:|1798372020
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|turn|9
+|
+|t:|1798372023
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|79/100
+|move|p2b: Delphox|Encore|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Ceruledge
+|-activate|p1a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798372025
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p2b: Delphox|Encore||[still]
+|-fail|p2b: Delphox
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798372026
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|turn|11
+|
+|t:|1798372028
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Delphox|Heat Wave|p1a: Ceruledge|[spread] 
+|-activate|p1b: Ninetales|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798372030
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Delphox
+|-supereffective|p2b: Delphox|1
+|-damage|p2b: Delphox|0 fnt
+|faint|p2b: Delphox
+|move|p1b: Ninetales|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798372030
+|switch|p2b: Sneasler|Sneasler, L50, M|24/100
+|turn|13
+|
+|t:|1798372032
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|14
+|
+|t:|1798372035
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|69/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Ninetales|Blizzard|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|41/100
+|
+|-weather|none
+|-end|p2a: Kingambit|Encore
+|upkeep
+|turn|15
+|
+|t:|1798372037
+|move|p1a: Ceruledge|Protect|p1a: Ceruledge
+|-singleturn|p1a: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Ninetales|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|
+|upkeep
+|turn|16
+|
+|t:|1798372039
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|32/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Ninetales|Freeze-Dry|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|14/100
+|
+|-end|p2a: Kingambit|Encore
+|upkeep
+|turn|17
+|
+|t:|1798372041
+|move|p1b: Ninetales|Freeze-Dry|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|win|StockvishSalamence

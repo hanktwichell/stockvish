@@ -1,0 +1,221 @@
+|t:|1798237471
+|gametype|doubles
+|player|p1|StockvishSalamence|1|1945
+|player|p2|Opponent|266|1979
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798237479
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798237481
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|90/100
+|cant|p2a: Regidrago|flinch
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1a: Ninetales|Blizzard|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Froslass|1
+|-damage|p2a: Regidrago|37/100
+|-damage|p2b: Froslass|85/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798237483
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Froslass
+|-activate|p2b: Froslass|move: Protect
+|move|p2a: Regidrago|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1b: Raichu
+|move|p1a: Ninetales|Blizzard|p2a: Regidrago|[spread] p2a
+|-activate|p2b: Froslass|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798237485
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|3
+|
+|t:|1798237488
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Froslass|Shadow Ball|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Heatran|Heat Wave|p1b: Ceruledge|[spread] 
+|-activate|p1b: Ceruledge|move: Protect
+|-miss|p2a: Heatran|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798237490
+|move|p2b: Froslass|Shadow Ball|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|28/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|65/150|[from] item: Sitrus Berry
+|move|p1b: Ceruledge|Bitter Blade|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|17/100
+|-heal|p1b: Ceruledge|121/150|[from] drain|[of] p2b: Froslass
+|move|p2a: Heatran|Heat Wave|p1a: Kingambit|[spread] p1a
+|-start|p1b: Ceruledge|ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|61/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Heatran
+|-damage|p2a: Heatran|68/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798237493
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Heatran|Heat Wave|p1b: Ceruledge|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-weather|none
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798237496
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Heatran
+|-damage|p2a: Heatran|51/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Heatran
+|-damage|p2a: Heatran|12/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Heatran|Heat Wave|p1b: Ceruledge|[spread] p1a
+|-immune|p1b: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798237497
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|7
+|
+|t:|1798237499
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Ninetales|Encore|p2b: Kingambit
+|-start|p2b: Kingambit|Encore
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798237501
+|switch|p2a: Froslass|Froslass-Mega, L50, F|17/100
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|73/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798237502
+|switch|p2a: Heatran|Heatran, L50, M|12/100
+|turn|9
+|
+|t:|1798237504
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|49/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798237506
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|41/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|15/100
+|
+|-weather|Snowscape|[upkeep]
+|-end|p2b: Kingambit|Encore
+|upkeep
+|turn|11
+|
+|t:|1798237508
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|6/100
+|move|p1a: Ninetales|Freeze-Dry|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|StockvishSalamence

@@ -1,0 +1,227 @@
+|t:|1798240214
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1760
+|player|p2|Opponent|1|1690
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798240222
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798240225
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Basculegion|Muddy Water|p1a: Kingambit|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-damage|p1a: Kingambit|108/207
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798240228
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|move|p2b: Basculegion|Muddy Water|p1b: Ninetales|[spread] p1a,p1b
+|-damage|p1a: Kingambit|41/207
+|-damage|p1b: Ninetales|87/150
+|move|p2a: Pelipper|Tailwind|p2a: Pelipper
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798240231
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Pelipper|Hurricane|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798240233
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|turn|4
+|
+|t:|1798240235
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p1b: Glimmora|Sludge Bomb|p2a: Garchomp
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|74/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798240235
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|5
+|
+|t:|1798240237
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Garchomp
+|-damage|p2a: Garchomp|28/100
+|-damage|p1a: Kingambit|16/207|[from] ability: Rough Skin|[of] p2a: Garchomp
+|move|p2a: Garchomp|Earthquake|p1b: Glimmora|[spread] p1a
+|-activate|p1b: Glimmora|move: Protect
+|-immune|p2b: Pelipper
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2b: Pelipper|Weather Ball|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798240238
+|switch|p1a: Staraptor|Staraptor-Mega, L50, F|189/189
+|turn|6
+|
+|t:|1798240240
+|move|p2a: Garchomp|Earthquake|p1b: Glimmora|[spread] p1b
+|-immune|p2b: Pelipper
+|-immune|p1a: Staraptor
+|-supereffective|p1b: Glimmora|2
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Staraptor|Close Combat|p2b: Pelipper
+|-resisted|p2b: Pelipper|1
+|-damage|p2b: Pelipper|62/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|move|p1b: Glimmora|Power Gem|p2b: Pelipper
+|-supereffective|p2b: Pelipper|1
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798240240
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-status|p2b: Golisopod|psn
+|turn|7
+|
+|t:|1798240242
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p2a: Garchomp|Earthquake|p1b: Glimmora|[spread] 
+|-activate|p2b: Golisopod|move: Protect
+|-activate|p1b: Glimmora|move: Protect
+|-immune|p1a: Staraptor
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2b: Golisopod|87/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798240244
+|move|p1a: Staraptor|Close Combat|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-damage|p1a: Staraptor|166/189|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|move|p1b: Glimmora|Power Gem|p2b: Golisopod
+|-damage|p2b: Golisopod|51/100 psn
+|move|p2b: Golisopod|Iron Head|p1a: Staraptor
+|-damage|p1a: Staraptor|105/189
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2b: Golisopod|39/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798240245
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2b: Golisopod|26/100 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798240247
+|move|p2b: Golisopod|Protect|p2b: Golisopod
+|-singleturn|p2b: Golisopod|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|move|p1b: Glimmora|Sludge Bomb|p2b: Golisopod
+|-activate|p2b: Golisopod|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-damage|p2b: Golisopod|14/100 psn|[from] psn
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798240248
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Golisopod|Protect||[still]
+|-fail|p2b: Golisopod
+|move|p1b: Glimmora|Earth Power|p2b: Golisopod
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|
+|win|StockvishMetagross

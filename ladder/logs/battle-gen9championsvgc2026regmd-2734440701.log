@@ -1,0 +1,162 @@
+|t:|1798241003
+|gametype|doubles
+|player|p1|Opponent|266|1819
+|player|p2|StockvishDragonite|170|2028
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798241011
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|1
+|
+|t:|1798241013
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|72/100
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|21/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|189/207
+|-damage|p2b: Ceruledge|148/178
+|
+|upkeep
+|turn|2
+|
+|t:|1798241016
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|91/100
+|move|p1b: Heatran|Heat Wave|p2a: Kingambit|[spread] p2a
+|-start|p2b: Ceruledge|ability: Flash Fire
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|21/207
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|70/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798241018
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p2a: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|63/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Heatran|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798241020
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Heatran|atk|1
+|turn|4
+|
+|t:|1798241023
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|44/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|138/192
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|move|p1b: Heatran|Heat Wave|p2b: Ceruledge|[spread] p2a
+|-immune|p2b: Ceruledge|[from] ability: Flash Fire
+|-damage|p2a: Staraptor|87/192
+|-status|p2a: Staraptor|brn
+|
+|-damage|p2a: Staraptor|75/192 brn|[from] brn
+|upkeep
+|
+|t:|1798241023
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|5
+|
+|t:|1798241026
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Froslass|Blizzard|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Ceruledge|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1b: Heatran|Earth Power|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798241026
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|turn|6
+|
+|t:|1798241029
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Froslass|Shadow Ball|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p1b: Heatran|Earth Power|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798241031
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Ninetales|Encore|p1a: Froslass
+|-start|p1a: Froslass|Encore
+|move|p1b: Heatran|Flash Cannon|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent

@@ -51,7 +51,7 @@ if A.play:
     B, D, FMT = os.environ['ENGINE_BIN'], os.environ['ENGINE_DIR'], 'gen9championsvgc2026regmd'
     todo = [j for j in F if any(c[1] == j for c in cells) and not os.path.exists(f'{parts}/{j}.tsv')]
     todo.sort(key=lambda j: -sum(c[1] == j for c in cells))
-    env = {**os.environ, 'VGC_EVAL_WEIGHTS': 'data/candidates/vnet_v13.json', 'VGC_HUMAN': 'data/candidates/human_policy_v13f.json'}
+    env = {'VGC_EVAL_WEIGHTS': 'data/candidates/vnet_v13.json', 'VGC_HUMAN': 'data/candidates/human_policy_v13f.json', **os.environ}
 
     def work():
         while todo:
@@ -72,6 +72,7 @@ if A.play:
 
 if os.path.exists(OUT + '.json'):
     res = json.load(open(OUT + '.json'))['cells']
+    rows = [x for x in rows if '|'.join(sorted(x[1:])) in res]; cells = collections.Counter(tuple(sorted(x[1:])) for x in rows)  # newer matches can have matchups not played
     def sim(a, b):
         w, n = res['|'.join(sorted((a, b)))]; p = (w + 1) / (n + 2); z = np.log(p / (1 - p)); return z if a < b else -z
     ev = sorted({r[0] for r in R}); fold = {e: i % 5 for i, e in enumerate(ev)}

@@ -48,6 +48,7 @@ function compare(battle, tracker, sideId) {
       }
       eq(`${who} fakeoutused`, m.moveActions > 0, p.activeMoveActions > 0);
       if (m.slot !== null) eq(`${who} lastmove`, m.lastMove, p.lastMove ? p.lastMove.id : '');
+      eq(`${who} moves used`, [...m.movesUsed].sort().join(), p.moveSlots.filter(x => x.used).map(x => x.id).sort().join());
       const stall = p.volatiles.stall;
       // Unburden is on (the engine doubles its Speed for `itemlost`)
       if (toID(p.ability) === 'unburden' && !p.item) {
@@ -57,16 +58,25 @@ function compare(battle, tracker, sideId) {
       eq(`${who} protect_count`, Math.min(6, m.protectCount + (m.protectedThisTurn ? 1 : 0)),
         stall ? Math.round(Math.log(stall.counter) / Math.log(3)) : 0);
       if (p.status === 'slp') eq(`${who} sleep turns`, m.statusTurns, p.statusState.startTime - p.statusState.time);
+      if (p.status === 'frz' && p.statusState.time !== undefined) eq(`${who} freeze turns`, m.statusTurns, 3 - p.statusState.time);
+      eq(`${who} times attacked`, m.timesAttacked, p.timesAttacked);
+      const as = p.volatiles.allyswitch;
+      eq(`${who} allyswitch_count`, Math.min(6, m.allySwitchCount + (m.allySwitchedThisTurn ? 1 : 0)),
+        as ? Math.round(Math.log(as.counter) / Math.log(3)) : 0);
       if (p.status === 'tox') eq(`${who} toxic stage`, m.statusTurns, p.statusState.stage || 0);
       for (const v of ['taunt', 'encore', 'yawn']) {
         eq(`${who} ${v}`, m.volatiles[v] ? m.volatiles[v].turns : 0, p.volatiles[v] ? p.volatiles[v].duration : 0);
       }
-      if (p.volatiles.choicelock && side.id === sideId) eq(`${who} choicelock`, m.choiceLock, p.volatiles.choicelock.move);
+      // (Showdown drops the lock of an item given away only at the next turn's start)
+      if (p.volatiles.choicelock && side.id === sideId && /^choice/.test(p.item)) eq(`${who} choicelock`, m.choiceLock, p.volatiles.choicelock.move);
+      if (/^choice/.test(p.item) && !p.volatiles.choicelock && m.lastMove && m.itemKnown) eq(`${who} new item`, m.itemIsNew, true);
       if (p.volatiles.perishsong) {
         eq(`${who} perish`, m.volatiles.perishsong ? m.volatiles.perishsong.turns : 0, p.volatiles.perishsong.duration);
       }
       if (p.volatiles.substitute) eq(`${who} substitute`, !!m.volatiles.substitute, true);
       if (p.volatiles.confusion) eq(`${who} confusion`, !!m.volatiles.confusion, true);
+      eq(`${who} commanding`, !!m.volatiles.commanding, !!p.volatiles.commanding);
+      eq(`${who} commanded`, !!m.volatiles.commanded, !!p.volatiles.commanded);
       if (!tracker.midTurn) {
         // locks: charge turn, recharge, Outrage-style rampage (updated at the residual, so not mid-turn)
         const mv = v => (v ? v.move : '');
@@ -85,6 +95,7 @@ function compare(battle, tracker, sideId) {
       if (!p) { errs.push(`${side.id} ${m.name}: unknown mon`); continue; }
       const real = p.baseMoveSlots.map(s => s.id);
       for (const mv of m.moves) if (!real.includes(mv)) errs.push(`${side.id} ${m.name}: move ${mv} not in set`);
+      if (m.firstItem) eq(`${side.id} ${m.name} first item`, m.firstItem, toID(p.set.item));
       if (m.itemKnown) eq(`${side.id} ${m.name} item`, m.item, p.item);
       if (m.baseAbility) eq(`${side.id} ${m.name} ability`, m.baseAbility, toID(p.set.ability));
     }
@@ -281,4 +292,106 @@ test('tracker swaps abilities on Skill Swap and Wandering Spirit lines', () => {
   const ind = t.sides.p2.mons.find(m => m.name === 'Indeedee');
   assert.strictEqual(ind.ability, 'intimidate');
   assert.strictEqual(rune.ability, null);
+});
+
+// Counters and lengths a decision depends on and the log only implies: Ally Switch repeats, freeze turns, hits taken (Rage
+// Fist), items swapped by Trick, and weather and screens that last 8 turns with an item closed sheets hide.
+const set = (name, item, ability, moves) => `${name} @ ${item}\nAbility: ${ability}\nEVs: 32 HP / 2 Def / 32 SpD\nCalm Nature\n${moves.map(m => `- ${m}`).join('\n')}`;
+const HIDDEN_TEAMS = [[
+  set('Pelipper', 'Damp Rock', 'Drizzle', ['Ice Beam', 'Protect', 'Roost', 'Weather Ball']),
+  set('Grimmsnarl', 'Light Clay', 'Prankster', ['Reflect', 'Light Screen', 'Trick', 'Spirit Break']),
+  set('Farigiraf', 'Sitrus Berry', 'Armor Tail', ['Ally Switch', 'Trick Room', 'Protect', 'Psychic']),
+  set('Annihilape', 'Leftovers', 'Defiant', ['Rage Fist', 'Protect', 'Bulk Up', 'Drain Punch']),
+], [
+  set('Ninetales-Alola', 'Icy Rock', 'Snow Warning', ['Aurora Veil', 'Blizzard', 'Protect', 'Freeze-Dry']),
+  set('Indeedee-F', 'Choice Scarf', 'Psychic Surge', ['Ally Switch', 'Trick', 'Follow Me', 'Psychic']),
+  set('Pelipper', 'Focus Sash', 'Drizzle', ['Ice Beam', 'Protect', 'Roost', 'Hurricane']),
+  set('Dragapult', 'Mental Herb', 'Clear Body', ['Dragon Darts', 'Light Screen', 'Reflect', 'Protect']),
+]].map(t => SDTeams.import(t.join('\n\n')));
+
+test('tracker counts Ally Switch repeats, freeze turns, hits taken and swapped items', async () => {
+  const errs = await check(40, randomPlayer, randomPlayer, 7100, () => HIDDEN_TEAMS);
+  assert.deepStrictEqual(errs.slice(0, 20), []);
+});
+
+// Commander: a Tatsugiri is inside its Dondozo until the Dondozo is gone, fainted or switched out (the turn the
+// Tatsugiri came in: once it is inside, neither can leave).
+const COMMANDER_TEAM = SDTeams.import([
+  set('Dondozo', 'Leftovers', 'Unaware', ['Order Up', 'Wave Crash', 'Protect', 'Earthquake']),
+  set('Tatsugiri', 'Sitrus Berry', 'Commander', ['Muddy Water', 'Draco Meteor', 'Protect', 'Icy Wind']),
+  set('Farigiraf', 'Mental Herb', 'Armor Tail', ['Ally Switch', 'Trick Room', 'Protect', 'Psychic']),
+  set('Pelipper', 'Focus Sash', 'Drizzle', ['Ice Beam', 'Protect', 'Roost', 'Hurricane']),
+].join('\n\n'));
+
+test('tracker ends Commander when the Dondozo faints or switches out', async () => {
+  const errs = await check(60, randomPlayer, randomPlayer, 7600, () => [COMMANDER_TEAM, COMMANDER_TEAM]);
+  assert.deepStrictEqual(errs.slice(0, 20), []);
+});
+
+test('closed sheets: a hidden rock or Light Clay adds its 3 turns where a guess holds it, and shows after five', async () => {
+  const {parseInputLog} = require('../lib/replay');
+  const {buildState} = require('../state');
+  const seen = {maybe: 0, long: 0, short: 0};
+  for (let g = 0; g < 40; g++) {
+    const res = await runBattle({seed: 7300 + g, p1: {name: 'a', team: HIDDEN_TEAMS[0], player: randomPlayer()},
+      p2: {name: 'b', team: HIDDEN_TEAMS[1], player: randomPlayer()}});
+    const {players} = parseInputLog(res.inputLog);
+    for (const [us, foe] of [['p1', 'p2'], ['p2', 'p1']]) {
+      const team = SDTeams.unpack(players[us].team);
+      const tracker = makeTracker(us, {team, mode: 'cts'});
+      let fed = 0;
+      replay(res.inputLog, (battle, side, request, logs) => {
+        for (const lines = logs.get(us); fed < lines.length; fed++) tracker.feed(lines[fed]);
+        if (side !== us || request.teamPreview || request.forceSwitch) return;
+        const st = buildState({request, tracker, side: us, mode: 'cts', team, format: 'gen9championsvgc2026regmd'});
+        if (!st) return;
+        const fi = foe === 'p1' ? 0 : 1;
+        const foeSide = battle.sides[fi];
+        const look = (name, shown, real) => {
+          const by = st.setters && st.setters[name];
+          if (!shown && !real) return;
+          if (!by) { assert.equal(shown, real, `${name}, game ${g} turn ${battle.turn}`); if (real > 0) seen.long++; return; }
+          assert.equal(by[0], fi);
+          const p = foeSide.pokemon.find(x => toID(x.set.species) === toID(st.sides[fi].pokemon[by[1]].baseSpecies));
+          const item = {weather: {raindance: 'damprock', snowscape: 'icyrock'}[battle.field.weather === 'snow' ? 'snowscape' : battle.field.weather], terrain: 'terrainextender'}[name] || 'lightclay';
+          const held = toID(p.set.item) === item;
+          seen[held ? 'maybe' : 'short']++;
+          assert.equal(shown + (held ? 3 : 0), real, `${name} by ${p.name}, game ${g} turn ${battle.turn}`);
+        };
+        look('weather', battle.field.weather ? st.field.weatherTurns : 0, battle.field.weather ? battle.field.weatherState.duration : 0);
+        look('terrain', battle.field.terrain ? st.field.terrainTurns : 0, battle.field.terrain ? battle.field.terrainState.duration : 0);
+        for (const k of ['reflect', 'lightscreen', 'auroraveil']) look(k, st.sides[fi].conditions[k], foeSide.sideConditions[k] ? foeSide.sideConditions[k].duration : 0);
+      });
+    }
+  }
+  assert.ok(seen.maybe > 20 && seen.long > 20 && seen.short > 20, JSON.stringify(seen));
+});
+
+test('a player who leaves the room keeps their name', () => {
+  const {Tracker} = require('../tracker');
+  const t = new Tracker({perspective: null});
+  for (const l of ['|player|p1|Ann|1|', '|player|p2|Bob|2|', '|player|p1|', '|player|p2||']) t.feed(l);
+  assert.deepStrictEqual([t.sides.p1.name, t.sides.p2.name], ['Ann', 'Bob']);
+});
+
+test('a disguised Zoroark and the Pokémon it looks like stay apart when both are out', () => {
+  const mon = (name, details, hp, ability) => ({ident: `p2: ${name}`, details, condition: hp, baseAbility: ability, ability, moves: [], stats: {}});
+  const request = {side: {id: 'p2', pokemon: [mon('Zoroark', 'Zoroark-Hisui, L50, M', '132/132', 'illusion'),
+    mon('Whimsicott', 'Whimsicott, L50, M', '137/137', 'prankster'), mon('Regidrago', 'Regidrago, L50', '277/277', 'dragonsmaw')]}};
+  const log = hp => ['|poke|p2|Zoroark-Hisui, L50, M|', '|poke|p2|Whimsicott, L50, M|', '|poke|p2|Regidrago, L50|',
+    `|switch|p2a: Regidrago|Regidrago, L50|${hp(132)}`, `|switch|p2b: Whimsicott|Whimsicott, L50, M|${hp(137)}`, '|turn|1',
+    '|move|p2a: Regidrago|Flamethrower|p1b: Kingambit', '|upkeep', '|turn|2', `|switch|p2b: Regidrago|Regidrago, L50|${hp(277)}`,
+    '|move|p2b: Regidrago|Dragon Pulse|p1a: Kingambit', '|move|p2a: Regidrago|Protect|p2a: Regidrago', '|-singleturn|p2a: Regidrago|Protect', '|upkeep', '|turn|3'];
+  const {Tracker} = require('../tracker');
+  const sees = {p2: new Tracker({perspective: 'p2'}), p1: new Tracker({perspective: 'p1'})};
+  sees.p2.applyRequest(request);
+  sees.p2.feedAll(log(m => `${m}/${m}`)); sees.p1.feedAll(log(() => '100/100'));
+  for (const [who, t] of Object.entries(sees)) {
+    const [a, b] = t.sides.p2.active;
+    assert.deepStrictEqual([a.name, b.name], ['Zoroark', 'Regidrago'], who);
+    assert.deepStrictEqual([a.moves, a.lastMove, a.protectCount], [['flamethrower', 'protect'], 'protect', 1], who);
+    assert.deepStrictEqual([b.moves, b.lastMove, b.protectCount], [['dragonpulse'], 'dragonpulse', 0], who);
+    t.feedAll(['|replace|p2a: Zoroark|Zoroark-Hisui, L50, M', '|move|p2a: Zoroark|Bitter Malice|p1a: Kingambit']);
+    assert.deepStrictEqual([t.sides.p2.active[0], a.lastMove, t.sides.p2.mons.length], [a, 'bittermalice', 3], who);
+  }
 });

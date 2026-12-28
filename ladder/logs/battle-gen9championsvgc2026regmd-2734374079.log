@@ -1,0 +1,148 @@
+|t:|1798229708
+|gametype|doubles
+|player|p1|Opponent|169|1524
+|player|p2|StockvishMetagross|265|1420
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Armarouge, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798229735
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Armarouge|Armarouge, L50, M|100/100
+|switch|p1b: Raichu|Raichu, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|160/160
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798229745
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|move|p1a: Armarouge|Armor Cannon|p2b: Ceruledge
+|-start|p2b: Ceruledge|ability: Flash Fire
+|
+|upkeep
+|turn|2
+|
+|t:|1798229756
+|move|p1b: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|56/150
+|-status|p2b: Ceruledge|par
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|93/150 par|[from] item: Sitrus Berry
+|move|p1a: Armarouge|Expanding Force|p2b: Ceruledge
+|-damage|p2b: Ceruledge|14/150 par
+|-damage|p1a: Armarouge|90/100|[from] item: Life Orb
+|move|p2a: Glimmora|Power Gem|p1a: Armarouge
+|-supereffective|p1a: Armarouge|1
+|-damage|p1a: Armarouge|0 fnt
+|faint|p1a: Armarouge
+|move|p2b: Ceruledge|Bitter Blade|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-heal|p2b: Ceruledge|98/150 par|[from] drain|[of] p1b: Raichu
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798229756
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798229767
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798229776
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Sneasler|Rock Tomb|p2a: Glimmora
+|-damage|p2a: Glimmora|119/160
+|-unboost|p2a: Glimmora|spe|1
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1a: Kingambit|Iron Head|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1798229777
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|turn|5
+|
+|t:|1798229788
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Focus Sash
+|-damage|p1a: Kingambit|1/100
+|move|p1b: Sneasler|Close Combat|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Raichu
+|move|p1a: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798229792
+|switch|p2a: Ceruledge|Ceruledge, L50, M|98/150 par
+|turn|6
+|
+|t:|1798229797
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Sneasler|Dire Claw|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|49/150 par
+|
+|upkeep
+|turn|7
+|
+|t:|1798229800
+|move|p1b: Sneasler|Rock Tomb|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Opponent

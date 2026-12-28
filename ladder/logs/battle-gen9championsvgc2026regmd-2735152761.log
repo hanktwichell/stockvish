@@ -1,0 +1,108 @@
+|t:|1798392210
+|gametype|doubles
+|player|p1|Stockvishy|170|1771
+|player|p2|Opponent|1|1767
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798392300
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: arcaninehisui|Arcanine-Hisui, L50, F|100/100
+|turn|1
+|
+|t:|1798392355
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2a: Raichu|[spread] p2a,p2b
+|-damage|p2a: Raichu|0 fnt
+|-enditem|p2b: arcaninehisui|Focus Sash
+|-damage|p2b: arcaninehisui|1/100
+|faint|p2a: Raichu
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|move|p2b: arcaninehisui|Flare Blitz|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/137
+|
+|upkeep
+|
+|t:|1798392410
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|2
+|
+|t:|1798392465
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Gholdengo|[spread] p2a,p2b
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|61/100
+|-damage|p2b: arcaninehisui|0 fnt
+|faint|p2b: arcaninehisui
+|-damage|p1b: Regidrago|223/277|[from] item: Life Orb
+|move|p2a: Gholdengo|Make It Rain|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-damage|p1b: Regidrago|40/277
+|-unboost|p2a: Gholdengo|spa|2
+|-damage|p2a: Gholdengo|51/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798392520
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|3
+|
+|t:|1798392575
+|move|p1a: Whimsicott|Moonblast|p2b: Staraptor
+|-damage|p2b: Staraptor|54/100
+|move|p1b: Regidrago|Earth Power|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1b: Regidrago|13/277|[from] item: Life Orb
+|move|p2b: Staraptor|Close Combat|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|-unboost|p2b: Staraptor|def|1
+|-unboost|p2b: Staraptor|spd|1
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1798392578
+|switch|p1a: Metagross|Metagross, L50|155/155
+|turn|4
+|
+|t:|1798392633
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Psychic Fangs|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Stockvishy

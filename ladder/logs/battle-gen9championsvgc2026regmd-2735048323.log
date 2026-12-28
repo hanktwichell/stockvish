@@ -1,0 +1,176 @@
+|t:|1798370947
+|gametype|doubles
+|player|p1|Stockvishy|170|1782
+|player|p2|Opponent|101|1732
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798370956
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798370960
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Kingambit|Low Kick|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|166/187
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit|[miss]
+|-miss|p1b: Rillaboom|p2a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|94/100|[from] Sandstorm
+|-damage|p1a: Sneasler|155/187|[from] Sandstorm
+|-damage|p1b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2b: Whimsicott|100/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|166/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798370966
+|move|p2b: Whimsicott|Moonblast|p1a: Sneasler
+|-damage|p1a: Sneasler|88/187
+|move|p1a: Sneasler|Dire Claw|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|2
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-damage|p1a: Sneasler|6/187
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|44/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|0 fnt|[from] Sandstorm
+|-damage|p1a: Sneasler|0 fnt|[from] Sandstorm
+|-damage|p1b: Rillaboom|195/207|[from] Sandstorm
+|faint|p2b: Whimsicott
+|faint|p1a: Sneasler
+|-heal|p2a: Kingambit|50/100g|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798370968
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1a: Excadrill|Excadrill, L50, F|187/187
+|turn|3
+|
+|t:|1798370973
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Excadrill
+|-damage|p1a: Excadrill|79/187
+|move|p1a: Excadrill|Iron Head|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Floette|94/100|[from] Sandstorm
+|-damage|p1b: Rillaboom|195/207|[from] Sandstorm
+|-heal|p2b: Floette|100/100|[from] Grassy Terrain
+|-heal|p1a: Excadrill|90/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798370974
+|switch|p2a: Garchomp|Garchomp, L50, M|100/100
+|turn|4
+|
+|t:|1798370978
+|move|p1a: Excadrill|Protect|p1a: Excadrill
+|-singleturn|p1a: Excadrill|Protect
+|move|p2a: Garchomp|Dragon Claw|p1b: Rillaboom
+|-damage|p1b: Rillaboom|120/207
+|move|p2b: Floette|Moonblast|p1b: Rillaboom
+|-damage|p1b: Rillaboom|2/207
+|move|p1b: Rillaboom|Wood Hammer|p2a: Garchomp
+|-damage|p2a: Garchomp|18/100
+|-damage|p1b: Rillaboom|0 fnt|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p1b: Rillaboom
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Floette|94/100|[from] Sandstorm
+|-heal|p2a: Garchomp|24/100|[from] Grassy Terrain
+|-heal|p2b: Floette|100/100|[from] Grassy Terrain
+|-heal|p1a: Excadrill|101/187|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798370978
+|switch|p1b: Tyranitar|Tyranitar, L50, M|177/177
+|turn|5
+|
+|t:|1798370980
+|detailschange|p1b: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1b: Tyranitar|Tyranitar|Tyranitarite
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Excadrill|Iron Head|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Excadrill
+|-supereffective|p1a: Excadrill|1
+|-damage|p1a: Excadrill|0 fnt
+|faint|p1a: Excadrill
+|move|p1b: Tyranitar|Knock Off|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1b: Tyranitar|155/177|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-enditem|p2a: Garchomp|Assault Vest|[from] move: Knock Off|[of] p1b: Tyranitar
+|faint|p2a: Garchomp
+|
+|-weather|none
+|-heal|p1b: Tyranitar|166/177|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798370982
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Floette|Moonblast|p1b: Tyranitar
+|-activate|p1b: Tyranitar|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798370984
+|move|p2b: Floette|Moonblast|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|faint|p1b: Tyranitar
+|
+|win|Opponent

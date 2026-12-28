@@ -6,7 +6,8 @@
 //! At the root the opponent's hidden sets are several weighted worlds: one strategy of ours across all of them, one
 //! of theirs in each.
 use crate::net::*;
-use std::time::{Duration, Instant};
+use std::time::Duration;
+use vgc::clock::Instant;
 use vgc::rng::{Rng, Xoshiro};
 use vgc::search::human::Openings;
 use vgc::sim::choice::{Choice, SlotChoice};
@@ -45,9 +46,14 @@ pub struct Params {
     pub plean: f32,
     /// Team preview: what a search finds out also moves the plans like the one searched.
     pub learn: bool,
+    /// Team preview: how far to expect what ladder opponents pick (see `habit`), before earlier games against this one.
+    pub wont: f32,
+    /// Team preview: how many earlier games count as much as our own idea of their pick, and how far to expect it at most.
+    pub pgames: f32,
+    pub pmost: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false } }
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75 } }
 }
 
 const LEAF: u32 = u32::MAX;
@@ -189,6 +195,8 @@ pub struct Search<'a> {
     pub people: Option<(&'a Net, &'a mut Store)>,
     /// What this opponent did on the first turn of earlier games.
     pub past: Option<&'a Openings>,
+    /// Choices of ours to look at in any case (the app's wish to know what a play is worth).
+    pub want: Vec<Choice>,
 }
 
 pub struct Found {
@@ -209,7 +217,7 @@ pub struct Found {
 }
 
 impl<'a> Search<'a> {
-    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None } }
+    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, want: vec![] } }
 
     fn leaf(&mut self, b: &Battle) -> f32 {
         if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
@@ -327,8 +335,9 @@ impl<'a> Search<'a> {
         let mut opp: Vec<(Vec<Choice>, Vec<f32>)> = vec![]; let mut person: Vec<Vec<f32>> = vec![]; let mut strong: Vec<Vec<f32>> = vec![]; let mut ours = vec![0f32; mine.len()];
         let ty = if self.people.is_some() { self.p.types } else { [0.0; 3] }; let known = self.people.is_some();
         // on turn 1, an opponent met with these leads before is expected to open as it did then, the more the oftener
-        let met = self.past.filter(|_| !known && worlds[0].1.turn == 1).map_or(0, |o| o.seen(&worlds[0].1, 1 - me)); let mut told: Vec<Vec<f32>> = vec![];
-        let lean = if met > 0 { 0.9 * met as f32 / (met as f32 + 8.0) } else { ty[0] + ty[1] + ty[2] };
+        let met = self.past.filter(|_| worlds[0].1.turn == 1).map_or(0, |o| o.seen(&worlds[0].1, 1 - me)); let mut told: Vec<Vec<f32>> = vec![];
+        let tys = ty[0] + ty[1] + ty[2];
+        let lean = if met > 0 { (0.9 * met as f32 / (met as f32 + 8.0)).max(tys) } else { tys };
         for (w, b) in worlds {
             let z = self.net.see(b, self.st);
             for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
@@ -343,6 +352,7 @@ impl<'a> Search<'a> {
                 for (a, b) in p.iter_mut().zip(&q) { *a = 0.5 * *a + 0.5 * b }
                 let (c, r) = self.cut(ch.clone(), p, self.p.theirs);
                 let on = |q: &[f32]| { let mut m: Vec<f32> = c.iter().map(|x| q[ch.iter().position(|y| y == x).unwrap()]).collect(); norm(&mut m); m };
+                if met > 0 { told.push(opened(self.past.unwrap(), b, 1 - me, &c, &on(&q))) }
                 person.push(on(&q)); strong.push(on(&own)); opp.push((c, r)); continue;
             }
             if met > 0 {
@@ -354,7 +364,8 @@ impl<'a> Search<'a> {
             opp.push(match HINT.get() { Some(c) if self.p.oracle => (vec![c], vec![1.0]), _ => self.cut(ch, p, self.p.theirs) });
         }
         let all = mine.clone();
-        let (mine, pm) = self.cut(mine, pm, self.p.mine);
+        let (mut mine, mut pm) = self.cut(mine, pm, self.p.mine);
+        for c in &self.want { if all.contains(c) && !mine.contains(c) { mine.push(*c); pm.push(1e-3) } }
         let mut ours: Vec<f32> = mine.iter().map(|c| ours[all.iter().position(|x| x == c).unwrap()]).collect(); if known { norm(&mut ours) }
         let mut w: Vec<(f32, Node)> = vec![];
         for (z, (p, b)) in worlds.iter().enumerate() {

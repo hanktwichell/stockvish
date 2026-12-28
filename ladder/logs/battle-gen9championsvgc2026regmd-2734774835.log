@@ -1,0 +1,164 @@
+|t:|1798312196
+|gametype|doubles
+|player|p1|Opponent|102|1690
+|player|p2|Stockvishy|266|1819
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Swampert, L50, F|
+|poke|p1|Pelipper, L50, F|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798312204
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, F|100/100
+|switch|p1b: Sinistcha|Sinistcha, L50|100/100
+|switch|p2a: Tyranitar|Tyranitar, L50, M|177/177
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|turn|1
+|
+|t:|1798312232
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p2a: Tyranitar|Knock Off|p1b: Sinistcha
+|-supereffective|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|7/100
+|-damage|p2a: Tyranitar|148/177|[from] item: Rocky Helmet|[of] p1b: Sinistcha
+|-enditem|p1b: Sinistcha|Rocky Helmet|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sinistcha
+|-resisted|p1b: Sinistcha|1
+|-damage|p1b: Sinistcha|0 fnt
+|faint|p1b: Sinistcha
+|-damage|p2b: Rillaboom|202/207|[from] Recoil
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Rillaboom|190/207|[from] Sandstorm
+|-heal|p2a: Tyranitar|159/177|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|202/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798312233
+|switch|p1b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Pelipper
+|turn|2
+|
+|t:|1798312258
+|move|p1b: Pelipper|Protect|p1b: Pelipper
+|-singleturn|p1b: Pelipper|Protect
+|move|p2a: Tyranitar|Knock Off|p1a: Archaludon
+|-damage|p1a: Archaludon|58/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|-enditem|p1a: Archaludon|Assault Vest|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p2b: Rillaboom|High Horsepower|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|27/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Tyranitar
+|-damage|p2a: Tyranitar|72/177
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Tyranitar|83/177|[from] Grassy Terrain
+|-heal|p1a: Archaludon|34/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|207/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798312279
+|move|p2a: Tyranitar|Knock Off|p1b: Pelipper
+|-damage|p1b: Pelipper|43/100
+|-enditem|p1b: Pelipper|Sitrus Berry|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p2b: Rillaboom|Wood Hammer|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|-damage|p2b: Rillaboom|183/207|[from] Recoil
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2a: Tyranitar
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|40/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|195/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798312281
+|switch|p2a: Excadrill|Excadrill, L50, M|187/187
+|switch|p1b: Swampert|Swampert, L50, F|100/100
+|turn|4
+|
+|t:|1798312288
+|detailschange|p1b: Swampert|Swampert-Mega, L50, F
+|-mega|p1b: Swampert|Swampert|Swampertite
+|move|p2b: Rillaboom|Grassy Glide|p1b: Swampert
+|-supereffective|p1b: Swampert|2
+|-damage|p1b: Swampert|0 fnt
+|faint|p1b: Swampert
+|move|p2a: Excadrill|High Horsepower|p1a: Archaludon
+|-supereffective|p1a: Archaludon|1
+|-damage|p1a: Archaludon|1/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Flash Cannon|p2b: Rillaboom
+|-damage|p2b: Rillaboom|83/207
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|6/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|95/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798312290
+|move|p2a: Excadrill|Iron Head|p1a: Archaludon
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|1/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Draco Meteor|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1a: Archaludon|spa|2
+|faint|p2b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|6/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798312291
+|switch|p2b: Gholdengo|Gholdengo, L50|183/183
+|turn|6
+|
+|t:|1798312293
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p2b: Gholdengo|Shadow Ball|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|win|Stockvishy

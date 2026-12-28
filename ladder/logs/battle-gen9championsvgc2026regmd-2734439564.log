@@ -1,0 +1,198 @@
+|t:|1798240793
+|gametype|doubles
+|player|p1|Opponent|170|1843
+|player|p2|StockvishDragonite|170|2058
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798240814
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798240841
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Ninetales
+|-damage|p2a: Ninetales|32/149
+|-status|p2a: Ninetales|par
+|move|p1a: Gholdengo|Shadow Ball|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798240843
+|switch|p2a: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|2
+|
+|t:|1798240864
+|switch|p2b: Raichu|Raichu, L50, F|165/165
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Raichu|Focus Blast|p2b: Raichu
+|-damage|p2b: Raichu|76/165
+|move|p2a: Staraptor|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|23/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798240878
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2b: Raichu|Zap Cannon|p1a: Gholdengo|[miss]
+|-miss|p2b: Raichu|p1a: Gholdengo
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798240886
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Gholdengo|Make It Rain|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|43/207
+|-unboost|p1a: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798240893
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|39/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Regidrago|Earth Power|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798240898
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Regidrago
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|
+|t:|1798240898
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|23/100
+|turn|7
+|
+|t:|1798240903
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Gholdengo|Make It Rain|p2a: Staraptor|[spread] 
+|-activate|p2a: Staraptor|move: Protect
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798240906
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Staraptor|Brave Bird|p1a: Gholdengo
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|73/100
+|-damage|p2a: Staraptor|175/192|[from] Recoil
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|upkeep
+|
+|t:|1798240906
+|switch|p2b: Raichu|Raichu, L50, F|76/165
+|turn|9
+|
+|t:|1798240908
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Raichu|Focus Blast|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Gholdengo|[miss]
+|-miss|p2b: Raichu|p1a: Gholdengo
+|move|p1a: Gholdengo|Make It Rain|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2b: Raichu
+|
+|upkeep
+|turn|10
+|
+|t:|1798240912
+|move|p1b: Raichu|Zap Cannon|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|77/192
+|-status|p2a: Staraptor|par
+|move|p1a: Gholdengo|Shadow Ball|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|Opponent

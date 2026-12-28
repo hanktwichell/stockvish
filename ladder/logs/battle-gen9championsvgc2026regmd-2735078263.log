@@ -1,0 +1,183 @@
+|t:|1798378234
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2174
+|player|p2|Opponent|102|2004
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798378242
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Sneasler|atk|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798378246
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Golisopod|Iron Head|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798378251
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2b: Sneasler|Dire Claw|p1b: Kingambit
+|-immune|p1b: Kingambit
+|move|p1a: Glimmora|Earth Power|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|8/100
+|move|p2a: Golisopod|Iron Head|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|8/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|
+|upkeep
+|turn|3
+|
+|t:|1798378255
+|move|p1b: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Glimmora|Power Gem|p2a: Golisopod
+|-damage|p2a: Golisopod|66/100
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|137/207
+|-heal|p2a: Golisopod|85/100|[from] drain|[of] p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798378256
+|switch|p2b: Pelipper|Pelipper, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|4
+|
+|t:|1798378260
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Pelipper|Weather Ball|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|101/207
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|52/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798378264
+|move|p1a: Ninetales|Encore|p2a: Golisopod
+|-start|p2a: Golisopod|Encore
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Pelipper|Hurricane|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|59/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Pelipper
+|-damage|p2b: Pelipper|43/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798378268
+|switch|p2a: Basculegion|Basculegion-F, L50, F|100/100
+|-status|p2a: Basculegion|psn
+|move|p2b: Pelipper|Protect|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Protect
+|move|p1a: Ninetales|Freeze-Dry|p2b: Pelipper
+|-activate|p2b: Pelipper|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100 psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Basculegion|0 fnt|[from] psn
+|faint|p2a: Basculegion
+|upkeep
+|
+|t:|1798378268
+|switch|p2a: Golisopod|Golisopod-Mega, L50, M|52/100
+|turn|7
+|
+|t:|1798378271
+|move|p2b: Pelipper|Wide Guard|p2b: Pelipper
+|-singleturn|p2b: Pelipper|Wide Guard
+|move|p1a: Ninetales|Freeze-Dry|p2b: Pelipper
+|-supereffective|p2b: Pelipper|2
+|-damage|p2b: Pelipper|0 fnt
+|faint|p2b: Pelipper
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|12/100
+|move|p2a: Golisopod|Leech Life|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|-heal|p2a: Golisopod|28/100|[from] drain|[of] p1b: Kingambit
+|faint|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798378272
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|turn|8
+|
+|t:|1798378275
+|switch|p1a: Glimmora|Glimmora, L50, M|8/160
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1b: Staraptor|Brave Bird|p2a: Golisopod
+|-activate|p2a: Golisopod|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798378277
+|move|p1b: Staraptor|Close Combat|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Golisopod
+|
+|win|StockvishMetagross

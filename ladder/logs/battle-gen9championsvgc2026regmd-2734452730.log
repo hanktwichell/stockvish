@@ -1,0 +1,143 @@
+|t:|1798243196
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1789
+|player|p2|Opponent|101|1701
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kangaskhan, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Torkoal, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|teampreview|4
+|
+|t:|1798243203
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|1
+|
+|t:|1798243207
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p2a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1b: Dragonite|Dragon Pulse|p2b: Farigiraf
+|-damage|p2b: Farigiraf|49/100
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|74/100|[from] item: Sitrus Berry
+|move|p2a: Kangaskhan|Hammer Arm|p1a: Kingambit|[miss]
+|-miss|p2a: Kangaskhan|p1a: Kingambit
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|3/100
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798243211
+|move|p1a: Kingambit|Low Kick|p2a: Kangaskhan
+|-supereffective|p2a: Kangaskhan|1
+|-damage|p2a: Kangaskhan|34/100
+|move|p2b: Farigiraf|Psychic Noise|p1b: Dragonite
+|-damage|p1b: Dragonite|146/168
+|-start|p1b: Dragonite|move: Heal Block
+|move|p2a: Kangaskhan|Hammer Arm|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|93/207
+|-unboost|p2a: Kangaskhan|spe|1
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|41/207
+|-unboost|p2a: Kangaskhan|spe|1
+|-hitcount|p1a: Kingambit|2
+|move|p1b: Dragonite|Heat Wave|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Kangaskhan|9/100
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798243212
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|3
+|
+|t:|1798243216
+|switch|p2a: Torkoal|Torkoal, L50, F|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Torkoal
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|9/100
+|move|p2b: Sylveon|Hyper Voice|p1b: Dragonite|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1b: Dragonite|move: Heal Block
+|upkeep
+|
+|t:|1798243217
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798243221
+|move|p1a: Basculegion|Aqua Jet|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p2a: Torkoal|Eruption|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Dragonite|1
+|-damage|p1a: Basculegion|95/210
+|-damage|p1b: Dragonite|68/168
+|move|p1b: Dragonite|Dragon Pulse|p2a: Torkoal
+|-crit|p2a: Torkoal
+|-damage|p2a: Torkoal|0 fnt
+|faint|p2a: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798243222
+|switch|p2a: Kangaskhan|Kangaskhan-Mega, L50, F|9/100
+|turn|5
+|
+|t:|1798243224
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|move|p2a: Kangaskhan|Fake Out|p1b: Dragonite
+|-damage|p1b: Dragonite|29/168
+|-damage|p1b: Dragonite|20/168
+|-hitcount|p1b: Dragonite|2
+|cant|p1b: Dragonite|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798243225
+|move|p1a: Sneasler|Fake Out|p2a: Kangaskhan
+|-damage|p2a: Kangaskhan|0 fnt
+|faint|p2a: Kangaskhan
+|
+|win|StockvishMetagross

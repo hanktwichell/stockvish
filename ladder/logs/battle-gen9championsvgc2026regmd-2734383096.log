@@ -1,0 +1,165 @@
+|t:|1798231208
+|gametype|doubles
+|player|p1|Opponent|101|1756
+|player|p2|StockvishMetagross|265|1759
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kangaskhan, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Tatsugiri, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798231215
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kangaskhan|Kangaskhan, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Kangaskhan|unboost|atk|[from] ability: Scrappy|[of] p1a: Kangaskhan
+|-unboost|p1b: Farigiraf|atk|1
+|turn|1
+|
+|t:|1798231220
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Kangaskhan|Kangaskhan-Mega, L50, F
+|-mega|p1a: Kangaskhan|Kangaskhan|Kangaskhanite
+|move|p1a: Kangaskhan|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|146/189
+|-damage|p2b: Staraptor|137/189
+|-hitcount|p2b: Staraptor|2
+|cant|p2b: Staraptor|flinch
+|move|p2a: Glimmora|Sludge Bomb|p1b: Farigiraf
+|-damage|p1b: Farigiraf|54/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798231224
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Farigiraf|Psychic Noise|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|move|p1a: Kangaskhan|Double-Edge|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|153/207
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|141/207
+|-hitcount|p2b: Kingambit|2
+|-damage|p1a: Kangaskhan|89/100|[from] Recoil
+|
+|upkeep
+|turn|3
+|
+|t:|1798231228
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|move|p1a: Kangaskhan|Hammer Arm|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Kangaskhan|spe|1
+|faint|p2b: Kingambit
+|move|p2a: Glimmora|Sludge Bomb|p1a: Kangaskhan
+|-damage|p1a: Kangaskhan|48/100
+|-status|p1a: Kangaskhan|psn
+|
+|-damage|p1a: Kangaskhan|35/100 psn|[from] psn
+|upkeep
+|
+|t:|1798231229
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|137/189
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|turn|4
+|
+|t:|1798231233
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1b: Torkoal|Eruption|p2a: Glimmora|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-start|p2b: Ceruledge|ability: Flash Fire
+|move|p1a: Kangaskhan|Hammer Arm|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1a: Kangaskhan|23/100 psn|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Kangaskhan|11/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798231237
+|move|p1a: Kangaskhan|Sucker Punch|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|48/150
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|85/150|[from] item: Sitrus Berry
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|61/150
+|-hitcount|p2b: Ceruledge|2
+|move|p1b: Torkoal|Eruption|p2b: Ceruledge|[spread] p2a
+|-immune|p2b: Ceruledge|[from] ability: Flash Fire
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|50/160
+|move|p2b: Ceruledge|Bitter Blade|p1b: Torkoal
+|-resisted|p1b: Torkoal|1
+|-damage|p1b: Torkoal|59/100
+|-heal|p2b: Ceruledge|97/150|[from] drain|[of] p1b: Torkoal
+|move|p2a: Glimmora|Earth Power|p1b: Torkoal
+|-supereffective|p1b: Torkoal|1
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Kangaskhan|0 fnt|[from] psn
+|faint|p1a: Kangaskhan
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798231238
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|turn|6
+|
+|t:|1798231240
+|move|p1a: Sylveon|Protect|p1a: Sylveon
+|-singleturn|p1a: Sylveon|Protect
+|move|p2a: Glimmora|Sludge Bomb|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sylveon
+|-activate|p1a: Sylveon|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798231241
+|move|p2a: Glimmora|Sludge Bomb|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|32/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|-heal|p2b: Ceruledge|130/150|[from] drain|[of] p1a: Sylveon
+|faint|p1a: Sylveon
+|
+|win|StockvishMetagross

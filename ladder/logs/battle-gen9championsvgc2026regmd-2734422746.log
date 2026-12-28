@@ -1,0 +1,207 @@
+|t:|1798237928
+|gametype|doubles
+|player|p1|Opponent|266|1882
+|player|p2|StockvishDragonite|170|2042
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798237937
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798237944
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Heatran|Heat Wave|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Ninetales|move: Protect
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|49/207
+|-status|p2b: Kingambit|brn
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|41/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Kingambit|37/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798237946
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Heatran|Heat Wave|p2a: Ceruledge|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798237948
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|3
+|
+|t:|1798237951
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|12/100
+|move|p1a: Froslass|Blizzard|p2a: Ceruledge|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|144/178
+|move|p1b: Heatran|Heat Wave|p2b: Staraptor|[spread] 
+|-activate|p2b: Staraptor|move: Protect
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798237953
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|83/100
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798237955
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Ceruledge|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Ceruledge|23/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|67/178|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Bitter Blade|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|56/100
+|-heal|p2a: Ceruledge|104/178|[from] drain|[of] p1a: Regidrago
+|move|p1b: Heatran|Heat Wave|p2a: Ceruledge|[spread] 
+|-activate|p2b: Staraptor|move: Protect
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798237958
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Ceruledge|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-damage|p2b: Staraptor|111/192
+|move|p2b: Staraptor|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|17/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Heatran|Flash Cannon|p2b: Staraptor
+|-damage|p2b: Staraptor|50/192
+|
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798237960
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1798237960
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798237963
+|move|p1a: Basculegion|Aqua Jet|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|15/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Heatran|Heat Wave|p2b: Staraptor
+|-damage|p2b: Staraptor|2/192
+|
+|upkeep
+|
+|t:|1798237963
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|9
+|
+|t:|1798237965
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1b: Heatran|Flash Cannon|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798237967
+|move|p2a: Ninetales|Blizzard|p1a: Basculegion|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Basculegion|80/100
+|-damage|p1b: Heatran|7/100
+|move|p1a: Basculegion|Last Respects|p2a: Ninetales
+|-damage|p2a: Ninetales|61/149
+|move|p1b: Heatran|Flash Cannon|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Opponent

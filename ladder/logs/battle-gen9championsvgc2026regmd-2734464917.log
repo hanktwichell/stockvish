@@ -1,0 +1,152 @@
+|t:|1798245493
+|gametype|doubles
+|player|p1|Opponent|169|1790
+|player|p2|StockvishDragonite|170|1998
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Pelipper, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p1|Basculegion-F, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Archaludon, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798245501
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Pelipper|Pelipper, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p2b: Incineroar|Incineroar, L50, M|172/172
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Pelipper
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Pelipper|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|1
+|
+|t:|1798245505
+|switch|p2b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Basculegion|Muddy Water|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|147/204
+|move|p1a: Pelipper|Weather Ball|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Rillaboom|159/204|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798245507
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|18/100
+|move|p1b: Basculegion|Muddy Water|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2b: Rillaboom|1
+|-damage|p2a: Floette|89/173
+|-damage|p2b: Rillaboom|99/204
+|-unboost|p2a: Floette|accuracy|1
+|move|p1a: Pelipper|Weather Ball|p2a: Floette
+|-damage|p2a: Floette|11/173
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Basculegion|25/100|[from] Grassy Terrain
+|-heal|p2a: Floette|21/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|111/204|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798245509
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Archaludon
+|-resisted|p1a: Archaludon|2
+|-damage|p1a: Archaludon|92/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Basculegion|Muddy Water|p2a: Floette|[spread] 
+|-miss|p1b: Basculegion|p2a: Floette
+|-miss|p1b: Basculegion|p2b: Rillaboom
+|move|p2a: Floette|Dazzling Gleam|p1b: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Archaludon|43/100
+|-damage|p1b: Basculegion|0 fnt
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|faint|p1b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Floette|31/173|[from] Grassy Terrain
+|-heal|p1a: Archaludon|49/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|123/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798245510
+|switch|p1b: Pelipper|Pelipper, L50, M|100/100
+|turn|4
+|
+|t:|1798245512
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Pelipper
+|-damage|p1b: Pelipper|46/100
+|move|p1b: Pelipper|Weather Ball|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|83/204
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2a: Floette|41/173|[from] Grassy Terrain
+|-heal|p1a: Archaludon|55/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|95/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798245515
+|move|p2b: Rillaboom|Grassy Glide|p1b: Pelipper
+|-damage|p1b: Pelipper|0 fnt
+|faint|p1b: Pelipper
+|move|p2a: Floette|Dazzling Gleam|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-weather|none
+|-heal|p2a: Floette|51/173|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|107/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798245515
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|turn|6
+|
+|t:|1798245517
+|move|p2a: Floette|Dazzling Gleam|p1a: Sinistcha
+|-damage|p1a: Sinistcha|0 fnt
+|faint|p1a: Sinistcha
+|
+|win|StockvishDragonite

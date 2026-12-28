@@ -1,0 +1,169 @@
+|t:|1798239649
+|gametype|doubles
+|player|p1|Opponent|170|1847
+|player|p2|StockvishMetagross|265|1796
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798239657
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-fail|p1a: Metagross|unboost|[from] ability: Clear Body|[of] p1a: Metagross
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798239674
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Psychic Fangs|p2b: Ninetales
+|-damage|p2b: Ninetales|33/150
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|4/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798239685
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p1a: Metagross|Iron Head|p2b: Ninetales
+|-supereffective|p2b: Ninetales|2
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798239685
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Metagross|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798239698
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Rock Tomb|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|92/150
+|-unboost|p2a: Ceruledge|spe|1
+|move|p2b: Staraptor|Close Combat|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Metagross
+|move|p2a: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|-heal|p2a: Ceruledge|150/150|[from] drain|[of] p1b: Sneasler
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798239699
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|turn|4
+|
+|t:|1798239702
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Staraptor|Close Combat|p1b: Indeedee
+|-damage|p1b: Indeedee|45/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-damage|p2b: Staraptor|158/189|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Regidrago|Dragon Energy|p2a: Ceruledge|[spread] p2b
+|-activate|p2a: Ceruledge|move: Protect
+|-damage|p2b: Staraptor|64/189
+|-damage|p1a: Regidrago|90/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798239704
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2a: Ceruledge|Bitter Blade|p1b: Indeedee
+|-damage|p1b: Indeedee|1/100
+|-damage|p2a: Ceruledge|125/150|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|move|p1a: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Ceruledge|3/150
+|-damage|p2b: Staraptor|0 fnt
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|40/150|[from] item: Sitrus Berry
+|faint|p2b: Staraptor
+|-damage|p1a: Regidrago|80/100|[from] item: Life Orb
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798239706
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Regidrago|Dragon Energy|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|move|p1b: Indeedee|Psychic|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798239708
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Ceruledge|Bitter Blade|p1b: Indeedee
+|-damage|p1b: Indeedee|0 fnt
+|-heal|p2a: Ceruledge|41/150|[from] drain|[of] p1b: Indeedee
+|-damage|p2a: Ceruledge|16/150|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|move|p1a: Regidrago|Dragon Energy|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|-damage|p1a: Regidrago|70/100|[from] item: Life Orb
+|
+|win|Opponent

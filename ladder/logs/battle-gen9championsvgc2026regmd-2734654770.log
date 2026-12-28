@@ -1,0 +1,143 @@
+|t:|1798289936
+|gametype|doubles
+|player|p1|Opponent|169|1683
+|player|p2|Stockvishy|266|1906
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798289962
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Milotic|atk|1
+|-ability|p2a: Milotic|Competitive|boost
+|-boost|p2a: Milotic|spa|2
+|-unboost|p2b: Indeedee|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|turn|1
+|
+|t:|1798289973
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Close Combat|p2b: Indeedee
+|-damage|p2b: Indeedee|90/177
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|-damage|p1b: Staraptor|83/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p1a: Rillaboom|Wood Hammer|p2a: Milotic
+|-supereffective|p2a: Milotic|1
+|-damage|p2a: Milotic|0 fnt
+|faint|p2a: Milotic
+|-damage|p1a: Rillaboom|66/100|[from] Recoil
+|move|p2b: Indeedee|Trick Room|p2b: Indeedee
+|-fieldstart|move: Trick Room|[of] p2b: Indeedee
+|
+|upkeep
+|
+|t:|1798289975
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|turn|2
+|
+|t:|1798289985
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Indeedee|Psychic|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-damage|p1a: Rillaboom|49/100|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|-damage|p1a: Rillaboom|34/100|[from] Recoil
+|move|p2a: Dragonite|Dragon Pulse|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|upkeep
+|
+|t:|1798289986
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798289996
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|move|p2b: Basculegion|Last Respects|p1b: Staraptor
+|-damage|p1b: Staraptor|20/100y
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|45/100
+|-damage|p1b: Staraptor|2/100
+|move|p1b: Staraptor|Brave Bird|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|-damage|p1b: Staraptor|1/100|[from] Recoil
+|
+|upkeep
+|turn|4
+|
+|t:|1798290006
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Kingambit|Iron Head|p2a: Dragonite
+|-activate|p2a: Dragonite|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798290015
+|move|p1a: Kingambit|Iron Head|p2a: Dragonite
+|-damage|p2a: Dragonite|132/168
+|cant|p2a: Dragonite|flinch
+|move|p1b: Staraptor|Close Combat|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|86/168
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|
+|-fieldend|move: Trick Room
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798290023
+|move|p1a: Kingambit|Sucker Punch|p2a: Dragonite
+|-damage|p2a: Dragonite|19/168
+|move|p1b: Staraptor|Close Combat|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Dragonite
+|
+|win|Opponent

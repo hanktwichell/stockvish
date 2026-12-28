@@ -1,0 +1,216 @@
+|t:|1798276954
+|gametype|doubles
+|player|p1|Opponent|102|1793
+|player|p2|Stockvishy|266|1855
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798276962
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Indeedee|atk|1
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798276977
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence|[spread] 
+|-activate|p2a: Salamence|move: Protect
+|-activate|p2b: Arcanine|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798276995
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2a: Salamence|Hyper Voice|p1b: Indeedee|[spread] p1a,p1b
+|-crit|p1a: Regidrago
+|-crit|p1b: Indeedee
+|-damage|p1a: Regidrago|36/100
+|-damage|p1b: Indeedee|42/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Salamence|45/172
+|-damage|p2b: Kingambit|173/207
+|-damage|p1a: Regidrago|26/100|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798277004
+|move|p1a: Regidrago|Protect|p1a: Regidrago
+|-singleturn|p1a: Regidrago|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-damage|p2b: Kingambit|139/207|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|-damage|p2b: Kingambit|119/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798277004
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1798277009
+|switch|p1a: Metagross|Metagross, L50|100/100
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Kingambit|Sucker Punch|p1b: Charizard
+|-hint|Psychic Terrain doesn't affect airborne Pokémon.
+|-damage|p1b: Charizard|40/100
+|-damage|p2b: Kingambit|99/207|[from] item: Life Orb
+|move|p2a: Salamence|Hyper Voice|p1a: Metagross|[spread] p1a,p1b
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|75/100
+|-damage|p1b: Charizard|8/100
+|move|p1b: Charizard|Heat Wave|p2a: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Salamence|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2a: Salamence
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798277011
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798277013
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Metagross|80/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798277015
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Charizard
+|-resisted|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|-damage|p2a: Rillaboom|199/204|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Rillaboom|204/204|[from] Grassy Terrain
+|-heal|p1a: Metagross|86/100|[from] Grassy Terrain
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798277015
+|switch|p1b: Regidrago|Regidrago, L50|26/100
+|turn|7
+|
+|t:|1798277017
+|move|p2b: Arcanine|Extreme Speed|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|move|p1a: Metagross|Stomping Tantrum|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|move|p2a: Rillaboom|High Horsepower|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|25/100
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Metagross|31/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|13/202|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798277019
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Arcanine|Head Smash|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|-weather|none
+|-heal|p1a: Metagross|36/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|25/202|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798277021
+|move|p1a: Metagross|Protect|p1a: Metagross
+|-singleturn|p1a: Metagross|Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Metagross
+|-activate|p1a: Metagross|move: Protect
+|
+|-heal|p1a: Metagross|42/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|37/202|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798277024
+|move|p2b: Arcanine|Extreme Speed|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|29/100
+|move|p1a: Metagross|Iron Head|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Rillaboom|High Horsepower|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|win|Stockvishy

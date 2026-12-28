@@ -1,0 +1,199 @@
+|t:|1798261494
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1707
+|player|p2|Opponent|169|1647
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798261519
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|switch|p2a: Armarouge|Armarouge, L50, M|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Armarouge|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|turn|1
+|
+|t:|1798261530
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Hyper Voice|p2a: Armarouge|[spread] p2a,p2b
+|-damage|p2a: Armarouge|47/100
+|-damage|p2b: Staraptor|43/100
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2a: Armarouge|Expanding Force|p1a: Salamence
+|-damage|p1a: Salamence|71/172
+|-damage|p2a: Armarouge|37/100|[from] item: Life Orb
+|move|p1b: Arcanine|Head Smash|p2a: Armarouge
+|-supereffective|p2a: Armarouge|1
+|-damage|p2a: Armarouge|0 fnt
+|faint|p2a: Armarouge
+|
+|upkeep
+|
+|t:|1798261530
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1798261541
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|44/172
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Kingambit|Iron Head|p1a: Salamence
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|20/100y
+|
+|upkeep
+|
+|t:|1798261541
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|3
+|
+|t:|1798261551
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|move|p1a: Rillaboom|Fake Out|p2b: Indeedee
+|-activate|p2b: Indeedee|move: Psychic Terrain
+|move|p2a: Kingambit|Low Kick|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|34/202
+|move|p1b: Arcanine|Flare Blitz|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798261552
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|43/100
+|turn|4
+|
+|t:|1798261562
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Annihilape
+|-immune|p1a: Annihilape
+|move|p2b: Indeedee|Psychic|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798261572
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2b: Indeedee|Psychic|p1b: Rillaboom
+|-damage|p1b: Rillaboom|156/204
+|
+|-heal|p1b: Rillaboom|168/204|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798261582
+|move|p1b: Rillaboom|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|29/100
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|cant|p2a: Staraptor|flinch
+|move|p1a: Annihilape|Drain Punch|p2b: Indeedee
+|-damage|p2b: Indeedee|38/100
+|-damage|p1a: Annihilape|156/187|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|
+|-heal|p1a: Annihilape|167/187|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|180/204|[from] Grassy Terrain
+|-heal|p2b: Indeedee|45/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798261593
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p1b: Rillaboom|Grassy Glide|p2b: Indeedee
+|-damage|p2b: Indeedee|5/100
+|-damage|p1b: Rillaboom|146/204|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|move|p2a: Staraptor|Brave Bird|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Staraptor|4/100|[from] Recoil
+|move|p1a: Annihilape|Drain Punch|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-heal|p1a: Annihilape|172/187|[from] drain|[of] p2b: Indeedee
+|-damage|p1a: Annihilape|141/187|[from] item: Rocky Helmet|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|-heal|p1a: Annihilape|152/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798261593
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|34/202
+|turn|8
+|
+|t:|1798261602
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-heal|p1b: Arcanine|46/202|[from] Grassy Terrain
+|-heal|p1a: Annihilape|163/187|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798261609
+|move|p2a: Staraptor|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Arcanine
+|move|p1a: Annihilape|Drain Punch|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|-heal|p1a: Annihilape|167/187|[from] drain|[of] p2a: Staraptor
+|faint|p2a: Staraptor
+|
+|win|StockvishMetagross

@@ -1,0 +1,175 @@
+|t:|1798243109
+|gametype|doubles
+|player|p1|StockvishTyranitar|170|2003
+|player|p2|Opponent|170|2007
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|teampreview|4
+|
+|t:|1798243138
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|1
+|
+|t:|1798243161
+|detailschange|p2a: Heatran|Heatran-Mega, L50, M
+|-mega|p2a: Heatran|Heatran|Heatranite
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Heatran
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldend|move: Trick Room
+|
+|upkeep
+|
+|t:|1798243162
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798243182
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|27/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|125/155|[from] item: Life Orb
+|move|p2a: Regidrago|Dragon Energy|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|177/224
+|-damage|p1b: Sneasler|16/155
+|-damage|p2a: Regidrago|17/100|[from] item: Life Orb
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|3
+|
+|t:|1798243194
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Farigiraf|Psychic|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p2b: Farigiraf|Psychic|p1b: Sneasler
+|-supereffective|p1b: Sneasler|2
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798243196
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798243201
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798243202
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798243205
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|103/207
+|
+|-heal|p1b: Kingambit|115/207|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|191/224|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798243207
+|move|p1a: Farigiraf|Helping Hand|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Helping Hand|[of] p1a: Farigiraf
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|29/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|1/207
+|
+|-heal|p1b: Kingambit|13/207|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|205/224|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|35/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|turn|7
+|
+|t:|1798243209
+|move|p2a: Rillaboom|Grassy Glide||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2a: Rillaboom
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1b: Kingambit|25/207|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|219/224|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|41/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798243211
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Rillaboom|Grassy Glide||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p2a: Rillaboom
+|move|p1b: Kingambit|Iron Head|p2a: Rillaboom
+|-damage|p2a: Rillaboom|1/100
+|
+|-heal|p1b: Kingambit|37/207|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|224/224|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|6/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798243213
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|move|p2a: Rillaboom|Grassy Glide|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|24/210
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|StockvishTyranitar

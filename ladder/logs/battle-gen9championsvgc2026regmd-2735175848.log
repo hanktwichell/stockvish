@@ -1,0 +1,141 @@
+|t:|1798395989
+|gametype|doubles
+|player|p1|Opponent|2|2083
+|player|p2|StockvishDragonite|102|1956
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798395997
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|1
+|
+|t:|1798396000
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Whimsicott|[spread] 
+|-activate|p2a: Heatran|move: Protect
+|-activate|p2b: Whimsicott|move: Protect
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798396003
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Heatran|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|13/100
+|move|p1a: Salamence|Hyper Voice|p2a: Heatran|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Heatran|163/198
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/137
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Heatran
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798396005
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|turn|3
+|
+|t:|1798396008
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|move|p1b: Sneasler|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|64/277
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2a: Regidrago|Dragon Energy|p1b: Sneasler|[spread] p1b
+|-immune|p1a: Sylveon
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2a: Regidrago|37/277|[from] item: Life Orb
+|move|p2b: Whimsicott|Moonblast|p1a: Sylveon
+|-damage|p1a: Sylveon|68/100
+|
+|upkeep
+|
+|t:|1798396009
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798396011
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Sylveon|Quick Attack|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798396011
+|switch|p2b: Whimsicott|Whimsicott, L50, M|1/137
+|turn|5
+|
+|t:|1798396014
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1a: Sylveon|Quick Attack|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1b: Basculegion|Last Respects|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798396016
+|move|p2b: Whimsicott|Encore|p1b: Basculegion
+|-start|p1b: Basculegion|Encore
+|move|p1a: Sylveon|Quick Attack|p1b: Basculegion
+|-damage|p1b: Basculegion|82/100
+|move|p1b: Basculegion|Last Respects|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|win|Opponent

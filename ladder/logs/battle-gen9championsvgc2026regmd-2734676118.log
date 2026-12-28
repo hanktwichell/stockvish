@@ -1,0 +1,167 @@
+|t:|1798294651
+|gametype|doubles
+|player|p1|Opponent|2|1696
+|player|p2|Stockvishy|266|1853
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798294660
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|205/205
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798294672
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Basculegion|Wave Crash|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|13/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798294685
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798294700
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|-damage|p2a: Basculegion|198/205|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Basculegion|205/205|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798294701
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|turn|4
+|
+|t:|1798294713
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p2b: Rillaboom|Fake Out|p1a: Regieleki
+|-activate|p1a: Regieleki|move: Protect
+|move|p2a: Basculegion|Wave Crash|p1a: Regieleki
+|-activate|p1a: Regieleki|move: Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|64/204
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Rillaboom|76/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798294726
+|switch|p2a: Kingambit|Kingambit, L50, F|187/207
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regieleki
+|-damage|p1a: Regieleki|50/100g
+|move|p1a: Regieleki|Thunderbolt|p2a: Kingambit
+|-damage|p2a: Kingambit|85/207
+|move|p1b: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|none
+|-heal|p1a: Regieleki|56/100|[from] Grassy Terrain
+|-heal|p2a: Kingambit|97/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798294728
+|switch|p2b: Basculegion|Basculegion, L50, M|205/205
+|turn|6
+|
+|t:|1798294738
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Wave Crash|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Basculegion|144/205|[from] Recoil
+|
+|-heal|p2b: Basculegion|156/205|[from] Grassy Terrain
+|-heal|p2a: Kingambit|109/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798294739
+|switch|p1b: Regieleki|Regieleki, L50|56/100
+|turn|7
+|
+|t:|1798294745
+|move|p1b: Regieleki|Protect|p1b: Regieleki
+|-singleturn|p1b: Regieleki|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Wave Crash|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|-damage|p2b: Basculegion|93/205|[from] Recoil
+|
+|-heal|p1b: Regieleki|61/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|105/205|[from] Grassy Terrain
+|-heal|p2a: Kingambit|121/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798294749
+|switch|p2b: Incineroar|Incineroar, L50, F|172/172
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1b: Regieleki|atk|1
+|move|p2a: Kingambit|Sucker Punch|p1b: Regieleki
+|-damage|p1b: Regieleki|0 fnt
+|faint|p1b: Regieleki
+|-damage|p2a: Kingambit|101/207|[from] item: Life Orb
+|
+|win|Stockvishy

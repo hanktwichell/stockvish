@@ -1,0 +1,85 @@
+|t:|1798282562
+|gametype|doubles
+|player|p1|Stockvishy|266|1748
+|player|p2|Opponent|169|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798282592
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798282618
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|-enditem|p1b: Sneasler|Psychic Seed
+|-boost|p1b: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1a: Metagross|Psychic Fangs|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p2b: Primarina|Ice Beam|p1b: Sneasler
+|-damage|p1b: Sneasler|108/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798282641
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798282666
+|move|p1b: Sneasler|Rock Tomb|p2a: Basculegion
+|-damage|p2a: Basculegion|70/100
+|-unboost|p2a: Basculegion|spe|1
+|move|p1a: Metagross|Psychic Fangs|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Primarina|Moonblast|p1a: Metagross
+|-resisted|p1a: Metagross|1
+|-damage|p1a: Metagross|107/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798282667
+|switch|p2a: Ceruledge|Ceruledge, L50, M|100/100
+|turn|3
+|
+|t:|1798282673
+|move|p1b: Sneasler|Dire Claw|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|move|p1a: Metagross|Psychic Fangs|p2a: Ceruledge
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|win|Stockvishy

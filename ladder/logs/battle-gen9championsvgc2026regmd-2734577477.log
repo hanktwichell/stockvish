@@ -1,0 +1,295 @@
+|t:|1798268834
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1793
+|player|p2|Opponent|2|1781
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798268842
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798268845
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|85/100
+|move|p2a: Regidrago|Draco Meteor|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Raichu
+|cant|p2b: Sneasler|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|36/100
+|
+|upkeep
+|
+|t:|1798268846
+|switch|p1a: Glimmora|Glimmora, L50, M|160/160
+|turn|2
+|
+|t:|1798268849
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|cant|p2b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p1b: Kingambit
+|move|p2a: Regidrago|Draco Meteor|p1a: Glimmora
+|-damage|p1a: Glimmora|70/160
+|-unboost|p2a: Regidrago|spa|2
+|move|p1a: Glimmora|Earth Power|p2b: Farigiraf
+|-damage|p2b: Farigiraf|74/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798268851
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Glimmora
+|-damage|p1a: Glimmora|4/160
+|-unboost|p2a: Regidrago|spa|2
+|move|p1a: Glimmora|Sludge Bomb|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-activate|p2b: Farigiraf|move: Protect
+|
+|upkeep
+|
+|t:|1798268853
+|switch|p2a: Sneasler|Sneasler, L50, M|85/100
+|turn|4
+|
+|t:|1798268855
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2a: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798268856
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798268858
+|switch|p2a: Farigiraf|Farigiraf, L50, F|74/100
+|-status|p2a: Farigiraf|psn
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|26/100 psn
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|51/100 psn|[from] item: Sitrus Berry
+|move|p2b: Primarina|Hyper Voice|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|40/150
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|77/150|[from] item: Sitrus Berry
+|
+|-damage|p2a: Farigiraf|38/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798268861
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2b: Primarina|Hyper Voice|p1b: Ceruledge|[spread] p1a
+|-activate|p1b: Ceruledge|move: Protect
+|-damage|p1a: Kingambit|128/207
+|move|p2a: Farigiraf|Thunderbolt|p1a: Kingambit
+|-damage|p1a: Kingambit|80/207
+|move|p1a: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|47/100
+|
+|-heal|p2b: Primarina|53/100|[from] item: Leftovers
+|-damage|p2a: Farigiraf|26/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798268865
+|move|p1b: Ceruledge|Bitter Blade|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-heal|p1b: Ceruledge|107/150|[from] drain|[of] p2a: Farigiraf
+|faint|p2a: Farigiraf
+|move|p2b: Primarina|Hyper Voice|p1b: Ceruledge|[spread] p1a,p1b
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1a: Kingambit|7/207
+|-damage|p1b: Ceruledge|5/150
+|move|p1a: Kingambit|Iron Head|p2b: Primarina
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|upkeep
+|
+|t:|1798268865
+|switch|p2a: Sneasler|Sneasler, L50, M|85/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2a: Sneasler
+|turn|8
+|
+|t:|1798268868
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798268871
+|move|p2a: Sneasler|Dire Claw|p1b: Ceruledge
+|-resisted|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|10/100
+|
+|upkeep
+|turn|10
+|
+|t:|1798268874
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|11
+|
+|t:|1798268876
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|12
+|
+|t:|1798268878
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|13
+|
+|t:|1798268880
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|14
+|
+|t:|1798268883
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|15
+|
+|t:|1798268885
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|16
+|
+|t:|1798268888
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|17
+|
+|t:|1798268890
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|18
+|
+|t:|1798268893
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|19
+|
+|t:|1798268895
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|20
+|
+|t:|1798268897
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|21
+|
+|t:|1798268899
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Coaching|p2: Primarina|[notarget]
+|-fail|p2a: Sneasler
+|
+|upkeep
+|turn|22
+|
+|t:|1798268901
+|move|p1a: Kingambit|Sucker Punch|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|StockvishMetagross

@@ -1,0 +1,185 @@
+|t:|1798273727
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1856
+|player|p2|Opponent|102|1817
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Raichu, L50, F|
+|teampreview|4
+|
+|t:|1798273748
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798273776
+|switch|p2a: Volcarona|Volcarona, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798273803
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|move|p2b: Raichu|Zap Cannon|p1a: Glimmora
+|-damage|p1a: Glimmora|25/160
+|-status|p1a: Glimmora|par
+|move|p2a: Volcarona|Heat Wave|p1b: Ceruledge|[spread] p1a
+|-start|p1b: Ceruledge|ability: Flash Fire
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|
+|upkeep
+|
+|t:|1798273804
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798273825
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Ceruledge|Bitter Blade|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798273835
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|29/100
+|move|p2b: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2a: Volcarona|Quiver Dance|p2a: Volcarona
+|-boost|p2a: Volcarona|spa|1
+|-boost|p2a: Volcarona|spd|1
+|-boost|p2a: Volcarona|spe|1
+|move|p1b: Ceruledge|Bitter Blade|p2a: Volcarona
+|-damage|p2a: Volcarona|11/100
+|
+|-heal|p2a: Volcarona|18/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798273836
+|switch|p1a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Volcarona|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|5
+|
+|t:|1798273841
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Floette
+|-damage|p2b: Floette|72/100
+|move|p2a: Volcarona|Heat Wave|p1a: Staraptor|[spread] p1a
+|-immune|p1b: Ceruledge|[from] ability: Flash Fire
+|-damage|p1a: Staraptor|87/189
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|-heal|p2a: Volcarona|24/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798273848
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Volcarona
+|-damage|p2a: Volcarona|0 fnt
+|faint|p2a: Volcarona
+|
+|upkeep
+|
+|t:|1798273848
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|29/100
+|turn|7
+|
+|t:|1798273852
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Staraptor|Close Combat|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798273856
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Staraptor|Brave Bird|p2a: Basculegion
+|-damage|p2a: Basculegion|41/100
+|-damage|p1a: Staraptor|49/189|[from] Recoil
+|move|p1b: Ceruledge|Bitter Blade|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Floette|Moonblast|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798273857
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|29/100
+|turn|9
+|
+|t:|1798273859
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|turn|10
+|
+|t:|1798273861
+|move|p2b: Floette|Protect||[still]
+|-fail|p2b: Floette
+|move|p1b: Ceruledge|Bitter Blade|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|win|StockvishMetagross

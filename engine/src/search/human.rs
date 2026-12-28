@@ -689,6 +689,12 @@ impl PreviewNet {
     }
 }
 
+/// The chance that a move left no record, a logistic fit on 14,014 choices of our ladder's opponents and 18,000 of
+/// people's (Dec 25; log loss on the other set better by 0.010 +- 0.002 and 0.014 +- 0.002): a constant, how many hit it
+/// before it moves (at most 2), at least one, the share of its HP they take (at most 2), all of it, its HP, a priority
+/// move, the foes in play. See `HumanModel::seldom_seen`.
+const UNSEEN: [f32; 8] = [-1.336, 0.943, 0.853, 0.396, -0.126, -0.64, -2.611, -1.747];
+
 pub struct HumanModel {
     pub dmg: Dmg,
     pub w: [f32; N],
@@ -706,6 +712,8 @@ pub struct HumanModel {
     pub emb: Option<OptionEmb>,
     /// When present (`preview_net`), the team preview model in place of `preview`'s rates.
     pub preview_net: Option<PreviewNet>,
+    /// what the choices nobody saw were (`seldom_seen`; `"unseen"` in the file)
+    unseen: Option<[f32; 8]>,
 }
 
 fn move_key(name: &str) -> Option<i32> {
@@ -753,8 +761,14 @@ pub fn model() -> Option<&'static HumanModel> {
 }
 
 impl HumanModel {
+    /// A file; with "+unseen" after its name, corrected for the choices no record tells (`seldom_seen`).
     pub fn load(path: &str) -> Option<HumanModel> {
-        HumanModel::from_str(&std::fs::read_to_string(path).ok()?)
+        let (file, unseen) = path.strip_suffix("+unseen").map_or((path, false), |p| (p, true));
+        let mut m = HumanModel::from_str(&std::fs::read_to_string(file).ok()?)?;
+        if unseen {
+            m.unseen = m.unseen.or(Some(UNSEEN));
+        }
+        Some(m)
     }
 
     pub fn from_str(text: &str) -> Option<HumanModel> {
@@ -812,7 +826,83 @@ impl HumanModel {
             base_rate: v.get("base_rate").and_then(|x| x.as_f64()).unwrap_or(-1.5) as f32,
             rates,
             move_rates,
+            unseen: v.get("unseen").and_then(|x| x.as_array()).and_then(|x| {
+                let w: Vec<f32> = x.iter().map_while(|x| x.as_f64().map(|x| x as f32)).collect();
+                w.try_into().ok()
+            }),
         })
+    }
+
+    /// 1 / P(seen) of one option, from its features: how much likelier it is than records say. A Pokémon knocked out (or
+    /// flinched) before it moved left no record of its choice, and nearly every such choice was an attack: Protect goes
+    /// first, and so does a switch. So the model, fitted on the choices that were seen, expects too much Protect of a
+    /// Pokémon in danger. The chance of not being seen: `unseen`, a logistic fit on who hits it first, how hard, its HP
+    /// and the move's priority (`UNSEEN`).
+    fn seldom_seen(&self, o: &SlotChoice, f: &[f32; N]) -> f32 {
+        const AT: [usize; 6] = [idx("ctx_hit_first"), idx("ctx_hit_sum"), idx("ctx_hp"), idx("priority"), idx("ctx_foes"), idx("protect")];
+        let Some(w) = &self.unseen else { return 1.0 };
+        if !matches!(o, SlotChoice::Move { .. }) || f[AT[5]] > 0.0 {
+            return 1.0;
+        }
+        let (first, sum) = (f[AT[0]], f[AT[1]].clamp(0.0, 2.0));
+        let on = |x: bool| x as u8 as f32;
+        let x = [1.0, first.min(2.0), on(first >= 1.0), sum, on(f[AT[1]] >= 1.0), f[AT[2]], on(f[AT[3]] > 0.0), f[AT[4]]];
+        let z: f32 = x.iter().zip(w).map(|(a, b)| a * b).sum();
+        1.0 / (1.0 - (1.0 / (1.0 + (-z).exp())).min(0.95))
+    }
+
+    /// What a Pokémon whose choice left no record chose: the model's chance of each option times that of its not being seen.
+    pub fn probs_unseen(&self, b: &Battle, p: Pos, opts: &[SlotChoice]) -> Vec<f32> {
+        let (q, f) = self.probs_and_features(b, p, opts);
+        let mut out: Vec<f32> = q.iter().zip(opts).zip(&f).map(|((q, o), f)| q * (self.seldom_seen(o, f) - 1.0)).collect();
+        let z: f32 = out.iter().sum();
+        if z > 0.0 {
+            out.iter_mut().for_each(|x| *x /= z);
+        }
+        out
+    }
+
+    /// `joint_probs` as the records have it (`q`, a side's joint `choices`): without the correction for choices unseen.
+    pub fn as_recorded(&self, b: &Battle, side: usize, choices: &[Choice], q: &[f32]) -> Vec<f32> {
+        self.corrected(b, side, choices, q, false)
+    }
+
+    /// And with it, from chances as the records have them (the second look's).
+    pub fn with_unseen(&self, b: &Battle, side: usize, choices: &[Choice], q: &[f32]) -> Vec<f32> {
+        self.corrected(b, side, choices, q, true)
+    }
+
+    fn corrected(&self, b: &Battle, side: usize, choices: &[Choice], q: &[f32], more: bool) -> Vec<f32> {
+        if self.unseen.is_none() {
+            return q.to_vec();
+        }
+        let mut at = [[1f32; 64]; 2];
+        for slot in 0..2 {
+            let p = Pos::new(side, slot);
+            if !b.is_active_alive(p) {
+                continue;
+            }
+            let opts = b.slot_options(side, slot, false);
+            if opts.len() < 2 {
+                continue;
+            }
+            for (o, f) in opts.iter().zip(option_features(b, p, &opts, self.dmg)) {
+                at[slot][slot_key(o)] = self.seldom_seen(o, &f);
+            }
+        }
+        let mut out: Vec<f32> = choices
+            .iter()
+            .zip(q)
+            .map(|(c, q)| {
+                let k = at[0][slot_key(&c.slots[0])] * at[1][slot_key(&c.slots[1])];
+                if more { q * k } else { q / k }
+            })
+            .collect();
+        let z: f32 = out.iter().sum();
+        if z > 0.0 {
+            out.iter_mut().for_each(|x| *x /= z);
+        }
+        out
     }
 
     fn rate(&self, sp: SpeciesId, mv: i32) -> f32 {
@@ -950,6 +1040,13 @@ impl HumanModel {
                     if let (Some(a), Some(bb)) = (per[0].1.get(i[0]), per[1].1.get(i[1])) {
                         let g = pair_features(&c.slots[0], &c.slots[1], a, bb);
                         x *= g.iter().zip(&self.w_pair).map(|(u, v)| u * v).sum::<f32>().exp();
+                    }
+                }
+                if self.unseen.is_some() {
+                    for k in 0..2 {
+                        if let Some(f) = per[k].1.get(i[k]) {
+                            x *= self.seldom_seen(&c.slots[k], f);
+                        }
                     }
                 }
                 x

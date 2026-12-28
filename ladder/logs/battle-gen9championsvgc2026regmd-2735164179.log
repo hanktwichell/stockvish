@@ -1,0 +1,126 @@
+|t:|1798394069
+|gametype|doubles
+|player|p1|Opponent|170|1716
+|player|p2|Stockvishy|170|1657
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragapult, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798394077
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|1
+|
+|t:|1798394081
+|move|p1b: Kingambit|Sucker Punch|p2b: Arcanine
+|-damage|p2b: Arcanine|114/202
+|move|p1a: Dragapult|Will-O-Wisp|p2a: Annihilape
+|-status|p2a: Annihilape|brn
+|move|p2a: Annihilape|Drain Punch|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|41/100
+|move|p2b: Arcanine|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-damage|p2a: Annihilape|176/187 brn|[from] brn
+|upkeep
+|
+|t:|1798394081
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|turn|2
+|
+|t:|1798394085
+|switch|p1a: Camerupt|Camerupt, L50, M|100/100
+|move|p2b: Arcanine|Flare Blitz|p1b: Farigiraf
+|-damage|p1b: Farigiraf|51/100
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-damage|p2a: Annihilape|165/187 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798394088
+|detailschange|p1a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1a: Camerupt|Camerupt|Cameruptite
+|move|p1a: Camerupt|Heat Wave|p2a: Annihilape|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Annihilape|71/187 brn
+|-damage|p2b: Arcanine|83/202
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|117/187 brn|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Psychic|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|move|p2b: Arcanine|Head Smash|p1a: Camerupt
+|-damage|p1a: Camerupt|20/100y
+|
+|upkeep
+|
+|t:|1798394091
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p1b: Farigiraf|Grassy Seed
+|-boost|p1b: Farigiraf|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798394093
+|move|p1a: Camerupt|Heat Wave|p2b: Arcanine|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Rillaboom|4/204
+|-damage|p2b: Arcanine|54/202
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Arcanine|Head Smash|p1a: Camerupt
+|-damage|p1a: Camerupt|0 fnt
+|faint|p1a: Camerupt
+|
+|-heal|p1b: Farigiraf|57/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|66/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798394094
+|switch|p1a: Dragapult|Dragapult, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798394096
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Arcanine|Head Smash|p1a: Dragapult
+|-damage|p1a: Dragapult|0 fnt
+|faint|p1a: Dragapult
+|
+|win|Stockvishy

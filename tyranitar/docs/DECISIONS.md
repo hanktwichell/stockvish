@@ -1,0 +1,77 @@
+# Tyranitar: decisions
+
+Added to at the end; an overturned decision gets a new entry that names it. "Recorded 2026-12-27" means the date it was made is not recorded.
+Evidence for the versions is in [PLAYER.md](PLAYER.md).
+
+## Recorded 2026-12-27: a second engine, Tyranitar (owner)
+- What: build it from scratch; its strength to come from team-building spreads tuned to the ever-changing meta; stronger than Dragonite. The owner named it.
+- Why: the owner's brief; reason not given beyond it.
+
+## Recorded 2026-12-27: keep improving; a near-even version may go on the ladder (owner)
+- What: keep improving. A version close to even within the error may go on the ladder anyway (said for v1.5).
+- Why: reason not given.
+
+## 2026-12-25: judge positions with a larger network, taught largely by Salamence's (v1.9, session)
+- Why and evidence: Salamence's judged winners much better; v1.9 beat the build before it 899-701. Overturned by the next entry.
+
+## 2026-12-26: teach the judge by results, not by another engine's opinion (v1.10, session; replaces the entry above)
+- Evidence: smaller error against played-out win chances; 849-751 against v1.9 at 2 s a move.
+- Rejected: several changes that won at 0.5 s a move and not at 2 s. Lesson: test at the time it will play with.
+
+## 2026-12-27: always the likeliest action; predictions inside a turn only on the ladder; a larger judge (v1.11, session)
+- Why: better judges alone came out even. Playing the favourite was the gain (+4.6 ± 2.5 points a game). Predictions in a turn's search hurt a
+  little against engines and are worth about +1.0 points a turn on the ladder, so `TYR_TURN` is a ladder setting (0.95 there, unset otherwise).
+- Evidence: 888-712 against v1.10; no better on real ladder turns.
+- Rejected: drawing from the mix in a turn; real dice in the first turn's game; a Protect bonus; a wider first game.
+
+## Recorded 2026-12-27: run v1.12, v1.13 and v1.14 as a chain without asking in between (owner)
+- What: each is sent to the Integrator session when it passes, put on both ladders when the Integrator merges it, then the next is started.
+  Nothing after v1.14 is authorised.
+- Why: reason not given.
+
+## 2026-12-27: pass rule for these versions (session, told to the owner)
+Against the previous version:
+1. Beats it at 2 s a move over open and hidden games together and isn't behind in either: up to 3,200 fresh games, half open and half hidden,
+   scored only at 1,600 (needs z >= 2.80, about 53.5%) and at 3,200 (z >= 1.977, about 51.75%).
+   For v1.12 a second way to pass this point, announced before any results: win chance on real ladder turns up by more than the error margin with
+   no judge clearly against it, **and** not behind v1.11 in games with the exact ladder setup.
+2. No worse than the previous version against Salamence v1.0 and Dragonite v1.7 on the same games.
+3. Unit tests and ladder safety checks: no errors, illegal moves, fallbacks or slow moves over 420 games.
+
+If it fails it is not sent, and the owner is told why. Why this rule: reason not given.
+
+## 2026-12-27: refit both predictors with every version and weigh the newest games more (session)
+- Why: the ladder changes; the picks predictor fitted on 7,439 older games had gone stale (surprise 4.09; refitted 3.12; even guessing 4.41).
+
+## 2026-12-27: don't tell the turn predictor who the opponent is or its exact team (session)
+- Why: surprise 1.880 against 1.895, not worth it, although 90% of ladder games are against ten opponents.
+- Not tried: averaging several predictors.
+
+## 2026-12-27: a best-of-three predictor only if clearly better on the newest best-of-three games (session)
+- Why: that ladder has open team sheets and the predictors never learned from it. Rule set before fitting.
+
+## 2026-12-27: add `press`, a 0.05 bonus for winning sooner, to the v1.12 candidate (session)
+- Why: v1.11 dawdles in won games. Against a random player: mean turns 5.13 to 4.58, games over ten turns 14 to 3 of 600, lost 4 to 1.
+- State: in the candidate only (not pushed); it stands or falls with v1.12.
+
+## Recorded 2026-12-27: leave the live opponent memory files alone for now (who decided: not recorded)
+- Why: whether to correct them after an old memory bug is a question waiting for the owner, via the Integrator.
+
+## 2026-12-27: a pair of predictors for each ladder, chosen by `TYR_LADDER=open` (v1.12 candidate, session)
+- Why: each ladder does best with its own. A joint picks predictor scored 3.28 against 3.12 on the normal ladder (surprise, lower is better).
+- The best-of-three pair is fitted on both ladders' games with best of three weighted more. On the newest 1,749 games: turns 2.134 to 1.924, picks
+  3.776 to 2.724; on 5,396 turns +1.01 ± 0.34, +0.67 ± 0.30, +1.23 ± 0.43 points a turn over v1.11's settings (three judges). This meets the
+  entry "a best-of-three predictor only if clearly better".
+- Rejected: one joint pair for both ladders.
+
+## 2026-12-27: v1.12 counts on the ladder's predictors from the start: `TYR_TRUST=0.9/0.02/0.05/0.95` (session)
+- Replaces v1.11's starting trusts for this candidate (normal 0.65/0.05/0.2, best of three 0.3/0.05/0.5); `TYR_TURN=0.95` stays.
+- Why: on 12,493 unseen turns 0.9 was even or slightly better than 0.65 (+0.12 ± 0.13, +0.13 ± 0.13, +0.01 ± 0.19 points a turn), meeting the
+  rule set before the run.
+
+## 2026-12-27: ship networks refitted on everything, the test games included (session)
+- Why: predictors go stale within days. Consequence: scores on those games no longer count for the shipped files.
+
+## 2026-12-27: the v1.12 candidate is frozen and its pass checks started (session)
+- Same pass rule as above. Its first half by the second route (gain on real ladder turns, no judge against) is met on both ladders; games against
+  v1.11 with the ladder setup, against Salamence and Dragonite, safety checks and unit tests are still to come.

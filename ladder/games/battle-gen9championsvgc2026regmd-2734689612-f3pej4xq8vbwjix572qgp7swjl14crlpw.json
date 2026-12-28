@@ -1,0 +1,179 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2734689612-f3pej4xq8vbwjix572qgp7swjl14crlpw",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-26T15:02:14.000Z",
+ "version": "1.5",
+ "arm": "lookahead",
+ "result": "win",
+ "turns": 2,
+ "openSheets": false,
+ "showdownReplay": null,
+ "us": {
+  "name": "Stockvishy",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff (Kingambit)",
+  "ratingBefore": 1681,
+  "ratingAfter": 1697,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Basculegion"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Basculegion"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Dazzling Gleam"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1603,
+  "preview": [
+   "Dragonite",
+   "Garchomp",
+   "Rillaboom",
+   "Kingambit",
+   "Sneasler",
+   "Basculegion"
+  ],
+  "brought": [
+   "Sneasler",
+   "Kingambit"
+  ],
+  "leads": [
+   "Sneasler",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Dire Claw"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Sucker Punch"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=lookahead:te=5:op:hb:tp",
+  "decisions": 3,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1526",
+   "engine": true,
+   "info": [
+    "playouts 10124 value 0.682",
+    "oppbring {\"mons\":[{\"name\":\"Dragonite\",\"lead\":0.356,\"bring\":0.688},{\"name\":\"Garchomp\",\"lead\":0.246,\"bring\":0.591},{\"name\":\"Rillaboom\",\"lead\":0.322,\"bring\":0.602},{\"name\":\"Kingambit\",\"lead\":0.229,\"bring\":0.597},{\"name\":\"Sneasler\",\"lead\":0.550,\"bring\":0.767},{\"name\":\"Basculegion\",\"lead\":0.297,\"bring\":0.755}],\"leads\":[{\"lead\":[\"Dragonite\",\"Sneasler\"],\"p\":0.154},{\"lead\":[\"Rillaboom\",\"Sneasler\"],\"p\":0.117},{\"lead\":[\"Sneasler\",\"Basculegion\"],\"p\":0.108},{\"lead\":[\"Kingambit\",\"Sneasler\"],\"p\":0.090},{\"lead\":[\"Garchomp\",\"Sneasler\"],\"p\":0.081}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1526",
+     "p": 0.995
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 54008 rows 68 cols 54 dets 4 value 0.461 time 2017 human 0.720"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 2 1",
+     "p": 0.392
+    },
+    {
+     "choice": "move 4 mega, move 2 1",
+     "p": 0.229
+    },
+    {
+     "choice": "move 4 mega, move 3 1",
+     "p": 0.215
+    },
+    {
+     "choice": "move 1 mega, move 3 1",
+     "p": 0.107
+    },
+    {
+     "choice": "move 1 mega, switch 3",
+     "p": 0.055
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.467",
+    "sims 81058 rows 26 cols 46 dets 4 value 0.931 time 2009 human 0.420"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 0.874
+    },
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.126
+    }
+   ],
+   "obvious": false
+  }
+ ]
+}

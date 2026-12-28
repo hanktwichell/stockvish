@@ -1,0 +1,168 @@
+|t:|1798384634
+|gametype|doubles
+|player|p1|Stockvishy|170|1699
+|player|p2|Opponent|265|1656
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Latios, L50, M|
+|teampreview|4
+|
+|t:|1798384660
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Annihilape|Annihilape, L50, F|187/187
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Latios|Latios, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Latios|atk|1
+|turn|1
+|
+|t:|1798384671
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Annihilape|Rage Fist|p2b: Latios
+|-supereffective|p2b: Latios|1
+|-damage|p2b: Latios|0 fnt
+|faint|p2b: Latios
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|
+|t:|1798384671
+|switch|p2b: Primarina|Primarina, L50, F|100/100
+|turn|2
+|
+|t:|1798384681
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Salamence|Hyper Voice|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-damage|p2b: Primarina|64/100
+|move|p1b: Annihilape|Rage Fist|p2b: Primarina
+|-damage|p2b: Primarina|30/100
+|move|p2b: Primarina|Moonblast|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|-heal|p2b: Primarina|36/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798384684
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|3
+|
+|t:|1798384694
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|44/202
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1a: Arcanine|Flare Blitz|p2a: Staraptor
+|-damage|p2a: Staraptor|56/100
+|move|p1b: Annihilape|Rage Fist|p2b: Primarina
+|-damage|p2b: Primarina|1/100
+|move|p2b: Primarina|Moonblast|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|41/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|87/187|[from] item: Sitrus Berry
+|
+|-heal|p2b: Primarina|6/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798384705
+|move|p2a: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2a: Staraptor|41/100|[from] Recoil
+|move|p1a: Arcanine|Head Smash|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Primarina|Moonblast|p1a: Arcanine
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|-heal|p2b: Primarina|12/100|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|
+|t:|1798384707
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|5
+|
+|t:|1798384710
+|move|p2a: Rillaboom|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|180/204
+|cant|p1a: Rillaboom|flinch
+|move|p2b: Primarina|Moonblast|p1a: Rillaboom
+|-damage|p1a: Rillaboom|113/204
+|
+|-heal|p1a: Rillaboom|125/204|[from] Grassy Terrain
+|-heal|p2b: Primarina|18/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|24/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798384713
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|56/204
+|-damage|p2a: Rillaboom|88/100|[from] Recoil
+|
+|-heal|p2a: Rillaboom|94/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|68/204|[from] Grassy Terrain
+|-heal|p2b: Primarina|29/100|[from] Grassy Terrain
+|-heal|p2b: Primarina|35/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798384715
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2a: Rillaboom|83/100|[from] Recoil
+|
+|win|Opponent

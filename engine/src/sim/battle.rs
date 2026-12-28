@@ -318,7 +318,30 @@ impl Battle {
         Some(a)
     }
 
+    /// A battle stopped in the middle of a turn for a self-switch (U-turn, Eject Button), rebuilt from what the players
+    /// see: `choices` are the moves still to come this turn (Pass for those who have acted), which the turn goes on with
+    /// after the switch, then the end of the turn.
+    pub fn resume_turn(&mut self, cx: &mut Ctx, choices: [Choice; 2]) {
+        self.queue_choices(cx, choices);
+        // (Mega Evolutions and charging messages came before any move)
+        let q: Vec<Action> = self.queue[..self.qlen as usize].iter().filter(|a| matches!(a.kind, ActionKind::Move | ActionKind::Residual)).copied().collect();
+        self.qlen = q.len() as u8;
+        self.queue[..q.len()].copy_from_slice(&q);
+    }
+
     fn start_turn(&mut self, cx: &mut Ctx, choices: [Choice; 2]) {
+        self.queue_choices(cx, choices);
+        self.update_queue_speeds();
+        self.sort_queue(cx);
+        // Showdown's 'beforeTurn' action runs first; the gen 8+ re-sort follows it when a move is next
+        if self.qlen > 0 && self.queue[0].kind == ActionKind::Move {
+            self.update_queue_speeds();
+            self.sort_queue(cx);
+        }
+        self.run(cx);
+    }
+
+    fn queue_choices(&mut self, cx: &mut Ctx, choices: [Choice; 2]) {
         self.qlen = 0;
         // the 'gem' volatiles (duration 1) ended with the last turn's residuals
         for s in 0..2 {
@@ -475,14 +498,6 @@ impl Battle {
                 self.queue[i].frac_priority = frac;
             }
         }
-        self.update_queue_speeds();
-        self.sort_queue(cx);
-        // Showdown's 'beforeTurn' action runs first; the gen 8+ re-sort follows it when a move is next
-        if self.qlen > 0 && self.queue[0].kind == ActionKind::Move {
-            self.update_queue_speeds();
-            self.sort_queue(cx);
-        }
-        self.run(cx);
     }
 
     /// The priority part of Showdown's getActionSpeed (ModifyPriority: Prankster, Gale Wings, Triage, Grassy

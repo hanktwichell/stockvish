@@ -1,6 +1,6 @@
 # Outside work in this repository
 
-Stockvish itself is under the [GNU AGPL, version 3](LICENSE). These parts come from others and keep their own licences.
+Stockvish itself is under the [GNU AGPL, version 3](LICENSE), except Fair Play's Showdown plugin file, which is MIT. These parts come from others and keep their own licences.
 
 | What | Where | Licence |
 |---|---|---|
@@ -11,6 +11,7 @@ Stockvish itself is under the [GNU AGPL, version 3](LICENSE). These parts come f
 | Rust packages itoa, serde, serde_json and zmij, and Rust's standard library | The compiled programs `app/site/games.wasm`, `app/site/engine/vgc.wasm`, `review/vgc.wasm` | MIT, the same terms (zmij: MIT only; the others also Apache 2.0) |
 | Rust package memchr | The same programs | MIT, the same terms. Copyright (c) 2015 Andrew Gallant |
 | hashbrown, dlmalloc and Unicode's tables, inside Rust's standard library | The same programs | MIT (Copyright (c) 2016 Amanieu d'Antras; Copyright (c) 2014 Alex Crichton) and the Unicode licence. Full texts: `app/site/LICENSES.txt` |
+| [pikapro](https://github.com/spedr/pikapro-engine) 0.3.0: a battle simulator for Gen 9 in Rust, with a few additions of ours | `ditto/singles/vendor/pikapro/` | MIT, the same terms. Copyright (c) 2026 The pikapro contributors. `LICENSE`, `THIRD_PARTY_NOTICES` and `SOURCE.md` (what we changed) are next to the files |
 | Besley and Source Sans 3 (fonts) | `app/web/fonts/`, `app/site/fonts/` | SIL Open Font License, next to the fonts |
 | Tesseract.js (reads text in pictures) | `app/web/ocr/`, `app/site/ocr/` | Apache 2.0, next to the files |
 

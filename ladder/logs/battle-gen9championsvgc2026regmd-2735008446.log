@@ -1,0 +1,94 @@
+|t:|1798359659
+|gametype|doubles
+|player|p1|Stockvishy|170|1569
+|player|p2|Opponent|170|1546
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798359683
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|137/137
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Basculegion|Basculegion-F, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798359700
+|detailschange|p2b: Raichu|Raichu-Mega-X, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite X
+|-fieldstart|move: Electric Terrain|[from] ability: Electric Surge|[of] p2b: Raichu
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Raichu|Fake Out|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Basculegion|Ice Beam|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798359708
+|move|p2b: Raichu|Feint|p1a: Whimsicott
+|-damage|p1a: Whimsicott|113/137
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2b: Raichu|[spread] p2a,p2b
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|move|p2a: Basculegion|Ice Beam|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|66/277
+|
+|upkeep
+|
+|t:|1798359714
+|switch|p2b: Pelipper|Pelipper, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Pelipper
+|turn|3
+|
+|t:|1798359721
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-enditem|p2b: Sneasler|Electric Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Electric Seed
+|move|p1a: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1b: Regidrago|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Sneasler
+|-damage|p1b: Regidrago|39/277|[from] item: Life Orb
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798359725
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|turn|4
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

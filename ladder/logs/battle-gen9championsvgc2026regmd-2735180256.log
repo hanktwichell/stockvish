@@ -1,0 +1,113 @@
+|t:|1798396699
+|gametype|doubles
+|player|p1|Opponent|101|1614
+|player|p2|Stockvishy|170|1623
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798396708
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Whimsicott|Whimsicott, L50, F|137/137
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798396717
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2a: Sneasler|Close Combat|p1a: Staraptor
+|-damage|p1a: Staraptor|42/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1b: Gholdengo|Nasty Plot|p1b: Gholdengo
+|-boost|p1b: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|129/137|[from] Sandstorm
+|-damage|p2a: Sneasler|146/155|[from] Sandstorm
+|-damage|p1a: Staraptor|37/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798396727
+|switch|p2a: Charizard|Charizard, L50, F|155/155
+|move|p2b: Whimsicott|Moonblast|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Gholdengo|Shadow Ball|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|-damage|p1b: Gholdengo|90/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Whimsicott|121/137|[from] Sandstorm
+|upkeep
+|
+|t:|1798396730
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|turn|3
+|
+|t:|1798396738
+|move|p2b: Whimsicott|Moonblast|p1b: Gholdengo
+|-resisted|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|76/100
+|move|p2a: Regidrago|Earth Power|p1b: Gholdengo
+|-supereffective|p1b: Gholdengo|1
+|-damage|p1b: Gholdengo|14/100
+|-unboost|p1b: Gholdengo|spd|1
+|-damage|p2a: Regidrago|250/277|[from] item: Life Orb
+|move|p1a: Excadrill|High Horsepower|p2a: Regidrago
+|-damage|p2a: Regidrago|69/277
+|move|p1b: Gholdengo|Make It Rain|p2a: Regidrago|[spread] p2a,p2b
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2a: Regidrago|0 fnt
+|-damage|p2b: Whimsicott|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Regidrago
+|faint|p2b: Whimsicott
+|-damage|p1b: Gholdengo|4/100|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798396741
+|switch|p2a: Sneasler|Sneasler, L50, F|146/155
+|turn|4
+|
+|t:|1798396745
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p2a: Sneasler|Rock Tomb|p1b: Gholdengo
+|-activate|p1b: Gholdengo|move: Protect
+|move|p1a: Excadrill|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|Opponent

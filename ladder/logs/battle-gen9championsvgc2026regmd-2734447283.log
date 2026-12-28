@@ -1,0 +1,136 @@
+|t:|1798242182
+|gametype|doubles
+|player|p1|Opponent|102|1554
+|player|p2|StockvishMetagross|265|1615
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798242189
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798242192
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Dire Claw|p1a: Charizard
+|-damage|p1a: Charizard|38/100
+|-status|p1a: Charizard|psn
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p1a: Charizard|Weather Ball|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|132/168
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Charizard|25/100 psn|[from] psn
+|upkeep
+|
+|t:|1798242193
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798242197
+|move|p2a: Dragonite|Dragon Pulse|p1b: Garchomp
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|28/100
+|move|p2b: Basculegion|Last Respects|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|move|p1a: Charizard|Heat Wave|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Dragonite|78/168
+|-damage|p2b: Basculegion|138/210
+|-status|p2a: Dragonite|brn
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Charizard|13/100 psn|[from] psn
+|-damage|p2a: Dragonite|68/168 brn|[from] brn
+|upkeep
+|
+|t:|1798242201
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|turn|3
+|
+|t:|1798242206
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Dragonite
+|-damage|p2a: Dragonite|5/168 brn
+|move|p2a: Dragonite|Heat Wave|p1a: Charizard|[spread] p1b
+|-activate|p1a: Charizard|move: Protect
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|7/100
+|-status|p1b: Kingambit|brn
+|move|p2b: Basculegion|Last Respects|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-damage|p1a: Charizard|1/100 psn|[from] psn
+|-damage|p2a: Dragonite|0 fnt|[from] brn
+|faint|p2a: Dragonite
+|upkeep
+|
+|t:|1798242208
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|4
+|
+|t:|1798242211
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|move|p2a: Indeedee|Psychic|p1a: Charizard
+|-damage|p1a: Charizard|0 fnt
+|faint|p1a: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798242213
+|move|p2a: Indeedee|Follow Me|p2a: Indeedee
+|-singleturn|p2a: Indeedee|move: Follow Me
+|move|p1b: Floette|Light of Ruin|p2a: Indeedee
+|-damage|p2a: Indeedee|42/177
+|-damage|p1b: Floette|54/100|[from] Recoil
+|move|p2b: Basculegion|Last Respects|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|win|StockvishMetagross

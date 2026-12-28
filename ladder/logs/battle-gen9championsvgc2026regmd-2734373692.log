@@ -1,0 +1,181 @@
+|t:|1798229645
+|gametype|doubles
+|player|p1|Opponent|unknownf|1462
+|player|p2|StockvishMetagross|265|1385
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Regieleki, L50|
+|poke|p1|Grimmsnarl, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798229682
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Grimmsnarl|Grimmsnarl, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Excadrill|atk|1
+|-unboost|p1b: Grimmsnarl|atk|1
+|turn|1
+|
+|t:|1798229692
+|switch|p1a: Regieleki|Regieleki, L50|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Grimmsnarl|Reflect|p1b: Grimmsnarl
+|-sidestart|p1: Opponent|Reflect
+|move|p2b: Staraptor|Close Combat|p1a: Regieleki
+|-damage|p1a: Regieleki|49/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Kingambit|Iron Head|p1b: Grimmsnarl
+|-supereffective|p1b: Grimmsnarl|1
+|-damage|p1b: Grimmsnarl|34/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798229703
+|move|p2a: Kingambit|Sucker Punch|p1a: Regieleki
+|-damage|p1a: Regieleki|5/100
+|move|p1a: Regieleki|Thunderbolt|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|49/189
+|move|p2b: Staraptor|Close Combat|p1b: Grimmsnarl
+|-damage|p1b: Grimmsnarl|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Grimmsnarl
+|
+|upkeep
+|
+|t:|1798229716
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|turn|3
+|
+|t:|1798229720
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Excadrill|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|10/189
+|move|p2b: Staraptor|Close Combat|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-enditem|p1b: Excadrill|Focus Sash
+|-damage|p1b: Excadrill|1/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|0 fnt|[from] Sandstorm
+|faint|p2b: Staraptor
+|upkeep
+|
+|t:|1798229720
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|turn|4
+|
+|t:|1798229734
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p1a: Tyranitar|Protect|p1a: Tyranitar
+|-singleturn|p1a: Tyranitar|Protect
+|move|p2b: Raichu|Fake Out|p1a: Tyranitar
+|-activate|p1a: Tyranitar|move: Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Raichu|129/137|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798229738
+|switch|p1b: Regieleki|Regieleki, L50|5/100
+|detailschange|p1a: Tyranitar|Tyranitar-Mega, L50, M
+|-mega|p1a: Tyranitar|Tyranitar|Tyranitarite
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Raichu|Focus Blast|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|32/100
+|move|p1a: Tyranitar|Rock Slide|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|183/207
+|-damage|p2b: Raichu|33/137
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Regieleki|0 fnt|[from] Sandstorm
+|-damage|p2b: Raichu|25/137|[from] Sandstorm
+|faint|p1b: Regieleki
+|upkeep
+|
+|t:|1798229752
+|switch|p1b: Excadrill|Excadrill, L50, F|1/100
+|turn|6
+|
+|t:|1798229757
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Raichu|Focus Blast|p1a: Tyranitar|[miss]
+|-miss|p2b: Raichu|p1a: Tyranitar
+|move|p1a: Tyranitar|Rock Slide|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|160/207
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798229758
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|turn|7
+|
+|t:|1798229763
+|move|p1b: Excadrill|Protect||[still]
+|-fail|p1b: Excadrill
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Glimmora|Earth Power|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|1
+|-damage|p1a: Tyranitar|1/100
+|move|p1a: Tyranitar|Knock Off|p2b: Glimmora
+|-damage|p2b: Glimmora|67/160
+|-activate|p2b: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|-enditem|p2b: Glimmora|Focus Sash|[from] move: Knock Off|[of] p1a: Tyranitar
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798229773
+|move|p2a: Kingambit|Sucker Punch|p1b: Excadrill
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p2b: Glimmora|Power Gem|p1a: Tyranitar
+|-damage|p1a: Tyranitar|0 fnt
+|faint|p1a: Tyranitar
+|
+|win|StockvishMetagross

@@ -1,0 +1,8 @@
+[package]
+name = "webstd"
+version = "0.1.0"
+edition = "2021"
+description = "The parts of std an engine's program needs and WebAssembly lacks: clock, environment, files, standard input and output, threads"
+license = "AGPL-3.0-only"
+
+[dependencies]

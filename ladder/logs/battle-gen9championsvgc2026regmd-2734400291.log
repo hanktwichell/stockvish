@@ -1,0 +1,190 @@
+|t:|1798234115
+|gametype|doubles
+|player|p1|StockvishDragonite|170|2061
+|player|p2|Opponent|266|1890
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798234123
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|159/159
+|switch|p1b: Staraptor|Staraptor, L50, F|192/192
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Froslass|Froslass, L50, F|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Froslass|atk|1
+|turn|1
+|
+|t:|1798234125
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2b: Froslass|Froslass-Mega, L50, F
+|-mega|p2b: Froslass|Froslass|Froslassite
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a
+|-immune|p1b: Ninetales
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|121/207
+|move|p2b: Froslass|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-resisted|p1b: Ninetales|1
+|-damage|p1a: Kingambit|76/207
+|-damage|p1b: Ninetales|109/149
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798234127
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Ninetales|[spread] 
+|-activate|p1a: Kingambit|move: Protect
+|-immune|p1b: Ninetales
+|move|p2b: Froslass|Aurora Veil|p2b: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Ninetales|Blizzard|p2b: Froslass|[spread] p2a,p2b
+|-supereffective|p2a: Regidrago|1
+|-resisted|p2b: Froslass|1
+|-damage|p2a: Regidrago|47/100
+|-damage|p2b: Froslass|87/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798234129
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|move|p2b: Froslass|Protect|p2b: Froslass
+|-singleturn|p2b: Froslass|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Ninetales|Blizzard|p2b: Froslass|[spread] p2a
+|-activate|p2b: Froslass|move: Protect
+|-damage|p2a: Sneasler|67/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798234132
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Froslass|Blizzard|p1b: Ninetales|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|73/149
+|move|p2a: Sneasler|Close Combat|p1b: Ninetales
+|-damage|p1b: Ninetales|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Ninetales
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798234134
+|switch|p1b: Glimmora|Glimmora, L50, M|159/159
+|turn|5
+|
+|t:|1798234138
+|move|p1a: Kingambit|Sucker Punch|p2b: Froslass
+|-supereffective|p2b: Froslass|1
+|-damage|p2b: Froslass|21/100
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|move|p2b: Froslass|Blizzard|p1b: Glimmora
+|-damage|p1b: Glimmora|51/159
+|move|p1b: Glimmora|Earth Power|p2b: Froslass
+|-damage|p2b: Froslass|0 fnt
+|faint|p2b: Froslass
+|
+|-weather|none
+|upkeep
+|
+|t:|1798234140
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|6
+|
+|t:|1798234142
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Glimmora|Spiky Shield|p1b: Glimmora
+|-singleturn|p1b: Glimmora|move: Protect
+|move|p2a: Sneasler|Close Combat|p1b: Glimmora
+|-activate|p1b: Glimmora|move: Protect
+|-damage|p2a: Sneasler|54/100|[from] Spiky Shield|[of] p1b: Glimmora
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p2b: Basculegion|Wave Crash|p1a: Staraptor
+|-damage|p1a: Staraptor|98/192
+|-damage|p2b: Basculegion|84/100|[from] Recoil
+|
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|7
+|
+|t:|1798234144
+|move|p2b: Basculegion|Aqua Jet|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p2a: Sneasler|Dire Claw|p1a: Staraptor
+|-damage|p1a: Staraptor|44/192
+|move|p1a: Staraptor|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798234145
+|switch|p2a: Regidrago|Regidrago, L50|47/100
+|-status|p2a: Regidrago|psn
+|turn|8
+|
+|t:|1798234147
+|move|p1a: Staraptor|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Regidrago
+|move|p2b: Basculegion|Last Respects|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|
+|win|Opponent

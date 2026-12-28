@@ -475,9 +475,9 @@ Tyranitar's spreads are 6.1 ± 2.1 ahead of the current ones.
 | Both changes (`best.txt`) | 61.0 ± 2.0 | 65.2 ± 1.5 | 55.9 ± 3.0 |
 | Current | 61.5 ± 2.0 | 62.0 ± 1.5 | 52.6 ± 3.0 |
 
-Over both tournament fields the new spreads gain 5.5 ± 1.7. They do nothing for the bad matchup with Regidrago + Charizard (+1.1 ± 4.2). On the ladder Tyranitar v1.8 went 162-90 with this exact version (1890 ± 27, after taking out the ladder's drift: TEAMS.md), but no engine has played both sets of spreads there, so that record doesn't compare them. Stat Points aren't public, so real matches can't test it either.
+Over both tournament fields the new spreads gain 5.5 ± 1.7. They do nothing for the bad matchup with Regidrago + Charizard (+1.1 ± 4.2). On the ladder Tyranitar v1.8 went 162-90 with this exact version (1897 ± 28, after taking out the ladder's drift: TEAMS.md), but no engine has played both sets of spreads there, so that record doesn't compare them. Stat Points aren't public, so real matches can't test it either.
 
-The changes: Annihilape 32 HP / 2 Def / 32 SpD Careful (was 2 HP / 32 Atk / 4 Def / 28 SpD Adamant), Mega Raichu-Y 27 HP / 7 SpD / 32 Spe (was 2 HP / 32 SpA / 32 Spe), Arcanine-Hisui 1 HP / 31 Atk / 3 SpD / 31 Spe (was 32 HP / 32 Atk / 2 Def), Rillaboom 20 HP / 32 Atk / 14 SpD (was 29 HP / 32 Atk / 5 Def). Kingambit moves two points and Salamence none. The paste is `results/candidates/salamence-final/g-tyranitar-spreads.txt`.
+The changes: Annihilape 32 HP / 2 Def / 32 SpD Careful (was 2 HP / 32 Atk / 4 Def / 28 SpD Adamant), Mega Raichu-Y 27 HP / 7 SpD / 32 Spe (was 2 HP / 32 SpA / 32 Spe), Arcanine-Hisui 1 HP / 31 Atk / 3 SpD / 31 Spe (was 32 HP / 32 Atk / 2 Def), Rillaboom 20 HP / 32 Atk / 14 SpD (was 29 HP / 32 Atk / 5 Def). Kingambit moves two points and Salamence none. The paste is `teams/salamence-kingambit-arcanine-spreads.txt`.
 
 **All four changes together make the gain.** With one Pokémon put back to its old spread, on the 44 lists and seed of the deciding test (`salamence-one-spread.md`, 904 games each), the new version's 68.1 becomes:
 
@@ -493,4 +493,201 @@ No single one is proven, but none is better undone, and all four of these versio
 
 **Dragonite's spreads for the same team are not as good.** On the same opponents and seeds they won 64.7 ± 1.5 on the second tournament field and 59.9 ± 2.0 on the first (`salamence-dragonite-2.md`, `salamence-dragonite-1.md`): 4.4 ± 1.7 behind Tyranitar's over both, and level with the current spreads (+1.2 ± 1.7). In the engine's own tests over nine teams the two sets of spreads were level, so this says something about this team, not about the two tuners.
 
-**Recommended: Tyranitar's spreads. Waiting for the owner's approval.**
+**Adopted (Dec 25, approved by the owner): Tyranitar's spreads, as `teams/salamence-kingambit-arcanine-spreads.txt`, are our tournament pick.** The older file is unchanged.
+
+**The same spreads on three other tournament teams: a large gain for two, a loss for one.** Full strength against the 44 lists of `tour-field-2`, 506 games each (`tour-teams-spreads.md`, seed 9104):
+
+| Team | Original spreads | Tyranitar's spreads | Difference |
+|---|---|---|---|
+| Mega Floette / Kingambit | 57.7 ± 2.0 | 65.6 ± 2.1 | +7.9 ± 2.9 |
+| Mega Raichu-Y / Mega Staraptor | 49.2 ± 2.1 | 59.3 ± 2.1 | +10.1 ± 3.0 |
+| Mega Raichu-Y / Mega Salamence | 58.5 ± 2.1 | 54.6 ± 2.1 | −3.9 ± 3.0 |
+
+So tuned spreads need a test per team before anyone takes them. Mega Floette / Kingambit comes close to our pick (68.1 ± 1.4 on the same lists, other games). So both played the same kind of fresh games against `tour-field` (`pick-vs-floette.md`, seed 9105, about 700 each):
+
+| Team | Win rate |
+|---|---|
+| **Our pick** | **65.3 ± 1.7** |
+| Mega Floette / Kingambit, Tyranitar's spreads | 58.8 ± 1.7 |
+| Mega Floette / Kingambit, original spreads | 56.6 ± 1.8 |
+
+**The pick stays, 6.5 ± 2.4 ahead**, and its 66.0 from the first test on these lists held (65.3). Floette's gain from the new spreads shrank to 2.2 ± 2.5; over both fields it is 4.6 ± 1.9.
+
+**Three teams from the Dragonite session (Dec 26): not better against tournament teams.** Dragonite's own test (1,504 games each, half against ladder teams, half against `tour-field-2`) had them 14 to 15 ± 3.4 points ahead of Team A with Fake Out. Our check, full strength against the other 50 tournament lists (`dragonite-members.md`, seed 9107, 506 games each):
+
+| Team | Win rate | Behind Team A with Fake Out |
+|---|---|---|
+| Team A with Fake Out | 64.4 ± 2.0 | |
+| The Martyrs + Staraptor + Regidrago | 62.5 ± 2.0 | 1.9 ± 2.8 |
+| Our tournament pick | 62.3 ± 2.0 | 2.1 ± 2.8 |
+| Team S + Basculegion + Regidrago | 59.5 ± 2.0 | 4.9 ± 2.8 |
+| Ladder list 6424 (Mega Charizard-Y, Garchomp) | 54.2 ± 2.1 | 10.2 ± 2.9 |
+
+The two tests differ in how our four are chosen, which explains most of it (see the end of this page). Real matches between people rate the three teams at 51.6 (Team S version), 49.7 (Martyrs) and 43.0 (6424), our pick at 61.6. The ladder is the trials' purpose, so the same five teams go against `ladder-field` next. The pick's three results on these 50 lists are now 66.0, 65.3 and 62.3.
+
+**The same check by the Dragonite session, with its v1.9 search** (600 games each against the same 50 lists, ± 3.9): The Martyrs + Staraptor + Regidrago 61.5, Team S + Basculegion + Regidrago 61.2, Team S with Dragonite's spreads 60.7, Team A with Fake Out 52.7. The two new teams score as in our run; Team A with Fake Out is 12 points lower. The reason is how our four are chosen, not the engine's version (see the end of this page).
+
+**Moves and items of the tournament pick (Dec 26): keep them.** The Dragonite search prefers other sets for this team. Each change alone and all together, full strength against the 44 lists of `tour-field-2` (`pick-sets.md`, seed 9106, 506 games each):
+
+| Version | Win rate | Against the pick |
+|---|---|---|
+| **The pick as it is** | **69.2 ± 2.0** | |
+| Kingambit: Black Glasses and Low Kick for Life Orb and Brick Break | 68.5 ± 2.0 | −0.7 ± 2.8 |
+| Salamence: Dragon Pulse for Draco Meteor | 67.6 ± 2.0 | −1.6 ± 2.8 |
+| Annihilape: Storm Throw for Drain Punch | 66.6 ± 2.0 | −2.6 ± 2.8 |
+| Raichu: Encore for Focus Blast | 64.4 ± 2.1 | −4.8 ± 2.9 |
+| All of Dragonite's sets (Storm Throw, Encore, the Kingambit change, and Flamethrower for Protect on Salamence) | 61.2 ± 2.1 | −8.0 ± 2.9 |
+
+No single change is proven worse, but none is better, and all of them together are clearly worse. The pick's three results on these lists agree: 68.1 before, 69.2 now, and 67.0 in the openings test.
+
+**The three Dragonite teams against ladder teams (Dec 26): behind Team A with Fake Out again.** Our older Dragonite build, full strength, the 50 lists of `ladder-field`, 488 games each (`dragonite-members-ladder.md`, seed 9108):
+
+| Team | Win rate | Behind Team A with Fake Out |
+|---|---|---|
+| Team A with Fake Out | 70.1 ± 2.0 | |
+| Our tournament pick | 63.4 ± 2.1 | 6.7 ± 2.9 |
+| Team S + Basculegion + Regidrago | 62.3 ± 2.0 | 7.8 ± 2.8 |
+| The Martyrs + Staraptor + Regidrago | 61.6 ± 2.0 | 8.5 ± 2.8 |
+| Ladder list 6424 (Mega Charizard-Y, Garchomp) | 59.8 ± 2.1 | 10.3 ± 2.9 |
+
+The Dragonite session's test puts them ahead of it. The next section explains why.
+
+**The pick with Sneasler instead of Annihilape, on fresh lists (Dec 27).** The six with Sneasler won 156 of 218 real matches (53 of 84 without its main player), so we tested two versions on two fields, 500 games a team each, Dragonite v1.9, opponents choosing like people. `people` is the set as people play it; `herb` has White Herb.
+
+| Team | 36 lists of Dec 22-26 (`tour-field-4`, seed 9125) | 48 lists (`tour-field-3`, seed 9123) | Mean |
+|---|---|---|---|
+| Pick, Sneasler with White Herb | 76.4 | 72.3 | 74.4 ± 1.4 |
+| New Team S (Basculegion, Regidrago) | 74.1 | | |
+| Pick, Sneasler as people play it | 70.9 | 77.1 | 74.0 ± 1.4 |
+| **Pick as it is** | 72.1 | 75.7 | 73.9 ± 1.4 |
+| The Martyrs + Staraptor + Regidrago | 69.2 | | |
+
+No version beats the pick: each Sneasler version is ahead on one field and behind on the other, and the means are level. The pick stays. New Team S is level with the pick on tournament lists nobody tuned on (+2.0 ± 2.8); the model of real matches between people still prefers the pick (61.8 to 52.0). `results/engine/fresh-field.md`, `fresh-field-3.md`.
+
+**The simulator sees the Martyrs' bad matchup (Dec 27).** On the ladder they are 12-20 against one bot's Basculegion / Delphox / Kingambit / Salamence / Sneasler / Sylveon and 9-2 against everyone else. 300 simulated games each against that list (`meta/ladder-field-2/f14*`), with the fours the bot really brings against them, Dragonite v1.9 at full strength, seed 61: the Martyrs win 25.0 ± 4.9%, the new Team S 72.0 ± 5.1%. So a search can repair this matchup. Next: forge from the Martyrs with that list weighted up, after the guide games.
+
+**New Team S does better with Kingambit + Ceruledge in front than with Regidrago (Dec 27, for its guide).** Four candidate openings against the 16 common tournament teams of `guides/meta`, 16 fresh games each (256 an opening), `search:50` on both sides, weighted by how common the opponent is: Kingambit + Ceruledge with Basculegion + Staraptor 79.0%, Regidrago + Staraptor with Basculegion + Kingambit 68.3%, Regidrago + Kingambit with Basculegion + Staraptor 67.3%, Kingambit + Staraptor with Basculegion + Regidrago 63.8%, the engine's own choice 72.2% (all ± 3.0). Its weak spot is rain (5 of 16). The engine picks that opening rarely, on the ladder too, so its preview choice may be costing this team games. That is one for the Dragonite session. A second test limits this: the Dragonite session played the same opening every game against letting Dragonite v1.12 choose by opponent, on the 36 lists of `tour-field-4` (64 games a plan, same dice, lists evenly weighted), and it did 9.2 ± 4.5 points worse, worst against Archaludon lists (84-88% down to 34-56%). v1.12 mostly led Ceruledge or Regidrago with Staraptor, Basculegion + Kingambit behind. So the guide says to choose by opponent and never to use it against rain or Archaludon.
+
+## Who chooses the four matters more than the engine's version (Dec 26)
+
+The Dragonite session's team test (`engine/tools/swarm/confirm.sh`) had our side draw its four from the human preview model (`pv=h`). Our bots on the ladder search for the best four instead, and so do the tests on this page. Both sessions found this on their own. Here are both ways on the current engine (v1.9's search and networks, `search:50`), against the 44 lists of `tour-field-2`, whose four are always drawn from the human model. 506 games per cell, same seed (`v19-check.md`, `v19-preview.md`):
+
+| Team | We search for the four | We bring what people would | Difference |
+|---|---|---|---|
+| Team S + Basculegion + Regidrago | 69.4 ± 1.9 | 59.8 ± 2.1 | 9.6 ± 3.4 |
+| Team A with Fake Out | 68.7 ± 2.0 | 51.3 ± 2.1 | **17.4 ± 3.3** |
+| **Our tournament pick** | 67.8 ± 2.0 | **63.6 ± 2.0** | **4.2 ± 2.4** |
+| Mega Floette / Kingambit, Tyranitar's spreads | 65.8 ± 2.0 | | |
+| The pick with its old spreads | 63.4 ± 2.0 | | |
+
+- **For our bots, the first three are level.** The 14 to 15 points that the new Team S led by came from the human preview: Team A with Fake Out loses most when its four aren't searched.
+- **On these lists the pick loses least with an ordinary four** (it did not hold on 48 others, see below). It loses least with an ordinary four and is first then, 3.8 ± 2.9 ahead of the new Team S and 12.3 ± 2.9 ahead of Team A with Fake Out. Real matches between people say the same: 61.6 against 51.6 and 49.3.
+- **The pick's new spreads hold up on the current engine:** 4.4 points better than the old ones (± 2.8; ± 3.7 list by list), after 5.5 ± 1.7 on the older build.
+- Team tests for the ladder should let the engine choose our four.
+
+**On 48 fresh lists the pick is last of four when the engine chooses.** Dragonite v1.9 at full strength (`search:200`, a second for the preview) against `tour-field-3`, which none of these teams was tuned or tested on. The lists bring what people would. 506 games each (`v19-final.md`, seed 9110):
+
+| Team | Win rate | Against the pick |
+|---|---|---|
+| **Team S + Basculegion + Regidrago** | **77.5 ± 1.9** | +6.6 ± 2.8 (± 3.6 list by list) |
+| Mega Floette / Kingambit, Tyranitar's spreads | 74.0 ± 2.0 | +3.1 ± 2.8 |
+| Team A with Fake Out | 72.4 ± 2.0 | +1.5 ± 2.8 |
+| Our tournament pick | 70.9 ± 2.0 | |
+
+Over both fields on v1.9 the new Team S is about 4 ± 2 points ahead of the pick. So for a bot at a tournament the new Team S is the better choice. The case for the pick is a person playing it: it rests on real matches between people (61.6 against 51.6), not on this simulator.
+
+**With the four people bring, on the same 48 lists, the pick is only sixth of ten.** Both sides draw their four from the human model (`people-preview.md`, v1.9's networks, `search:50`, seed 9111, 506 games each). The m teams were built from real matches (`meta/match-teams`):
+
+| Team | Win rate | Real matches |
+|---|---|---|
+| Mega Floette / Kingambit, Tyranitar's spreads | 61.3 ± 2.1 | 59.0 ± 1.7 |
+| m07: Raichu / Floette / Kingambit / Incineroar / Rillaboom / Sneasler | 60.9 ± 2.0 | 59.3 ± 2.0 |
+| m06: Kingambit / Floette / Basculegion / Raichu / Rillaboom / Sneasler | 60.0 ± 2.1 | 60.5 ± 2.5 |
+| m01: Basculegion / Kingambit / Raichu / Incineroar / Salamence / Sneasler | 59.3 ± 2.1 | 64.2 ± 2.6 |
+| m08: Incineroar / Basculegion / Golisopod / Sneasler / Raichu / Sinistcha | 56.6 ± 2.1 | 57.6 ± 1.9 |
+| **Our tournament pick** | 55.5 ± 2.1 | 61.3 ± 2.8 |
+| m02, m04, m03, m05 | 54.0, 54.0, 53.8, 51.8 | 64.1, 62.8, 62.8, 61.4 |
+
+Mega Floette / Kingambit is 5.8 ± 3.0 ahead of the pick here and 3.1 ± 2.8 at full strength, 2.0 ± 2.8 behind on `tour-field-2`, and level with it in real matches. On the older build it was behind. The choice between the two is open again.
+
+**This setting is no more like real tournaments than the old one.** Against real matches (`../results/matches/sim-people-preview.md`, 3,069 matches) it scores 0.16 ± 0.05, where 1 is full agreement; the old build with its own preview scores 0.22 ± 0.05 (2,986 matches). Beside the people model it adds nothing certain (0.08 ± 0.06). So bringing people's fours is not a way to choose a team for a person: real matches stay the guide.
+
+**The Martyrs + Staraptor + Regidrago are level with the new Team S.** The same 48 lists, seeds and settings as above:
+
+| Team | We search for the four, v1.9 at full strength (`v19-final.md`, `v19-final-2.md`) | We bring what people would (`people-preview.md`, `people-preview-2.md`) |
+|---|---|---|
+| Team S + Basculegion + Regidrago | 77.5 ± 1.9 | 63.1 ± 2.0 |
+| **The Martyrs + Staraptor + Regidrago** | **76.7 ± 1.9** | **66.3 ± 2.0** |
+| Mega Floette / Kingambit, Tyranitar's spreads | 74.0 ± 2.0 | 61.3 ± 2.1 |
+| Team A with Fake Out | 72.4 ± 2.0 | 54.2 ± 2.1 |
+| Our tournament pick | 70.9 ± 2.0 | 55.5 ± 2.1 |
+
+The Dragonite session's own test with the engine choosing the four has the two level as well (72.6 and 72.4 ± 2.3 over ladder and tournament lists), ahead of Team A with Fake Out (67.7). Real matches between people put them at 49.7 and 51.6, so this is a case for the ladder, not for a person at a tournament.
+
+**Review of the tournament pick on v1.9 (Dec 26): it stays for now.** Full strength against the 50 lists of `tour-field`, 506 games each (`pick-review.md`, seed 9112):
+
+| Team | Win rate | Against the pick (list by list) |
+|---|---|---|
+| m06: Kingambit / Floette / Basculegion / Raichu / Rillaboom / Sneasler | 76.6 ± 1.9 | +2.9 ± 2.8 |
+| **Our tournament pick** | 73.7 ± 2.0 | |
+| Mega Floette / Kingambit, Tyranitar's spreads | 72.5 ± 2.0 | −1.2 ± 3.2 |
+| m07 | 71.5 ± 1.9 | −2.2 ± 3.1 |
+| m01 | 69.3 ± 2.0 | −4.4 ± 2.7 |
+
+Over all three tournament fields with the engine choosing the four, Mega Floette / Kingambit is level with the pick: 0.0 ± 2.1. In real matches the two are level as well, so there is no reason to change. m06 is the only one ahead of the pick here and with people's fours (4.5 ± 2.9), and level in real matches (60.5 ± 2.5 against 61.3 ± 2.8). It was the best of several, so it gets fresh games on the two other fields (`m06-check-2`, `m06-check-3`) before we say more.
+
+**m06 on fresh games: level with the pick.** Full strength on v1.9, about 700 games each per field (`m06-check-2.md`, `m06-check-3.md`):
+
+| Field | m06 | Our pick | Difference (list by list) |
+|---|---|---|---|
+| `tour-field-2` | 73.6 ± 1.6 | 73.8 ± 1.6 | −0.3 ± 2.8 |
+| `tour-field-3` | 73.6 ± 1.7 | 71.9 ± 1.7 | +1.7 ± 3.1 |
+| Both | | | **+0.6 ± 2.1** |
+
+So its lead in the review was mostly luck, and the pick stays. m06 still has guessed spreads, which were worth about 5 points to the pick when tuned. Its spreads are being tuned against `tour-field` only (the Dragonite engine's `spreadtune`); the two other fields judge the result, together with a version that borrows tuned spreads from our other teams (`../results/candidates/m06-spreads`).
+
+**m06 with better spreads: still no better than the pick, which stays.** Full strength on v1.9, 506 games per version and field (`m06-spreads-2.md`, `m06-spreads-3.md`). The last column is the difference from the pick, list by list, over both fields:
+
+| Version | `tour-field-2` | `tour-field-3` | Against the pick |
+|---|---|---|---|
+| Our pick | 74.5 ± 1.9 | 75.7 ± 1.9 | |
+| m06, spreads borrowed from our other teams | 73.2 ± 2.0 | 75.7 ± 1.9 | −0.5 ± 2.2 |
+| m06, tuned with `spreadtune` | 73.2 ± 1.9 | 74.1 ± 1.9 | −1.4 ± 2.6 |
+| m06, guessed spreads | 68.0 ± 2.0 | 73.7 ± 2.0 | −4.2 ± 2.1 |
+
+The new spreads probably help m06 (borrowed over guessed: +3.4 ± 2.0; tuned over guessed: +2.0 ± 1.8), but neither is proven. With the earlier 1,400 games, guessed m06 is 1.8 ± 1.5 behind the pick. If someone wants to play m06, use the borrowed spreads (`../results/candidates/m06-spreads`). Tuning one Pokémon at a time did no better than borrowing.
+
+**New Team S with the Dragonite session's retuned spreads and sets: not better here.** Same six Pokémon (`../results/candidates/team-s-retuned`). At 50 ms a move their own test had it +3.0 ± 2.8 ahead of the ladder version. Full strength on v1.9, 506 games per version and field (`team-s-retuned-3.md`, `team-s-retuned-2.md`; the ladder version on `tour-field-3` is the `v19-final` cell, same lists and seed):
+
+| Field | Retuned | Ladder version | Difference (list by list) |
+|---|---|---|---|
+| `tour-field-3` | 74.3 ± 2.0 | 77.5 ± 1.9 | −3.2 ± 2.6 |
+| `tour-field-2` | 75.0 ± 2.0 | 74.8 ± 1.9 | +0.2 ± 2.6 |
+| Both | | | **−1.5 ± 1.8** |
+
+The ladder version's 77.5 was the best of several, so the first row probably flatters it; the second is fresh for both. Either way there is no sign of a gain, and the ladder round keeps its version.
+
+**Warning (Dec 26): `meta/ladder-field` has wrong items that never show.** The Dragonite session found that the ladder bot which played 99 of the new Team S's first 141 games holds a Choice Scarf on Regidrago, while our rebuilt lists give it Life Orb or Dragon Fang from usage. Their simulator gave us 87% against one of its sixes; the real score is 17-16. Results on `ladder-field` therefore flatter teams with a fast Regidrago, the new Team S included, by an amount nobody has measured yet. Start no long run or forge search on `ladder-field` until the corrected lists arrive. `tour-field`, `tour-field-2` and `tour-field-3` are not affected: their items and moves are the published ones, and only the spreads are guesses.
+
+The new Team S's ladder rating does not rest on that bot alone: against it 55-44 (its average rating 2217), against everyone else 36-6. A plain performance rating is about the same either way (2258 ± 36 and 2264 ± 78, without the correction for the ladder's rise).
+
+**Corrected ladder lists: `meta/ladder-field-2`.** 60 teams met since Dec 26 02:00 UTC (98.8% of 2,074 games), from the Dragonite session (`engine/tools/swarm/now`, commit fd0e23edc). Items that showed are certain; the others are the likeliest from damage, speed and turn order in up to 60 of our games. On these lists the new Team S beats the strong bot's four teams 62.4% of the time in their simulator, against 55.6 ± 9.8% on the ladder, so most of the error is gone. `forge.mjs` now uses these lists by default. Older results on `ladder-field` are not comparable with new ones.
+
+**The leading teams on the corrected ladder lists (Dec 26, the Dragonite session's run).** 2,000 games a team over ten seeds against the 60 lists of `ladder-field-2`, Dragonite choosing our four, the opponents bringing the fours they really brought. Its table is at the end of `engine/docs/ENGINE.md` on its branch. The other side is played by our own engine, so read the order, not the percentages.
+
+| Team | Won | Behind the Martyrs |
+|---|---|---|
+| The Martyrs + Staraptor + Regidrago | 76.0% | |
+| New Team S (Basculegion, Regidrago) | 72.6% | 3.5 ± 2.6 |
+| Ladder list 5438 | 70.2% | 5.8 ± 1.7 |
+| Ladder list 7264 | 69.8% | 6.2 ± 3.2 |
+| Team S, Dragonite's spreads | 68.8% | 7.2 ± 3.1 |
+| Team A with Fake Out | 67.0% | 9.1 ± 4.2 |
+| Floette Goodstuff, retuned sets | 66.2% | 9.9 ± 3.2 |
+| Team A with Fake Out, retuned | 64.1% | 11.9 ± 2.6 |
+
+So the two newest teams stay on top with the hidden items corrected, and the Martyrs' lead over the new Team S is not settled. On tournament teams the two were level (76.7 and 77.5, both ± 2, `tour-field-3`). The tournament pick was not in this run.
+
+**The Martyrs + Staraptor + Regidrago finished theirs too (Dec 27): 130-120 (52%)**, Dragonite v1.9, cautious, like the new Team S's 159-91 (64%) below. The simulator had them level; the ladder does not.
+
+**The new Team S finished its ladder round (Dec 27): 159-91 on Dragonite v1.9, rating 2118 ± 27, the highest of any round.** The next best is Team S with Tyranitar's spreads, 2002 ± 30 on Tyranitar v1.9. Engine, team and shared memory all changed since the older rounds, so the gap is not the team's alone. The second half was weaker than the first (91-50, then 68-41, partly against lower-rated opponents). Plain performance rating, without the correction for the ladder's rise: 2258 ± 36 against the bot that played 99 of the games, 2108 ± 31 against everyone else (104-47). So the earlier statement that the rating is the same with and without that bot no longer holds: it is lower without it, and still the best we have. The Martyrs' round began just before 05:00 UTC on Dec 27 with the same engine, settings and memory.

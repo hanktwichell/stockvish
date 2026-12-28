@@ -1,0 +1,159 @@
+|t:|1798274192
+|gametype|doubles
+|player|p1|Stockvishy|266|1886
+|player|p2|Opponent|102|1862
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798274200
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|switch|p2b: Milotic|Milotic, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798274203
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Staraptor
+|-damage|p2a: Staraptor|29/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Stockvishy|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|131/155|[from] Sandstorm
+|-damage|p1a: Dragonite|158/168|[from] Sandstorm
+|-damage|p2a: Staraptor|23/100|[from] Sandstorm
+|-damage|p2b: Milotic|94/100|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798274206
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Ice Beam|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|183/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Sneasler|122/155|[from] Sandstorm
+|-damage|p2a: Staraptor|17/100|[from] Sandstorm
+|-damage|p2b: Milotic|88/100|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798274209
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Milotic|100/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|move|p1b: Sneasler|Dire Claw|p2a: Sinistcha
+|-damage|p2a: Sinistcha|66/100
+|-damage|p1b: Sneasler|97/155|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|-damage|p1b: Sneasler|82/155|[from] item: Life Orb
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|-damage|p1a: Kingambit|149/207|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|faint|p2a: Sinistcha
+|move|p2b: Milotic|Scald|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Milotic|94/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798274211
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|switch|p2a: Staraptor|Staraptor, L50, M|17/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Basculegion|atk|1
+|turn|4
+|
+|t:|1798274213
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Basculegion|Liquidation|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Milotic
+|-damage|p2b: Milotic|24/100
+|-enditem|p2b: Milotic|Sitrus Berry|[eat]
+|-heal|p2b: Milotic|49/100|[from] item: Sitrus Berry
+|move|p2b: Milotic|Scald|p1a: Kingambit
+|-damage|p1a: Kingambit|91/207
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1b: Basculegion|197/210|[from] Sandstorm
+|-damage|p2a: Staraptor|12/100|[from] Sandstorm
+|-damage|p2b: Milotic|43/100|[from] Sandstorm
+|-sideend|p1: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798274218
+|move|p1b: Basculegion|Aqua Jet|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p1a: Kingambit|Sucker Punch|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|-weather|none
+|upkeep
+|
+|t:|1798274223
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|6
+|
+|t:|1798274226
+|detailschange|p2a: Tyranitar|Tyranitar-Mega, L50, F
+|-mega|p2a: Tyranitar|Tyranitar|Tyranitarite
+|move|p1b: Basculegion|Aqua Jet|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-crit|p2a: Tyranitar
+|-damage|p2a: Tyranitar|44/100
+|move|p2a: Tyranitar|Rock Slide|p1b: Basculegion|[spread] p1b
+|-miss|p2a: Tyranitar|p1a: Kingambit
+|-damage|p1b: Basculegion|121/210
+|move|p1a: Kingambit|Iron Head|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|win|Stockvishy

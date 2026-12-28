@@ -1,0 +1,146 @@
+|t:|1798359347
+|gametype|doubles
+|player|p1|Opponent|170|1526
+|player|p2|Stockvishy|170|1654
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798359355
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|turn|1
+|
+|t:|1798359364
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Metagross
+|-damage|p2a: Metagross|59/155
+|-status|p2a: Metagross|par
+|move|p2b: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|move|p2a: Metagross|Iron Head|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|upkeep
+|
+|t:|1798359364
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|2
+|
+|t:|1798359373
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Incineroar|Fake Out|p2a: Metagross
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|53/155 par
+|move|p1b: Floette|Dazzling Gleam|p2a: Metagross|[spread] p2a
+|-activate|p2b: Regidrago|move: Protect
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|25/155 par
+|cant|p2a: Metagross|flinch
+|
+|upkeep
+|turn|3
+|
+|t:|1798359385
+|move|p2b: Regidrago|Dragon Energy|p1a: Incineroar|[spread] p1a
+|-immune|p1b: Floette
+|-damage|p1a: Incineroar|38/100
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|62/100|[from] item: Sitrus Berry
+|-damage|p2b: Regidrago|223/277|[from] item: Life Orb
+|move|p1b: Floette|Dazzling Gleam|p2a: Metagross|[spread] p2a,p2b
+|-resisted|p2a: Metagross|1
+|-supereffective|p2b: Regidrago|1
+|-damage|p2a: Metagross|0 fnt
+|-damage|p2b: Regidrago|1/277
+|faint|p2a: Metagross
+|move|p1a: Incineroar|Parting Shot|p2b: Regidrago
+|-unboost|p2b: Regidrago|atk|1
+|-unboost|p2b: Regidrago|spa|1
+|
+|t:|1798359386
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100|[from] Parting Shot
+|
+|upkeep
+|
+|t:|1798359388
+|switch|p2a: Whimsicott|Whimsicott, L50, M|137/137
+|turn|4
+|
+|t:|1798359398
+|switch|p1a: Incineroar|Incineroar, L50, M|62/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Whimsicott|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|move|p2a: Whimsicott|Moonblast|p1a: Incineroar
+|-damage|p1a: Incineroar|34/100
+|move|p2b: Regidrago|Draco Meteor|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|-unboost|p2b: Regidrago|spa|2
+|faint|p1a: Incineroar
+|-damage|p2b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p2b: Regidrago
+|move|p1b: Floette|Dazzling Gleam|p2a: Whimsicott
+|-crit|p2a: Whimsicott
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/137
+|
+|upkeep
+|
+|t:|1798359398
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798359401
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Floette|Moonblast|p2a: Whimsicott
+|-activate|p2a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798359412
+|move|p1a: Basculegion|Last Respects|p2a: Whimsicott
+|-crit|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|
+|win|Opponent

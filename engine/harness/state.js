@@ -66,6 +66,26 @@ function conditions(side) {
   return out;
 }
 
+/** Weather, terrain and screens whose setter may hold the item for 8 turns: known to, 3 turns more; unknown, the setter
+ * (`setters` in the state: {effect: [side, index in its list]}), for the engine to add them where its guess holds it. */
+function longEffects(tracker, state, foe) {
+  const at = tracker.sides[foe];
+  const roster = tracker.sideRoster(foe);
+  const setters = {};
+  const look = (key, name, o, field) => {
+    const s = o[field] > 0 && tracker.mayLast(key);
+    if (!s) return;
+    if (s.more) { o[field] += s.more; return; }
+    const i = s.mon.side === foe ? roster.findIndex(r => r.mon === s.mon) : -1;
+    if (i >= 0) setters[name] = [foe === 'p1' ? 0 : 1, i];
+  };
+  look('weather', 'weather', state.field, 'weatherTurns');
+  look('terrain', 'terrain', state.field, 'terrainTurns');
+  const c = state.sides[foe === 'p1' ? 0 : 1].conditions;
+  for (const k of ['reflect', 'lightscreen', 'auroraveil']) if (at.conditions[k]) look(`${foe}:${k}`, k, c, k);
+  if (Object.keys(setters).length) state.setters = setters;
+}
+
 function identName(ident) { return ident.slice(ident.indexOf(': ') + 2); }
 
 /** What a transformed Pokémon (Ditto) became: whose looks it has, on which side; its copied moves and their PP where we
@@ -254,6 +274,7 @@ function buildState(opts) {
     sides,
     cts: mode === 'cts',
   };
+  longEffects(tracker, state, foe);
   if (random) state.teamSize = request.side.pokemon.length;
   for (const k of ['magicroom', 'wonderroom']) if (f.pseudo[k]) state.field[k] = f.pseudo[k];
   if (kind === 'switch') {

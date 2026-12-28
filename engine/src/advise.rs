@@ -43,7 +43,7 @@ pub fn best(state: &Value, ms: u64, threads: usize, seed: u64, top: usize, human
         return json!({"choice": c, "policy": [[c, 1.0]], "values": [], "forced": true});
     }
     let cts = state.get("cts").and_then(|x| x.as_bool()).unwrap_or(false);
-    let dets = if cts { 4 } else { 2 };
+    let dets = crate::position::guesses_wanted(b, if cts { 4 } else { 2 });
     let mut boards = vec![*b];
     if dets > 1 {
         if let Ok(ps) = determinizations(state, dets, rng.next_u64()) {

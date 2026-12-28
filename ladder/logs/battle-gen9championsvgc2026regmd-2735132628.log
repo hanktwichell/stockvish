@@ -1,0 +1,156 @@
+|t:|1798388784
+|gametype|doubles
+|player|p1|Stockvishy|170|1703
+|player|p2|Opponent|265|1604
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Armarouge, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798388811
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798388821
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Raichu
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798388824
+|switch|p1a: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798388834
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Indeedee|Protect|p2b: Indeedee
+|-singleturn|p2b: Indeedee|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-heal|p1b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798388844
+|switch|p2b: Armarouge|Armarouge, L50, M|100/100
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Rillaboom|Wood Hammer|p2b: Armarouge
+|-resisted|p2b: Armarouge|1
+|-damage|p2b: Armarouge|66/100
+|-damage|p1a: Rillaboom|186/204|[from] Recoil
+|
+|-heal|p2b: Armarouge|72/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|198/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798388844
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|4
+|
+|t:|1798388854
+|move|p1a: Rillaboom|Grassy Glide|p2a: Staraptor
+|-resisted|p2a: Staraptor|1
+|-damage|p2a: Staraptor|91/100
+|move|p2a: Staraptor|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Armarouge|Armor Cannon|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|-unboost|p2b: Armarouge|def|1
+|-unboost|p2b: Armarouge|spd|1
+|faint|p1a: Rillaboom
+|-damage|p2b: Armarouge|62/100|[from] item: Life Orb
+|move|p1b: Arcanine|Flare Blitz|p2a: Staraptor
+|-damage|p2a: Staraptor|61/100
+|
+|-heal|p2b: Armarouge|69/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|13/202|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798388864
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2b: Armarouge|Expanding Force|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|-heal|p2b: Armarouge|75/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|25/202|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798388873
+|move|p1b: Arcanine|Extreme Speed|p2a: Staraptor
+|-damage|p2a: Staraptor|46/100
+|move|p2a: Staraptor|Close Combat|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Arcanine
+|
+|win|Opponent

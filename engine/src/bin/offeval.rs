@@ -23,10 +23,14 @@
 //! ones), so that they can be judged again, by another judge or with more games, without searching: first `--judge none --save A`, then
 //! the same records and sides with `c=0 c=1 ... --choices A --judge play:human --k 512 --save B`. Where all chose alike nothing is judged.
 //!
+//! `--unseen 1` also takes the turns on which the opponent was knocked out (or flinched) before it moved, which left no
+//! record of its choice: about one in four. A draw of what it may have been stands for it (`HumanModel::probs_unseen`).
+//! Without them, settings are only judged where the foe lived to move, which flatters hedging against Protect.
+//!
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
 //! `human::STALL_SHRINK`), `sb=X` (our Protect bonus, `search::STALL_BONUS`), `t=N` (the lookahead tree's depth
-//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`), `cl=NAME` (search what the player knew, not the truth: the record's `closed.NAME`, a closed-sheet state as the harness sends it, `closed.side` the player's side), `op=1` (with the opponent's earlier openings and later habits, the record's `oppOpenings` and `oppHabits` of side `oppOpeningsSide`), `who=1` (the human model told who the opponent was, `$VGC_WHO`: lines "BATTLE NAME"), `us=NAME` (and who we are). The first setting is the baseline; each
+//! in turns, 99 to the battle's end), `ms=N` (its own time), `d=X` (the share of time spent looking ahead), `tp=X` (the human policy's weight as the tree's prior), `hm=PATH` (its own human model), `pm=REPLY,PLAY@NET` (Salamence's network in what it expects of people, `salnet::Mix`), `w=PATH` (its own value network; the judge keeps `$VGC_EVAL_WEIGHTS`), `st=STYLE` (a play style's pick, `search::style`), `cl=NAME` (search what the player knew, not the truth: the record's `closed.NAME`, a closed-sheet state as the harness sends it, `closed.side` the player's side), `op=1` (with the opponent's earlier openings and later habits, the record's `oppOpenings` and `oppHabits` of side `oppOpeningsSide`), `who=1` (the human model told who the opponent was, `$VGC_WHO`: lines "BATTLE NAME"), `us=NAME` (and who we are). The first setting is the baseline; each
 //! other is reported as its mean difference from it, position by position, with a 95% interval.
 use std::io::BufRead;
 use vgc::dex::dex;
@@ -39,6 +43,7 @@ use vgc::sim::Ctx;
 
 use vgc::search::human::STALL_SHRINK;
 use vgc::sim::choice::{Choice, SlotChoice};
+use vgc::dex::Status;
 use vgc::state::{Battle, Pos};
 
 #[derive(Clone)]
@@ -67,6 +72,8 @@ struct Setting {
     w: Option<&'static vgc::search::eval::Learned>,
     /// the move race (`mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]`)
     mr: Option<vgc::search::MoveRace>,
+    /// Salamence's network in what the search expects of people (`pm=REPLY,PLAY@FILE`, `salnet::Mix`)
+    pm: Option<vgc::search::salnet::Mix>,
     /// a play style's pick from the search (`st=STYLE`; default the best, as greedy)
     st: Option<vgc::search::style::Style>,
     /// the opponent's earlier openings, where the record carries them (`op=1`)
@@ -83,7 +90,7 @@ struct Setting {
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, chose: None, us: None, cl: None, nd: 4 };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, pm: None, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, chose: None, us: None, cl: None, nd: 4 };
     for p in s.split(':') {
         if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
@@ -99,6 +106,8 @@ fn parse(s: &str) -> Setting {
             x.hm = Some(vgc::search::human::load_model(v).expect("human model file"));
         } else if let Some(v) = p.strip_prefix("mr=") {
             x.mr = Some(vgc::search::parse_move_race(v).expect("mr=TURNS[/SHARE[/WEIGHT[/KEEP]]]"));
+        } else if let Some(v) = p.strip_prefix("pm=") {
+            x.pm = Some(vgc::search::salnet::parse_mix(v).expect("pm=REPLY,PLAY[,PREVIEW]@FILE"));
         } else if p == "op=1" {
             x.op = true;
         } else if let Some(v) = p.strip_prefix("cl=") {
@@ -290,6 +299,7 @@ fn main() {
     };
     let ms = opt("--ms", 100);
     let replies = opt("--replies", 0) == 1;
+    let unseen = opt("--unseen", 0) == 1;
     let k = opt("--k", 16) as u32;
     let threads = opt("--threads", 4) as usize;
     let seed0 = opt("--seed", 0);
@@ -315,6 +325,7 @@ fn main() {
     let mut names: Vec<String> = vec![];
     let need_real = settings.iter().any(|x| x.fixed == Some(true) && x.chose.is_none());
     let who = who_file();
+    let lost = unseen.then(|| vgc::search::human::load_model(&format!("{}+unseen", std::env::var("VGC_HUMAN").expect("--unseen 1 needs $VGC_HUMAN").trim_end_matches("+unseen"))).expect("$VGC_HUMAN"));
     for line in std::io::BufReader::new(std::fs::File::open(&a[0]).unwrap()).lines() {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&line.unwrap()) else { continue };
         let g = v["g"].as_str().unwrap_or("").to_string();
@@ -340,7 +351,16 @@ fn main() {
                     }
                     slots[kk] = opts[0];
                     if opts.len() >= 2 && b.is_active_alive(Pos::new(o, kk)) {
-                        slots[kk] = opts[match_act(&b, o, kk, &opts, &v["acts"][o][kk]).ok()?];
+                        let act = &v["acts"][o][kk];
+                        slots[kk] = opts[match lost {
+                            // knocked out or flinched before it moved: a draw of what it may have been
+                            Some(hm) if act.is_null() && !matches!(b.m(Pos::new(o, kk)).status, Status::Slp | Status::Frz) => {
+                                let q = hm.probs_unseen(&b, Pos::new(o, kk), &opts);
+                                let mut x = vgc::rng::Xoshiro::new(seed0 ^ (pos.len() as u64 * 8 + (o * 2 + kk) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15)).random(1 << 20) as f32 / (1 << 20) as f32;
+                                q.iter().position(|q| { x -= q; x < 0.0 }).unwrap_or(0)
+                            }
+                            _ => match_act(&b, o, kk, &opts, act).ok()?,
+                        }];
                     }
                 }
                 b.legal_choices(o, false).iter().find(|c| c.slots == slots).copied()
@@ -431,6 +451,7 @@ fn main() {
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(st.hm));
                                     vgc::search::eval::MODEL.with(|c| c.set(st.w));
                                     vgc::search::MOVE_RACE.with(|c| c.set(st.mr));
+                                    vgc::search::salnet::MIX.with(|c| c.set(st.pm));
                                     let mut p = SearchParams { time_ms: st.ms.unwrap_or(ms), threads: 1, seed, human: st.hp, tree_depth: st.t, ..Default::default() };
                                     if let Some(d) = st.deep {
                                         p.deep = d;
@@ -457,6 +478,7 @@ fn main() {
                                     vgc::search::AGAIN.with(|c| c.set(None));
                                     vgc::search::FIRST_PASS.with(|c| c.set(None));
                                     vgc::search::MOVE_RACE.with(|c| c.set(None));
+                                    vgc::search::salnet::MIX.with(|c| c.set(None));
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(None));
                                     vgc::search::eval::MODEL.with(|c| c.set(None));
                                     let ours = match (&r, st.st) {

@@ -1,0 +1,129 @@
+|t:|1798239120
+|gametype|doubles
+|player|p1|Opponent|266|1850
+|player|p2|StockvishMetagross|265|1870
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798239127
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798239129
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1a: Regidrago
+|-damage|p1a: Regidrago|47/100
+|move|p1a: Regidrago|Dragon Energy|p2b: Raichu|[spread] p2b
+|-immune|p2a: Ninetales
+|-damage|p2b: Raichu|52/137
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Ninetales|Blizzard|p1b: Froslass|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Froslass|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Froslass|85/100
+|faint|p1a: Regidrago
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798239130
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|2
+|
+|t:|1798239132
+|move|p2b: Raichu|Zap Cannon|p1b: Froslass
+|-damage|p1b: Froslass|27/100
+|-status|p1b: Froslass|par
+|move|p1a: Sneasler|Dire Claw|p2a: Ninetales
+|-supereffective|p2a: Ninetales|1
+|-damage|p2a: Ninetales|24/150
+|-status|p2a: Ninetales|psn
+|move|p2a: Ninetales|Encore|p1b: Froslass
+|-start|p1b: Froslass|Encore
+|move|p1b: Froslass|Aurora Veil||[still]
+|-fail|p1b: Froslass
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Ninetales|6/150 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798239134
+|switch|p2a: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|38/100
+|-status|p1a: Sneasler|par
+|move|p1a: Sneasler|Dire Claw|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798239134
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|6/150 psn
+|turn|4
+|
+|t:|1798239136
+|switch|p1a: Froslass|Froslass-Mega, L50, F|27/100 par
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798239137
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Froslass|atk|1
+|-unboost|p1b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798239139
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|56/100
+|-damage|p2b: Staraptor|161/189|[from] Recoil
+|move|p1b: Basculegion|Wave Crash|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|-damage|p1b: Basculegion|30/100|[from] Recoil
+|move|p1a: Froslass|Blizzard|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent

@@ -26,4 +26,4 @@ Organisers update with `docker pull ghcr.io/hanktwichell/stockvish-fairplay`, `d
 
 ## What is in it
 
-Node, Showdown's simulator, the detector with its engine, this service and the demo's made-up players. No keys and no player data. The project's licence is AGPL version 3 (`LICENSE`). It runs as an ordinary user.
+Node, Showdown's simulator, the detector with its engine, this service and the demo's made-up players. No keys and no player data. The project's licence is AGPL version 3 (`LICENSE`); the Showdown plugin file is MIT. It runs as an ordinary user.

@@ -1,4 +1,4 @@
-# Status (agent 1, Dec 23, 2026)
+# Status (agent 1, Dec 27, 2026)
 
 Branch `claude/cool-planck-6y2thk`. Agent 2's harness work is on `claude/agent2-showdown-harness` and merged here
 regularly (`docs/agent2/STATUS.md`).
@@ -47,16 +47,39 @@ regularly (`docs/agent2/STATUS.md`).
 - Agent 2's heuristic player sometimes chooses a switch for a Pokémon that Mega Gengar's Shadow Tag traps; Showdown
   rejects it and the harness asks again, so results stand, but the rejections show up in arena summaries.
 
-## 1.9-candidate (Dec 24; not a version yet)
+## The way to v1.15 (Dec 27; the owner: "keep gigacooking through v1.15")
 
-- v1.8 plus the Revival Blessing fix. The new opponent model with 8 guesses at hidden sets was meant to be its main gain; on 5,232 fresh ladder turns it was worth -0.07 ±0.26 points a move, so it was
-  dropped by the rule set beforehand. v1.8 stays the version to play.
+One tested improvement a version. A number is given only once it holds on games it wasn't found on; an idea that fails goes into `docs/ENGINE.md` and the next one takes the number. The owner decides which version plays on the ladder.
 
-## Dragonite's own spreads (Dec 24; not on the ladder yet, the owner decides)
+| Version | What it should bring | Must show |
+|---|---|---|
+| 1.10 | Team preview: Salamence's network as a look in the race (`lk=`), a book worked out ahead against the teams we keep meeting (`book=`), Speed read from who never got to move (`um`), the Commander fix | A gain in win chance on new games against the current opponents, for the ladder teams |
+| 1.11 | A preview network of our own: Salamence's, trained further on who won our bots' ladder games (`data/candidates/look_v111.bin`, `tools/look/`). Took the number from Salamence's policy in the move search (`pm=`), which gained nothing on 2,128 ladder turns | Tells the better plan on ladder games it hasn't seen (done, below), does no harm in preview games |
+| 1.12 | Team preview's race played by Salamence's policy, 3 turns a game, instead of two people models for 6 (`rc=3:pm=0,0,1@…`), the trained network's share lowered to about 0.3 | Explains more of who won on ladder games (done: 1.97% against 1.05%), does no harm in preview games (running) |
+| 1.13 | Salamence v1.4 chooses the moves (`mv=`); Dragonite keeps preview, memory and book; the search's first pass keeps to the clock | **Done, frozen (c3614310b)**: 120-80 against v1.12 at ladder settings, level with Salamence v1.4. Plays 250 ladder games after v1.12's round (owner's yes, Dec 27) |
+| 1.14 | Best of three: what game 1 showed (sets, leads, habits) used in preview and book for games 2 and 3 | More sets won than the version before |
+| 1.15 | The time: what the freed or added seconds are worth now (owner's rule 1 to 3 s a move, 8 s at preview), and everything above retuned together | A match and the ladder turns both agree |
+
+**v1.11's network on ladder games it hadn't seen** (Dec 27; 9,778 games of the last four days, each day judged by networks trained on the days before). Share of who won explained between games of the
+same two teams: the race alone 0.96%, with v1.10's look 1.19%, with the new network 1.70%. It also confirms v1.10's look on real games. Best share for either about 0.55.
+
+## Dragonite v1.9 (finished Dec 26; on the ladder since Dec 26)
+
+- **Ladder, Dec 26-27, with Team S + Basculegion + Regidrago: 159-91 in 250 normal-ladder games**, the strongest round of any of our bots in the joint fit (2116 ±79; `tools/ladder_fit.py`, the integrator's count):
+  +104 ±76 on v1.8 with Team S and Dragonite spreads, +91 ±79 on v1.8 with Team A Fake Out. Version, team and memory changed together, so it doesn't say which did it. The Martyrs + Staraptor + Regidrago
+  started just before 05:00 UTC on Dec 27; v1.9 with Team S and Dragonite spreads follows, which against v1.8's 165-86 with the same team shows the engine and memory alone.
+- Level with v1.8 in games between the two (**50.9% ±2.3** of 1,200, closed sheets), though its test build searched 27% less in the same time: nothing broke. Six illegal choices, all v1.8's.
+- What it repairs is what it knows of people, which such a match doesn't test: items an opponent only got from our Trick are no longer remembered as theirs; what a game says of an opponent's stat points
+  is kept for the next (who moves first on turns 1 and 2 called right 92% instead of 79%); a switch in the middle of a turn no longer ends the turn in the search; several counters now reach the engine.
+- One memory filled by all our bots' games: +1.0 (+0.3 to +1.6) points at team preview on 808 real previews. Spec: v1.8's with `mw=0.9/8@0.8:by=dragonite` and `mem=` the shared file. Build it, and add the other bots'
+  new games every half hour, with `node harness/opp_memory.js build MEMORY.json GAMES_DIR --teams=TEAMS_DIR` (14 minutes for 17,700 games the first time, 15 seconds when nothing is new; 19 MB).
+  Versions before v1.9 must not write to that file.
+
+## Dragonite's own spreads (Dec 24; on the ladder since Dec 25)
 
 - `data/teams_dragonite_spreads.txt`: ten teams whose stat points and natures the engine tuned itself. Against fast players, with the real search, the tuned version won 2.6 to 7.8
   points more by team (combined estimate, each ±2.3 to ±3.6); against an opponent that searches as deeply as we do, +4.4 ± 1.6 over the ten, all ten up. The other eight
-  teams keep their original spreads. No games yet against people.
+  teams keep their original spreads. On the ladder, v1.8 with Team S, 250 games each: tuned 164-86 (performance 2044 ±47), original 154-96 (1926 ±45).
   Tool: `src/bin/spreadtune.rs`; numbers by team: docs/ENGINE.md, Dec 24.
 
 ## Dragonite v1.8 (finished Dec 24; for the best-of-three ladder, where team sheets are open)

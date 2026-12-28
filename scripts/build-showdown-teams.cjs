@@ -13,7 +13,9 @@ for (const b of fs.readFileSync(`${R}/engine/teams/recommended.txt`, 'utf8').spl
 // not in the ladder rotation (still in teambuilder/teams/). The rotation stays at these 11 teams while the pilot campaign (about 1,000 games per team) runs.
 //   sun-psyterrain-tailwind: retired for Pereira's Raichu / Staraptor Tailwind (Engine 38.7% vs 66.2% on all 47 lists)
 //   delphox-floette-balance, zard-aerodactyl-hybrid: added after the campaign started (Engine 58.9%, 57.7%)
-const RETIRED = ['sun-psyterrain-tailwind', 'delphox-floette-balance', 'zard-aerodactyl-hybrid'];
+const RETIRED = ['sun-psyterrain-tailwind', 'delphox-floette-balance', 'zard-aerodactyl-hybrid',
+  // tournament files, not for the ladder's team list
+  'forge-floette-kingambit', 'salamence-kingambit-arcanine-spreads'];
 for (const f of fs.readdirSync(`${R}/teambuilder/teams`).filter(f => f.endsWith('.txt') && !RETIRED.includes(f.replace(/\.txt$/, ''))).sort()) {
   const t = fs.readFileSync(`${R}/teambuilder/teams/${f}`, 'utf8');
   teams.push({id: f.replace(/\.txt$/, ''), source: `teambuilder/teams/${f}`, orig: t.match(/^# (.*)/)[1].trim(), name: t.match(/^# (.*)/)[1].trim(), paste: t.split('\n').filter(l => !l.startsWith('#')).join('\n').trim()});

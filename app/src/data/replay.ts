@@ -118,6 +118,9 @@ export function logUntil(r: ReplayData, turn: number): string[] | undefined {
 /** The whole log it was parsed from. */
 export const logOf = (r: ReplayData): string => sources.get(r)?.lines.join('\n') || '';
 
+/** A log without the chat, timers and join messages: a third of the size, and nothing a battle is read from is gone. */
+export const battleLines = (log: string): string => log.split('\n').map(l => l.trimEnd()).filter(l => l.startsWith('|') && !/^\|(c|c:|chat|j|J|join|l|L|leave|n|N|name|raw|html|uhtml|uhtmlchange|inactive|inactiveoff|debug|t:|bigerror|error|expire|request|rated|rule|gametype|seed)(\||$)/.test(l)).join('\n');
+
 interface Mon extends ReplayMonState { lastMove: string; acted: boolean; encoredNow: boolean; usedProtect: boolean; throatChopUntil: number; nick: string }
 
 function parseHp(s: string | undefined): { hp: number; status?: string; fainted: boolean } | null {
@@ -592,15 +595,20 @@ export function parseReplay(log: string, meta: { id?: string; formatId?: string 
   return r;
 }
 
+/** A replay or battle room, by link or id: [, id]. */
+export const REPLAY_LINK = /(?:^|\/)(?:battle-)?((?:[a-z0-9]+-)?gen\d[a-z0-9]*-\d+(?:-[a-z0-9]+)?)(?:\.json|\.log)?\/?(?:[?#].*)?$/i;
+/** The room of a best-of-three, by link or id: [, room, format, number]. */
+export const MATCH_LINK = /(?:^|\/)(game-bestof\d+-((?:[a-z0-9]+-)?gen\d[a-z0-9]*)-(\d+))(?:-[a-z0-9]+)?\/?(?:[?#].*)?$/i;
+
 /** Accept a replay URL, a replay id, or a raw log; return the log text and replay id. */
 export async function loadReplaySource(source: string): Promise<{ log: string; id?: string; formatId?: string }> {
   const text = source.trim();
   if (text.includes('\n|') || text.startsWith('|')) return { log: text };
-  const m = /(?:replay\.pokemonshowdown\.com\/|^)([a-z0-9]+-\d+(?:-[a-z0-9]+)?)(?:\.json|\.log)?\/?(?:[?#].*)?$/i.exec(text);
+  const m = REPLAY_LINK.exec(text);
   if (!m) throw new Error('Paste a Showdown replay link (replay.pokemonshowdown.com/...) or a battle log.');
-  const id = m[1];
+  const id = m[1].toLowerCase();
   const res = await fetch(`https://replay.pokemonshowdown.com/${id}.json`);
-  if (!res.ok) throw new Error(`Could not load replay ${id} (HTTP ${res.status}).`);
+  if (!res.ok) throw Object.assign(new Error(res.status === 404 ? `Showdown has no replay ${id}. A game has one once it's over and uploaded (Share → Upload, or /savereplay in the battle).` : `Could not load replay ${id} (HTTP ${res.status}).`), { status: res.status });
   const data: any = await res.json();
   if (!data?.log) throw new Error('That replay has no battle log.');
   return { log: data.log, id, formatId: data.formatid };

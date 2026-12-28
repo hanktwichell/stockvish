@@ -41,6 +41,7 @@ const {Tracker} = require('./tracker');
 const usageAll = require('../data/usage.json').species;
 
 const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
+const UNMOVED = 0.05;             // the same for who was slower among those that never moved
 const EPS = 0.02;                 // outlier mixture for damage / speed likelihoods (unmodelled mechanics)
 const MIN_LOGW = -60;
 
@@ -341,6 +342,9 @@ function natureGivenItem(v) {
   };
 }
 
+// what is kept of a set between games with the same opponent and team (`Belief.evidence`): regulars hardly ever change one
+const CARRY = {sets: 32, floor: -40, keep: 0.9, changed: 0.05};
+
 class Belief {
   /** real: the sets of real teams like this one (TeamBook.sets), if any */
   constructor(previewSpecies, foeSide, real = null) {
@@ -452,8 +456,50 @@ class Belief {
         if (cache.has(k)) l = cache.get(k);
         else { l = f(p); cache.set(k, l); }
       } else l = f(p);
-      p.logw += l > 0 ? Math.log(l) : MIN_LOGW;
+      const ll = l > 0 ? Math.log(l) : MIN_LOGW;
+      p.logw += ll;
+      if (this.counting) p.ll = (p.ll || 0) + ll;
     }
+    this.normalize();
+  }
+
+  setKey(p) {
+    const s = this.spread(p);
+    return `${this.variants[p.v].id}|${p.item}|${s.nature}|${STATS.map(k => s.sp[k]).join('/')}`;
+  }
+
+  /**
+   * What the damage, turn orders and silent items of this game and the ones before said of its set, for the next game
+   * with it: {s: {setKey: log likelihood}} of the `most` likeliest sets, 0 for the best, and `lo`, all others' average.
+   */
+  evidence(most = CARRY.sets) {
+    const sets = new Map();
+    for (const p of this.particles) {
+      const k = this.setKey(p), w = Math.exp(p.logw);
+      const o = sets.get(k) || {w: 0, prior: 0};
+      o.w += w;
+      o.prior += Math.exp(p.logw - (p.ll || 0));
+      sets.set(k, o);
+    }
+    const all = [...sets].sort((a, b) => b[1].w - a[1].w);
+    const best = all.slice(0, most).map(([k, o]) => [k, Math.log(o.w / o.prior)]);
+    const top = Math.max(...best.map(x => x[1]));
+    const rest = all.slice(most).reduce((a, [, o]) => [a[0] + o.w, a[1] + o.prior], [0, 0]);
+    const low = l => +Math.max(CARRY.floor, l - top).toFixed(2);
+    return {lo: rest[1] > 0 ? low(Math.log(rest[0] / rest[1])) : CARRY.floor, s: Object.fromEntries(best.map(([k, l]) => [k, low(l)]))};
+  }
+
+  /** Starts from that: the sets as likely as it says, but for the chance (CARRY.changed) that this one is another. */
+  carry(ev) {
+    const top = Math.max(...Object.values(ev.s));
+    let total = 0;
+    for (const p of this.particles) {
+      const l = ev.s[this.setKey(p)];
+      p.ll = CARRY.keep * ((l === undefined ? ev.lo : l) - top);
+      total += Math.exp(p.logw + p.ll);
+    }
+    if (!(total > 0)) return;
+    for (const p of this.particles) p.logw += Math.log((1 - CARRY.changed) * Math.exp(p.ll) / total + CARRY.changed);
     this.normalize();
   }
 
@@ -490,6 +536,23 @@ class Belief {
       this.particles.push(...add);
     }
     this.keepOnly(p => p.item === item);
+  }
+
+  /** An item seen in an earlier game: `share` of the belief goes to it, so that a changed set can still be told. */
+  expectItem(item, share = 0.98) {
+    if (this.item) return;
+    const others = this.particles.slice();
+    this.forceItem(item);
+    this.item = null;
+    const has = new Set(this.particles);
+    const rest = others.filter(p => !has.has(p));
+    if (!rest.length) return;
+    const total = ps => { const top = Math.max(...ps.map(p => p.logw)); return top + Math.log(ps.reduce((a, p) => a + Math.exp(p.logw - top), 0)); };
+    const [a, b] = [total(this.particles), total(rest)];
+    for (const p of this.particles) p.logw += Math.log(share) - a;
+    for (const p of rest) p.logw += Math.log(1 - share) - b;
+    this.particles = [...this.particles, ...rest];
+    this.normalize();
   }
 
   forceAbility(ab) {
@@ -774,12 +837,13 @@ function calcAbility(ability, mon) {
 // ---------------------------------------------------------------------------------------------------------------
 
 class Inference {
-  /** opts: {side: 'p1'|'p2', team: own PokemonSets, k, memory, book: a TeamBook (harness/team_prior.js)} */
+  /** opts: {side: 'p1'|'p2', team: own PokemonSets, k, memory, book: a TeamBook (harness/team_prior.js), unmoved} */
   constructor(opts) {
     this.side = opts.side;
     this.foe = opts.side === 'p1' ? 'p2' : 'p1';
     this.team = opts.team || [];
     this.k = opts.k || 8;
+    this.unmoved = !!opts.unmoved;    // a Pokémon that never got to move tells of its Speed (`unmovedEvidence`)
     const knownItems = (s, mon) => {
       if (s !== this.side) return null;
       const set = this.team.find(x => (x.name || x.species) === mon.name);
@@ -790,6 +854,8 @@ class Inference {
     this.byName = new Map();          // tracker mon name -> belief
     this.processed = 0;               // tracker events processed
     this.turnMoves = [];              // move events of the current turn, with speed snapshots
+    this.turnActed = new Set();       // "side:mon" that switched in this turn
+    this.turnUnmoved = new Map();     // "side:mon" knocked out or flinched this turn -> how many moves had been made
     this.pendingSwitchIns = [];       // opponent switch-ins whose announcement window is open
     this.distinctMoves = new Map();   // mon -> Set of moves since switch-in
     this.usedDuring = new Map();      // side:mon -> {item, move}: item used up during that move
@@ -838,16 +904,33 @@ class Inference {
       const s = (entry.sets || {})[id];
       if (s && b) {
         try {
-          if (s.item && dex.items.get(s.item).exists) b.forceItem(s.item);
+          if (s.item && dex.items.get(s.item).exists) b.expectItem(s.item);
           if (s.mega) b.forceVariant(s.mega);
           if (s.ability) b.forceAbility(s.ability);
           for (const mv of (s.moves || []).slice(0, 4)) b.addMove(mv);
+          if (s.ev) b.carry(s.ev);
         } catch { /* an unknown name in the memory: skip it */ }
       }
       // brought in k of n games: (k + 0.5) / (n + 1), shrunk toward the 4-of-6 base rate
       const n = entry.n || 0, k = (entry.brought || {})[id] || 0;
       if (n) this.bringPrior.set(i, (k + 2 * 4 / 6) / (n + 2));
     });
+  }
+
+  /** Runs `f`, whose reweighting is evidence to keep for later games (what a move or an item reveals is kept as facts). */
+  counted(f) {
+    for (const b of this.beliefs) b.counting = true;
+    try { f(); } finally { for (const b of this.beliefs) b.counting = false; }
+  }
+
+  /** What this game (and the ones it started from) said of the sets of those that came in: {baseId: Belief.evidence}. */
+  evidence() {
+    const out = {};
+    for (const b of this.beliefs || []) {
+      if (!b.mon || !b.mon.revealed || !b.particles.some(p => p.ll)) continue;
+      out[toID(String(b.preview).replace(/-Mega(-[XYZ])?$/i, '').replace(/-\*$/, ''))] = b.evidence();
+    }
+    return out;
   }
 
   beliefFor(monName) {
@@ -871,7 +954,7 @@ class Inference {
       if (!b) continue;
       for (const m of mon.moves) if (!b.moves.has(m)) b.addMove(m);
       if (mon.megaEvolved) b.forceVariant(toID(mon.species));
-      const orig = mon.itemKnown && !b.tainted ? (mon.item || mon.lostItem) : null;
+      const orig = mon.firstItem || (mon.itemKnown && !b.tainted ? (mon.item || mon.lostItem) : null);
       if (orig && !b.item) { b.forceItem(orig); this.applyItemClause(); }
       if (mon.baseAbility && !b.ability) b.forceAbility(mon.baseAbility);
     }
@@ -919,12 +1002,17 @@ class Inference {
       this.closeSwitchIns();
       this.endTurn();
       return;
+    case 'faint': case 'cant': {
+      const key = `${ev.side}:${ev.mon}`;
+      if (!this.turnUnmoved.has(key) && (ev.type === 'faint' || ev.reason === 'flinch')) this.turnUnmoved.set(key, this.turnMoves.length);
+      else if (ev.type === 'cant') this.turnActed.add(key);
+      if (ev.type === 'cant') this.closeSwitchIns();
+      return;
+    }
     case 'switch': case 'drag':
+      this.turnActed.add(`${ev.side}:${ev.mon}`);
       if (ev.side === this.foe) this.pendingSwitchIns.push(ev.mon);
       this.distinctMoves.set(`${ev.side}:${ev.mon}`, new Set());
-      return;
-    case 'cant':
-      this.closeSwitchIns();
       return;
     case 'move':
       this.closeSwitchIns();
@@ -947,8 +1035,15 @@ class Inference {
         if (ev.side === this.foe) { const b = this.beliefFor(ev.mon); if (b) b.tainted = true; }
       }
       return;
+    case 'noitem': {
+      // its weather or screen ended after 5 turns, not 8
+      const b = ev.side === this.foe ? this.beliefFor(ev.mon) : null;
+      const m = t.sides[ev.side].mons.find(x => x.name === ev.mon);
+      if (b && m && !m.itemKnown) b.excludeItem(ev.item);
+      return;
+    }
     case 'damage':
-      if (ev.move) this.onMoveDamage(ev);
+      if (ev.move) this.counted(() => this.onMoveDamage(ev));
       return;
     }
   }
@@ -1155,9 +1250,11 @@ class Inference {
   // --- speed / end-of-turn evidence ---------------------------------------------------------------------------
 
   endTurn() {
-    this.speedEvidence();
-    this.turnEvidence();
+    this.counted(() => this.speedEvidence());
+    this.counted(() => this.turnEvidence());
     this.turnMoves = [];
+    this.turnActed = new Set();
+    this.turnUnmoved = new Map();
     this.preResidual = null;
     this.upkeepSeen = false;
     this.applyItemClause();
@@ -1184,6 +1281,7 @@ class Inference {
     const t = this.tracker;
     if (t.events.some(e => e.turn === t.turn - 1 && e.type === 'item' && /Quick Claw|Custap/i.test(e.item || ''))) return;
     const moves = this.turnMoves.filter(e => e.own && !e.from && dex.moves.get(e.move).exists);
+    if (this.unmoved) this.unmovedEvidence(moves);
     for (let i = 0; i < moves.length; i++) {
       for (let j = i + 1; j < moves.length; j++) {
         const a = moves[i], b = moves[j];
@@ -1229,6 +1327,56 @@ class Inference {
           const s = bel.spread(p);
           const it = ['choicescarf', 'ironball', 'laggingtail', 'fullincense', 'quickclaw'].includes(p.item) ? p.item : '';
           return `${p.ability}|${it}|${s.nature}|${s.sp.spe}`;
+        });
+      }
+    }
+  }
+
+  /**
+   * A Pokémon knocked out before it could move was the slower one too (or lost a Speed tie): the only sign there is where whoever
+   * is first knocks the other out, as in a mirror. What it had chosen isn't seen, so it tells less if that could have had another priority.
+   */
+  unmovedEvidence(moves) {
+    const t = this.tracker;
+    if (moves.some(e => ['quash', 'afteryou', 'pursuit', 'instruct'].includes(toID(e.move)))) return;
+    const acted = new Set([...this.turnMoves.map(e => `${e.side}:${e.mon}`), ...this.turnActed]);
+    for (const e of moves) {
+      const snap = e.snapshot, ours = e.side === this.side;
+      const mv = dex.moves.get(e.move);
+      for (const m of t.sides[ours ? this.foe : this.side].mons) {
+        const key = `${ours ? this.foe : this.side}:${m.name}`;
+        // (in when the other moved; then down, or flinched when its own turn came, without having done anything)
+        if (acted.has(key) || !snap.mons[key] || !(this.turnUnmoved.get(key) > this.turnMoves.indexOf(e))) continue;
+        const ownName = ours ? e.mon : m.name, foeName = ours ? m.name : e.mon;
+        const set = this.ownSet(ownName), bel = this.beliefFor(foeName);
+        const so = snap.mons[`${this.side}:${ownName}`], st = snap.mons[`${this.foe}:${foeName}`];
+        if (!set || !bel || !so || !st) continue;
+        const ownItem = so.itemLost ? '' : toID(set.item), ownAbility = this.snapAbility(so, toID(set.ability));
+        if (['quickclaw', 'laggingtail', 'fullincense', 'custapberry'].includes(ownItem) || ['stall', 'quickdraw', 'myceliummight'].includes(ownAbility)) continue;
+        const ownSpe = this.modSpeed(C.statValue('spe', dex.species.get(so.species).baseStats.spe, (set.evs && set.evs.spe) || 0, set.nature),
+          so, ownAbility, ownItem, snap, this.side);
+        const theirBase = dex.species.get(st.species).baseStats.spe;
+        bel.reweight(p => {
+          const ab = this.snapAbility(st, p.ability), item = st.itemLost ? '' : p.item;
+          const sm = ours ? st : so;   // the one that never moved, and what it could have chosen
+          const could = ours ? bel.variants[p.v].moves : set.moves.map(x => [x, 1]);
+          const pr = this.effectivePriority(mv.id, ours ? ownAbility : ab, (ours ? so : st).hpPct, snap.terrain);
+          let all = 0, same = 0, lower = 0;
+          for (const [x, f] of could) {
+            const q = this.effectivePriority(x, ours ? ab : ownAbility, sm.hpPct, snap.terrain);
+            all += f;
+            if (q === pr) same += f;
+            else if (q < pr) lower += f;
+          }
+          if (!all || ['laggingtail', 'fullincense', 'quickclaw'].includes(item) || ab === 'stall') return 1;
+          const s = bel.spread(p);
+          const theirSpe = this.modSpeed(C.statValue('spe', theirBase, s.sp.spe, s.nature), st, ab, item, snap, this.foe);
+          const [a, b] = ours ? [ownSpe, theirSpe] : [theirSpe, ownSpe];   // a moved first
+          const l = (lower + same * (a === b ? 0.5 : (a > b) !== snap.tr ? 1 : 0)) / all;
+          return (1 - UNMOVED) * l + UNMOVED;
+        }, p => {
+          const s = bel.spread(p);
+          return `${p.v}|${p.ability}|${p.item}|${s.nature}|${s.sp.spe}`;
         });
       }
     }
@@ -1494,4 +1642,4 @@ function main() {
 
 if (require.main === module) main();
 
-module.exports = {Inference, Belief, variantsFor, spreadsFor, itemsFor, abilitiesFor, runOnGame, score};
+module.exports = {CARRY, Inference, Belief, variantsFor, spreadsFor, itemsFor, abilitiesFor, runOnGame, score};

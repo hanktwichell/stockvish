@@ -1,0 +1,159 @@
+|t:|1798283153
+|gametype|doubles
+|player|p1|Stockvishy|266|1689
+|player|p2|Opponent|102|1794
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798283162
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Glimmora|Glimmora, L50, M|160/160
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Glimmora|atk|1
+|turn|1
+|
+|t:|1798283164
+|switch|p2a: Excadrill|Excadrill, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Ninetales|Blizzard|p2a: Excadrill|[spread] p2a,p2b
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Excadrill|48/100
+|-damage|p2b: Staraptor|30/100
+|move|p1b: Glimmora|Earth Power|p2a: Excadrill
+|-supereffective|p2a: Excadrill|1
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798283166
+|switch|p2a: Milotic|Milotic, L50, M|100/100
+|turn|2
+|
+|t:|1798283169
+|move|p2b: Staraptor|Close Combat|p1a: Ninetales
+|-damage|p1a: Ninetales|59/150
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Milotic|Scald|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|32/160
+|-status|p1b: Glimmora|brn
+|move|p1a: Ninetales|Blizzard|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Milotic|87/100
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1b: Glimmora|Sludge Bomb|p2a: Milotic
+|-damage|p2a: Milotic|54/100
+|-status|p2a: Milotic|psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Milotic|42/100 psn|[from] psn
+|-damage|p1b: Glimmora|22/160 brn|[from] brn
+|upkeep
+|-enditem|p2a: Milotic|Sitrus Berry|[eat]
+|-heal|p2a: Milotic|66/100 psn|[from] item: Sitrus Berry
+|
+|t:|1798283169
+|switch|p2b: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2a: Milotic|91/100 psn|[from] ability: Hospitality|[of] p2b: Sinistcha
+|turn|3
+|
+|t:|1798283171
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Milotic|Scald|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|move|p2b: Sinistcha|Matcha Gotcha|p1b: Glimmora|[spread] p1b
+|-activate|p1a: Ninetales|move: Protect
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Milotic|79/100 psn|[from] psn
+|upkeep
+|
+|t:|1798283173
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|turn|4
+|
+|t:|1798283176
+|move|p2a: Milotic|Scald|p1a: Ninetales
+|-damage|p1a: Ninetales|7/150
+|move|p2b: Sinistcha|Matcha Gotcha|p1a: Ninetales|[spread] p1b
+|-miss|p2b: Sinistcha|p1a: Ninetales
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|180/207
+|move|p1a: Ninetales|Blizzard|p2a: Milotic|[spread] p2a,p2b
+|-resisted|p2a: Milotic|1
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2a: Milotic|67/100 psn
+|-damage|p2b: Sinistcha|31/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Milotic
+|-damage|p2a: Milotic|16/100 psn
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2a: Milotic|4/100 psn|[from] psn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798283178
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p2b: Sinistcha|Protect|p2b: Sinistcha
+|-singleturn|p2b: Sinistcha|Protect
+|move|p1a: Ninetales|Blizzard|p2a: Milotic|[spread] 
+|-activate|p2a: Milotic|move: Protect
+|-activate|p2b: Sinistcha|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Sinistcha
+|-activate|p2b: Sinistcha|move: Protect
+|
+|-weather|none
+|-damage|p2a: Milotic|0 fnt|[from] psn
+|faint|p2a: Milotic
+|upkeep
+|turn|6
+|
+|t:|1798283180
+|switch|p1b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2b: Sinistcha|atk|1
+|move|p2b: Sinistcha|Protect||[still]
+|-fail|p2b: Sinistcha
+|move|p1a: Ninetales|Freeze-Dry|p2b: Sinistcha
+|-supereffective|p2b: Sinistcha|1
+|-damage|p2b: Sinistcha|0 fnt
+|faint|p2b: Sinistcha
+|
+|win|Stockvishy

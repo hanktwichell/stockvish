@@ -1,0 +1,142 @@
+|t:|1798229824
+|gametype|doubles
+|player|p1|StockvishMetagross|265|1442
+|player|p2|Opponent|169|1352
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Latias, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798229831
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p1b: Staraptor|Staraptor, L50, F|189/189
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798229834
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Raichu|Zap Cannon|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|move|p1a: Ninetales|Blizzard|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|81/100
+|-damage|p2b: Raichu|48/100
+|move|p2a: Ninetales|Aurora Veil|p2a: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798229834
+|switch|p1b: Ceruledge|Ceruledge, L50, F|150/150
+|turn|2
+|
+|t:|1798229840
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p1b: Ceruledge|Bitter Blade|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798229843
+|switch|p2b: Latias|Latias, L50, F|100/100
+|turn|3
+|
+|t:|1798229848
+|move|p1a: Raichu|Fake Out|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|97/100
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Latias
+|-supereffective|p2b: Latias|1
+|-damage|p2b: Latias|74/100
+|move|p2b: Latias|Tailwind|p2b: Latias
+|-sidestart|p2: Opponent|move: Tailwind
+|cant|p2a: Heatran|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798229855
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Latias
+|-supereffective|p2b: Latias|1
+|-damage|p2b: Latias|45/100
+|-enditem|p2b: Latias|Sitrus Berry|[eat]
+|-heal|p2b: Latias|70/100|[from] item: Sitrus Berry
+|move|p2b: Latias|Mist Ball|p1b: Ceruledge
+|-damage|p1b: Ceruledge|80/150
+|-unboost|p1b: Ceruledge|spa|1
+|move|p2a: Heatran|Earth Power|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2a: Heatran|87/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798229856
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|150/150
+|turn|5
+|
+|t:|1798229862
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2b: Latias|Mist Ball|p1a: Raichu
+|-crit|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2a: Heatran|Heat Wave|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798229864
+|move|p2b: Latias|Mist Ball|p1b: Ninetales
+|-crit|p1b: Ninetales
+|-damage|p1b: Ninetales|30/150
+|move|p2a: Heatran|Flash Cannon|p1b: Ninetales
+|-supereffective|p1b: Ninetales|2
+|-damage|p1b: Ninetales|0 fnt
+|faint|p1b: Ninetales
+|-damage|p2a: Heatran|78/100|[from] item: Life Orb
+|
+|win|Opponent

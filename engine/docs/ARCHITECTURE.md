@@ -66,12 +66,19 @@ IDs (lowercase, no spaces: `toID`). Fields marked *opt* may be omitted.
           "fainted": false,
           "volatiles": ["protect_count:1", "encore:2:fakeout", "taunt:2", "substitute:40", "confusion:2",
                         "choicelock:flareblitz", "fakeoutused", "helpinghand", "followme", "yawn:1", "perishsong:2"],
+          // also: "allyswitch_count:N" (turns in a row), "timesattacked:N" (hits since it came in, Rage Fist), "flinch",
+          // "newitem" (item swapped onto it since its last move: no Choice lock from it)
+          "acted": true,            // only at a switch in the middle of a turn: whether it has moved this turn. The engine
+                                    // plays the rest of the turn; without it the turn ends at the switch
           "revealed": true          // CTS: whether this pokemon has been seen (brought); unrevealed → engine samples
         }
       ]
     },
     { "...": "opponent side, same shape" }
   ],
+  "lastChoice": "move 1 2, move 3", // only mid-turn: what we chose this turn (our partner may still have to move)
+  "setters": {"weather": [1, 2]},   // opt: weather, terrain or screen -> [side, index in its list] of a setter whose item is
+                                    // unknown; 3 turns more in the guesses that give it the item for 8 turns
   "cts": false                      // true → unknown fields are inferred, not taken as given
 }
 ```

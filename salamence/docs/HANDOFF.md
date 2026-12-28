@@ -1,5 +1,41 @@
 # For the integrator: Stockvish Salamence
 
+## v1.5
+- **Build it from commit `79534031b`**, not from the tip or from main: that source made the program that was tested (sha256 `0fd0431d8a52e5c44c430ad76765711d5c9d2d100539f59165778beec6f6b25b` on the machine it was tested on; the folder it is built in changes the sum). Later commits hold documents, results and v1.6's unfinished work.
+- **Two new networks and one new setting (`pvnet=own`), or it plays as something untested:**
+  - `salamence/nets/v15-battle.bin` (sha256 `46a47ab693b508e1b9360b57335503a60ff9013268de551b2bafe6f3c75bb050`), now the default network. **`$SAL_NET` must not be set**, or must point to this file: `nets/salamence.bin` is still v1.4's
+  - `salamence/nets/v15-preview.bin` (sha256 `aff47bdcae883605ced02d1a5b97aec56da1e6cf89dfba33d7b7db116b26cfb7`), a wider one, for team preview only
+  - both are found from the folder the program was built in, as `nets/ladder.bin` and `nets/habit.json` are: keep that folder
+  - environment: `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own"`
+  - player: as v1.4, `eng:2000:cts:pv=7200:ad:mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=engine/data/teams_md.json:path=salamence/target/release/salamence-engine`
+- `FILE`: as v1.4, the memory shared by all our bots.
+- On freshly drawn locked teams, 1,200 games against Dragonite v1.9 and Tyranitar v1.10: 733 wins, v1.4 715 on the same games, +1.5 [-2.0, +5.0] points: **that match alone does not show it to be stronger.** In the simulator it beats v1.4 with 53.4% +- 1.5 (3,600 games).
+- **Known fault: one illegal answer in the 1,200 games** (`move 4, move 4`; the harness played its fallback, the game was lost). It takes a Zoroark on our own team, disguised as a Pokémon that stands beside it. Neither ladder team (Snow, Fake Out) has one. **Don't play v1.5 with a team that has a Zoroark.** v1.4 has the same fault. The owner was told of it and approved the switch on December 27.
+- Slowest move 2.4 s, slowest preview 9.1 s at `pv=8000`, which is why the ladder plays `pv=7200`; 7200 was not played in a match.
+- Not tested: people, best of three with open sheets, Dragonite v1.12 and later, Tyranitar v1.11 and later, main's harness after `69a46be70`.
+
+## v1.4
+- **Build it from commit `a2f16218e`**: that source made the program that was tested (sha256 `19e8c658acccef5e4c9af39da1f8858582ae81dfa5e327bf73320475ea7464fc` on the machine it was tested on; the folder it is built in changes the sum). Later commits on the branch change documents and results, or are the next version's. The harness it was tested with is main's as merged there.
+- **One new file and new settings, or it plays as v1.3:**
+  - `salamence/nets/habit.json` (sha256 `71f3b2e9907cf989db386759cb5e7520527fd257e01bb32275315888a4686ff2`), beside v1.3's `nets/ladder.bin`; both are found from the folder the program was built in: keep that folder, or give `habit=` and `people=` their full paths
+  - environment: `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9"`
+  - player: `eng:2000:cts:pv=7200:ad:mem=FILE:by=salamence:mw=0.9/8@0.8:own:op:bk:tp=engine/data/teams_md.json:path=salamence/target/release/salamence-engine`
+- `FILE`: **the memory shared by all our bots**, the one Dragonite v1.9 uses; the owner agreed to it on December 26. `by=salamence` is needed: with it Salamence's plans are judged by its own results only. Add the games of Salamence's own rounds first, so that nothing it learned is lost: `node engine/harness/opp_memory.js build FILE FOLDER_OF_GAME_FILES`; games already in it are skipped. It holds players' names: never in the repository.
+- Against v1.3 on the same 1,200 games, Dragonite v1.7 and Tyranitar v1.6: 744 wins against 747, -0.2 [-3.8, +3.3] points. **Level against engines**; the change is for ladder opponents, and only the ladder can tell. Those games had each side's own memory of the match, not a shared one.
+- The shared memory was tried by itself with a file of 18,764 public ladder games (anonymous ids, 1,009 opponents with their teams, 15 MB, built in 11 s): 24 games against stand-ins for the 12 best known, two programs on one file and a third adding 300 games meanwhile. No fault, no game lost, slowest move 2.2 s, preview 7.5 s at `pv=7200`, saving a game 0.4 s.
+- Not tested: people, best of three with open sheets, Dragonite v1.8 and v1.9, Tyranitar v1.9 and v1.10.
+
+## v1.3
+- **Build it from commit `c281c1019`**: that source made the program that was tested (sha256 `ead23bb7f5062ad018065265636d05948c5acbe54ab337b1094170fc95a64cc8` on the machine it was tested on; the folder it is built in changes the sum). Later commits on the branch change documents and results, or are the next version's.
+- **One new file and new settings, or it plays as v1.2:**
+  - `salamence/nets/ladder.bin` (sha256 `851586849386045741b6eebdc0e87e2029c5b4fbfcadc4b049b1526aaa611100`), found from the folder the program was built in: keep that folder, or give `people=` its full path
+  - environment: `SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5"`
+  - player: as v1.2, `eng:2000:cts:pv=7200:ad:mem=FILE:mw=0.9/4:own:op:bk:tp=engine/data/teams_md.json:path=salamence/target/release/salamence-engine`
+- `FILE`: v1.2's own memory file goes on. Not the shared one: that is for v1.4, once tested.
+- Against v1.2 on the same 1,200 games, Dragonite v1.7 and Tyranitar v1.6: 747 wins against 719, +2.3 [-1.3, +6.0] points. **Not shown to be stronger against engines**; the change is for ladder opponents, and only the ladder can tell.
+- The first preview after the program starts is the slowest: 9.0 s once and 8.5 s once in 1,200 games at `pv=8000`, all others under 8.3 s. `pv=7200` was not played in a match.
+- Not tested: people, best of three with open sheets, Dragonite v1.8 and v1.9, Tyranitar v1.9 and v1.10, several games at once on one memory file.
+
 ## v1.2
 - **Build it from commit `975289046`**: that source made the program that was tested (sha256 `dcfd8849e737b556f9725fb92c1e84cea39365a975119d687753002d3e2ffe28` on the machine it was tested on). Later commits on the branch change documents and results only. The network is v1.0's.
 - **It needs new settings, or it plays without what makes it stronger:**

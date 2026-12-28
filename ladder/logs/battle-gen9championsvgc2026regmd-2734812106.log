@@ -1,0 +1,159 @@
+|t:|1798320062
+|gametype|doubles
+|player|p1|Stockvishy|170|1676
+|player|p2|Opponent|265|1645
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Raichu, L50, M|
+|teampreview|4
+|
+|t:|1798320070
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Incineroar|Incineroar, L50, M|100/100
+|switch|p2b: Volcarona|Volcarona, L50, M|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-fail|p1a: Metagross|unboost|[from] ability: Clear Body|[of] p1a: Metagross
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798320097
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Incineroar|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|243/277
+|move|p1a: Metagross|Psychic Fangs|p2b: Volcarona
+|-damage|p2b: Volcarona|32/100
+|cant|p1b: Regidrago|flinch
+|move|p2b: Volcarona|Quiver Dance|p2b: Volcarona
+|-boost|p2b: Volcarona|spa|1
+|-boost|p2b: Volcarona|spd|1
+|-boost|p2b: Volcarona|spe|1
+|
+|-heal|p2b: Volcarona|39/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798320119
+|move|p2b: Volcarona|Protect|p2b: Volcarona
+|-singleturn|p2b: Volcarona|Protect
+|move|p1a: Metagross|Iron Head|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|74/100
+|move|p1b: Regidrago|Draco Meteor|p2b: Volcarona
+|-activate|p2b: Volcarona|move: Protect
+|move|p2a: Incineroar|Parting Shot|p1b: Regidrago
+|-unboost|p1b: Regidrago|atk|1
+|-unboost|p1b: Regidrago|spa|1
+|
+|t:|1798320120
+|switch|p2a: Floette|Floette-Eternal, L50, F|100/100|[from] Parting Shot
+|
+|-heal|p2b: Volcarona|45/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798320148
+|move|p2b: Volcarona|Heat Wave|p1b: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Metagross|1
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Metagross|0 fnt
+|-damage|p1b: Regidrago|164/277
+|faint|p1a: Metagross
+|move|p1b: Regidrago|Draco Meteor|p2b: Volcarona
+|-damage|p2b: Volcarona|4/100
+|-unboost|p1b: Regidrago|spa|2
+|-damage|p1b: Regidrago|137/277|[from] item: Life Orb
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|
+|-heal|p2b: Volcarona|10/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798320150
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|4
+|
+|t:|1798320157
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Volcarona|Heat Wave|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Regidrago|1
+|-damage|p1a: Sneasler|55/155
+|-damage|p1b: Regidrago|56/277
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Volcarona
+|-damage|p2b: Volcarona|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Volcarona
+|-damage|p1b: Regidrago|29/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798320157
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798320161
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Floette|Moonblast|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|
+|t:|1798320161
+|switch|p1a: Whimsicott|Whimsicott, L50, M|137/137
+|turn|6
+|
+|t:|1798320165
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Basculegion|Last Respects|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Basculegion
+|-damage|p2b: Basculegion|62/100
+|-unboost|p1b: Regidrago|spa|1
+|-damage|p1b: Regidrago|2/277|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|upkeep
+|turn|7
+|
+|t:|1798320167
+|move|p2b: Basculegion|Last Respects|p1a: Whimsicott
+|-damage|p1a: Whimsicott|13/137
+|move|p1a: Whimsicott|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|20/100r
+|move|p2a: Floette|Moonblast|p1a: Whimsicott
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Opponent

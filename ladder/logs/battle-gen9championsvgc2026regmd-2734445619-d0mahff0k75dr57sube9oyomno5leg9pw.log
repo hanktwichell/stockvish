@@ -1,0 +1,198 @@
+|t:|1798241875
+|gametype|doubles
+|player|p1|Opponent|102|1462
+|player|p2|StockvishMetagross|265|1559
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798241882
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798241885
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Farigiraf|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Iron Head|p1a: Farigiraf
+|-damage|p1a: Farigiraf|63/100
+|
+|-heal|p1a: Farigiraf|69/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798241886
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|turn|2
+|
+|t:|1798241888
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|turn|3
+|
+|t:|1798241889
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|24/210
+|move|p2a: Basculegion|Last Respects|p1b: Floette
+|-damage|p1b: Floette|29/100
+|move|p1b: Floette|Calm Mind|p1b: Floette
+|-boost|p1b: Floette|spa|1
+|-boost|p1b: Floette|spd|1
+|
+|-heal|p2a: Basculegion|37/210|[from] Grassy Terrain
+|-heal|p1b: Floette|35/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798241892
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|55/100
+|-damage|p1b: Floette|19/100
+|-status|p1a: Rillaboom|brn
+|move|p1b: Floette|Dazzling Gleam|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|87/168
+|
+|-heal|p2a: Basculegion|50/210|[from] Grassy Terrain
+|-heal|p1b: Floette|25/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|61/100 brn|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|55/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798241893
+|switch|p1a: Farigiraf|Farigiraf, L50, M|69/100
+|move|p2b: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|22/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|47/100|[from] item: Sitrus Berry
+|move|p2a: Basculegion|Liquidation|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|
+|-heal|p2a: Basculegion|63/210|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|53/100|[from] Grassy Terrain
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798241897
+|switch|p1b: Rillaboom|Rillaboom, L50, M|55/100 brn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1798241899
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Rillaboom|Fake Out|p2b: Dragonite
+|-damage|p2b: Dragonite|76/168
+|cant|p2b: Dragonite|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1a: Farigiraf|58/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|61/100 brn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|55/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798241901
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Dragonite
+|-resisted|p2b: Dragonite|2
+|-damage|p2b: Dragonite|58/168
+|-damage|p1b: Rillaboom|52/100 brn|[from] Recoil
+|move|p2b: Dragonite|Heat Wave|p1b: Rillaboom|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|5/100 brn
+|
+|-heal|p1a: Farigiraf|64/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|11/100 brn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|5/100 brn|[from] brn
+|upkeep
+|turn|8
+|
+|t:|1798241903
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|move|p1b: Rillaboom|U-turn|p2b: Dragonite
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|47/168
+|move|p2b: Dragonite|Heat Wave|p1a: Farigiraf|[spread] p1b
+|-activate|p1a: Farigiraf|move: Protect
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Farigiraf|70/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798241905
+|switch|p2b: Basculegion|Basculegion, L50, M|63/210
+|move|p1a: Farigiraf|Protect||[still]
+|-fail|p1a: Farigiraf
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|StockvishMetagross

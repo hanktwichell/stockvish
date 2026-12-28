@@ -1,0 +1,11 @@
+[package]
+name = "rolls"
+version = "0.1.0"
+edition = "2021"
+license = "AGPL-3.0-only"
+[workspace]
+[dependencies]
+tyranitar = { path = "../.." }
+vgc = { path = "../../../engine" }
+sal = { package = "salamence", path = "../../../salamence" }
+serde_json = "1"

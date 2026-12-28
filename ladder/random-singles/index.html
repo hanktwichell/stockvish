@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Random singles: Stockvish on the ladder</title>
+<link rel="icon" type="image/png" sizes="32x32" href="../../app/web/img/icon-32.png">
+<link rel="stylesheet" href="../../app/web/brand.css">
+<link rel="stylesheet" href="../ladder.css?v=1">
+</head>
+<body data-games="../random-singles.json">
+<header class="site-head">
+  <div class="in">
+    <a class="home" href="../../"><img src="../../app/web/img/dracovish.png" alt="">Stockvish</a>
+    <nav aria-label="Stockvish">
+      <a href="../../app/">App</a>
+      <a href="../../review/">Game review</a>
+      <a href="../../teams/">Team ratings</a>
+      <a href="../" aria-current="true">Ladder</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="opening">
+    <nav class="types" aria-label="Battle type"><a href="../">Best of one</a><a href="../bo3/">Best of three</a><a href="../random/">Random doubles</a><a href="./" aria-current="page">Random singles</a></nav>
+    <h1><span id="t-rec">Loading the games</span></h1>
+    <p class="sub" id="sub">Stockvish Ditto on Showdown’s [Gen 9] Random Battle ladder: one Pokémon a side at a time, with teams of six that Showdown deals. A separate engine, Ditto singles, plays these, and this ladder has its own ratings. It has played here since December 26, 2026.</p>
+    <div class="filters">
+      <div class="seg" id="f-ver" role="group" aria-label="Version"><button data-v="" class="on" aria-pressed="true">All versions</button></div>
+    </div>
+    <dl class="facts">
+      <div><dt>games</dt><dd id="t-n">–</dd></div>
+      <div><dt>of them won</dt><dd id="t-pct">–</dd></div>
+      <div><dt>ladder rating</dt><dd id="t-rating">–</dd></div>
+      <div><dt>best rating so far</dt><dd id="t-peak">–</dd></div>
+    </dl>
+  </div>
+
+  <section class="part">
+    <h2>By version</h2>
+    <p class="note">Performance is the rating at which the expected wins against the opponents met equal the actual wins, ± one standard error.</p>
+    <div class="scroll"><table><thead><tr><th>Version</th><th class="num">Record</th><th class="num">Win rate</th><th class="num">Performance</th><th class="num">Ladder rating</th></tr></thead><tbody id="vers"></tbody></table></div>
+  </section>
+
+  <section class="part">
+    <h2>By opponent’s rating</h2>
+    <div class="scroll"><table><thead><tr><th>Opponent’s rating</th><th class="num">Games</th><th class="num">Record</th><th class="num">Win rate</th><th class="hide-m"></th></tr></thead><tbody id="bands"></tbody></table></div>
+  </section>
+
+  <section class="part">
+    <h2>Games</h2>
+    <div class="filters">
+      <div class="seg" id="f-res" role="group" aria-label="Result"><button data-v="" class="on" aria-pressed="true">All</button></div>
+      <label>Pokémon <input id="f-mon" placeholder="Kingambit" list="mons"></label>
+      <datalist id="mons"></datalist>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <table id="games"><thead><tr><th>Date (UTC)</th><th>Result</th><th class="num">Turns</th><th class="num">Our rating</th><th class="num hide-m">Theirs</th><th>Our Pokémon</th><th>Theirs</th><th>Replay</th></tr></thead><tbody></tbody></table>
+    <button class="more" id="more" hidden></button>
+  </section>
+</main>
+
+<script src="../common.js?v=1"></script>
+<script src="../random.js?v=1"></script>
+</body>
+</html>

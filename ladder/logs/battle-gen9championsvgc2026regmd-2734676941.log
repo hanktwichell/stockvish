@@ -1,0 +1,145 @@
+|t:|1798294821
+|gametype|doubles
+|player|p1|Stockvishy|266|1843
+|player|p2|Opponent|102|1756
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Delphox, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798294830
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, M|160/160
+|switch|p1b: Farigiraf|Farigiraf, L50, F|226/226
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798294832
+|detailschange|p1a: Delphox|Delphox-Mega, L50, M
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1a: Delphox|Heat Wave|p2b: Kingambit|[spread] p2a
+|-miss|p1a: Delphox|p2b: Kingambit
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|75/100
+|move|p2a: Charizard|Heat Wave|p1b: Farigiraf|[spread] p1b
+|-miss|p2a: Charizard|p1a: Delphox
+|-damage|p1b: Farigiraf|151/226
+|move|p1b: Farigiraf|Psychic|p2a: Charizard
+|-damage|p2a: Charizard|32/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|
+|upkeep
+|
+|t:|1798294835
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798294838
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Farigiraf|Helping Hand|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|move|p2a: Charizard|Heat Wave|p1a: Sneasler|[spread] p1a,p1b
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/155
+|-damage|p1b: Farigiraf|16/226
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|72/226|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798294838
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|3
+|
+|t:|1798294841
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Sneasler|Poison Jab|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p2b: Whimsicott|Moonblast|p1b: Farigiraf
+|-damage|p1b: Farigiraf|2/226
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798294845
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|move|p1b: Farigiraf|Psychic|p2a: Garchomp
+|-damage|p2a: Garchomp|75/100
+|move|p2b: Whimsicott|Moonblast|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798294845
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798294848
+|move|p1a: Kingambit|Iron Head|p2a: Garchomp
+|-damage|p2a: Garchomp|21/100
+|-damage|p1a: Kingambit|182/207|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-damage|p1a: Kingambit|162/207|[from] item: Life Orb
+|move|p1b: Farigiraf|Psychic|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|move|p2b: Whimsicott|Moonblast|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798294850
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, F|32/100
+|turn|6
+|
+|t:|1798294852
+|move|p1a: Kingambit|Iron Head|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/100
+|-damage|p1a: Kingambit|142/207|[from] item: Life Orb
+|move|p2a: Charizard|Heat Wave|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Opponent
