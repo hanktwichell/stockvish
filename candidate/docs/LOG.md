@@ -2450,3 +2450,10 @@ The manager's answer (13:21): yes, on one condition. **This is decided on the lo
 - **Stops for good** when a round is clearly worse than its parent twice in a row, or when two rounds in a row have neither (a) nor (b) clear (here an end, not a talk), or on January 3.
 - **One deciding match:** the last network against `c64`, 16,000 games at one second, seeds from 41000. **Because it would be the second try of training against `c64`, the interval is 97.5%** (± 0.75 instead of ± 0.65), lower end above 50.
 - **Odds that it passes: 30%** if we get there; that we get there, about 12%. The guard match of the reply lever goes first on every machine.
+
+
+**The manager's answer (13:39 UTC): match plan accepted as written; the open case is allowed as a new lever, with one addition.**
+- **One look after its third round:** 8,000 quick games against `c64`, seed 50200. Estimate under 51.5: the lever ends, no match is played. At 97.5% the match needs about +0.75 at one second, and about half of a quick gain has survived before. The look can end the lever, never count as a success, and isn't repeated.
+- **A pass there proves better than `c64`, not better than the newest Salamence.** That stays with the strength test, and its tries don't grow because of this lever.
+- If the deciding match is passed, the plan of 06:10 stands (five more rounds with whichever games won).
+- Rounds 6 and 7 aren't replayed. Any new rounds keep the single games of their quick matches: `round.sh` gets `each.patch`'s arena before they start. Rounds 8 to 10 run on helper 1 as they are; their script isn't changed in the middle.
