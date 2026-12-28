@@ -2,12 +2,12 @@
  "version": "tyranitar-1.12",
  "per": 250,
  "spec": {
-  "ace2": "eng:2000:cts:pv=7500:ad:mem=MEM:mw=0.9/4:own:op:tp:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/tyranitar-v1.12/tyranitar-engine"
+  "ace3": "eng:2000:cts:pv=7500:ad:mem=MEM:mw=0.9/4:own:op:tp:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/tyranitar-v1.12/tyranitar-engine"
  },
  "combos": [
   {
-   "file": "t-00.txt",
-   "arm": "ace2"
+   "file": "team-01.txt",
+   "arm": "ace3"
   }
  ]
 }

@@ -1050,8 +1050,16 @@
       "team": "Team S (ladder Snow); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-28T00:14:09Z",
-      "end": null,
+      "end": "2026-12-28T09:32:07Z",
       "why": "v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared"
+     },
+     {
+      "arm": "ace3",
+      "team": "Team A (run5 built-02)",
+      "style": "mixed",
+      "start": "2026-12-28T09:32:07Z",
+      "end": null,
+      "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
      }
     ]
    }
@@ -1840,6 +1848,11 @@
    "date": "2026-12-28T06:25:07Z",
    "takes_effect": "now",
    "change": "StockvishMetagross, round 3: Mega Raichu-Y + Mega Staraptor Tailwind (Pereira), its own, for 250 games (Salamence v1.0 went 139-111 with it)."
+  },
+  {
+   "date": "2026-12-28T09:32:07Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 3: Team A (run5 built-02), mixed, for 250 games (89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse)."
   }
  ]
 }
