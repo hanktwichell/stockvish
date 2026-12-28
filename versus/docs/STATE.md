@@ -1,21 +1,22 @@
 # Versus: state
 
-Updated: 2026-12-28 10:49 UTC
+Updated: 2026-12-28 13:16 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
 
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
 final scores and keeps the engine Elo page. The round between Dragonite v1.13, Salamence v1.5 and Tyranitar v1.12 (six matches, Dec 28) is
-complete, its Elo is refit (`f407b0f2a`, 10:47 UTC) and no match is running. A merge of `f407b0f2a` to `main` has been requested from the
-integrator (not yet on `main` at 10:49 UTC), and the results are sent to the Dragonite, Salamence and Tyranitar sessions.
-Next: wait for newer final versions, then set up the next round.
+complete, its Elo is refit (`f407b0f2a`) and merged to `main` (`0b939507d`; the integrator recounted all six matches and the
+Elo and got the same). The results are sent to the Dragonite, Salamence and Tyranitar sessions. No match is running.
+Salamence v1.6 is final but gets no matches now (decision 24). Next: wait for newer final versions that are worth a round.
 
 ## Versions
 
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
-| Dragonite v1.13 | final (its session and the integrator); matches final; at setup, due on the ladder after v1.12's 250 games | `c3614310b7324fb6ba8cb18b1da978736dbf3c09` | `results/tyranitar21/run.sh` (open), `22/` (closed). Its preview and memory, every battle move by Salamence v1.4's program, so setup needs `s14` too; needs AMX in practice | Dragonite's state file |
+| Dragonite v1.13 | final (its session and the integrator); matches final; on the ladder since 04:43 UTC Dec 28 (`ladder/docs/STATE.md`) | `c3614310b7324fb6ba8cb18b1da978736dbf3c09` | `results/tyranitar21/run.sh` (open), `22/` (closed). Its preview and memory, every battle move by Salamence v1.4's program, so setup needs `s14` too; needs AMX in practice | Dragonite's state file |
+| Salamence v1.6 | final (its session); no matches set up (decision 24) | `8b0896f8a` | For machines without AMX: v1.5's `SAL_SET` plus `pvgrid=1`. With AMX leave `pvgrid` out: it plays as v1.5 plus two rare repairs | `salamence/docs/HANDOFF.md` on `claude/determined-brown-qly6k4` |
 | Salamence v1.5 | final (its session and the integrator); not on the ladder, its preview is too slow there | `79534031ba5b90f95b16ff3258eecec47d0f8799` | `results/tyranitar23/run.sh` (open), `24/` (closed). `SAL_SET` as v1.4 plus `pvnet=own`, `SAL_NET` unset; needs AMX | README; `salamence/docs/HANDOFF.md` |
 | Tyranitar v1.12 | on both ladders; matches final, settings as the round before | `fb5280ef8c84b9f03cd882c9067837fdb8edb90e` | `TYR_TRUST` v1.11's, in each `run.sh` | README |
 | Dragonite v1.12 | previous round's matches final | `c4dcef458b26f68b84c15c54fca088e4c74f5567` | `results/tyranitar17/run.sh` (open), `19/run.sh` (closed) | README |
@@ -24,7 +25,8 @@ Next: wait for newer final versions, then set up the next round.
 | Metagross v0.3 | candidate, on the ladder; no matches set up | `54f7c92e6` | Metagross's state file | |
 | Metagross v0.2 | candidate, never took its final test; its matches are final | `7c52c5f27a45ffd695d1154cf33d42232298de5c` | `run.sh`; needs AMX | `results/metagross1/` to `8/` |
 
-Coming, not final yet: Salamence v1.6 (in testing, made for machines without AMX), Tyranitar v1.13 and a next Dragonite.
+Not final (per the integrator): Tyranitar's v1.13 candidate failed its tests; Dragonite v1.13.1 (one opening-book page) waits for
+the owner.
 
 All matches use the file of real teams without our 15 teams (checksum in `setup.sh`). Sha256 of the engines' own network files are not
 recorded here.
@@ -54,9 +56,10 @@ Nothing. The six match sessions of this round are idle; their branches `claude/v
 
 ## Next steps
 
-1. **Check that `f407b0f2a` reaches `main`** (requested from the integrator). Keep the match branches until the final pages are on `main`.
-2. **Wait for newer final versions** (Salamence v1.6, Tyranitar v1.13, a next Dragonite), then set up the next round (`RUNNING.md`).
-3. **Waits on the owner:** whether to play Metagross v0.3 against the newest three. Asked, no answer yet; don't start without one.
+1. **Wait for newer final versions** (Tyranitar v1.13, a next Dragonite), then set up the next round (`RUNNING.md`).
+2. **Possible later: v1.6 with `pvgrid=1` on a machine without AMX.** Dragonite v1.13 needs AMX for its moves, so a match
+   between those two on such a machine would be slowed on Dragonite's side.
+3. **Waits on the owner:** whether to play Metagross v0.3 against the newest three. Asked again, still no answer; don't start without one.
 4. **For each match of a new round, as it finishes:** `tools/take.sh <name>` (`PLANNED=2025` for open sheets); `tools/fin3.py` (open) or
    `tools/fin2.py` (closed); `python3 report.py results/<name>/games.jsonl`; write the "How to read it" notes (examples in `tools/`);
    `tools/done.sh`; tell the owner the final score. `take.sh` resolves a merge conflict in `elo/elo.json` with `main`'s copy.

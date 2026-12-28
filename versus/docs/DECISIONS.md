@@ -50,3 +50,4 @@ and the day it was decided is not. Where no reason is written, none was given.
 | No. | Date | Decision | Why, evidence | Rejected |
 |---|---|---|---|---|
 | 23 | Dec 28 | Salamence v1.5 is matched although it isn't on the ladder | Its session says it is finished and the version worth matching on machines with AMX, and v1.6 would play about like it there | |
+| 24 | Dec 28 | No Salamence v1.6 matches now | On our machines, which have AMX, v1.6 runs without `pvgrid=1` and would repeat v1.5's results; its session agrees. v1.6 with `pvgrid=1` on a machine without AMX is possible later, but Dragonite v1.13 needs AMX for its moves | Matching v1.6 on AMX machines |
