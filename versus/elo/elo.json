@@ -1,5 +1,5 @@
 {
- "updated": 1798477038,
+ "updated": 1798477817,
  "ref": "d15",
  "engines": [
   {
@@ -25,9 +25,9 @@
    "name": "Salamence v1.4",
    "elo": 1949,
    "pm": 22,
-   "ladder": 572,
+   "ladder": 574,
    "matches": 13500,
-   "only": 2071,
+   "only": 2070,
    "onlypm": 30
   },
   {
@@ -41,16 +41,6 @@
    "onlypm": 61
   },
   {
-   "key": "d113",
-   "name": "Dragonite v1.13",
-   "elo": 1916,
-   "pm": 26,
-   "ladder": 188,
-   "matches": 4500,
-   "only": 2166,
-   "onlypm": 56
-  },
-  {
    "key": "s12",
    "name": "Salamence v1.2",
    "elo": 1916,
@@ -61,11 +51,21 @@
    "onlypm": 47
   },
   {
+   "key": "d113",
+   "name": "Dragonite v1.13",
+   "elo": 1915,
+   "pm": 26,
+   "ladder": 188,
+   "matches": 4500,
+   "only": 2166,
+   "onlypm": 56
+  },
+  {
    "key": "t112",
    "name": "Tyranitar v1.12",
    "elo": 1901,
    "pm": 24,
-   "ladder": 628,
+   "ladder": 631,
    "matches": 9000,
    "only": 1990,
    "onlypm": 29
@@ -75,9 +75,9 @@
    "name": "Metagross v0.3",
    "elo": 1900,
    "pm": 35,
-   "ladder": 731,
+   "ladder": 733,
    "matches": 0,
-   "only": 1994,
+   "only": 1993,
    "onlypm": 27
   },
   {
@@ -111,16 +111,6 @@
    "onlypm": 47
   },
   {
-   "key": "d112",
-   "name": "Dragonite v1.12",
-   "elo": 1850,
-   "pm": 24,
-   "ladder": 250,
-   "matches": 4500,
-   "only": 2043,
-   "onlypm": 45
-  },
-  {
    "key": "d18",
    "name": "Dragonite v1.8",
    "elo": 1850,
@@ -129,6 +119,16 @@
    "matches": 11250,
    "only": 1956,
    "onlypm": 24
+  },
+  {
+   "key": "d112",
+   "name": "Dragonite v1.12",
+   "elo": 1849,
+   "pm": 24,
+   "ladder": 250,
+   "matches": 4500,
+   "only": 2043,
+   "onlypm": 45
   },
   {
    "key": "d17",
@@ -171,7 +171,7 @@
   {
    "key": "t18",
    "name": "Tyranitar v1.8",
-   "elo": 1828,
+   "elo": 1827,
    "pm": 19,
    "ladder": 752,
    "matches": 4900,
@@ -181,7 +181,7 @@
   {
    "key": "m02",
    "name": "Metagross v0.2",
-   "elo": 1822,
+   "elo": 1821,
    "pm": 22,
    "ladder": 535,
    "matches": 9000,
