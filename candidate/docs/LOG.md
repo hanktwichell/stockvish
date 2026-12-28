@@ -2320,3 +2320,28 @@ If the ordinary rounds stop after round 5:
 If the rounds go on, this machine makes all 45 alone, as first planned.
 
 Tried in miniature (40 games a shard, 4 training steps, 16 games a match, stand-in for GitHub): a helper's shard is the same file as this machine's own; packing, checking, fetching, training and match run through. The path over the real GitHub is the one already used for the ordinary shards' results, but these files (about 23 MB) have not gone that way yet.
+
+
+## Proposal: the Showdown match for answering their likeliest reply, and what it can't show (08:43 UTC, the lab test unread)
+
+Only used if the lab test passes tonight. Waits for the manager. Written before any result, so that it can start at once.
+
+**The problem.** A discounted gain is about +0.7. In real Showdown a 4-core machine plays about 265 games an hour at 2 s. Two arms against the same engines (47 points of spread a game, no help counted from the shared teams):
+
+| Games an arm | Interval of the difference | Machine-hours | Clear gain if the truth is +1 | if +2 |
+|---|---|---|---|---|
+| 2,000 | ± 2.9 | 15 | 10% | 27% |
+| 4,000 | ± 2.1 | 30 | 16% | 48% |
+| 8,000 | ± 1.5 | 60 | 27% | 77% |
+
+So a match we can pay for will most likely say "not shown", even if the gain is real. Taking the dice out of the scores is worth only 1.3 times the games.
+
+**What I propose:** the match is a guard, not a proof.
+- 2,000 pairs an arm: 800 against Metagross v0.2, 600 against Dragonite v1.8, 600 against Salamence v1.3. None is in the final test. Half of each closed, half open sheets. Same seeds, teams and sides in both arms, 2 s, development teams. About 30 machine-hours, 4 to 5 hours on seven machines.
+- **Goes into the candidate** if the difference over all is above zero, the difference without Salamence v1.3 (our own relative) is not below -1, and there is no fault that the arm without doesn't have.
+- **Called shown** only if the lower end is above zero. Otherwise the log and the report say "not shown in real Showdown".
+- **Dropped** otherwise. One look (`match/real.py`, refuses incomplete folders), no second strength.
+- With no true gain it still goes in up to about half the time; with a true -2 about 3%. That is the price. What protects us is the strength test after it: 8,000 paired games against the newest Salamence, lower end above 50.
+- After it the exploiter with the same settings, as already written.
+
+**Tool:** `match/real.sh`, `match/real.py`, tried with two pairs an arm against each of the three engines at 100 ms: runs through, no faults, the reader works. No strength was measured.
