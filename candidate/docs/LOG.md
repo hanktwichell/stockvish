@@ -2126,3 +2126,8 @@ The manager's sentence:
 - **Expected:** about 2 hours a round. Round 3 ends about 05:20 on helper 1 alone; round 10 then about 19:30 UTC on Dec 28 instead of 15:00 on Dec 29.
 - **If sending fails,** make.sh keeps the shards and tries again; the training machine then goes on with its own.
 - **The exploiter's second step** then isn't shared with helpers 3 to 6: this machine plays pairs 2060 to 3999 when its part of the full-time run is done (about 05:05). **The price of drawing** needs two machines of its own (helpers 7 and 8), 10,000 pairs each.
+
+
+## Changed before use: each machine sends its games on the branch it already has
+
+00:55 UTC. Helper 1 took the new `store.py` (its test ended without a fault) but declined to be set up for writing to a second branch: its instructions allow pushes to `claude/garchomp-helper-1` only, and the owner's words reached it through me. That is right for it to decide, and nothing was pushed there. So the transfer now needs no second branch (`store.py`, `own:W:N`): games wait in `swarm/games/` on the sender's own `claude/garchomp-helper-N`, in the same single commit as its status; the names that have arrived stand in `swarm/taken.txt` on helper 1's own branch. Tried with three stand-in machines (send, status in between, take, compare, leave out, clear): right. No `claude/garchomp-games-N` branch is made. Everything else in the entry above stays, and `clear` at the end takes the games off without deleting a branch.
