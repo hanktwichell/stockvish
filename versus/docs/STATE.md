@@ -1,6 +1,6 @@
 # Versus: state
 
-Updated: 2026-12-28 09:34 UTC
+Updated: 2026-12-28 10:14 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
@@ -8,11 +8,11 @@ Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stock
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
 final scores and keeps the engine Elo page. The round between Dragonite v1.13, Salamence v1.5 and Tyranitar v1.12 (six matches) started
 about 00:58-01:03 UTC Dec 28: all three open-sheet matches are final, `salamence25` (`9a7f8a1ff`),
-`tyranitar21` (`f3f725a12`) and `tyranitar23` (`5c050dedc`), pushed and not yet merged to `main`; the three closed-sheet matches
-(`tyranitar22`, `tyranitar24`, `salamence26`) are still running. The round's live pages are on `main`
+`tyranitar21` (`f3f725a12`) and `tyranitar23` (`5c050dedc`), and so is the closed-sheet `salamence26` (`ae3f027bc`), all pushed and not
+yet merged to `main`; the other two closed-sheet matches (`tyranitar22`, `tyranitar24`) are still running. The round's live pages are on `main`
 (`5e6352ab4`) and live, per the integrator. The last round (with Dragonite v1.12 and Salamence v1.4) is final and on `main`
 (`966b8a19f`, merge `b884af5e3`).
-Next: take each of the other three matches as it finishes, then refit the Elo. The owner asked to keep going and to be told when it's done.
+Next: take each of the other two matches as it finishes, then refit the Elo. The owner asked to keep going and to be told when it's done.
 
 ## Versions
 
@@ -46,22 +46,25 @@ recorded here.
   (56.2% ± 2.3), sets 390-285. Salamence v1.5 did 4.6 points better (± 2.9) than v1.4 against the same Tyranitar (`tyranitar18`) on these
   15 teams; with the teams drawn afresh the gain is -0.5 to +9.8, so it is less sure for other teams. No trouble; 110,648 HP checks all
   match. Open sheets, so no Elo line. Details: `results/tyranitar23/RESULTS.md`.
+- **`salamence26`** (Dragonite v1.13 - Salamence v1.5, closed sheets), complete and taken in at `ae3f027bc`: Salamence won 1,243-1,007
+  (55.2% ± 2.2). Dragonite did 9.3 points better (± 2.8) than v1.12 against Salamence v1.4 (`salamence24`), but both engines are new, so it
+  isn't a clean measure of either. No trouble; all 23,931 of Dragonite's battle moves came from Salamence v1.4's program; 117,612 HP
+  checks all match. Its Elo line is not added yet: it goes in with `tyranitar22`'s and `tyranitar24`'s. Details:
+  `results/salamence26/RESULTS.md`.
 - The integrator gets the merge request, and the engine sessions their results, once the round is complete.
 
 ## Running now
 
 The round of Dec 28, set up in `1428b56a0`. Tests how the three newest versions do against each other. Each match has one cloud session
 on branch `claude/versus-<name>`, titled "Versus: <A> vs <B>, open/closed sheets", with "(2nd machine)" added for `tyranitar21`,
-`salamence25` and `salamence26`. All six (the three open-sheet matches since finished) reported a clean short test, AMX present and a first push; all six branches had match games pushed
+`salamence25` and `salamence26`. All six (four since finished: the open-sheet ones and `salamence26`) reported a clean short test, AMX present and a first push; all six branches had match games pushed
 by 01:04 UTC. Started about 00:58-01:03 UTC Dec 28, expected end about 09:30-11:00 UTC.
-Games in the last pushed commit, 09:00-09:04 UTC: `tyranitar22` 2,049 of 2,250; (`tyranitar23` since finished);
-`tyranitar24` 2,036 of 2,250; `salamence26` 2,104 of 2,250.
+Games in the last pushed commit, 09:00-09:04 UTC: `tyranitar22` 2,049 of 2,250; `tyranitar24` 2,036 of 2,250.
 
 | Name | Match | Sheets, games | Compare with | Setup commits (`run.sh` header) |
 |---|---|---|---|---|
 | `tyranitar22` | Dragonite v1.13 - Tyranitar v1.12 | closed, 2,250 | `tyranitar19` | `d113`, `s14`, `t112` |
 | `tyranitar24` | Salamence v1.5 - Tyranitar v1.12 | closed, 2,250 | `tyranitar20` | `s15`, `t112` |
-| `salamence26` | Dragonite v1.13 - Salamence v1.5 | closed, 2,250 | `salamence24` | `d113`, `s14`, `s15` |
 
 - Session ids: `tyranitar21` `session_012Cc21VKEa2LZja6pMNEph1`; `tyranitar22` `session_012Cc21WtnUFw7YeGTSJLcYN`; `tyranitar23`
   `session_012Cc21YpvLrRJ1dTrXziAas`; `tyranitar24` `session_012Cc21V52KFDwARN6yS3JdK`; `salamence25` `session_012Cc21W4wsLZgfJpVAWX8Td`;
@@ -72,12 +75,12 @@ Games in the last pushed commit, 09:00-09:04 UTC: `tyranitar22` 2,049 of 2,250; 
 
 ## Next steps
 
-1. **Watch the three closed-sheet matches still running** until they end (expected about 09:30-11:00 UTC).
+1. **Watch `tyranitar22` and `tyranitar24`** until they end (expected about 09:30-11:00 UTC).
 2. **As each match finishes:** `tools/take.sh <name>` (`PLANNED=2025` for open sheets); `tools/fin3.py` (open) or `tools/fin2.py` (closed),
    compared as in the table above; `python3 report.py results/<name>/games.jsonl`; write the "How to read it" notes (examples in
    `tools/`); `tools/done.sh`; tell the owner the final score. `take.sh` resolves a merge conflict in `elo/elo.json` with `main`'s copy.
    `NAMES`, the style list, `tools/relink.py`, `tools/done.sh`, the README section and `index.html` are ready.
-3. **When the round is done, Elo** (closed matches only): add to `MATCHES` in `elo.py`
+3. **When the round is done, Elo** (closed matches only; then the merge request and the results to the engine sessions): add to `MATCHES` in `elo.py`
    - `('d113','t112',*score('results/tyranitar22/games.jsonl'))`
    - `('s15','t112',*score('results/tyranitar24/games.jsonl','salamence'))`
    - `('d113','s15',*score('results/salamence26/games.jsonl'))`
