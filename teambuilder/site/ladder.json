@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 53,
+  "up": 54,
   "at": "2026-12-28T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -169,9 +169,9 @@
       "pts": 8
      },
      {
-      "mon": "Gardevoir",
-      "w": 59,
-      "l": 27,
+      "mon": "Torkoal",
+      "w": 158,
+      "l": 48,
       "pts": 8
      },
      {
@@ -711,15 +711,15 @@
       "pts": -13
      },
      {
-      "mon": "Milotic",
-      "w": 46,
-      "l": 46,
-      "pts": -11
-     },
-     {
       "mon": "Tyranitar",
       "w": 43,
       "l": 48,
+      "pts": -12
+     },
+     {
+      "mon": "Milotic",
+      "w": 46,
+      "l": 46,
       "pts": -11
      },
      {
@@ -743,15 +743,15 @@
       "pts": 8
      },
      {
-      "mon": "Heatran",
-      "w": 108,
-      "l": 63,
-      "pts": 6
-     },
-     {
       "mon": "Primarina",
       "w": 58,
       "l": 32,
+      "pts": 6
+     },
+     {
+      "mon": "Heatran",
+      "w": 108,
+      "l": 63,
       "pts": 6
      }
     ]
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
-      "mon": "Whimsicott",
-      "w": 53,
-      "l": 26,
+      "mon": "Froslass",
+      "w": 71,
+      "l": 35,
       "pts": 10
      },
      {
-      "mon": "Heatran",
-      "w": 113,
-      "l": 59,
+      "mon": "Whimsicott",
+      "w": 53,
+      "l": 26,
       "pts": 10
      }
     ]
@@ -1642,15 +1642,15 @@
       "pts": -9
      },
      {
-      "mon": "Golisopod",
-      "w": 32,
-      "l": 46,
-      "pts": -8
-     },
-     {
       "mon": "Metagross",
       "w": 12,
       "l": 17,
+      "pts": -8
+     },
+     {
+      "mon": "Golisopod",
+      "w": 32,
+      "l": 46,
       "pts": -8
      }
     ],
@@ -1996,15 +1996,15 @@
     ],
     "good": [
      {
-      "mon": "Indeedee-F",
-      "w": 38,
-      "l": 20,
-      "pts": 13
-     },
-     {
       "mon": "Milotic",
       "w": 50,
       "l": 13,
+      "pts": 13
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 38,
+      "l": 20,
       "pts": 13
      },
      {
@@ -2169,7 +2169,7 @@
       "mon": "Milotic",
       "w": 15,
       "l": 5,
-      "pts": 7
+      "pts": 8
      }
     ]
    },
@@ -3015,7 +3015,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-28T05:07:12.000Z",
+ "trialsTo": "2026-12-28T05:18:15.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3034,50 +3034,50 @@
    },
    "sim": null,
    "foes": {
-    "games": 510,
+    "games": 517,
     "weak": [
      {
       "mon": "Delphox",
-      "w": 107,
-      "l": 111,
+      "w": 109,
+      "l": 113,
       "pts": -6
      },
      {
       "mon": "Salamence",
-      "w": 123,
-      "l": 120,
+      "w": 125,
+      "l": 122,
       "pts": -6
      },
      {
       "mon": "Sylveon",
-      "w": 124,
-      "l": 119,
+      "w": 126,
+      "l": 121,
       "pts": -6
      }
     ],
     "good": [
      {
       "mon": "Froslass",
-      "w": 32,
+      "w": 33,
       "l": 7,
       "pts": 9
      },
      {
-      "mon": "Indeedee-F",
-      "w": 30,
-      "l": 17,
-      "pts": 8
-     },
-     {
       "mon": "Dondozo",
-      "w": 48,
+      "w": 49,
       "l": 13,
       "pts": 8
      },
      {
       "mon": "Tatsugiri",
-      "w": 48,
+      "w": 49,
       "l": 13,
+      "pts": 8
+     },
+     {
+      "mon": "Indeedee-F",
+      "w": 31,
+      "l": 17,
       "pts": 8
      }
     ]
@@ -3204,7 +3204,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 717,
+    "games": 723,
     "weak": [
      {
       "mon": "Arcanine-Hisui",
@@ -3219,24 +3219,24 @@
       "pts": -12
      },
      {
-      "mon": "Indeedee",
-      "w": 9,
-      "l": 18,
-      "pts": -11
-     },
-     {
       "mon": "Metagross",
       "w": 17,
       "l": 25,
       "pts": -11
+     },
+     {
+      "mon": "Indeedee",
+      "w": 9,
+      "l": 18,
+      "pts": -10
      }
     ],
     "good": [
      {
       "mon": "Torkoal",
-      "w": 32,
+      "w": 33,
       "l": 5,
-      "pts": 9
+      "pts": 10
      },
      {
       "mon": "Archaludon",
@@ -3246,7 +3246,7 @@
      },
      {
       "mon": "Froslass",
-      "w": 130,
+      "w": 131,
       "l": 38,
       "pts": 8
      },
@@ -3532,8 +3532,14 @@
    },
    "sim": null,
    "foes": {
-    "games": 1814,
+    "games": 1821,
     "weak": [
+     {
+      "mon": "Dondozo",
+      "w": 67,
+      "l": 92,
+      "pts": -13
+     },
      {
       "mon": "Tatsugiri",
       "w": 67,
@@ -3541,14 +3547,8 @@
       "pts": -12
      },
      {
-      "mon": "Dondozo",
-      "w": 67,
-      "l": 92,
-      "pts": -12
-     },
-     {
       "mon": "Torkoal",
-      "w": 60,
+      "w": 61,
       "l": 59,
       "pts": -7
      },
@@ -3569,19 +3569,19 @@
      {
       "mon": "Milotic",
       "w": 192,
-      "l": 53,
-      "pts": 12
-     },
-     {
-      "mon": "Metagross",
-      "w": 64,
-      "l": 22,
-      "pts": 10
+      "l": 55,
+      "pts": 11
      },
      {
       "mon": "Sinistcha",
       "w": 172,
       "l": 61,
+      "pts": 9
+     },
+     {
+      "mon": "Metagross",
+      "w": 64,
+      "l": 24,
       "pts": 9
      }
     ]
@@ -3718,16 +3718,16 @@
       "pts": -8
      },
      {
-      "mon": "Salamence",
-      "w": 54,
-      "l": 100,
-      "pts": -8
-     },
-     {
       "mon": "Sylveon",
       "w": 50,
       "l": 96,
       "pts": -8
+     },
+     {
+      "mon": "Salamence",
+      "w": 54,
+      "l": 100,
+      "pts": -7
      }
     ],
     "good": [
@@ -3879,8 +3879,14 @@
    },
    "sim": null,
    "foes": {
-    "games": 1814,
+    "games": 1821,
     "weak": [
+     {
+      "mon": "Dondozo",
+      "w": 67,
+      "l": 92,
+      "pts": -13
+     },
      {
       "mon": "Tatsugiri",
       "w": 67,
@@ -3888,14 +3894,8 @@
       "pts": -12
      },
      {
-      "mon": "Dondozo",
-      "w": 67,
-      "l": 92,
-      "pts": -12
-     },
-     {
       "mon": "Torkoal",
-      "w": 60,
+      "w": 61,
       "l": 59,
       "pts": -7
      },
@@ -3916,19 +3916,19 @@
      {
       "mon": "Milotic",
       "w": 192,
-      "l": 53,
-      "pts": 12
-     },
-     {
-      "mon": "Metagross",
-      "w": 64,
-      "l": 22,
-      "pts": 10
+      "l": 55,
+      "pts": 11
      },
      {
       "mon": "Sinistcha",
       "w": 172,
       "l": 61,
+      "pts": 9
+     },
+     {
+      "mon": "Metagross",
+      "w": 64,
+      "l": 24,
       "pts": 9
      }
     ]
@@ -4442,9 +4442,9 @@
       "pts": 8
      },
      {
-      "mon": "Gardevoir",
-      "w": 59,
-      "l": 27,
+      "mon": "Torkoal",
+      "w": 158,
+      "l": 48,
       "pts": 8
      },
      {
@@ -4619,9 +4619,9 @@
       "pts": 8
      },
      {
-      "mon": "Gardevoir",
-      "w": 59,
-      "l": 27,
+      "mon": "Torkoal",
+      "w": 158,
+      "l": 48,
       "pts": 8
      },
      {
