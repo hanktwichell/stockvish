@@ -245,3 +245,11 @@ entry that overturns one names it.
 ## D52. v1.7's battle test is replayed at the ladder machine's ratio of steps (Dec 28, about 18:30, before any count or game). Qualifies D49
 - What: wide network with 8 bits, 308 steps, against narrow without, 500, 4,000 games, seed 9704; lower end above 50%. Otherwise narrow with 8 bits, 561 against 500, seed 9705, same rule; otherwise battles on that machine stay as in v1.6.
 - Why: D49's 52.0% was at equal time here, where the wide network with 8 bits costs 1.8 times the narrow one; on the ladder machine it costs 2.7 times (0.616 of the steps). Decided: session.
+
+## D53. Battles on the ladder machine stay as in v1.6; no number for v1.7 yet (Dec 28, 22:02). Settles D52
+- Why: by D52's rule both failed: wide with 8 bits 51.1% ± 1.3, narrow with 8 bits 50.2% ± 1.3 (4,000 games each). No games added after the fact. The all-wide preview (51.1% ± 1.5) shows no gain, which is not enough for a number. 8 bits stay in the program, off by default. Decided: session.
+
+## D54. Next ingredient: Dragonite's look in the preview (Dec 28, about 22:05, rule set before any game)
+- What: all-wide preview with 0.3 of `look_v114.bin` against the same without, 30 searches each, 3,600 games, seed 9706. Lower end above 50%: it goes into v1.7; otherwise it isn't counted as a gain.
+- Why: its effect by itself isn't known; Dragonite's matches changed the whole preview at once. It was first noted as a v1.8 candidate (D50); it moved to v1.7 because v1.7 had no gain to show (D53).
+- Decided: session.
