@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T00:27:08.604Z",
+ "updated": "2026-12-28T00:28:39.402Z",
  "versions": [
   {
    "version": "1.0",
@@ -1159,7 +1159,7 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-25T21:49:03Z",
-      "end": null,
+      "end": "2026-12-28T00:27:46Z",
       "why": "v1.1’s best team in the closed-sheet matches between our engines, 59% of 300 games, and v1.1’s last round here: the same team shows what v1.2 changed"
      }
     ]
@@ -1189,7 +1189,7 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-26T04:35:09Z",
-      "end": null,
+      "end": "2026-12-28T00:27:46Z",
       "why": "v1.2 is playing its round with this team; shuffled together, the two versions can be compared fairly"
      }
     ]
@@ -1219,8 +1219,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-26T11:01:14Z",
-      "end": null,
+      "end": "2026-12-28T00:27:46Z",
       "why": "v1.2 and v1.3 are playing this team; shuffled together, the versions can be compared fairly"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2026-12-28T00:27:46Z",
+      "end": null,
+      "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
      }
     ]
    }
@@ -1386,6 +1394,86 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735307322",
+   "date": "2026-12-28T00:26:22.000Z",
+   "result": "win",
+   "turns": 5,
+   "version": "1.12",
+   "arm": "ace1",
+   "bot": "StockvishDragonite",
+   "team": "Team S + Basculegion + Regidrago; Dragonite members",
+   "teamId": null,
+   "rating": 2017,
+   "ratingAfter": 2034,
+   "oppRating": 1968,
+   "opp": "65f28aeff0",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Regidrago",
+    "Basculegion",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Salamence",
+    "Rillaboom",
+    "Kingambit",
+    "Basculegion",
+    "Heatran",
+    "Sneasler"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Salamence",
+    "Kingambit",
+    "Basculegion"
+   ],
+   "archetype": "Mega Raichu Y / Mega Salamence / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735307322",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735307322.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735307322.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735307113",
+   "date": "2026-12-28T00:25:49.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "metagross-0.3",
+   "arm": "ace2",
+   "bot": "StockvishMetagross",
+   "team": "Team A Fake Out (forge)",
+   "teamId": null,
+   "rating": 1886,
+   "ratingAfter": 1870,
+   "oppRating": 1952,
+   "opp": "65f28aeff0",
+   "oppBot": null,
+   "ourBrought": [
+    "Kingambit",
+    "Dragonite",
+    "Sneasler",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Gardevoir",
+    "Sneasler",
+    "Regidrago",
+    "Indeedee-F",
+    "Rhyperior"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Regidrago",
+    "Indeedee-F",
+    "Rhyperior"
+   ],
+   "archetype": "Mega Dragonite / Mega Gardevoir / Basculegion / Charizard",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735307113",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735307113.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735307113.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735306970",
    "date": "2026-12-28T00:25:23.000Z",
