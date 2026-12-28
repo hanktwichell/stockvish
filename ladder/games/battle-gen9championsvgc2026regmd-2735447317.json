@@ -1,0 +1,222 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735447317",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-28T08:29:52.000Z",
+ "version": "1.13",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735447317",
+ "us": {
+  "name": "StockvishDragonite",
+  "side": "p2",
+  "team": "Team S + Basculegion + Regidrago; Dragonite members",
+  "ratingBefore": 2089,
+  "ratingAfter": 2103,
+  "preview": [
+   "Ninetales-Alola",
+   "Basculegion",
+   "Regidrago",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Kingambit",
+   "Staraptor"
+  ],
+  "leads": [
+   "Kingambit",
+   "Staraptor"
+  ],
+  "revealed": [
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Iron Head",
+     "Sucker Punch",
+     "Kowtow Cleave"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat",
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1983,
+  "preview": [
+   "Regidrago",
+   "Charizard",
+   "Whimsicott",
+   "Farigiraf",
+   "Kingambit",
+   "Tyranitar"
+  ],
+  "brought": [
+   "Whimsicott",
+   "Kingambit",
+   "Charizard",
+   "Farigiraf"
+  ],
+  "leads": [
+   "Whimsicott",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Whimsicott",
+    "moves": [
+     "Moonblast"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [],
+    "item": null,
+    "ability": "Defiant",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Protect"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Farigiraf",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@v1.13/engine/data/candidates/salamence_net.bin:lk=0.3/v1.13/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=data/candidates/reply_v17.json:ag=1:um:book=v1.13/engine/data/candidates/book_team_s.jsonl:mv=salamence-v1.4/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5:path=v1.13/engine",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 4625",
+   "engine": true,
+   "info": [
+    "playouts 9216 value 0.727",
+    "own +0.088",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.333,\"bring\":0.706},{\"name\":\"Charizard\",\"lead\":0.366,\"bring\":0.679},{\"name\":\"Whimsicott\",\"lead\":0.466,\"bring\":0.639},{\"name\":\"Farigiraf\",\"lead\":0.429,\"bring\":0.671},{\"name\":\"Kingambit\",\"lead\":0.212,\"bring\":0.745},{\"name\":\"Tyranitar\",\"lead\":0.193,\"bring\":0.560}],\"leads\":[{\"lead\":[\"Charizard\",\"Whimsicott\"],\"p\":0.159},{\"lead\":[\"Charizard\",\"Farigiraf\"],\"p\":0.107},{\"lead\":[\"Regidrago\",\"Farigiraf\"],\"p\":0.105},{\"lead\":[\"Regidrago\",\"Whimsicott\"],\"p\":0.099},{\"lead\":[\"Farigiraf\",\"Kingambit\"],\"p\":0.082}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 4625",
+     "p": 0.994
+    }
+   ],
+   "memory": 157
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 2 1, move 1 2 mega",
+   "engine": true,
+   "info": [
+    "sims 33577 steps 1288 worlds 4 depth 1.8 value 0.641"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 1 2 mega",
+     "p": 1,
+     "v": 0.641
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.852",
+    "sims 29614 steps 1220 worlds 5 depth 1.6 value 0.848"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 2, move 1 1",
+     "p": 1,
+     "v": 0.848
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.687",
+    "sims 51012 steps 2972 worlds 4 depth 1.9 value 0.995"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 1,
+     "v": 0.995
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 1 1, move 1 2",
+   "engine": true,
+   "info": [
+    "belief 0.139",
+    "sims 89463 steps 10244 worlds 2 depth 0.9 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 1 2",
+     "p": 1,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
