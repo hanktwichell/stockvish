@@ -221,3 +221,4 @@ at 1,000 games. (An honest estimate does not show that better play was not there
   If the first run is below 50% the second is not played and `h1` has failed. Otherwise both are played and read together: the whole 95% interval above 50%, and a clean run on the local Showdown server at 2 s a move: 1.3. No added games.
   0.3 s rather than the ladder's 2 s for the number of games; the dearer network should lose least by more time, but that is an expectation, not measured.
 - **First run (seeds 8901-8904)**: `h1` 52.3% ±2.6 (1,184 games). Above 50%, so the second run (9001-9004) began at 06:56 UTC; nothing is decided before both are read together.
+- **Second run**: 54.4% ±2.7 (1,180 games). **Both together 53.3% ±1.9 (2,364 games, [51.5, 55.2]): the match is passed**, some 23 rating points at 0.3 s a choice. For 1.3 the run on a local Showdown server must be clean (`train/scripts/sd16.sh`, 2 s a move); until then `VERSION` stays 1.2.
