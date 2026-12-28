@@ -2030,3 +2030,46 @@ Real Showdown rules, new Team S with book and memory against the heuristic playe
 v1.13 with open sheets, 100 games each at ladder times: 56-44 against v1.12, 50-50 against Salamence v1.4.
 
 **The Martyrs + Staraptor + Regidrago on the ladder with v1.9: 130-120, 52% (Dec 27).** Same version and style as the new Team S's 159-91 (64%): twelve points less, about 8.6 of error either way. The new Team S stays the team for the normal ladder.
+
+**Which team for best of three (Dec 27).** `compare.sh`, real search on both sides, open sheets, the 38 sixes our best-of-three bots met most since Dec 25 (69% of 2,693 matches, `tools/logs/bo3_field.py`), 800 games a team, seeds 9101 (200) and 9102 (600). Won, and against Team A in the same games:
+
+| Team | Won | Against Team A |
+|---|---|---|
+| The Martyrs + Staraptor + Regidrago | 74.2% | +6.5 ±4.3 |
+| Team A Fake Out | 73.6% | +5.9 ±4.2 |
+| Team S + Basculegion + Regidrago (new Team S) | 73.0% | +5.2 ±4.2 |
+| Ladder list 9261 | 68.5% | +0.8 ±4.6 |
+| Team A (plays there now) | 67.8% | |
+| Team S, Dragonite spreads | 66.5% | -1.2 ±4.7 |
+| Team S | 61.3% | -6.5 ±4.7 |
+
+The first three can't be told apart. On the normal ladder v1.9 won 64% with the new Team S and 52% with The Martyrs, so the simulated order of close teams isn't to be trusted. Untuned Team S is worse than Team A here, so Tyranitar's record with it on best of three comes from its engine or its spreads.
+- Dec 28, **50 ms a move is far too short for the search since v1.13.** Its first pass keeps to the clock (c3614310b); before, it tried every pair twice whatever the time, so the "50 ms" of our team and book
+  simulations really was several times that. The new Team S with one book page against f14, 400 games each on the same dice: 63.0% with the build before, 49.5% with the new one at 50 ms, 62.3% with the new one at
+  200 ms (229, 76 and 312 s). A second page: 61.5% and 50.5%. Found because a page that had scored 62% when made scored 30% against the same picks. `tools/swarm` now uses 200 ms; what was simulated in between is made again.
+  Matches at 1 s a move and more aren't affected (v1.13's own moves against v1.12's were level at both).
+- Dec 28, **v1.12 in Versus, final:** against Salamence v1.4 40.4 ±2.3% open and 35.4 ±2.1% closed, against Tyranitar v1.12 42.3 ±2.1% open and 43.3 ±2.3% closed. On the same pairings against Salamence that is v1.9's level (-0.1 ±2.8 open, -1.8 ±2.8
+  closed), so the preview changes of v1.10 to v1.12 don't show in matches between engines. v1.13 (Salamence's moves) is next there.
+- Dec 28, **f14's book page made again** (`book_team_s_f14.jsonl`; half of v1.12's ladder games are against that six: 42-66, against everybody else 72-32). Its picks changed: Kingambit in 79% of games with v1.12, 51% with v1.9. New Team S, 600
+  games a figure, same dice across a row, by a build whose 50 ms a move are enough:
+  | f14's picks | own preview | the page in v1.12 and v1.13 | made again |
+  |---|---|---|---|
+  | against v1.12, first 49 games (the page is made from these) | 49.8 | 50.2 | **63.5** (+13.3 ±5.6 over the old page) |
+  | against v1.12, the next 59 games | 44.0 | 53.8 | **61.2** (+7.3 ±5.5) |
+  | against v1.9 | 55.3 | 61.7 | 64.7 (+3.0 ±5.4) |
+  | over all our teams | 52.0 | 62.5 | 62.3 (-0.2 ±5.4) |
+  Its first plan, Kingambit and Ceruledge in front with Ninetales-Alola and Staraptor behind, v1.12 never played against f14. The simulation is kinder than the ladder: 50 to 54% for the old page, 39% won.
+- Dec 28, **a table of our plans against f14's picks** (`previewtable`, 14 plans by its 12 commonest picks, 24 games a cell at 200 ms a move, 57 minutes). Which plan is right depends a lot on the pick: beyond the noise a cell differs from what plan and
+  pick give on average by 16 points (one standard deviation). Best on average is the plan of the remade page (Kingambit and Ceruledge, then Ninetales-Alola and Staraptor), on other dice and picks. Played back over f14's 158 real picks against the new
+  Team S, in order, each plan chosen from the games before: that plan always 59.3%; its recent picks weighed 0.8 to 1 a game 58.3 to 60.3%; games that followed the same pick as its last one counting 4 to 12 times 61.4 to 61.7%; the last result or our own last leads nothing; the pick known 72.3%.
+  It brings the same again after 47% of our wins and 58% of our losses. (Cells shrunk toward plan plus pick; the same table chooses and scores, so all are a little high.)
+
+**v1.14 (Dec 28).** Salamence v1.5's preview in Dragonite's harness (`mb`): all 90 by 90 plans valued by its preview network, then real searches from the likeliest starts, with 0.3 of a look trained on 19,511 of our ladder games mixed in (`engine/patches/salamence_v15_look.patch`), and v1.5's moves. Memory and book stay Dragonite's; a page in the book goes first.
+| against v1.13 | games | score |
+|---|---|---|
+| closed sheets, 1 s a move, 4 s previews | 1,000 | 591-409 (59.1 ±3.0%) |
+| closed sheets, 2 s, 8 s (the ladder's) | 1,000 | 554-446 (55.4 ±3.1%) |
+| open sheets, 1 s, 4 s | 400 | 199-201 (49.8 ±4.9%) |
+All on the eleven ladder teams, without book and memory. With them on, 86 games for faults: none, slowest preview 8.1 s. Real ladder games: its searches explain 2.09% of who won against 1.55% for v1.13's race, with the look 2.32% against 2.02%. Rust and harness suites pass (81/81).
+
+**v1.14.1 (Dec 28).** v1.14's preview on Salamence v1.6, which asks the wide preview network only about the likeliest world (`pvgrid=1`) and searches with the battle network: a median of 42 searches a preview on the ladder machine, where v1.14 had 17. 564-436 against v1.13 with the matrix tiles off and 35 searches a preview (`engine/patches/salamence_v16_look.patch`).
