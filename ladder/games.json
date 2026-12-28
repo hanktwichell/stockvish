@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T09:31:38.468Z",
+ "updated": "2026-12-28T09:32:52.387Z",
  "versions": [
   {
    "version": "1.0",
@@ -1050,8 +1050,16 @@
       "team": "Team S (ladder Snow); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-28T00:14:09Z",
-      "end": null,
+      "end": "2026-12-28T09:32:07Z",
       "why": "v1.9 went 175-75 with this team, a performance of 2067 ± 48, so the versions can be compared"
+     },
+     {
+      "arm": "ace3",
+      "team": "Team A (run5 built-02)",
+      "style": "mixed",
+      "start": "2026-12-28T09:32:07Z",
+      "end": null,
+      "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
      }
     ]
    }
@@ -1416,6 +1424,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735461076",
+   "date": "2026-12-28T09:31:22.000Z",
+   "result": "loss",
+   "turns": 7,
+   "version": "1.13",
+   "arm": "ace1",
+   "bot": "StockvishDragonite",
+   "team": "Team S + Basculegion + Regidrago; Dragonite members",
+   "teamId": null,
+   "rating": 2064,
+   "ratingAfter": 2038,
+   "oppRating": 1965,
+   "opp": "d0c6b191a3",
+   "oppBot": true,
+   "ourBrought": [
+    "Kingambit",
+    "Staraptor",
+    "Ceruledge",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Charizard",
+    "Whimsicott",
+    "Farigiraf",
+    "Kingambit",
+    "Tyranitar"
+   ],
+   "oppBrought": [
+    "Whimsicott",
+    "Kingambit",
+    "Regidrago",
+    "Charizard"
+   ],
+   "archetype": "Mega Charizard Y / Basculegion / Kingambit / Regidrago",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735461076",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735461076.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735461076.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735460604",
    "date": "2026-12-28T09:29:14.000Z",
