@@ -2044,3 +2044,7 @@ v1.13 with open sheets, 100 games each at ladder times: 56-44 against v1.12, 50-
 | Team S | 61.3% | -6.5 ±4.7 |
 
 The first three can't be told apart. On the normal ladder v1.9 won 64% with the new Team S and 52% with The Martyrs, so the simulated order of close teams isn't to be trusted. Untuned Team S is worse than Team A here, so Tyranitar's record with it on best of three comes from its engine or its spreads.
+- Dec 28, **50 ms a move is far too short for the search since v1.13.** Its first pass keeps to the clock (c3614310b); before, it tried every pair twice whatever the time, so the "50 ms" of our team and book
+  simulations really was several times that. The new Team S with one book page against f14, 400 games each on the same dice: 63.0% with the build before, 49.5% with the new one at 50 ms, 62.3% with the new one at
+  200 ms (229, 76 and 312 s). A second page: 61.5% and 50.5%. Found because a page that had scored 62% when made scored 30% against the same picks. `tools/swarm` now uses 200 ms; what was simulated in between is made again.
+  Matches at 1 s a move and more aren't affected (v1.13's own moves against v1.12's were level at both).
