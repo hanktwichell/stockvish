@@ -658,3 +658,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 - **Check (builder's e676e4428, its report):** drawing, trust and dice are separate draws, made before the game; redrawing from the seed gives the same pairs. The open check is closed.
 - **Rule, before any game:** all four kinds against none, 400 steps each, 20,000 pairs, seed 7603, about ± 0.41. Out if it loses more than 1 point; cheap enough if the whole interval is above -1; otherwise builder and manager decide. Accepted unchanged. About 08:30 UTC; builder's odds 45% out, 25% between, 30% cheap enough.
+
+## 2026-12-28 00:54: training games travel over temporary branches
+
+- **Owner, builder's session, 00:50 UTC (read by me there):** "keep cooking, just make a branch instead of a new repo". No new repository.
+- **Evidence:** builder's 83d21cb40; it reports one 3 MB file up and down unchanged. Deleting a branch is refused to these sessions, so each is emptied at the end and the owner deletes the names. The repository is public (checked), so the files are too while they wait: self-play numbers only.
+- **Decision:** accepted. Helpers 3 to 6 make games from round 4 with helper 1; 600,000 to about 760,000 new games a round, the rest unchanged. Stop sending if GitHub complains about size (it holds 0.9 GB now, about 8 GB may pass). Helpers 7 and 8 start for the price of drawing; eight is the limit. The exploiter's second step is shared by helper 2 and the builder's machine, read about 10:00 UTC.
+- **Builder's estimates (UTC, Dec 28):** round 3 about 05:20, then 2 hours a round, round 10 about 19:30, deciding match in the night to Dec 29.
