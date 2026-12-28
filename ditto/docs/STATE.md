@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-28 09:56 UTC
+Updated: 2026-12-28 12:22 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.3, both on the account StockvishDitto.
 Singles 1.3 (1.2 with the larger network `h1`) has played on the ladder since 09:38 UTC Dec 28.
 Doubles development is on hold until Jan 3, 2027 (owner).
-Running: training of a still larger network, `h2`. Next: judge it against `h1`. The next version reads the foe's choices with less trust (`read=0.3`).
+A still larger network (`h2`) was not taken on. Running: 1.3 against 1.1 at about the ladder machine's depth. Next: self-play round 7 by `h1`. The next version reads the foe's choices with less trust (`read=0.3`).
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -23,19 +23,20 @@ Running: training of a still larger network, `h2`. Next: judge it against `h1`. 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: training `h2`, a larger network still
-- **Why**: on the ladder `h1` has some 11,000 lines in 2 s and 4,000 choose almost as well as 32,000, so there may be room for a dearer network.
-- **Command**: `bash ditto/singles/train/scripts/trh2.sh`, run detached ([trh2.sh](../singles/train/scripts/trh2.sh), works in `/home/user/cache/sin`): 128 wide, 3 layers, otherwise `h1`'s games and recipe, then `judge5.py` on `g5-8` and `g6-24` beside `h1`.
-- **Where and when**: this machine; started 09:14 UTC Dec 28, ends about 13:20.
-- **Output**: `sp/trh2.out` (ends with "judged"), `sp/h2.log`, `sp/h2.pt` and `.bin` in the lab folder (written as it goes: not finished until `trh2.out` says so), not pushed. **If cut off**: start again.
-- **Rule, set beforehand**: it goes on only if its result loss there is below `h1`'s with the whole 95% range; then a match at equal time against `h1` with its own rule. If not, size is not the lever with these games, and new games by `h1` (round 7) are next.
+### 1. Singles: 1.3 against 1.1 at the ladder's depth
+- **Why**: 1.2 ran 55 +-52 below 1.1 on the ladder; 1.3 is already there, so this asks whether that was right. 0.9 s here gives about the lines the ladder's machine gives in 2 s.
+- **Command**: from `/home/user/cache/sin`, `bash vsl.sh ./arena16 mcts:steer=0.25:even=1:read=1:again=1:net=sp/h1.bin:ms=900 mcts:steer=0.25:even=1:net=sp/f2.bin:ms=900 9100 6600 4`
+  ([vsl.sh](../singles/train/scripts/vsl.sh); seeds 9101-9104). **Second run**, after it: the same with `9200` (seeds 9201-9204).
+- **Where and when**: this machine, all four cores (keep it otherwise idle); started 12:21 UTC Dec 28, 6,600 s a run, both end about 16:10.
+- **Output**: one line at the end of each run; not pushed. **If cut off**: that run starts again from nothing.
+- **Rule, set beforehand**: both runs read together (some 750 games), no added games. The whole 95% interval below 50%: 1.1 goes back on the ladder. Else 1.3 stays, and the figure is the best estimate of what the last two versions brought.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: judge `h2`** by its rule when its training ends; if it goes on, write the match's rule before its games. Keep the ladder machine's speed in mind (see below).
-2. **Singles: then 1.3 against 1.1 at 2 s a move** (the integrator's suggestion), when the cores are free; its size and rule are written before it.
-3. **Singles: if `h2` does not go on, self-play round 7 by `h1`**, then a next network trained on its games. Rules for judging it are to be written before its matches. The next version takes `read=0.3`, and its match is played with it.
+1. **Singles: after the first run, start the second**; do not judge one alone.
+2. **Singles: read both together** by the rule and record it in PLAN; tell the integrator if 1.1 is to go back.
+3. **Singles: round 7**, `h1` against itself with hidden sets, on all four cores overnight, then a next network trained on those games. Rules for judging it are to be written before its matches. The next version takes `read=0.3`, and its match is played with it.
 4. **Singles: look at 1.3's ladder figures** when the integrator sends them (at 200 games).
 5. Singles: look at ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
 6. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
@@ -44,8 +45,9 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 7. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
 
 ## Open questions and known faults
+- `h2` (128 wide, 3 layers) failed its rule: result loss less `h1` -0.0001 +-0.0023 (policy -0.0113 +-0.0007) at some twice the cost. Size is not the lever with these games.
 - `read=1` trusts the foe to choose as the engine does: on 19,545 people's replays (`read_people`) trust 1 is worse than none (+0.0106 +-0.0066 bits) and 0.3 best (-0.0067 +-0.0019). Small: it does not explain 1.2's ladder figures. `again=1` does not lean on how people choose.
-- 1.2 on the ladder was 55 +-52 below 1.1 (other times, other opponents: a hint, not proof). 1.3 against 1.1 at 2 s a move is planned.
+- 1.2 on the ladder was 55 +-52 below 1.1 (other times, other opponents: a hint, not proof). 1.3 against 1.1 is being played (above).
 - The ladder's machine gives under half the lines of this one (1.3: 5,184 at 2 s there, 0.24 of 1.2's; here 0.18 at 0.3 s, so the match charged `h1` more than the ladder does). A network twice as dear as `h1` has some 2,500 there, below the 4,000 `regret` tried.
 - Doubles round 5 (a deeper teacher) did not pass: `n2.1000` 52.9% +-3.2 against `data/net.bin` over 800 arena games ([49.7, 56.0]), so no Showdown match ([LOG](LOG.md)).
 - **Singles 1.0 has a fault** (kept vectors mistaken for one another when place and Tera type cancel; [PLAN](../singles/PLAN.md), Dec 27). Mended in 1.1's code. It cost nothing that
@@ -79,6 +81,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | `/home/user/cache/sin`: binaries, one-off scripts, ladder and local-server files | about 1 GB | builds from the branch; kept scripts are in [train/scripts](../singles/train/scripts/README.md) |
 | `ditto/singles/target/release/pool-40000.bin`: the dealt teams 1.1 guesses from | 9 MB | made by the first run of the built program |
 | Helper session's machine, `/home/user/ditto-nets/`: `n2.1000.bin`, `n2.1000.pt` (round 6 starts from it); .bin sha256 a032a8901d0c19feaeaeacde6a1863d8a9414fe711655dad8bd9e935818071b1, .pt 48f0e09a0e01e231b22e26d516a8f5c1451e15fc3787002e7cb9833fc07df66a; both also sent to the owner in that session | 2.2 MB | lost if that container goes; only by round 5 again (32,000 games and training, [LOG](LOG.md)) |
+| `/home/user/cache/sin/sp/h2.pt`, `.bin`: not taken on | 6 MB each | [trh2.sh](../singles/train/scripts/trh2.sh), about 3 h on 4 cores; needs the games above |
 | `/home/user/cache/rand`: doubles replays and lab files | 931 MB | from public replays |
 | `/home/user/venv`: Python with PyTorch | 963 MB | install PyTorch and NumPy |
 | `/home/user/smogon/pokemon-showdown`: public Showdown checkout, built (`54ec6f0`) | | clone and build |
