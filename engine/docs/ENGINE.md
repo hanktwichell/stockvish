@@ -2071,3 +2071,5 @@ The first three can't be told apart. On the normal ladder v1.9 won 64% with the 
 | closed sheets, 2 s, 8 s (the ladder's) | 1,000 | 554-446 (55.4 ±3.1%) |
 | open sheets, 1 s, 4 s | 400 | 199-201 (49.8 ±4.9%) |
 All on the eleven ladder teams, without book and memory. With them on, 86 games for faults: none, slowest preview 8.1 s. Real ladder games: its searches explain 2.09% of who won against 1.55% for v1.13's race, with the look 2.32% against 2.02%. Rust and harness suites pass (81/81).
+
+**v1.14.1 (Dec 28).** v1.14's preview on Salamence v1.6, which asks the wide preview network only about the likeliest world (`pvgrid=1`) and searches with the battle network: a median of 42 searches a preview on the ladder machine, where v1.14 had 17. 564-436 against v1.13 with the matrix tiles off and 35 searches a preview (`engine/patches/salamence_v16_look.patch`).
