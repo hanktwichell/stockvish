@@ -780,3 +780,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Rule:** 600 new pairings, seed 31, about 6 machine-hours; on if the corrected choice gains at least +1.0 a game with the lower end above zero; one look; then a match with own previews, 8,000 games at one second. Builder's odds: 35% for the check, 20% for the match.
 - **Decision:** may start when machines are free. Conditions: decided with the number of rehearsals that really fits into the preview, not 2,000 a plan; gain over all pairings; the two opponents shown apart.
 - **The bar rises:** Salamence's log says its v1.7 candidate (wide network, 8-bit weights) beats v1.6's battle play 52.0 ± 1.3 at equal time, 4,000 games (its number, unchecked; second test running). Asked the builder what that means for our base.
+
+## 2026-12-28 18:22: teaching the wide network, only if the deciding match is passed
+
+- **Reading (builder's b632a0006, not recomputed, no games):** on 40,000 unseen games the wide network judges better than c64 by 0.0064 [0.0057, 0.0070], ours after eight rounds by 0.0035 [0.0029, 0.0042].
+- **Question:** may c128 learn 12,000 steps from round 8's games (2.5 hours on helper 1; on if at least 0.0022 better on unseen games, lower end above 0)? Builder's odds 20%.
+- **Decision, before the match is read:** missed: no, training is closed and a smaller gain in loss promises nothing. Passed: once, after helper 1's part of the guard match; a pass only earns a match at equal time.
+- **Rehearsal check:** the builder found that it could pass on c128's look alone. Added: corrected choice must beat the look alone by at least 0.5 (estimate), otherwise the rehearsal is not shown.
