@@ -57,6 +57,8 @@ Running since December 28, 2026: Dragonite v1.14 (`57d75356`) against Salamence 
 In these matches Salamence v1.5's program chooses all of Dragonite v1.14's battle moves and its team preview, with a patch of Dragonite's: 0.3 of a network trained on our ladder games is mixed into the preview
 (`engine/patches/salamence_v15_look.patch`). The memory of opponents is Dragonite's own, so against Salamence v1.5 it plays a close relative. Its book of openings is left out, as for v1.13.
 Its own tests against v1.13 had it ahead with closed sheets (554-446) and level with open ones (199-201). `moved` in `games.jsonl` counts the choices, team preview included.
+The machines of these matches have AMX, a processor feature Salamence's program needs to be fast. The ladder's machine doesn't: there v1.14's preview gets far fewer searches (a median of 17.5 in 8 s), so these matches show
+it at its best, not as it would play on the ladder.
 
 ## Dragonite v1.13, Salamence v1.5 and Tyranitar v1.12
 
