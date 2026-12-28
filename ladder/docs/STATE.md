@@ -13,7 +13,7 @@ The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v
 | Account | Normal ladder | Bo3 |
 |---|---|---|
 | StockvishDragonite | Dragonite v1.13 (`c3614310b`) since 04:43 UTC Dec 28, cautious, Team S + Basculegion + Regidrago, 250 games; v1.9 (four more teams) next | v1.9, greedy, new Team S since 21:29 UTC Dec 27 (owner's yes; `setup/switch/d19s-bo3-*`). Before: Team A, 253-171 matches |
-| StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27; now Team S with Tyranitar's spreads, 250 games | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
+| StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27; now Team A (run5 built-02), 250 games since 09:33 UTC Dec 28 | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
 | StockvishSalamence | v1.3 (`c281c1019`) 104-62 and v1.4 (`a2f16218e`) 59-39, shuffled in one round with Team S, 250 each. v1.2 finished 145-105 | v1.2 (`975289046`), Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`) |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Mega Raichu-Y + Mega Staraptor Tailwind since 06:26 UTC Dec 28, 250 games; memory of opponents on | v0.2 (`7c52c5f27`), Team S |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.2 (`1149bb506`) since 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
@@ -49,6 +49,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Finished by 04:43 UTC Dec 28:** Salamence v1.4, Team S Snow 158-92 (`ladder_fit.py`: +18 ± 66 over v1.3). Tyranitar v1.12, Team A-Volcarona 130-120 (−17 ± 75 against v1.11).
   Dragonite v1.12, new Team S 144-106: −102 ± 79 against v1.9 with the same team (159-91). It went 58-74 against the f14 six and 86-32 against the rest; v1.9 41-35 and 118-56. The opening book chose every recorded f14 preview, so this doesn't show whether the book is the cause; its session is asked to test that.
 - **Finished 06:26 UTC Dec 28:** Metagross v0.3, Team A Fake Out 130-120: −17 ± 80 against v0.2 (134-116). Next, by itself: Mega Raichu-Y + Mega Staraptor.
+- **Finished 09:33 UTC Dec 28:** Tyranitar v1.12, Team S with its spreads 158-92: −76 ± 96 against v1.9 (175-75). Next, by itself: Team A (run5 built-02).
+- **Ditto singles 1.3** (`476681597`) merged; `setup/switch/singles13-switch.sh` puts it on after 1.2's open games. 1.3 searches about a quarter of 1.2's lines on this machine (0.18 in its match, so the match allows for it). Performance on the ladder: 1.0 2120 ± 48, 1.1 2287 ± 30, 1.2 2240 ± 43 at 283 games.
 - **Dragonite v1.13 takes over best of three** from v1.9 with the same team after v1.9's first 150 matches with it (owner's yes, Dec 27, 22:00 UTC; at the pace so far that takes about nine hours). `d113-bo3-switch.sh` waits for that and switches by itself (log `$S/d113-bo3-switch.log`; restart it after a container restart; call it off with `touch $S/STOP-d113-bo3`). Settings: `setup/v113-bo3.json`. Practice on a local server: 12 open-sheet games, no faults. After the switch: check that Salamence chooses the moves (info lines start with "worlds"), and send v1.9's record to the Dragonite session.
 
 ## Next steps
