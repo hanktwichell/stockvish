@@ -92,17 +92,14 @@ The owner's authorisation: send v1.13 to the Integrator when it passes, both lad
    Salamence v1.5 (`S/sal/tgt15/release/salamence-engine`). Versus will match v1.13 when told it is final.
 3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
 
-Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents,
-one shared memory of all our engines' games, why we use Protect less than Salamence.
+Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents, one shared memory of all our engines' games, why we use Protect less than Salamence.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
 - v1.12 is clearly behind Salamence v1.5 (see Running now). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
 - The v1.12 gains on ladder turns are replayed turns, not games; on the ladder v1.12 isn't shown ahead of earlier versions.
-- `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed (3 s; checks unchanged) only in
-  `S/exp13/tyra`: carry that into the next candidate.
-- "errors" counted in some runs are refused Protects under a hidden Imprison: harmless.
-- Stale predictors lose value within days.
+- `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed (3 s; checks unchanged) only in `S/exp13/tyra`: carry that into the next candidate.
+- "errors" counted in some runs are refused Protects under a hidden Imprison: harmless. Stale predictors lose value within days.
 
 ## Only on this machine
 `S` = `/tmp/claude-0/s/709236539211/scratchpad`. Sizes by `du` on 2026-12-27.
