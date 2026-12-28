@@ -1,0 +1,143 @@
+|t:|1798497128
+|gametype|doubles
+|player|p1|Opponent|169|1645
+|player|p2|StockvishTyranitar|265|1921
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Terrakion, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798497159
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Heatran|Heatran, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798497185
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Rillaboom|Grassy Glide||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Grassy Glide|[of] p1b: Rillaboom
+|move|p2b: Basculegion|Liquidation|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798497195
+|move|p1a: Heatran|Protect||[still]
+|-fail|p1a: Heatran
+|move|p2b: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|move|p1b: Rillaboom|Wood Hammer|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/210
+|-damage|p1b: Rillaboom|66/100|[from] Recoil
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p1b: Rillaboom|72/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|14/210|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798497220
+|switch|p1a: Terrakion|Terrakion, L50|100/100
+|turn|3
+|
+|t:|1798497247
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Terrakion|Protect|p1a: Terrakion
+|-singleturn|p1a: Terrakion|Protect
+|move|p2a: Farigiraf|Psychic|p1a: Terrakion
+|-activate|p1a: Terrakion|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|107/207
+|
+|-heal|p2b: Kingambit|119/207|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|78/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798497259
+|move|p1a: Terrakion|Protect||[still]
+|-fail|p1a: Terrakion
+|move|p2b: Kingambit|Iron Head|p1a: Terrakion
+|-supereffective|p1a: Terrakion|1
+|-enditem|p1a: Terrakion|Focus Sash
+|-damage|p1a: Terrakion|1/100
+|move|p2a: Farigiraf|Psychic|p1a: Terrakion
+|-supereffective|p1a: Terrakion|1
+|-damage|p1a: Terrakion|0 fnt
+|faint|p1a: Terrakion
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|19/207
+|
+|-heal|p2b: Kingambit|31/207|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798497259
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|turn|5
+|
+|t:|1798497286
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Farigiraf|Helping Hand|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Rillaboom
+|-damage|p1b: Rillaboom|8/100
+|move|p1b: Rillaboom|Wood Hammer|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Rillaboom|3/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Rillaboom|9/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798497289
+|switch|p2b: Basculegion|Basculegion, L50, M|14/210
+|turn|6
+|
+|t:|1798497316
+|move|p2a: Farigiraf|Psychic|p1b: Rillaboom
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|
+|win|StockvishTyranitar
