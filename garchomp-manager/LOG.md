@@ -643,3 +643,13 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Happened (builder's message, its log 6c2e00963):** the first call was refused before any file was sent: "Creating, editing, or deleting releases is not permitted for this session type. (HTTP 403)". Nothing stored.
 - **Correction:** a round is 1.4 GB (22.8 MB a shard), about 1.1 GB of it travelling with five machines, about 8 GB for seven rounds. The 0.6 GB a round given to the owner by me was too low. I also gave the owner new dates before the transfer was tried.
 - **Decision:** helper 1 goes on alone; round 10 about 18:00 UTC on Dec 29, deciding match that evening. A private repository made by the owner only for these files is acceptable if the owner says yes to exactly that and the sessions get access the normal way; one small file first, stop at any refusal.
+
+## 2026-12-28 00:46: an exact copy wins 66 in 100; drawing goes on; round 2 shows no gain
+
+- **Question:** does an exploiter with an exact copy beat us, and does drawing the move at random protect?
+- **Evidence:** builder's 5dce8cc6d, 10,000 pairs, seed 7601, recomputed by me from the raw lines. Without drawing 52.4 (ignores the copy) against 65.9 at the best trust: +13.5 [11.2, 15.7]. With drawing the highest is 58.8. What reading gains falls from +13.0 to +2.6, change -10.4 [-13.1, -7.7]. Price of drawing against an exploiter that ignores the copy: 3.4 [1.0, 5.8] points.
+- **Decision, by the rule written first:** the run counts, drawing goes on to the second step (4,000 pairs, seed 7602, lead if the highest is at most 53 with upper end below 55; about 06:15 UTC, builder's odds 8%). Bar 2 (at most 55) is not met by the present engine.
+- **If that misses:** one other form may be tested, price in normal play first (out if it loses more than 1 point), then the exploiter.
+- **Open check:** the trust levels under drawing are uneven (1,169 to 1,343 pairs); builder to confirm that the draws are separate.
+- **Round 2:** 50.3 ± 1.9 against its parent, goes on; loss reading awaited. The builder expects round 10 about 15:00 UTC on Dec 29.
+- **Helpers 3 to 6:** builder reports the 200 check pairs identical, 0.165 to 0.190 s a choice, runs since 23:58 (not checked by me).
