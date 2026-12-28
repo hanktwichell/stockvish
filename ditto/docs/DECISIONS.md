@@ -35,3 +35,27 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 27, session.** Singles 1.1 is the network with damage and speed facts (f2). Why: better trained networks of the old kind brought nothing, the facts did. Evidence: 53.1% +-2.6 over 1,088 games
   against 1.0 as it plays, then a clean run on a local server. The key fault mended with it cost nothing that shows (50.0% +-2.9, 1,038 games), so the gain is the network's.
 - **Dec 27, session.** Singles round 5: self-play of 1.1's network, then a network trained on from f2; 1.2 only if it beats 1.1 at equal time over about 1,000 games with the whole 95% interval above 50%.
+- **Dec 27, session.** A fresh singles engine reads its 40,000 dealt teams from a file kept beside the program, and sends `default`, not a random move, if no answer comes twice over. It goes with 1.1 without a new match,
+  as what it plays is unchanged. Why: after dropped connections on a busy machine, fresh engines of 1.0 gave no answer in time (4 moves in 2 games, one lost). Evidence: 0.14 s instead of 2.8 s; 378 moves under load, none refused or left to chance.
+- **Dec 27, session.** Doubles round 5's network is not taken on and 1.2 stays: 52.9% ±3.2 over 800 games ([49.7, 56.0]), where the rule set before asked for the whole interval above 50%. No Showdown match, no added games.
+- **Dec 27, session (plan; not started, waits for the owner's yes).** Doubles round 6: round 5's network plays itself with the corrected damage estimates of aea586db0 and is trained on those games, as the estimates come back only with a
+  network trained on them. They are part of the program, so the arena cannot hold both sides: judged in Showdown against 1.2 over 1,000 games, whole 95% interval above 50% and no fault.
+- **Dec 27, owner.** Doubles development is on hold for a week, until Jan 3, 2027: round 6 is not started. Doubles 1.2 stays on the ladder and singles goes on.
+- **Dec 27, session.** Singles 1.1 stays: round 5's network `f3b` scored 51.3% ±2.8 against it over 1,064 games ([48.5, 54.1]), where the rule asked for the whole interval above 50%. No added games.
+- **Dec 27, session.** Held-out losses in `train.py` count each position once. Why: the short last batch counted as a full one, which made the figures on `g5-8` some 0.024 too high.
+- **Dec 27, session.** No more work on speed for now (a cheaper look at a position). Why: a look is about 45% of the time, so at most 1.4 times as fast, worth under one point by the 55.6% that eight times the thinking gave.
+- **Dec 27, session (rule set before the training).** Before a new round of self-play, `f3c` and `f3d` (lam 0.1 and 0) are tried on round 5's games, because the search's own win chance teaches better than game results.
+  The best of `f3b`, `f3c`, `f3d` plays 1.1 only if its result loss on `g5-8` is below `f2`'s with the whole 95% range; else round 6 comes first.
+- **Dec 27, session.** `f3c` and `f3d` do not play 1.1: their result loss on `g5-8` is not below `f2`'s (+0.0025 ±0.0044, +0.0055 ±0.0055). Less weight on the game's result does not help the judgement of positions.
+- **Dec 27, session.** Singles round 6 is 36,000 games of `f3b` against itself at 400 lines, not fewer deeper ones, because the judgement of positions learns from different games. A network from it plays 1.1 only if its result loss
+  on `g5-8` and `g6-24` together is below `f2`'s with the whole 95% range; 1.2 if the whole interval of that match is above 50% and the local server run is clean.
+- **Dec 27, session.** Singles 1.1 stays: round 6's network `f4` scored 48.6% ±2.8 against it over 1,110 games ([45.8, 51.4]), though it qualified on held-out positions. No games added.
+- **Dec 27, session.** No round 7 of self-play of the same kind: twice it gave better held-out figures and no better play.
+- **Dec 27, session.** Next is the guessing of the foe's hidden sets (damage seen, who moved first), measured first with `f2` to say where to work. Why: the guesses go by what the log names only, and since 1.1 the network sees damage worked out from them.
+- **Dec 27, session.** The foe's sets are read from turns gone by: each is replayed in the simulator with each set the Pokemon may have (`again=T` in `src/replay.rs`), so that damage seen and move order weigh the guesses. Why replaying: all rules of the game
+  count. Evidence: fewer bits lost on the true set and its item (`read_check`). Not yet shown to play better.
+- **Dec 27, session (rule set before its games).** `read=1:again=1` becomes 1.2 only if (a) at 400 lines the whole 95% interval is above 50%, (b) at 0.15 s it is above 50% and both together have the whole interval above 50%, and the local server run is clean.
+  Two stages, because a gain of a point or so cannot be shown by 1,000 games. No added games.
+- **Dec 27, session.** `read=1:again=1` does not become 1.2 on its first test: stage (a) 51.4% ±0.9, stage (b) 49.2% ±2.8, where the rule asked for (b) above 50% in itself, though both together are 51.2% ±0.9. No games added.
+- **Dec 27, session (rule set before its games).** A new test with its own games: does the gain hold with longer thinking? 1,600 lines, two runs of 6,000 s, read once when both are done; 1.2 if the whole 95% interval is above 50% and the local server run
+  is clean, else the reading stays off and is not tried again without a change. Why: the first rule was a poor one, as a thousand games fail it one time in six even if the gain is real.
