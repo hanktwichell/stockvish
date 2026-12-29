@@ -60,7 +60,7 @@ the ladder's. The results are for play without AMX: don't put them beside the ro
 
 ## Dragonite v1.14 against Salamence v1.5 and Tyranitar v1.12
 
-Running since December 28, 2026: Dragonite v1.14 (`57d75356`) against Salamence v1.5 (`79534031`) and Tyranitar v1.12 (`fb5280ef`), played exactly like the rounds below:
+Played December 28 and 29, 2026: Dragonite v1.14 (`57d75356`) against Salamence v1.5 (`79534031`) and Tyranitar v1.12 (`fb5280ef`), played exactly like the rounds below:
 2,025 games in sets of three with open sheets and 2,250 games with closed sheets for each pair.
 
 In these matches Salamence v1.5's program chooses all of Dragonite v1.14's battle moves and its team preview, with a patch of Dragonite's: 0.3 of a network trained on our ladder games is mixed into the preview
@@ -72,6 +72,7 @@ it at its best, not as it would play on the ladder.
 - **Dragonite v1.14 and Salamence v1.5 were level, 1,016-1,009 (50.2% ± 2.0), with open sheets.** Dragonite did 4.9 points better (± 2.9) than v1.13 did. See `results/salamence27/RESULTS.md`.
 - **Dragonite v1.14 beat Tyranitar v1.12 1,112-913 (54.9% ± 2.0) with open sheets.** Dragonite did 4.5 points better (± 2.8) than v1.13 did, and about as well as Salamence v1.5. See `results/tyranitar25/RESULTS.md`.
 - **Salamence v1.5 beat Dragonite v1.14 1,171-1,079 (Dragonite 48.0% ± 1.8) with closed sheets.** Dragonite did 3.2 points better (± 3.0) than v1.13 did. See `results/salamence28/RESULTS.md`.
+- **Dragonite v1.14 beat Tyranitar v1.12 1,244-1,006 (55.3% ± 2.2) with closed sheets.** Dragonite did 3.0 points better (± 2.8) than v1.13 did. See `results/tyranitar26/RESULTS.md`.
 
 ## Dragonite v1.13, Salamence v1.5 and Tyranitar v1.12
 
