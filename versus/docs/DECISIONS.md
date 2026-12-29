@@ -64,3 +64,5 @@ and the day it was decided is not. Where no reason is written, none was given.
 | No. | Date | Decision | Why, evidence | Rejected |
 |---|---|---|---|---|
 | 27 | Dec 28 | Dragonite v1.14.1 is matched without AMX, against Salamence v1.6 and Tyranitar v1.12. For v1.6 this replaces 24's "no matches now". Salamence v1.6 against Tyranitar v1.12 without AMX isn't planned for now (reason not given) | v1.14.1 is made for the ladder machine, which has no AMX; v1.6 is the Salamence version for such machines | Matching it against Salamence v1.5 |
+| 28 | Dec 29 | Dragonite v1.14's matches are played to the end. Closes the open point in 26 | The owner: "keep cooking, tell me when it's done" | Stopping them |
+| 29 | Dec 29 | Dragonite v1.14's four matches are taken out of the pages' link lists (`tools/relink.py`); their pages stay at their addresses | v1.14.1 is the newer version | |
