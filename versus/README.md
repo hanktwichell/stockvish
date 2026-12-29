@@ -59,6 +59,7 @@ So AMX is turned off here (`SAL_NOTILES=1`) and both stop a preview at 35 search
 the ladder's. The results are for play without AMX: don't put them beside the rounds below without saying so.
 
 - **Dragonite v1.14.1 and Salamence v1.6 were level, 1,006-1,019 (49.7% ± 2.2), with open sheets.** See `results/salamence29/RESULTS.md`.
+- **Salamence v1.6 beat Dragonite v1.14.1 1,188-1,062 (Dragonite 47.2% ± 1.7) with closed sheets.** See `results/salamence30/RESULTS.md`.
 
 ## Dragonite v1.14 against Salamence v1.5 and Tyranitar v1.12
 
