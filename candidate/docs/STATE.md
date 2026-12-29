@@ -1,21 +1,25 @@
 # Garchomp: state
 
-Updated: 2026-12-29 14:43 UTC
+Updated: 2026-12-29 23:10 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
-Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain is proven in the simulator:** the network after eight rounds of self-play, `r8` (`dcc70495`), beats `c64` (v1.5's battle network) with **51.54 ± 0.65** over 16,000 games at one second a move. In real Showdown at two seconds it has **51.08 ± 0.98** [50.10, 52.05] over 8,000 games: shown, by a hair. Not yet shown: anything against people. That match was, but for one rare repair, our build against Salamence v1.6 on development teams.
-**13 levers have failed, 1 is kept.** Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply (+3.84 against an engine, **-10.86** against the copy of people), telling an engine in time, rehearsing plans at preview (-0.17 ± 0.56), the wide network as a teacher of the small one (+0.00023 of loss, needed 0.0022), the taught wide network itself (`w4`: in battle 50.35 ± 0.65, at preview 50.43 ± 0.69). Numbers: [`LOG.md`](LOG.md).
-**Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 59 when we draw our moves (allowed: 55).
-**The plan** ([`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)): there will be no Salamence v1.7 (Dec 29); **v1.6 (`8b0896f8a`) is our base and the opponent to beat.** Our own difference is what we teach its networks. The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more.
+Garchomp is the attempt to build the strongest VGC doubles bot. **It beats the newest Salamence (v1.6), by a little:** 50.78 ± 0.68 [50.09, 51.46] over 16,000 games in real Showdown on 75 fresh teams, first try, recounted by the manager (Dec 29). The only wording to use: "The build of `0afe0c6af` beats Salamence v1.6 on fresh teams at 2 s on machines with AMX, by 0.8 ± 0.7 points, both sheet kinds together. Closed sheets alone: not shown." That is about one game in 130. It isn't the final test and not a version yet; nothing is shown against people or on the ladder machine.
+**13 levers have failed, 1 is kept** (the small network after eight rounds of self-play, `r8`, `dcc70495`: 51.54 ± 0.65 against Salamence's at one second in the simulator). Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply, telling an engine in time, rehearsing plans at preview, the wide network as a teacher, the taught wide network itself (`w4`). Numbers: [`LOG.md`](LOG.md).
+**The final test as written: about 1 in 100 for bar 1, well under 1 in 100 for all six** ([`FINAL_TEST.md`](FINAL_TEST.md)). Bar 2 is not met (exact copy: 65.9 ± 1.6 against us, 59 when we draw our moves; allowed: 55) and no way is known that keeps bar 1.
+The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; aim and six bars are unchanged. Eight helper sessions, no more.
 
-**Running since 14:40 UTC, Dec 29: the strength test's first try** ([`STRENGTH_TEST.md`](STRENGTH_TEST.md)) on all nine machines, commit `0afe0c6af`, until about 21:30. Units: machine 0 has 1 to 9 (`S/pairsrun`, checkout `S/pairscode`), helper N 9N + 1 to 9N + 9, helper 8 73 to 80. **Nobody opens a games file before all 80 units are there.** Then one look: `python3 candidate/match/pairs.py DIR strength1 80`, and the raw files' commit and the output go to the manager, who recomputes before anybody calls it passed or failed. Until then no commit touches `candidate/match` or `candidate/build`. After a stop: the same command again plays only unfinished pairs.
+**The build now, `g3`** ([`../build/`](../build/README.md)): v1.6, 8-bit weights, `r8` in battle, `c128` (`aff47bdc`) at preview, and since 23:00 the repair of the strength test's two faults ([`../repair/`](../repair/README.md)). Old and repaired program answer alike in every recorded turn but the odd ones; one file shifts after its odd turn, cause shown. **Whether the strength result counts for `g3` is with the manager** (asked at 22:58).
 
-**Settled today:** the final build is fixed: `g2`, `r8` (`dcc70495`) in battle with 8 bits, `c128` (`aff47bdc`) at preview. The preview match: 50.43 ± 0.69 for `w4`, missed (16,200 games). `w4` against it: **50.35 ± 0.65**, not shown (16,000 games). `r8` against `c128`: 50.50 ± 0.92, not shown (8,000). Fault hunt: 4,160 games, only the known fault, repaired. Practice games by the wide network ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): the manager says yes, after the strength test's first try; over by Jan 4.
+**Running since 21:11 UTC: the check at the ladder machine's number of steps** ([`LADDER_MACHINE.md`](LADDER_MACHINE.md)), all nine machines, commit `54fb6b2eb`, 9 lots each, until about 00:30. **Nobody opens a games file before all 81 are there.** Then one look: `python3 candidate/lab/rounds/final.py all DIR 0,1,2,3,4,5,6,7,8 9 100`. Lower end above 50: shown in the simulator at those steps; else not shown. No setting changes because of it. Started again, only unfinished lots are played: `candidate/lab/rounds/slow.sh /root/swarm claude/garchomp-helper-N N 9 49000`; machine 0 uses `S/eightrun` and the checkout `S/pairscode`.
 
-The illegal answer in 1 of 8,000 games is explained, repaired in v1.6 and closed (`results/phase1/faults_show/`).
+**Next, in the manager's order (21:12 and 21:22):**
+1. 4,100 clean games with `g3`: `pairs.sh` job `cleanf`, units 1 to 41, nothing beside them; read with `match/clean.py DIR cleanf 41`.
+2. The wide rounds by [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md), word for word; seeds and shards committed before the first step; start by Jan 2, over by Jan 4. A winner replaces the build only after a Showdown check, clean games and a strength test at 99% on teams that turned up after Dec 29's draw, all read by Jan 7. If anything is missing then, `g3` is the candidate.
+3. [`FINAL_TEST.md`](FINAL_TEST.md) finished by the evening of Dec 30.
+4. About Jan 8: freeze.
 
-**Next, in this order:** (1) done at 14:39: 4,100 clean games of the final build, no fault; (2) done at 13:53: teams drawn, 100 locked away (only on this machine, `S/draw1/reserved.txt`, and with the owner), 75 for the first try; (3) the strength test against v1.6 (running); (4) if it passes: the check at the ladder machine's number of steps ([`LADDER_MACHINE.md`](LADDER_MACHINE.md), three hours), then the wide rounds; if it misses: the wide rounds first. A piece that slips past Jan 2 is left out. Where more than a point could still come from: [`LARGER_GAINS.md`](LARGER_GAINS.md).
+The 100 teams of the final test are locked away (only on this machine, `S/draw1/reserved.txt`, and with the owner).
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -28,12 +32,15 @@ The illegal answer in 1 of 8,000 games is explained, repaired in v1.6 and closed
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
 |---|---|---|---|---|
-| Salamence v1.4 | the base (not ours) | `a2f16218ebb81e5ff4bb64bca4cd28a1c6978c7e` | `candidate/match/base.sh` (`s14`); `salamence.bin` sha256 `718ef566b22bdb42e38eeb5b409ed161097985e55d0f5fc9d855b63fb6ab5ee8` | 51.9 [49.3, 54.6] v Metagross v0.2 |
-| Salamence v1.5 | frozen Dec 27 07:12; becomes base and an opponent if it passes its own test (no result at 08:00) | Salamence's branch | v1.4 with `c64` in battle, `c128` at preview | `c128` v `c64` at 1 s: 49.3 ± 2.2 (Salamence's log, not checked by us) |
+| Salamence v1.4 | the first base (not ours) | `a2f16218ebb81e5ff4bb64bca4cd28a1c6978c7e` | `candidate/match/base.sh` (`s14`); `salamence.bin` sha256 `718ef566b22bdb42e38eeb5b409ed161097985e55d0f5fc9d855b63fb6ab5ee8` | 51.9 [49.3, 54.6] v Metagross v0.2 |
+| Salamence v1.5 | history | Salamence's branch | v1.4 with `c64` in battle, `c128` at preview | |
+| **Salamence v1.6** | our base and the opponent to beat | `8b0896f8ad117529aa256e08ba48906280168b40` | as v1.5 | |
+| **Our build `g2`** | passed the strength test | `0afe0c6af` | `r8`, `c128`, `$BASIC:w8=1` of `match/pairs.sh` | 50.78 ± 0.68 against v1.6 |
+| **Our build `g3`** | `g2` and the repair; clean games to come | `ffbab97ce` | the same | see [`../repair/`](../repair/README.md) |
 | Lever 1 (plan for an opponent who can't see our sets) | dropped | in the lab | `blind=0.3:bback=1` | 49.3 ± 2.4 |
 | Lever 2 (judge taught from finished games) | dropped, stays dropped | | `candidate/nets/J0.bin` sha256 `3ce4868f3593a95e535b82de7e240107723f1442cbd157a12fbf5dbcf979bcbd`; the one tested was `J0.5` | `J0.5` 51.06 ± 2.01 |
 
-Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; better than the newest Salamence (v1.6), shown by Jan 7: 55% with 8,000 games, 70% with 16,000 (Dec 29, 01:40; older page: [`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)).
+Bar odds (Dec 29): [`FINAL_TEST.md`](FINAL_TEST.md).
 
 ## How the running work is arranged
 - **Helpers** are cloud sessions, each with one branch `claude/garchomp-helper-N` that is one commit, replaced each time. `swarm/status.txt` there says what each does. Scripts: [`../lab/swarm/`](../lab/swarm/HELPER.md) and `../lab/rounds/`; every one can be started again after a stop.
@@ -42,14 +49,10 @@ Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; bet
 - Cloud machines differ: one without the matrix unit (AMX) can't play the same games. `swarm/check.sh` finds out.
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
-## Next steps
-1. Read the running test by its rule (table above), log, send to the manager.
-2. The final build is [`../build/`](../build/README.md) (`g2`: v1.6 with 8-bit weights and a shorter second asking); `r8` goes in, with 8 bits.
-3. Fault check at full time: clean (600 games, Dec 28); again after every change of base. Still owed: bar 3's habit half; `store.py own:W:N clear` on every helper at the end.
-4. **Dec 30 and Jan 3:** [`FINAL_TEST.md`](FINAL_TEST.md) is at its fifth version (Dec 27, 16:20); check the newest engines again, count fresh teams, reserve the final test's set first. If games go through a draft release, `store.txt` must name the repository `hanktwichell/vgc-engine` (the new name is refused from here).
-5. **As soon as the build has its 4,000 clean games:** strength test against Salamence v1.6: real Showdown, 2 s, 16,000 paired games (half closed, half open sheets, one verdict), lower end above 50; a second try at 99%.
-6. **About Jan 8:** freeze; then the final test.
-7. Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).
+## Also owed
+- `store.py own:W:N clear` on every helper at the very end.
+- Jan 3: check the newest engines and count fresh teams again (`lab/fresh.py`); look at the best-of-three forecast.
+- Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).
 
 **Agreed with Salamence** (08:08 and 08:43): we may train on from `c64`/`c128` and say so; it leaves self-play to us (except one small round on its own machine since 17:22, Dec 27, for its v1.6; no objection) and takes nothing of ours before our strength test or Jan 7.
 **Usage allowance is shared by all sessions:** one or two reading agents at a time, no fan-out while helpers run.
@@ -70,7 +73,8 @@ Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; bet
 - Both known illegal answers (own disguised Zoroark in v1.5, guessed Imprison in v1.6's candidate) are repaired in v1.6, our base.
 - How far off the move we play is from the best one was never measured; the proposal for it was withdrawn (it failed on made-up data). `lab/src/bin/arms.rs`, `arms.py` are unused.
 - Anything against strong people is untested. Every network is about 14 points off perfect knowledge on who wins; that isn't known to be reachable.
-- `lab/src/bin/many.rs` and `many.py` were changed at 08:01 and have run on no real games. `after2.sh` builds `many` and `people` first; a failed build stops the whole script (see `build.out` in the scratch folder).
+- Two rare faults of the strength test (one a side in 16,000 games) are repaired in `g3`, not yet played. Our count of uses left out what Pressure takes; for benched and enemy Pokémon it still does (Salamence knows).
+- `lab/src/bin/many.rs` and `many.py` were changed on Dec 27 and have run on no real games.
 
 ## Only on this machine
 Scratch folder of the session (`S` in the queue scripts). Sizes on Dec 27.
@@ -87,7 +91,6 @@ Scratch folder of the session (`S` in the queue scripts). Sizes on Dec 27.
 
 ## How to work on it
 Hardware: 4 cores, no graphics card.
-- The queue on this machine: `bash S/night6.sh` (skips finished steps), `bash S/after2.sh`. On a new machine run the commands under "Running now" instead.
 - Set up the lab: `candidate/lab/setup.sh` (from a fresh clone; `lab/w` must not exist).
 - Build: `cd candidate/lab; RUSTFLAGS="-C target-cpu=native" CARGO_TARGET_DIR=<dir> cargo build --release --bin NAME`
 - Matches in real Showdown: `candidate/match/base.sh W A B PAIRS OUT` (needs AMX). `W` is made by `versus/setup.sh` plus built worktrees of d18 `47d7aeb9d`, m02 `7c52c5f27`, s12 `975289046`, s13 `c281c1019`, s14 `a2f16218e`.

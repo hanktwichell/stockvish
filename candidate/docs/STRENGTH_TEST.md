@@ -1,4 +1,6 @@
-# The strength test against Salamence v1.6: rule of the first try (Dec 29; running since 14:40 UTC)
+# The strength test against Salamence v1.6: rule of the first try (Dec 29)
+
+**Result: passed at the first try, 50.78 ± 0.68 [50.09, 51.46]** (played from 14:40 UTC, read at 21:07; manager's recount the same). Raw files and output: [`../results/phase1/strength1/`](../results/phase1/strength1/). The rule below is as it stood before the first game.
 
 Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot is better than the newest Salamence. It is not the final test.
 

@@ -166,3 +166,6 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 - **What:** build `g2`, `r8` in battle with 8 bits, `c128` choosing four and leads. The taught wide network `w4` is in no part of it.
 - **Why:** rule "lower end above 50". **Evidence:** 50.43 ± 0.69 [49.74, 51.12] over 16,200 games (log, "The preview match: MISSED").
 - **Rejected:** taking it anyway because the middle is above 50. **Who:** builder's rule, approved by the manager before the match.
+
+## Dec 29, 21:12 and 21:22: after the strength test: repair, ladder-steps check, clean games, wide rounds
+- **Evidence:** 50.78 ± 0.68 against Salamence v1.6, recounted by the manager. **What:** the two faults are repaired; the strength result counts for the repaired build only on three conditions ([`../repair/README.md`](../repair/README.md)); then the ladder-steps check, 4,000 clean games, and the wide rounds by their written rule, over by Jan 4. A winner of the rounds enters only with a Showdown check, clean games and a strength test at 99% on new teams, all by Jan 7. **Rejected:** a new lever; arguing on Jan 7 about anything unfinished. **Who:** the manager.
