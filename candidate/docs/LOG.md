@@ -2914,3 +2914,10 @@ Helpers 6 and 7, `show11` pair 71, 40 pairs each, build on v1.6. Raw: `results/p
 - **For both sides:** in the strength test Salamence's program (`8b0896f8a`, untouched) plays through the same harness files as ours. They differ from its own only by this setting.
 - `match/pairs.js` now adds up the time of refused and repeated answers in `slow`. `match.js`, used until today, didn't: the slowest moves reported so far are single answers.
 - The next build is called `g2`; the hunt that is running uses `g1` or the old one and stays as it is.
+
+## Where a gain larger than one point could come from (02:05 UTC; written, nothing tested)
+
+The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is written before the 8-bit match of `r8` against `c128` is read; that result may change its second row, and any change will be marked.
+
+- **A correction to my own idea.** I had the faster wide network at 2 to 3 points. Our records don't carry that: the +2.4 was measured at 48 steps a move, four times the time was worth about 0.35 points above one second, and Salamence's code notes that byte tiles were slower than the present way. I now say +0.5, and 1 in 6 for more than one point.
+- **First on the list:** rounds of practice games played by the taught wide network. 1 in 4 for more than one point.
