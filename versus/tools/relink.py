@@ -2,7 +2,7 @@
 import json,re,glob
 O,C=', open sheets',', closed sheets'
 CUR=[('salamence29','Dragonite v1.14.1 against Salamence v1.6'+O),('tyranitar27','Dragonite v1.14.1 against Tyranitar v1.12'+O),('tyranitar23','Salamence v1.5 against Tyranitar v1.12'+O),
-     ('salamence31','Dragonite v1.15 against Salamence v1.6'+C),('tyranitar29','Dragonite v1.15 against Tyranitar v1.12'+C),('salamence30','Dragonite v1.14.1 against Salamence v1.6'+C),('tyranitar28','Dragonite v1.14.1 against Tyranitar v1.12'+C),('tyranitar24','Salamence v1.5 against Tyranitar v1.12'+C)]
+     ('salamence31','Dragonite v1.15 against Salamence v1.6'+C),('tyranitar29','Dragonite v1.15 against Tyranitar v1.12'+C),('tyranitar24','Salamence v1.5 against Tyranitar v1.12'+C)]
 import os
 for p in sorted(glob.glob('results/*/match.json')+['results/match.json']):
     n='site' if p=='results/match.json' else p.split('/')[1]; t=open(p).read(); links=[['../elo/','Engine Elo']]+[[f'../{k}/',v] for k,v in CUR if k!=n]
