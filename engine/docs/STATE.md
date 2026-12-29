@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-29 05:42 UTC
+Updated: 2026-12-29 06:34 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -33,6 +33,7 @@ v1.14.1's: v1.14's with `pvgrid=1` added to `ms=` (after `pvnet=own`) and anothe
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+- **v1.13's normal round is over: 183-67 with the new Team S, which doesn't show it is stronger than v1.9** (159-91, same team). It met weaker opponents (mean 1964 against 2062). Performance: v1.13 2150, v1.9 2176, v1.12 2043; the integrator's `ladder_fit` puts v1.13 at -99 ±97 from v1.9 and +1 ±80 from v1.12. Read loosely: 11-15 opponents a round, mostly different ones. By their team: f14 56-32 (v1.9 41-35, v1.12 58-74), others 127-35 (118-56, 86-32). No fault in the round. v1.14.1 started its 250 with the same team at 06:31:44 UTC Dec 29.
 - **v1.15 candidate: Dragonite's own search breaks the ties in Salamence's moves** (`mt=SHARE[/MS]`, `harness/engine_player.js`; the engine prints every choice's value with `$VGC_POLICY_VALUES`). Since v1.13 all moves are Salamence's; its answer is often two or three moves held equally good, and it plays the one with most weight. With `mt=`, when others have at least SHARE of the best one's weight, Dragonite's search picks among them by value (about half of the turns). Screening since 2026-12-29 05:42 UTC: `/home/user/cache/v14/tie.sh` (400 games each, 0.25 and 0.6, seeds 5401-5404, both sides with the preview time limit). Set beforehand: the better one goes on at 212 or more of 400, then 1,000 new games at 2 s, bar 531.
 - **The preview time limit won 521-479, so it isn't v1.15 by itself**; it goes into the next version as a safeguard, as set beforehand. The integrator counts 0 of 42 real v1.14.1 previews under 15 searches, so it is an insurance rather than a gain. Its description:
 - (done) The preview keeps time for its searches on a busy machine** (since 04:30 UTC Dec 29). `engine/patches/salamence_v16_preview_time.patch`, on top of the look patch: the likeliest world is judged first, the others only until a quarter of the time is gone, the look until two fifths. Six saved previews of 8 s on one core: alone 120-135 searches (v1.14.1: 123-135), beside 3 busy jobs 40-41 (10-34), beside 7 20-22 (0). It never passes the 8 s to get there, so no question for the owner. Match running: `/home/user/cache/v14/u.sh` (new `sal17l` against v1.14.1's `sal16l`, previews of 2.7 s for a machine at a third of the speed, moves 1 s, no `pn`, seeds 5201-5210 x 100). Set beforehand: 531 of 1,000 makes it v1.15; 500-530, it goes into the next version as a safeguard; stops after 500 at 250 or fewer.
