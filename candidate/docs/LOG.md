@@ -2921,3 +2921,11 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 
 - **A correction to my own idea.** I had the faster wide network at 2 to 3 points. Our records don't carry that: the +2.4 was measured at 48 steps a move, four times the time was worth about 0.35 points above one second, and Salamence's code notes that byte tiles were slower than the present way. I now say +0.5, and 1 in 6 for more than one point.
 - **First on the list:** rounds of practice games played by the taught wide network. 1 in 4 for more than one point.
+
+## The final build is put together, and tried on helper 3 (02:26 UTC; rule before the trial)
+
+- Course 2 ended at 02:23, `w2` = `f9a696f5`; helper 4 teaches `w3` since 02:24. Its loss is not looked at: one look after course 4.
+- **The build `g2`** (`build/garchomp.patch`): v1.6, the shorter time for asking again, the test beside an ally, and Salamence's 8-bit weights, its two files unchanged. `reply=1` is out, since that lever failed. So the build is the same whichever network wins; only the network file and `w8=1` are given from outside.
+- **8 bits:** whichever network wins the big match fights with 8 bits, because that is how both play that match. For the narrow one this is a tenth more steps and nothing shown in games (50.2 ± 1.3 at Salamence).
+- **`match/pairs.sh`** plays the clean games, the wide network's Showdown check and the strength test through `match/pairs.js`: a warm-up before the first preview, closed and open sheets in turn, the whole turn's time counted.
+- **Trial on helper 3** (job `try`, 2 units of 20 pairs, 80 games): our side with `r8` and 8 bits, the other side v1.6 built without the patch. **Passes if** both programs build and pass their tests, all 80 games end, nothing illegal and nothing filled in, no turn over 3 s in all, no preview over 7.5 s. **No score is read from it, ever:** it is the strength test's pairing. Expected: a slip in the script, as in most first tries.

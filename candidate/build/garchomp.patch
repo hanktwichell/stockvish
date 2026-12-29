@@ -36,19 +36,162 @@ index 1b5f630fc..3085b6795 100644
      else if (p === 'crn') o.env = {...(o.env || {}), VGC_CRN: '1'};   // common random numbers in the search's samples
      else if (p === 'bring') o.env = {...(o.env || {}), VGC_BRING: '1'};   // the preview model's odds for unseen picks
      else if (p === 'pn') o.env = {...(o.env || {}), VGC_PREVIEW_NET: '1'};   // the preview search reads the network
+diff --git a/salamence/src/big.rs b/salamence/src/big.rs
+index e5b4e7783..290b147a1 100644
+--- a/salamence/src/big.rs
++++ b/salamence/src/big.rs
+@@ -4,7 +4,7 @@ use crate::enc::*;
+ use crate::net::Mat;
+ 
+ /// A weight matrix cut into strips of 32 outputs, so that all tokens go through it at once.
+-pub struct Pack { pub i: usize, pub o: usize, w: Vec<f32>, pub b: Vec<f32>, t: Vec<Row> }
++pub struct Pack { pub i: usize, pub o: usize, w: Vec<f32>, pub b: Vec<f32>, t: Vec<Row>, e: Option<Eight> }
+ /// A row of a tile of 16-bit weights: two inputs' weights for each of sixteen outputs.
+ #[derive(Copy, Clone)]
+ #[repr(C, align(64))]
+@@ -38,12 +38,13 @@ impl Pack {
+         assert!(m.o % 32 == 0 && (b.is_empty() || b.len() == m.o), "width {} is not a multiple of 32", m.o);
+         let mut w = vec![0.0; m.i * m.o];
+         for p in 0..m.o / 32 { for j in 0..m.i { let at = (p * m.i + j) * 32; w[at..at + 32].copy_from_slice(&m.w[j * m.o + p * 32..j * m.o + p * 32 + 32]) } }
++        let e = if eight() && m.i % 64 == 0 && m.o % 64 == 0 { Some(Eight::new(m)) } else { None };
+         let mut t = vec![];
+-        if tiles() && m.i % 32 == 0 && m.o % 64 == 0 {
++        if e.is_none() && tiles() && m.i % 32 == 0 && m.o % 64 == 0 {
+             // groups of 64 outputs, 32 inputs at a time, four tiles of sixteen outputs
+             for g in 0..m.o / 64 { for k in 0..m.i / 32 { for q in 0..4 { for j in 0..16 { let mut r = [0u16; 32]; for a in 0..16 { let o = g * 64 + q * 16 + a; let i = k * 32 + j * 2; r[a * 2] = half(m.w[i * m.o + o]); r[a * 2 + 1] = half(m.w[(i + 1) * m.o + o]); } t.push(Row(r)); } } } }
+         }
+-        Pack { i: m.i, o: m.o, w, b, t }
++        Pack { i: m.i, o: m.o, w, b, t, e }
+     }
+     #[cfg(target_arch = "x86_64")]
+     unsafe fn amx(&self, n: usize, x: &[f32], out: &mut [f32]) {
+@@ -77,6 +78,8 @@ impl Pack {
+     /// out = x·W + b for `n` rows.
+     pub fn run(&self, n: usize, x: &[f32], out: &mut [f32]) {
+         assert!(x.len() >= n * self.i && out.len() >= n * self.o);
++        #[cfg(target_arch = "x86_64")]
++        if let Some(e) = &self.e { return unsafe { e.run(self, n, x, out) }; }
+         for t in 0..n { if self.b.is_empty() { out[t * self.o..(t + 1) * self.o].fill(0.0) } else { out[t * self.o..(t + 1) * self.o].copy_from_slice(&self.b) } }
+         #[cfg(target_arch = "x86_64")]
+         if !self.t.is_empty() { return unsafe { self.amx(n, x, out) }; }
+@@ -128,6 +131,88 @@ impl Pack {
+     }
+ }
+ 
++/// 8-bit weights: each output's weights share a scale, each row of inputs gets its own as it comes. The sums are whole
++/// numbers; four inputs' products go into one 32-bit sum (VPDPBUSD: inputs without a sign,
++/// weights with one). For these small matrices that is faster than the tiles, with 16-bit floats or with bytes.
++struct Eight { w: Vec<Row>, scale: Vec<f32>, sum: Vec<i32> }
++thread_local! { /// Whether networks loaded from here on get 8-bit weights (the player's `w8=1`; $SAL_EIGHT for the tools).
++pub static EIGHT: std::cell::Cell<bool> = std::cell::Cell::new(std::env::var("SAL_EIGHT").map_or(false, |x| x != "0")); }
++/// 8-bit weights are wanted, and the processor can do them.
++pub fn eight() -> bool {
++    #[cfg(target_arch = "x86_64")]
++    return EIGHT.get() && std::is_x86_feature_detected!("avx512vnni") && std::is_x86_feature_detected!("avx512bw");
++    #[allow(unreachable_code)]
++    false
++}
++#[derive(Clone, Copy)]
++#[repr(C, align(64))]
++struct Sums([i32; 16]);
++thread_local! { static BYTES: std::cell::RefCell<(Vec<Row>, Vec<Sums>, Vec<(f32, bool)>)> = const { std::cell::RefCell::new((vec![], vec![], vec![])) }; }
++impl Eight {
++    fn new(m: &Mat) -> Eight {
++        let scale: Vec<f32> = (0..m.o).map(|o| ((0..m.i).map(|i| m.w[i * m.o + o].abs()).fold(0.0, f32::max) / 127.0).max(1e-12)).collect();
++        let q = |i: usize, o: usize| (m.w[i * m.o + o] / scale[o]).round() as i8;
++        let sum = (0..m.o).map(|o| (0..m.i).map(|i| q(i, o) as i32).sum()).collect();
++        // one line of cache: four inputs' weights for each of sixteen outputs
++        let line = |i: usize, o: usize| { let mut r = [0u16; 32]; for a in 0..16 { for h in 0..2 { r[a * 2 + h] = u16::from_le_bytes([q(i + h * 2, o + a) as u8, q(i + h * 2 + 1, o + a) as u8]) } } Row(r) };
++        let mut w = Vec::with_capacity(m.i * m.o / 64);
++        for g in 0..m.o / 32 { for j in 0..m.i / 4 { for t in 0..2 { w.push(line(j * 4, g * 32 + t * 16)) } } }
++        Eight { w, scale, sum }
++    }
++    #[cfg(target_arch = "x86_64")]
++    #[target_feature(enable = "avx512f,avx512bw,avx512vnni")]
++    unsafe fn run(&self, p: &Pack, n: usize, x: &[f32], out: &mut [f32]) {
++        use std::arch::x86_64::*;
++        let (i, o) = (p.i, p.o);
++        BYTES.with(|r| {
++            let mut r = r.borrow_mut(); let (h, s, c) = &mut *r;
++            if h.len() < n * i / 64 { h.resize(n * i / 64, Row([0; 32])) } if s.len() < n * o / 16 { s.resize(n * o / 16, Sums([0; 16])) } c.clear();
++            for t in 0..n {
++                let x = x.as_ptr().add(t * i); let (mut lo, mut hi) = (_mm512_setzero_ps(), _mm512_setzero_ps());
++                for k in 0..i / 16 { let v = _mm512_loadu_ps(x.add(k * 16)); lo = _mm512_min_ps(lo, v); hi = _mm512_max_ps(hi, v); }
++                let (lo, hi) = (_mm512_reduce_min_ps(lo), _mm512_reduce_max_ps(hi));
++                // after a ReLU nothing is negative: all 255 steps go up
++                let signed = lo < 0.0; let (m, z) = if signed { (hi.max(-lo) / 127.0, 128) } else { (hi / 255.0, 0) }; let m = m.max(1e-12);
++                let (k1, z) = (_mm512_set1_ps(1.0 / m), _mm512_set1_epi32(z)); let to = (h.as_mut_ptr() as *mut u8).add(t * i);
++                for k in 0..i / 16 { _mm_storeu_si128(to.add(k * 16) as *mut __m128i, _mm512_cvtusepi32_epi8(_mm512_add_epi32(_mm512_cvtps_epi32(_mm512_mul_ps(_mm512_loadu_ps(x.add(k * 16)), k1)), z))) }
++                c.push((m, signed));
++            }
++            let (hp, sp) = (h.as_ptr() as *const u8, s.as_mut_ptr() as *mut i32);
++            let mut t = 0;
++            while t < n {
++                let k = (n - t).min(12); let (x, s) = (hp.add(t * i), sp.add(t * o));
++                match k { 1 => self.vnni::<1>(i, o, x, s), 2 => self.vnni::<2>(i, o, x, s), 3 => self.vnni::<3>(i, o, x, s), 4 => self.vnni::<4>(i, o, x, s), 5 => self.vnni::<5>(i, o, x, s), 6 => self.vnni::<6>(i, o, x, s),
++                    7 => self.vnni::<7>(i, o, x, s), 8 => self.vnni::<8>(i, o, x, s), 9 => self.vnni::<9>(i, o, x, s), 10 => self.vnni::<10>(i, o, x, s), 11 => self.vnni::<11>(i, o, x, s), _ => self.vnni::<12>(i, o, x, s) }
++                t += k;
++            }
++            for t in 0..n {
++                let (m, signed) = c[t]; let m = _mm512_set1_ps(m);
++                for a in (0..o).step_by(16) {
++                    let mut v = _mm512_loadu_si512(sp.add(t * o + a) as *const _);
++                    if signed { v = _mm512_sub_epi32(v, _mm512_slli_epi32::<7>(_mm512_loadu_si512(self.sum.as_ptr().add(a) as *const _))) }
++                    let b = if p.b.is_empty() { _mm512_setzero_ps() } else { _mm512_loadu_ps(p.b.as_ptr().add(a)) };
++                    _mm512_storeu_ps(out.as_mut_ptr().add(t * o + a), _mm512_fmadd_ps(_mm512_cvtepi32_ps(v), _mm512_mul_ps(m, _mm512_loadu_ps(self.scale.as_ptr().add(a))), b));
++                }
++            }
++        })
++    }
++    #[cfg(target_arch = "x86_64")]
++    #[target_feature(enable = "avx512f,avx512bw,avx512vnni")]
++    #[inline]
++    unsafe fn vnni<const N: usize>(&self, i: usize, o: usize, x: *const u8, s: *mut i32) {
++        use std::arch::x86_64::*;
++        for g in 0..o / 32 {
++            let mut a = [[_mm512_setzero_si512(); 2]; N]; let mut w = self.w.as_ptr().add(g * i / 2) as *const __m512i;
++            for j in 0..i / 4 {
++                let (w0, w1) = (_mm512_load_si512(w), _mm512_load_si512(w.add(1)));
++                for t in 0..N { let v = _mm512_set1_epi32((x.add(t * i + j * 4) as *const i32).read_unaligned()); a[t][0] = _mm512_dpbusd_epi32(a[t][0], v, w0); a[t][1] = _mm512_dpbusd_epi32(a[t][1], v, w1); }
++                w = w.add(2);
++            }
++            for t in 0..N { for q in 0..2 { _mm512_storeu_si512(s.add(t * o + g * 32 + q * 16) as *mut _, a[t][q]) } }
++        }
++    }
++}
++
+ pub struct Norm { pub w: Vec<f32>, pub b: Vec<f32> }
+ #[inline(always)]
+ fn fold(s: [f32; 16]) -> f32 { let mut a = [0f32; 8]; for i in 0..8 { a[i] = s[i] + s[i + 8] } let mut b = [0f32; 4]; for i in 0..4 { b[i] = a[i] + a[i + 4] } (b[0] + b[2]) + (b[1] + b[3]) }
+@@ -346,3 +431,24 @@ fn exps(p: &mut [f32; 16], m: f32) {
+         *v = e * f32::from_bits(((unsafe { i.to_int_unchecked::<i32>() } + 127) << 23) as u32);
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    /// 8-bit sums agree with the exact product of the rounded numbers' values, for signed and unsigned rows and any number of rows.
++    #[test]
++    fn eight_bits_are_close() {
++        EIGHT.set(true); if !eight() { return; }
++        for (i, o) in [(64, 64), (128, 384), (256, 128)] { for n in [1, 5, 12, 13, 16, 17, 60] {
++            let mut r = 12345u32; let mut f = || { r = r.wrapping_mul(1664525).wrapping_add(1013904223); (r >> 8) as f32 / 8388608.0 - 1.0 };
++            let m = Mat { i, o, w: (0..i * o).map(|_| f() * 0.2).collect() }; let b: Vec<f32> = (0..o).map(|_| f()).collect();
++            let x: Vec<f32> = (0..n * i).map(|k| { let v = f() * (1.0 + (k / i) as f32); if k / i % 2 == 1 { v.max(0.0) } else { v } }).collect();
++            let p = Pack::new(&m, b.clone()); assert!(p.e.is_some()); let mut y = vec![0f32; n * o]; p.run(n, &x, &mut y);
++            for t in 0..n { let big = x[t * i..(t + 1) * i].iter().fold(0f32, |a, b| a.max(b.abs())); for q in 0..o {
++                let want: f32 = b[q] + (0..i).map(|j| x[t * i + j] * m.w[j * o + q]).sum::<f32>();
++                // half a step of each input and weight at the worst, much less by chance
++                assert!((y[t * o + q] - want).abs() < 6.0 * big * 0.2 * (i as f32).sqrt() / 127.0, "{i} {o} {n}: {} {want}", y[t * o + q]);
++            } }
++        } }
++    }
++}
 diff --git a/salamence/src/main.rs b/salamence/src/main.rs
-index 77515bdbd..48d6a6f38 100644
+index 77515bdbd..15115d645 100644
 --- a/salamence/src/main.rs
 +++ b/salamence/src/main.rs
-@@ -149,7 +149,7 @@ impl Table {
-         let f = z.run(&w, me, Some(&ok));
-         // only a turn's own choice is reported back
-         g.last = if b.request == RequestKind::Move && !f.types.is_empty() { Some((1 - me, w.clone(), f.types.clone())) } else { None };
--        let c = take(&f.mix, self.s.floor, &mut self.r);
-+        let c = if self.s.reply { reply(&f) } else { take(&f.mix, self.s.floor, &mut self.r) };
-         let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect(); l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
-         let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
-         Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3}{}\nbestmove {}\npolicy [{}]", f.sims, f.steps, w.len(), f.depth, f.value, if odd { " odd" } else if mended { " mended" } else { "" }, text(&c), pol.join(",")))
 @@ -237,6 +237,20 @@ mod tests {
              assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == best), "{say}"); assert!(say.contains(" mended"), "{say}");
          }
@@ -71,76 +214,30 @@ index 77515bdbd..48d6a6f38 100644
      #[test]
      fn the_request_overrules_a_wrong_lock() {
 diff --git a/salamence/src/player.rs b/salamence/src/player.rs
-index 12d158771..4c4f8e3b0 100644
+index 12d158771..3c6737ae4 100644
 --- a/salamence/src/player.rs
 +++ b/salamence/src/player.rs
-@@ -18,17 +18,17 @@ pub fn net(path: &str) -> &'static Net {
-     m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
+@@ -15,20 +15,21 @@ use vgc::state::*;
+ pub fn net(path: &str) -> &'static Net {
+     static N: OnceLock<Mutex<HashMap<String, &'static Net>>> = OnceLock::new();
+     let mut m = N.get_or_init(Default::default).lock().unwrap();
+-    m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
++    m.entry(format!("{} {path}", crate::big::eight())).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
  }
  
--pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
-+pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, /** lean on their likeliest choice, `search::reply` */ pub reply: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
+ pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub grid: bool, pub wide: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
  impl Sal {
      pub fn new(spec: &str, seed: u64) -> Sal {
          let mut it = spec.split(':'); it.next();
--        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
-+        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, reply: false, judge: 0, people: None, grid: false, wide: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
++        crate::big::EIGHT.set(spec.split(':').any(|x| x == "w8=1") || std::env::var("SAL_EIGHT").map_or(false, |x| x != "0"));
+         let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, grid: false, wide: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
          s.p.time = Duration::from_millis(100);
          for kv in it {
              let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
              let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
              match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
 -                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
-+                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "reply" => s.reply = f() > 0.0, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
++                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "w8" => (), "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
          }
          s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
          s
-@@ -46,8 +46,8 @@ impl Player for Sal {
-         if self.judge > 0 { z.judge = Some(&mut j) }
-         if let Some((n, st)) = self.people.as_mut() { z.people = Some((*n, st)) }
-         let f = z.run(&[(1.0, *b)], side, None);
--        self.last = Some(f.value); self.seen = f.types;
--        take(&f.mix, self.floor, &mut self.r)
-+        let lean = self.reply.then(|| reply(&f)); self.last = Some(f.value); self.seen = f.types;
-+        lean.unwrap_or_else(|| take(&f.mix, self.floor, &mut self.r))
-     }
-     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
-         let mut p = self.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12; p.time = Duration::from_millis(200);
-diff --git a/salamence/src/search.rs b/salamence/src/search.rs
-index 06ebfd391..f81290ffb 100644
---- a/salamence/src/search.rs
-+++ b/salamence/src/search.rs
-@@ -209,6 +209,8 @@ pub struct Found {
-     pub value: f32,
-     /// Win chance of each of our choices against the opponent's mixes.
-     pub each: Vec<f32>,
-+    /// The same against the squares of the opponent's shares: leaning on the choice they will most likely make (`reply=1`).
-+    pub sharp: Vec<f32>,
-     pub sims: u64,
-     pub steps: usize,
-     pub depth: f32,
-@@ -406,9 +408,10 @@ impl<'a> Search<'a> {
-         }
-         if steps > 0 { model = blend(&w); for r in reg.iter_mut() { *r *= 0.2 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.2 } } v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model); }
-         let each = (0..n).map(|i| { let mut u = 0.0; for (p, nd) in &w { let k = nd.g.n[1 - me]; for j in 0..k { u += p * nd.g.mix[1 - me][j] * if me == 0 { nd.g.m[i * k + j] } else { 1.0 - nd.g.m[j * n + i] } } } u }).collect();
-+        let sharp = (0..n).map(|i| { let mut u = 0.0; for (p, nd) in &w { let k = nd.g.n[1 - me]; let y = &nd.g.mix[1 - me]; let t = y[..k].iter().map(|x| x * x).sum::<f32>().max(1e-9); for j in 0..k { u += p * y[j] * y[j] / t * if me == 0 { nd.g.m[i * k + j] } else { 1.0 - nd.g.m[j * n + i] } } } u }).collect();
-         let types = if known { let e = engine(&w); w.iter().enumerate().map(|(q, (_, nd))| nd.a[1 - me].iter().enumerate().map(|(j, c)| (*c, [person[q][j], e[q][j], strong[q][j], nd.best[j]])).collect()).collect() } else { vec![] };
-         let game = { let g = &w[0].1.g; let k = g.n[1 - me]; (0..n).flat_map(|i| (0..k).map(move |j| (i, j))).map(|(i, j)| if me == 0 { g.m[i * k + j] } else { 1.0 - g.m[j * n + i] }).collect() };
--        let out = Found { game, types, mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: w.iter().map(|(_, nd)| nd.a[1 - me].iter().copied().zip(nd.g.mix[1 - me].iter().copied()).collect()).collect(), value: if me == 0 { v } else { 1.0 - v }, each, sims: self.sims, steps, depth: deep as f32 / steps.max(1) as f32 };
-+        let out = Found { sharp, game, types, mix: mine.iter().copied().zip(mix.iter().copied()).collect(), theirs: w.iter().map(|(_, nd)| nd.a[1 - me].iter().copied().zip(nd.g.mix[1 - me].iter().copied()).collect()).collect(), value: if me == 0 { v } else { 1.0 - v }, each, sims: self.sims, steps, depth: deep as f32 / steps.max(1) as f32 };
-         self.nodes.clear();
-         out
-     }
-@@ -421,6 +424,12 @@ impl<'a> Search<'a> {
-     }
- }
- 
-+/// `reply=1`: our likeliest choice once every share is moved by what the choice gains when they play their likeliest (0.03 of win chance is a factor of e, at most three of them).
-+pub fn reply(f: &Found) -> Choice {
-+    let w: Vec<f32> = f.mix.iter().enumerate().map(|(i, x)| x.1.max(1e-6) * ((f.sharp[i] - f.each[i]) / 0.03).clamp(-3.0, 3.0).exp()).collect();
-+    f.mix[(0..w.len()).max_by(|&a, &b| w[a].total_cmp(&w[b])).unwrap()].0
-+}
-+
- /// The choice to play from a mix: drawn from its weights above `floor`, or its likeliest (`floor` ≥ 1).
- pub fn take(mix: &[(Choice, f32)], floor: f32, r: &mut Xoshiro) -> Choice {
-     let top = mix.iter().max_by(|a, b| a.1.total_cmp(&b.1)).unwrap();
