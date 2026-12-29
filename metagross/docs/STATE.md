@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-29 23:45 UTC
+Updated: 2026-12-29 23:46 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -29,7 +29,7 @@ question; post commit, player line, settings and files on PR 3, and test at the 
 
 ## Running now
 **Can a larger network learn the search's judgement?** Offline training only; rule in [`../exp/distil/README.md`](../exp/distil/README.md), last section.
-From `metagross/`: `exp/distil/big.sh` (about 1.5 hours, started 23:45 UTC Dec 29; needs `data/distil/g?.rec` from `exp/distil/run.sh`, this machine only; a stop loses the training).
+From `metagross/`: `exp/distil/big.sh` (about 45 minutes, started 23:42 UTC Dec 29; needs `data/distil/g?.rec` from `exp/distil/run.sh`, this machine only; a stop loses the training).
 
 **Finished Dec 29:** the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
