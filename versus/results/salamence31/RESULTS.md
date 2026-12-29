@@ -17,7 +17,7 @@ Games a pairing: 10 in 225 pairings.
 > - **Salamence v1.6 is clearly stronger than Dragonite v1.15 with closed sheets**: 1,387 games to 863, about 82 rating points. Drawing the 15 teams afresh, as if from a larger pool, gives Dragonite
 >   anything from 34.9% to 42.0%, so it should hold for other teams too.
 > - **Dragonite v1.15 did much worse than v1.14.1**, which won 47.2% of the same pairings against the same Salamence under the same conditions (`../salamence30/`): 8.8 points less, ± 2.9.
->   v1.15 keeps v1.14.1's team preview but chooses its battle moves itself; v1.14.1 left them to Salamence's program. The time limit on its preview, the settings of its style and nothing else differ besides, so most of the gap should be the moves.
+>   v1.15 keeps v1.14.1's team preview but chooses its battle moves itself; v1.14.1 left them to Salamence's program. The only other change is a time limit in its preview, so most of the gap should be the moves.
 > - Its session expected this. v1.15 was chosen because its moves do better against what ladder players really reply (0.63 ± 0.34 points a move in its study), which this match can't show. The ladder decides that.
 > - **This is play without AMX**, a processor feature the ladder's machine lacks. AMX is turned off, and both stop a preview at 35 searches, a little under what the ladder's machine usually manages.
 >   Moves still go by the clock, and this machine is faster than the ladder's.
