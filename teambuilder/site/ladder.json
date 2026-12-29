@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 90,
+  "up": 93,
   "at": "2026-12-29T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2499,
+    "games": 2501,
     "weak": [
      {
       "mon": "Volcarona",
@@ -170,7 +170,7 @@
      },
      {
       "mon": "Torkoal",
-      "w": 162,
+      "w": 163,
       "l": 50,
       "pts": 8
      },
@@ -749,9 +749,9 @@
       "pts": 6
      },
      {
-      "mon": "Regidrago",
-      "w": 93,
-      "l": 66,
+      "mon": "Heatran",
+      "w": 108,
+      "l": 63,
       "pts": 6
      }
     ]
@@ -1973,7 +1973,7 @@
     }
    ],
    "foes": {
-    "games": 987,
+    "games": 990,
     "weak": [
      {
       "mon": "Sylveon",
@@ -1988,22 +1988,22 @@
       "pts": -8
      },
      {
-      "mon": "Charizard",
-      "w": 95,
-      "l": 102,
+      "mon": "Farigiraf",
+      "w": 59,
+      "l": 71,
       "pts": -7
      },
      {
-      "mon": "Farigiraf",
-      "w": 57,
-      "l": 71,
+      "mon": "Charizard",
+      "w": 97,
+      "l": 102,
       "pts": -7
      }
     ],
     "good": [
      {
       "mon": "Milotic",
-      "w": 90,
+      "w": 91,
       "l": 21,
       "pts": 13
      },
@@ -3021,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-29T03:25:20.000Z",
+ "trialsTo": "2026-12-29T03:37:24.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3724,15 +3724,15 @@
       "pts": -8
      },
      {
-      "mon": "Salamence",
-      "w": 54,
-      "l": 100,
-      "pts": -7
-     },
-     {
       "mon": "Delphox",
       "w": 51,
       "l": 96,
+      "pts": -7
+     },
+     {
+      "mon": "Salamence",
+      "w": 54,
+      "l": 100,
       "pts": -7
      }
     ],
@@ -4407,7 +4407,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2499,
+    "games": 2501,
     "weak": [
      {
       "mon": "Volcarona",
@@ -4449,7 +4449,7 @@
      },
      {
       "mon": "Torkoal",
-      "w": 162,
+      "w": 163,
       "l": 50,
       "pts": 8
      },
@@ -4584,7 +4584,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2499,
+    "games": 2501,
     "weak": [
      {
       "mon": "Volcarona",
@@ -4626,7 +4626,7 @@
      },
      {
       "mon": "Torkoal",
-      "w": 162,
+      "w": 163,
       "l": 50,
       "pts": 8
      },
