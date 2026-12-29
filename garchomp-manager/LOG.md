@@ -976,3 +976,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision:** PASSED, by a hair. Wording: "beats v1.6 by 0.8 ± 0.7 points on fresh teams, on machines with AMX, both sheet kinds together". Not a version, not the final test, nothing about the ladder machine.
 - **Belief now:** edge about 0.8, down from 1.1.
 - **Next:** repair and its proof; check at the ladder machine's steps (helpers, go given); 4,000 clean games of the repaired build; then the practice games by the wide network only if a winner could still be tested before Jan 8; the final test's page for the owner by Dec 30, evening.
+
+## 2026-12-29 21:18: Repair compiles, wide practice games approved with a last date
+- **Repair (builder's word):** six tests pass, each repair's test fails without it; recorded turns are being compared. The "mended" turns of past games weren't kept, so new games and turns bent on purpose stand in; both counts to be reported.
+- **Check at the ladder machine's steps:** on nine machines since 21:11, commit 54fb6b2eb, about 00:15. Builder's odds 60%.
+- **Practice games by the wide network: yes.** Builder's odds 1 in 7, about 80 machine-hours, no money. Start by Jan 2 at the latest, over by Jan 4. A winner replaces the tested build only with everything read by Jan 7 (Showdown check, clean games, strength test at 99% on later teams); otherwise tonight's repaired build is the candidate.
+- **Final test, builder's first odds at an edge of 0.8:** bar 1 as written about 1 in 100; 20,000 games a sheet kind against Salamence 15 in 100; also against Dragonite with open sheets 29 in 100. Dragonite v1.15 is out for closed sheets. Not checked by me yet; goes to the owner with the page.
