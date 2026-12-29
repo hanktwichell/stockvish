@@ -1,0 +1,312 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735920210",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-29T08:24:42.000Z",
+ "version": "tyranitar-1.12",
+ "arm": "ace4",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735920210",
+ "us": {
+  "name": "StockvishTyranitar",
+  "side": "p2",
+  "team": "Mega Floette Goodstuff (Kingambit); Tyranitar spreads",
+  "ratingBefore": 1954,
+  "ratingAfter": 1964,
+  "preview": [
+   "Floette-Eternal",
+   "Incineroar",
+   "Rillaboom",
+   "Sneasler",
+   "Basculegion",
+   "Kingambit"
+  ],
+  "brought": [
+   "Floette-Eternal",
+   "Rillaboom",
+   "Incineroar",
+   "Sneasler"
+  ],
+  "leads": [
+   "Floette-Eternal",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Dazzling Gleam"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "Wood Hammer",
+     "Grassy Glide"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Incineroar",
+    "moves": [
+     "Throat Chop"
+    ],
+    "item": "Sitrus Berry",
+    "ability": "Intimidate",
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Close Combat",
+     "Protect",
+     "Rock Slide"
+    ],
+    "item": "Grassy Seed",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1752,
+  "preview": [
+   "Farigiraf",
+   "Sneasler",
+   "Kingambit",
+   "Basculegion",
+   "Charizard",
+   "Whimsicott"
+  ],
+  "brought": [
+   "Farigiraf",
+   "Sneasler",
+   "Charizard",
+   "Kingambit"
+  ],
+  "leads": [
+   "Farigiraf",
+   "Sneasler"
+  ],
+  "revealed": [
+   {
+    "species": "Farigiraf",
+    "moves": [
+     "Trick Room",
+     "Hyper Voice"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out",
+     "Poison Jab"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Charizard",
+    "moves": [
+     "Heat Wave",
+     "Weather Ball",
+     "Solar Beam"
+    ],
+    "item": "Charizardite Y",
+    "ability": null,
+    "mega": "Charizard-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Low Kick"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=7500:ad:mem=mem-tyranitar-v1.8.json:mw=0.9/4:own:op:tp:path=tyranitar-v1.12/tyranitar-engine",
+  "decisions": 9,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1324",
+   "engine": true,
+   "info": [
+    "playouts 6 value 0.593 met 21 results 7"
+   ],
+   "policy": [
+    {
+     "choice": "team 1324",
+     "p": 1
+    }
+   ],
+   "memory": 7
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1 mega, move 3 1",
+   "engine": true,
+   "info": [
+    "sims 111112 nodes 554 worlds 8 depth 2.8 value 0.878 trust 0.94 ladder 0.97"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 mega, move 3 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.093",
+    "sims 121616 nodes 626 worlds 8 depth 2.1 value 0.861 trust 0.93 ladder 0.93"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.352
+    },
+    {
+     "choice": "move 2 2, move 3 2",
+     "p": 0.284
+    },
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.195
+    },
+    {
+     "choice": "move 1, move 4 1",
+     "p": 0.169
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 4 1, move 2 1",
+   "engine": true,
+   "info": [
+    "belief 0.093",
+    "sims 107270 nodes 590 worlds 8 depth 2.2 value 0.310 trust 0.93 ladder 0.93"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 1, move 2 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 2, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.091",
+    "sims 90683 nodes 3811 worlds 8 depth 2.8 value 0.538 trust 0.93 ladder 0.91"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 1 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "pass, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.086",
+    "sims 129605 nodes 23437 worlds 8 depth 3.4 value 0.944 trust 0.93 ladder 0.86"
+   ],
+   "policy": [
+    {
+     "choice": "move 4",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "pass, move 3",
+   "engine": true,
+   "info": [
+    "belief 0.084",
+    "sims 146876 nodes 16804 worlds 8 depth 2.8 value 0.989 trust 0.92 ladder 0.84"
+   ],
+   "policy": [
+    {
+     "choice": "move 3",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}
