@@ -1143,8 +1143,16 @@
       "team": "Mega Floette Goodstuff (Kingambit); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-29T01:53:11Z",
-      "end": null,
+      "end": "2026-12-29T19:43:50Z",
       "why": "86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+     },
+     {
+      "arm": "ace5",
+      "team": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-29T19:43:50Z",
+      "end": null,
+      "why": "85% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
      }
     ]
    }
@@ -2042,6 +2050,11 @@
    "date": "2026-12-29T19:16:41Z",
    "takes_effect": "now",
    "change": "StockvishMetagross, round 5: Mega Salamence + Kingambit + Arcanine-Hisui, its own, for 250 games (Tyranitar v1.8 went 161-89 with this six and Salamence v1.0 150-100)."
+  },
+  {
+   "date": "2026-12-29T19:43:50Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 5: Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads, mixed, for 250 games (85% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
   }
  ]
 }
