@@ -21,17 +21,9 @@ v1.12 ladder settings (`FILE` is the memory file, `.../` the build folder):
 - Best of three (open sheets): `eng:2000:ots:pv=7500:ad:mem=FILE:mw=0.9/4/0.35:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95 TYR_LADDER=open`
 - Teams (Integrator): normal ladder Team A-Volcarona first, then Team S; best of three Team S. v1.11's last round ended about 80-65 with Team A-Volcarona (Integrator's figure, approximate).
 
-Network files in `tyranitar/data/` as of v1.12, sha256 (`dragonite`, `people`, `salamence` nets and their picks are unchanged since v1.11):
-
-```
-0c12c9cc8949a9729c4b113e708477b2f8b97d5337c089dbc9e09a75b0a28977  judge.net
-1bf971739ac837dbf3ec5221ee32a1dcf20b4c7c1d0c9b00845f20605ebab9dc  brief.net
-a3f7e6e1ea5417d8709e3aa163ea21c4c5ad545842915b7af8339018fa0ffa23  value.net
-01dfa0f797fae133dfd3f50f467a6efc46e88e884e77f08fed96deeed0d617dc  ladder.net
-0a69077210905a48336b20280898951bdf0a8bfb0f538dc664f1e84b22d61e96  ladder.picks
-b02574c922f605fbf77e59349ac2642d04a4d8875e06c755376f2c4b1f644771  open.net
-e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
-```
+Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `dragonite`, `people`, `salamence` nets and picks are as in v1.11):
+`judge.net` 0c12c9cc8949, `brief.net` 1bf971739ac8, `value.net` a3f7e6e1ea54, `ladder.net` 01dfa0f797fa,
+`ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17.
 
 ## Running now
 **`S/w14/leaks1.sh`**, on the session's machine, running since 22:59 UTC Dec 28; marker `S/w14/leaks1.done`, due about 00:30 UTC Dec 29; read
@@ -62,10 +54,6 @@ later turns, as Salamence's judge sees it. Both engines' win estimates have abou
 So hidden information is at most a couple of points (unproven), and Salamence's people and habit settings don't explain the deficit either. The
 simulator-harness gap (3.7 ± 4.1 against normal, 1.9 ± 4.2 against all shown) is within the error: no harness fault is shown or ruled out.
 
-**Before that** (done; [DECISIONS.md](DECISIONS.md)): on Versus's 15 teams v1.12 scores 48.9% ± 2.3 in Salamence's arena (43.8 in Versus's open match,
-at 2 s with memory), so teams aren't the main cause; nor is its wide preview network or longer thinking shown to be. Our judge is about as good as
-Salamence's battle one. Team `N2` failed its confirmation (+0.9 ± 3.3; sets in commit `41730c6a4`).
-
 **v1.12 on the ladder** (Integrator, Dec 28 09:34 UTC), opponent-adjusted differences:
 
 | Round, 250 games | Result | Compared with |
@@ -74,6 +62,7 @@ Salamence's battle one. Team `N2` failed its confirmation (+0.9 ± 3.3; sets in 
 | Team S (our spreads), mean opponent 1953 | 158-92 | v1.9, same team (175-75, mean opponent 1914): -76 ± 96, not shown different |
 | the same round | 158-92 | Salamence v1.4 with Team S Snow: **-156 ± 88, clearly behind** |
 | Team A (run5 built-02), original spreads, since 09:33 UTC | running | v1.10 went 152-99 |
+
 Over 500 games **v1.12 isn't shown ahead of v1.9 to v1.11 on the ladder**: the gains in self-play and simulation haven't been showing up there.
 
 **v1.12 in Versus's matches** (v1.11's match settings; the score is ours; Elo 1906 ± 24; no trouble or fallbacks in the latest):
@@ -82,8 +71,10 @@ Over 500 games **v1.12 isn't shown ahead of v1.9 to v1.11 on the ladder**: the g
 |---|---|---|
 | Salamence v1.5 | 887-1,138 (43.8% ± 2.3) | 956-1,294 (42.5% ± 2.2) |
 | Dragonite v1.13 (Salamence v1.4's moves; its own preview and memory) | 1,004-1,021 (49.6% ± 2.3) | 1,074-1,176 (47.7% ± 2.0) |
+
 Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/results/tyranitar21` to `tyranitar24/RESULTS.md` on branch
 `claude/optimistic-fermi-8y2jab`. **Salamence v1.5 is the strongest engine we have been matched with, and we are clearly behind it.**
+
 **Match settings** (Versus's): `TYR_TRUST=0.3/0.05/0.5/0.95` for open sheets (as `tyranitar23`), `0.65/0.05/0.2/0.95` for hidden; `TYR_TURN` and
 `TYR_LADDER` unset, for v1.12 as for v1.10 and v1.11.
 
