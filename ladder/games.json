@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T07:14:34.443Z",
+ "updated": "2026-12-29T07:16:24.675Z",
  "versions": [
   {
    "version": "1.0",
@@ -1508,6 +1508,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735904199",
+   "date": "2026-12-29T07:15:11.000Z",
+   "result": "win",
+   "turns": 7,
+   "version": "salamence-1.6",
+   "arm": "ace1",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 1917,
+   "ratingAfter": 1933,
+   "oppRating": 1838,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Ceruledge",
+    "Kingambit",
+    "Staraptor"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Sneasler",
+    "Basculegion",
+    "Floette-Eternal",
+    "Heatran",
+    "Golisopod"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Sneasler",
+    "Basculegion",
+    "Golisopod"
+   ],
+   "archetype": "Mega Floette / Mega Heatran / Floette-Eternal / Indeedee-F",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735904199",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735904199.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735904199.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735903763",
+   "date": "2026-12-29T07:13:22.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "metagross-0.3",
+   "arm": "ace4",
+   "bot": "StockvishMetagross",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 2001,
+   "ratingAfter": 2014,
+   "oppRating": 1898,
+   "opp": "5b56bb775d",
+   "oppBot": null,
+   "ourBrought": [
+    "Farigiraf",
+    "Dragonite",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Sneasler",
+    "Basculegion",
+    "Floette-Eternal",
+    "Heatran",
+    "Golisopod"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Sneasler",
+    "Heatran",
+    "Golisopod"
+   ],
+   "archetype": "Mega Floette / Mega Heatran / Floette-Eternal / Indeedee-F",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735903763",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735903763.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735903763.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735903749",
    "date": "2026-12-29T07:13:19.000Z",
