@@ -7,6 +7,7 @@ BASIC=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladd
 case $JOB in
   try) NEW=$r8; OLD=$c64; NEW_SET=$BASIC:w8=1; OLD_SET=$BASIC; OLDB=v16; P=20; HIDE=1;;   # does the runner work, with the strength test's two sides; no score is read or sent
   cleanr) NEW=$r8; OLD=$r8; NEW_SET=$BASIC:w8=1; OLD_SET=$NEW_SET; P=50;;   # 4,000 clean games: the final build against itself, 40 units; both sides are the same, so there is no score
+  cleanf) NEW=$r8; OLD=$r8; NEW_SET=$BASIC:w8=1; OLD_SET=$NEW_SET; P=50; B=g3; OLDB=g3; export ENGINE_STDERR=1;;   # 4,000 clean games again, with the repaired build (g3 = v1.6 and today's garchomp.patch; the strength test's g2 is that of commit 0afe0c6af); the engine's line about mended and odd turns is kept in the error logs
   cleanw) NEW=$w4; OLD=$w4; NEW_SET=$BASIC:w8=1; OLD_SET=$NEW_SET; P=50;;   # the same with the wide network, if it wins the big match
   wcheck) NEW=$w4; OLD=$c64; NEW_SET=$BASIC:w8=1; OLD_SET=$BASIC; P=100;;   # the wide network's Showdown check, if it wins: against Salamence's battle network, one program on both sides, 40 units = 8,000 games
   strength1) NEW=$r8; OLD=$c64; NEW_SET=$BASIC:w8=1; OLD_SET=$BASIC; OLDB=v16; P=100; TEAMS=$H/teams/try1.txt;;   # the strength test's first try: our final build against Salamence v1.6 as it is, 80 units = 16,000 games; rule: docs/STRENGTH_TEST.md

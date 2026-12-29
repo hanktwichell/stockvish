@@ -1,4 +1,4 @@
-"""clean.py DIR JOB UNITS: reads the clean games of pairs.sh (the final build against itself) from DIR/JOB.U.txz, U = 1 to UNITS: faults, slowest answers, refusals for something hidden, warm-ups, pairs begun again, program files. No score: both sides are the same."""
+"""clean.py DIR JOB UNITS: reads the clean games of pairs.sh (the final build against itself) from DIR/JOB.U.txz, U = 1 to UNITS: faults, slowest answers, refusals for something hidden, turns mended or odd (kept from job cleanf on), warm-ups, pairs begun again, program files. No score: both sides are the same."""
 import sys, json, tarfile, collections
 D, J, U = sys.argv[1], sys.argv[2], int(sys.argv[3]); n = collections.Counter(); prog = collections.defaultdict(lambda: collections.defaultdict(list)); same = set(); run = collections.Counter(); seeds = set(); top = collections.Counter(); over = []; t = collections.Counter(); why = 0
 for u in range(1, U + 1):
@@ -6,9 +6,9 @@ for u in range(1, U + 1):
         m = json.load(z.extractfile(f'{u}/match.json')); rd = lambda k: [json.loads(l) for x in z.getnames() if x.startswith(f'{u}/{k}.') and x.endswith('.jsonl') for l in z.extractfile(x).read().decode().splitlines()]; g, b = rd('games'), rd('begun'); err = [z.extractfile(x).read().decode() for x in z.getnames() if x.startswith(f'{u}/err.')]
     assert (m['job'], m['unit'], m['sheets']) == (J, u, 'cts' if u % 2 else 'ots') and m['seed'] not in seeds and m['new'] == m['old'], u; seeds.add(m['seed']); same.add(json.dumps([m['new'][0], m['new'][2], m['ms'], m['again'], m['pairs'], m['teams']])); prog[m['new'][1]][m['sheets']].append(u); run[m.get('runner', 'before Dec 29, 10:18')] += 1
     assert sorted((x['pair'], x['g']) for x in g) == [(a, c) for a in range(m['pairs']) for c in (0, 1)], (u, len(g))
-    warm = sum(e.count('warm-up:') for e in err); other = sum(1 for e in err for l in e.splitlines() if l.strip() and not l.startswith('warm-up:')); s = collections.Counter((x['pair'], x['g']) for x in b if 'died' not in x)
+    warm = sum(e.count('warm-up:') for e in err); told = collections.Counter(w for e in err for l in e.splitlines() if l.startswith('info sims') for w in ('mended', 'odd') if l.endswith(' ' + w)); other = sum(1 for e in err for l in e.splitlines() if l.strip() and not l.startswith(('warm-up:', 'info sims', 'bestmove ', 'policy '))); s = collections.Counter((x['pair'], x['g']) for x in b if 'died' not in x)
     if warm != 2: n['warm-ups beyond one a process'] += warm - 2
-    n['other lines in the error logs'] += other; n['pairs begun again (recorded since unit 20)'] += len({k[0] for k, v in s.items() if v > 1}); n['games'] += len(g); n[m['sheets']] += len(g); n['moves'] += sum(sum(x['moves']) for x in g); n['draws'] += sum(x['winner'] is None for x in g)
+    n['other lines in the error logs'] += other; n['turns mended'] += told['mended']; n['turns odd (nothing fitted)'] += told['odd']; n['pairs begun again (recorded since unit 20)'] += len({k[0] for k, v in s.items() if v > 1}); n['games'] += len(g); n[m['sheets']] += len(g); n['moves'] += sum(sum(x['moves']) for x in g); n['draws'] += sum(x['winner'] is None for x in g)
     for x in g:
         for y in x['trouble'].values(): t.update(y)
         top['move'] = max(top['move'], *x['slow']); top['preview'] = max(top['preview'], *x['slowPv'])
