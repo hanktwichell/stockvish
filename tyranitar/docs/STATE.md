@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-29 03:14 UTC
+Updated: 2026-12-29 03:16 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
 (`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13. Harness tests of why v1.12 loses to Salamence v1.5 are done: the loss comes in the turns after
-team preview, and hidden information, Salamence's settings, thinking time and teams don't explain it. The second candidate, `cand14`, also **failed**. Now: a swap test (preview or moves) being set up in the simulator.
+team preview, and hidden information, Salamence's settings, thinking time and teams don't explain it. The second candidate, `cand14`, also **failed**. Now: a swap test (preview or moves) running in the simulator.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -27,14 +27,19 @@ Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `drago
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17.
 
 ## Running now
-**Swap test in the simulator, being set up** (`S/w14`, `panel`; nothing running or results yet at this update): open information, against v1.12 whole,
-1,600 games each: (a) Salamence v1.5's team preview with our moves; (b) our preview with Salamence v1.5's moves.
+**`S/w14/swap.sh`: the swap test, running** detached since 03:15 UTC Dec 29, one arm after the other: simulator, everything known, Versus's 15 teams,
+4 threads. Patched `panel`, new spec `mix=PREVIEW|MOVES`. Outputs not pushed; per-game lines in the `.err` files. A partial arm can't be resumed; run
+`swap.sh` again and finished arms are skipped.
+- (a) `swap_pv`: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against v1.12's own preview (7.5 s) with the same moves; 1,600
+  games, seed 7401; due about 06:10. Result `swap_pv.txt`, marker `swap_pv.done`.
+- (b) `swap_mv`: Salamence v1.5's moves against ours, both 2 s, both from the same random fours and leads; 1,200 games, seed 7402; due about 09:30.
+  `swap_mv.txt`, `swap_mv.done`. Replaces the "our preview with their moves" arm planned first: same question, less noise. (The Dec 28 version: ours
+  46.7% ± 3.5 over 600 games on other teams.)
 - **Why:** Dragonite's session found Salamence's preview alone worth 561-439 there, while our look at starting positions (below) pointed at the turns.
-- **Rule, fixed now:** the half whose swap is clearly above 50% is what v1.13 rebuilds; if both are, the larger one first; if neither, both halves
-  are about level in the simulator and the gap is looked for in the harness.
+- **Rule, fixed beforehand:** the half clearly above 50% for Salamence is what v1.13 rebuilds; if both, the larger first; if neither, look in the harness.
 
 **Last match, `m14`** (`cand14` against v1.12, 2 s, 100 tournament teams; `python3 S/w14/match14.py`): 763-837, **47.7% ± 2.4, z -1.85**; open 46.5 ± 3.5,
-hidden 48.9 ± 3.5; no errors. Failed, not extended. The screen that picked it (`leaks1`, both engines and our other settings choosing in the same 2,800
+hidden 48.9 ± 3.5; no errors. Failed; not extended: the bar at 3,200 needed about 893 of the next 1,600 (55.8%), and it was behind open and hidden. The screen that picked it (`leaks1`, both engines and our other settings choosing in the same 2,800
 positions at 0.5 s, played out by Salamence's policy, so leaning its way) had `trust=1.5` +0.29 ± 0.27 a decision: again a gain at 0.5 s that did not hold
 at 2 s. **From now on the `leaks` tool's settings are read only at 2 s.** It showed no large general fault in our choices; turns 2-3 +1.18 ± 0.83 for
 Salamence (provisional).
@@ -91,7 +96,7 @@ The owner's authorisation: send v1.13 to the Integrator when it passes; building
 practice games), once merged; it says the owner told Dragonite and Salamence the same. v1.12's Team A round is over (above). Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Run the swap test and read it by the rule above. Before calling a version ready, time it on the ladder machine (no AMX).
+1. Read the swap test by the rule above. Before calling a version ready, time it on the ladder machine (no AMX).
 2. Also for v1.13: why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
@@ -109,7 +114,7 @@ practice games), once merged; it says the owner told Dragonite and Salamence the
 |---|---|---|
 | `S/exp13`: **not pushed**. `tyra`: the failed `cand13`'s source, networks and the `a_long_game` fix (build `S/cand13`); `head`: `replies_h` | 25 MB when last measured | source can't be, except by writing it again |
 | `S/exp14/tyranitar`: **not pushed**, the failed `cand14`'s source; `S/tgt14`, `S/cand14` (built) | size not measured | one line in `choose_worlds` (`src/player.rs`, `trust: 1.5`); also the `a_long_game` fix |
-| `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py` with their patched arena | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
+| `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap.sh` with their patched arena | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
 | `S/w13`: team fields, the dropped candidate teams, screen and confirmation scripts and results; `root/tyranitar` holds the dropped `mend.rs` | size not measured | `w13/tm.sh`, `run3.sh`, `read3.py`; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |
 | `S/lad`, `S/lad2`: ladder games as training rows | 1.4 GB, 744 MB | as for `S/v12/g`; time not recorded |

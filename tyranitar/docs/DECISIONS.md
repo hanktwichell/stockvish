@@ -360,3 +360,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Why: Dragonite's session found Salamence's preview alone worth 561-439 there, while our own look at starting positions pointed at the turns.
 - Rule: the half whose swap is clearly above 50% is what v1.13 rebuilds; if both are, the larger one first; if neither, both halves are about level in
   the simulator and the gap has to be looked for in the harness.
+
+## 2026-12-29: why cand14 was not extended (session)
+- At 763 of 1,600 it would have needed about 893 of the next 1,600 (55.8%) to reach the bar at 3,200, and it was behind on both open and hidden sheets.
+
+## 2026-12-29: the swap test's second arm changed before it ran (session)
+- Arm (b) is Salamence v1.5's moves against ours, both at 2 s, from the same random fours and leads (1,200 games), instead of our preview with their
+  moves. Why: the same question with less noise. The reading rule is unchanged.
