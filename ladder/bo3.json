@@ -1,7 +1,153 @@
 {
  "about": "Best-of-three ladder matches, newest first. Written by ladder/record-bo3.js.",
- "updated": "2026-12-29T23:47:05.995Z",
+ "updated": "2026-12-29T23:57:20.815Z",
  "matches": [
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2736241956",
+   "date": "2026-12-29T23:46:38.000Z",
+   "result": "win",
+   "wins": 2,
+   "losses": 1,
+   "version": "tyranitar-1.12",
+   "arm": "bo3-1",
+   "bot": "StockvishTyranitar",
+   "team": "Team S (ladder Snow); Tyranitar spreads",
+   "rating": 1815,
+   "ratingAfter": 1821,
+   "oppRating": 1526,
+   "opp": "e9e65cb62b",
+   "oppBot": null,
+   "oppTeam": [
+    "Delphox",
+    "Sneasler",
+    "Basculegion",
+    "Salamence",
+    "Kingambit",
+    "Garchomp"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "loss",
+     "turns": 7,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Ceruledge",
+      "Staraptor",
+      "Kingambit"
+     ],
+     "oppBrought": [
+      "Delphox",
+      "Sneasler",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2736241957"
+    },
+    {
+     "result": "win",
+     "turns": 9,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Ceruledge",
+      "Kingambit",
+      "Staraptor"
+     ],
+     "oppBrought": [
+      "Sneasler",
+      "Kingambit",
+      "Salamence",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2736243153"
+    }
+   ],
+   "archetype": "Mega Delphox / Basculegion / Clefable / Garchomp"
+  },
+  {
+   "room": "game-bestof3-gen9championsvgc2026regmdbo3-2736240732",
+   "date": "2026-12-29T23:43:19.000Z",
+   "result": "loss",
+   "wins": 1,
+   "losses": 2,
+   "version": "1.14.1",
+   "arm": "bo3-4",
+   "bot": "StockvishDragonite",
+   "team": "Team S + Basculegion + Regidrago; Dragonite members",
+   "rating": 1788,
+   "ratingAfter": 1762,
+   "oppRating": 1680,
+   "opp": "7a2b398ba1",
+   "oppBot": null,
+   "oppTeam": [
+    "Ninetales-Alola",
+    "Basculegion",
+    "Regidrago",
+    "Kingambit",
+    "Ceruledge",
+    "Staraptor"
+   ],
+   "note": null,
+   "games": [
+    {
+     "result": "win",
+     "turns": 16,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Kingambit",
+      "Ceruledge",
+      "Staraptor"
+     ],
+     "oppBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2736240733"
+    },
+    {
+     "result": "loss",
+     "turns": 16,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Kingambit",
+      "Ceruledge",
+      "Staraptor"
+     ],
+     "oppBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Basculegion",
+      "Kingambit"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2736242299"
+    },
+    {
+     "result": "loss",
+     "turns": 11,
+     "ourBrought": [
+      "Ninetales-Alola",
+      "Kingambit",
+      "Ceruledge",
+      "Staraptor"
+     ],
+     "oppBrought": [
+      "Ninetales-Alola",
+      "Staraptor",
+      "Kingambit",
+      "Basculegion"
+     ],
+     "openSheets": true,
+     "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmdbo3-2736243501"
+    }
+   ],
+   "archetype": "Mega Staraptor / Basculegion / Farigiraf / Heatran"
+  },
   {
    "room": "game-bestof3-gen9championsvgc2026regmdbo3-2736239452",
    "date": "2026-12-29T23:39:51.000Z",
