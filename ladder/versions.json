@@ -1380,8 +1380,16 @@
       "team": "Recommended S (ladder Snow)",
       "style": "its own",
       "start": "2026-12-29T07:05:51Z",
-      "end": null,
+      "end": "2026-12-29T22:56:28Z",
       "why": "v1.4 went 158-92 with this team and v1.3 155-96, so the versions can be compared"
+     },
+     {
+      "arm": "ace2",
+      "team": "Team A Fake Out (forge)",
+      "style": "its own",
+      "start": "2026-12-29T22:56:28Z",
+      "end": null,
+      "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
      }
     ]
    }
@@ -2055,6 +2063,11 @@
    "date": "2026-12-29T19:43:50Z",
    "takes_effect": "now",
    "change": "StockvishTyranitar, round 5: Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads, mixed, for 250 games (85% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
+  },
+  {
+   "date": "2026-12-29T22:56:28Z",
+   "takes_effect": "now",
+   "change": "StockvishSalamence, round 2: Team A Fake Out (forge), its own, for 250 games (v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110)."
   }
  ]
 }
