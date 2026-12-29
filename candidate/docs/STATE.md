@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-29 02:45 UTC
+Updated: 2026-12-29 02:27 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -9,7 +9,7 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain
 **Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 59 when we draw our moves (allowed: 55).
 **The plan** ([`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)): there will be no Salamence v1.7 (Dec 29); **v1.6 (`8b0896f8a`) is our base and the opponent to beat.** Our own difference is what we teach its networks. The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more.
 
-| Running (Dec 29, 02:45 UTC) | Where | Read | Odds |
+| Running (Dec 29, 02:27 UTC) | Where | Read | Odds |
 |---|---|---|---|
 | **`r8` against `c128`,** both 8 bits, 8,000 games at one second (`lab/rounds/eight.sh`, rule in the log) | helper 1 and the builder's machine, since 22:07 | once, about 04:15: `N.I.games` of both into one folder, `python3 candidate/lab/rounds/final.py all DIR 0,1 20 100` | 25% shown better |
 | **Wide network:** first course +0.00228 over `c128` [0.00202, 0.00255]; second done (`w2` = `f9a696f5`, not looked at) | `w3` on helper 4 since 02:24, then `w4` on helper 5 | once after `w4`, about 05:00, with `wide.py` on helper 1: 0.0022 in all | 85% |
