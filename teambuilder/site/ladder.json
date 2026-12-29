@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 83,
+  "up": 80,
   "at": "2026-12-29T06"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2523,
+    "games": 2526,
     "weak": [
      {
       "mon": "Latios",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 3870,
+    "games": 3874,
     "weak": [
      {
       "mon": "Armarouge",
@@ -356,7 +356,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 242,
+      "w": 244,
       "l": 79,
       "pts": 9
      },
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 3870,
+    "games": 3874,
     "weak": [
      {
       "mon": "Armarouge",
@@ -548,7 +548,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 242,
+      "w": 244,
       "l": 79,
       "pts": 9
      },
@@ -711,6 +711,12 @@
       "pts": -13
      },
      {
+      "mon": "Milotic",
+      "w": 46,
+      "l": 46,
+      "pts": -11
+     },
+     {
       "mon": "Gholdengo",
       "w": 57,
       "l": 58,
@@ -720,12 +726,6 @@
       "mon": "Tyranitar",
       "w": 43,
       "l": 48,
-      "pts": -11
-     },
-     {
-      "mon": "Milotic",
-      "w": 46,
-      "l": 46,
       "pts": -11
      }
     ],
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 3870,
+    "games": 3874,
     "weak": [
      {
       "mon": "Armarouge",
@@ -930,7 +930,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 242,
+      "w": 244,
       "l": 79,
       "pts": 9
      },
@@ -1133,9 +1133,9 @@
       "pts": 10
      },
      {
-      "mon": "Kingambit",
-      "w": 168,
-      "l": 93,
+      "mon": "Rillaboom",
+      "w": 188,
+      "l": 86,
       "pts": 10
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 3870,
+    "games": 3874,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1309,7 +1309,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 242,
+      "w": 244,
       "l": 79,
       "pts": 9
      },
@@ -1642,15 +1642,15 @@
       "pts": -9
      },
      {
-      "mon": "Metagross",
-      "w": 12,
-      "l": 17,
-      "pts": -8
-     },
-     {
       "mon": "Golisopod",
       "w": 32,
       "l": 46,
+      "pts": -8
+     },
+     {
+      "mon": "Metagross",
+      "w": 12,
+      "l": 17,
       "pts": -8
      }
     ],
@@ -1991,18 +1991,18 @@
       "mon": "Delphox",
       "w": 48,
       "l": 76,
-      "pts": -8
-     },
-     {
-      "mon": "Charizard",
-      "w": 109,
-      "l": 107,
-      "pts": -6
+      "pts": -7
      },
      {
       "mon": "Farigiraf",
       "w": 66,
       "l": 72,
+      "pts": -6
+     },
+     {
+      "mon": "Charizard",
+      "w": 109,
+      "l": 107,
       "pts": -6
      }
     ],
@@ -2341,12 +2341,6 @@
     ],
     "good": [
      {
-      "mon": "Milotic",
-      "w": 208,
-      "l": 62,
-      "pts": 14
-     },
-     {
       "mon": "Excadrill",
       "w": 189,
       "l": 53,
@@ -2356,6 +2350,12 @@
       "mon": "Tyranitar",
       "w": 199,
       "l": 60,
+      "pts": 14
+     },
+     {
+      "mon": "Milotic",
+      "w": 208,
+      "l": 62,
       "pts": 14
      },
      {
@@ -2703,15 +2703,15 @@
       "pts": 8
      },
      {
-      "mon": "Farigiraf",
-      "w": 27,
-      "l": 14,
-      "pts": 8
-     },
-     {
       "mon": "Raichu",
       "w": 40,
       "l": 18,
+      "pts": 8
+     },
+     {
+      "mon": "Farigiraf",
+      "w": 27,
+      "l": 14,
       "pts": 8
      }
     ]
@@ -3027,7 +3027,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-29T07:05:05.000Z",
+ "trialsTo": "2026-12-29T07:15:11.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3046,7 +3046,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 755,
+    "games": 756,
     "weak": [
      {
       "mon": "Delphox",
@@ -3730,15 +3730,15 @@
       "pts": -8
      },
      {
-      "mon": "Salamence",
-      "w": 54,
-      "l": 100,
-      "pts": -7
-     },
-     {
       "mon": "Delphox",
       "w": 51,
       "l": 96,
+      "pts": -7
+     },
+     {
+      "mon": "Salamence",
+      "w": 54,
+      "l": 100,
       "pts": -7
      }
     ],
@@ -4237,7 +4237,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 3870,
+    "games": 3874,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4273,7 +4273,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 242,
+      "w": 244,
       "l": 79,
       "pts": 9
      },
@@ -4413,7 +4413,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2523,
+    "games": 2526,
     "weak": [
      {
       "mon": "Latios",
@@ -4590,7 +4590,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2523,
+    "games": 2526,
     "weak": [
      {
       "mon": "Latios",
@@ -4814,9 +4814,9 @@
       "pts": 8
      },
      {
-      "mon": "Incineroar",
-      "w": 46,
-      "l": 19,
+      "mon": "Tyranitar",
+      "w": 90,
+      "l": 37,
       "pts": 8
      }
     ]
@@ -4946,15 +4946,15 @@
     "games": 758,
     "weak": [
      {
-      "mon": "Excadrill",
-      "w": 67,
-      "l": 96,
-      "pts": -14
-     },
-     {
       "mon": "Milotic",
       "w": 77,
       "l": 107,
+      "pts": -14
+     },
+     {
+      "mon": "Excadrill",
+      "w": 67,
+      "l": 96,
       "pts": -14
      },
      {
