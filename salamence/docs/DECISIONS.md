@@ -288,3 +288,8 @@ entry that overturns one names it.
 - What: the first match did not pass (419 of 800 sets, 52.4% ± 3.0, lower end 49.4; D60's rule asked more than 50), so v1.2 stays on best of three. Second match: 2,000 new sets, seed `bo3b`, judged by itself with the same rule. If it passes: log, tell the owner, ask the integrator to put v1.6 there. If not, no third for v1.6.
 - Why: 800 sets were too few to show a gain of this size. With two tries an engine that is only equal passes about 5 times in 100, not 2.5.
 - Decided: session.
+
+## D62. v1.6 passed for best of three; the integrator is asked to switch (Dec 29, 07:40). Settles D61; completes D57
+- What: the integrator is asked to put v1.6 in v1.2's place on best of three: same team, a new memory file of its own, their open-sheet check first. Not yet confirmed; v1.2 plays there until then. (v1.6 has been on the normal ladder since 07:07.)
+- Why: by D61's rule it passed: 1,057 of 2,000 sets, 52.8% ± 1.9, lower end 50.9, no engine fault. The first match stays reported as not passed (52.4% ± 3.0); the gain is small and came at the second try. The switch follows D58.
+- Decided: session, by the rule and the owner's standing instruction.
