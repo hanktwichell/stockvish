@@ -421,3 +421,9 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - `c9c32516a`: the code, `data/moves.net` (= p1), the trainer and `tools/salamence.patch`. v1.12's way is unchanged unless `see` / `first` are set; the
   network is loaded only through `TYR_POLICY` for now. Reason not given.
 - The release candidate (network embedded, see=6, first=24; first may change after pol_a) is built apart and is not yet tested.
+
+## 2026-12-29: cand15 frozen, by the screen rule fixed beforehand (session)
+- Screens against v1.12, 800 games on the same games: pol_b (see=6, first=24) 53.5% ± 3.1, pol_a (see=6) 51.1% ± 3.2, difference 2.4 ± 4.3. pol_b
+  goes on: `S/cand15`, `moves.net` embedded, see=6, first=24, plain release build.
+- Pass rule: 1,600 fresh Showdown games against v1.12 at 2 s (seeds 135000 / 136000); z >= 2.80 passes, else 3,200 with z >= 1.977; not behind in open
+  or hidden. Then no worse than v1.12 against Salamence and Dragonite on the same games, the safety run, and no-AMX timing through the Integrator.
