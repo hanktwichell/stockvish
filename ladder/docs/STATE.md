@@ -13,7 +13,7 @@ The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v
 | Account | Normal ladder | Bo3 |
 |---|---|---|
 | StockvishDragonite | Dragonite v1.14.1 (`669ed34fa`) since 06:31 UTC Dec 29, cautious, Team S + Basculegion + Regidrago, 250 games. Before: v1.13 183-67 with it | v1.14.1, greedy, new Team S since 02:47 UTC Dec 29 (`setup/switch/d1141-bo3-*`). Before: v1.13 43-14, v1.9 103-47 matches with it |
-| StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27; now Mega Floette Goodstuff (Kingambit) with its own spreads (`t-forge-floette-kingambit.txt`), 250 games since 01:54 UTC Dec 29 | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
+| StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27; now round 5, Mega Floette + Mega Garchomp-Z (Dragapult) with its own spreads (`t-garchompz-floette.txt`), 250 games since 19:45 UTC Dec 29 | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
 | StockvishSalamence | v1.6 (`8b0896f8a`) since 07:07 UTC Dec 29, Team S Snow, 250 games. Before: v1.4 (`a2f16218e`) | v1.6, Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`), new memory of its own, since 07:46 UTC Dec 29. Before: v1.2 (`975289046`), 583-417 matches |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), round 5, Mega Salamence + Kingambit + Arcanine-Hisui, since 19:18 UTC Dec 29, 250 games; memory of opponents on | v0.2 (`7c52c5f27`), Team S |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.4 (`e76db8861`) since 06:19 UTC Dec 29, v1.3 (`476681597`) from 09:38 UTC Dec 28, v1.2 (`1149bb506`) from 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
