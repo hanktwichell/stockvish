@@ -25,3 +25,17 @@
 **Likeliest failure:** what the wide network could learn it has learned from the 4.8 million games it was taught with; Salamence's one round with a wide network showed nothing (+0.0002 ± 0.0025 in loss). And a gain that shows at 48 steps a move can vanish at one second.
 
 **If `w4` fails its look and the big match,** this isn't started without a new reason.
+
+## Seeds, shards and machines (Dec 29, 23:05 UTC; written before the first step, nothing started)
+
+The rule above stays word for word. `w4` = `6d5bda3a` passed its look, so the condition is met. Script: [`../lab/rounds/wideround.sh`](../lab/rounds/wideround.sh), one look with [`wideround.py`](../lab/rounds/wideround.py).
+
+| | Round 1 | Round 2 |
+|---|---|---|
+| Player, and start of the learning | `w4` (`6d5bda3a`) | round 1's network, only if it goes on |
+| Games | shards 21001 to 21120 (15 a helper, 10,000 games each) | shards 22001 to 22120 |
+| Learning | helper 1, 12,000 steps from these 120 shards alone, seed 21 | the same, seed 22 |
+| Quick match, 16,000 games | against `w4`, seeds 56001 to 56008, 1,000 pairs a helper | against `w4`, seeds 57001 to 57008 |
+
+Then, only if both are passed: 16,000 games at one second against `r8`; its seeds are written before it starts. Eight helpers play the games instead of four, so a round takes about half as long; games, steps and tests are the same. A shard's number is its seed, and none of these numbers was used before. Tried in miniature on machine 0 (two makers, 160 games, 4 steps, 12 match games, shards 21901 to 21904, seeds 56901 and 56902): runs through.
+**Start:** after the 4,100 clean games of `g3`.

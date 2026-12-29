@@ -3161,3 +3161,11 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - **Limits:** one machine's program file, `r8` at preview instead of `c128`, 200 steps.
 - `garchomp.patch` now holds the repair; built from the repo here: six tests pass, program `a5beeec7`. Every job of `pairs.sh` builds `g3` from now on; the strength test's build stays that of `0afe0c6af`.
 - **Next:** 4,000 clean games (job `cleanf`) once the check at the ladder machine's steps is over (about 00:20) and the manager agrees.
+
+### 23:01 UTC, Dec 29: the manager carries the strength result over to `g3`; the wide rounds are ready, not started
+
+- **Ruling** (22:57): yes, the strength result counts for `g3`. The manager rebuilt it from v1.6 (exactly `g2` and `open_moves.patch`), ran the tests with and without each repair, and added up `same.txt` itself. **The wording wherever the result is quoted for `g3`:** "won by `0afe0c6af`; carried over to `g3`, whose second repair condition was met except for shifted random draws after one odd turn, judged after the score". (The condition is number 3 in [`../repair/README.md`](../repair/README.md).)
+- **One limit of the counts:** an odd turn with at most one legal choice returns before the word "odd" is written, so it stands under "alone". "2 odd" is not an exact count of odd turns. None of those under "alone" differed.
+- **For the clean games:** report how many turns were mended and odd by themselves. The engine writes that line to its error channel exactly when a turn is mended, odd or an error, and job `cleanf` keeps it. An odd turn left in `g3` is a case neither repair covers and is listed even if its answer was legal.
+- Previews of `c128` that don't repeat: left at "reason not shown".
+- **Wide rounds:** script, seeds and shards are fixed in [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md); both rounds ran through in miniature here (`wideround.sh`, 160 games and 4 steps each). They start after the clean games. Odds unchanged: a third that they reach the match at one second, 1 in 7 that they pass it.
