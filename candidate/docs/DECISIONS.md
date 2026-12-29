@@ -155,3 +155,9 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 29, 01:42: the strength test has 16,000 games, half open sheets, and may start earlier
 - **Evidence:** our edge is about one point (51.08 ± 0.98 in Showdown); 8,000 games show that about every second time; Salamence has no v1.7. **What:** 16,000 games, 8,000 closed and 8,000 open, one verdict, against v1.6 `8b0896f8a`; start once network, build and 4,000 clean games are there (log, "The strength test: rule set"). **Rejected:** 8,000 games around Jan 5; the ladder settings of v1.6 on machines with AMX. **Who:** builder's proposal, manager's yes with open sheets added.
+
+## Dec 29, 08:52: the small network fights in the final build, with 8 bits
+- **Evidence:** the taught wide network against it 50.35 ± 0.65 over 16,000 games at one second; the rule asked for a lower end above 50. Teaching the small one with the wide one brought +0.00023 of loss, asked 0.0022, and is closed. **What:** `r8` (`dcc70495`), `w8=1`. **Rejected:** taking the wide one because 50.35 is above 50. **Who:** by the rules; the manager confirmed the second.
+
+## Dec 29, 08:22: every fresh team that isn't reserved goes to the first try
+- **What:** 100 for the final test by a hash order, all others (at least 70) for the first try of the strength test, a second try gets only teams that turn up later. **Why:** 170 teams are usable, 35 a try were thin. **Who:** the manager's proposal, agreed.

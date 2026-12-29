@@ -1,24 +1,24 @@
 # Garchomp: state
 
-Updated: 2026-12-29 02:27 UTC
+Updated: 2026-12-29 08:54 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
 Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain is proven in the simulator:** the network after eight rounds of self-play, `r8` (`dcc70495`), beats `c64` (v1.5's battle network) with **51.54 ± 0.65** over 16,000 games at one second a move. In real Showdown at two seconds it has **51.08 ± 0.98** [50.10, 52.05] over 8,000 games: shown, by a hair. Not yet shown: anything against people. That match was, but for one rare repair, our build against Salamence v1.6 on development teams.
-**11 levers have failed, 1 is kept.** Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply (+3.84 against an engine, **-10.86** against the copy of people), telling an engine in time, rehearsing plans at preview (-0.17 ± 0.56). Numbers: [`LOG.md`](LOG.md).
+**12 levers have failed, 1 is kept.** Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply (+3.84 against an engine, **-10.86** against the copy of people), telling an engine in time, rehearsing plans at preview (-0.17 ± 0.56), the wide network as a teacher of the small one (+0.00023 of loss, needed 0.0022). Numbers: [`LOG.md`](LOG.md).
 **Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 59 when we draw our moves (allowed: 55).
 **The plan** ([`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)): there will be no Salamence v1.7 (Dec 29); **v1.6 (`8b0896f8a`) is our base and the opponent to beat.** Our own difference is what we teach its networks. The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more.
 
-| Running (Dec 29, 02:27 UTC) | Where | Read | Odds |
+| Running (Dec 29, 08:55 UTC) | Where | Read | Odds |
 |---|---|---|---|
-| **`r8` against `c128`,** both 8 bits, 8,000 games at one second (`lab/rounds/eight.sh`, rule in the log) | helper 1 and the builder's machine, since 22:07 | once, about 04:15: `N.I.games` of both into one folder, `python3 candidate/lab/rounds/final.py all DIR 0,1 20 100` | 25% shown better |
-| **Wide network:** first course +0.00228 over `c128` [0.00202, 0.00255]; second done (`w2` = `f9a696f5`, not looked at) | `w3` on helper 4 since 02:24, then `w4` on helper 5 | once after `w4`, about 05:00, with `wide.py` on helper 1: 0.0022 in all | 85% |
-| **Fault hunt** with full logs, no score (`match/hunt.sh`) | helpers 2, 8 with the old program, 6, 7 with the repaired one | about 05:45, `swarm/hunt.K.U.txz` | |
-| **Trial of the Showdown runner** (`match/pairs.sh`, job `try`): the final build `g2` and plain v1.6, 80 games, no score | helper 3 | about 03:30, `swarm/try.U.txz` | |
+| **Preview match:** `w4` (wide, taught) against `c128` choosing four and leads, `r8` fights on both sides, 16,200 games at one second, seeds 47000 + 100 N + lot (`lab/rounds/eight.sh` with `PVA`, `PVB`; tag `6d5baff4`) | machines 0 to 8, nine lots each | once with all 81 lots, about 16:30: files into one folder, `python3 candidate/lab/rounds/final.py all DIR 0,1,2,3,4,5,6,7,8 9 100`; lower end above 50 or `c128` stays | 1 in 6 |
+| **Clean games** of the final build `g2` with `r8` (`match/pairs.sh`, job `cleanr`): units 1 to 9 done, 10 to 19 under way, of 40 | helpers 3 to 6 until about 09:10, the rest after the preview match | faults of every unit's status line; counts only if `c128` stays at preview | |
+
+**Settled today:** `r8` fights in the final build, with 8 bits. `w4` against it: **50.35 ± 0.65**, not shown (16,000 games). `r8` against `c128`: 50.50 ± 0.92, not shown (8,000). Fault hunt: 4,160 games, only the known fault, repaired. Practice games by the wide network ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): condition met, waits for the manager's word; can't enter the first strength test.
 
 The illegal answer in 1 of 8,000 games is explained, repaired in v1.6 and closed (`results/phase1/faults_show/`).
 
-**Next, in this order:** (1) the match that decides our battle network: the taught wide one against `r8`, both 8 bits, one second, 16,000 games, seeds from 45001, on every machine but helper 6; there the wide network teaches the small one (`lab/rounds/pupil.sh`), if it passed its look; (2) the wide one against `c128` at preview; (3) the pupil's match; (4) 4,000 clean games of the final build; (5) the strength test against v1.6. A piece that slips past Jan 2 is left out. Where more than a point could still come from: [`LARGER_GAINS.md`](LARGER_GAINS.md).
+**Next, in this order:** (1) read the preview match; (2) finish 4,000 clean games of the final build (from zero if `w4` goes to preview); (3) draw the fresh teams (`lab/fresh.py` with `draw:`: 100 for the final test, all others, at least 70, for the first try); (4) the strength test against v1.6. A piece that slips past Jan 2 is left out. Where more than a point could still come from: [`LARGER_GAINS.md`](LARGER_GAINS.md).
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -46,11 +46,11 @@ Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; bet
 - Finished tests are in the log only, their raw files under `../results/phase1/`.
 
 ## Next steps
-1. Read the running tests by their rules (table above), log, send to the manager. The ordinary rounds are over.
-2. The final build is [`../build/`](../build/README.md) (`g2`: v1.6 with 8-bit weights and a shorter second asking); the network that wins the big match goes in, with 8 bits.
+1. Read the running test by its rule (table above), log, send to the manager.
+2. The final build is [`../build/`](../build/README.md) (`g2`: v1.6 with 8-bit weights and a shorter second asking); `r8` goes in, with 8 bits.
 3. Fault check at full time: clean (600 games, Dec 28); again after every change of base. Still owed: bar 3's habit half; `store.py own:W:N clear` on every helper at the end.
 4. **Dec 30 and Jan 3:** [`FINAL_TEST.md`](FINAL_TEST.md) is at its fifth version (Dec 27, 16:20); check the newest engines again, count fresh teams, reserve the final test's set first. If games go through a draft release, `store.txt` must name the repository `hanktwichell/vgc-engine` (the new name is refused from here).
-5. **About Jan 5 to 7:** strength test against the newest Salamence that has passed its tests: real Showdown, 2 s, 16,000 paired games (half closed, half open sheets, one verdict), lower end above 50; a second try at 99%.
+5. **As soon as the build has its 4,000 clean games:** strength test against Salamence v1.6: real Showdown, 2 s, 16,000 paired games (half closed, half open sheets, one verdict), lower end above 50; a second try at 99%.
 6. **About Jan 8:** freeze; then the final test.
 7. Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).
 
