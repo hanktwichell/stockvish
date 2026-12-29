@@ -1,8 +1,8 @@
 diff --git a/salamence/src/main.rs b/salamence/src/main.rs
-index 27c4b59f9..c4bd7a8cb 100644
+index 77515bdbd..cebb4b66f 100644
 --- a/salamence/src/main.rs
 +++ b/salamence/src/main.rs
-@@ -144,7 +144,7 @@ impl Table {
+@@ -149,7 +149,7 @@ impl Table {
          let f = z.run(&w, me, Some(&ok));
          // only a turn's own choice is reported back
          g.last = if b.request == RequestKind::Move && !f.types.is_empty() { Some((1 - me, w.clone(), f.types.clone())) } else { None };

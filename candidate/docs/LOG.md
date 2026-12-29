@@ -2807,3 +2807,13 @@ Salamence's own count (`match/steps.sh`, its 36 recorded moves), its program at 
 - **Fault hunt on helpers 2 and 8** until about 05:45 (`match/hunt.sh`, no score kept): the unrepaired program, 2 s, full logs, closed and open sheets in turn, 100 development teams plus three more times the 24 with something that seals, traps, locks or disguises. **Expected:** the known fault again once or twice, one other kind with odds of 30%.
 - **First lead, from reading the code:** no team in the faulty game traps. The other side's Farigiraf has Imprison, ours (the `c64` side) shares three of its four moves with it. Showdown refuses a sealed move with the same word as a trap. Not yet the cause of the illegal answer.
 - **Preview up to 7,765 ms of 8,000:** what is spent beyond `pv=6800`, and a proposal, before the strength test.
+
+## No v1.7: the opponent to beat is Salamence v1.6, and it already repaired our fault (01:40 UTC)
+
+**From Salamence (01:34 UTC):** nothing from the wide network or 8-bit weights passed its rules (4,000 games each: wide 8 bits at the ladder machine's ratio 51.1 ± 1.3, narrow 8 bits there 50.2 ± 1.3, wide 8 bits against narrow by the tiles at equal time 50.4 ± 1.3; the earlier 52.0 ± 1.3 was without tiles). So no v1.7. **v1.6 (`8b0896f8a`) is the newest**, queued for the ladder; its own steps stop with the networks it has.
+
+- **Read in its code:** v1.6 differs from our base `823bb98dc` in one place of the program, `salamence/src/main.rs`: **the illegal answer.** Salamence met it in v1.6's match (two illegal answers in 1,200 games, a Farigiraf against a Farigiraf with Imprison, `move 1`) and repaired it: when none of our choices fits what the request allows, a guessed Imprison is taken off. Its test `the_request_overrules_a_seal` holds both positions. Ours was the same picture: Farigiraf against Farigiraf with Imprison, `move 1`. **I should have looked there first;** the repair has stood in its branch since 10:49 UTC on Dec 28.
+- **Our base is now v1.6** (`build/build.sh`); our patch fits line for line. Still to show: the logged positions of helpers 6 and 7 are answered legally by the new build.
+- **What the Showdown check already says:** with AMX, v1.6 plays `c64` in battle and `pvnet=own` at preview, the same settings as ours. So its 51.08 ± 0.98 was, but for that rare repair, **our build against v1.6** on development teams.
+- **8 bits and the wide network** stay ours to take from `240eefb29` if the running matches speak for them.
+- **Belief now:** strength test passed by Jan 7: 55% with 8,000 games, 70% with 16,000 (45% before; what goes is the risk of a stronger v1.7).

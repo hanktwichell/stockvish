@@ -4,18 +4,19 @@ Updated: 2026-12-28 21:15 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
-Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain is proven in the simulator:** the network after eight rounds of self-play, `r8` (`dcc70495`), beats `c64` (v1.5's battle network) with **51.54 ± 0.65** over 16,000 games at one second a move. In real Showdown at two seconds it has **51.08 ± 0.98** [50.10, 52.05] over 8,000 games: shown, by a hair. Not yet shown: anything against people or Salamence v1.7.
+Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain is proven in the simulator:** the network after eight rounds of self-play, `r8` (`dcc70495`), beats `c64` (v1.5's battle network) with **51.54 ± 0.65** over 16,000 games at one second a move. In real Showdown at two seconds it has **51.08 ± 0.98** [50.10, 52.05] over 8,000 games: shown, by a hair. Not yet shown: anything against people. That match was, but for one rare repair, our build against Salamence v1.6 on development teams.
 **11 levers have failed, 1 is kept.** Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply (+3.84 against an engine, **-10.86** against the copy of people), telling an engine in time, rehearsing plans at preview (-0.17 ± 0.56). Numbers: [`LOG.md`](LOG.md).
 **Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 59 when we draw our moves (allowed: 55).
-**The plan** ([`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)): Salamence v1.7 becomes our base once it has passed its tests; our own difference is what we teach its networks. The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more.
+**The plan** ([`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)): there will be no Salamence v1.7 (Dec 29); **v1.6 (`8b0896f8a`) is our base and the opponent to beat.** Our own difference is what we teach its networks. The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more.
 
 | Running (Dec 29, 01:25 UTC) | Where | Read | Odds |
 |---|---|---|---|
 | **`r8` against `c128`,** both 8 bits, 8,000 games at one second (`lab/rounds/eight.sh`, rule in the log) | helper 1 and the builder's machine, since 22:07 | once, about 04:15: `N.I.games` of both into one folder, `python3 candidate/lab/rounds/final.py all DIR 0,1 20 100` | 25% shown better |
-| **A fault in our program:** one illegal answer in 8,000 Showdown games (unit 11, pair 71); that pairing again with full logs (`match/again.sh`) | helpers 6, 7 | about 02:10, `swarm/again.show11.71.txz`; no score | |
+| **A fault in our program:** one illegal answer in 8,000 Showdown games (guessed Imprison); v1.6 has the repair, `build/build.sh` now builds from it. That pairing again with the old program and full logs (`match/again.sh`) | helpers 6, 7 | about 02:10, `swarm/again.show11.71.txz`; no score | |
+| **Fault hunt** with full logs, old program, no score (`match/hunt.sh`) | helpers 2, 8 | about 05:45, `swarm/hunt.K.U.txz` | |
 | **Wide network:** first course +0.00228 over `c128` [0.00202, 0.00255]. Three more (`lab/rounds/course.sh`): `w2`, `w3`, `w4` on helpers 3, 4, 5, each from the one before; then one look with `wide.py` on helper 1: 0.0022 in all | since 01:16 | once, about 06:00 | 85% |
 
-**Next:** the match that decides our battle network: the taught wide one against `r8`, both 8 bits, one second, 16,000 games, seeds from 45001. Then v1.7 as base with our network, a new fault check, and the strength test.
+**Next:** the match that decides our battle network: the taught wide one against `r8`, both 8 bits, one second, 16,000 games, seeds from 45001. Then a fault check of at least 4,000 games on the final build (base v1.6), and the strength test against v1.6.
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -33,7 +34,7 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain
 | Lever 1 (plan for an opponent who can't see our sets) | dropped | in the lab | `blind=0.3:bback=1` | 49.3 ± 2.4 |
 | Lever 2 (judge taught from finished games) | dropped, stays dropped | | `candidate/nets/J0.bin` sha256 `3ce4868f3593a95e535b82de7e240107723f1442cbd157a12fbf5dbcf979bcbd`; the one tested was `J0.5` | `J0.5` 51.06 ± 2.01 |
 
-Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; better than the newest Salamence, shown by Jan 7: 45% (Dec 28, 21:00; [`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)).
+Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; better than the newest Salamence (v1.6), shown by Jan 7: 55% with 8,000 games, 70% with 16,000 (Dec 29, 01:40; older page: [`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)).
 
 ## How the running work is arranged
 - **Helpers** are cloud sessions, each with one branch `claude/garchomp-helper-N` that is one commit, replaced each time. `swarm/status.txt` there says what each does. Scripts: [`../lab/swarm/`](../lab/swarm/HELPER.md) and `../lab/rounds/`; every one can be started again after a stop.
