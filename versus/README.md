@@ -70,6 +70,7 @@ The machines of these matches have AMX, a processor feature Salamence's program 
 it at its best, not as it would play on the ladder.
 
 - **Dragonite v1.14 and Salamence v1.5 were level, 1,016-1,009 (50.2% ± 2.0), with open sheets.** Dragonite did 4.9 points better (± 2.9) than v1.13 did. See `results/salamence27/RESULTS.md`.
+- **Dragonite v1.14 beat Tyranitar v1.12 1,112-913 (54.9% ± 2.0) with open sheets.** Dragonite did 4.5 points better (± 2.8) than v1.13 did, and about as well as Salamence v1.5. See `results/tyranitar25/RESULTS.md`.
 
 ## Dragonite v1.13, Salamence v1.5 and Tyranitar v1.12
 
