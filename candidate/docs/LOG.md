@@ -2889,3 +2889,5 @@ Helper 6, our build on v1.6 (`1f00ae0e` on its processor), `build/prove.sh`: wit
 **Order from about 06:00:** (1) 16,000 games for the battle network; (2) the preview match; (3) the pupil's match, if its reading passes; (4) final build, 4,000 clean games; (5) strength test. Each kept piece goes in before the next match. No new lever in front of the strength test after that; a piece that slips past Jan 2 is left out.
 
 **Slow previews:** both engines are warmed up before the first clock runs, on an invented position, never on the game's own teams, alike for both sides; on the ladder and in the final test too. `pv=6800` stays.
+
+**The pupil's shards** (helper 6's own, names from its folder, 01:47 UTC): of its 168, 144 stand clear of place 387 on; the newest 120 of those are `results/phase1/wide/shards.pupil.txt`, 1.2 million games. The script picks them by the same rule and must come to the same list. The three courses of the teacher use helpers 3, 4 and 5's own shards and the first one helper 1's, so the teacher has learned from none of these except where a shard also went to helper 1's last window, and those are left out.
