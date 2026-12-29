@@ -3092,3 +3092,9 @@ All 81 lots there, 16,200 games, one second a move, `r8` with 8 bits fighting on
 ### 14:08 UTC: the draw can be repeated and proven
 
 The 100 reserved teams stand outside the repository (this machine, and a copy with the owner since 14:04). So that losing them would lose nothing, `match/teams/draw1.json` records the draw: the 25 events with a hash of each one's lists, the commits of the tool, of the team stores and of the ladder's games, and both sha256. `fresh.py` got `same:FILE` for repeating a recorded draw; it names any event whose lists have changed since. Tried at 14:07 with everything downloaded again: both files byte for byte the same.
+
+### 14:39 UTC: 4,100 clean games of the final build, no fault
+
+`g2` with `r8` (8 bits) and `c128` at preview against itself in real Showdown, 2 s a move, development teams: units 1 to 41, 2,100 games closed, 2,000 open, 86,963 moves. **No illegal answer, stand-in, crash, timeout or refusal; slowest move 2,444 ms, slowest preview 6,980 ms; no pair begun again.** Each of the three program files (`81fa7564`, `74a63fb6`, `2b208792`) played both sheet kinds. Units 1 to 19 with the runner before 10:18, 20 to 41 with today's. For units 1 to 19 starts weren't recorded; each of their runners warmed up exactly once, so none was started again. Unit 41 was added because machine 0's file had only an open unit. Raw: `results/phase1/clean/`; `python3 candidate/match/clean.py candidate/results/phase1/clean cleanr 41`.
+
+No fault in 4,100 games still allows about 1 in 1,400 games at worst (95%).

@@ -27,8 +27,9 @@ Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot 
 
 **It starts** when these are there, and the manager has said go:
 - [x] preview match read (13:30 UTC, Dec 29): 50.43 ± 0.69, missed; Salamence's own `c128` chooses four and leads on both sides
-- [ ] 4,000 clean games of exactly this build, closed and open
+- [x] 4,000 clean games of exactly this build (14:39 UTC, Dec 29): units 1 to 40 and one more, 4,100 games, 2,100 closed and 2,000 open, 86,963 moves, no fault of any kind, slowest move 2,444 ms, slowest preview 6,980 ms, nothing begun again; `results/phase1/clean/`, `python3 candidate/match/clean.py candidate/results/phase1/clean cleanr 41`
 - [x] teams drawn once (13:53 UTC, Dec 29): 100 for the final test, locked away outside the repository (sha256 `f781c77b46fae4e9361f2d1cfe0abd7d212da9b1ab7115939b19fb541df81ee1`), 75 for this try (sha256 `eaba6b1fcb7fce2c8d16221b9b6556a34b9e83dc83dcbc1a1442a9756ab2e416`); no six in both
 - [x] the teams' sha256 written into `pairs.py`
-- [ ] every machine's program file among those of the clean games
-- [ ] this file committed with the build's commit: ...
+- [x] every machine's program file among those of the clean games
+- [x] this file committed; build and runner are the folders `candidate/build/` and `candidate/match/` of the same commit (runner's mark in every unit: `57c29d22`)
+- [ ] the manager's go
