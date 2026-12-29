@@ -873,3 +873,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Order:** battle network, preview, pupil, final build with 4,000 clean games, strength test. No new lever in front of the strength test after that; what slips past Jan 2 stays out.
 - **Size of the final test (builder's table, two cells checked by me):** with a true edge of 1.1 points both sheet kinds against Salamence pass 4 times in 100 at 2,000 games each, 35 at 8,000, 88 at 20,000. Proposal of 20,000 each goes to the owner with the final test; not approved.
 - **Fresh teams (builder's count):** 171 sixes since Dec 24, about 30 more a day; planned 100 for the final test, about 75 for each try.
+
+## 2026-12-29 02:03: the illegal answer is closed; a refused turn may still take too long
+
+- **Evidence (raw files counted by me):** the faulty pairing 80 times with each program. Old: 2 illegal answers, 26 filled-in choices. Repaired: none of either, 17 refusals because of a hidden Imprison, each answered legally at the second asking. The tests fail without the repair. **Closed.**
+- **Still open:** a refused turn takes two thinking times, up to about 4 s; bar 6 says 1 to 3 s. Asked: the second answer gets only what is left, both together under 3 s, and the 4,000-game check counts time per turn.
+- **Lever 13:** both courses run on helper 6 one after the other, as they need the same games and the teacher hasn't learned from those. Rule unchanged; shards named beforehand.
