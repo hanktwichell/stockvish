@@ -51,11 +51,15 @@ games are played that way, and open sheets change who wins (Salamence does 6 to 
 
 ## Dragonite v1.15 against Salamence v1.6 and Tyranitar v1.12, without AMX
 
-Running since December 29, 2026: Dragonite v1.15 (`30ceec1c`) against Salamence v1.6 (`8b0896f8`) and Tyranitar v1.12 (`fb5280ef`), 2,250 games with closed sheets for each pair, played like the round below.
+Played December 29, 2026: Dragonite v1.15 (`30ceec1c`) against Salamence v1.6 (`8b0896f8`) and Tyranitar v1.12 (`fb5280ef`), 2,250 games with closed sheets for each pair, played like the round below.
 There are no matches with open sheets, as v1.15 is made for closed ones only: with open sheets v1.14.1 stays the newest.
 
 Dragonite v1.15 keeps v1.14.1's team preview, planned by Salamence v1.6's program with Dragonite's patches, but chooses its battle moves itself again. Its session chose that because those moves do better against what
-ladder players really reply (0.63 ± 0.34 points a move). In its own test between engines it lost to v1.14.1 148-252, so it is expected to do worse than v1.14.1 here. `moved` in `games.jsonl` is 1 a game, the team preview.
+ladder players really reply (0.63 ± 0.34 points a move). In its own test between engines it lost to v1.14.1 148-252, so it is expected to do worse than v1.14.1 here. `moved` in `games.jsonl` is 1 a game, the team preview. It plays its cautious style, as on the normal ladder; its memory
+has the settings of our matches (`mw=0.9/4`), not the ladder's.
+
+- **Salamence v1.6 beat Dragonite v1.15 1,387-863 (Dragonite 38.4% ± 2.2) with closed sheets.** Dragonite did 8.8 points worse (± 2.9) than v1.14.1 did. See `results/salamence31/RESULTS.md`.
+- **Tyranitar v1.12 beat Dragonite v1.15 1,224-1,026 (Dragonite 45.6% ± 2.2) with closed sheets.** Dragonite did 8.5 points worse (± 3.0) than v1.14.1 did. See `results/tyranitar29/RESULTS.md`.
 
 ## Dragonite v1.14.1 against Salamence v1.6 and Tyranitar v1.12, without AMX
 
