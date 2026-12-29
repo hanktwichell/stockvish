@@ -1,0 +1,193 @@
+|t:|1798573677
+|gametype|doubles
+|player|p1|Opponent|169|1920
+|player|p2|StockvishDragonite|102|2117
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798573687
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, M|100/100
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Tyranitar|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|1
+|
+|t:|1798573693
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|81/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ninetales|Freeze-Dry|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|45/100
+|move|p1a: Primarina|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|76/192
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|64/192|[from] Sandstorm
+|-damage|p2a: Ninetales|140/149|[from] Sandstorm
+|-damage|p1a: Primarina|39/100|[from] Sandstorm
+|-damage|p1b: Golisopod|75/100|[from] Sandstorm
+|-heal|p1a: Primarina|45/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798573698
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p1b: Golisopod|Iron Head|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|52/192|[from] Sandstorm
+|-damage|p2a: Ninetales|131/149|[from] Sandstorm
+|-damage|p1a: Primarina|39/100|[from] Sandstorm
+|-heal|p1a: Primarina|45/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798573703
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Ninetales|Freeze-Dry|p1a: Sneasler
+|-damage|p1a: Sneasler|60/100
+|move|p1b: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Ninetales|122/149|[from] Sandstorm
+|-damage|p1a: Sneasler|54/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798573703
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|4
+|
+|t:|1798573710
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|183/195|[from] Sandstorm
+|-damage|p2b: Ceruledge|167/178|[from] Sandstorm
+|-damage|p1a: Sneasler|49/100|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798573716
+|switch|p1a: Primarina|Primarina, L50, M|45/100
+|move|p2a: Basculegion|Aqua Jet|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|32/100
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Ceruledge|Bitter Blade|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|-heal|p2b: Ceruledge|178/178|[from] drain|[of] p1b: Golisopod
+|faint|p1b: Golisopod
+|
+|-weather|none
+|-heal|p1a: Primarina|37/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798573716
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|6
+|
+|t:|1798573724
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|9/100
+|move|p1b: Tyranitar|Rock Slide|p2a: Basculegion|[spread] p2a,p2b
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Basculegion|105/195
+|-damage|p2b: Ceruledge|38/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|82/178|[from] item: Sitrus Berry
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|93/195|[from] Sandstorm
+|-damage|p2b: Ceruledge|71/178|[from] Sandstorm
+|-damage|p1a: Primarina|32/100|[from] Sandstorm
+|-heal|p1a: Primarina|37/100|[from] item: Leftovers
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798573727
+|move|p2a: Basculegion|Last Respects|p1a: Primarina
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|move|p2b: Ceruledge|Bitter Blade|p1b: Tyranitar
+|-resisted|p1b: Tyranitar|1
+|-damage|p1b: Tyranitar|0 fnt
+|-heal|p2b: Ceruledge|81/178|[from] drain|[of] p1b: Tyranitar
+|faint|p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|81/195|[from] Sandstorm
+|-damage|p2b: Ceruledge|70/178|[from] Sandstorm
+|upkeep
+|
+|t:|1798573728
+|switch|p1b: Sneasler|Sneasler, L50, M|49/100
+|turn|8
+|
+|t:|1798573730
+|move|p1b: Sneasler|Gunk Shot|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|3/195
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|StockvishDragonite
