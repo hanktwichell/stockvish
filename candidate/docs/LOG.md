@@ -2870,3 +2870,22 @@ Counted in the 16,000 previews of the Showdown check, all with `pv=6800`: median
 ## The repair is proven by the tests (01:45 UTC)
 
 Helper 6, our build on v1.6 (`1f00ae0e` on its processor), `build/prove.sh`: with the repair all three tests pass; with the repair taken out **both tests for sealed moves fail** (alone, and with an ally beside) and the one for a wrong lock still passes. Salamence's session also put our position to its finished builds, 12 answers each: v1.6 legal every time, `823bb98dc` and v1.4 illegal. Still running: the same 80 pairs in Showdown with the repaired build (helpers 6 and 7).
+
+## The taught wide network as a teacher: rule, before its first step (01:46 UTC)
+
+**Approved by the manager** (01:46 UTC) with additions, all below. Tool: `lab/rounds/pupil.sh` (training), `lab/rounds/look.py` (reading), `--teacher` in `lab/swarm/apart.py`.
+
+- **Two courses,** 12,000 steps each, both from `r8` (`dcc70495`), same shards, order, dice and learning rate: **`p1`**, whose value target is one half the games' own and one half what the teacher says of the position; **`p0`**, the twin, the games' own alone. One half is the only share tried. The policy is taught by the games in both.
+- **Teacher:** `w4`, if it passes its look after course 4. If it fails, the manager decides anew; `w1` is not the teacher by default.
+- **One change from my proposal:** both courses on **helper 6**, one after the other (about 2 hours), not on helpers 3 and 4. The twins must learn from the same games, so they need one machine; and helper 6's games are the ones the teacher has not learned from. Helpers 3 and 4 are then free for the big match. The names of the shards are committed before the first step.
+- **Reading, once,** on helper 1, with the usual target (who won), by games none of the four has learned from. Checked against the lists: **(b)** the 12 shards at places 507 to 518 of helper 1's `have.txt` came after the last training window (387 to 506) of `r8` and `w1`; `course.sh` and `pupil.sh` leave out every shard number from place 387 on. **(a)** the twentieth of the shards at 447 to 506, held back by the same rule in every training. 150,000 games.
+- **Goes to its match** (16,000 games at one second against `r8`, lower end above 50): `p1` better than `r8` by **0.0022 or more** and better than `p0`, both lower ends above zero.
+- **0.0012 to 0.0022,** both lower ends above zero: one more course and the last look, 0.0022 in all. **Below, or not clear of the twin: closed.** If `p0` comes out ahead, closed as well; `p0` is no new candidate.
+- **Expected:** `p1` +0.0015, `p0` +0.0003. **Odds:** the reading 35%, the match as well 20%. The manager: both steps 1 in 6, the preview match below 1 in 5; both together most likely add nothing. I agree with that.
+- **Not tried yet:** a run in miniature comes here once the 8-bit match has ended.
+
+**The wide network at preview: rule** (approved, 01:46 UTC). `w4` against `c128` choosing our four and leads, the network that won the big match fighting on both sides; 16,000 games with own previews, new seeds, one look, lower end above 50. After the big match.
+
+**Order from about 06:00:** (1) 16,000 games for the battle network; (2) the preview match; (3) the pupil's match, if its reading passes; (4) final build, 4,000 clean games; (5) strength test. Each kept piece goes in before the next match. No new lever in front of the strength test after that; a piece that slips past Jan 2 is left out.
+
+**Slow previews:** both engines are warmed up before the first clock runs, on an invented position, never on the game's own teams, alike for both sides; on the ladder and in the final test too. `pv=6800` stays.
