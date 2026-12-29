@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 83,
+  "up": 90,
   "at": "2026-12-29T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -743,15 +743,15 @@
       "pts": 8
      },
      {
-      "mon": "Heatran",
-      "w": 108,
-      "l": 63,
-      "pts": 6
-     },
-     {
       "mon": "Primarina",
       "w": 58,
       "l": 32,
+      "pts": 6
+     },
+     {
+      "mon": "Regidrago",
+      "w": 93,
+      "l": 66,
       "pts": 6
      }
     ]
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
-      "mon": "Heatran",
-      "w": 113,
-      "l": 59,
-      "pts": 10
-     },
-     {
       "mon": "Froslass",
       "w": 71,
       "l": 35,
+      "pts": 10
+     },
+     {
+      "mon": "Whimsicott",
+      "w": 53,
+      "l": 26,
       "pts": 10
      }
     ]
@@ -1973,11 +1973,11 @@
     }
    ],
    "foes": {
-    "games": 1007,
+    "games": 1013,
     "weak": [
      {
       "mon": "Sylveon",
-      "w": 35,
+      "w": 36,
       "l": 72,
       "pts": -10
      },
@@ -1989,13 +1989,13 @@
      },
      {
       "mon": "Charizard",
-      "w": 101,
+      "w": 103,
       "l": 104,
       "pts": -7
      },
      {
       "mon": "Farigiraf",
-      "w": 61,
+      "w": 62,
       "l": 71,
       "pts": -6
      }
@@ -2003,7 +2003,7 @@
     "good": [
      {
       "mon": "Milotic",
-      "w": 96,
+      "w": 97,
       "l": 21,
       "pts": 14
      },
@@ -2015,7 +2015,7 @@
      },
      {
       "mon": "Sinistcha",
-      "w": 74,
+      "w": 75,
       "l": 15,
       "pts": 11
      },
@@ -2321,15 +2321,15 @@
       "pts": -12
      },
      {
-      "mon": "Regidrago",
-      "w": 139,
-      "l": 216,
-      "pts": -11
-     },
-     {
       "mon": "Pelipper",
       "w": 51,
       "l": 68,
+      "pts": -11
+     },
+     {
+      "mon": "Regidrago",
+      "w": 139,
+      "l": 216,
       "pts": -11
      }
     ],
@@ -2671,15 +2671,15 @@
       "pts": -8
      },
      {
-      "mon": "Froslass",
-      "w": 24,
-      "l": 30,
-      "pts": -6
-     },
-     {
       "mon": "Salamence",
       "w": 23,
       "l": 33,
+      "pts": -6
+     },
+     {
+      "mon": "Froslass",
+      "w": 24,
+      "l": 30,
       "pts": -6
      }
     ],
@@ -2691,14 +2691,14 @@
       "pts": 10
      },
      {
-      "mon": "Farigiraf",
-      "w": 27,
+      "mon": "Incineroar",
+      "w": 29,
       "l": 14,
       "pts": 8
      },
      {
-      "mon": "Incineroar",
-      "w": 29,
+      "mon": "Farigiraf",
+      "w": 27,
       "l": 14,
       "pts": 8
      },
@@ -3021,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-29T04:26:42.000Z",
+ "trialsTo": "2026-12-29T04:38:24.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3040,7 +3040,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 739,
+    "games": 740,
     "weak": [
      {
       "mon": "Sylveon",
@@ -3056,7 +3056,7 @@
      },
      {
       "mon": "Salamence",
-      "w": 200,
+      "w": 201,
       "l": 157,
       "pts": -5
      }
@@ -3245,15 +3245,15 @@
       "pts": 10
      },
      {
-      "mon": "Archaludon",
-      "w": 73,
-      "l": 19,
-      "pts": 8
-     },
-     {
       "mon": "Froslass",
       "w": 136,
       "l": 40,
+      "pts": 8
+     },
+     {
+      "mon": "Archaludon",
+      "w": 73,
+      "l": 19,
       "pts": 8
      },
      {
@@ -5303,7 +5303,7 @@
       "mon": "Raichu",
       "w": 14,
       "l": 10,
-      "pts": 6
+      "pts": 5
      },
      {
       "mon": "Heatran",
