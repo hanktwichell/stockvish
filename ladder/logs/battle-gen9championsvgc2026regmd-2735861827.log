@@ -1,0 +1,163 @@
+|t:|1798518936
+|gametype|doubles
+|player|p1|Opponent|101|1716
+|player|p2|StockvishTyranitar|265|2017
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798518944
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Rillaboom|Rillaboom, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798518946
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|165/198
+|move|p2a: Floette|Dazzling Gleam|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|57/100
+|-damage|p1b: Sneasler|43/100
+|cant|p2b: Rillaboom|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1b: Sneasler|49/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|63/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|177/198|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798518948
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|move|p1b: Sneasler|Poison Jab|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|19/181
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Rillaboom|150/198|[from] Recoil
+|move|p2a: Floette|Moonblast|p1a: Charizard
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|58/100
+|
+|-heal|p2b: Rillaboom|162/198|[from] Grassy Terrain
+|-heal|p2a: Floette|30/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798518949
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798518951
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1a: Charizard
+|-resisted|p1a: Charizard|2
+|-damage|p1a: Charizard|37/100
+|-damage|p2b: Rillaboom|150/198|[from] Recoil
+|move|p1a: Charizard|Weather Ball|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-crit|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Floette|41/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798518952
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798518955
+|move|p1b: Kingambit|Low Kick|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|1/181
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|15/100
+|-damage|p1b: Kingambit|42/100
+|move|p1a: Charizard|Weather Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1b: Kingambit|48/100|[from] Grassy Terrain
+|-heal|p2a: Floette|12/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798518955
+|switch|p2b: Incineroar|Incineroar, L50, M|201/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Charizard|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|5
+|
+|t:|1798518957
+|move|p2b: Incineroar|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|43/100
+|cant|p1b: Kingambit|flinch
+|move|p2a: Floette|Dazzling Gleam|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Charizard
+|faint|p1b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Floette|23/181|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798518958
+|switch|p1b: Farigiraf|Farigiraf, L50, M|63/100
+|turn|6
+|
+|t:|1798518960
+|move|p2a: Floette|Calm Mind|p2a: Floette
+|-boost|p2a: Floette|spa|1
+|-boost|p2a: Floette|spd|1
+|move|p2b: Incineroar|Flare Blitz|p1b: Farigiraf
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|-damage|p2b: Incineroar|158/201|[from] Recoil
+|
+|win|StockvishTyranitar
