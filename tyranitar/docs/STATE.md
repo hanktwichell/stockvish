@@ -34,8 +34,7 @@ Dragonite v1.7, hidden (1,000 games). Marker `S/v13/crit15.done`; read `python3 
 the error**).
 - **Part 1, done 23:52** (`python3 S/v13/match15.py`): 865-735 over 1,600 fresh Showdown games at 2 s, **54.1% ± 2.4, z 3.25** (rule 2.80); open 53.1 ±
   3.5, hidden 55.0 ± 3.4. One logged choice error: a Protect refused under the opponent's Imprison (shown only when tried; earlier versions too), harmless.
-- **Then:** release build as v1.13.0 on the branch (embed `data/moves.net`, `see: 6, first: 24`), unit tests, safety run `gateR.sh`, timing without AMX
-  through the Integrator, hand over.
+- **Then:** v1.13.0 release build on the branch (embed `data/moves.net`, `see: 6, first: 24`), tests, `gateR.sh`, no-AMX timing (Integrator), hand over.
 - **Screens** (simulator, everything known, 2 s, 800 games each, same random fours, against v1.12): `pol_b` (network below the root and at it)
   53.5% ± 3.1; `pol_a` (below only) 51.1% ± 3.2; difference 2.4 ± 4.3 (not shown). By the rule fixed beforehand `pol_b` goes on.
 - **In the repository, switched off** (`c9c32516a`): `src/policy.rs`, `Limits::see` / `first` in `src/search.rs` (0 = v1.12's way), `data/moves.net` (= `p1`,
