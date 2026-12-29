@@ -2989,3 +2989,16 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - **I had missed it, the manager found it.** I read only each helper's latest line and said there were no new faults. Helper 2, unit 9 (the program before the repair, closed sheets) had one game with 3 refused and 3 filled-in choices. From now on every unit's line is read.
 - **Confirmed from its log** (pair 15, first game): the opposing Farigiraf uses Imprison, which seals three of our Farigiraf's moves; only Helping Hand is open, and the old program takes that one for sealed too and answers `move 1`. The harness filled in the one allowed move, so nothing illegal went out. It is the case that v1.6's repair and our own test beside an ally cover. **Nothing new.**
 - The machines with the repaired program (helpers 6 and 7) have no filled-in or illegal choice so far.
+
+## The fault hunt is over: 4,160 games, only the known fault (read 05:40 UTC)
+
+`match/hunt.sh`, real Showdown, 2 s a move, 52 units of 80 games without a score; about half of all teams hold something that seals, traps, locks or disguises. Raw: `results/phase1/hunt/`, read with `python3 candidate/results/phase1/hunt/read.py`.
+
+| Program | Games | Illegal | Filled in | Hidden refusals only | Slowest turn of a game, 99.9% / most | Its slowest preview, 99.9% / most |
+|---|---|---|---|---|---|---|
+| before the repair (helpers 2, 8) | 2,240 | 0 | 1 game, 3 choices: the sealed-move case | 0 | 2,237 / 2,316 ms | 7,049 / 7,520 ms |
+| repaired (helpers 6, 7) | 1,920 | 0 | 0 | 1 game | 2,297 / 2,367 ms | 7,005 / 7,025 ms |
+
+- **Expected:** the known fault once or twice in the old program, another kind with odds of 30%. **Happened:** the known one once, no other.
+- **What it can't rule out:** with no fault in the repaired program's 1,920 games, a fault as rare as 1 in 640 games is still possible (95%). The 4,000 clean games bring that to 1 in 1,300.
+- The big match: helpers 2, 7, 8 joined between 05:37 and 05:40.
