@@ -916,3 +916,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Count:** 14 levers finished, 1 kept. Left before the strength test: w4 at preview, 16,200 games, running since 08:53, about 7 hours.
 - **Practice games played by w4: approved by the manager,** after the first try of the strength test and not before: two rounds at most, rule as in `WIDE_ROUNDS.md`, over by Jan 4. Builder's odds 1 in 7.
 - **Strength test may start** once the preview match is read, 4,000 clean games are there, 70 teams are left after the final's 100 and the rule file is committed; perhaps tonight. The builder sends build, settings, teams, seeds and split first; the manager checks before the first game.
+
+## 2026-12-29 10:20: Draft rule of the strength test reviewed
+- **Read:** the builder's `STRENGTH_TEST.md`, runner, reader, team draw and build script (commit f639ca731). Sides swap inside pairs, both sides use the same harness, Salamence is built without our patch, no score shows in the status lines.
+- **Asked for, before the first game:** the reader checks the exact networks, settings, time and team file, not only that units agree; what happens if the interval by memories and the one by pairs disagree; replayed pairs after a crash are counted; the rule says that a pass is about the whole build, not `r8` alone.
+- **Decision:** no go yet. Open: preview match, 4,000 clean games, team draw, build commit.
+- **Preview match:** two of nine lots done on each of the eight helpers at 10:00, no fault line; no score read.
