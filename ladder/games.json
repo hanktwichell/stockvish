@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T13:57:37.679Z",
+ "updated": "2026-12-29T14:08:11.447Z",
  "versions": [
   {
    "version": "1.0",
@@ -1524,6 +1524,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2736007904",
+   "date": "2026-12-29T13:56:40.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "metagross-0.3",
+   "arm": "ace4",
+   "bot": "StockvishMetagross",
+   "team": "Team A (run5 built-02)",
+   "teamId": "engine/recommended/A",
+   "rating": 2021,
+   "ratingAfter": 2034,
+   "oppRating": 1903,
+   "opp": "e171872086",
+   "oppBot": null,
+   "ourBrought": [
+    "Kingambit",
+    "Farigiraf",
+    "Dragonite",
+    "Basculegion"
+   ],
+   "oppTeam": [
+    "Ninetales-Alola",
+    "Raichu",
+    "Registeel",
+    "Incineroar",
+    "Basculegion",
+    "Regidrago"
+   ],
+   "oppBrought": [
+    "Ninetales-Alola",
+    "Raichu",
+    "Regidrago",
+    "Incineroar"
+   ],
+   "archetype": "Unlisted (no tournament archetype)",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2736007904",
+   "file": "replays/battle-gen9championsvgc2026regmd-2736007904.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2736007904.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2736007799",
    "date": "2026-12-29T13:56:18.000Z",
