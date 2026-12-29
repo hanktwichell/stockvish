@@ -297,3 +297,8 @@ entry that overturns one names it.
 ## D63. v1.6 is on best of three (Dec 29, 07:46). Completes D62
 - What: the integrator confirmed that v1.6 has played best of three since 07:46 UTC in v1.2's place, with a new memory file of its own, after their open-sheet check (15 games, no fault). v1.2 is off the ladder: 583-417 in 1,000 matches.
 - Decided: done by the integrator, under D58 and D62.
+
+## D64. Open question, not decided: stop at v1.6, or keep working toward v1.7 (asked about Dec 29, 20:40)
+- The choice: stop at v1.6 and leave new gains to Garchomp (the session's recommendation), or keep working toward v1.7.
+- As it stands: no answer yet. The standing request "keep going through v1.10" holds until the owner answers. Garchomp's STATE says "there will be no Salamence v1.7"; the owner hasn't said so in this session.
+- Decided: owner's to decide.
