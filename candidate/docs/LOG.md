@@ -2780,3 +2780,21 @@ Salamence's own count (`match/steps.sh`, its 36 recorded moves), its program at 
 3. **Which wide network plays it:** the last one if the look after course 4 passes (0.0022 in all, lower end above zero). If that fails, `w1`, which has met the stricter old bar. One of the two, no choosing by eye.
 4. If the wide one wins, a Showdown check of it, same form as tonight's.
 5. **Which machines:** all matches here, the strength test and, as proposed, the final test run on cloud machines of one kind: four cores with AMX and VNNI. There the wide network with 8 bits gets 0.52 of the steps of the narrow one with 8 bits. On a machine without AMX, such as the ladder's, the ratio is 0.55, close to it.
+
+## Our network in real Showdown: SHOWN, by a hair (read once, 01:19 UTC)
+
+`r8` against `c64` in our build, real Showdown, 2 s a move, closed sheets, development teams, helpers 2 to 8, 20:57 to 01:17. Raw: `candidate/results/phase1/show/` (40 units); `python3 candidate/match/show.py DIR`.
+
+| | Score of `r8` | Games |
+|---|---|---|
+| **all, for the rule** | **51.08 ± 0.98 [50.10, 52.05]** | 8,000 |
+| by memories of 50 pairs (described) | 51.08 ± 0.92 | 80 memories |
+| seven machines, helpers 2 to 8 (described) | 51.3, 49.7, 51.6, 51.4, 52.2, 50.8, 50.2 | 1,200 each, the last 800 |
+
+- **Expected:** +1.0, odds 50%. **Happened:** +1.08. By the rule: **shown in Showdown.** `r8` stays our network.
+- **How thin:** the lower end is 0.10 above the bar, about 8 games of 8,000. It agrees with the simulator (+1.54 ± 0.65 at one second), which is the better reason to believe it than this interval alone. Honest size in Showdown: about one point, maybe a little more or nearly nothing.
+- **What went wrong with the reading:** `show.py` refused at first, because the units don't all name the same program file. I had already printed the seven machines' scores when I looked into it. Cause: `build.sh` compiles for the machine's own processor, and helpers 3 and 6 have another one (model 207, the others asked 167). Same commit, same patch, same compiler on helpers 2, 3 and 6; both sides of a unit always use one file. So `show.py` now lets the file differ and prints it: 51.14 ± 1.17 with the one, 50.92 ± 1.77 with the other. The rule, the games and the sum are as written before.
+- **Faults:** 3 of 8,000 games. Two are only a switch refused because of a trap nobody had seen. **The third is a real fault:** in unit 11, pair 71, the `c64` side answered seven times with something refused for a trap, had seven single options filled in, and once, on turn 25, gave the illegal answer `move 1`; the stand-in chose. The same program plays on our side. Without the three games' pairs 51.10 ± 0.98; with the faulty game counted as lost 51.06 ± 0.98: the result doesn't hang on them.
+- **Bar 6 (no illegal move, no fallback) would have failed on this game.** The 600 games of the fault check were too few to see it. `match/again.sh` plays that pairing again with full logs on two free helpers; no score is read from it.
+- Slowest move 2,441 ms, slowest preview 7,765 ms (bar: 8,000), the narrowest we've seen.
+- **Belief now:** strength test passed by Jan 7: 45%, unchanged. A gain of one point needs 8,000 games to be seen half the time, and that is the size we have.

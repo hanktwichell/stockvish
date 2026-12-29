@@ -4,18 +4,18 @@ Updated: 2026-12-28 21:15 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
-Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain is proven in the simulator:** the network after eight rounds of self-play, `r8` (`dcc70495`), beats `c64` (v1.5's battle network) with **51.54 ± 0.65** over 16,000 games at one second a move. Not yet shown: real Showdown, people, anything against Salamence v1.7.
+Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain is proven in the simulator:** the network after eight rounds of self-play, `r8` (`dcc70495`), beats `c64` (v1.5's battle network) with **51.54 ± 0.65** over 16,000 games at one second a move. In real Showdown at two seconds it has **51.08 ± 0.98** [50.10, 52.05] over 8,000 games: shown, by a hair. Not yet shown: anything against people or Salamence v1.7.
 **11 levers have failed, 1 is kept.** Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply (+3.84 against an engine, **-10.86** against the copy of people), telling an engine in time, rehearsing plans at preview (-0.17 ± 0.56). Numbers: [`LOG.md`](LOG.md).
 **Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 59 when we draw our moves (allowed: 55).
 **The plan** ([`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)): Salamence v1.7 becomes our base once it has passed its tests; our own difference is what we teach its networks. The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more.
 
-| Running (Dec 28, 21:15 UTC) | Where | Read | Odds |
+| Running (Dec 29, 01:25 UTC) | Where | Read | Odds |
 |---|---|---|---|
-| **Showdown check of `r8`:** our build with `r8` against the same build with `c64`, 2 s, closed sheets, 8,000 games (`match/show.sh`) | helpers 2 to 8 | once, about 01:45: fetch `swarm/show.U.txz` (units 1 to 40), unpack into one folder, `python3 candidate/match/show.py DIR` | 50% |
-| **Wide network:** first course read 22:03: +0.00228 over `c128` [0.00202, 0.00255], goes on. Three more courses (`lab/rounds/course.sh`) on helpers 3, 4, 5 in turn after the Showdown check, about 4 hours, then one look with `wide.py`: 0.0022 in all | helpers 3 to 5, from about 01:10 | once | 85% |
-| Price B, read: leaning costs 11.15 ± 1.47 against a player who draws; the lever stays closed | | | |
+| **`r8` against `c128`,** both 8 bits, 8,000 games at one second (`lab/rounds/eight.sh`, rule in the log) | helper 1 and the builder's machine, since 22:07 | once, about 04:15: `N.I.games` of both into one folder, `python3 candidate/lab/rounds/final.py all DIR 0,1 20 100` | 25% shown better |
+| **A fault in our program:** one illegal answer in 8,000 Showdown games (unit 11, pair 71); that pairing again with full logs (`match/again.sh`) | helpers 6, 7 | about 02:10, `swarm/again.show11.71.txz`; no score | |
+| **Wide network:** first course +0.00228 over `c128` [0.00202, 0.00255]. Three more (`lab/rounds/course.sh`): `w2`, `w3`, `w4` on helpers 3, 4, 5, each from the one before; then one look with `wide.py` on helper 1: 0.0022 in all | since 01:16 | once, about 06:00 | 85% |
 
-**Next:** `r8` against `c128`, both with 8 bits, 8,000 games at one second (`lab/rounds/eight.sh`, rule in the log), after the Showdown check. Then v1.7 as base with our network, a new fault check, and the strength test.
+**Next:** the match that decides our battle network: the taught wide one against `r8`, both 8 bits, one second, 16,000 games, seeds from 45001. Then v1.7 as base with our network, a new fault check, and the strength test.
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
