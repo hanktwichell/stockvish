@@ -895,3 +895,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Lever 13 (w4 teaches the small one):** starts on helper 6 after its hunt; one look about 08:30.
 - **Plan for practice games played by w4 (`candidate/docs/WIDE_ROUNDS.md`):** rule accepted: two rounds at most, 50.5 after the first, lower end above 50.5 after the second, then 16,000 games at one second. Odds 1 in 7 (builder). Not started; needs the manager's word after the big match, and falls away if w4 scores under 50.0 there and the pupil hasn't passed.
 - **Clean games of the final build:** 800, no fault. One fault line of the old program is to be confirmed as the known case.
+
+## 2026-12-29 05:43: fault hunt over, nothing new
+
+- **Evidence (raw files run through the builder's reader by me):** 4,160 Showdown games, half the teams with something that seals, traps, locks or disguises. Repaired program, 1,920 games: nothing illegal, nothing filled in, slowest turn 2,367 ms, slowest preview 7,025 ms. Old program, 2,240 games: the known sealed-move case once.
+- **Limit:** a fault as rare as 1 in 640 games isn't ruled out; 4,000 clean games bring that to about 1 in 1,300. The final test plays many more games than that, so a rare fault can still show there.
+- **Running:** the big match on eight machines, look about 09:00; the teacher courses on helper 6 since 05:35.
