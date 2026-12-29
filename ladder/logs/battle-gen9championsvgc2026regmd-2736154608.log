@@ -1,0 +1,199 @@
+|t:|1798574746
+|gametype|doubles
+|player|p1|Opponent|1|1917
+|player|p2|StockvishMetagross|170|1998
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798574754
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Tatsugiri|Tatsugiri, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798574756
+|detailschange|p1b: Tatsugiri|Tatsugiri-Curly-Mega, L50, M
+|-mega|p1b: Tatsugiri|Tatsugiri|Tatsugirinite
+|-ability|p1b: Tatsugiri|Special Order|boost
+|-boost|p1b: Tatsugiri|spa|1
+|move|p2a: Raichu|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|94/100
+|move|p1b: Tatsugiri|Draco Meteor|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-unboost|p1b: Tatsugiri|spa|2
+|faint|p2a: Raichu
+|cant|p1a: Regidrago|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Regidrago
+|-damage|p1a: Regidrago|47/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798574757
+|switch|p2a: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798574760
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2a: Rillaboom|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|35/100
+|cant|p1a: Regidrago|flinch
+|move|p2b: Kingambit|Brick Break|p1a: Regidrago
+|-damage|p1a: Regidrago|6/100
+|-damage|p2b: Kingambit|167/207|[from] item: Life Orb
+|
+|-heal|p1a: Regidrago|12/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|179/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798574763
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|175/204
+|cant|p2a: Rillaboom|flinch
+|move|p1a: Regidrago|Reflect|p1a: Regidrago
+|-sidestart|p1: Opponent|Reflect
+|
+|-heal|p2a: Rillaboom|187/204|[from] Grassy Terrain
+|-heal|p1a: Regidrago|18/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|191/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798574766
+|switch|p1a: Tatsugiri|Tatsugiri-Curly-Mega, L50, M|100/100
+|-ability|p1a: Tatsugiri|Special Order|boost
+|-boost|p1a: Tatsugiri|spa|1
+|switch|p2b: Annihilape|Annihilape, L50, F|187/187
+|move|p1b: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|25/204
+|move|p2a: Rillaboom|Wood Hammer|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|17/100
+|-damage|p2a: Rillaboom|0 fnt|[from] Recoil
+|faint|p2a: Rillaboom
+|
+|-heal|p1a: Tatsugiri|24/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798574766
+|switch|p2a: Kingambit|Kingambit, L50, F|191/207
+|turn|5
+|
+|t:|1798574768
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1a: Tatsugiri|Nasty Plot|p1a: Tatsugiri
+|-boost|p1a: Tatsugiri|spa|2
+|move|p2b: Annihilape|Drain Punch|p1a: Tatsugiri
+|-damage|p1a: Tatsugiri|0 fnt
+|faint|p1a: Tatsugiri
+|
+|-heal|p2a: Kingambit|203/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798574769
+|switch|p1a: Regidrago|Regidrago, L50|18/100
+|turn|6
+|
+|t:|1798574771
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2a: Kingambit|183/207|[from] item: Life Orb
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798574772
+|switch|p1a: Dondozo|Dondozo, L50, F|100/100
+|turn|7
+|
+|t:|1798574774
+|move|p1b: Sneasler|Dire Claw|p2b: Annihilape
+|-resisted|p2b: Annihilape|1
+|-damage|p2b: Annihilape|155/187
+|move|p2b: Annihilape|Rage Fist|p1b: Sneasler
+|-enditem|p1b: Sneasler|Focus Sash
+|-damage|p1b: Sneasler|1/100
+|move|p1a: Dondozo|Rock Slide|p2b: Annihilape|[miss]
+|-miss|p1a: Dondozo|p2b: Annihilape
+|
+|-sideend|p1: Opponent|Reflect
+|upkeep
+|turn|8
+|
+|t:|1798574778
+|move|p1b: Sneasler|Dire Claw|p2b: Annihilape
+|-resisted|p2b: Annihilape|1
+|-damage|p2b: Annihilape|125/187
+|-status|p2b: Annihilape|psn
+|move|p2b: Annihilape|Drain Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|70/100
+|-heal|p2b: Annihilape|158/187 psn|[from] drain|[of] p1a: Dondozo
+|move|p1a: Dondozo|Order Up|p2b: Annihilape
+|-damage|p2b: Annihilape|119/187 psn
+|
+|-heal|p1a: Dondozo|77/100|[from] item: Leftovers
+|-damage|p2b: Annihilape|96/187 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798574780
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Annihilape|Rage Fist|p1a: Dondozo
+|-crit|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-damage|p2b: Annihilape|73/187 psn|[from] psn
+|upkeep
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|119/187 psn|[from] item: Sitrus Berry
+|turn|10
+|
+|t:|1798574782
+|move|p1b: Sneasler|Dire Claw|p2b: Annihilape
+|-resisted|p2b: Annihilape|1
+|-damage|p2b: Annihilape|89/187 psn
+|move|p2b: Annihilape|Rage Fist|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|win|StockvishMetagross

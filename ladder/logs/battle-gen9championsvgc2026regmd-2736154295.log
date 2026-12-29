@@ -1,0 +1,220 @@
+|t:|1798574699
+|gametype|doubles
+|player|p1|Stockvishy|101|1910
+|player|p2|Opponent|1|1940
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Tatsugiri, L50, M|
+|poke|p2|Dondozo, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Froslass, L50, F|
+|teampreview|4
+|
+|t:|1798574709
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|215/215
+|switch|p1b: Raichu|Raichu, L50, F|161/161
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798574712
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|85/100
+|cant|p2b: Sneasler|flinch
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|77/100
+|move|p2a: Regidrago|Reflect|p2a: Regidrago
+|-sidestart|p2: Opponent|Reflect
+|
+|upkeep
+|turn|2
+|
+|t:|1798574715
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Annihilape
+|-resisted|p1a: Annihilape|1
+|-crit|p1a: Annihilape
+|-damage|p1a: Annihilape|152/215
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2a: Regidrago|Draco Meteor|p1a: Annihilape|[miss]
+|-miss|p2a: Regidrago|p1a: Annihilape
+|
+|upkeep
+|turn|3
+|
+|t:|1798574718
+|switch|p1b: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|57/100
+|-heal|p1a: Annihilape|181/215|[from] drain|[of] p2a: Regidrago
+|move|p2a: Regidrago|Draco Meteor|p1b: Rillaboom|[miss]
+|-miss|p2a: Regidrago|p1b: Rillaboom
+|
+|-heal|p2b: Sneasler|91/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|194/215|[from] Grassy Terrain
+|-heal|p2a: Regidrago|63/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798574721
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|74/100
+|cant|p2b: Sneasler|flinch
+|move|p1a: Annihilape|Rage Fist|p2b: Sneasler
+|-damage|p2b: Sneasler|12/100
+|move|p2a: Regidrago|Draco Meteor|p1a: Annihilape
+|-damage|p1a: Annihilape|37/215
+|-unboost|p2a: Regidrago|spa|2
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|90/215|[from] item: Sitrus Berry
+|
+|-heal|p2b: Sneasler|17/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|103/215|[from] Grassy Terrain
+|-heal|p2a: Regidrago|69/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798574723
+|switch|p1b: Kingambit|Kingambit, L50, F|183/183
+|switch|p2a: Dondozo|Dondozo, L50, M|100/100
+|move|p2b: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Annihilape|Drain Punch|p2a: Dondozo
+|-damage|p2a: Dondozo|85/100
+|-heal|p1a: Annihilape|119/215|[from] drain|[of] p2a: Dondozo
+|
+|-heal|p2b: Sneasler|23/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|132/215|[from] Grassy Terrain
+|-heal|p2a: Dondozo|92/100|[from] Grassy Terrain
+|-heal|p2a: Dondozo|98/100|[from] item: Leftovers
+|-sideend|p2: Opponent|Reflect
+|upkeep
+|
+|t:|1798574724
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, F|161/161
+|turn|6
+|
+|t:|1798574726
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p2a: Dondozo|Protect|p2a: Dondozo
+|-singleturn|p2a: Dondozo|Protect
+|move|p1b: Raichu|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Annihilape|Rage Fist|p2a: Dondozo
+|-activate|p2a: Dondozo|move: Protect
+|
+|-heal|p2b: Sneasler|29/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|145/215|[from] Grassy Terrain
+|-heal|p2a: Dondozo|100/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798574729
+|switch|p2b: Regidrago|Regidrago, L50|69/100
+|move|p1b: Raichu|Zap Cannon|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|36/100
+|-status|p2b: Regidrago|par
+|move|p1a: Annihilape|Drain Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|4/100 par
+|-heal|p1a: Annihilape|190/215|[from] drain|[of] p2b: Regidrago
+|move|p2a: Dondozo|Earthquake|p1b: Raichu|[spread] p2b,p1a,p1b
+|-supereffective|p1b: Raichu|1
+|-damage|p2b: Regidrago|0 fnt
+|-damage|p1a: Annihilape|173/215
+|-damage|p1b: Raichu|119/161
+|faint|p2b: Regidrago
+|
+|-heal|p1b: Raichu|129/161|[from] Grassy Terrain
+|-heal|p1a: Annihilape|186/215|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798574729
+|switch|p2b: Sneasler|Sneasler, L50, F|29/100
+|turn|8
+|
+|t:|1798574732
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1a: Annihilape|Rage Fist|p2a: Dondozo
+|-damage|p2a: Dondozo|49/100
+|move|p2a: Dondozo|Earthquake|p1a: Annihilape|[spread] p1a,p1b
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p1b: Raichu|1
+|-damage|p1a: Annihilape|155/215
+|-damage|p1b: Raichu|49/161
+|
+|-heal|p2a: Dondozo|55/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798574734
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Annihilape|Rage Fist|p2a: Dondozo
+|-damage|p2a: Dondozo|0 fnt
+|faint|p2a: Dondozo
+|
+|upkeep
+|
+|t:|1798574734
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|turn|10
+|
+|t:|1798574736
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1a: Annihilape|Rage Fist|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798574738
+|move|p1b: Raichu|Zap Cannon|p2a: Froslass
+|-damage|p2a: Froslass|40/100
+|-status|p2a: Froslass|par
+|move|p1a: Annihilape|Rage Fist|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|
+|win|Stockvishy
