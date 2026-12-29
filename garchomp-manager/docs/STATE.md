@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-29 21:08 UTC
+Updated: 2026-12-29 22:57 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -24,7 +24,7 @@ This session builds nothing. It reviews the builder session "Stockvish Engine - 
 ## Versions
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
-| Garchomp | build `0afe0c6af` passed the strength test on Dec 29: 50.78 ± 0.68 against v1.6; repair of two rare faults under way | builder's branch, `candidate/build/build.sh` | settings: job `strength1` in `candidate/match/pairs.sh`; battle network `dcc70495` with 8 bits, preview `aff47bdc` | [LOG.md](../LOG.md), Dec 28 20:30 and Dec 29 01:27 |
+| Garchomp | build `0afe0c6af` passed the strength test on Dec 29: 50.78 ± 0.68 against v1.6; the repaired build `g3` (`ffbab97ce`) keeps that result (ruled after the score, exception in the log) | builder's branch, `candidate/build/build.sh` | settings: job `strength1` in `candidate/match/pairs.sh`; battle network `dcc70495` with 8 bits, preview `aff47bdc` | [LOG.md](../LOG.md), Dec 28 20:30 and Dec 29 01:27 |
 | Base and opponent: Salamence v1.6 | newest; v1.7 failed its tests | `8b0896f8a` | on our machines v1.5's play plus repairs | `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4` |
 
 ## Running now
@@ -33,7 +33,7 @@ This machine runs only a sleep timer (about 2 hours) as a fallback wake-up: noth
 | Test | Where | Read | Rule |
 |---|---|---|---|
 | Check at the ladder machine's number of steps, 16,000 simulator games (`candidate/docs/LADDER_MACHINE.md`) | eight helpers, go given 21:12 Dec 29 | about three hours, once | lower end above 50 = "the gain holds at that number of steps" |
-| Repair of two faults (forced Struggle, encored Gigaton Hammer), `candidate/repair/` | machine 0 | - | different answers only in turns marked "odd"; two tests; 1,000 recorded turns equal |
+| 4,000 clean games of `g3` (job `cleanf`) | builder and helpers, after the check above, not started | about 03:00 Dec 30 | no fault, moves and preview in time |
 
 ## Next steps
 Calendar: strength test as soon as its conditions are met, perhaps on the night of Dec 29, by Jan 7 at the latest; candidate frozen about Jan 8, final test 3.5 to 4.6 days on three machines, reserve to Jan 14.

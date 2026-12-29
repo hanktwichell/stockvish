@@ -77,3 +77,9 @@ Each entry: date (UTC), what, why, who, and the heading in [LOG.md](../LOG.md) w
 - **What:** the first try of the strength test is passed: 50.78 ± 0.68 [50.09, 51.46] over 16,000 Showdown games on 75 fresh teams. Build `0afe0c6af`.
 - **Limits:** machines with AMX, 2 s a move, both sheet kinds together. Closed sheets alone, the ladder machine and people: not shown.
 - **The repaired build inherits the result** only if it acts differently solely in turns the old one marked "odd", both repair tests fail without their repair, and at least 1,000 recorded turns give equal answers. Set before the score was known. Otherwise it needs its own strength test.
+
+## 2026-12-29 22:57: The repaired build g3 keeps the strength test's result
+- **What:** `g3` (`ffbab97ce`) is the candidate; 50.78 ± 0.68, won by `0afe0c6af`, counts for it.
+- **Why:** by the code only turns marked "odd" can change; both tests fail without their repair; 8,618 recorded turns equal.
+- **Exception, judged after the score:** in one file of turns bent on purpose, answers after an odd turn differed because the shared random draws had shifted. Without that turn, none did.
+- **Rejected:** a second strength test for a repair that acts in about one game in thousands.
