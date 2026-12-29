@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-29 20:05 UTC
+Updated: 2026-12-29 19:49 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -28,7 +28,7 @@ question; post commit, player line, settings and files on PR 3, and test at the 
 
 ## Running now
 **Expecting people's choices**, option `people=NET:plean=S` (off by default): match, opponents and rule in [`../exp/people/README.md`](../exp/people/README.md).
-From `metagross/`, after building it and `panel2/`: `exp/people/run.sh` (about 1.5 hours, started 20:05 UTC Dec 29; again after a stop). Output `data/people/`, this machine only.
+From `metagross/`, after building it and `panel2/`: `exp/people/run.sh` (about 1.5 hours, started 19:49 UTC Dec 29; again after a stop). Output `data/people/`, this machine only.
 
 **Finished Dec 29:** a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
