@@ -652,7 +652,7 @@
    "team": "the new Team S, 250 games; best of three: the new Team S, greedy",
    "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "It won 120-80 against v1.12 and went 50-50 against Salamence v1.4 at ladder settings. Practice games on the real Showdown program ran without a fault. In best of three it won 160 of 240 open-sheet sets against v1.9 (66.7 ± 6.3%).",
-   "notes": "Plays one round of 250 games with the new Team S, as the owner approved, right after v1.12’s round with the same team. v1.14.1 then takes its place. It took over best of three from v1.9 with the same team, settings and best-of-three memory, as the owner asked, after v1.9’s first 150 matches with that team.",
+   "notes": "Plays one round of 250 games with the new Team S, as the owner approved, right after v1.12’s round with the same team. v1.14.1 then takes its place. It took over best of three from v1.9 with the same team, settings and best-of-three memory, as the owner asked, after v1.9’s first 150 matches with that team. v1.14.1 then took over best of three.",
    "spec": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@…/v1.13/engine/data/candidates/salamence_net.bin:lk=0.3/…/v1.13/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=…/v1.13/engine/data/candidates/vnet_v16.json:h=…/v1.13/engine/data/candidates/human_policy_v16.json:ad:mem=…/shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=…/v1.13/engine/data/candidates/reply_v17.json:ag=1:um:book=…/v1.13/engine/data/candidates/book_team_s.jsonl:mv=…/salamence-v1.4/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5:path=…/v1.13/engine/target/release/engine",
    "aces": {
     "account": "StockvishDragonite",
@@ -672,17 +672,17 @@
   {
    "version": "1.14.1",
    "label": "Stockvish Dragonite v1.14.1",
-   "start": null,
+   "start": "2026-12-29T02:47:24Z",
    "end": null,
    "accounts": [
     "StockvishDragonite"
    ],
    "engine": "669ed34",
    "player": "Salamence v1.6 now chooses the team preview as well as the moves, with a network trained on our ladder games mixed into the preview; v1.13’s opening book still comes first where it has a page",
-   "team": "normal ladder: one team at a time, 250 games each, first the new Team S",
-   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious",
-   "evidence": "It won 564-436 against v1.13 at ladder settings and the ladder machine’s speed. Practice games on the real Showdown program ran without a fault.",
-   "notes": "Takes v1.13’s place on the normal ladder, as the owner approved, first with the same team. Best of three stays with v1.13 for now.",
+   "team": "normal ladder: one team at a time, 250 games each, first the new Team S; best of three: the new Team S, greedy",
+   "settings": "Reg M-D only, up to 5 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "It won 564-436 against v1.13 at ladder settings and the ladder machine’s speed. Practice games on the real Showdown program ran without a fault. With open team sheets it won 558-442 against v1.13.",
+   "notes": "Takes v1.13’s place as the owner asked of every new version: in best of three since 2026-12-29 with the same team, settings and memory, and on the normal ladder after v1.13’s round, first with the same team.",
    "spec": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@…/v1.14.1/engine/data/candidates/salamence_net.bin:lk=0.3/…/v1.14.1/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=…/v1.14.1/engine/data/candidates/vnet_v16.json:h=…/v1.14.1/engine/data/candidates/human_policy_v16.json:ad:mem=…/shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=…/v1.14.1/engine/data/candidates/reply_v17.json:ag=1:um:book=…/v1.14.1/engine/data/candidates/book_team_s.jsonl:mb:mv=…/mover-1.6look/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5,pgames=6,pmost=0.9,pvnet=own,pvgrid=1,look=…/v1.14.1/engine/data/candidates/look_v114.bin,lshare=0.3:path=…/v1.14.1/engine/target/release/engine"
   },
   {
@@ -1929,6 +1929,11 @@
    "date": "2026-12-29T01:53:11Z",
    "takes_effect": "now",
    "change": "StockvishTyranitar, round 4: Mega Floette Goodstuff (Kingambit); Tyranitar spreads, mixed, for 250 games (86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
+  },
+  {
+   "date": "2026-12-29T02:47:24Z",
+   "takes_effect": "now",
+   "change": "Dragonite v1.14.1 takes over best of three on StockvishDragonite from v1.13, with the same team (the new Team S, greedy), as the owner asked of every new version."
   }
  ]
 }
