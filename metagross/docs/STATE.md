@@ -1,13 +1,13 @@
 # Metagross: state
 
-Updated: 2026-12-29 11:30 UTC
+Updated: 2026-12-29 16:25 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
 Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from scratch; it shares only the simulator and the match tools.
 v0.3 (opponent memory, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
-Now running: memory on open sheets.
+Memory on open sheets: not shown. Now: the team preview.
 
 ## Versions
 Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd5904ca6639b4591aafac049f2ef03efc`.
@@ -27,14 +27,15 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-**Opponent memory on open sheets**, against Salamence v1.3, full time, 300 pairs an arm. Rule set beforehand: `../results/memory/README.md`, "Open sheets".
-- Command, from `metagross/`: `results/memory/run_open.sh`; again after each stop until it prints 600 and 600. About 5 hours of play; started about 11:30 UTC Dec 29.
-- Output: `/home/user/w/full-s13-open/` (this machine only until recorded). Then `python3 match/compare_arms.py OUT/mem OUT/base`.
+**Is our team preview weighing its evidence badly?** Each 24-step search of a plan pair counts only as much as the network's first guess (`pblend=1`,
+`src/preview.rs`), and teaches nothing about similar pairs. Salamence v1.2 found and fixed the same in its own preview. Measuring first:
+`target/release/pvdata nets/metagross.bin data/train_teams.txt 160 100 600 4 401 > data/pv/a.tsv` (about 30 minutes; 600-step searches as the yardstick).
+Then, if the measurement supports it: our own correction, simulator matches with previews played, then Showdown at full time.
 
-**Finished:** the small trial for a stronger network, dropped (`../exp/hard/README.md`): 50.1% ± 0.9 and 50.2% ± 1.3. n122 stays.
+**Finished Dec 29:** memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
 ## Next steps
-1. Finish the match above and follow its rule; if memory helps, v0.4 for best of three after a no-AMX timing check. Search time and search settings gave nothing: these engines are limited by their networks.
+1. The preview work above. Search time and search settings gave nothing: these engines are limited by their networks.
 2. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion); the four memory parts apart.
 
 Waiting on others: the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).
@@ -49,7 +50,8 @@ The integrator is reached through pull request 3.
 | Salamence v1.1, the same | **+9.3 [+3.8, +14.8]**, 300 shared pairs |
 | Salamence v1.2 (remembers us), the same | **+8.3 [+3.1, +13.6]**, 300 shared pairs: 41.2% without, 49.5% with |
 | Salamence v1.3 (remembers us), the same | **+8.5 [+3.2, +13.8]**, 300 shared pairs: 37.2% without, 45.7% with |
-| Dragonite v1.8, the same | +1.1 [-4.4, +6.7], 263 shared pairs: not shown |
+| Salamence v1.3, **open sheets** | -1.3 [-6.2, +3.5], 300 shared pairs: not shown |
+| Dragonite v1.8, closed sheets | +1.1 [-4.4, +6.7], 263 shared pairs: not shown |
 | Mirror on the strong ladder bot's teams, full time, with memory | 67.0% [63.5, 70.5], 300 pairs |
 | Players never met | 51.2% [48.5, 53.8], 600 pairs, 400 steps: no harm seen |
 

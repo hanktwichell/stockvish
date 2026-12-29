@@ -266,3 +266,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - First run: aimed against plain 50.6% ± 1.3 (4,000 games), against n122 50.8% ± 1.9 (2,000): the rule's middle case. One repeat with new seeds (`exp/hard/run.sh data/hard2 1000`), decided on both runs together, no third.
 - Repeat: 49.6% ± 1.3 against plain, 49.6% ± 1.8 against n122; both runs 50.1% ± 0.9 (8,000) and 50.2% ± 1.3 (4,000). **Dropped** by the rule. More self-play, aimed or not, gives this network nothing.
 - Next, from about 11:30 UTC: opponent memory on open sheets (`results/memory/README.md`, "Open sheets"), for the best-of-three ladder.
+- 16:10 UTC: memory on open sheets against Salamence v1.3, 300 pairs an arm: 43.2% with, 44.5% without, **-1.3 [-6.2, +3.5]: not shown.** Best of three stays on v0.2's play.

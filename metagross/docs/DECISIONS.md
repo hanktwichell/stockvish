@@ -80,3 +80,4 @@ used as starting points, but no move, value or result of Salamence. The owner wa
 **What:** `past=1:own=1`, harness `mem=FILE:own:`, against Salamence v1.3, 300 pairs an arm; rule in `../results/memory/README.md`.
 **Why:** memory is the only thing that has gained lately, and best of three still plays without it. Memory of one set alone showed nothing (`../results/sets/`);
 opponents who return are a different case.
+**Outcome:** -1.3 [-6.2, +3.5], not shown: best of three stays without memory; no v0.4 from this.

@@ -60,7 +60,7 @@ All three together, averaged over the same 300 pair numbers (looked at afterward
 The three versions were played one after another, without memory of ours 50.0, 41.2 and 37.2%: on these six teams only, not a measure over the development teams.
 
 ## Not done
-The four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets. (Players never met: no harm seen, 51.2% [48.5, 53.8], `analysis/ladderbot/README.md`.)
+The four parts apart (`past`, `own`, `recall`, harness `bk`). (Players never met: no harm seen, 51.2% [48.5, 53.8], `analysis/ladderbot/README.md`.)
 To resume: `versus/setup.sh` as in `match/mg.sh`'s head, a file with the first six teams of `teams/dev.txt`,
 then `run_full.sh d18` (edit its paths; rerun until both arms hold 300 pairs) and `run_part.sh TAG HARNESS_SPEC ENGINE_KEYS` for one
 fast arm, e.g. `run_part.sh past "mem=MEM:" ":past=1"`.
@@ -71,3 +71,12 @@ Ours: `MG_SET=past=1:own=1`, harness `mem=FILE:own:` (`recall`, `bk`, `belief` a
 - *Helps*: the whole 95% range of with minus without is above 0, and no new trouble. Then the checks for v0.4 on best of three (no-AMX timing).
 - *Otherwise*: not shown; best of three stays without memory. No extension of this match.
 - What it can't tell: single games between six teams, not sets; and engines, not people.
+
+**Result (16:10 UTC Dec 29): not shown.** 300 pairs an arm, clean (`open-s13-mem/`, `open-s13-base/`):
+
+| with memory | without | with minus without, same pairs |
+|---|---|---|
+| 43.2% [39.5, 46.8] | 44.5% [41.1, 47.9] | **-1.3 [-6.2, +3.5]** |
+
+By thirds: with 43.5 / 44.5 / 41.5, without 43.5 / 45.5 / 44.5. Best of three stays without memory. A guess, not tested: on closed sheets the gain
+came mostly from knowing their sets and back two (`recall`, `bk`), which open sheets largely give for free.
