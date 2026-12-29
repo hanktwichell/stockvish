@@ -87,12 +87,45 @@ struct Setting {
     cl: Option<String>,
     /// how many guesses at what is hidden, with `cl=` (`nd=N`, 4 as the ladder's player)
     nd: usize,
+    /// another engine that speaks the protocol chooses, from the record's `closed` state (`mv=PATH[@K=V,...]` with its $SAL_SET)
+    mv: Option<String>,
+}
+
+thread_local! { static MOVERS: std::cell::RefCell<std::collections::HashMap<String, (std::process::Child, std::io::BufReader<std::process::ChildStdout>)>> = Default::default(); }
+
+/// The engine `mv`'s choice in the state, among `all`; None when it answers with none of them.
+fn ask(mv: &str, state: &serde_json::Value, ms: u64, b: &Battle, s: usize, all: &[Choice]) -> Option<usize> {
+    use std::io::Write;
+    MOVERS.with(|m| {
+        let mut m = m.borrow_mut();
+        let (child, out) = m.entry(mv.to_string()).or_insert_with(|| {
+            let (path, set) = mv.split_once('@').unwrap_or((mv, ""));
+            let mut c = std::process::Command::new(path);
+            c.env("SAL_SET", set.replace(',', ":")).stdin(std::process::Stdio::piped()).stdout(std::process::Stdio::piped());
+            let mut c = c.spawn().expect("mv=PATH");
+            let o = std::io::BufReader::new(c.stdout.take().unwrap());
+            (c, o)
+        });
+        writeln!(child.stdin.as_mut().unwrap(), "position {state}\ngo movetime {ms} threads 1\nisready").unwrap();
+        let (mut line, mut best) = (String::new(), None);
+        while line.clear() == () && out.read_line(&mut line).unwrap() > 0 && line.trim() != "readyok" {
+            if let Some(x) = line.strip_prefix("bestmove ") {
+                best = all.iter().position(|c| b.choice_string(s, c) == x.trim());
+                if best.is_none() {
+                    eprintln!("mv=: no such choice here: {}", x.trim());
+                }
+            }
+        }
+        best
+    })
 }
 
 fn parse(s: &str) -> Setting {
-    let mut x = Setting { name: s.to_string(), hp: 0.9, pm: None, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, chose: None, us: None, cl: None, nd: 4 };
+    let mut x = Setting { name: s.to_string(), hp: 0.9, pm: None, sh: None, sb: None, fixed: match s { "real" => Some(true), "any" => Some(false), _ => None }, t: 0, ms: None, deep: None, tp: None, rp: None, fp: None, ag: None, hm: None, w: None, mr: None, st: None, op: false, who: false, chose: None, us: None, cl: None, nd: 4, mv: None };
     for p in s.split(':') {
-        if let Some(v) = p.strip_prefix("hp=") {
+        if let Some(v) = p.strip_prefix("mv=") {
+            x.mv = Some(v.to_string());
+        } else if let Some(v) = p.strip_prefix("hp=") {
             x.hp = v.parse().unwrap();
         } else if let Some(v) = p.strip_prefix("sh=") {
             x.sh = Some(v.parse().unwrap());
@@ -460,7 +493,11 @@ fn main() {
                                     vgc::search::human::HABITS.with(|c| *c.borrow_mut() = hb.clone().filter(|_| st.op));
                                     vgc::search::human::set_who(1 - *s, closed["who"].as_str().filter(|_| st.who));
                                     vgc::search::human::set_who(*s, st.us);
-                                    let r = if st.fixed == Some(true) { None } else { Some(match &st.cl {
+                                    let other = st.mv.as_ref().map(|mv| {
+                                        let all = b.legal_choices(*s, false);
+                                        all[ask(mv, &closed[st.cl.as_deref().unwrap_or("now")], st.ms.unwrap_or(ms), b, *s, &all).unwrap_or(0)]
+                                    });
+                                    let r = if st.fixed == Some(true) || other.is_some() { None } else { Some(match &st.cl {
                                         // guesses at what was hidden, as the ladder's player searches
                                         Some(name) => {
                                             let boards: Vec<Battle> = determinizations(&closed[name], st.nd, seed).unwrap().into_iter().map(|q| q.battle).collect();
@@ -482,6 +519,7 @@ fn main() {
                                     vgc::search::human::MODEL_OVERRIDE.with(|c| c.set(None));
                                     vgc::search::eval::MODEL.with(|c| c.set(None));
                                     let ours = match (&r, st.st) {
+                                        (None, _) if other.is_some() => other.unwrap(),
                                         (None, _) if st.chose.is_some() => b.legal_choices(*s, false)[before.unwrap()[st.chose.unwrap()]],
                                         (None, _) => real.unwrap(),
                                         (Some(r), Some(style)) => vgc::search::style::pick(style, b, *s, r, &mut vgc::rng::Xoshiro::new(seed ^ 0x5717)),
