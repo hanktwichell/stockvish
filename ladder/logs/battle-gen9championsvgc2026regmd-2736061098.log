@@ -1,0 +1,232 @@
+|t:|1798561099
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1965
+|player|p2|Opponent|1|1727
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Volcarona, L50, F|
+|teampreview|4
+|
+|t:|1798561107
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, M|198/198
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Volcarona|Volcarona, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798561134
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|move|p1a: Rillaboom|Fake Out|p2a: Volcarona
+|-damage|p2a: Volcarona|85/100
+|-status|p1a: Rillaboom|brn|[from] ability: Flame Body|[of] p2a: Volcarona
+|cant|p2a: Volcarona|flinch
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Volcarona
+|-damage|p2a: Volcarona|16/100
+|-status|p1b: Kingambit|brn|[from] ability: Flame Body|[of] p2a: Volcarona
+|-damage|p1b: Kingambit|187/207 brn|[from] item: Life Orb
+|
+|-heal|p2a: Volcarona|22/100|[from] Grassy Terrain
+|-heal|p2a: Volcarona|28/100|[from] item: Leftovers
+|-heal|p1b: Kingambit|199/207 brn|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|186/198 brn|[from] brn
+|-damage|p1b: Kingambit|187/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798561165
+|switch|p1a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|switch|p1b: Incineroar|Incineroar, L50, M|201/201
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Volcarona|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2b: Rillaboom|Fake Out|p1b: Incineroar
+|-damage|p1b: Incineroar|183/201
+|move|p2a: Volcarona|Heat Wave|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Sneasler|117/187
+|-damage|p1b: Incineroar|153/201
+|
+|-heal|p1a: Sneasler|128/187|[from] Grassy Terrain
+|-heal|p2a: Volcarona|34/100|[from] Grassy Terrain
+|-heal|p2a: Volcarona|41/100|[from] item: Leftovers
+|-heal|p1b: Incineroar|165/201|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798561199
+|switch|p2b: Incineroar|Incineroar, L50, F|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|move|p1a: Sneasler|Rock Slide|p2b: Incineroar|[spread] p2b
+|-miss|p1a: Sneasler|p2a: Volcarona
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|74/100
+|move|p2a: Volcarona|Quiver Dance|p2a: Volcarona
+|-boost|p2a: Volcarona|spa|1
+|-boost|p2a: Volcarona|spd|1
+|-boost|p2a: Volcarona|spe|1
+|move|p1b: Incineroar|Throat Chop|p2b: Incineroar
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|63/100
+|-start|p2b: Incineroar|Throat Chop|[silent]
+|
+|-heal|p1a: Sneasler|139/187|[from] Grassy Terrain
+|-heal|p2a: Volcarona|47/100|[from] Grassy Terrain
+|-heal|p2a: Volcarona|53/100|[from] item: Leftovers
+|-heal|p1b: Incineroar|177/201|[from] Grassy Terrain
+|-heal|p2b: Incineroar|69/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798561232
+|move|p2b: Incineroar|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|120/187
+|cant|p1a: Sneasler|flinch
+|move|p2a: Volcarona|Heat Wave|p1b: Incineroar|[spread] p1a,p1b
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Sneasler|12/187
+|-damage|p1b: Incineroar|131/201
+|move|p1b: Incineroar|Flare Blitz|p2a: Volcarona
+|-damage|p2a: Volcarona|14/100
+|-damage|p1b: Incineroar|106/201|[from] Recoil
+|
+|-heal|p1a: Sneasler|23/187|[from] Grassy Terrain
+|-heal|p2a: Volcarona|20/100y|[from] Grassy Terrain
+|-heal|p2a: Volcarona|27/100|[from] item: Leftovers
+|-heal|p1b: Incineroar|118/201|[from] Grassy Terrain
+|-heal|p2b: Incineroar|75/100|[from] Grassy Terrain
+|-end|p2b: Incineroar|Throat Chop|[silent]
+|upkeep
+|turn|5
+|
+|t:|1798561268
+|switch|p1b: Rillaboom|Rillaboom, L50, M|186/198 brn
+|move|p1a: Sneasler|Close Combat|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Incineroar
+|move|p2a: Volcarona|Heat Wave|p1a: Sneasler|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Rillaboom|30/198 brn
+|faint|p1a: Sneasler
+|
+|-heal|p2a: Volcarona|33/100|[from] Grassy Terrain
+|-heal|p2a: Volcarona|39/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|42/198 brn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|30/198 brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798561270
+|switch|p1a: Kingambit|Kingambit, L50, M|187/207 brn
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798561301
+|move|p2a: Volcarona|Protect|p2a: Volcarona
+|-singleturn|p2a: Volcarona|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|move|p2b: Basculegion|Flip Turn|p1a: Kingambit
+|-damage|p1a: Kingambit|137/207 brn
+|
+|t:|1798561303
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100|[from] Flip Turn
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Volcarona
+|-activate|p2a: Volcarona|move: Protect
+|
+|-heal|p2a: Volcarona|45/100|[from] Grassy Terrain
+|-heal|p2a: Volcarona|52/100|[from] item: Leftovers
+|-heal|p1b: Rillaboom|42/198 brn|[from] Grassy Terrain
+|-heal|p1a: Kingambit|149/207 brn|[from] Grassy Terrain
+|-damage|p1b: Rillaboom|30/198 brn|[from] brn
+|-damage|p1a: Kingambit|137/207 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798561326
+|switch|p1b: Incineroar|Incineroar, L50, M|118/201
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Volcarona|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p2a: Volcarona|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-resisted|p1b: Incineroar|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Incineroar|70/201
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|120/201|[from] item: Sitrus Berry
+|faint|p1a: Kingambit
+|move|p2b: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|34/201
+|
+|-heal|p2a: Volcarona|58/100|[from] Grassy Terrain
+|-heal|p2a: Volcarona|64/100|[from] item: Leftovers
+|-heal|p1b: Incineroar|46/201|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798561326
+|switch|p1a: Rillaboom|Rillaboom, L50, M|30/198 brn
+|turn|8
+|
+|t:|1798561343
+|move|p1b: Incineroar|Fake Out|p2a: Volcarona
+|-damage|p2a: Volcarona|52/100
+|cant|p2a: Volcarona|flinch
+|move|p2b: Rillaboom|High Horsepower|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|move|p1a: Rillaboom|High Horsepower|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|90/100
+|
+|-heal|p2a: Volcarona|58/100|[from] Grassy Terrain
+|-heal|p2a: Volcarona|64/100|[from] item: Leftovers
+|-heal|p2b: Rillaboom|96/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|42/198 brn|[from] Grassy Terrain
+|-damage|p1a: Rillaboom|30/198 brn|[from] brn
+|upkeep
+|turn|9
+|
+|t:|1798561349
+|move|p2b: Rillaboom|Grassy Glide|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|3/198 brn
+|move|p1a: Rillaboom|Grassy Glide|p2a: Volcarona
+|-resisted|p2a: Volcarona|2
+|-damage|p2a: Volcarona|59/100
+|move|p2a: Volcarona|Struggle Bug|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent
