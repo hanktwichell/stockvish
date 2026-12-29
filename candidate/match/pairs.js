@@ -50,10 +50,10 @@ async function warm(players) {
     const r = rng(hashSeed(`${SEED}:${pair}`)), i = r.int(teams.length); let j = r.int(teams.length - 1); if (j >= i) j++;
     const rows = [];
     for (const g of [0, 1]) {
-      const [ta, tb] = g ? [j, i] : [i, j], sides = (pair + g) % 2 ? [1, 0] : [0, 1], memo = [], slow = [0, 0], slowPv = [0, 0], took = [[], []];
+      const [ta, tb] = g ? [j, i] : [i, j], sides = (pair + g) % 2 ? [1, 0] : [0, 1], memo = [], slow = [0, 0], slowPv = [0, 0], took = [[], []], whole = [0, 0];      // slow: the longest time for one choice, asking again after a refusal included
       const before = players.map(p => ({...p.stats})), t0 = Date.now();
       const spy = z => ({
-        choose: async (q, c) => { memo[z] = c.memo; const t = Date.now(), a = await players[z].choose(q, c), ms = Date.now() - t; if (q.teamPreview) slowPv[z] = Math.max(slowPv[z], ms); else { slow[z] = Math.max(slow[z], ms); took[z].push(ms); } return a; },
+        choose: async (q, c) => { memo[z] = c.memo; const t = Date.now(), a = await players[z].choose(q, c); let ms = Date.now() - t; if (q.teamPreview) { slowPv[z] = Math.max(slowPv[z], ms); return a; } took[z].push(ms); whole[z] = c.error ? whole[z] + ms : ms; slow[z] = Math.max(slow[z], whole[z]); return a; },
         endGame: (c, w) => players[z].endGame && players[z].endGame(c, w)});
       const spec = sides.map(z => ({name: K[z], team: teams[z ? tb : ta].sets, player: spy(z)}));
       const res = await runBattle({seed: `${SEED}:${pair}:${g}`, p1: spec[0], p2: spec[1], keepLog: !!E.LOGS});

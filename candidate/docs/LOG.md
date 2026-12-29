@@ -2905,3 +2905,12 @@ Helpers 6 and 7, `show11` pair 71, 40 pairs each, build on v1.6. Raw: `results/p
 - **Expected:** clean, 90%. **Happened:** clean. Together with the tests that fail without the repair the case is **closed**.
 - What stays: against a hidden seal our first answer can be refused once a turn. That is Showdown's way of hiding it and no fault, but the turn then takes two thinking times, up to about 4 s.
 - Helpers 6 and 7 hunt with the repaired build now, 2 and 8 with the old one. Nothing in the first 160 games.
+
+## A refused answer must not cost two thinking times (02:01 UTC)
+
+**The manager (02:00 UTC):** the fault is closed, the time isn't: bar 6 asks for a move in 1 to 3 s, and a refusal over something hidden costs about 4. Both askings together must stay under 3 s, alike for both sides; the 4,000-game check counts the whole time of a turn, not of an answer.
+
+- **Built, not tried:** `again=MS` in the harness (`build/garchomp.patch`), to be set to **700**: 2.1 s for the first answer and about 0.75 for the second. Off by default. A second refusal in the same turn would go over 3 s; I expect that to be very rare; the check will show it.
+- **For both sides:** in the strength test Salamence's program (`8b0896f8a`, untouched) plays through the same harness files as ours. They differ from its own only by this setting.
+- `match/pairs.js` now adds up the time of refused and repeated answers in `slow`. `match.js`, used until today, didn't: the slowest moves reported so far are single answers.
+- The next build is called `g2`; the hunt that is running uses `g1` or the old one and stays as it is.

@@ -1,3 +1,41 @@
+diff --git a/engine/harness/engine_player.js b/engine/harness/engine_player.js
+index 1b5f630fc..3085b6795 100644
+--- a/engine/harness/engine_player.js
++++ b/engine/harness/engine_player.js
+@@ -38,6 +38,7 @@
+ //              data/teams_md.json), not from each Pokémon's usage alone
+ //   fb=random  fallback player (default heuristic)                     path=FILE   engine binary
+ //   fault=KIND@N   stub only: make decision N fail (crash, hang, illegal, garbage, slow), for testing
++//   again=MS   time for asking again after Showdown refused a choice for something hidden (default: the full time)
+ //   pv=MS      team preview's time    w=FILE / h=FILE / u=FILE   value network / human policy / usage priors
+ //   pick=mix|max|br   how the move is taken from the search; pvpick=mix|max the same for team preview
+ //   style=NAME   one of the six player archetypes (src/search/style.rs): greedy, lookahead, minimax, aggressive,
+@@ -492,7 +493,8 @@ function enginePlayer(o = {}) {
+     if (m.who) state.oppWho = m.who;
+     const json = JSON.stringify(state);
+     const pv = !!request.teamPreview;
+-    const budget = pv ? o.previewTime : o.movetime;
++    // a second asking for the same turn (again=MS): both together have to stay within the time of a move
++    const budget = pv ? o.previewTime : m.again ? Math.min(o.again, o.movetime) : o.movetime;
+     // the adaptive prior (ad): tell the engine what the opponent did on the turn it last chose for, per game
+     let adapt = '';
+     let pre = '';
+@@ -567,6 +569,7 @@ function enginePlayer(o = {}) {
+     // (the engine would answer the same).
+     const trapped = hiddenRejection(ctx.error);
+     if (trapped) stats.trapped = (stats.trapped || 0) + 1;
++    m.again = trapped && o.again !== undefined;
+     if (ctx.error && !trapped) {
+       why = 'rejected by Showdown: ' + ctx.error;
+       stats.rejected++;
+@@ -735,6 +738,7 @@ function single(spec) {
+     else if (p.startsWith('ms=')) o.moverEnv = {SAL_SET: p.slice(3).replace(/,/g, ':')};
+     else if (p.startsWith('slack=')) o.slack = +p.slice(6);
+     else if (/^pv=\d+$/.test(p)) o.previewTime = +p.slice(3);
++    else if (/^again=\d+$/.test(p)) o.again = +p.slice(6);
+     else if (p === 'crn') o.env = {...(o.env || {}), VGC_CRN: '1'};   // common random numbers in the search's samples
+     else if (p === 'bring') o.env = {...(o.env || {}), VGC_BRING: '1'};   // the preview model's odds for unseen picks
+     else if (p === 'pn') o.env = {...(o.env || {}), VGC_PREVIEW_NET: '1'};   // the preview search reads the network
 diff --git a/salamence/src/main.rs b/salamence/src/main.rs
 index 77515bdbd..48d6a6f38 100644
 --- a/salamence/src/main.rs
