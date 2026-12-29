@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-29 13:36 UTC
+Updated: 2026-12-29 14:45 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -32,7 +32,7 @@ This machine runs only a sleep timer (about 2 hours) as a fallback wake-up: noth
 
 | Test | Where | Read | Rule |
 |---|---|---|---|
-| Clean games of the final build with `dcc70495` (units 1 to 19 of 40 done, all count) | all nine since 13:30 | about 14:45 Dec 29 | 4,000 without a fault |
+| **Strength test, first try:** `g2` with `dcc70495` against Salamence v1.6, 16,000 Showdown games, seeds `strength1` + unit, commit `0afe0c6af` (4,100 clean games before it, checked) | all nine, since the manager's go at 14:45 Dec 29 | about 22:00 Dec 29, once, all 80 units: `python3 candidate/match/pairs.py DIR strength1 80` | lower end above 50 = passed |
 
 ## Next steps
 Calendar: strength test as soon as its conditions are met, perhaps on the night of Dec 29, by Jan 7 at the latest; candidate frozen about Jan 8, final test 3.5 to 4.6 days on three machines, reserve to Jan 14.
@@ -41,7 +41,7 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 2. Decided: `dcc70495` fights, 8 bits (the taught wide network had 50.35 ± 0.65 over 16,000 games, not shown).
 3. Keep a refused turn under 3 s in all; fault check of at least 4,000 games on the final base; explain the slowest preview (7,765 ms of 8,000).
 4. No lever is left before the strength test (the taught wide network at preview: 50.43 ± 0.69 over 16,200 games, not shown). Prepared, not started: practice games played by the taught wide network, only on spare machines (`candidate/docs/WIDE_ROUNDS.md`, approved, only after the strength test's first try, over by Jan 4). Due from the builder: what plays on the ladder machine (no AMX), before the final test goes to the owner.
-5. Strength test: 16,000 paired Showdown games against Salamence v1.6, half open and half closed sheets, one verdict, at most two tries, the second at 99%, new seeds and teams; rule in `candidate/docs/STRENGTH_TEST.md`. **It starts only after the manager's go:** builder sends the package (clean units, team counts and hashes, seeds, build commit), manager checks it.
+5. Strength test: 16,000 paired Showdown games against Salamence v1.6, half open and half closed sheets, one verdict, at most two tries, the second at 99%, new seeds and teams; rule in `candidate/docs/STRENGTH_TEST.md`. Go given 14:45 Dec 29 for commit `0afe0c6af`.
 6. Put the final test to the owner; a yes is needed by Jan 7 (see below).
 
 ## Waiting on the owner (unanswered; don't nag)

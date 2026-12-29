@@ -942,3 +942,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Checked by me:** hash of `try1.txt`, 75 different sixes, no overlap with any team file on the builder's branch, Salamence's branch or v1.6 (3,016 known sixes). That no six is in both parts is the builder's word; the reserved teams aren't public.
 - **Risk raised:** the reserved 100 exist only on the builder's machine. Asked for everything needed to draw the same 100 again to be committed (event ids, command, commits, hash).
 - **Clean games:** units 20, 23, 26, 29, 32, 34, 36, 38, 40 without a fault; rest running.
+
+## 2026-12-29 14:40: Go for the strength test's first try
+- **Test:** build `g2` (`r8` with 8 bits, `c128` at preview) against Salamence v1.6 (`8b0896f8a`), 16,000 paired games in real Showdown, 2 s a move, half closed, half open sheets, 75 fresh teams, seeds `strength1` + unit, nine machines, 6 to 7 hours. Commit `0afe0c6af`, rule `candidate/docs/STRENGTH_TEST.md`.
+- **Rule:** one look with all 80 units, by pairs; passed if the lower end is above 50; if the interval by memories reaches 50 that is said in the same sentence.
+- **Clean games recounted by me from the raw files:** 4,100 games (2,100 closed, 2,000 open), 86,963 moves, no fault, slowest move 2,444 ms, preview 6,980 ms, nothing begun again.
+- **Opponent checked:** settings equal those on Salamence's state page for machines with AMX; network files' hashes as in the rule; no newer version (v1.7 failed).
+- **Reserved teams:** the draw is recorded in `teams/draw1.json` and can be repeated; the builder repeated it with the same bytes.
+- **Expected:** builder 65% to pass. True edge 1.0: passes about 8 times in 10; 0.5: about 3 in 10.
