@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-29 18:20 UTC
+Updated: 2026-12-29 23:07 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.4, both on the account StockvishDitto.
 Singles 1.4 (network `h3`, `read=0.3`) has played on the ladder since 06:19 UTC Dec 29.
 Doubles development is on hold until Jan 3, 2027 (owner).
-The network's judgement is far further from the truth than a short search, so it is now to learn from the search. Running: the chain that makes such positions, trains `h5` and judges it. 1.4 stays on the ladder.
+`h5`, which learned from the search, passed the judge. Running: its match against 1.4. 1.4 stays on the ladder.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -20,31 +20,30 @@ The network's judgement is far further from the truth than a short search, so it
 | Singles 1.2 | ended on the ladder | `1149bb506`; on main at `75c9f302a` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; 1.1's network (`f2`, that file as of this commit) | 51.3% +-0.8 over 12,440 games at 1,600 lines against 1.1. Ladder, final: 182-118 in 300 games, performance 2232 +-42, peak 2366; [PLAN](../singles/PLAN.md) |
 | Singles 1.3 | ended on the ladder | `476681597`; on main at `158534604` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; `h1` (`data/net.bin` as of this commit) `904765c6a31b2c52340cab9a8c2202d93f79454f678348d0edfd255a8f81da8f` | against `f2` at 0.3 s: 53.3% +-1.9 (2,364 games). Ladder, final: 367-303 in 670 games, performance 2332 +-28, mean opponent 2292, peak 2514 |
 | Singles 1.4 | in play since 06:19 UTC Dec 29 | `e76db8861`; on main at `5d772611d` | `mcts:steer=0.25:even=1:read=0.3:again=1:net=ditto/singles/data/net.bin:ms=2000`; `ditto/singles/data/net.bin` (`h3`) `8d748eeee5eb864e25b0b744af7c05058f374c1c16f50c5c59385bab485d25e3` | against 1.3 at 0.3 s: 51.4% +-2.6 and 52.7% +-2.6, together 52.1% +-1.8 (2,366 games, [50.2, 53.9]): passed, narrowly; local server: 18 games, 1,307 choices, none refused or left to chance, six engines killed and replaced; `cargo test` passes; ladder at 247 games (15:36 UTC Dec 29): 135-112, performance 2322 +-48, peak 2513, level with 1.3; next at about 500 |
+| Singles 1.5 | candidate, match running | engine as at `535ecd51f` | `h5.keep.bin` `6f706e675f4fff6fdf363f296c89e93ca8dc47cf5eb0b5686e6244ec7a3f0d11`, not in the repository | passed the judge: result loss less `h3` -0.0031 +-0.0016, squared distance from the truth -13.4 +-7.7, policy +0.0053 +-0.0012; engine as the trainer on 10,000 of 10,000 positions |
 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: the `h5` chain (`then5.sh`)
-- **Why**: `truth` (1,763 positions, 9 results each; finished 18:17 UTC Dec 29): distance from the true win chance, points: network `h3` alone 17.1, a 400-line search 13.8, 4,000 lines 13.2 (squared 293, 190, 173; search less network -103 +-21).
-  By the reading set beforehand, the network learns from the search. [around.rs](../singles/src/bin/around.rs) labels positions round about games with a 100-line search, sets known: some 440,000 an hour against 65,000.
-- **Command**: `bash train/scripts/then5.sh` from `ditto/singles/`, run detached ([then5.sh](../singles/train/scripts/then5.sh), works in `/home/user/cache/sin` with `around1`, `arena16`, `sp/h3.keep.bin`).
-- **Chain**: 32 files `sp/a1-NN` ([gen_around.sh](../singles/train/scripts/gen_around.sh), 4 to 5 hours) -> `h5` trained from `h3` on them and rounds 7 and 8, two passes at 5e-4 (about 1 hour) -> judge -> engine check -> match [mh5.sh](../singles/train/scripts/mh5.sh) (up to 3 h 40 min). It stops itself if `h5` fails.
-- **Where and when**: this machine, all four cores (keep it otherwise idle); started 18:20 UTC Dec 29.
-- **Output**: `sp/then5.out`, `sp/h5.out`, `sp/h5.log` in the lab folder; not pushed. **If cut off**: the same command; finished `a1` files are kept, later steps start again.
-- **Rule, set before any of its positions**: judged beside `h3` on the result loss of `g8-40`, `g7-40`, `g6-24`, `g5-8` and on squared distance on `truth`'s positions ([truth_net.py](../singles/train/scripts/truth_net.py)), none trained on. One of the two better with its whole 95% range and neither worse with its whole range.
-  Then the match at 0.3 s, 1.4's exact spec with either network, two runs of 6,600 s (seeds 9701-9704, 9801-9804), the second only if the first is not below 50%, read together: whole 95% interval above 50%, then a clean local server run and `cargo test`: 1.5. No added games.
+### 1. Singles: `h5` against 1.4 (`mh5.sh`, the last step of `then5.sh`)
+- **Why**: `h5` (trained from `h3` on positions a short search judged) passed the judge at 23:05 UTC Dec 29 by both measures. It closes only an eighth of the gap to the search.
+- **Command**: [mh5.sh](../singles/train/scripts/mh5.sh), started by the chain (`bash train/scripts/then5.sh`): 1.4's exact spec with either network (`sp/h5.bin` against `sp/h3.keep.bin`), 0.3 s a choice, two runs of 6,600 s (seeds 9701-9704, 9801-9804).
+- **Where and when**: this machine, all four cores (keep it free until the end); first run started 23:06 UTC Dec 29, ends about 00:56; the second about 02:46 Dec 30.
+- **Output**: `sp/then5.out` in the lab folder (ends "stopped: all done"), not pushed. **If cut off**: `bash ditto/singles/train/scripts/mh5.sh` (not `then5.sh`, which would train again); a run that was cut off starts again from nothing.
+- **Rule, set before any of `h5`'s positions**: a first run below 50%: `h5` has failed, no second run. Else both read together: the whole 95% interval above 50%, then a clean local server run and `cargo test`: 1.5. No added games.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
 1. **Singles: look at 1.4's ladder figures** when the integrator sends them (at about 250 and 500 games).
-2. **Singles: read `sp/then5.out`** when the chain stops; record the judge's figures (and the match's) in PLAN by the rule above.
-3. **Singles: if `h5` passes judge and match**, the local server run and `cargo test`, then 1.5 to the integrator.
-4. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
-5. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
+2. **Singles: read the match** by the rule when it ends and record it in PLAN.
+3. **Singles: if passed, 1.5**: `h5` to `ditto/singles/data/net.bin`, a local server run (a copy of `sd17.sh` with `h5`), `cargo test`, `VERSION` 1.5, message to the integrator.
+4. **Singles: then measure how far `h5` is from the search's figures**, on positions it was trained on and on new ones. Far off on both: the network cannot say it (size, or something it does not see); near on the first only: more such positions.
+5. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
+6. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
    1,000 games; a new version only if the whole 95% interval is above 50% and there is no fault ([LOG](LOG.md)).
-6. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
+7. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
 
 ## Open questions and known faults
 - Round 8: `h4` failed the judge (result loss less `h3` -0.0006 +-0.0019, policy +0.0070 +-0.0012 on the four held-out files): no match. File by file against `h1` the policy still improves on the newest games, the judgement of positions does not ([PLAN](../singles/PLAN.md)).
@@ -83,13 +82,14 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |
-| Same folder: self-play games g0-g8, and `a1-NN` as it comes | several GB | `selfplay`, as in [gen4.sh](../singles/train/scripts/gen4.sh), [gen5.sh](../singles/train/scripts/gen5.sh), [gen6.sh](../singles/train/scripts/gen6.sh), [gen7.sh](../singles/train/scripts/gen7.sh), [gen8.sh](../singles/train/scripts/gen8.sh); g4 (12,000 games) about 1 h 40 min on 4 cores, g5 (12,000) about 3 h, g6 (36,000) some hours, g1-g3 several hours. `.pr` files: `pairs`, minutes |
+| Same folder: self-play games g0-g8, and `a1-NN` (32 files of positions, four to five hours on 4 cores) | several GB | `selfplay`, as in [gen4.sh](../singles/train/scripts/gen4.sh), [gen5.sh](../singles/train/scripts/gen5.sh), [gen6.sh](../singles/train/scripts/gen6.sh), [gen7.sh](../singles/train/scripts/gen7.sh), [gen8.sh](../singles/train/scripts/gen8.sh); g4 (12,000 games) about 1 h 40 min on 4 cores, g5 (12,000) about 3 h, g6 (36,000) some hours, g1-g3 several hours. `.pr` files: `pairs`, minutes |
 | `/home/user/cache/sin`: binaries, one-off scripts, ladder and local-server files | about 1 GB | builds from the branch; kept scripts are in [train/scripts](../singles/train/scripts/README.md) |
 | `ditto/singles/target/release/pool-40000.bin`: the dealt teams 1.1 guesses from | 9 MB | made by the first run of the built program |
 | Helper session's machine, `/home/user/ditto-nets/`: `n2.1000.bin`, `n2.1000.pt` (round 6 starts from it); .bin sha256 a032a8901d0c19feaeaeacde6a1863d8a9414fe711655dad8bd9e935818071b1, .pt 48f0e09a0e01e231b22e26d516a8f5c1451e15fc3787002e7cb9833fc07df66a; both also sent to the owner in that session | 2.2 MB | lost if that container goes; only by round 5 again (32,000 games and training, [LOG](LOG.md)) |
 | `/home/user/cache/sin/sp/h2.pt`, `.bin`: not taken on | 6 MB each | [trh2.sh](../singles/train/scripts/trh2.sh), about 3 h on 4 cores; needs the games above |
 | `/home/user/cache/sin/sp/h3.pt` (`h3.bin` is in the repository as `net.bin`, same weights); `h1.pt` (`h1.bin` is `net.bin` as of `476681597`) | 4 MB each | [trh3.sh](../singles/train/scripts/trh3.sh), about 25 min on 4 cores; needs the games above |
 | `/home/user/cache/sin/sp/truth1.txt`, `.bin`, `.pr`: the positions `h5` is judged on; `h4` | small | `truth1` as in [PLAN](../singles/PLAN.md) and `pairs`; 6,300 s on 4 cores |
+| `/home/user/cache/sin/sp/h5.keep.bin` (= `h5.bin`), `h5.pt`: on trial for 1.5 | 4 MB each | `then5.sh` again, some 6 hours to here; or the training step alone, about 1 hour, from `h3.pt` and the positions |
 | `/home/user/cache/rand`: doubles replays and lab files | 931 MB | from public replays |
 | `/home/user/venv`: Python with PyTorch | 963 MB | install PyTorch and NumPy |
 | `/home/user/smogon/pokemon-showdown`: public Showdown checkout, built (`54ec6f0`) | | clone and build |
