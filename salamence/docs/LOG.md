@@ -793,3 +793,7 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 - **A second match, set before any of its games:** the first was too small to show a gain of this size. The same with 2,000 new sets, seed `bo3b`, about +- 1.9. Same rule, and judged by itself: the 800 sets aren't added to it. With two tries, an engine that is only equal passes about 5 times in 100, not 2.5. If this one fails too, there is no third for v1.6.
 
 **A test from Garchomp's session** (`the_request_overrules_a_seal_beside_an_ally`, their `9d0284324`): the choice is illegal when Showdown leaves one move open, our guess at their Imprison seals it too, and an ally chooses beside it. v1.6 answered legally 12 times of 12; `823bb98dc` and v1.4 (on the ladder now) illegally 12 of 12. The test is in our crate; all 8 pass.
+
+**v1.6 is on the ladder** since 07:07 UTC, Dec 29, in v1.4's place, 250 games with Team S Snow first (integrator). First two games 1-1, no faults, previews "judge both" with 53 and 55 searches.
+
+**Ladder, v1.4's third round, finished** (integrator): 170-80 (68.0%) with Mega Raichu-Y and Mega Staraptor, mean opponent 1863, peak 2115, 17 distinct opponents. The best record of its three rounds but against weaker opponents: by the ladder fit 214 +- 94 points **below** its round with Team S Snow (158-92), level with Team A Fake Out (145-105; -36 +- 76), and +59 +- 71 against Metagross v0.3 with the same team, not shown stronger. Few distinct opponents, so the fits are rough.
