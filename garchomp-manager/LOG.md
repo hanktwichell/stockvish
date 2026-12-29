@@ -959,3 +959,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 ## 2026-12-29 15:27: One fault on our side in the strength test; the match goes on
 - **What (builder's report from faults only):** unit 46, pair 77, second game, turn 10: a Pokemon locked into a used-up move could only Struggle; the engine named a target, the harness filled in the one legal answer. The game wasn't changed. Likely cause, not proven: a move's uses counted wrongly under Pressure, in code shared with Salamence v1.6.
 - **Decision, before any score is known:** the match goes on by its rule. Its result counts for the repaired build only if the repair touches nothing else, a test fails without it, and both programs give the same answers at fixed steps in at least 1,000 recorded turns without a used-up move. Otherwise a new strength test. The 4,000 clean games start again either way.
+
+## 2026-12-29 16:11: Second fault in the strength test, on Salamence's side; the repair rule made exact
+- **What (builder's report):** unit 74, pair 17, first game, turn 10: Salamence's Tinkaton, encored on Gigaton Hammer, had struggled; the Hammer was open again, the engine answered Struggle, the stand-in chose. Shared code, so ours has it too. 3,400 of 16,000 games done when it was logged, one fault on each side.
+- **Asked:** does the rule for carrying the result over to the repaired build cover this repair?
+- **Read by me:** the patch beside `main.rs`. The Struggle repair acts only where nothing fits. The second one also acts in turns the old program mends by itself, against the builder's own description.
+- **Decision, no score known:** covered, if it moves into a step that runs only where the old program found no fitting choice. Condition 1 now reads: different answers only in turns the old program marks "odd". Two tests, 1,000 recorded turns with equal answers, plus all "mended" turns that can be found. Otherwise a new strength test.
+- **Also asked:** the verdict once more without the pairs that had a fault, described only.
+- **Disclosed by the builder:** while reading the fault's log it saw how one game was going. No score seen.
