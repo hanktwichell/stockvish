@@ -1,0 +1,262 @@
+|t:|1798527188
+|gametype|doubles
+|player|p1|Opponent|101|1884
+|player|p2|StockvishTyranitar|265|1906
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798527196
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798527198
+|switch|p2a: Incineroar|Incineroar, L50, F|201/201
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Golisopod|Leech Life|p2a: Incineroar
+|-damage|p2a: Incineroar|116/201
+|
+|upkeep
+|turn|2
+|
+|t:|1798527201
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|move|p2a: Incineroar|Fake Out|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|turn|3
+|
+|t:|1798527204
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|165/195
+|move|p1b: Heatran|Heat Wave|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|124/195
+|
+|upkeep
+|turn|4
+|
+|t:|1798527208
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|151/207
+|move|p2a: Basculegion|Wave Crash|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2a: Basculegion|123/195|[from] Recoil
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1798527210
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|5
+|
+|t:|1798527213
+|switch|p2a: Incineroar|Incineroar, L50, F|116/201
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Heatran|atk|1
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Heatran|Heat Wave|p2a: Incineroar|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Incineroar|83/201
+|-damage|p2b: Kingambit|1/207
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|133/201|[from] item: Sitrus Berry
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Heatran
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|15/100
+|-damage|p2b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798527216
+|switch|p2b: Floette|Floette-Eternal, L50, F|181/181
+|turn|6
+|
+|t:|1798527218
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2b: Floette|Dazzling Gleam|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Sneasler|36/100
+|-damage|p1b: Heatran|5/100
+|move|p1b: Heatran|Earth Power|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|19/201
+|move|p2a: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Incineroar|1/201|[from] Recoil
+|
+|upkeep
+|
+|t:|1798527219
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|100/100
+|turn|7
+|
+|t:|1798527221
+|switch|p2a: Basculegion|Basculegion, L50, M|123/195
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Floette|Dazzling Gleam|p1a: Golisopod|[spread] 
+|-activate|p1a: Golisopod|move: Protect
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798527223
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p2a: Basculegion|Aqua Jet|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p2b: Floette|Moonblast|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|70/100
+|move|p1a: Golisopod|Iron Head|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|
+|upkeep
+|
+|t:|1798527224
+|switch|p2b: Incineroar|Incineroar, L50, F|1/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|turn|9
+|
+|t:|1798527226
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798527228
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|53/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Incineroar|Parting Shot|p1a: Golisopod
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1a: Golisopod|spa|1
+|
+|upkeep
+|turn|11
+|
+|t:|1798527230
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|38/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Incineroar|Parting Shot|p1a: Golisopod
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1a: Golisopod|spa|1
+|
+|upkeep
+|turn|12
+|
+|t:|1798527232
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|20/100y
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2b: Incineroar|Parting Shot|p1a: Golisopod
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1a: Golisopod|spa|1
+|
+|upkeep
+|turn|13
+|
+|t:|1798527234
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|6/100
+|move|p2b: Incineroar|Parting Shot|p1a: Golisopod
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1a: Golisopod|spa|1
+|move|p1a: Golisopod|Leech Life|p2b: Incineroar
+|-damage|p2b: Incineroar|0 fnt
+|-heal|p1a: Golisopod|7/100|[from] drain|[of] p2b: Incineroar
+|faint|p2b: Incineroar
+|
+|upkeep
+|turn|14
+|
+|t:|1798527237
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-activate|p1a: Golisopod|move: Protect
+|
+|upkeep
+|turn|15
+|
+|t:|1798527240
+|move|p2a: Basculegion|Aqua Jet|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishTyranitar

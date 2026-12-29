@@ -1,0 +1,218 @@
+|t:|1798527808
+|gametype|doubles
+|player|p1|Opponent|101|1834
+|player|p2|StockvishSalamence|102|1946
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798527816
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798527818
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|move|p2b: Rillaboom|Fake Out|p1a: Regidrago
+|-crit|p1a: Regidrago
+|-damage|p1a: Regidrago|73/100
+|cant|p1a: Regidrago|flinch
+|move|p2a: Milotic|Hypnosis|p1a: Regidrago
+|-status|p1a: Regidrago|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Regidrago|79/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798527821
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|cant|p1a: Regidrago|slp
+|move|p2b: Rillaboom|Wood Hammer|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|21/100 slp
+|-damage|p2b: Rillaboom|155/207|[from] Recoil
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|move|p1b: Golisopod|Leech Life|p2a: Milotic
+|-damage|p2a: Milotic|114/202
+|
+|-heal|p1a: Regidrago|27/100 slp|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|167/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|126/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|138/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798527823
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|1/100 slp
+|cant|p1a: Regidrago|slp
+|move|p2a: Milotic|Hypnosis|p1b: Golisopod|[miss]
+|-miss|p2a: Milotic|p1b: Golisopod
+|move|p1b: Golisopod|Leech Life|p2a: Milotic
+|-damage|p2a: Milotic|48/202
+|
+|-heal|p1a: Regidrago|7/100 slp|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|179/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|60/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|72/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798527825
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Milotic|Hypnosis|p1b: Golisopod
+|-status|p1b: Golisopod|slp|[from] move: Hypnosis
+|cant|p1b: Golisopod|slp
+|
+|-heal|p2b: Rillaboom|191/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|84/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|96/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798527826
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798527829
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|-curestatus|p1b: Golisopod|slp|[msg]
+|move|p1b: Golisopod|Leech Life|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|109/162
+|
+|-heal|p2a: Milotic|108/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|120/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798527832
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|60/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Basculegion|Last Respects|p2a: Milotic
+|-damage|p2a: Milotic|56/202
+|move|p2a: Milotic|Hypnosis|p1b: Golisopod
+|-status|p1b: Golisopod|slp|[from] move: Hypnosis
+|cant|p1b: Golisopod|slp
+|
+|-heal|p2a: Milotic|68/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798527834
+|cant|p1b: Golisopod|slp
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|20/100y slp
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|67/162
+|move|p2a: Milotic|Muddy Water|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Basculegion|1
+|-crit|p1a: Basculegion
+|-damage|p1a: Basculegion|80/100
+|-damage|p1b: Golisopod|1/100 slp
+|
+|-heal|p2a: Milotic|80/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798527836
+|-curestatus|p1b: Golisopod|slp|[msg]
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|-damage|p2b: Staraptor|15/162|[from] Recoil
+|move|p2a: Milotic|Coil|p2a: Milotic
+|-boost|p2a: Milotic|atk|1
+|-boost|p2a: Milotic|def|1
+|-boost|p2a: Milotic|accuracy|1
+|
+|-heal|p2a: Milotic|92/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798527837
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|turn|9
+|
+|t:|1798527839
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Staraptor|Close Combat|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Golisopod
+|move|p2a: Milotic|Hypnosis|p1a: Heatran
+|-status|p1a: Heatran|slp|[from] move: Hypnosis
+|cant|p1a: Heatran|slp
+|
+|-heal|p2a: Milotic|104/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798527841
+|-curestatus|p1a: Heatran|slp|[msg]
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|move|p2a: Milotic|Muddy Water|p1a: Heatran
+|-activate|p1a: Heatran|move: Protect
+|
+|-heal|p2a: Milotic|116/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798527843
+|move|p2b: Staraptor|Close Combat|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Heatran
+|
+|win|StockvishSalamence
