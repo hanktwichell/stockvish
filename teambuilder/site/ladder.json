@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 91,
+  "up": 87,
   "at": "2026-12-29T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,14 +128,8 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2469,
+    "games": 2472,
     "weak": [
-     {
-      "mon": "Tyranitar",
-      "w": 162,
-      "l": 108,
-      "pts": -7
-     },
      {
       "mon": "Volcarona",
       "w": 24,
@@ -147,6 +141,12 @@
       "w": 42,
       "l": 29,
       "pts": -7
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 163,
+      "l": 108,
+      "pts": -6
      },
      {
       "mon": "Flamigo",
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
-      "mon": "Whimsicott",
-      "w": 53,
-      "l": 26,
-      "pts": 10
-     },
-     {
       "mon": "Kingambit",
       "w": 168,
       "l": 93,
+      "pts": 10
+     },
+     {
+      "mon": "Froslass",
+      "w": 71,
+      "l": 35,
       "pts": 10
      }
     ]
@@ -1668,15 +1668,15 @@
       "pts": 8
      },
      {
-      "mon": "Raichu",
-      "w": 63,
-      "l": 31,
-      "pts": 7
-     },
-     {
       "mon": "Basculegion",
       "w": 136,
       "l": 79,
+      "pts": 7
+     },
+     {
+      "mon": "Raichu",
+      "w": 63,
+      "l": 31,
       "pts": 7
      }
     ]
@@ -1973,7 +1973,7 @@
     }
    ],
    "foes": {
-    "games": 961,
+    "games": 962,
     "weak": [
      {
       "mon": "Sylveon",
@@ -1988,22 +1988,22 @@
       "pts": -8
      },
      {
-      "mon": "Farigiraf",
-      "w": 57,
-      "l": 70,
-      "pts": -7
-     },
-     {
       "mon": "Charizard",
       "w": 93,
       "l": 99,
+      "pts": -7
+     },
+     {
+      "mon": "Farigiraf",
+      "w": 57,
+      "l": 70,
       "pts": -7
      }
     ],
     "good": [
      {
       "mon": "Milotic",
-      "w": 85,
+      "w": 86,
       "l": 20,
       "pts": 14
      },
@@ -2671,15 +2671,15 @@
       "pts": -8
      },
      {
-      "mon": "Froslass",
-      "w": 24,
-      "l": 30,
-      "pts": -6
-     },
-     {
       "mon": "Salamence",
       "w": 23,
       "l": 33,
+      "pts": -6
+     },
+     {
+      "mon": "Froslass",
+      "w": 24,
+      "l": 30,
       "pts": -6
      }
     ],
@@ -2703,9 +2703,9 @@
       "pts": 8
      },
      {
-      "mon": "Raichu",
-      "w": 40,
-      "l": 18,
+      "mon": "Farigiraf",
+      "w": 27,
+      "l": 14,
       "pts": 8
      }
     ]
@@ -3021,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-29T01:08:24.000Z",
+ "trialsTo": "2026-12-29T01:22:08.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3040,7 +3040,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 719,
+    "games": 720,
     "weak": [
      {
       "mon": "Delphox",
@@ -4407,14 +4407,8 @@
    },
    "sim": null,
    "foes": {
-    "games": 2469,
+    "games": 2472,
     "weak": [
-     {
-      "mon": "Tyranitar",
-      "w": 162,
-      "l": 108,
-      "pts": -7
-     },
      {
       "mon": "Volcarona",
       "w": 24,
@@ -4426,6 +4420,12 @@
       "w": 42,
       "l": 29,
       "pts": -7
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 163,
+      "l": 108,
+      "pts": -6
      },
      {
       "mon": "Flamigo",
@@ -4584,14 +4584,8 @@
    },
    "sim": null,
    "foes": {
-    "games": 2469,
+    "games": 2472,
     "weak": [
-     {
-      "mon": "Tyranitar",
-      "w": 162,
-      "l": 108,
-      "pts": -7
-     },
      {
       "mon": "Volcarona",
       "w": 24,
@@ -4603,6 +4597,12 @@
       "w": 42,
       "l": 29,
       "pts": -7
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 163,
+      "l": 108,
+      "pts": -6
      },
      {
       "mon": "Flamigo",
@@ -4782,9 +4782,9 @@
       "pts": -13
      },
      {
-      "mon": "Charizard",
-      "w": 72,
-      "l": 89,
+      "mon": "Torkoal",
+      "w": 20,
+      "l": 30,
       "pts": -11
      }
     ],
