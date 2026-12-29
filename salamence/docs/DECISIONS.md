@@ -293,3 +293,7 @@ entry that overturns one names it.
 - What: the integrator is asked to put v1.6 in v1.2's place on best of three: same team, a new memory file of its own, their open-sheet check first. Not yet confirmed; v1.2 plays there until then. (v1.6 has been on the normal ladder since 07:07.)
 - Why: by D61's rule it passed: 1,057 of 2,000 sets, 52.8% ± 1.9, lower end 50.9, no engine fault. The first match stays reported as not passed (52.4% ± 3.0); the gain is small and came at the second try. The switch follows D58.
 - Decided: session, by the rule and the owner's standing instruction.
+
+## D63. v1.6 is on best of three (Dec 29, 07:46). Completes D62
+- What: the integrator confirmed that v1.6 has played best of three since 07:46 UTC in v1.2's place, with a new memory file of its own, after their open-sheet check (15 games, no fault). v1.2 is off the ladder: 583-417 in 1,000 matches.
+- Decided: done by the integrator, under D58 and D62.
