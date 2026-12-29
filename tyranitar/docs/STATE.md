@@ -38,8 +38,8 @@ against v1.12's, both 2 s, same random fours, everything known, 800 games each, 
 - **New code, not pushed**, in `S/w14/root`: `tyranitar/src/policy.rs` (value network's reading of the Pokémon as a warm start, then a reading of each
   action, pairs scored together), `src/value.rs` split into front and rest, `src/search.rs` `Limits::see` (actions a side below the root by the network)
   and `first` (at the root), 0 = v1.12's way; `tyranitar/tools/policy.py` (trainer); `salamence/panel/src/bin/rows.rs` (makes the rows).
-- **Rows:** `pol/a.rows` deleted; remade in 1 minute with `rows.rs` (seed 11, 130,000 games): quick games of Salamence v1.5's bare policy with 5-25%
-  random moves, its chances as the target. First teacher is its published network; later our own searches can teach it.
+- **Rows** (`a.rows`, deleted; `rows.rs`, seed 11, 130,000 games remakes it in 1 minute): Salamence v1.5's bare policy playing with 5-25% random moves,
+  its chances as the target. First teacher is its published network; later our own searches can teach it.
 
 **Swap tests done** (`S/w14/swap.sh`, `swap2.sh`; simulator, everything known, Versus's 15 teams, outputs not pushed):
 - `swap_pv`: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against our preview (7.5 s), same moves: **49.7% ± 2.4** for theirs over
@@ -53,12 +53,8 @@ against v1.12's, both 2 s, same random fours, everything known, 800 games each, 
   simulator and the rest of their search give nothing measurable. `stray1` (their line-picking in our search) stopped at 29 of 800 to free the
   machine: no result, nothing tried and failed. Mean depth at 2 s is about the same (1.9 and 1.8).
 
-**Last match, `m14`** (`cand14` against v1.12, 2 s; `python3 S/w14/match14.py`): 763-837, **47.7% ± 2.4**, open 46.5, hidden 48.9; failed, not extended
-(would have needed 55.8% of the next 1,600). Its screen (`leaks1`) was a 0.5 s gain that did not hold at 2 s: **read the `leaks` tool only at 2 s now**.
-
-**Earlier diagnostics against Salamence v1.5** (done; details in [DECISIONS.md](DECISIONS.md)): in Versus's games 4 to 5 points are lost in the turns
-after preview. Harness at 0.5 s, open: normal 44.2 ± 3.4, their stat points told 46.4, stat points and back pair 46.0 (800 games each); simulator with
-Salamence's full match settings 47.9 ± 2.3. So hidden information is at most a couple of points, and no harness fault is shown or ruled out.
+**Last match, `m14`** (`cand14` against v1.12, 2 s): 763-837, **47.7% ± 2.4**; failed, not extended. Its screen was a 0.5 s gain that did not hold at
+2 s: **read the `leaks` tool only at 2 s now**. Earlier diagnostics (turns after preview, hidden information, settings): [DECISIONS.md](DECISIONS.md).
 
 **v1.12 on the ladder** (Integrator's figures), opponent-adjusted differences:
 
