@@ -302,3 +302,9 @@ entry that overturns one names it.
 - The choice: stop at v1.6 and leave new gains to Garchomp (the session's recommendation), or keep working toward v1.7.
 - As it stands: no answer yet. The standing request "keep going through v1.10" holds until the owner answers. Garchomp's STATE says "there will be no Salamence v1.7"; the owner hasn't said so in this session.
 - Decided: owner's to decide.
+
+## D65. Open question, not decided: side-by-side ladder test of v1.4 and v1.6 (Dec 29, about 23:00)
+- The choice: v1.4 and v1.6 taking turns on the ladder over the same hours with Team S Snow, 250 games each, or leave v1.6 alone there.
+- Why asked: v1.6's first round (170-80) shows no gain over v1.4; `ladder_fit.py` says -173 ± 106, equal-rating bands say level (-0.0 ± 10.1 points); neither weaker nor equal is shown. The rounds were on different days against different opponents. It puts an old version back for a time, against D58's rule.
+- As it stands: no answer yet; v1.6 goes on with Team A Fake Out. The question of stopping at v1.6 (D64) is also still open.
+- Decided: owner's to decide.
