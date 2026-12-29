@@ -950,3 +950,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Opponent checked:** settings equal those on Salamence's state page for machines with AMX; network files' hashes as in the rule; no newer version (v1.7 failed).
 - **Reserved teams:** the draw is recorded in `teams/draw1.json` and can be repeated; the builder repeated it with the same bytes.
 - **Expected:** builder 65% to pass. True edge 1.0: passes about 8 times in 10; 0.5: about 3 in 10.
+
+## 2026-12-29 14:43: Strength test running; ladder-machine plan accepted
+- **Running** on all nine machines since 14:40 to 14:43, commit `0afe0c6af`, end about 21:30.
+- **Ladder-machine plan read** (`candidate/docs/LADDER_MACHINE.md`, 7d7f4360a): same settings there, preview fits by Salamence's own timing (median 32 searches, at most 7.34 s); whether `r8`'s gain holds at 1,600 to 1,800 steps a move has never been played.
+- **Decision:** the check (16,000 simulator games by fixed steps, about three hours, lower end above 50) is approved. After a passed strength test it runs before the practice games by the wide network; after a missed one, after them. It changes nothing in the build. No ladder play is approved.
