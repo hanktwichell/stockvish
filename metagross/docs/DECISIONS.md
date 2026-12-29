@@ -72,3 +72,11 @@ Not read as covering pull requests, `engine/`, or best-of-three changes the inte
 **What:** `../exp/hard/README.md`, rule fixed before any result. **Loosens** "nothing is trained on games with Salamence" (Dec 25): the positions are
 used as starting points, but no move, value or result of Salamence. The owner was asked for a trial aimed at those positions and said yes.
 **Why:** more time, search settings, larger networks and other self-play gave nothing; what the network is shown is what is left.
+
+## 2026-12-29 · Dropped: self-play from positions lost to Salamence (session, by the rule set beforehand)
+**Outcome:** two runs together 50.1% ± 0.9 against ordinary self-play, 50.2% ± 1.3 against n122. n122 stays.
+
+## 2026-12-29 · Measure memory on open sheets (session)
+**What:** `past=1:own=1`, harness `mem=FILE:own:`, against Salamence v1.3, 300 pairs an arm; rule in `../results/memory/README.md`.
+**Why:** memory is the only thing that has gained lately, and best of three still plays without it. Memory of one set alone showed nothing (`../results/sets/`);
+opponents who return are a different case.

@@ -1,13 +1,13 @@
 # Metagross: state
 
-Updated: 2026-12-29 06:40 UTC
+Updated: 2026-12-29 11:30 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
 Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from scratch; it shares only the simulator and the match tools.
 v0.3 (opponent memory, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
-Now running: a small trial for a stronger network.
+Now running: memory on open sheets.
 
 ## Versions
 Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd5904ca6639b4591aafac049f2ef03efc`.
@@ -27,16 +27,15 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-**A small trial for a stronger network** (owner's yes, Dec 29): self-play started from positions where we lose to Salamence, against as much ordinary
-self-play. Question, arms and the rule set beforehand: [`../exp/hard/README.md`](../exp/hard/README.md).
-- Command, from `metagross/`: `exp/hard/run.sh`; run again after a stop, finished stages are skipped. Needs `pip install torch` (CPU) and both builds
-  (`metagross/`, `metagross/panel/`). About 3 hours on 4 cores; started 06:40 UTC Dec 29.
-- First run open (50.6% ± 1.3 against plain, 50.8% ± 1.9 against n122): then the one repeat, `exp/hard/run.sh data/hard2 1000`, about 3 hours.
-- Output: `data/hard/` (ignored by git; `log.txt` has the results). Only on this machine until recorded.
+**Opponent memory on open sheets**, against Salamence v1.3, full time, 300 pairs an arm. Rule set beforehand: `../results/memory/README.md`, "Open sheets".
+- Command, from `metagross/`: `results/memory/run_open.sh`; again after each stop until it prints 600 and 600. About 5 hours of play; started about 11:30 UTC Dec 29.
+- Output: `/home/user/w/full-s13-open/` (this machine only until recorded). Then `python3 match/compare_arms.py OUT/mem OUT/base`.
+
+**Finished:** the small trial for a stronger network, dropped (`../exp/hard/README.md`): 50.1% ± 0.9 and 50.2% ± 1.3. n122 stays.
 
 ## Next steps
-1. Finish the trial above and follow its rule. Search time and search settings gave nothing: these engines are limited by their networks.
-2. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion); memory on open sheets; the four memory parts apart.
+1. Finish the match above and follow its rule; if memory helps, v0.4 for best of three after a no-AMX timing check. Search time and search settings gave nothing: these engines are limited by their networks.
+2. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion); the four memory parts apart.
 
 Waiting on others: the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).
 The integrator is reached through pull request 3.

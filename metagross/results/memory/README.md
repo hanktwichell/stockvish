@@ -64,3 +64,10 @@ The four parts apart (`past`, `own`, `recall`, harness `bk`); open sheets. (Play
 To resume: `versus/setup.sh` as in `match/mg.sh`'s head, a file with the first six teams of `teams/dev.txt`,
 then `run_full.sh d18` (edit its paths; rerun until both arms hold 300 pairs) and `run_part.sh TAG HARNESS_SPEC ENGINE_KEYS` for one
 fast arm, e.g. `run_part.sh past "mem=MEM:" ":past=1"`.
+
+## Open sheets (written before the first game, Dec 29)
+`run_open.sh`: Salamence v1.3 with its own memory, open sheets, 2 s a move, 8 s preview, the same six returning teams, 300 pairs an arm, same pairs.
+Ours: `MG_SET=past=1:own=1`, harness `mem=FILE:own:` (`recall`, `bk`, `belief` and `blind` are for closed sheets); without: v0.2's open-sheet play. No score read before both arms are full.
+- *Helps*: the whole 95% range of with minus without is above 0, and no new trouble. Then the checks for v0.4 on best of three (no-AMX timing).
+- *Otherwise*: not shown; best of three stays without memory. No extension of this match.
+- What it can't tell: single games between six teams, not sets; and engines, not people.
