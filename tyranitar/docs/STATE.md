@@ -27,16 +27,14 @@ Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `drago
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17.
 
 ## Running now
-**`S/w14/swap.sh`: the swap test, running** detached since 03:15 UTC Dec 29, one arm after the other: simulator, everything known, Versus's 15 teams,
-4 threads. Patched `panel`, new spec `mix=PREVIEW|MOVES`. Outputs not pushed; per-game lines in the `.err` files. A partial arm can't be resumed; run
-`swap.sh` again and finished arms are skipped.
+**`S/w14/swap.sh`: the swap test, running** detached since 03:15 UTC Dec 29, arm after arm: simulator, everything known, Versus's 15 teams, 4 threads,
+new spec `mix=PREVIEW|MOVES`. Outputs not pushed (games in `.err`). A partial arm can't resume; rerun `swap.sh` and finished arms are skipped.
 - (a) `swap_pv`: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against v1.12's own preview (7.5 s) with the same moves; 1,600
   games, seed 7401; due about 06:10. Result `swap_pv.txt`, marker `swap_pv.done`.
 - (b) `swap_mv`: Salamence v1.5's moves against ours, both 2 s, both from the same random fours and leads; 1,200 games, seed 7402; due about 09:30.
-  `swap_mv.txt`, `swap_mv.done`. Replaces the "our preview with their moves" arm planned first: same question, less noise. (The Dec 28 version: ours
-  46.7% ± 3.5 over 600 games on other teams.)
-- **Why:** Dragonite's session found Salamence's preview alone worth 561-439 there, while our look at starting positions (below) pointed at the turns.
-- **Rule, fixed beforehand:** the half clearly above 50% for Salamence is what v1.13 rebuilds; if both, the larger first; if neither, look in the harness.
+  `swap_mv.txt`, `swap_mv.done`. Replaces the "our preview with their moves" arm planned first: less noise. (Dec 28's version: ours 46.7% ± 3.5,
+  600 games, other teams.)
+- Why: Dragonite found Salamence's preview alone worth 561-439 there; our look at starting positions (below) pointed at turns. **Rule, fixed beforehand:** the half clearly above 50% for Salamence is what v1.13 rebuilds; if both, the larger first; if neither, look in the harness.
 
 **Last match, `m14`** (`cand14` against v1.12, 2 s, 100 tournament teams; `python3 S/w14/match14.py`): 763-837, **47.7% ± 2.4, z -1.85**; open 46.5 ± 3.5,
 hidden 48.9 ± 3.5; no errors. Failed; not extended: the bar at 3,200 needed about 893 of the next 1,600 (55.8%), and it was behind open and hidden. The screen that picked it (`leaks1`, both engines and our other settings choosing in the same 2,800
