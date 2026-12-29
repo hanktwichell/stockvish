@@ -3140,3 +3140,11 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - **Clean:** 325,023 moves, two faults, one on each side (units 46 and 74, both known), four choices refused for something hidden, slowest move 2,747 ms, slowest preview 7,073 ms, no pair begun again. Without the two pairs with a fault the score is the same: 50.78 ± 0.68 [50.09, 51.46] over 15,996.
 - **What it does not say:** nothing about the final test's bars (60% as the goal, eight matches), about people, or about the ladder machine. An edge of this size is about one game in 130.
 - Raw files were committed before the look (`fa960006b`); outputs: [`verdict.txt`](../results/phase1/strength1/verdict.txt), [`without.txt`](../results/phase1/strength1/without.txt).
+
+### 21:11 UTC: strength test PASSED (manager's recount), and the check at the ladder machine's steps starts
+
+- **Recount** by the manager with a script of its own on all 80 raw files: 50.775 ± 0.685 [50.09, 51.46], the same figures as mine. By matchups of teams [50.07, 51.48]; without any one of the 75 teams between 50.67 and 50.93.
+- **The wording that may be used:** "The build of `0afe0c6af` beats Salamence v1.6 on fresh teams at 2 s on machines with AMX, by 0.8 ± 0.7 points, both sheet kinds together. Closed sheets alone: not shown." It is not the final test and not a version yet. Best estimate of our edge from now on: 0.8 (before: 1.1).
+- **The count of levers stays:** 13 failed, 1 kept. This was a test of the whole build, not of one piece.
+- **Repair of the two faults:** compiles; six tests pass; without `starve` only its test fails, without `unbar` only its test fails. The comparison on recorded turns comes next.
+- **Now:** the check at the ladder machine's steps, by [`LADDER_MACHINE.md`](LADDER_MACHINE.md): 16,200 simulator games on nine machines, seeds 49000 + 100 N + lot, one look. `lab/rounds/slow.sh` tried here on 16 games with seeds 54001 and 54002 (deleted, not part of anything): it works. With the smaller edge I lower my odds that it is shown from 75% to 60%.
