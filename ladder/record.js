@@ -275,8 +275,8 @@ function results(games, ownGames = 0) {
     });
   }
   // one hand-picked team and play style at a time, on the version's own account
-  for (const v of VERSIONS.filter(v => v.aces)) {
-    const x = v.aces; out.push(`## ${x.account}: ${v.label || 'Stockvish Dragonite v' + v.version}'s picks`, '', `One team and play style at a time, ${x.per} games each, then the next pick.${x.standIn ? ` ${x.standIn} plays them until ${x.account} has Showdown's bot rank.` : ''}`, '', '| Round | Team | Style | Record | Why |', '|---|---|---|---|---|');
+  for (const [v, x] of VERSIONS.flatMap(v => [v.aces, v.side].filter(Boolean).map(x => [v, x]))) {
+    out.push(`## ${x.account}: ${v.label || 'Stockvish Dragonite v' + v.version}'s picks`, '', x === v.side ? `${x.rounds.length} teams shuffled together, ${x.per} games each.` : `One team and play style at a time, ${x.per} games each, then the next pick.${x.standIn ? ` ${x.standIn} plays them until ${x.account} has Showdown's bot rank.` : ''}`, '', '| Round | Team | Style | Record | Why |', '|---|---|---|---|---|');
     x.rounds.forEach((r, i) => { const gs = games.filter(g => g.version === v.version && g.arm === r.arm); out.push(`| ${i + 1} | ${r.team} | ${r.style} | ${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length} | ${r.why} |`); });
     out.push(''); }
   // every team in every play style, the weaker pairs dropped after each round
