@@ -1,14 +1,14 @@
 {
- "version": "tyranitar-1.12",
- "client": "1.8",
- "trust": "0.9/0.02/0.05/0.95",
- "ladder": "open",
- "per": 1000,
- "combos": [
-  {
-   "file": "t-00.txt",
-   "arm": "bo3-1",
-   "spec": "eng:2000:ots:pv=7500:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/bo3/mem-tyranitar-v1.8.json:mw=0.9/4/0.35:own:op:tp:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/tyranitar-v1.12/tyranitar-engine"
-  }
- ]
+  "version": "tyranitar-1.12",
+  "client": "1.8",
+  "trust": "0.9/0.02/0.05/0.95",
+  "ladder": "open",
+  "per": 5000,
+  "combos": [
+    {
+      "file": "t-00.txt",
+      "arm": "bo3-1",
+      "spec": "eng:2000:ots:pv=7500:ad:mem=/tmp/claude-0/s/101101452924/scratchpad/ladder/bo3/mem-tyranitar-v1.8.json:mw=0.9/4/0.35:own:op:tp:path=/tmp/claude-0/s/101101452924/scratchpad/ladder/tyranitar-v1.12/tyranitar-engine"
+    }
+  ]
 }
