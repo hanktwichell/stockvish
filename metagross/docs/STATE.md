@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-29 21:06 UTC
+Updated: 2026-12-29 23:25 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -29,7 +29,7 @@ question; post commit, player line, settings and files on PR 3, and test at the 
 
 ## Running now
 **Teaching the network the search's judgement**: why, trial and rule in [`../exp/distil/README.md`](../exp/distil/README.md).
-From `metagross/`, after building it: `exp/distil/run.sh` (about 2.5 hours, started 21:06 UTC Dec 29; run it again after a stop, finished stages are skipped). Output `data/distil/`, this machine only.
+From `metagross/`, after building it: `exp/distil/run.sh` (about 2.5 hours, started 21:06 UTC Dec 29; restarted 23:05 for its last two matches; run it again after a stop, finished stages are skipped). Output `data/distil/`, this machine only.
 
 **Finished Dec 29:** expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
