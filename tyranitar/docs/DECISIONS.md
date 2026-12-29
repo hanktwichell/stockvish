@@ -349,3 +349,14 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - The session's quick fit on the same games: -37 against v1.10 (no error). Few different opponents (15 and 17), so such fits lean on few accounts.
 - No sign that regular opponents learn to beat us since v1.11 always plays the likeliest move (won minus expected, by times met).
 - Next round, started by the Integrator: `t-forge-floette-kingambit` with our spreads, 250 games.
+
+## 2026-12-29: cand14 failed; leaks settings are read only at 2 s from now on (session)
+- m14, against v1.12 at 2 s: 763-837, 47.7% ± 2.4, z -1.85; open 46.5 ± 3.5, hidden 48.9 ± 3.5; no errors. Dropped, not sent; not extended to 3,200.
+- Again a gain measured at 0.5 s that did not hold at 2 s, so from now on the leaks tool's settings are only read at 2 s.
+
+## 2026-12-29: swap test of preview and moves, rule fixed before it starts (session)
+- In the simulator, open information, against v1.12 whole, 1,600 games each: (a) Salamence v1.5's team preview with our moves; (b) our preview with
+  Salamence v1.5's moves.
+- Why: Dragonite's session found Salamence's preview alone worth 561-439 there, while our own look at starting positions pointed at the turns.
+- Rule: the half whose swap is clearly above 50% is what v1.13 rebuilds; if both are, the larger one first; if neither, both halves are about level in
+  the simulator and the gap has to be looked for in the harness.
