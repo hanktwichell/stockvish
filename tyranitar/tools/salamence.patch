@@ -1,0 +1,289 @@
+Measuring tools for the move-choosing network (src/policy.rs), as a patch on salamence/ of commit abb5fe5d7 (main, 28 Dec 2026); not for merging into salamence/.
+panel: engine against engine in the simulator, with parts of one swapped into the other; panel/src/bin/rows.rs: training rows for tools/policy.py.
+Apply in a copy of the repository, from its parent folder's point of view: patch -p1 < tyranitar/tools/salamence.patch
+Build: cd salamence/panel; RUSTFLAGS="-C target-cpu=native" cargo build --release
+Rows: rows OUT 130000 4 11 salamence/nets/v15-battle.bin tyranitar/data/teams.txt salamence/teams/dev.txt
+
+diff -ruN -x target -x Cargo.lock orig/salamence/panel/Cargo.toml root/salamence/panel/Cargo.toml
+--- a/salamence/panel/Cargo.toml
++++ a/salamence/panel/Cargo.toml
+@@ -14,3 +14,7 @@
+ [profile.release]
+ opt-level = 3
+ lto = "thin"
++
++[[bin]]
++name = "leaks"
++path = "src/bin/leaks.rs"
+diff -ruN -x target -x Cargo.lock orig/salamence/panel/src/bin/leaks.rs root/salamence/panel/src/bin/leaks.rs
+--- a/salamence/panel/src/bin/leaks.rs
++++ a/salamence/panel/src/bin/leaks.rs
+@@ -0,0 +1,37 @@
++//! `leaks TEAMS NETDIR GAMES THREADS SEED ROLLS OUT SPEC;SPEC;...`: whose choice is better in the same position? Positions come from quick games between
++//! the first two specs' engines; every spec then chooses for both seats, and each choice is played on by Salamence's policy ROLLS times against what the
++//! first two specs chose for the other seat. The first spec is Tyranitar, the second Salamence. A line per seat: turn, spec's choice and its share, ...
++//! tyr:MS[:root=..:one=..:joint=..:widen=..:explore=..:trust=..:hold=..:shy=..:judge=FILE]
++#[allow(dead_code)]
++#[path = "../main.rs"]
++mod panel;
++use std::{io::Write, sync::{atomic::{AtomicUsize, Ordering}, Mutex}};
++use tyranitar::player::Mind;
++use vgc::{rng::{Rng, Xoshiro}, search::player::Player, sim::{choice::Choice, Ctx}, state::*};
++fn mind(spec: &str) -> Option<(&'static Mind, u64)> {
++    let x = spec.strip_prefix("tyr:")?; let mut it = x.split(':'); let ms = it.next()?.parse().ok()?; let mut m = Mind::standard();
++    for kv in it { let (k, v) = kv.split_once('=').expect(kv); let f = || v.parse::<f32>().expect(kv); match k { "root" => m.base.root = f() as usize, "one" => m.base.one = f() as usize, "joint" => m.base.joint = f() as usize, "widen" => m.base.widen = f(), "explore" => m.base.explore = f(), "trust" => m.base.trust = f(), "hold" => m.hold = f() as usize, "shy" => m.shy = f(), "sharp" => m.sharp = f(), "press" => m.press = f(), "judge" => m = m.judged_by(v), _ => panic!("{kv}") } }
++    Some((Box::leak(Box::new(m)), ms))
++}
++fn main() {
++    let a: Vec<String> = std::env::args().skip(1).collect(); let n = |i: usize| a[i].parse::<usize>().unwrap(); let (games, threads, seed, rolls) = (n(2), n(3), n(4), n(5));
++    let teams = vgc::team::parse_team_file(&std::fs::read_to_string(&a[0]).unwrap()).unwrap(); let dir = &a[1];
++    let specs: Vec<String> = a[7].split(';').map(str::to_string).collect(); let minds: Vec<_> = specs.iter().map(|s| mind(s)).collect();
++    let quick = format!("sal:{dir}/v15-battle.bin:ms=40:pv=150:pfloor=0.05:floor=0.1:pvnet=own"); let policy = format!("sal:{dir}/v15-battle.bin:policy=1:floor=0.05");
++    let make = |k: usize, g: u64| -> Box<dyn Player> { match minds[k] { Some((m, ms)) => Box::new(panel::T { mind: m, p: None, last: None, ms, pv: 300, r: Xoshiro::new(g) }), None => salamence::player::from_spec(&specs[k], g) } };
++    let next = AtomicUsize::new(0); let out = Mutex::new(std::io::BufWriter::new(std::fs::File::create(&a[6]).unwrap()));
++    std::thread::scope(|s| for _ in 0..threads { s.spawn(|| { let mut roll = salamence::player::from_spec(&policy, 9); loop {
++        let g = next.fetch_add(1, Ordering::SeqCst); if g >= games { break; } let mut r = Xoshiro::new((seed as u64).wrapping_mul(7919).wrapping_add(g as u64));
++        let t = [r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize]; let mut b = Battle::new([&teams[t[0]].1, &teams[t[1]].1]);
++        let mut q: Vec<Box<dyn Player>> = (0..2).map(|_| salamence::player::from_spec(&quick, r.next_u64())).collect(); let p = [q[0].team_preview(&b, 0), q[1].team_preview(&b, 1)]; b.team_preview(&mut Ctx::new(&mut r), p);
++        let mut seen: Vec<Battle> = vec![]; while !b.ended && seen.len() < 60 { if b.request == RequestKind::Move && (0..2).all(|s| b.legal_choices(s, false).len() > 1) { seen.push(b); } let c = [q[0].choose(&b, 0), q[1].choose(&b, 1)]; b.choose(&mut Ctx::new(&mut r), c); }
++        // two turns of the game, anywhere in it
++        for h in 0..2usize { if seen.len() < 2 { break; } let half = seen.len() / 2; let b = if h == 0 { seen[r.random(half as u32) as usize] } else { seen[half + r.random((seen.len() - half) as u32) as usize] };
++            let c: Vec<[Choice; 2]> = (0..specs.len()).map(|k| [0, 1].map(|s| make(k, r.next_u64()).choose(&b, s))).collect();
++            for s in 0..2 { let mut had: Vec<(Choice, f64)> = vec![]; let base = r.next_u64(); let mut text = String::new();
++                let all_same = c.iter().all(|x| x[s] == c[0][s]);
++                for x in &c { let v = match had.iter().find(|y| y.0 == x[s]) { Some(y) => y.1, None if all_same => 0.5, None => { let mut w = 0.0; for i in 0..rolls { let mut e = b; let mut d = Xoshiro::new(base ^ (i as u64 / 2) << 20); let foe = c[i & 1][1 - s]; let m = if s == 0 { [x[s], foe] } else { [foe, x[s]] }; e.choose(&mut Ctx::new(&mut d), m); let mut n = 0; while !e.ended && n < 60 { n += 1; let m = [roll.choose(&e, 0), roll.choose(&e, 1)]; e.choose(&mut Ctx::new(&mut d), m); } w += match e.winner { Some(z) => (z as usize == s) as u8 as f64, None => 0.5 }; } w / rolls as f64 } };
++                    if !had.iter().any(|y| y.0 == x[s]) { had.push((x[s], v)); } text += &format!("\t{}\t{v:.4}", b.choice_string(s, &x[s])); }
++                writeln!(out.lock().unwrap(), "{g}\t{h}\t{s}\t{}\t{}\t{}{text}", b.turn, t[s], t[1 - s]).unwrap(); } }
++    } }); });
++}
+diff -ruN -x target -x Cargo.lock orig/salamence/panel/src/bin/rows.rs root/salamence/panel/src/bin/rows.rs
+--- a/salamence/panel/src/bin/rows.rs
++++ a/salamence/panel/src/bin/rows.rs
+@@ -0,0 +1,56 @@
++//! `rows OUT GAMES THREADS SEED NET TEAMS...`: positions of quick games between Salamence's bare policy with its chances for every
++//! action, as rows for `tyranitar/tools/policy.py`.
++#[path = "../main.rs"] #[allow(dead_code)] mod panel;
++use panel::convert;
++use std::io::Write;
++use std::sync::atomic::{AtomicUsize, Ordering};
++use std::sync::Mutex;
++use tyranitar::policy::*;
++use tyranitar::value::{read, Wide};
++use vgc::rng::{Rng, Xoshiro};
++use vgc::sim::Ctx;
++use vgc::state::*;
++const TOP: usize = 12;
++fn pick(p: &[f32], r: &mut Xoshiro) -> usize { let mut u = r.next_f64() as f32 * p.iter().sum::<f32>(); for (i, w) in p.iter().enumerate() { u -= w; if u < 0.0 { return i; } } p.len() - 1 }
++static CHECK: Mutex<[f64; 7]> = Mutex::new([0.0; 7]);
++fn main() {
++    let check = std::env::var("TYR_POLICY").ok().map(|f| Policy::load(&std::fs::read(f).unwrap())); let check_mind = check.as_ref().map(|_| tyranitar::player::Mind::standard());
++    let a: Vec<String> = std::env::args().collect(); let (games, threads, seed): (usize, usize, u64) = (a[2].parse().unwrap(), a[3].parse().unwrap(), a[4].parse().unwrap());
++    let net = salamence::player::net(&a[5]); let files: Vec<Vec<_>> = a[6..].iter().map(|f| vgc::team::parse_team_file(&std::fs::read_to_string(f).unwrap()).unwrap()).collect(); eprintln!("teams {:?}", files.iter().map(|f| f.len()).collect::<Vec<_>>());
++    let out = Mutex::new(std::io::BufWriter::new(std::fs::File::create(&a[1]).unwrap())); let next = AtomicUsize::new(0); let stat = Mutex::new([0f64; 6]);
++    std::thread::scope(|s| for _ in 0..threads { s.spawn(|| { let mut st = salamence::net::Store::new(); let mut o = vec![]; loop {
++        let g = next.fetch_add(1, Ordering::SeqCst); if g >= games { break; } if st.full() { st = salamence::net::Store::new(); }
++        let mut r = Xoshiro::new(seed.wrapping_mul(1_000_003).wrapping_add(g as u64)); let mut t = || { let f = &files[r.random(files.len() as u32) as usize]; &f[r.random(f.len() as u32) as usize].1 }; let (x, y) = (t(), t()); if x.len() < 4 || y.len() < 4 { continue; }
++        let mut b = Battle::new([x, y]); let p = [x.len(), y.len()].map(|n| { let o = salamence::preview::options(n); o[r.random(o.len() as u32) as usize] }); b.team_preview(&mut Ctx::new(&mut Xoshiro::new(r.next_u64())), p);
++        let base = [0, 1].map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().map(convert::mon).collect::<Vec<_>>()); let chart = tyranitar::pilot::chart(&base[0], &base[1]);
++        let wild = 0.05 + 0.2 * r.next_f64() as f32; let mut buf: Vec<u8> = vec![]; let mut n = 0; let mut z6 = [0f64; 6];
++        while !b.ended && n < 60 { n += 1;
++            let l = [0, 1].map(|s| b.legal_choices(s, false)); let z = net.see(&b, &mut st); let p = [0, 1].map(|s| net.policy(&b, &z, &st, s, &l[s]));
++            if b.request == RequestKind::Move {
++                let g = convert::position(&b, &base, 1); let place = places(&g); let sp = speeds(&g); let mut w = Wide::default(); read(&g, &chart, &mut w);
++                let i = |v: f32, k: f32| ((v * k).round().clamp(-32000.0, 32000.0) as i16).to_le_bytes(); let mut row: Vec<u8> = Vec::with_capacity(4600);
++                for m in &w.base.mon { for v in m { row.extend(i(*v, 100.0)); } } for m in &w.base.side { for v in m { row.extend(i(*v, 100.0)); } } for v in &w.base.field { row.extend(i(*v, 100.0)); }
++                for s in &w.pair { for a in s { for t in a { for v in t { row.extend(i(*v, 100.0)); } } } } for m in &w.ids { for v in m { row.extend(v.to_le_bytes()); } } for t in w.base.there { row.extend((t as u16).to_le_bytes()); }
++                let mut opts: Vec<Vec<Opt>> = vec![]; for p in 0..4 { options(&g, p, &place, &sp, &mut o); row.extend((o.len() as u16).to_le_bytes()); opts.push(o.clone()); }
++                for l in &opts { for k in 0..MOST { match l.get(k) { Some(q) => { for v in q.f { row.push((v * 50.0).round().clamp(-127.0, 127.0) as i8 as u8); } row.extend(q.mv.to_le_bytes()); row.push(q.at); row.push(match q.act { tyranitar::battle::Act::Switch(i) => i + 1, _ => 0 }); } None => row.extend([0u8; 24]) } } }
++                if let Some(pol) = &check { use tyranitar::search::Judge as _; let _ = &pol; let mind = check_mind.as_ref().unwrap(); let _ = mind.judge.brief(&g, &chart);
++                    let by = pol.joints(&g, &chart); let old = tyranitar::search::Search::new(&mind.judge, &chart, tyranitar::search::LIMITS, 1).menus(&g, false, 8);
++                    for s in 0..2 { if l[s].len() < 20 { continue; } let slots = [0, 1].map(|k| b.slot_options(s, k, false)); let mass = |j: &[tyranitar::pilot::Joint]| -> f64 { j.iter().filter_map(|j| Some(vgc::sim::choice::Choice { slots: [convert::action(s, 0, j[0], &slots[0])?, convert::action(s, 1, j[1], &slots[1])?] })).filter_map(|c| l[s].iter().position(|x| *x == c)).map(|i| p[s][i] as f64).sum() };
++                        let mut n = by[s].clone(); likeliest(&mut n, 8); let n: Vec<_> = n.iter().map(|x| x.0).collect(); let mut q = p[s].clone(); q.sort_by(|a, b| b.total_cmp(a)); let top = l[s][p[s].iter().enumerate().max_by(|a, b| a.1.total_cmp(b.1)).unwrap().0];
++                        let first = Some(top) == (|| Some(vgc::sim::choice::Choice { slots: [convert::action(s, 0, n[0][0], &slots[0])?, convert::action(s, 1, n[0][1], &slots[1])?] }))();
++                        let mut c = CHECK.lock().unwrap(); for (c, v) in c.iter_mut().zip([1.0, first as u8 as f64, mass(&n[..6.min(n.len())]), mass(&n), mass(&old[s]), q[..6].iter().map(|x| *x as f64).sum(), q[..8].iter().map(|x| *x as f64).sum()]) { *c += v; } } }
++                let mut any = false;
++                for s in 0..2 { let slots = [0, 1].map(|k| b.slot_options(s, k, false)); let ix: Vec<Vec<Option<vgc::sim::choice::SlotChoice>>> = (0..2).map(|k| opts[s * 2 + k].iter().map(|q| convert::action(s, k, q.act, &slots[k])).collect()).collect();
++                    let mut v: Vec<(u8, u8, f32)> = vec![]; let mut got = 0.0; for (c, p) in l[s].iter().zip(&p[s]) { let q = [0, 1].map(|k| ix[k].iter().position(|x| *x == Some(c.slots[k]))); if let [Some(i), Some(j)] = q { got += p; v.push((i as u8, j as u8, *p)); } }
++                    let two = l[s].len() > 1; if two { z6[0] += 1.0; z6[1] += got as f64; z6[2] += (got < 0.5) as u8 as f64; }
++                    v.sort_by(|a, b| b.2.total_cmp(&a.2)); v.truncate(TOP); let t: f32 = v.iter().map(|x| x.2).sum(); let good = two && got > 0.5 && v.len() > 1; any |= good; if good { z6[3] += (v[0].2 / got) as f64; z6[4] += 1.0; }
++                    for k in 0..TOP { match v.get(k) { Some(x) if good => row.extend([x.0, x.1, (x.2 / t * 255.0).round() as u8]), _ => row.extend([0u8; 3]) } } }
++                if any { buf.extend(&row); z6[5] = row.len() as f64; }
++            }
++            let c = [0, 1].map(|s| if (r.next_f64() as f32) < wild { l[s][r.random(l[s].len() as u32) as usize] } else { l[s][pick(&p[s], &mut r)] }); b.choose(&mut Ctx::new(&mut Xoshiro::new(r.next_u64())), c);
++        }
++        out.lock().unwrap().write_all(&buf).unwrap(); let mut t = stat.lock().unwrap(); for k in 0..5 { t[k] += z6[k]; } if z6[5] > 0.0 { t[5] = z6[5]; }
++    } }); });
++    let t = stat.into_inner().unwrap(); eprintln!("{} choices, {:.4} of the chance is on our options, {:.4} under half; likeliest {:.3}; row {} bytes", t[0], t[1] / t[0], t[2] / t[0], t[3] / t[4], t[5]);
++    let c = CHECK.lock().unwrap(); if c[0] > 0.0 { println!("{} choices of 20 or more: same first {:.3}; share of its chance on: the network's 6 {:.3}, 8 {:.3}; our old 8 {:.3}; its own 6 {:.3}, 8 {:.3}", c[0], c[1] / c[0], c[2] / c[0], c[3] / c[0], c[4] / c[0], c[5] / c[0], c[6] / c[0]); }
++}
+diff -ruN -x target -x Cargo.lock orig/salamence/panel/src/main.rs root/salamence/panel/src/main.rs
+--- a/salamence/panel/src/main.rs
++++ a/salamence/panel/src/main.rs
+@@ -2,7 +2,7 @@
+ //! wrapped as `tyranitar/ladder` wraps it: its own position, its own memory of what the opponent did.
+ #[allow(dead_code)]
+ #[path = "../../../tyranitar/ladder/src/convert.rs"]
+-mod convert;
++pub mod convert;
+ use std::time::Duration;
+ use tyranitar::battle as tb;
+ use tyranitar::pilot::Joint;
+@@ -14,7 +14,7 @@
+ use vgc::sim::choice::{Choice, SlotChoice, TeamChoice};
+ use vgc::state::*;
+ 
+-struct T { mind: &'static Mind, p: Option<Tyr<'static>>, last: Option<tb::Battle>, ms: u64, pv: u64, r: Xoshiro }
++pub struct T { pub mind: &'static Mind, pub p: Option<Tyr<'static>>, pub last: Option<tb::Battle>, pub ms: u64, pub pv: u64, pub r: Xoshiro }
+ impl Player for T {
+     fn name(&self) -> String { "tyranitar".into() }
+     fn choose(&mut self, b: &Battle, side: usize) -> Choice {
+@@ -33,10 +33,10 @@
+         let choice = |j: &Joint| -> Option<Choice> { let c = Choice { slots: [convert::action(side, 0, j[0], &slots[0])?, convert::action(side, 1, j[1], &slots[1])?] }; legal.contains(&c).then_some(c) };
+         let ok = |j: &Joint| choice(j).is_some();
+         let f = p.choose_worlds(&[w], Some(&ok));
+-        self.last = Some(w.0);
++        self.last = Some(w.0); if std::env::var("TSTEPS").is_ok() { eprintln!("tsteps {} sims {} depth {:.2} max {}", f.nodes, f.sims, f.mean_depth, f.depth) }
+         let mix: Vec<(Choice, f32)> = f.mix[side].iter().filter_map(|(j, p)| choice(j).map(|c| (c, *p))).collect();
+         if mix.is_empty() { return legal[0]; }
+-        salamence::search::take(&mix, 0.0, &mut self.r)
++        salamence::search::take(&mix, 1.0, &mut self.r)
+     }
+     fn team_preview(&mut self, b: &Battle, side: usize) -> TeamChoice {
+         let team = |s: usize| b.sides[s].mons[..b.sides[s].n as usize].iter().map(convert::mon).collect::<Vec<_>>();
+@@ -52,13 +52,39 @@
+         if keys.iter().any(|k| k.is_some()) { p.saw_if(|_, j| (0..2).all(|k| keys[k].as_ref().map_or(true, |x| convert::shown(&last, o * 2 + k, &j[k]) == *x))); }
+     }
+ }
++/// One player's team preview with another's moves: `mix=PREVIEW|MOVES`
++struct Mixed { pre: Box<dyn Player>, mv: Box<dyn Player> }
++impl Player for Mixed {
++    fn name(&self) -> String { "mixed".into() }
++    fn choose(&mut self, b: &Battle, s: usize) -> Choice { self.mv.choose(b, s) }
++    fn team_preview(&mut self, b: &Battle, s: usize) -> TeamChoice { self.pre.team_preview(b, s) }
++    fn rng(&mut self) -> &mut Xoshiro { self.mv.rng() }
++    fn observe(&mut self, b: &Battle, s: usize, c: Choice) { self.mv.observe(b, s, c) }
++}
++struct Ours { mind: &'static Mind, base: [Vec<tb::Mon>; 2], c: tyranitar::pilot::Chart, menus: bool, kept: Option<(Battle, [Vec<Joint>; 2])> }
++impl salamence::search::Judge for Ours { fn value(&mut self, b: &Battle, _: &mut salamence::net::Store) -> f32 { use tyranitar::search::Judge as _; self.mind.judge.value(&convert::position(b, &self.base, 1), &self.c) }
++    fn chances(&mut self, b: &Battle, side: usize, ch: &[Choice], root: bool) -> Option<Vec<f32>> {
++        if !self.menus || b.request != RequestKind::Move || ch.len() < 2 { self.kept = None; return None; }
++        // called for one side, then the other
++        let l = match self.kept.take() { Some((k, l)) if k.turn == b.turn && root == false && side == 1 => l, _ => search::Search::new(&self.mind.judge, &self.c, LIMITS, 1).menus(&convert::position(b, &self.base, 1), root, if root { 24 } else { 6 }) };
++        let slots = [0, 1].map(|k| b.slot_options(side, k, false)); let mut p = vec![1e-6f32; ch.len()]; let mut any = false;
++        for (i, j) in l[side].iter().enumerate() { let (Some(x), Some(y)) = (convert::action(side, 0, j[0], &slots[0]), convert::action(side, 1, j[1], &slots[1])) else { continue }; let c = Choice { slots: [x, y] }; if let Some(q) = ch.iter().position(|z| *z == c) { p[q] = 1.0 / (2.0 + i as f32); any = true; } }
++        if side == 0 && !root { self.kept = Some((*b, l)); }
++        if !any { return None; } let t: f32 = p.iter().sum(); p.iter_mut().for_each(|x| *x /= t); Some(p)
++    } }
+ fn main() {
+     let mind: &'static Mind = Box::leak(Box::new(Mind::standard()));
+-    salamence::arena::run(&|spec, seed| {
++    let _ = salamence::player::OTHER.set(Box::new(move |b, menus| { let base = [0, 1].map(|s| b.sides[s].mons[..b.sides[s].n as usize].iter().map(convert::mon).collect::<Vec<_>>()); let c = tyranitar::pilot::chart(&base[0], &base[1]); Box::new(Ours { mind, base, c, menus, kept: None }) }));
++    let one = move |spec: &str, seed: u64| -> Box<dyn Player> {
+         if let Some(x) = spec.strip_prefix("tyr:") {
+             let mut it = x.split(':'); let ms = it.next().unwrap().parse().unwrap(); let pv = it.find_map(|y| y.strip_prefix("pv=")).map_or(300, |y| y.parse().unwrap());
++            // `:stray=`, `:trust=`, `:one=`, `:joint=`, `:root=`, `:widen=`: other settings of the search in the turns
++            let mut base = LIMITS; for y in x.split(':').skip(1) { let Some((k, v)) = y.split_once('=') else { continue }; let v: f32 = v.parse().unwrap(); match k { "stray" => base.stray = v, "trust" => base.trust = v, "one" => base.one = v as usize, "joint" => base.joint = v as usize, "root" => base.root = v as usize, "widen" => base.widen = v, "see" => base.see = v as usize, "first" => base.first = v as usize, "pv" => {} _ => panic!("{k}") } }
++            static MINDS: std::sync::Mutex<Vec<(String, &'static Mind)>> = std::sync::Mutex::new(vec![]);
++            let mind = { let mut l = MINDS.lock().unwrap(); match l.iter().find(|y| y.0 == x) { Some(y) => y.1, None => { let mut z = Mind::standard(); z.base = base; let z: &'static Mind = Box::leak(Box::new(z)); l.push((x.to_string(), z)); z } } };
+             return Box::new(T { mind, p: None, last: None, ms, pv, r: Xoshiro::new(seed) });
+         }
+         salamence::player::from_spec(spec, seed)
+-    });
++    };
++    salamence::arena::run(&|spec, seed| match spec.strip_prefix("mix=") { Some(x) => { let (p, m) = x.split_once('|').unwrap(); Box::new(Mixed { pre: one(p, seed ^ 0x51), mv: one(m, seed) }) } None => one(spec, seed) });
+ }
+diff -ruN -x target -x Cargo.lock orig/salamence/src/arena.rs root/salamence/src/arena.rs
+--- a/salamence/src/arena.rs
++++ a/salamence/src/arena.rs
+@@ -47,6 +47,7 @@
+             let mut z = [0f64; 2]; let mut log = vec![];
+             let (w, n) = if k == 0 { play([p.as_mut(), q.as_mut()], [&teams[x].1, &teams[y].1], gs, fixed, &mut z, if k == 0 { hint } else { [hint[1], hint[0]] }, &mut log) } else { let (w, n) = play([q.as_mut(), p.as_mut()], [&teams[x].1, &teams[y].1], gs, fixed, &mut z, if k == 0 { hint } else { [hint[1], hint[0]] }, &mut log); z.swap(0, 1); (1.0 - w, n) };
+             if let Some(f) = &watch { record(&log, 1 - k, if k == 0 { w } else { 1.0 - w }, (seed as u32).wrapping_mul(97_003).wrapping_add(2 * g as u32 + k as u32), &mut f.lock().unwrap()) }
++            if std::env::var("EACH").is_ok() { eprintln!("game {g} {k} {} {} {w}", if k == 0 { x } else { y }, if k == 0 { y } else { x }); }
+             sc += w as f64; t += n as u64; tm[0] += z[0]; tm[1] += z[1];
+         }
+         let mut o = out.lock().unwrap(); o.0.push(sc / 2.0); o.1 += t; for i in 0..2 { o.2[i] += tm[i] }
+diff -ruN -x target -x Cargo.lock orig/salamence/src/player.rs root/salamence/src/player.rs
+--- a/salamence/src/player.rs
++++ a/salamence/src/player.rs
+@@ -18,17 +18,17 @@
+     m.entry(path.to_string()).or_insert_with(|| Box::leak(Box::new(Net::load(path).unwrap_or_else(|e| panic!("{path}: {e}")))))
+ }
+ 
+-pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub people: Option<(&'static Net, Store)>, pub wide: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
++pub struct Sal { pub net: &'static Net, pub p: Params, pub st: Store, pub floor: f32, pub pfloor: f32, pub pv: u64, pub psub: usize, pub policy: bool, pub judge: usize, pub other: usize, pub people: Option<(&'static Net, Store)>, pub wide: Option<(&'static Net, Store)>, pub belief: Belief, pub habit: Option<Habit>, seen: Vec<Vec<(Choice, [f32; 4])>>, r: Xoshiro, last: Option<f32> }
+ impl Sal {
+     pub fn new(spec: &str, seed: u64) -> Sal {
+         let mut it = spec.split(':'); it.next();
+-        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, people: None, wide: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
++        let mut s = Sal { net: net(it.next().expect("a network")), p: Params::default(), st: Store::new(), floor: 1.0, pfloor: 1.0, pv: 0, psub: 0, policy: false, judge: 0, other: 0, people: None, wide: None, belief: Belief::new([0.25, 0.25, 0.25, 0.25], 0.7), habit: None, seen: vec![], r: Xoshiro::new(seed), last: None };
+         s.p.time = Duration::from_millis(100);
+         for kv in it {
+             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
+             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
+             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
+-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
++                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "other" => s.other = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
+         }
+         s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
+         s
+@@ -43,9 +43,12 @@
+         let mut j = Playouts { net: self.net, k: self.judge, r: Xoshiro::new(self.r.next_u64()) };
+         let mut p = self.p.clone(); p.types = self.belief.types();
+         let mut z = Search::new(self.net, &mut self.st, p, self.r.next_u64());
++        let mut o = if self.other > 0 { Some(OTHER.get().unwrap()(b, self.other > 1)) } else { None };
+         if self.judge > 0 { z.judge = Some(&mut j) }
++        if let Some(o) = o.as_mut() { z.judge = Some(o.as_mut()) }
+         if let Some((n, st)) = self.people.as_mut() { z.people = Some((*n, st)) }
+         let f = z.run(&[(1.0, *b)], side, None);
++        if std::env::var("STEPS").is_ok() { eprintln!("steps {} sims {} depth {:.2}", f.steps, f.sims, f.depth) }
+         self.last = Some(f.value); self.seen = f.types;
+         take(&f.mix, self.floor, &mut self.r)
+     }
+@@ -59,4 +62,6 @@
+     fn rng(&mut self) -> &mut Xoshiro { &mut self.r }
+     fn last_value(&self) -> Option<f32> { self.last }
+ }
++/// Diagnostic: another engine's judge in this search, made for each decision from its position (`:other=1`)
++pub static OTHER: OnceLock<Box<dyn Fn(&Battle, bool) -> Box<dyn Judge> + Send + Sync>> = OnceLock::new();
+ pub fn from_spec(spec: &str, seed: u64) -> Box<dyn Player> { if spec.starts_with("sal:") { Box::new(Sal::new(spec, seed)) } else { vgc::search::player::from_spec(spec, seed) } }
+diff -ruN -x target -x Cargo.lock orig/salamence/src/search.rs root/salamence/src/search.rs
+--- a/salamence/src/search.rs
++++ a/salamence/src/search.rs
+@@ -156,7 +156,8 @@
+ fn draw(p: &[f32], r: &mut Xoshiro) -> usize { let mut u = r.next_f64() as f32 * p.iter().sum::<f32>(); for (i, x) in p.iter().enumerate() { u -= x; if u < 0.0 { return i; } } p.len() - 1 }
+ 
+ /// What to do with a position's value: the network, or a stand-in (Stage 1's tests).
+-pub trait Judge { fn value(&mut self, b: &Battle, st: &mut Store) -> f32; }
++pub trait Judge { fn value(&mut self, b: &Battle, st: &mut Store) -> f32; /// Diagnostic: its own chances for the choices of `side`, in place of the policy's
++    fn chances(&mut self, _b: &Battle, _side: usize, _ch: &[Choice], _root: bool) -> Option<Vec<f32>> { None } }
+ 
+ /// Stage 1's stand-in for a better evaluation: the mean of `k` games played out by the bare policy on both sides.
+ pub struct Playouts { pub net: &'static Net, pub k: usize, pub r: Xoshiro }
+@@ -232,11 +233,11 @@
+         (t, v)
+     }
+     fn menus(&mut self, b: &Battle, k: [usize; 2], extra: usize) -> ([Vec<Choice>; 2], [Vec<f32>; 2]) {
+-        let z = self.net.see(b, self.st);
++        let mut z = None;
+         let mut a: [Vec<Choice>; 2] = Default::default(); let mut pr: [Vec<f32>; 2] = Default::default();
+         for s in 0..2 {
+             let ch = b.legal_choices(s, false);
+-            let p = self.net.policy(b, &z, self.st, s, &ch);
++            let p = match self.judge.as_mut().and_then(|j| j.chances(b, s, &ch, false)) { Some(p) => p, None => { if z.is_none() { z = Some(self.net.see(b, self.st)) } self.net.policy(b, z.as_ref().unwrap(), self.st, s, &ch) } };
+             let mut ix: Vec<usize> = (0..ch.len()).collect();
+             if ch.len() > k[s] { ix.select_nth_unstable_by(k[s] - 1, |&x, &y| p[y].total_cmp(&p[x])); }
+             let mut rest = ix.split_off(k[s].min(ch.len()));
+@@ -340,9 +341,10 @@
+         let lean = if met > 0 { (0.9 * met as f32 / (met as f32 + 8.0)).max(tys) } else { tys };
+         for (w, b) in worlds {
+             let z = self.net.see(b, self.st);
+-            for (x, y) in pm.iter_mut().zip(self.net.policy(b, &z, self.st, me, &mine)) { *x += w / tot * y }
++            let q = match self.judge.as_mut().and_then(|j| j.chances(b, me, &mine, true)) { Some(q) => q, None => self.net.policy(b, &z, self.st, me, &mine) };
++            for (x, y) in pm.iter_mut().zip(q) { *x += w / tot * y }
+             let ch = b.legal_choices(1 - me, false);
+-            let mut p = self.net.policy(b, &z, self.st, 1 - me, &ch);
++            let mut p = match self.judge.as_mut().and_then(|j| j.chances(b, 1 - me, &ch, true)) { Some(q) => q, None => self.net.policy(b, &z, self.st, 1 - me, &ch) };
+             if let Some((net, st)) = self.people.as_mut() {
+                 if st.full() { **st = Store::new() }
+                 let z = net.see(b, st); let q = net.policy(b, &z, st, 1 - me, &ch);

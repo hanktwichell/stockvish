@@ -90,6 +90,14 @@ impl Deep {
         let n = Deep { me: NETS.fetch_add(1, std::sync::atomic::Ordering::Relaxed), fast, w0, b0, look, v, bv, w1, b1, side: Layer::new((0..HALF).map(|i| Row(std::array::from_fn(|k| if k < H1 { w2[i].0[k] } else { w2[HALF + i].0[k - H1] }))).collect()), field: w2[2 * HALF..].to_vec(), b2, w3: Layer::new((0..H1).map(|_| row(&mut it)).collect()), b3: row(&mut it), w4: row(&mut it) };
         assert!(it.next().is_none(), "network file too long"); n
     }
+    /// Only the part up to each Pokémon's second reading, for `policy.rs`; the rest is empty
+    pub fn front(raw: &[u8]) -> Deep { let mut v = raw.to_vec(); v.resize(raw.len() + 4 * ((2 * HALF + GF) * H1 + H1 + H1 * H2 + H2 + H2), 0); Deep::load(&v) }
+    /// What it gives: a reading of each Pokémon, and both sides' sums with what is known of the side
+    pub fn front_of(&self, x: &Wide) -> ([[f32; M]; 8], [[f32; HALF]; 2]) {
+        #[cfg(target_arch = "x86_64")] if self.fast { return SEEN.with_borrow_mut(|seen| unsafe { self.front_wide(x, seen) }); }
+        SEEN.with_borrow_mut(|seen| self.half(x, seen))
+    }
+    #[cfg(target_arch = "x86_64")] #[target_feature(enable = "avx512f,avx512vl,avx512vnni,avx2,fma,popcnt")] unsafe fn front_wide(&self, x: &Wide, seen: &mut Vec<Known>) -> ([[f32; M]; 8], [[f32; HALF]; 2]) { self.half(x, seen) }
     /// Own reading of the Pokémon at place k
     #[inline(always)] fn mon(&self, x: &Wide, k: usize, seen: &mut Vec<Known>, z: &mut Live) -> Row<D> {
         if seen.is_empty() { seen.extend((0..KNOWN).map(|_| Known { of: 0, plain: [0.0; STILL], ids: [0; IDS], sum: Row([0.0; D]) })); }
@@ -106,9 +114,10 @@ impl Deep {
     /// The same, compiled for these processors as a whole
     #[cfg(target_arch = "x86_64")] #[target_feature(enable = "avx512f,avx512vl,avx512vnni,avx2,fma,popcnt")] unsafe fn wide(&self, x: &Wide, seen: &mut Vec<Known>) -> f32 { self.through(x, seen) }
     #[cfg(target_arch = "x86_64")] #[target_feature(enable = "avx512f,avx512vl,avx512vnni,avx2,fma,popcnt")] unsafe fn whole(&self, b: &Battle, c: &Chart, seen: &mut Vec<Known>) -> f32 { let mut x = Wide::default(); read(b, c, &mut x); self.through(&x, seen) }
-    #[inline(always)] fn through(&self, x: &Wide, known: &mut Vec<Known>) -> f32 {
+    #[inline(always)] fn half(&self, x: &Wide, known: &mut Vec<Known>) -> ([[f32; M]; 8], [[f32; HALF]; 2]) {
+        let mut read = [[0.0f32; M]; 8]; let mut sides = [[0.0f32; HALF]; 2]; for s in 0..2 { sides[s][2 * M..].copy_from_slice(&x.base.side[s]); }
         let mut z = Live::new(); let mut h = [Row([0.0f32; D]); 8]; let mut eye = [Row([0.0f32; 2 * EYE]); 8]; let fast = self.fast;
-        let mut who = [0; 8]; let mut n = 0; for k in 0..8 { if x.base.there[k] { h[n] = self.mon(x, k, known, &mut z); who[n] = k; n += 1; } } if n == 0 { return 0.5; }
+        let mut who = [0; 8]; let mut n = 0; for k in 0..8 { if x.base.there[k] { h[n] = self.mon(x, k, known, &mut z); who[n] = k; n += 1; } } if n == 0 { return (read, sides); }
         let ins: [&[f32]; 8] = std::array::from_fn(|i| &h[i].0[..]); self.look.add(&mut eye[..n], &ins[..n], fast);
         let mut all = [[0.0f32; D + 2 * EYE]; 8]; for i in 0..n { all[i][..D].copy_from_slice(&h[i].0); }
         for i in 0..n { let a = who[i]; if a > 3 { break; } for j in i + 1..n { if who[j] < 4 { continue; } let t = who[j] - 4;
@@ -116,8 +125,12 @@ impl Deep {
             z.n = 0; z.take(&x.pair[0][a][t], 0); z.take(&x.pair[1][t][a], PF); add(&mut p, &self.v, &z);
             let o = &mut all[i][if t < 2 { D } else { D + EYE }..][..EYE]; for q in 0..EYE { o[q] += p.0[q].max(0.0); } let o = &mut all[j][if a < 2 { D } else { D + EYE }..][..EYE]; for q in 0..EYE { o[q] += p.0[EYE + q].max(0.0); } } }
         let mut m = [self.b1; 8]; let ins: [&[f32]; 8] = std::array::from_fn(|i| &all[i][..]); self.w1.add(&mut m[..n], &ins[..n], fast);
-        let mut sides = [[0.0f32; 2 * M + SF]; 2]; for i in 0..n { let k = who[i]; let o = &mut sides[k / 4][if k % 4 < 2 { 0 } else { M }..][..M]; for q in 0..M { o[q] += m[i].0[q].max(0.0); } }
-        let mut part = [Row([0.0f32; 2 * H1]); 2]; for s in 0..2 { sides[s][2 * M..].copy_from_slice(&x.base.side[s]); } self.side.add(&mut part, &[&sides[0], &sides[1]], fast);
+        for i in 0..n { let k = who[i]; let o = &mut sides[k / 4][if k % 4 < 2 { 0 } else { M }..][..M]; for q in 0..M { let v = m[i].0[q].max(0.0); read[k][q] = v; o[q] += v; } }
+        (read, sides)
+    }
+    #[inline(always)] fn through(&self, x: &Wide, known: &mut Vec<Known>) -> f32 {
+        if !x.base.there.contains(&true) { return 0.5; } let fast = self.fast; let mut z = Live::new(); let (_, sides) = self.half(x, known);
+        let mut part = [Row([0.0f32; 2 * H1]); 2]; self.side.add(&mut part, &[&sides[0], &sides[1]], fast);
         let mut f = self.b2; z.n = 0; z.take(&x.base.field, 0); add(&mut f, &self.field, &z);
         let mut out = [0.0f32; 2];
         for us in 0..2 { let mut g = self.b3; let mut t = [0.0f32; H1]; for i in 0..H1 { t[i] = (f.0[i] + part[us].0[i] + part[1 - us].0[H1 + i]).max(0.0); } self.w3.add(std::slice::from_mut(&mut g), &[&t], fast); for i in 0..H2 { out[us] += g.0[i].max(0.0) * self.w4.0[i]; } }
@@ -132,5 +145,5 @@ pub fn judge(file: &str) -> Box<dyn Judge + Send + Sync> { judge_of(&std::fs::re
 pub fn judge_of(raw: &[u8]) -> Box<dyn Judge + Send + Sync> { if raw.len() < 200_000 { Box::new(crate::net::Net::load(raw)) } else { Box::new(Deep::load(raw)) } }
 /// One network for the search, another for what the predictions see (`Judge::quick`) and a third to choose the moves worth
 /// searching (`Judge::brief`)
-pub struct Three { pub search: Box<dyn Judge + Send + Sync>, pub quick: Box<dyn Judge + Send + Sync>, pub brief: Box<dyn Judge + Send + Sync> }
-impl Judge for Three { fn value(&self, b: &Battle, c: &Chart) -> f32 { self.search.value(b, c) } fn quick(&self, b: &Battle, c: &Chart) -> f32 { self.quick.value(b, c) } fn brief(&self, b: &Battle, c: &Chart) -> f32 { self.brief.value(b, c) } }
+pub struct Three { pub search: Box<dyn Judge + Send + Sync>, pub quick: Box<dyn Judge + Send + Sync>, pub brief: Box<dyn Judge + Send + Sync>, pub policy: Option<crate::policy::Policy> }
+impl Judge for Three { fn value(&self, b: &Battle, c: &Chart) -> f32 { self.search.value(b, c) } fn quick(&self, b: &Battle, c: &Chart) -> f32 { self.quick.value(b, c) } fn brief(&self, b: &Battle, c: &Chart) -> f32 { self.brief.value(b, c) } fn moves(&self, b: &Battle, c: &Chart) -> Option<[Vec<(Joint, f32)>; 2]> { self.policy.as_ref().map(|p| p.joints(b, c)) } }

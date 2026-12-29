@@ -16,8 +16,9 @@ use std::time::{Duration, Instant};
 
 fn small() -> Box<dyn Judge + Send + Sync> { crate::value::judge_of(include_bytes!("../data/value.net")) }
 fn brief() -> Box<dyn Judge + Send + Sync> { crate::value::judge_of(include_bytes!("../data/brief.net")) }
+fn policy() -> Option<crate::policy::Policy> { let f = std::env::var("TYR_POLICY").ok()?; Some(crate::policy::Policy::load(&std::fs::read(&f).unwrap_or_else(|e| panic!("{f}: {e}")))) }
 /// The networks, shared by any number of games
-pub struct Mind { pub judge: Box<dyn Judge + Send + Sync>, /// players it has studied: the ladder's regulars (nearly all of them bots), Dragonite, people (public replays) and Salamence
+pub struct Mind { pub base: Limits, pub judge: Box<dyn Judge + Send + Sync>, /// players it has studied: the ladder's regulars (nearly all of them bots), Dragonite, people (public replays) and Salamence
     pub readers: Vec<Reader>, /// each one's chance of being the opponent before the first move, a stranger's last; and the most it counts on a prediction
     pub start: [f32; KINDS], pub cap: f32, /// see `Limits::hold`
     pub hold: usize, pub shy: f32, pub race: search::Race, /// what each kind brings to a game
@@ -28,11 +29,11 @@ impl Mind {
     /// The networks in `data/`: the search's values (`judge.net`), a small network's for narrowing the moves inside the tree
     /// (`brief.net`), an older one's that the predictions were trained with (`value.net`), predictions from the opponents of our ladder games and from Dragonite's recorded
     /// decisions
-    pub fn standard() -> Mind { Mind { judge: Box::new(crate::value::Three { search: crate::value::judge_of(include_bytes!("../data/judge.net")), quick: small(), brief: brief() }), readers: vec![Reader::load(include_bytes!("../data/ladder.net")), Reader::load(include_bytes!("../data/dragonite.net")), Reader::load(include_bytes!("../data/people.net")), Reader::load(include_bytes!("../data/salamence.net"))], start: [0.3, 0.25, 0.25, 0.05, 0.15], cap: 0.95, hold: LIMITS.hold, shy: LIMITS.shy, race: LIMITS.race, picks: vec![picks::Reader::load(include_bytes!("../data/ladder.picks")), picks::Reader::load(include_bytes!("../data/dragonite.picks")), picks::Reader::load(include_bytes!("../data/people.picks"))], turn: 0.0, sharp: 0.0, press: LIMITS.press } }
+    pub fn standard() -> Mind { Mind { base: LIMITS, judge: Box::new(crate::value::Three { search: crate::value::judge_of(include_bytes!("../data/judge.net")), quick: small(), brief: brief(), policy: policy() }), readers: vec![Reader::load(include_bytes!("../data/ladder.net")), Reader::load(include_bytes!("../data/dragonite.net")), Reader::load(include_bytes!("../data/people.net")), Reader::load(include_bytes!("../data/salamence.net"))], start: [0.3, 0.25, 0.25, 0.05, 0.15], cap: 0.95, hold: LIMITS.hold, shy: LIMITS.shy, race: LIMITS.race, picks: vec![picks::Reader::load(include_bytes!("../data/ladder.picks")), picks::Reader::load(include_bytes!("../data/dragonite.picks")), picks::Reader::load(include_bytes!("../data/people.picks"))], turn: 0.0, sharp: 0.0, press: LIMITS.press } }
     /// Knows the regulars of the best-of-three ladder, where team sheets are open, instead of the normal ladder's
     pub fn open(mut self) -> Mind { self.readers[0] = Reader::load(include_bytes!("../data/open.net")); self.picks[0] = picks::Reader::load(include_bytes!("../data/open.picks")); self }
     /// Searches with the value network in `file`; the predictions keep seeing the small one's values
-    pub fn judged_by(mut self, file: &str) -> Mind { self.judge = Box::new(crate::value::Three { search: crate::value::judge(file), quick: small(), brief: brief() }); self }
+    pub fn judged_by(mut self, file: &str) -> Mind { self.judge = Box::new(crate::value::Three { search: crate::value::judge(file), quick: small(), brief: brief(), policy: policy() }); self }
     /// How far to count on each prediction at team preview, before anything is known
     pub fn lean(&self) -> Vec<(&picks::Reader, f32)> { self.picks.iter().zip(self.start).map(|(r, w)| (r, w * self.cap)).filter(|x| x.1 > 0.0).collect() }
 }
@@ -49,7 +50,7 @@ impl<'a> Player<'a> {
     pub fn new(mind: &'a Mind, side: usize, teams: [Vec<Mon>; 2], time: Duration, seed: u64) -> Self { Player { mind, side, teams, chart: Chart::default(), watch: Watch::new(mind.start, mind.turn), time, seed, asked: 0, trust: vec![], memory: Memory::default() } }
     pub fn side(&self) -> usize { self.side }
     fn dice(&mut self) -> u64 { self.asked += 1; Rng::new(self.seed ^ self.asked << 40).next() }
-    fn limits(&self, time: Duration) -> Limits { Limits { time, hold: self.mind.hold, shy: self.mind.shy, race: self.mind.race, press: self.mind.press, ..LIMITS } }
+    fn limits(&self, time: Duration) -> Limits { Limits { time, hold: self.mind.hold, shy: self.mind.shy, race: self.mind.race, press: self.mind.press, ..self.mind.base } }
     pub fn preview(&mut self) -> Plan {
         let sd = self.dice(); let (mix, _) = search::preview(&self.mind.judge, &self.teams[self.side], &self.teams[1 - self.side..2 - self.side], self.side, &self.mind.lean(), self.limits(self.time * 6 / 5), sd);
         let mut x = Rng::new(sd ^ 0x5EED).f() as f32; let m = &mix[self.side]; for (p, w) in m { x -= w; if x < 0.0 { return *p; } } m[0].0
