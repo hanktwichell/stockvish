@@ -1,0 +1,239 @@
+|t:|1798568897
+|gametype|doubles
+|player|p1|Opponent|169|1903
+|player|p2|StockvishTyranitar|265|2048
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Regieleki, L50|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798568968
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Rillaboom|Rillaboom, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798568983
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|163/187
+|move|p1b: Regieleki|Volt Switch|p2a: Floette
+|-damage|p2a: Floette|124/181
+|
+|t:|1798568983
+|switch|p1b: Heatran|Heatran, L50, F|100/100|[from] Volt Switch
+|move|p2a: Floette|Dazzling Gleam|p1b: Heatran|[spread] p1a,p1b
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Sneasler|48/100
+|-damage|p1b: Heatran|89/100
+|
+|-heal|p2b: Sneasler|174/187|[from] Grassy Terrain
+|-heal|p1a: Sneasler|54/100|[from] Grassy Terrain
+|-heal|p2a: Floette|135/181|[from] Grassy Terrain
+|-heal|p1b: Heatran|95/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798568999
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p2b: Sneasler|185/187|[from] Grassy Terrain
+|-heal|p1a: Sneasler|60/100|[from] Grassy Terrain
+|-heal|p2a: Floette|146/181|[from] Grassy Terrain
+|-heal|p1b: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798569014
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Heatran
+|move|p2a: Floette|Moonblast|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p2b: Sneasler|187/187|[from] Grassy Terrain
+|-heal|p1a: Sneasler|65/100|[from] Grassy Terrain
+|-heal|p2a: Floette|157/181|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798569029
+|switch|p1b: Regieleki|Regieleki, L50|100/100
+|turn|4
+|
+|t:|1798569044
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Regieleki|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|41/100
+|-damage|p1b: Regieleki|59/100
+|move|p1b: Regieleki|Electroweb|p2b: Sneasler|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Sneasler|103/187
+|-unboost|p2b: Sneasler|spe|1
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p1b: Regieleki|65/100|[from] Grassy Terrain
+|-heal|p2b: Sneasler|114/187|[from] Grassy Terrain
+|-heal|p1a: Sneasler|47/100|[from] Grassy Terrain
+|-heal|p2a: Floette|168/181|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798569059
+|switch|p2a: Incineroar|Incineroar, L50, M|201/201
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regieleki|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1a: Sneasler|Dire Claw|p2a: Incineroar
+|-damage|p2a: Incineroar|126/201
+|move|p1b: Regieleki|Volt Switch|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|t:|1798569060
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100|[from] Volt Switch
+|
+|-heal|p1a: Sneasler|53/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|138/201|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798569062
+|switch|p2b: Floette|Floette-Mega, L50, F|168/181
+|-ability|p2b: Floette|Fairy Aura
+|turn|6
+|
+|t:|1798569077
+|move|p1b: Rillaboom|Fake Out|p2b: Floette
+|-damage|p2b: Floette|146/181
+|move|p2a: Incineroar|Fake Out|p1a: Sneasler
+|-damage|p1a: Sneasler|34/100
+|cant|p1a: Sneasler|flinch
+|cant|p2b: Floette|flinch
+|
+|upkeep
+|turn|7
+|
+|t:|1798569092
+|move|p1a: Sneasler|Close Combat|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Incineroar
+|move|p1b: Rillaboom|Wood Hammer|p2b: Floette
+|-damage|p2b: Floette|56/181
+|-damage|p1b: Rillaboom|85/100|[from] Recoil
+|move|p2b: Floette|Dazzling Gleam|p1b: Rillaboom|[spread] p1a,p1b
+|-crit|p1b: Rillaboom
+|-damage|p1a: Sneasler|0 fnt
+|-damage|p1b: Rillaboom|40/100
+|faint|p1a: Sneasler
+|
+|upkeep
+|
+|t:|1798569093
+|switch|p1a: Regieleki|Regieleki, L50|65/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|8
+|
+|t:|1798569108
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p1a: Regieleki|Thunderbolt|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p1b: Rillaboom|U-turn|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|118/198
+|move|p2a: Rillaboom|Wood Hammer|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|-damage|p2a: Rillaboom|91/198|[from] Recoil
+|
+|-heal|p1a: Regieleki|71/100|[from] Grassy Terrain
+|-heal|p2b: Floette|67/181|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|103/198|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798569123
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Regieleki
+|-activate|p1a: Regieleki|move: Protect
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p1a: Regieleki|77/100|[from] Grassy Terrain
+|-heal|p2b: Floette|78/181|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|115/198|[from] Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798569138
+|move|p1a: Regieleki|Protect|p1a: Regieleki
+|-singleturn|p1a: Regieleki|Protect
+|move|p2b: Floette|Dazzling Gleam|p1a: Regieleki
+|-activate|p1a: Regieleki|move: Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Regieleki
+|-activate|p1a: Regieleki|move: Protect
+|
+|-heal|p1a: Regieleki|82/100|[from] Grassy Terrain
+|-heal|p2b: Floette|89/181|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|127/198|[from] Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798569154
+|move|p1a: Regieleki|Protect||[still]
+|-fail|p1a: Regieleki
+|move|p2b: Floette|Moonblast|p1a: Regieleki
+|-damage|p1a: Regieleki|0 fnt
+|faint|p1a: Regieleki
+|
+|win|StockvishTyranitar

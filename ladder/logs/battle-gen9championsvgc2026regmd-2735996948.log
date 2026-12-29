@@ -1,0 +1,242 @@
+|t:|1798550516
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1988
+|player|p2|Opponent|169|1930
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|teampreview|4
+|
+|t:|1798550524
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Farigiraf|Farigiraf, L50, F|224/224
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|turn|1
+|
+|t:|1798550527
+|move|p1a: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|45/100
+|move|p2b: Raichu|Focus Blast|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|99/207
+|move|p2a: Heatran|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Farigiraf|155/224
+|faint|p1a: Kingambit
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|
+|t:|1798550527
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798550530
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Basculegion|Liquidation|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|73/100
+|
+|-heal|p1b: Farigiraf|169/224|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|79/100|[from] Grassy Terrain
+|-heal|p2b: Raichu|51/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798550534
+|switch|p1a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|49/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Indeedee
+|-damage|p1a: Indeedee|75/177
+|-damage|p2a: Rillaboom|32/100|[from] item: Rocky Helmet|[of] p1a: Indeedee
+|-damage|p2a: Rillaboom|16/100|[from] Recoil
+|
+|upkeep
+|turn|4
+|
+|t:|1798550537
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p1b: Farigiraf|Psychic|p2a: Ninetales
+|-damage|p2a: Ninetales|55/100
+|move|p1a: Indeedee|Psychic|p2a: Ninetales
+|-damage|p2a: Ninetales|18/100
+|move|p2b: Heatran|Earth Power|p1b: Farigiraf
+|-damage|p1b: Farigiraf|111/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|167/224|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798550541
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p2b: Heatran|Heat Wave|p1b: Farigiraf|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|170/210
+|move|p2a: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|144/210
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798550546
+|move|p2a: Ninetales|Aurora Veil|p2a: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p2b: Heatran|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|77/210
+|move|p1a: Basculegion|Liquidation|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|26/100
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798550550
+|switch|p2a: Rillaboom|Rillaboom, L50, M|16/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Heatran|Earth Power|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Farigiraf|181/224|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|21/100|[from] Grassy Terrain
+|-heal|p1a: Basculegion|90/210|[from] Grassy Terrain
+|-heal|p2b: Heatran|33/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798550554
+|move|p1a: Basculegion|Aqua Jet|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|12/100
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Heatran|Earth Power|p1a: Basculegion
+|-damage|p1a: Basculegion|23/210
+|
+|-weather|none
+|-heal|p1b: Farigiraf|195/224|[from] Grassy Terrain
+|-heal|p1a: Basculegion|36/210|[from] Grassy Terrain
+|-heal|p2b: Heatran|39/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798550555
+|switch|p2a: Raichu|Raichu, L50, M|51/100
+|turn|9
+|
+|t:|1798550560
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Basculegion|Aqua Jet|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|4/100
+|move|p1b: Farigiraf|Psychic|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Raichu|Zap Cannon|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-heal|p1b: Farigiraf|209/224|[from] Grassy Terrain
+|-heal|p2a: Raichu|57/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798550561
+|switch|p1a: Indeedee|Indeedee-F, L50, F|75/177
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|18/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|10
+|
+|t:|1798550563
+|move|p2b: Ninetales|Protect|p2b: Ninetales
+|-singleturn|p2b: Ninetales|Protect
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Ninetales
+|-activate|p2b: Ninetales|move: Protect
+|move|p1a: Indeedee|Trick Room|p1a: Indeedee
+|-fieldend|move: Trick Room
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|11
+|
+|t:|1798550566
+|move|p1a: Indeedee|Helping Hand|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Helping Hand|[of] p1a: Indeedee
+|move|p2a: Raichu|Zap Cannon|p1b: Farigiraf
+|-crit|p1b: Farigiraf
+|-damage|p1b: Farigiraf|43/224
+|-status|p1b: Farigiraf|par
+|move|p2b: Ninetales|Blizzard|p1b: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Indeedee|30/177
+|-damage|p1b: Farigiraf|4/224 par
+|move|p1b: Farigiraf|Psychic|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798550568
+|move|p1a: Indeedee|Helping Hand|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Helping Hand|[of] p1a: Indeedee
+|move|p2b: Ninetales|Blizzard|p1a: Indeedee|[spread] p1a,p1b
+|-damage|p1a: Indeedee|0 fnt
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1a: Indeedee
+|faint|p1b: Farigiraf
+|
+|win|Opponent

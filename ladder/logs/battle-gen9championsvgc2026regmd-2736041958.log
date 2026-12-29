@@ -1,0 +1,168 @@
+|t:|1798558195
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1892
+|player|p2|Opponent|101|1797
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798558204
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798558209
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|78/100
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798558215
+|switch|p2b: Tyranitar|Tyranitar, L50, M|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2b: Tyranitar
+|turn|2
+|
+|t:|1798558220
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Tyranitar|Rock Slide|p1a: Floette|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-damage|p1a: Floette|138/181
+|move|p1a: Floette|Dazzling Gleam|p2b: Tyranitar|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2a: Staraptor|1/100
+|-damage|p2b: Tyranitar|37/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|0 fnt|[from] Sandstorm
+|-damage|p1a: Floette|127/181|[from] Sandstorm
+|faint|p2a: Staraptor
+|upkeep
+|
+|t:|1798558226
+|switch|p2a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p2b: Tyranitar|62/100|[from] ability: Hospitality|[of] p2a: Sinistcha
+|turn|3
+|
+|t:|1798558231
+|move|p2b: Tyranitar|Rock Slide|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Floette|79/181
+|-damage|p1b: Kingambit|166/207
+|cant|p1a: Floette|flinch
+|move|p2a: Sinistcha|Matcha Gotcha|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Floette|48/181
+|-damage|p1b: Kingambit|142/207
+|-status|p1b: Kingambit|brn
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-supereffective|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|23/100
+|-damage|p1b: Kingambit|108/207 brn|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|-damage|p1b: Kingambit|88/207 brn|[from] item: Life Orb
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Floette|37/181|[from] Sandstorm
+|-damage|p2a: Sinistcha|17/100|[from] Sandstorm
+|-damage|p1b: Kingambit|76/207 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798558234
+|move|p2a: Sinistcha|Protect|p2a: Sinistcha
+|-singleturn|p2a: Sinistcha|Protect
+|move|p2b: Tyranitar|Rock Slide|p1a: Floette|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Floette|0 fnt
+|-damage|p1b: Kingambit|55/207 brn
+|faint|p1a: Floette
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Sinistcha
+|-activate|p2a: Sinistcha|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Sinistcha|12/100|[from] Sandstorm
+|-damage|p1b: Kingambit|43/207 brn|[from] brn
+|upkeep
+|
+|t:|1798558237
+|switch|p1a: Rillaboom|Rillaboom, L50, M|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|5
+|
+|t:|1798558240
+|move|p2b: Tyranitar|Protect|p2b: Tyranitar
+|-singleturn|p2b: Tyranitar|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Sinistcha
+|-resisted|p2a: Sinistcha|1
+|-damage|p2a: Sinistcha|0 fnt
+|-damage|p1a: Rillaboom|165/198|[from] item: Rocky Helmet|[of] p2a: Sinistcha
+|faint|p2a: Sinistcha
+|move|p1b: Kingambit|Iron Head|p2b: Tyranitar
+|-activate|p2b: Tyranitar|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|153/198|[from] Sandstorm
+|-heal|p2b: Tyranitar|68/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|165/198|[from] Grassy Terrain
+|-heal|p1b: Kingambit|55/207 brn|[from] Grassy Terrain
+|-damage|p1b: Kingambit|43/207 brn|[from] brn
+|upkeep
+|turn|6
+|
+|t:|1798558243
+|move|p2b: Tyranitar|Rock Slide|p1a: Rillaboom|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Rillaboom|111/198
+|-damage|p1b: Kingambit|21/207 brn
+|move|p1a: Rillaboom|Wood Hammer|p2b: Tyranitar
+|-supereffective|p2b: Tyranitar|1
+|-damage|p2b: Tyranitar|0 fnt
+|faint|p2b: Tyranitar
+|-damage|p1a: Rillaboom|67/198|[from] Recoil
+|
+|win|StockvishTyranitar

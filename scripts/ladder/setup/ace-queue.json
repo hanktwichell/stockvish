@@ -90,30 +90,44 @@
     "style": "cautious",
     "pinned": true,
     "why": "v1.9, v1.12 and v1.13 have played the same team, so the four versions can be compared"
-   },
-   {
-    "file": "d-00.txt",
-    "style": "cautious",
-    "pinned": true,
-    "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
-   },
-   {
-    "file": "x-garchompz-floette.txt",
-    "style": "greedy",
-    "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents"
-   },
-   {
-    "file": "x-team-a-fake-out.txt",
-    "style": "greedy",
-    "pinned": true,
-    "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
-   },
-   {
-    "file": "team-01.txt",
-    "style": "greedy",
-    "why": "149-50 on the ladder, our best record"
    }
-  ]
+  ],
+  "next": {
+   "version": "1.15",
+   "keep": true,
+   "from": "Dragonite v1.15 takes over from v1.14.1, which goes on in best of three. ",
+   "notes": "Takes v1.14.1’s place on the normal ladder, as the owner asked of every new version, first with the same team. v1.14.1 goes on in best of three, as v1.15 was tested with closed team sheets only.",
+   "queue": [
+    {
+     "file": "n-team-s-basculegion-regidrago.txt",
+     "style": "cautious",
+     "pinned": true,
+     "why": "v1.9, v1.12, v1.13 and v1.14.1 have played the same team, so the versions can be compared"
+    },
+    {
+     "file": "d-00.txt",
+     "style": "cautious",
+     "pinned": true,
+     "why": "v1.8 went 164-86 with this team, a performance of 2044 ± 47, so the two versions can be compared"
+    },
+    {
+     "file": "x-garchompz-floette.txt",
+     "style": "greedy",
+     "why": "123-74 on the ladder, and the best of v1.5's six away from our most common opponents"
+    },
+    {
+     "file": "x-team-a-fake-out.txt",
+     "style": "greedy",
+     "pinned": true,
+     "why": "a trial the owner approved: Team A with Fake Out and White Herb on Sneasler, +5.6 ± 1.7 points over Team A in simulated games against ladder teams"
+    },
+    {
+     "file": "team-01.txt",
+     "style": "greedy",
+     "why": "149-50 on the ladder, our best record"
+    }
+   ]
+  }
  },
  "stockvishsalamence": {
   "account": "StockvishSalamence",

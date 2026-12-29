@@ -1,0 +1,163 @@
+|t:|1798557946
+|gametype|doubles
+|player|p1|StockvishSalamence|102|1982
+|player|p2|Opponent|265|1925
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Camerupt, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|teampreview|4
+|
+|t:|1798557955
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-enditem|p2a: Incineroar|Mirror Herb
+|-boost|p2a: Incineroar|atk|2|[from] item: Mirror Herb
+|turn|1
+|
+|t:|1798557958
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Glimmora|Power Gem|p2a: Incineroar
+|-supereffective|p2a: Incineroar|1
+|-damage|p2a: Incineroar|19/100
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798557963
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|move|p2b: Farigiraf|Psychic|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|
+|upkeep
+|
+|t:|1798557964
+|switch|p2a: Camerupt|Camerupt, L50, M|100/100
+|turn|3
+|
+|t:|1798557968
+|switch|p1a: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p2a: Camerupt|Camerupt|Cameruptite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Camerupt|Heat Wave|p1b: Kingambit|[spread] 
+|-activate|p1b: Kingambit|move: Protect
+|-start|p1a: Ceruledge|ability: Flash Fire
+|move|p2b: Farigiraf|Psychic|p1a: Ceruledge
+|-damage|p1a: Ceruledge|101/150
+|
+|upkeep
+|turn|4
+|
+|t:|1798557972
+|switch|p1b: Glimmora|Glimmora, L50, F|160/160
+|move|p2a: Camerupt|Earth Power|p1b: Glimmora
+|-supereffective|p1b: Glimmora|2
+|-enditem|p1b: Glimmora|Focus Sash
+|-damage|p1b: Glimmora|1/160
+|move|p2b: Farigiraf|Psychic|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|faint|p1b: Glimmora
+|move|p1a: Ceruledge|Bitter Blade|p2a: Camerupt
+|-resisted|p2a: Camerupt|1
+|-damage|p2a: Camerupt|65/100
+|-heal|p1a: Ceruledge|132/150|[from] drain|[of] p2a: Camerupt
+|
+|upkeep
+|
+|t:|1798557972
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|turn|5
+|
+|t:|1798557977
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Camerupt|Earth Power|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2b: Farigiraf|Psychic|p1a: Ceruledge
+|-damage|p1a: Ceruledge|83/150
+|move|p1a: Ceruledge|Bitter Blade|p2a: Camerupt
+|-resisted|p2a: Camerupt|1
+|-damage|p2a: Camerupt|25/100
+|-heal|p1a: Ceruledge|119/150|[from] drain|[of] p2a: Camerupt
+|
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798557981
+|move|p2a: Camerupt|Protect|p2a: Camerupt
+|-singleturn|p2a: Camerupt|Protect
+|move|p1b: Raichu|Focus Blast|p2b: Farigiraf
+|-damage|p2b: Farigiraf|62/100
+|move|p1a: Ceruledge|Bitter Blade|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|-heal|p1a: Ceruledge|150/150|[from] drain|[of] p2b: Farigiraf
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798557981
+|switch|p2b: Primarina|Primarina, L50, M|100/100
+|turn|7
+|
+|t:|1798557984
+|move|p2b: Primarina|Protect|p2b: Primarina
+|-singleturn|p2b: Primarina|Protect
+|move|p1b: Raichu|Zap Cannon|p2b: Primarina
+|-activate|p2b: Primarina|move: Protect
+|move|p1a: Ceruledge|Bitter Blade|p2a: Camerupt
+|-resisted|p2a: Camerupt|1
+|-damage|p2a: Camerupt|0 fnt
+|faint|p2a: Camerupt
+|
+|upkeep
+|turn|8
+|
+|t:|1798557986
+|move|p1a: Ceruledge|Shadow Sneak|p1b: Raichu
+|-damage|p1b: Raichu|76/137
+|move|p1b: Raichu|Zap Cannon|p2b: Primarina
+|-supereffective|p2b: Primarina|1
+|-damage|p2b: Primarina|0 fnt
+|faint|p2b: Primarina
+|
+|win|StockvishSalamence

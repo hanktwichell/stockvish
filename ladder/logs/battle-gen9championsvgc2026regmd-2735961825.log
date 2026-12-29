@@ -1,0 +1,312 @@
+|t:|1798543024
+|gametype|doubles
+|player|p1|Opponent|170|1725
+|player|p2|StockvishSalamence|102|1926
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Politoed, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Dragapult, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798543033
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, M|100/100
+|switch|p1b: Annihilape|Annihilape, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Politoed|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|turn|1
+|
+|t:|1798543035
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Politoed|Ice Beam|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|101/189
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2b: Staraptor|29/189|[from] Recoil
+|move|p2a: Ninetales|Freeze-Dry|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-damage|p1a: Politoed|28/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798543035
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|turn|2
+|
+|t:|1798543038
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Golisopod|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|153/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798543041
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p1a: Archaludon|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p1b: Golisopod|Leech Life|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|2
+|-damage|p2a: Ceruledge|115/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798543042
+|switch|p2b: Kingambit|Kingambit, L50, M|153/207
+|turn|4
+|
+|t:|1798543044
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-damage|p1a: Archaludon|60/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|66/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798543047
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-damage|p1a: Archaludon|39/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot|p2b: Kingambit|[from] lockedmove
+|-damage|p2b: Kingambit|46/207
+|
+|-weather|none
+|-heal|p1a: Archaludon|45/100|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798543050
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p1b: Golisopod|Protect|p1b: Golisopod
+|-singleturn|p1b: Golisopod|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|
+|-heal|p1a: Archaludon|51/100|[from] item: Leftovers
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798543052
+|move|p2a: Ceruledge|Protect||[still]
+|-fail|p2a: Ceruledge
+|move|p2b: Kingambit|Sucker Punch|p1a: Archaludon
+|-damage|p1a: Archaludon|32/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Archaludon|Dragon Pulse|p2a: Ceruledge
+|-damage|p2a: Ceruledge|27/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|64/150|[from] item: Sitrus Berry
+|
+|-heal|p1a: Archaludon|38/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798543054
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Archaludon
+|-damage|p1a: Archaludon|24/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p1a: Archaludon|Dragon Pulse|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p1a: Archaludon|30/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798543054
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|turn|9
+|
+|t:|1798543057
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Ninetales|Blizzard|p1b: Golisopod|[spread] p1b
+|-activate|p1a: Archaludon|move: Protect
+|-resisted|p1b: Golisopod|1
+|-damage|p1b: Golisopod|85/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|36/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798543059
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Archaludon
+|-damage|p1a: Archaludon|30/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Ninetales|Encore|p1a: Archaludon
+|-start|p1a: Archaludon|Encore
+|move|p1a: Archaludon|Protect||[still]
+|-fail|p1a: Archaludon
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Archaludon|36/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798543061
+|switch|p1a: Politoed|Politoed, L50, M|28/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Ninetales|Encore|p1b: Golisopod
+|-start|p1b: Golisopod|Encore
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|12
+|
+|t:|1798543064
+|switch|p1b: Archaludon|Archaludon, L50, M|36/100
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|move|p2a: Ninetales|Blizzard|p1b: Archaludon|[miss]
+|-miss|p2a: Ninetales|p1b: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|42/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798543065
+|switch|p1a: Golisopod|Golisopod-Mega, L50, M|85/100
+|turn|13
+|
+|t:|1798543067
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p1a: Golisopod|Sucker Punch|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|48/100|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798543069
+|move|p2a: Ninetales|Encore|p1b: Archaludon
+|-start|p1b: Archaludon|Encore
+|move|p1b: Archaludon|Protect||[still]
+|-fail|p1b: Archaludon
+|move|p1a: Golisopod|Leech Life|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|81/150
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2a: Ninetales
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|54/100|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798543071
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Archaludon|[spread] p1a
+|-activate|p1b: Archaludon|move: Protect
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|85/100
+|move|p1a: Golisopod|Leech Life|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|4/150
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2a: Ninetales
+|
+|-weather|none
+|-heal|p1b: Archaludon|60/100|[from] item: Leftovers
+|upkeep
+|turn|16
+|
+|t:|1798543073
+|move|p1b: Archaludon|Protect|p1b: Archaludon
+|-singleturn|p1b: Archaludon|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Archaludon|[spread] p1a
+|-activate|p1b: Archaludon|move: Protect
+|-resisted|p1a: Golisopod|1
+|-crit|p1a: Golisopod
+|-damage|p1a: Golisopod|76/100
+|move|p1a: Golisopod|Leech Life|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|0 fnt
+|-heal|p1a: Golisopod|78/100|[from] drain|[of] p2a: Ninetales
+|faint|p2a: Ninetales
+|
+|win|Opponent
