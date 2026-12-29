@@ -42,14 +42,14 @@ Calendar: strength test as soon as its conditions are met, about Dec 31, by Jan 
 1. Each reading: recompute from the raw file, apply its rule, add to [LOG.md](../LOG.md), tell the owner.
 2. Match that decides the battle network: taught wide against `dcc70495` (against `c128` if ours loses to it), both 8 bits, one second, 16,000 games, new seeds, lower end above 50 = wide fights. If it wins, a Showdown check like the last one.
 3. Repair the fault; fault check of at least 4,000 games on the final base; explain the slowest preview (7,765 ms of 8,000).
-4. Answers due from the builder about noon UTC Dec 29: what plays on the ladder machine (no AMX), two next levers, size of the final test.
+4. Two levers before the strength test, rules in LOG.md, "two next levers approved": the wide network teaches the small one (helpers 3 and 4, from about 06:00 Dec 29), the wide network at preview (after step 2). Due from the builder: what plays on the ladder machine (no AMX), before the final test goes to the owner; half a page on gains larger than one point, by noon UTC Dec 30.
 5. Strength test: 16,000 paired Showdown games against Salamence v1.6, half open and half closed sheets, one verdict, at most two tries, the second at 99%, new seeds and teams; conditions in LOG.md, "no Salamence v1.7".
 6. Put the final test to the owner; a yes is needed by Jan 7 (see below).
 
 ## Waiting on the owner (unanswered; don't nag)
 
 - With the final test: is a gain that comes only from remembering an opponent over 50 pairs wanted, and how is it reported? (Manager's reading: allowed, reported apart.)
-- (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No final candidate before that; internal versions may be built and compared. To be asked after the strength test, by Jan 7 at the latest, together with: (1) our networks start from the ones inside v1.5, (2) how to repair the habit half of bar 3, (3) bar 2 is not met.
+- (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No final candidate before that; internal versions may be built and compared. To be asked after the strength test, by Jan 7 at the latest, together with: (1) our networks start from the ones inside v1.5, (2) how to repair the habit half of bar 3, (3) bar 2 is not met, (4) 20,000 games a sheet kind against Salamence instead of at least 2,000.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.
 - Withdrawn on Dec 27, 08:01: whether Garchomp's machine should run test matches for Salamence. The match it was for has been played by Salamence itself. The four roads and their costs: builder's log, "Half page for the owner: which road next". None has been started.
