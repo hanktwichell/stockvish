@@ -237,6 +237,20 @@ mod tests {
             assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == best), "{say}"); assert!(say.contains(" mended"), "{say}");
         }
     }
+    /// The same with an ally beside: the sealed slot has one move left, which our guess at theirs seals too, and the ally's choice must be allowed as well. (Garchomp's test.)
+    #[test]
+    fn the_request_overrules_a_seal_beside_an_ally() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 70, "status": "", "item": item, "moves": moves, "volatiles": vol});
+        let options = [vec!["move 4 -2"], vec!["move 1", "move 2"]];
+        t.state = serde_json::json!({"side": 0, "request": "move", "turn": 7, "options": options, "sides": [
+            {"pokemon": [mon("Farigiraf", 0, "sitrusberry", ["Psychic", "Trick Room", "Protect", "Helping Hand"], &[]), mon("Sinistcha", 1, "colburberry", ["Rage Powder", "Matcha Gotcha", "Protect", "Trick Room"], &[])]},
+            {"pokemon": [mon("Farigiraf", 0, "sitrusberry", ["Psychic", "Helping Hand", "Protect", "Imprison"], &["imprison"]), mon("Rillaboom", 1, "assaultvest", ["Fake Out", "Grassy Glide", "Wood Hammer", "High Horsepower"], &[])]}]});
+        for _ in 0..10 {
+            let say = t.go(100, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
+            let (a, b) = best.split_once(", ").unwrap(); assert!(options[0].contains(&a) && options[1].contains(&b), "{say}"); assert!(say.contains(" mended"), "{say}");
+        }
+    }
     /// A lock remembered wrongly must not lead to a choice Showdown refuses: its request decides.
     #[test]
     fn the_request_overrules_a_wrong_lock() {
