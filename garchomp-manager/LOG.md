@@ -908,3 +908,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Count:** 13 levers finished, 1 kept.
 - **Plan of 04:42 (practice games by w4):** now needs w4 at 50.0 or more in the big match, and the manager's word.
 - **Fresh teams:** Showdown rejects 21 of 191 new sixes for typing slips; 170 usable. Proposed by the manager: 100 for the final test, all others for the first try (at least 70), the second try only with sixes that turn up later.
+
+## 2026-12-29 08:58: the taught wide network isn't shown better: dcc70495 fights in the final build
+
+- **Evidence (recomputed by me from all 16,000 games):** w4 against dcc70495, both 8 bits, one second: **50.35 ± 0.65 [49.70, 51.00]**, 80 lots, 1,110 against 1,111 ms a turn. Asked: lower end above 50. **Missed.** Builder had expected 50.7 at 40%. By machine 48.5 to 52.5, about 1 in 17 by chance.
+- **Decision, by the rule:** the small network dcc70495 fights with 8 bits. The wide one judges better and loses nearly all of it again by making half the steps.
+- **Count:** 14 levers finished, 1 kept. Left before the strength test: w4 at preview, 16,200 games, running since 08:53, about 7 hours.
+- **Practice games played by w4: approved by the manager,** after the first try of the strength test and not before: two rounds at most, rule as in `WIDE_ROUNDS.md`, over by Jan 4. Builder's odds 1 in 7.
+- **Strength test may start** once the preview match is read, 4,000 clean games are there, 70 teams are left after the final's 100 and the rule file is committed; perhaps tonight. The builder sends build, settings, teams, seeds and split first; the manager checks before the first game.
