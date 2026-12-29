@@ -26,6 +26,8 @@
 //! `--unseen 1` also takes the turns on which the opponent was knocked out (or flinched) before it moved, which left no
 //! record of its choice: about one in four. A draw of what it may have been stands for it (`HumanModel::probs_unseen`).
 //! Without them, settings are only judged where the foe lived to move, which flatters hedging against Protect.
+//! `--fill FILE` writes the records with each opponent's choice, the draws included, as `theirs` and stops: every later
+//! run on that file, whatever its seed, judges the same choices.
 //!
 //! SIDES.txt: lines "BATTLE_ID SIDE" (SIDE 0 for p1): the sides to play (the opponent is the other side).
 //! SETTING: colon-separated `hp=X` (human prior weight, default 0.9), `sh=X` (Protect shrink,
@@ -316,6 +318,7 @@ fn main() {
         a.drain(i..i + 2);
         f
     });
+    let fill = a.iter().position(|x| x == "--fill").map(|i| a.drain(i..i + 2).nth(1).unwrap());
     let choices = a.iter().position(|x| x == "--choices").map(|i| {
         let f = a[i + 1].clone();
         a.drain(i..i + 2);
@@ -358,6 +361,7 @@ fn main() {
     let mut names: Vec<String> = vec![];
     let need_real = settings.iter().any(|x| x.fixed == Some(true) && x.chose.is_none());
     let who = who_file();
+    let mut filled = fill.map(|f| std::io::BufWriter::new(std::fs::File::create(f).unwrap()));
     let lost = unseen.then(|| vgc::search::human::load_model(&format!("{}+unseen", std::env::var("VGC_HUMAN").expect("--unseen 1 needs $VGC_HUMAN").trim_end_matches("+unseen"))).expect("$VGC_HUMAN"));
     for line in std::io::BufReader::new(std::fs::File::open(&a[0]).unwrap()).lines() {
         let Ok(v) = serde_json::from_str::<serde_json::Value>(&line.unwrap()) else { continue };
@@ -398,7 +402,12 @@ fn main() {
                 }
                 b.legal_choices(o, false).iter().find(|c| c.slots == slots).copied()
             };
-            let Some(theirs) = played(o) else { continue };
+            // drawn and written down by an earlier `--fill`, or what it really chose
+            let theirs = match v["theirs"].as_str() {
+                Some(t) => b.legal_choices(o, false).iter().find(|c| b.choice_string(o, c) == t).copied(),
+                None => played(o),
+            };
+            let Some(theirs) = theirs else { continue };
             let real = played(s);
             if need_real && real.is_none() {
                 continue;
@@ -410,9 +419,18 @@ fn main() {
             if let Some(n) = who.get(&g) {
                 closed["who"] = n.clone().into();
             }
+            if let Some(w) = &mut filled {
+                use std::io::Write;
+                let mut v = v.clone();
+                v["theirs"] = b.choice_string(o, &theirs).into();
+                writeln!(w, "{v}").unwrap();
+            }
             pos.push((b, s, theirs, op.clone(), hb.clone(), closed, real));
             names.push(g.clone());
         }
+    }
+    if filled.is_some() {
+        return println!("{} positions written", pos.len());
     }
     pos.truncate(max);
     // `--choices FILE`: what an earlier run's settings chose, line for line

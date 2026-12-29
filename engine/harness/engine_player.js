@@ -66,6 +66,7 @@
 //   mb         mv='s engine chooses at team preview too, except against a six the preview book has a page for
 //   mt=SHARE[/MS]   moves with mv=: when mv='s engine gives other moves at least SHARE of its best one's weight, this engine
 //              searches too (MS, else the movetime) and the one of those moves it values most is played
+//   mo         mb, and nothing else: this engine chooses the moves
 //   mp=MS      mv='s engine also thinks for MS at team preview, before this one: it guesses from that who they have in the back
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
 //   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
@@ -538,7 +539,7 @@ function enginePlayer(o = {}) {
     m.lastCmd = cmd;
     const t0 = Date.now();
     // with mb, team preview too, unless the preview book has a page (only this engine reads it)
-    let r = o.mover && (!pv || o.moverBrings && !state.previewBook) ? await askMover(cmd, request, budget) : null;
+    let r = o.mover && (pv ? o.moverBrings && !state.previewBook : !o.moverOnlyBrings) ? await askMover(cmd, request, budget) : null;
     if (r && o.tie && !pv) {
       // what they did on the last turn is only news to a search that looked at that turn
       const news = pre && m.tieTurn === before ? pre : '';
@@ -547,7 +548,7 @@ function enginePlayer(o = {}) {
       if ((stats.ties || 0) > n && request.active && !request.forceSwitch) m.tieTurn = m.askedTurn;
     }
     // started at team preview, so that turn 1 doesn't wait for it
-    if (o.mover && pv && !r) {
+    if (o.mover && pv && !r && !o.moverOnlyBrings) {
       try {
         const e2 = await moverEngine();
         // it plans its own preview too, though ours counts: from it comes its guess at who they have in the back
@@ -762,6 +763,7 @@ function single(spec) {
     else if (p.startsWith('path=')) o.cmd = p.slice(5);
     else if (p.startsWith('mv=')) o.mover = path.isAbsolute(p.slice(3)) ? p.slice(3) : path.join(REPO, p.slice(3));
     else if (p === 'mb') o.moverBrings = true;
+    else if (p === 'mo') o.moverBrings = o.moverOnlyBrings = true;
     else if (/^mt=[\d.]+(\/\d+)?$/.test(p)) {
       const [w, ms] = p.slice(3).split('/');
       o.tie = +w;
