@@ -1,0 +1,52 @@
+--- a/salamence/src/main.rs
++++ b/salamence/src/main.rs
+@@ -125,9 +125,15 @@
+         let mended = fitting(&v[0].1.battle, me, &opts).is_empty();
+         // (first a seal: a guessed set of theirs with Imprison may close moves that the request leaves open)
+         if mended {
++            let was: Vec<Battle> = v.iter().map(|q| q.1.battle).collect();
+             let mut s = v[0].1.battle; unseal(&mut s, me);
+             if fitting(&s, me, &opts).is_empty() { for q in &mut v { relock(&mut q.1.battle, me, &opts) } }
+             if fitting(&v[0].1.battle, me, &opts).is_empty() { for q in &mut v { unseal(&mut q.1.battle, me) } }
++            // (last, a Struggle we didn't expect: our count of a move's uses leaves out what a foe's Pressure took)
++            if fitting(&v[0].1.battle, me, &opts).is_empty() {
++                let mut s = was[0]; starve(&mut s, me, &opts);
++                if !fitting(&s, me, &opts).is_empty() { for (q, b) in v.iter_mut().zip(was) { q.1.battle = b; starve(&mut q.1.battle, me, &opts) } }
++            }
+         }
+         let b = v[0].1.battle;
+         let text = |c: &Choice| b.choice_string(me, c);
+@@ -174,6 +180,10 @@
+         if let [i] = open[..] { if i < m.nmoves as usize { if choice { m.vol.choice_lock = Some(m.moves[i]) } else { m.vol.encore_turns = 1; m.vol.encore_move = i as u8 } } }
+     }
+ }
++/// A slot whose only choice is a move without a target, when nothing else explains it, has to Struggle: none of its moves is left.
++fn starve(b: &mut Battle, me: usize, opts: &[Vec<String>]) {
++    for (slot, l) in opts.iter().enumerate().take(2) { if l.len() == 1 && l[0] == "move 1" { if let Some(m) = b.mon_mut(Pos::new(me, slot)) { m.pp = [0; 4] } } }
++}
+ /// Takes Imprison's seal off our moves. Showdown hides a true seal from our last active Pokémon: it then refuses the move and asks again.
+ fn unseal(b: &mut Battle, me: usize) { for slot in 0..2 { if let Some(m) = b.mon_mut(Pos::new(1 - me, slot)) { m.vol.imprison = false } } }
+ fn main() {
+@@ -267,4 +277,22 @@
+         }
+         fn right_has(v: &Value, b: &str) -> bool { v["options"][1].as_array().unwrap().iter().any(|x| x == b) }
+     }
++    /// The request lists nothing but Struggle while we count one use left (a foe's Pressure took it): Struggle it is, and the partner chooses beside it.
++    #[test]
++    fn a_struggle_we_did_not_expect() {
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], pp: [u8; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 100, "status": "", "item": item, "moves": moves, "pp": pp, "volatiles": vol});
++        let pult = |pp: [u8; 4]| mon("Dragapult", 1, "choicescarf", ["Shadow Ball", "Draco Meteor", "Flamethrower", "U-turn"], pp, &["lastmove:dracometeor", "choicelock:dracometeor"]);
++        let cat = mon("Incineroar", 0, "sitrusberry", ["Flare Blitz", "Knock Off", "Parting Shot", "Protect"], [16, 20, 20, 8], &[]);
++        for (pp, alone) in [([16, 1, 16, 20], true), ([16, 1, 16, 20], false), ([16, 0, 16, 20], false)] {
++            let beside: Vec<&str> = if alone { vec!["pass"] } else { vec!["move 1 1", "move 1 2", "move 2 1", "move 2 2", "move 3 1", "move 3 2", "move 4"] };
++            let mut gone = cat.clone(); if alone { gone["fainted"] = true.into(); gone["hpPercent"] = 0.into(); }
++            t.state = serde_json::json!({"side": 0, "request": "move", "turn": 10, "options": [beside, ["move 1"]], "sides": [
++                {"pokemon": [gone, pult(pp)]},
++                {"pokemon": [{"species": "Farigiraf", "active": 0, "hpPercent": 60, "status": "", "item": "sitrusberry", "moves": ["Twin Beam", "Trick Room", "Protect", "Helping Hand"], "volatiles": []}, {"species": "Garchomp", "active": 1, "hpPercent": 60, "status": "", "item": "lifeorb", "moves": ["Earth Power", "Draco Meteor", "Power Gem", "Protect"], "volatiles": []}]}]});
++            let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
++            let last = best.split(", ").last().unwrap(); assert_eq!(last, "move 1", "{say}"); assert!(!say.contains(" odd"), "{say}");
++            if !alone { let first = best.split(", ").next().unwrap(); assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == first), "{say}"); }
++        }
++    }
+ }
