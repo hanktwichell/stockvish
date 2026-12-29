@@ -1,0 +1,125 @@
+|t:|1798512016
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2075
+|player|p2|Opponent|169|1792
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Terrakion, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798512047
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|1
+|
+|t:|1798512061
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Regidrago|Dragon Energy|p2b: Heatran|[spread] p2b
+|-activate|p2a: Froslass|move: Protect
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|64/100
+|move|p2b: Heatran|Flash Cannon|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|139/178
+|-unboost|p1a: Ceruledge|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798512073
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|51/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Froslass|0 fnt
+|-damage|p2b: Heatran|26/100
+|faint|p2a: Froslass
+|move|p2b: Heatran|Flash Cannon|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|79/178
+|-enditem|p1a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1a: Ceruledge|123/178|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798512086
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|3
+|
+|t:|1798512098
+|move|p2a: Rillaboom|Fake Out|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1b: Regidrago|Dragon Energy|p2b: Heatran|[spread] p2a,p2b
+|-resisted|p2b: Heatran|1
+|-damage|p2a: Rillaboom|43/100
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p1a: Ceruledge|Bitter Blade|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1a: Ceruledge|168/178|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Ceruledge|178/178|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798512111
+|switch|p2a: Terrakion|Terrakion, L50|100/100
+|turn|4
+|
+|t:|1798512115
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Terrakion|atk|1
+|move|p2a: Terrakion|Protect|p2a: Terrakion
+|-singleturn|p2a: Terrakion|Protect
+|move|p1b: Regidrago|Dragon Energy|p2a: Terrakion
+|-activate|p2a: Terrakion|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798512119
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Regidrago|Dragon Energy|p2a: Terrakion
+|-enditem|p2a: Terrakion|Focus Sash
+|-damage|p2a: Terrakion|1/100
+|move|p1a: Staraptor|Brave Bird|p2a: Terrakion
+|-damage|p2a: Terrakion|0 fnt
+|faint|p2a: Terrakion
+|-damage|p1a: Staraptor|191/192|[from] Recoil
+|
+|win|StockvishDragonite
