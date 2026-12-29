@@ -2951,3 +2951,11 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - **One look when all 80 lots are there:** `python3 candidate/lab/rounds/final.py all DIR 0,1,2,3,4,5,7,8 10 100` ("new" is the wide one). Lower end above 50: the wide one fights; otherwise `r8`.
 - **Expected:** 50.3, from 49.0 to 51.8. The wide one shown better: 25%. I'm lower than on Dec 28 (45%), because extra steps and a better judge both count for less at this depth than I assumed ([`LARGER_GAINS.md`](LARGER_GAINS.md)).
 - **For the preview match** `eight.sh` can now let each side choose its own four and leads with a named network (`PVA`, `PVB`), 6.8 s each, with our real settings on both sides. It has not run yet; a small trial comes first.
+
+## `r8` against Salamence's wide network: not shown, 50.50 ± 0.92 (read once, 04:29 UTC)
+
+- **Happened:** `r8` won 4,040 of 8,000 games against `c128`, both 8 bits, one second a move, same fours and leads: **50.50 ± 0.92 [49.58, 51.42]. Not above 50: missed.** Machine 0 49.9 ± 1.3, machine 1 51.1 ± 1.3. Counted a second time from the raw pairs: 720 pairs won, 2,600 split, 680 lost. Raw: `candidate/results/phase1/eight/`, read with `python3 candidate/lab/rounds/final.py all candidate/results/phase1/eight 0,1 20 100` ("c64" in its output is `c128` here).
+- **Expected:** 25% that it would be shown better. I leaned to `r8` slightly, and that is all there is.
+- **What it means:** our small network and Salamence's wide one are about equal at equal time. **By the rule nothing changes:** `r8` didn't lose (upper end 51.42), so it stays the one the taught wide network has to beat.
+- Speed, both machines alike: a position costs 10.9 µs with `r8` and 29 to 31 µs with `c128`; `c128` gets about 0.52 of the steps.
+- It fits [`LARGER_GAINS.md`](LARGER_GAINS.md): `c128` judges better by 0.0029, worth about 1.3 points at 48 steps, and with half the steps at one second it comes out level. The taught wide one judges better still by 0.0023 and more, so by the same yardstick it should end between 50 and 51.5 against `r8`. My forecast of 50.3 stays.
