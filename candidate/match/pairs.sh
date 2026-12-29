@@ -9,7 +9,9 @@ case $JOB in
   cleanr) NEW=$r8; OLD=$r8; NEW_SET=$BASIC:w8=1; OLD_SET=$NEW_SET; P=50;;   # 4,000 clean games: the final build against itself, 40 units; both sides are the same, so there is no score
   cleanw) NEW=$w4; OLD=$w4; NEW_SET=$BASIC:w8=1; OLD_SET=$NEW_SET; P=50;;   # the same with the wide network, if it wins the big match
   wcheck) NEW=$w4; OLD=$c64; NEW_SET=$BASIC:w8=1; OLD_SET=$BASIC; P=100;;   # the wide network's Showdown check, if it wins: against Salamence's battle network, one program on both sides, 40 units = 8,000 games
+  strength1) NEW=$r8; OLD=$c64; NEW_SET=$BASIC:w8=1; OLD_SET=$BASIC; OLDB=v16; P=100; TEAMS=$H/teams/try1.txt;;   # the strength test's first try: our final build against Salamence v1.6 as it is, 80 units = 16,000 games; rule: docs/STRENGTH_TEST.md
   *) echo "no job $JOB"; exit 2;; esac
+[ -s $TEAMS ] || [ $JOB != strength1 ] || { echo "the teams aren't drawn yet"; exit 1; }
 grep -q amx_tile /proc/cpuinfo && grep -q avx512_vnni /proc/cpuinfo || die "another processor: no AMX or no VNNI"
 net() { local f s b; IFS=: read -r f s b <<< "$1"; [ "$(sha256sum $W/nets/$f 2>/dev/null | cut -c1-8)" = $s ] || { [ -n "$b" ] && timeout 900 python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME get $b $f $W/nets/$f; }; [ "$(sha256sum $W/nets/$f 2>/dev/null | cut -c1-8)" = $s ] && echo $W/nets/$f; }
 NEW_NET=$(net $NEW | tail -1); OLD_NET=$(net $OLD | tail -1); [ -s "$NEW_NET" ] && [ -s "$OLD_NET" ] || die "a network is missing"

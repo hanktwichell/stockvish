@@ -3054,3 +3054,10 @@ On 150,002 games none of the four learned from (helper 1, `lab/rounds/look_pupil
 - **Clean games with `r8` count from now on** (units 1 to 9 and those under way), as long as `c128` stays at preview.
 - **The preview match starts now** by the split of this morning: `r8` on both sides, `w4` against `c128` choosing four and leads. Machines 0, 1, 2, 7, 8 at once; 3, 4, 5, 6 when their clean games end. About 7 hours.
 - **Teams for the first try** (manager, 08:21): at least 70; if there are fewer on the start day, ask before drawing.
+
+## The manager's word on what comes next (08:55 UTC)
+
+- **The big match recomputed by the manager from all 16,000 lines:** same numbers. `r8` fights. No more games for this pair.
+- **[`WIDE_ROUNDS.md`](WIDE_ROUNDS.md): yes,** after the preview match, the clean games and the first try, in that order. Rule of 04:42 unchanged: at most two rounds, 50.5 after the first, lower end above 50.5 after the second, then 16,000 games at one second against the network in our build. Whatever the first try says. Over by **Jan 4** or closed as not finished in time. Rule, seeds and shards committed before the first step.
+- **The strength test** starts as soon as its conditions are there, tonight if they are. Its rule file is drafted: [`STRENGTH_TEST.md`](STRENGTH_TEST.md); runner job `strength1`. The reader prints refusals before any score. Before the first game the manager gets the build's commit, networks, settings, team counts, seeds, split and command, and says go.
+- **Checked:** build, runner, warm-up and second asking are unchanged since the clean games began (02:48), so units 1 to 19 stand if `c128` stays at preview.

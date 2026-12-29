@@ -12,8 +12,8 @@ for u in range(1, U + 1):
         for z, s in enumerate(('new', 'old')): bad[s].update(x['trouble'][s]); slow[s] = max(slow[s], x['slow'][z]); slow[s + ' preview'] = max(slow[s + ' preview'], x['slowPv'][z])
     assert sorted(p) == [(a, b) for a in range(m['pairs']) for b in (0, 1)], f'unit {u}: {len(p)} games'; R[u] = m, [(p[a, 0] + p[a, 1]) / 2 for a in range(m['pairs'])]
 assert len(same) == 1, 'units differ in networks, settings or teams'
+print(f'{moves} moves; trouble new {dict(+bad["new"]) or "none"}, old {dict(+bad["old"]) or "none"}; slowest ms {dict(slow)}')
 m, e = say('ALL GAMES, the verdict', [x for r in R.values() for x in r[1]]); print('SHOWN: lower end above 50' if m - e > 50 else 'NOT SHOWN')
 for k, w in (('cts', 'closed sheets'), ('ots', 'open sheets')): say('  ' + w, [x for r in R.values() if r[0]['sheets'] == k for x in r[1]])
 B = [sum(v) / len(v) for r in R.values() for h in (0, 1) for v in [r[1][h::2][i:i + 50] for i in range(0, len(r[1][h::2]), 50)]]; say('  by memories', B, 1)
 for f in sorted({(r[0]['new'][1], r[0]['old'][1]) for r in R.values()}): say(f'  programs {f[0]} and {f[1]}', [x for r in R.values() if (r[0]['new'][1], r[0]['old'][1]) == f for x in r[1]])
-print(f'{moves} moves; trouble new {dict(+bad["new"]) or "none"}, old {dict(+bad["old"]) or "none"}; slowest ms {dict(slow)}')
