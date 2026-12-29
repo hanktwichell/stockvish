@@ -215,7 +215,9 @@ impl Table {
             if let Ok(m) = metagross::belief::mirror(&self.state, 2, seed ^ 5) { alts = w.iter().map(|x| m.iter().map(|y| { let mut t = x.1; t.sides[me] = y.1.battle.sides[me]; t }).collect()).collect() }
         }
         if b.request == RequestKind::Move { self.prev = Some((b, me)) }
+        let people = if b.request == RequestKind::Move && self.s.plean > 0.0 { self.s.people(&w, 1 - me) } else { vec![] };
         let mut se = Search::new(self.s.judge.as_mut(), p, seed);
+        if !people.is_empty() { se.people = people; se.plean = self.s.plean; }
         se.blind = alts; se.trust = self.blind;
         if self.s.cap > 0.0 { se.habit = Some(self.habit.clone()); se.cap = self.s.cap; }
         se.deadline = Some(target);

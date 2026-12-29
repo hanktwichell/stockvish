@@ -1,0 +1,5 @@
+# NAME GROUP SPEC, read by panel2's bin/panel. "loose": players who choose as ladder players do or search for them; "strict": the strongest play we have.
+ladder-search  loose   sal:../salamence/nets/ladder.bin:steps=24
+dragonite-v14  loose   search:100:hp=0.9:p=300:max:ad:te=5:m=../engine/data/candidates/vnet_v14.json:hm=../engine/data/candidates/human_policy_v14.json
+salamence      strict  sal:../salamence/nets/salamence.bin:steps=100
+metagross      strict  mg:nets/metagross.bin:steps=100:floor=1

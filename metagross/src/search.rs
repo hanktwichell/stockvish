@@ -199,6 +199,9 @@ pub struct Search<'a> {
     pub blind: Vec<Vec<Battle>>, pub trust: f32,
     /// This opponent's habits (`habit.rs`) and the most they may weigh.
     pub habit: Option<crate::habit::Habit>, pub cap: f32,
+    /// What people like this opponent choose, for each world (their legal choices and chances, `player::people`), and the share of the
+    /// opponent that is expected to play so whatever we do.
+    pub people: Vec<(Vec<Choice>, Vec<f32>)>, pub plean: f32,
     /// A hard limit: `run` returns by then (give or take one step of a few hundred microseconds and the last solve, for which it
     /// leaves room), with what it has: fewer worlds, fewer steps, at worst the priors. Without one only `p.time` and `p.steps`
     /// end the growth, and everything before the growth runs to its end.
@@ -206,7 +209,7 @@ pub struct Search<'a> {
 }
 
 impl<'a> Search<'a> {
-    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], kept: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0, deadline: None } }
+    pub fn new(judge: &'a mut dyn Judge, p: Params, seed: u64) -> Search<'a> { Search { judge, p, r: Xoshiro::new(seed), nodes: vec![], kept: vec![], blind: vec![], trust: 0.0, habit: None, cap: 0.0, people: vec![], plean: 0.0, deadline: None } }
 
     fn play(&mut self, b: &Battle, c: [Choice; 2], seed: u64) -> Battle { let mut t = *b; t.choose(&mut Ctx::new(&mut Xoshiro::new(seed)), c); t }
     /// Judges positions and keeps the judge's numbers of each; returns the values and where the first one's numbers are.
@@ -369,6 +372,19 @@ impl<'a> Search<'a> {
                 }
                 trust = (trust + th).min(self.cap.max(self.trust));
             }
+        }
+        // people: part of it plays as a network of people's choices says, beside whatever is known already
+        if self.plean > 0.0 {
+            let mut any = false;
+            for (z, (legal, q)) in self.people.iter().enumerate().take(ws.len()) {
+                let mut m: Vec<f32> = ws[z].1.a[foe].iter().map(|c| legal.iter().position(|x| x == c).map_or(0.0, |i| q[i])).collect();
+                let t: f32 = m.iter().sum::<f32>();
+                if t < 1e-6 { continue; }
+                for x in m.iter_mut() { *x /= t }
+                any = true;
+                model[z] = Some(match model[z].take() { Some(o) if trust > 0.0 => o.iter().zip(&m).map(|(a, b)| (trust * a + self.plean * b) / (trust + self.plean)).collect(), _ => m });
+            }
+            if any { trust = (trust + self.plean).min(0.95) }
         }
         // lean: with nothing better known of this opponent, part of it plays as the network's first guess says a player would
         if self.p.lean > 0.0 {

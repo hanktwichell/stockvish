@@ -27,22 +27,34 @@ pub fn judge(name: &str) -> Box<dyn Judge + Send> { if name == "rules" { Box::ne
 
 pub struct Mg { pub judge: Box<dyn Judge + Send>, pub p: Params, pub floor: f32, /** `rel=`, `sharp=`: see `search::take_with`. */ pub rel: f32, pub sharp: f32, /** `near=D`: see `search::take_near`. */ pub near: f32, /** `tiep=B`, `tiem=B`: see `search::take_tie` (by first guesses, by the win chance against the opponent's first guesses). */ pub tiep: f32, pub tiem: f32, pub pfloor: f32, pub pv: u64, pub psteps: usize, pub pm: usize, pub policy: bool, r: Xoshiro, last: Option<f32>,
     /// `habit=CAP`: learn the opponent's habits (`habit.rs`), kept for the whole run under this player's own settings, and let them weigh at most CAP.
-    pub cap: f32, key: String }
+    pub cap: f32, key: String,
+    /// `people=NET:plean=S:pown=O`: share S of the opponent is expected to choose as NET (a network of people's choices) says, mixed with share O of our own first guesses.
+    pub people: Option<Box<dyn Judge + Send>>, pub plean: f32, pub pown: f32 }
 impl Mg {
     pub fn new(spec: &str, seed: u64) -> Mg {
         let mut it = spec.split(':'); it.next();
-        let mut s = Mg { judge: judge(it.next().expect("a network")), p: Params::default(), floor: 0.15, rel: 0.0, sharp: 1.0, near: 0.0, tiep: 0.0, tiem: 0.0, pfloor: 0.15, pv: 0, psteps: 24, pm: 10, policy: false, r: Xoshiro::new(seed), last: None, cap: 0.0, key: spec.to_string() };
+        let mut s = Mg { judge: judge(it.next().expect("a network")), p: Params::default(), floor: 0.15, rel: 0.0, sharp: 1.0, near: 0.0, tiep: 0.0, tiem: 0.0, pfloor: 0.15, pv: 0, psteps: 24, pm: 10, policy: false, r: Xoshiro::new(seed), last: None, cap: 0.0, key: spec.to_string(), people: None, plean: 0.3, pown: 0.5 };
         s.p.time = Duration::from_millis(100);
         for kv in it {
             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
-            match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
+            if k == "people" { s.people = Some(judge(v)); continue; }
+            match k { "plean" => s.plean = f(), "pown" => s.pown = f(), "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
                 "explore" => s.p.explore = f(), "exact" => s.judge.exact(true), "nokeep" => s.judge.keep(false), "nomemo" => s.judge.memo(false), "lean" => s.p.lean = f(), "share" => s.p.share = f(), "alt" => s.p.alt = f(), "rel" => s.rel = f(), "near" => s.near = f(), "tiep" => s.tiep = f(), "tiem" => s.tiem = f(), "sharp" => s.sharp = f(), "ralt" => s.p.ralt = f(), "anchor" => s.p.anchor = f(), "widen" => s.p.widen = f(), "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psteps" => s.psteps = f() as usize, "policy" => s.policy = true, "habit" => s.cap = f(), "pm" => s.pm = f() as usize, "pblend" => s.p.pblend = f(), "rp" => s.pv = u64::MAX, _ => panic!("unknown setting {kv}") }
         }
         s
     }
 }
 impl Mg {
+    /// What people would choose for the side `foe` in each world, as `Search::people` wants it. Empty without `people=`.
+    pub fn people(&mut self, worlds: &[(f32, Battle)], foe: usize) -> Vec<(Vec<Choice>, Vec<f32>)> {
+        let Some(h) = self.people.as_mut() else { return vec![] };
+        worlds.iter().map(|w| {
+            let (a, own) = (h.see(&w.1, true), self.judge.see(&w.1, true));
+            let q = a.prior[foe].iter().zip(&own.prior[foe]).map(|(x, y)| (1.0 - self.pown) * x + self.pown * y).collect();
+            (a.legal[foe].clone(), q)
+        }).collect()
+    }
     /// The choice to play from what a search found, by this player's settings.
     pub fn pick(&mut self, f: &Found) -> Choice {
         if self.tiep > 0.0 { return take_tie(&f.mix, &f.prior, self.tiep); }
@@ -57,7 +69,9 @@ impl Player for Mg {
         if l.len() == 1 { return l[0]; }
         if self.policy { let s = self.judge.see(b, true); let m: Vec<(Choice, f32)> = s.legal[side].iter().copied().zip(s.prior[side].iter().copied()).collect(); return take(&m, self.floor, &mut self.r); }
         let seed = self.r.next_u64();
+        let people = if self.plean > 0.0 { self.people(&[(1.0, *b)], 1 - side) } else { vec![] };
         let mut se = Search::new(self.judge.as_mut(), self.p.clone(), seed);
+        if !people.is_empty() { se.people = people; se.plean = self.plean; }
         if self.cap > 0.0 { se.habit = Some(habits().lock().unwrap().entry(self.key.clone()).or_default().clone()); se.cap = self.cap; }
         let f = se.run(&[(1.0, *b)], side, None);
         self.last = Some(f.value);
