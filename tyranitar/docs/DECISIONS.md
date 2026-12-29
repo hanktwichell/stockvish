@@ -367,3 +367,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-29: the swap test's second arm changed before it ran (session)
 - Arm (b) is Salamence v1.5's moves against ours, both at 2 s, from the same random fours and leads (1,200 games), instead of our preview with their
   moves. Why: the same question with less noise. The reading rule is unchanged.
+
+## 2026-12-29: v1.13 does not rebuild team preview (session, by the rule fixed beforehand)
+- swap_pv: Salamence v1.5's preview (8 s, wide network) with our moves at 0.5 s against our own preview (7.5 s) with the same moves, everything known,
+  Versus's 15 teams: 49.7% ± 2.4 for the Salamence-preview side over 1,600 games, no errors. Salamence is not clearly ahead at preview.
+- Limits: open information only, moves at 0.5 s; a gap under about 2 points can't be excluded.
+- Next, by the same rule: if the moves swap (swap_mv) shows Salamence clearly above 50%, v1.13 rebuilds the move search/judge; if not, the gap is
+  looked for in the harness and the real match setup.

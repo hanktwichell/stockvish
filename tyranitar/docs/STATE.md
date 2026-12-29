@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-29 03:16 UTC
+Updated: 2026-12-29 06:09 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
 (`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13. Harness tests of why v1.12 loses to Salamence v1.5 are done: the loss comes in the turns after
-team preview, and hidden information, Salamence's settings, thinking time and teams don't explain it. The second candidate, `cand14`, also **failed**. Now: a swap test (preview or moves) running in the simulator.
+team preview, and hidden information, Salamence's settings, thinking time and teams don't explain it. The second candidate, `cand14`, also **failed**. Now: a swap test in the simulator: preview done (no clear gap), moves running.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -27,14 +27,15 @@ Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `drago
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17.
 
 ## Running now
-**`S/w14/swap.sh`: the swap test, running** detached since 03:15 UTC Dec 29, arm after arm: simulator, everything known, Versus's 15 teams, 4 threads,
-new spec `mix=PREVIEW|MOVES`. Outputs not pushed (games in `.err`). A partial arm can't resume; rerun `swap.sh` and finished arms are skipped.
-- (a) `swap_pv`: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against v1.12's own preview (7.5 s) with the same moves; 1,600
-  games, seed 7401; due about 06:10. Result `swap_pv.txt`, marker `swap_pv.done`.
-- (b) `swap_mv`: Salamence v1.5's moves against ours, both 2 s, both from the same random fours and leads; 1,200 games, seed 7402; due about 09:30.
-  `swap_mv.txt`, `swap_mv.done`. Replaces the "our preview with their moves" arm planned first: less noise. (Dec 28's version: ours 46.7% ± 3.5,
-  600 games, other teams.)
-- Why: Dragonite found Salamence's preview alone worth 561-439 there; our look at starting positions (below) pointed at turns. **Rule, fixed beforehand:** the half clearly above 50% for Salamence is what v1.13 rebuilds; if both, the larger first; if neither, look in the harness.
+**`S/w14/swap.sh`: the swap test**, detached since 03:15 UTC Dec 29: simulator, everything known, Versus's 15 teams, 4 threads, new spec
+`mix=PREVIEW|MOVES`. Outputs not pushed (games in `.err`). A partial arm can't resume; rerun `swap.sh` and finished arms are skipped.
+- (a) `swap_pv` **done ~06:09**: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against v1.12's own preview (7.5 s) with the same
+  moves: **49.7% ± 2.4** for the Salamence-preview side over 1,600 games, no errors. Not clearly ahead, so **v1.13 doesn't rebuild team preview** on this
+  evidence. Limits: open information only, moves at 0.5 s; a gap under about 2 points can't be excluded.
+- (b) `swap_mv` **running** since ~06:09: Salamence v1.5's moves against ours, both 2 s, same random fours and leads; 1,200 games, seed 7402; due about
+  09:30. Result `swap_mv.txt`, marker `swap_mv.done`. (Dec 28's version: ours 46.7% ± 3.5, 600 games, other teams.)
+- **Rule, fixed beforehand:** if Salamence is clearly above 50% here, v1.13 rebuilds the move search/judge; if not, look for the gap in the harness and
+  real match setup.
 
 **Last match, `m14`** (`cand14` against v1.12, 2 s, 100 tournament teams; `python3 S/w14/match14.py`): 763-837, **47.7% ± 2.4, z -1.85**; open 46.5 ± 3.5,
 hidden 48.9 ± 3.5; no errors. Failed; not extended: the bar at 3,200 needed about 893 of the next 1,600 (55.8%), and it was behind open and hidden. The screen that picked it (`leaks1`, both engines and our other settings choosing in the same 2,800
@@ -94,7 +95,7 @@ The owner's authorisation: send v1.13 to the Integrator when it passes; building
 practice games), once merged; it says the owner told Dragonite and Salamence the same. v1.12's Team A round is over (above). Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read the swap test by the rule above. Before calling a version ready, time it on the ladder machine (no AMX).
+1. Read `swap_mv` by the rule above. Before calling a version ready, time it on the ladder machine (no AMX).
 2. Also for v1.13: why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
