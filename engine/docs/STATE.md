@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-29 10:05 UTC
+Updated: 2026-12-29 10:21 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -36,6 +36,7 @@ v1.15's (normal ladder, hidden sheets): v1.14.1's with `mo` where it has `mb`, a
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+- **Running: the same study with open sheets** (`/home/user/cache/v14/po/run.sh`, since 2026-12-29 10:21 UTC, about 2 h, resumes by chunk; read with `po/sc.py`). 6,765 turns of 839 of our best-of-three games of Dec 28-29 (public replays, on this machine only), unseen replies drawn, 1 s a move; arms: Dragonite's own moves in its best-of-three settings (greedy, 2 guesses), v1.14.1's, the same with `ph=0.9`. Set beforehand: the arm with the best mean of both judges replaces v1.14.1's moves in best of three if its whole interval is above zero, after a fault check in that form; otherwise v1.14.1 stays there.
 - **v1.15 candidate: v1.14.1's preview, Dragonite's own moves** (client option `mo`: the `mv=` engine plans the preview, this one moves). The study on people's replies is done: our own moves (v1.12's) are **+0.63 ±0.34** points a move over v1.14.1's on 6,593 turns, so the rule set beforehand gives them v1.15. By judge: people's model +0.95 ±0.33, Salamence's policy +0.31 ±0.39 (not clear by itself). On the 5,068 turns whose replies were seen +0.74 ±0.40, on 1,525 with an unseen one drawn (`--unseen 1`, `--fill`) +0.24 ±0.71; 712 of 7,305 couldn't be used (the record's move matches no legal choice, mostly for want of a target). `ph=0.9` +0.25 ±0.23, `ph=0` -0.03 ±0.26. Against that: between our engines Salamence's moves win (v1.13 beat v1.12 120-80), so only the ladder decides which matters there; v1.13 and v1.12 were level on it (+1 ±80).
 - **The v1.15 candidate against v1.14.1: 148-252 (37 ±4.7%)**, no faults (1 s a move, closed sheets). As expected (about 40%, alarm under 35%): Salamence's moves win between our engines. Not the bar; the ladder decides.
 - **v1.15 is frozen** (2026-12-29 10:05 UTC). Fault check at ladder settings: 46-0 against the heuristic, 31-9 against itself without a mover and book, 772 decisions, no fallbacks, no mover errors, slowest 8.02 s. Tests: Rust and client suites pass. Handed to the integrator: normal ladder, new Team S, after v1.14.1's 250 games (19-5 after 24); not best of three, whose study with open sheets is next. How to judge it: `ladder_fit` with its margin against v1.14.1, not the raw record.
