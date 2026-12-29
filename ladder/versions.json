@@ -1074,8 +1074,16 @@
       "team": "Team A (run5 built-02)",
       "style": "mixed",
       "start": "2026-12-28T09:32:07Z",
-      "end": null,
+      "end": "2026-12-29T01:53:11Z",
       "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
+     },
+     {
+      "arm": "ace4",
+      "team": "Mega Floette Goodstuff (Kingambit); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-29T01:53:11Z",
+      "end": null,
+      "why": "86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
      }
     ]
    }
@@ -1916,6 +1924,11 @@
    "date": "2026-12-28T18:00:59Z",
    "takes_effect": "now",
    "change": "Dragonite v1.13 takes over best of three on StockvishDragonite from v1.9, with the same team (the new Team S, greedy), as the owner asked."
+  },
+  {
+   "date": "2026-12-29T01:53:11Z",
+   "takes_effect": "now",
+   "change": "StockvishTyranitar, round 4: Mega Floette Goodstuff (Kingambit); Tyranitar spreads, mixed, for 250 games (86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads)."
   }
  ]
 }

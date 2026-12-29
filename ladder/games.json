@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T01:52:47.930Z",
+ "updated": "2026-12-29T01:53:48.859Z",
  "versions": [
   {
    "version": "1.0",
@@ -1074,8 +1074,16 @@
       "team": "Team A (run5 built-02)",
       "style": "mixed",
       "start": "2026-12-28T09:32:07Z",
-      "end": null,
+      "end": "2026-12-29T01:53:11Z",
       "why": "89% of 800 games against simulated ladder opponents, with the original spreads, as the tuned ones did worse"
+     },
+     {
+      "arm": "ace4",
+      "team": "Mega Floette Goodstuff (Kingambit); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-29T01:53:11Z",
+      "end": null,
+      "why": "86% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
      }
     ]
    }
@@ -1472,6 +1480,45 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735807033",
+   "date": "2026-12-29T01:51:26.000Z",
+   "result": "loss",
+   "turns": 6,
+   "version": "salamence-1.4",
+   "arm": "ace3",
+   "bot": "StockvishSalamence",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 2111,
+   "ratingAfter": 2082,
+   "oppRating": 1946,
+   "opp": "9d08865348",
+   "oppBot": null,
+   "ourBrought": [
+    "Staraptor",
+    "Milotic",
+    "Gholdengo",
+    "Arcanine-Hisui"
+   ],
+   "oppTeam": [
+    "Whimsicott",
+    "Regidrago",
+    "Indeedee-F",
+    "Sneasler",
+    "Charizard",
+    "Metagross"
+   ],
+   "oppBrought": [
+    "Regidrago",
+    "Indeedee-F",
+    "Whimsicott"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Indeedee-F / Metagross",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735807033",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735807033.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735807033.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735805917",
    "date": "2026-12-29T01:48:17.000Z",
