@@ -3041,3 +3041,16 @@ On 150,002 games none of the four learned from (helper 1, `lab/rounds/look_pupil
 - **The second try,** if there is one, gets only sixes that turn up after that day. Everything drawn before counts as known then (`drawn:FILE`), so no team comes twice. Fewer than 50 new ones when it is due: decided then, with the number.
 - **The final test's set stays locked** and is never used for a try.
 - Checked: a second draw right after the first finds no usable team left; what remains are the 21 lists that Showdown rejects.
+
+## The big match: the wide network is not shown better, 50.35 ± 0.65 (read once, 08:52 UTC); `r8` fights
+
+`w4` (`6d5bda3a`, wide, taught by 4.8 million games) against `r8` (`dcc70495`), both 8 bits, one second a move, same fours and leads, 16,000 games on eight machines. `python3 candidate/lab/rounds/final.py all candidate/results/phase1/big 0,1,2,3,4,5,7,8 10 100`; raw games and speeds in that folder.
+
+- **50.35 ± 0.65 [49.70, 51.00]: MISSED** (needed: lower end above 50). **By the rule `r8` fights** in the final build, with 8 bits.
+- **Expected:** 50.7, shown with odds of 40%. It is within what was expected and on the lower side.
+- **By machine:** 51.2, 48.9, 50.5, 49.9, 48.5, 52.5, 51.3, 49.9 (each ± 1.8 to 1.9). They spread somewhat more than chance alone usually gives (about 1 in 20); nothing is built on that.
+- **What it says:** the wide one judges positions clearly better (0.0060 of loss) and pays for nearly all of it with half the search steps. Against `c128` untaught `r8` had 50.50 ± 0.92; its four courses brought the wide one about 0.9 points at one second, as the yardstick said, not more.
+- **`WIDE_ROUNDS.md`:** its condition (50.0 or more here) is met; it waits for the manager's word.
+- **Clean games with `r8` count from now on** (units 1 to 9 and those under way), as long as `c128` stays at preview.
+- **The preview match starts now** by the split of this morning: `r8` on both sides, `w4` against `c128` choosing four and leads. Machines 0, 1, 2, 7, 8 at once; 3, 4, 5, 6 when their clean games end. About 7 hours.
+- **Teams for the first try** (manager, 08:21): at least 70; if there are fewer on the start day, ask before drawing.
