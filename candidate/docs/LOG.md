@@ -3169,3 +3169,10 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - **For the clean games:** report how many turns were mended and odd by themselves. The engine writes that line to its error channel exactly when a turn is mended, odd or an error, and job `cleanf` keeps it. An odd turn left in `g3` is a case neither repair covers and is listed even if its answer was legal.
 - Previews of `c128` that don't repeat: left at "reason not shown".
 - **Wide rounds:** script, seeds and shards are fixed in [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md); both rounds ran through in miniature here (`wideround.sh`, 160 games and 4 steps each). They start after the clean games. Odds unchanged: a third that they reach the match at one second, 1 in 7 that they pass it.
+
+### 23:02 UTC, Dec 29: 4,100 clean games of `g3`: split and rule, before the first one
+
+- **What:** job `cleanf` of `match/pairs.sh`: `g3` with `r8` (8 bits) and `c128` at preview against itself, real Showdown, 2 s, development teams, 41 units of 50 pairs, odd units closed sheets, even ones open. No score: both sides are the same.
+- **Split:** helper 1 units 1 to 5, 2: 6 to 10, 3: 11 to 15, 4: 16 to 20, 5: 21 to 25, 6: 26 to 29, 7: 30 to 33, 8: 34 to 37, machine 0: 38 to 41. Each machine starts when its own part of the ladder-steps check is done, so nothing ever runs beside a timed game; games of the check stay unread until all 81 lots are there.
+- **Clean means:** no illegal answer, no stand-in choice, no crash, no answer over 3 s, no preview over 8 s. A choice refused because of something hidden is no fault and is counted. Any fault is explained before the build is called clean. Turns mended and odd by themselves are counted from the kept error channel; every odd one is listed, legal or not.
+- **Expected:** no fault (85%); some mended turns, 0 to 2 odd ones. Read with `python3 candidate/match/clean.py DIR cleanf 41`.
