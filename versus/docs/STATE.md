@@ -1,6 +1,6 @@
 # Versus: state
 
-Updated: 2026-12-29 10:21 UTC
+Updated: 2026-12-29 10:24 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
@@ -8,7 +8,7 @@ Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stock
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
 final scores and keeps the engine Elo page. The v1.14 and v1.14.1 rounds are merged and live. Now: **Dragonite v1.15** (closed sheets
 only) against Salamence v1.6 and Tyranitar v1.12, two matches started about 10:20 UTC Dec 29, expected about 20:30 UTC. The very next step
-is to check that both are playing (their branches were not pushed yet at 10:21 UTC).
+is to check that both are playing with the corrected `run.sh` and started from 0 games (their branches were not pushed yet at 10:23 UTC).
 
 ## Versions
 
@@ -29,18 +29,26 @@ use the file of real teams without our 15 teams (checksum in `setup.sh`). Sha256
 
 ## Running now
 
-Two matches, set up in commit `de282128b`, each in a new cloud session, started about 10:20 UTC Dec 29, expected about **20:30 UTC**.
-Session ids aren't recorded here: find the sessions by title.
+Two matches, set up in commit `de282128b` and corrected in `00ae799ab`, each in a new cloud session, started about 10:20 UTC Dec 29, expected about **20:30 UTC**.
+Session ids: `salamence31` `session_012Cc21VWsKKkRykovnRE7cy`, `tyranitar29` `session_012Cc21YzWZcVDuAWmgqqnJ4`.
 
 | Match | Session title | Branch | Against |
 |---|---|---|---|
 | `salamence31` | "Versus: Dragonite v1.15 vs Salamence v1.6, closed sheets" | `claude/versus-salamence31` | Salamence v1.6 `8b0896f8` |
 | `tyranitar29` | "Versus: Dragonite v1.15 vs Tyranitar v1.12, closed sheets" | `claude/versus-tyranitar29` | Tyranitar v1.12 `fb5280ef` |
 
+- **Corrected after they were started (`00ae799ab`):** Dragonite's spec has `style=cautious`, not `greedy` (its session asked: v1.15
+  chooses its own moves, so the style counts, and it was tested with cautious). Both match sessions were told, before their first match
+  game as far as known, to take the corrected `run.sh` and to start from 0 if they had begun. **Not yet confirmed:** each first report
+  should give a start at 0 games and these sha256: `salamence31/run.sh`
+  `ad17aac11116e7405491a48f9971b49d6eeecaa409c0df013e5765e6ca13e307`, `tyranitar29/run.sh`
+  `b5aff60b3d0130688d277bc040e2195f287ee99a835ffef770031ab363c34676`.
+- **For the result notes:** Dragonite's memory setting is the matches' `mw=0.9/4`, not the ladder's `mw=0.9/8@0.8`. It stays; say so in
+  both matches' notes.
 - **What it tests:** how strong v1.15 is against the newest others. 2,250 games each, closed sheets, without AMX (`SAL_NOTILES=1`, `pn=35`).
 - **Command:** `versus/results/<name>/run.sh W`; the setup line (`setup.sh` with `d115=`, `s16e=` with both patches, then `s16=` or
   `t112=`) is in that file's header. `tools/gen18.py` made both files. 28 test games on the coordinating session's machine were clean.
-- **Output:** `results/<name>/games.jsonl` and the logs, on the match branch. Neither branch was on origin at 10:21 UTC (setup takes about
+- **Output:** `results/<name>/games.jsonl` and the logs, on the match branch. Neither branch was on origin at 10:23 UTC (setup takes about
   10 minutes), so it isn't confirmed that they play.
 - **Expected per row:** `moved.dragonite` = 1 (the preview only), `preview.dragonite` "35 both".
 - **Rule for reading:** the closed-sheet score with its 95% range. Conditions are those of `salamence30` and `tyranitar28` (v1.14.1), so
@@ -71,7 +79,7 @@ Tyranitar v1.12 1903 ± 23, Metagross v0.3 1897 ± 32. Older rows barely moved: 
 ## Next steps
 
 1. **Check that both matches are playing** (branches pushed, rows as expected), and follow them until about 20:30 UTC.
-2. **When they finish:** `tools/take.sh <name>`; `tools/fin2.py` against `salamence30` / `tyranitar28`; notes; `tools/done.sh`; tell the
+2. **When they finish:** `tools/take.sh <name>`; `tools/fin2.py` against `salamence30` / `tyranitar28`; notes (with `mw=0.9/4`, see above); `tools/done.sh`; tell the
    owner the scores.
 3. **Then:** add to `MATCHES` in `elo.py` `('d115','s16',*score('results/salamence31/games.jsonl'))` and
    `('d115','t112',*score('results/tyranitar29/games.jsonl'))`, refit, update the Elo page notes; change the README's v1.15 section from
