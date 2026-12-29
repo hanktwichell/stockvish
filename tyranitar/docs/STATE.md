@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-29 16:47 UTC
+Updated: 2026-12-29 18:59 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
 (`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13. Simulator swap tests say: not team preview, not the judge; the gap to Salamence v1.5 at 2 s is **which moves are considered**. So **v1.13 = our own
-move-choosing network**, trained (`p1`) and now being screened. The second candidate, `cand14`, **failed**.
+move-choosing network**, trained (`p1`); its first screen is ahead, no strength claim yet. The second candidate, `cand14`, **failed**.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -27,11 +27,14 @@ Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `drago
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17.
 
 ## Running now
-**Screens of `p1`, running** since about 16:47 UTC Dec 29: `S/w14/pol1.sh` (binary `panel16`, `TYR_POLICY=pol/p1.net`): our search with the network
-against v1.12's, both 2 s, same random fours, everything known, 800 games each, seed 7411, one after the other. Results `NAME.txt`, markers `NAME.done`.
-- `pol_b` (`see=6` and `first=24`: below the root and at the root), due about 19:10; then `pol_a` (`see=6`: below the root only), due about 21:30.
-- **Rule:** the better one goes on if clearly above 50%, then the normal pass rule on fresh games in Showdown. If neither is above 50%, first improve
-  the network (bigger, or taught by searches), not the settings.
+**Screens of `p1`** (`S/w14/pol1.sh`, binary `panel16`, `TYR_POLICY=pol/p1.net`): our search with the network against v1.12's, both 2 s, simulator,
+everything known, Versus's 15 teams, same random fours, 800 games each, seed 7411. Results `NAME.txt`, markers `NAME.done`.
+- `pol_b` (`see=6`, `first=24`: below the root and at it) **done 18:58:** **53.5% ± 3.1**. Above 50% by more than the error, but a screen, not the pass
+  rule: **no strength claim yet**.
+- `pol_a` (`see=6`: below the root only) **running** since 18:58, due about 21:15; then `pair.py` compares the two on the same games.
+- **Rule:** the better one goes on if clearly above 50%, to the full pass rule on fresh Showdown games (seeds from 135000). If neither is above 50%,
+  first improve the network (bigger, or taught by searches), not the settings.
+- Meanwhile the policy code is being ported from the scratchpad into a release candidate; **still not in the repository**.
 - **`p1`** (trained, done 16:44; `S/w14/pol/p1.net`): held-out loss 2.2155 (least possible 1.928), same first choice as Salamence's network 58.5%. In the
   engine, on choices with 20 or more options its six likeliest hold 65.6% of the chance Salamence's network gives (that one's own six 72.0%; v1.12's
   eight 50.3%). The search does about 11,300-13,000 nodes a decision against 7,400 before.
@@ -93,7 +96,7 @@ The owner's authorisation: send v1.13 to the Integrator when it passes; building
 practice games), once merged; it says the owner told Dragonite and Salamence the same. v1.12's Team A round is over (above). Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read the screens of `p1` by the rule above, then confirm by the pass rule or improve the network. Before calling a version ready, time it on the ladder machine (no AMX).
+1. When `pol_a` ends, pick the better screen and run the full pass rule on fresh Showdown games (seeds from 135000). Before calling a version ready, time it on the ladder machine (no AMX).
 2. Also for v1.13: why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.

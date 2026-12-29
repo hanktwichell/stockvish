@@ -412,3 +412,7 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - pol_b (see=6, first=24) and pol_a (see=6) against v1.12's search, 2 s, same random fours, everything known, 800 games each, seed 7411.
 - The better one goes on if clearly above 50%, then the normal pass rule on fresh games in Showdown. If neither is above 50%, first improve the network
   (bigger, or taught by searches), not the settings.
+
+## 2026-12-29: first screen of the move network in; the pass rule's seeds (session)
+- pol_b (see=6, first=24) against v1.12's search: 53.5% ± 3.1 over 800 games. A screen, not the pass rule: no strength claim.
+- The better of pol_b and pol_a (compared on the same games) goes on to the full pass rule on fresh Showdown games, seeds from 135000.
