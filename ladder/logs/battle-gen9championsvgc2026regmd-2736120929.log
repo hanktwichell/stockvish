@@ -1,0 +1,149 @@
+|t:|1798569892
+|gametype|doubles
+|player|p1|Opponent|169|1861
+|player|p2|StockvishMetagross|170|1919
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798569900
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|1
+|
+|t:|1798569908
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Sneasler|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|53/168
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p1b: Tyranitar|Rock Slide|p2a: Dragonite|[spread] p2a
+|-activate|p2b: Sneasler|move: Protect
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|146/155|[from] Sandstorm
+|-damage|p1a: Regidrago|93/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798569908
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798569912
+|move|p2b: Sneasler|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-enditem|p1b: Tyranitar|Chople Berry|[eat]
+|-enditem|p1b: Tyranitar|Chople Berry|[weaken]
+|-damage|p1b: Tyranitar|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1b: Tyranitar
+|-damage|p2b: Sneasler|131/155|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|18/100
+|move|p1a: Regidrago|Dragon Energy|p2a: Basculegion|[spread] p2a,p2b
+|-damage|p2a: Basculegion|177/210
+|-damage|p2b: Sneasler|83/155
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|74/155|[from] Sandstorm
+|-damage|p2a: Basculegion|164/210|[from] Sandstorm
+|-damage|p1a: Regidrago|12/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798569913
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|turn|3
+|
+|t:|1798569916
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|56/100
+|move|p2b: Sneasler|Rock Slide|p1b: Golisopod|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|33/100
+|-damage|p1b: Golisopod|82/100
+|-damage|p2b: Sneasler|59/155|[from] item: Life Orb
+|cant|p1b: Golisopod|flinch
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Sneasler|50/155|[from] Sandstorm
+|-damage|p2a: Basculegion|151/210|[from] Sandstorm
+|-damage|p1a: Sneasler|27/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798569921
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Basculegion|Aqua Jet|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Basculegion|138/210|[from] Sandstorm
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798569923
+|switch|p1a: Regidrago|Regidrago, L50|12/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798569927
+|move|p2a: Basculegion|Aqua Jet|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-damage|p1b: Golisopod|52/100
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798569929
+|move|p2a: Basculegion|Liquidation|p1b: Golisopod
+|-damage|p1b: Golisopod|16/100
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|win|StockvishMetagross
