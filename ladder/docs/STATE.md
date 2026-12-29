@@ -14,10 +14,10 @@ The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v
 |---|---|---|
 | StockvishDragonite | Dragonite v1.14.1 (`669ed34fa`) since 06:31 UTC Dec 29, cautious, Team S + Basculegion + Regidrago, 250 games. Before: v1.13 183-67 with it | v1.14.1, greedy, new Team S since 02:47 UTC Dec 29 (`setup/switch/d1141-bo3-*`). Before: v1.13 43-14, v1.9 103-47 matches with it |
 | StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27; now Mega Floette Goodstuff (Kingambit) with its own spreads (`t-forge-floette-kingambit.txt`), 250 games since 01:54 UTC Dec 29 | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
-| StockvishSalamence | v1.6 (`8b0896f8a`) since 07:07 UTC Dec 29, Team S Snow, 250 games. Before: v1.4 (`a2f16218e`) | v1.2 (`975289046`), Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`) |
+| StockvishSalamence | v1.6 (`8b0896f8a`) since 07:07 UTC Dec 29, Team S Snow, 250 games. Before: v1.4 (`a2f16218e`) | v1.6, Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`), new memory of its own, since 07:46 UTC Dec 29. Before: v1.2 (`975289046`), 583-417 matches |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Team A (run5 built-02, `team-01.txt`) since 17:52 UTC Dec 28, 250 games; memory of opponents on | v0.2 (`7c52c5f27`), Team S |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.4 (`e76db8861`) since 06:19 UTC Dec 29, v1.3 (`476681597`) from 09:38 UTC Dec 28, v1.2 (`1149bb506`) from 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
-| Stockvishy | Dragonite v1.5 (`059d7bc3`): the search for the best team and play style, `grid.sh`. | none |
+| Stockvishy | **Idle since 19:21 UTC Dec 27**: the search for the best team and play style on Dragonite v1.5 (`059d7bc3`, `grid.sh`) is finished. What it plays next is a question for the owner. | none |
 | Stockvish Bot | Idle; kept for Garchomp's early games | none |
 | Stockvish 1.0 | Idle until it has Showdown's bot rank | none |
 
@@ -67,6 +67,8 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Ditto singles 1.4** (`e76db8861`, merged at `5d772611d`) on the ladder since 06:19 UTC Dec 29 (owner's standing rule for Ditto; `setup/switch/singles14-switch.sh`). New network, and the setting `read=0.3` in place of `read=1`. Its own match against 1.3: 52.1% of 2,366 games (95%: 50.2 to 53.9). Checked here: builds, tests pass, same speed as 1.3, 6 practice games without a fault. Send its session the figures at about 250 and 500 games.
 - **Dragonite v1.13 finished at 183-67** with the new Team S (06:30 UTC Dec 29), no faults. Not shown stronger: `ladder_fit.py` gives -99 ± 97 against v1.9 (159-91) and +1 ± 80 against v1.12 (144-106), as its opponents were weaker (mean rating 1964; v1.9's 2062). f14 team 56-32, the rest 127-35. v1.14.1 took its place by itself at 06:31 UTC.
 - **Salamence v1.4 finished** (07:07 UTC Dec 29): Mega Raichu-Y + Mega Staraptor Tailwind 170-80. `ladder_fit.py`: -214 ± 94 against its own Team S Snow round (158-92; weaker opponents this time), -36 ± 76 against Team A Fake Out (145-105), +59 ± 71 against Metagross v0.3 with the same team (136-114). v1.6 took its place by itself; first previews 53 and 55 searches, no faults.
+- **Salamence v1.6 plays best of three since 07:46 UTC Dec 29** (arm `bo3-2`, `setup/switch/sal16-bo3-setup.js`; owner's standing rule): 1,057 of 2,000 sets against v1.2 with open sheets (a first match of 800 sets, 52.4 ± 3.0%, had not passed). Practice here: 15 games, no faults, previews 9-59 searches; 2 of 15 said `judge battle` (the wide network skipped because the machine was busy; built in). **v1.2 had stopped by itself at 01:50 UTC on reaching `per` = 1,000 matches and nobody noticed for six hours**: `per` is now 5,000 for all four bots.
+- **The best team and play style search ended on Dec 27, 19:19 UTC**; noticed and reported on Dec 29. Rating ± standard error after 250 games a pair: Mega Salamence + Kingambit + Arcanine-Hisui cautious 1804 ± 20 (144-106), Team A cautious 1801 ± 20 (145-105), Mega Raichu-Y + Mega Salamence + Basculegion cautious 1794 ± 20 (142-108), the first greedy 1785 ± 20: level with each other. Charizard sun is last (1739 greedy, 1720 cautious). `allwatch5.sh` now also reports any bot program that has stopped.
 
 ## Next steps
 1. Repeat the combined-bot test on newer games (see above).
@@ -113,7 +115,7 @@ for b in stockvishdragonite stockvishtyranitar stockvishsalamence stockvishmetag
   setsid nohup bash $S/ace.sh $b >> $S/ladder-$b.log 2>&1 < /dev/null &
   CONC=1 setsid nohup bash $S/bo3.sh $b >> $S/ladder-$b-bo3.log 2>&1 < /dev/null &
 done
-BOT=stockvishy setsid nohup bash $S/grid.sh >> $S/ladder-combo-vishy.log 2>&1 < /dev/null &
+# Stockvishy's grid.sh is finished: not started again
 CONC=3 setsid nohup bash $S/ditto.sh >> $S/ladder-stockvishbot-random.log 2>&1 < /dev/null &
 CONC=2 setsid nohup bash $S/ditto-singles.sh >> $S/ladder-stockvishditto-singles.log 2>&1 < /dev/null &
 setsid nohup bash $S/sync-main.sh loop >> $S/sync-main.log 2>&1 < /dev/null &
