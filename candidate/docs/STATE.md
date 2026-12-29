@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-28 21:15 UTC
+Updated: 2026-12-29 02:45 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -9,14 +9,16 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain
 **Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 59 when we draw our moves (allowed: 55).
 **The plan** ([`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)): there will be no Salamence v1.7 (Dec 29); **v1.6 (`8b0896f8a`) is our base and the opponent to beat.** Our own difference is what we teach its networks. The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more.
 
-| Running (Dec 29, 01:25 UTC) | Where | Read | Odds |
+| Running (Dec 29, 02:45 UTC) | Where | Read | Odds |
 |---|---|---|---|
 | **`r8` against `c128`,** both 8 bits, 8,000 games at one second (`lab/rounds/eight.sh`, rule in the log) | helper 1 and the builder's machine, since 22:07 | once, about 04:15: `N.I.games` of both into one folder, `python3 candidate/lab/rounds/final.py all DIR 0,1 20 100` | 25% shown better |
-| **A fault in our program:** one illegal answer in 8,000 Showdown games (guessed Imprison); v1.6 has the repair, `build/build.sh` now builds from it. That pairing again with the old program and full logs (`match/again.sh`) | helpers 6, 7 | about 02:10, `swarm/again.show11.71.txz`; no score | |
-| **Fault hunt** with full logs, old program, no score (`match/hunt.sh`) | helpers 2, 8 | about 05:45, `swarm/hunt.K.U.txz` | |
-| **Wide network:** first course +0.00228 over `c128` [0.00202, 0.00255]. Three more (`lab/rounds/course.sh`): `w2`, `w3`, `w4` on helpers 3, 4, 5, each from the one before; then one look with `wide.py` on helper 1: 0.0022 in all | since 01:16 | once, about 06:00 | 85% |
+| **Wide network:** first course +0.00228 over `c128` [0.00202, 0.00255]; second done (`w2` = `f9a696f5`, not looked at) | `w3` on helper 4 since 02:24, then `w4` on helper 5 | once after `w4`, about 05:00, with `wide.py` on helper 1: 0.0022 in all | 85% |
+| **Fault hunt** with full logs, no score (`match/hunt.sh`) | helpers 2, 8 with the old program, 6, 7 with the repaired one | about 05:45, `swarm/hunt.K.U.txz` | |
+| **Trial of the Showdown runner** (`match/pairs.sh`, job `try`): the final build `g2` and plain v1.6, 80 games, no score | helper 3 | about 03:30, `swarm/try.U.txz` | |
 
-**Next:** the match that decides our battle network: the taught wide one against `r8`, both 8 bits, one second, 16,000 games, seeds from 45001. Then a fault check of at least 4,000 games on the final build (base v1.6), and the strength test against v1.6.
+The illegal answer in 1 of 8,000 games is explained, repaired in v1.6 and closed (`results/phase1/faults_show/`).
+
+**Next, in this order:** (1) the match that decides our battle network: the taught wide one against `r8`, both 8 bits, one second, 16,000 games, seeds from 45001, on every machine but helper 6; there the wide network teaches the small one (`lab/rounds/pupil.sh`), if it passed its look; (2) the wide one against `c128` at preview; (3) the pupil's match; (4) 4,000 clean games of the final build; (5) the strength test against v1.6. A piece that slips past Jan 2 is left out. Where more than a point could still come from: [`LARGER_GAINS.md`](LARGER_GAINS.md).
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.
@@ -45,10 +47,10 @@ Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; bet
 
 ## Next steps
 1. Read the running tests by their rules (table above), log, send to the manager. The ordinary rounds are over.
-2. Take over Salamence v1.7 when it has its number (its session sends the commit), with `r8`, or the wide network if its courses and a match at equal time say so.
+2. The final build is [`../build/`](../build/README.md) (`g2`: v1.6 with 8-bit weights and a shorter second asking); the network that wins the big match goes in, with 8 bits.
 3. Fault check at full time: clean (600 games, Dec 28); again after every change of base. Still owed: bar 3's habit half; `store.py own:W:N clear` on every helper at the end.
 4. **Dec 30 and Jan 3:** [`FINAL_TEST.md`](FINAL_TEST.md) is at its fifth version (Dec 27, 16:20); check the newest engines again, count fresh teams, reserve the final test's set first. If games go through a draft release, `store.txt` must name the repository `hanktwichell/vgc-engine` (the new name is refused from here).
-5. **About Jan 5 to 7:** strength test against the newest Salamence that has passed its tests: real Showdown, 2 s, 8,000 paired games, lower end above 50, at most two tries.
+5. **About Jan 5 to 7:** strength test against the newest Salamence that has passed its tests: real Showdown, 2 s, 16,000 paired games (half closed, half open sheets, one verdict), lower end above 50; a second try at 99%.
 6. **About Jan 8:** freeze; then the final test.
 7. Tell the ladder people: 9,671 of 13,950 listed public best-of-three replays have a bot in them (Salamence knows).
 
@@ -68,7 +70,7 @@ Bar odds as last given (bars 1 to 6): 15%, 2%, 5% as written, 75%, 10%, 60%; bet
 - To show 3 / 2 / 1 points takes about 2,000 / 4,400 / 17,500 games.
 
 ## Open questions and known faults
-- The illegal answer of v1.5 (v1.4 has it too): our own disguised Zoroark confuses the memory of locks. Take Salamence's repairs e8ad27070 and a95bbd37d into our build, and its position `salamence/match/cases/illusion_lock.json` plus games of a Zoroark team into the fault check (log, "The illegal answer of v1.5").
+- Both known illegal answers (own disguised Zoroark in v1.5, guessed Imprison in v1.6's candidate) are repaired in v1.6, our base.
 - How far off the move we play is from the best one was never measured; the proposal for it was withdrawn (it failed on made-up data). `lab/src/bin/arms.rs`, `arms.py` are unused.
 - Anything against strong people is untested. Every network is about 14 points off perfect knowledge on who wins; that isn't known to be reachable.
 - `lab/src/bin/many.rs` and `many.py` were changed at 08:01 and have run on no real games. `after2.sh` builds `many` and `people` first; a failed build stops the whole script (see `build.out` in the scratch folder).
