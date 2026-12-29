@@ -90,8 +90,8 @@ The owner's authorisation: send v1.13 to the Integrator when it passes; building
 practice games), once merged; it says the owner told Dragonite and Salamence the same. v1.12 is at about 180 of 250 with Team A. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `cand14`'s match by the rule above. If it fails, the next lead is turns 2-3. A retrained judge isn't first choice: better judges came out
-   even in matches. Before calling a version ready, it is timed on the ladder machine (no AMX).
+1. Read `cand14`'s match by the rule above. If it fails, the next lead is turns 2-3 (not a retrained judge first). Before calling a version
+   ready, time it on the ladder machine (no AMX).
 2. Also for v1.13: why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
@@ -125,7 +125,6 @@ practice games), once merged; it says the owner told Dragonite and Salamence the
 
 ## How to work on it
 Machine used: 4 cores, 15 GB. Timed matches need it alone, 4 games at a time. Showdown checkout: `/home/user/smogon/pokemon-showdown`.
-
 ```bash
 cargo build --release --manifest-path tyranitar/Cargo.toml
 cargo build --release --manifest-path tyranitar/ladder/Cargo.toml
