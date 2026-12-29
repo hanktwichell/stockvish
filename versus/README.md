@@ -55,7 +55,8 @@ Running since December 29, 2026: Dragonite v1.15 (`30ceec1c`) against Salamence 
 There are no matches with open sheets, as v1.15 is made for closed ones only: with open sheets v1.14.1 stays the newest.
 
 Dragonite v1.15 keeps v1.14.1's team preview, planned by Salamence v1.6's program with Dragonite's patches, but chooses its battle moves itself again. Its session chose that because those moves do better against what
-ladder players really reply (0.63 ± 0.34 points a move). In its own test between engines it lost to v1.14.1 148-252, so it is expected to do worse than v1.14.1 here. `moved` in `games.jsonl` is 1 a game, the team preview.
+ladder players really reply (0.63 ± 0.34 points a move). In its own test between engines it lost to v1.14.1 148-252, so it is expected to do worse than v1.14.1 here. `moved` in `games.jsonl` is 1 a game, the team preview. It plays its cautious style, as on the normal ladder; its memory
+has the settings of our matches (`mw=0.9/4`), not the ladder's.
 
 ## Dragonite v1.14.1 against Salamence v1.6 and Tyranitar v1.12, without AMX
 
