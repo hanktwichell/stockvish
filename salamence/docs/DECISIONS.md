@@ -263,3 +263,8 @@ entry that overturns one names it.
 - What: wide with 8 bits against v1.5's battle play, tiles on, 400 ms, 4,000 games, seed 9707. Lower end above 50%: v1.7 is a version for machines with AMX, compared with v1.5, and goes to the Showdown match on fresh locked teams. Otherwise no v1.7 from this work.
 - Why: on machines like this one the wide network with 8 bits passed with the tiles off (52.0% ± 1.3, D49), and our engine matches are played on such machines; with the tiles on it has not been tried.
 - Decided: session.
+
+## D57. v1.6 replaces v1.4 on the ladder (Dec 29, 00:03). Completes D48
+- What: the owner's words: "yes, replace v1.4 with v1.6 on the ladder". The integrator has been asked: v1.4 finishes its current round, then the crate's tests and practice games there, then `8b0896f8a` with Team S Snow, 250 games. Not yet confirmed by the integrator.
+- Covers v1.6 only; later versions are asked for separately.
+- Decided: owner.

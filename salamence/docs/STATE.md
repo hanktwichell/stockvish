@@ -1,11 +1,12 @@
 # Salamence: state
 
-Updated: 2026-12-28 23:03 UTC
+Updated: 2026-12-29 00:03 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. **v1.6 is final and numbered (`8b0896f8a`), for machines without AMX only** (`pvgrid=1`); v1.5 is too slow at preview
-there. **v1.6 is not approved for the ladder:** the owner has been asked and has not answered (the "yes" of 20:13 Dec 27 was for v1.5 and does not cover it). v1.4 plays on. The integrator has timed v1.6 there.
+there. **The owner approved replacing v1.4 with v1.6 on the ladder** (00:03 Dec 29: "yes, replace v1.4 with v1.6 on the ladder"). The integrator has been asked and hasn't confirmed; v1.4 plays on until the switch there
+(first its current round, then the crate's tests and practice games). The yes covers v1.6 only.
 **v1.7 has no number. For the ladder machine nothing in it is shown better than v1.6.** It is now possible only as a version for machines with AMX, compared with v1.5; its last test is running.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
@@ -16,14 +17,14 @@ No spending without the owner's yes. Opponents' names never in the repository. N
 A version number is given only after its tests pass, and never changes.
 
 **Owner's standing requests:** carry v1.5 through tests, ladder and ladder results; report v1.2/v1.3/v1.4 ladder results; keep going through v1.10; keep going until v1.6 is built and tested (08:56 Dec 27).
-The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it passes; from v1.6 ask before each switch.
+The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it passes; from v1.6 ask before each switch (v1.6's switch: approved 00:03 Dec 29).
 
 ## Versions
 | Version | State | Build from | Settings, network files (sha256 start) | Evidence |
 |---|---|---|---|---|
-| v1.6 | final, numbered; **not on the ladder** (owner asked, no answer) | `8b0896f8a` | `SAL_SET` below `+pvnet=own:pvgrid=1`; `$SAL_NET` not set; `v15-battle.bin`, `v15-preview.bin` | without AMX, v v1.4: 52.9% ± 1.5 and 55.5% ± 1.4 (simulator); Showdown 698 v 679 of 1,200, +1.6 ± 3.7 (not shown stronger) |
+| v1.6 | final, numbered; **approved for the ladder** (00:03 Dec 29), not on it yet | `8b0896f8a` | `SAL_SET` below `+pvnet=own:pvgrid=1`; `$SAL_NET` not set; `v15-battle.bin`, `v15-preview.bin` | without AMX, v v1.4: 52.9% ± 1.5 and 55.5% ± 1.4 (simulator); Showdown 698 v 679 of 1,200, +1.6 ± 3.7 (not shown stronger) |
 | v1.5 | not on the ladder: too slow at preview there | `79534031b` | v1.4's + `pvnet=own`; `nets/v15-battle.bin` 46a47ab6, `nets/v15-preview.bin` aff47bdc | 53.4% ± 1.5 v v1.4 (simulator, with AMX); 733 of 1,200; one illegal answer. Without `pvnet=own`: 51.1% ± 1.5, failed |
-| v1.4 | on the ladder, stays | `a2f16218e` | `SAL_SET` below without `pvnet`; `salamence.bin` 718ef566, `ladder.bin` 85158684, `habit.json` 71f3b2e9 | level with v1.3 against engines |
+| v1.4 | on the ladder until v1.6 takes over | `a2f16218e` | `SAL_SET` below without `pvnet`; `salamence.bin` 718ef566, `ladder.bin` 85158684, `habit.json` 71f3b2e9 | level with v1.3 against engines |
 | v1.3, v1.2 | on the ladder (mixed) | `c281c1019`, `975289046` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
 | v1.1, v1.0 | replaced | `58886938b`, main `a23de0de` | [HANDOFF.md](HANDOFF.md) | [LOG.md](LOG.md) |
 
@@ -67,7 +68,8 @@ target/release/arena sal:nets/v15-preview.bin:ms=400:floor=1:w8=1 sal:nets/v15-b
 
 ### Ladder (other machine, run by the integrator)
 - v1.4: Team S Snow 158 of 250 (63.2%); Team A Fake Out 145 of 250 (58.0%), over. Third round (Mega Raichu-Y and Mega Staraptor Tailwind team, 250 games) began 11:51 Dec 28; 90 of 140 (64.3%) at 23:02, not finished.
-- `8b0896f8a` is to be timed there by the integrator. Any switch needs the owner's yes first (also the integrator's suggestion to shuffle it with v1.4).
+- **v1.6 replaces v1.4** (owner's yes, 00:03 Dec 29). Asked of the integrator, not confirmed yet: v1.4 finishes its current round (250 games), then the crate's tests and practice games on the ladder machine, then `8b0896f8a`
+  (settings: [HANDOFF.md](HANDOFF.md), v1.6) with Team S Snow, 250 games. Later versions are asked for separately.
 
 ### Other projects
 - Versus, v1.5 (final 10:47 Dec 28, with tiles): Tyranitar v1.12 closed 57.5% ± 2.2, open 56.2% ± 2.3; Dragonite v1.13 closed 55.2% ± 2.2, open 54.7% ± 2.0; a gain in closed games isn't shown. v1.6 needs no games on AMX machines.
@@ -82,7 +84,7 @@ target/release/arena sal:nets/v15-preview.bin:ms=400:floor=1:w8=1 sal:nets/v15-b
   Salamence only after their strength test, by January 7 at the latest, so that they don't measure against themselves. If their test in eight parts fails, they tell us.
 
 ## Next steps
-1. **Owner:** yes or no on v1.6 for the ladder (asked, not answered). No switch without it; v1.4 plays on.
+1. **Integrator:** to confirm the v1.6 switch and carry it out (Ladder, above). Then follow v1.6's ladder results and report them to the owner.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
 4. **v1.7:** read the AMX test (Running now, 1) by its rule. If it passes: a new locked team set (`tools/heldout.py`), the Showdown match against the newest Dragonite and Tyranitar (compared with v1.5), then the number.
