@@ -2983,3 +2983,9 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - **The big match starts:** `w4.bin:6d5bda3a` against `r8.bin:dcc70495` by the split and rule of 03:43. Machines 0, 1, 3, 4, 5 now; 2, 7, 8 when their fault hunt ends (about 05:45). One look when all 80 lots are there.
 - **Now expected:** 50.7, from 49.3 to 52.0; the wide one shown better: 40%. This is written after its look and before any game.
 - **The teacher lever starts** on helper 6 after its hunt, as approved: `pupil.sh /root/swarm claude/garchomp-helper-6 claude/garchomp-helper-5/w4.bin claude/garchomp-helper-1/r8.bin`. Rule of Dec 29, unchanged. Odds: 1 in 6.
+
+## Fault hunt, in between: the known fault once more, in the old program (05:06 UTC)
+
+- **I had missed it, the manager found it.** I read only each helper's latest line and said there were no new faults. Helper 2, unit 9 (the program before the repair, closed sheets) had one game with 3 refused and 3 filled-in choices. From now on every unit's line is read.
+- **Confirmed from its log** (pair 15, first game): the opposing Farigiraf uses Imprison, which seals three of our Farigiraf's moves; only Helping Hand is open, and the old program takes that one for sealed too and answers `move 1`. The harness filled in the one allowed move, so nothing illegal went out. It is the case that v1.6's repair and our own test beside an ally cover. **Nothing new.**
+- The machines with the repaired program (helpers 6 and 7) have no filled-in or illegal choice so far.
