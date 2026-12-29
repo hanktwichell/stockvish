@@ -3034,3 +3034,10 @@ On 150,002 games none of the four learned from (helper 1, `lab/rounds/look_pupil
 - **What it says:** the small network is full, as feared under "likeliest failure". Rounds 7 and 8 said the same with games, this says it with a better teacher. A larger gain from networks needs a larger network that is fast enough; that is what the big match measures now.
 - **Not said:** that no other way of teaching works (another share, longer courses, from an empty start). None is tried before the strength test.
 - **Count: 12 levers failed, 1 kept.** What is left before the strength test: the big match and the preview match.
+
+## Which teams for which try: the manager's change, agreed (08:21 UTC, before any real draw)
+
+- **On the start day:** the first 100 by the hash order for the final test, **all the others for the first try** of the strength test (70 if it were today).
+- **The second try,** if there is one, gets only sixes that turn up after that day. Everything drawn before counts as known then (`drawn:FILE`), so no team comes twice. Fewer than 50 new ones when it is due: decided then, with the number.
+- **The final test's set stays locked** and is never used for a try.
+- Checked: a second draw right after the first finds no usable team left; what remains are the 21 lists that Showdown rejects.
