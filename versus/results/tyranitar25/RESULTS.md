@@ -19,7 +19,7 @@ Games a pairing: 9 in 225 pairings.
 > - **Dragonite v1.14 did better than v1.13**, which won 50.4% of the same pairings against the same Tyranitar (`../tyranitar21/`): 4.5 points more, ± 2.8. That is on these 15 teams: drawing the teams afresh
 >   gives -2.0 to +10.7.
 > - It did about as well as Salamence v1.5, whose program makes v1.14's choices and which won 56.2% of the same pairings (`../tyranitar23/`): 1.3 points fewer, ± 2.9.
-> - **This shows v1.14 at its best, on a machine with AMX.** The ladder's machine has none and gives its preview far fewer searches. v1.14.1 has replaced it there.
+> - **This shows v1.14 at its best, on a machine with AMX.** The ladder's machine has none and gives its preview far fewer searches. v1.14.1 replaces it for such machines.
 > - Dragonite did 4.4 points better (± 4.4) in second and third games than in first games, at the edge of chance.
 > - A team's share is good to about ±8 points, a single pairing's nine games to about ±33.
 > - Every replay's HP matches the simulator (109,168 checks), and neither engine ever needed its fallback.

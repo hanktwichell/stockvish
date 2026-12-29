@@ -19,7 +19,7 @@ Games a pairing: 9 in 225 pairings.
 > - That is close to what they are: Salamence v1.5's program, with 0.3 of a network trained on our ladder games mixed into its team preview, makes all of Dragonite v1.14's choices. Only the memory of the set is Dragonite's own.
 >   So neither that preview nor that memory shows a gain here.
 > - **Dragonite v1.14 did better than v1.13**, which won 45.3% of the same pairings against the same Salamence (`../salamence25/`): 4.9 points more, ± 2.9.
-> - **This shows v1.14 at its best, on a machine with AMX.** The ladder's machine has none and gives its preview far fewer searches. v1.14.1 has replaced it there.
+> - **This shows v1.14 at its best, on a machine with AMX.** The ladder's machine has none and gives its preview far fewer searches. v1.14.1 replaces it for such machines.
 > - Dragonite did 1.2 points worse (± 4.3) in second and third games than in first games, which is within chance.
 > - A team's share is good to about ±8 points, a single pairing's nine games to about ±33.
 > - Every replay's HP matches the simulator (104,324 checks), and neither engine ever needed its fallback.
