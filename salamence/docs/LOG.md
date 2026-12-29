@@ -651,3 +651,66 @@ seeds 1519 to 1524; teams from `train/pool/` (`train_all`, with 12% `own` and 25
 **Added to the round before `e128` was trained:** `e128` against `c64` at equal search size (4,000 games, 48 steps, seed 9601). It decides nothing about v1.6: at equal time the wide network costs twice as much. It shows the most a cheaper wide network could gain, so whether that work is worth starting. The rules for `e128` at the preview are unchanged.
 
 **v1.5 goes on the ladder.** Asked whether the integrator should replace v1.4 with v1.5 now, with the final match, the illegal answer and its cause before them, the owner said "yes" (Dec 27). The rule "without faults" was not met; this is the owner's decision, not a pass. v1.4's round ends where it stands. Ladder counts at 19:22 UTC, since 11:01:44 on Dec 26: v1.2 36 of 58 (39.4 expected by rating), v1.3 100 of 155 (96.2), v1.4 95 of 153 (95.7): not separated.
+
+**v1.5's switch stopped by the integrator, rightly** (20:57 UTC). The ladder machine's processor has no matrix tiles (AMX). The wide preview network judges 32,400 starts (90 x 90, four worlds) before the first search; here that is about a second, there nearly all of the 7.2 s. Their counts on the same recorded previews: v1.4 45 to 55 searches, v1.5 0 to 17, v1.5 without `pvnet=own` 48 to 56. In 10 practice games 8 previews had no search at all. My mistake: v1.0's notes warn that the network is several times slower without AMX, and I handed v1.5 over without trying it that way (`SAL_NOTILES=1` turns the tiles off). v1.4 plays on.
+
+**Test, rule set beforehand** (before any game): v1.5 without `pvnet=own` (so `c64` for preview and battle) against v1.4, 1,800 pairs in the simulator with both sides' full ladder settings, seed 9302, preview time chosen here so that v1.4 makes about as many searches as on the ladder machine (about 50). If the interval is clear of 50% this is what I propose to the owner for the ladder machine; their yes was for the settings with the wide network, so it needs a new one. If not, v1.4 stays. From now on every candidate for the ladder is also measured with `SAL_NOTILES=1`, and v1.6's tests (`e128` at the preview) wait until this is settled.
+
+**v1.5 without the wide preview network against v1.4: 51.1% +- 1.5, not clear of 50%** (3,600 games, seed 9302, 21:29-22:43 UTC, `pv=2200`: about 50 searches a preview by estimate). By the rule, v1.4 stays on the ladder. With the wide network, on a machine fast enough for it, v1.5 had 53.4% +- 1.5: most of what showed seems to come from the preview, but the two results are only 2.3 +- 2.1 apart.
+
+Measured here on 8 recorded previews at 7.2 s with four running at once: with `SAL_NOTILES=1` v1.4 74-172 searches, v1.5 26-51, v1.5 without the wide network 71-181. The ladder machine manages about 50, 0-17 and 50, so it is slower than this one even without tiles; its own counts are the ones to go by. The new speed check in the development source took the wide network in 7 of 8 previews with tiles, and in 5 of 8 without, where it is close to the limit of a third of the time.
+
+**`e128`: failed** (training ended 21:28 UTC). Value loss on the held-out positions of shard 24: +0.0002 +- 0.0025 against `c128`; the rule asked for less. Its preview match is not played. So round 11 gives nothing for v1.6: 300,000 more games taught neither size anything. Self-play from networks that already play like this has stopped paying.
+
+**The ladder, Team S Snow:** v1.3's round is over, 155 of 250 (62.0%); v1.2 147 of 253. The integrator's fit, which allows for the opponents each met: v1.3 over v1.2 +73 +- 68 rating points, v1.4 over v1.3 +1 +- 71. v1.4 at 114 of 184.
+
+### v1.6, the second plan: a wide preview the ladder machine can afford (from 22:50 UTC, Dec 27)
+`pvnet=own:pvgrid=1`: the battle network judges the 90 x 90 starts in all four worlds, as in v1.4; `c128` judges them in the likeliest world only (8,100 positions instead of 32,400), and where it differs there it corrects the table; all searches are the battle network's, which are faster. Here, without tiles and with four running at once: 48 to 62 searches against 61 to 71 without the wide network. `pn=N` limits the number of searches, so that a test can match another machine without depending on time. The simulator plays with open sheets, so with one world: there `c128`'s table simply takes the place of the battle network's.
+
+**Rules, set beforehand:**
+1. Main test, at the ladder machine's speed: v1.5's battle network with this preview against v1.4 as it is on the ladder, 3,600 games, seed 9303; v1.4 with 50 preview searches, the new one with as many as the ladder machine manages by the integrator's count (35 if there is no count when the machine here is free). The interval must be clear of 50%.
+2. On this machine it must not lose to v1.5 as frozen: lower end above 48.5% over 3,600 games at `pv=1500`.
+3. Then v1.6 is frozen (with the lock repair and the speed check) and plays the Showdown match on a freshly drawn locked team set, with `SAL_NOTILES=1`, and v1.4 plays the same games: not fewer wins, and no faults.
+This is the second comparison with v1.4 for the ladder machine (the first: 51.1% +- 1.5, failed); if it only just passes, that has to be kept in mind.
+
+**The wide network in battle at equal search size:** `e128` against `c64` **52.4% +- 1.3** (4,000 games, 48 steps, seed 9601). So a wide network as fast as the narrow one would be worth about 2.4 points in battles; at present it takes twice the time and that is lost again (49.3 +- 2.2 at equal time, `c128`). 8-bit weights are the next idea after v1.6; the ladder machine has VNNI.
+
+Rule 1's test started at 22:55 UTC with 35 searches against v1.4's 50, no count from the ladder machine being in yet. If its count turns out below 35, the test is played again at that number.
+
+**The count from the ladder machine** (22:58 UTC; six recorded previews, two runs each, ladder games running beside it): the new preview 14 to 57 searches, mean 28; v1.4 33 to 57, mean 45. Both networks were used in all twelve. So rule 1's test was stopped after three minutes, before any result was seen, and started again with 28 against 45, same seed.
+
+**Rule 1: passed. The one-world wide preview against v1.4: 52.9% +- 1.5** (3,600 games, 28 searches against 45, seed 9303, 22:58-23:46 UTC). Rule 2 is playing. After it, added now, before its games: 15 searches against 35 (seed 9305), the ladder machine's slowest runs; the lower end has to stay above 48.5%, or v1.6 isn't put to the owner for that machine.
+
+**Fresh teams for v1.6's match** (`teams/final3.txt`): 110 teams from eleven Reg M-D tournaments of December 25 to 27 (436 full teams, 115 with a six that is in no team file of ours, in none of Salamence's earlier sets and never met on the ladder; 5 refused by Showdown). `tools/heldout.py --into=held`, names H. Locked: for final matches only.
+
+**Rule 3 in full, set before any of its games:** v1.6 and v1.4, each against Dragonite v1.12 (`c4dcef458`) and Tyranitar v1.12 (`fb5280ef8`), the newest that play on the ladder or were made for it, with Versus's settings for them: 300 pairs each, 1,200 games a version, 2 s / 8 s, closed sheets, seed `final3`, `SAL_NOTILES=1` for both Salamences, both through main's harness as merged here (`9481acd0b`, with Dragonite's fix for a Zoroark beside its double). Fifty pairs of each in turn, so that all four matches share the machine's better and worse hours. v1.6 passes with at least as many wins as v1.4 and no fault of its own.
+
+**Versus on v1.4 against the newest versions** (final, 00:30 UTC, Dec 28; `versus/results/` tyranitar18, tyranitar20, salamence23, salamence24 on their branch), no fallbacks: Tyranitar v1.12 closed 55.2% +- 2.2, open 51.6% +- 2.2; Dragonite v1.12 closed 64.6% +- 2.1, open 59.6% +- 2.3.
+
+**Rule 2: failed** (00:38 UTC, Dec 28). The one-world wide preview against v1.5 as frozen, on this machine, by time (`pv=1500`): 49.3% +- 1.5 (3,600 games, seed 9304). The lower end, 47.8, is under the 48.5 asked for. The two differ only in who does the preview's searches (the simulator has one world), so v1.5's way, all by the wide network, may be a little better where the machine is fast enough for it.
+
+**What follows, decided after seeing this result:** `pvgrid=1` isn't used on a machine with tiles. There the candidate plays with `pvnet=own` alone, which is v1.5's preview and v1.5's battle network, so nothing is lost and nothing gained but the lock repair and the speed check. `pvgrid=1` is a setting for the ladder machine only, where v1.5 can't run in time and what it has to beat is v1.4 (rule 1, passed). The program (`823bb98dc`) is unchanged. Rule 3 stays as it was, `pvgrid=1` without tiles. So if v1.6 comes of this, it is an improvement for the ladder machine, **not** a stronger engine than v1.5 on a machine with tiles, and it has to be described that way.
+
+**The ladder, Team S Snow, v1.4's round is over** (integrator, 00:39 UTC, Dec 28): 158 of 250 (63.2%); v1.3 155 of 251 with the same team. The integrator's fit, which allows for the opponents: v1.4 over v1.3 +18 +- 66 rating points, no difference shown. v1.4 goes on with Team A Fake Out, 250 games.
+
+**The ladder machine's slowest runs: passed.** 15 searches against v1.4's 35: **55.5% +- 1.4** (3,600 games, seed 9305, 00:38-01:20 UTC). More than at 28 against 45 (52.9 +- 1.5); at these small numbers the first table counts for more, and that is where the wide network is. Both comparisons have v1.5's battle network on the new side.
+
+Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d7261b216c22dc3e6a6b2dc0dac1111bec30385cb11ebc05c51e2df` as built here), v1.4 from `a2f16218e`. A trial of 24 quick games on the development teams before it had no faults.
+
+**Two illegal answers in rule 3's match** (seen 03:19 UTC, Dec 28; pair 13, second game, against Tyranitar v1.12, turns 26 and 27, both "move 1"; the harness's fallback moved instead). The score at that moment: on the same 100 pairs v1.6 minus v1.4 -7.0 +- 8.2 points; that is no verdict.
+- **Likely cause.** The match kept no log of the game, so this is reproduced on constructed positions, not on the game itself. Our Farigiraf stood against theirs with Imprison. When every move of ours that has PP left is sealed, or only thought sealed because of the set we guess for them, the engine answers Struggle ("move 1"), while Showdown's request still lists moves as open (it hides a seal from the last active Pokemon). Both cases give the same illegal "move 1". Showdown did not refuse the fallback's move, which speaks for the guessed set.
+- **v1.4 gives the same illegal answer** on both positions. The fault is older than v1.6, and v1.4 has it on the ladder too. It should be rare: it needs Imprison and hardly any PP left.
+- **What it means for rule 3.** The rule said no fault of its own, and it is not rewritten because v1.4 shares the fault: **`823bb98dc` as frozen does not pass.** Decided now, after seeing the fault and the score above: the match goes on to its 1,200 games a version, and its wins count as they fall. With fewer wins than v1.4 the candidate fails, and the repair is no reason to play it again. With at least as many, the repaired build, which differs only where the engine's answer would have been refused, must first play 400 more games of the same kind (both opponents, final3 teams, seed `final3b`) without any fault before it gets the number.
+- **The repair** (written, not yet built or tested, since the match is timed): when none of our choices fits the request, the seal is taken off first, then the locks are repaired as before. Test: `the_request_overrules_a_seal`.
+
+**Rule 3's match is over** (01:22-10:46 UTC, Dec 28; `match/results/v1.6/`). 1,200 games a version on the same teams and seeds, no tiles:
+
+| against | v1.6 candidate | v1.4 |
+|---|---|---|
+| Dragonite v1.12 | 366 of 600, 61.0% +- 3.5 | 360 of 600, 60.0% +- 3.6 |
+| Tyranitar v1.12 | 332 of 600, 55.3% +- 3.7 | 319 of 600, 53.2% +- 4.0 |
+| together | 698 of 1,200, 58.2% +- 2.6 | 679 of 1,200, 56.6% +- 2.7 |
+
+- Difference on the same 600 pairs: +1.6 +- 3.7 points. Not fewer wins, so that half of the rule is met; the match by itself doesn't show that v1.6 is stronger.
+- Faults: only the two illegal answers in one game described above; so `823bb98dc` does not pass as it is.
+- The repair is built: the first draft didn't compile, now `the_request_overrules_a_seal` passes, both constructed positions get a move the request allows, and nothing changes where the engine's choices fit the request. It now plays the 400 games set down above (100 pairs against each opponent, seed `final3b`, logs kept).
