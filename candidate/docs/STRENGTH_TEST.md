@@ -1,4 +1,4 @@
-# The strength test against Salamence v1.6: rule of the first try (Dec 29; teams drawn, no game played)
+# The strength test against Salamence v1.6: rule of the first try (Dec 29; running since 14:40 UTC)
 
 Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot is better than the newest Salamence. It is not the final test.
 
@@ -32,4 +32,4 @@ Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot 
 - [x] the teams' sha256 written into `pairs.py`
 - [x] every machine's program file among those of the clean games
 - [x] this file committed; build and runner are the folders `candidate/build/` and `candidate/match/` of the same commit (runner's mark in every unit: `57c29d22`)
-- [ ] the manager's go
+- [x] the manager's go (14:40 UTC, Dec 29), with commit `0afe0c6af6b2f8eb3dbefa584068dc95a0db7d1a` on all nine machines

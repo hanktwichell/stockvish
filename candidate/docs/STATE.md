@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-29 14:41 UTC
+Updated: 2026-12-29 14:43 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -9,13 +9,13 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain
 **Bar 2 is not met and no way is known that keeps bar 1:** an opponent with an exact copy scores 65.9 ± 1.6 against us, 59 when we draw our moves (allowed: 55).
 **The plan** ([`PAST_SALAMENCE.md`](PAST_SALAMENCE.md)): there will be no Salamence v1.7 (Dec 29); **v1.6 (`8b0896f8a`) is our base and the opponent to beat.** Our own difference is what we teach its networks. The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; the aim and the six bars are unchanged. Eight helper sessions, no more.
 
-**Running (Dec 29, 14:41 UTC):** nothing. The strength test's first try ([`STRENGTH_TEST.md`](STRENGTH_TEST.md)) has everything it needs and waits for the manager's go. Start on helper N: `candidate/match/pairs.sh /root/swarm claude/garchomp-helper-N strength1 FROM TO` with units 9N + 1 to 9N + 9 (helper 8: 73 to 80), machine 0: 1 to 9.
+**Running since 14:40 UTC, Dec 29: the strength test's first try** ([`STRENGTH_TEST.md`](STRENGTH_TEST.md)) on all nine machines, commit `0afe0c6af`, until about 21:30. Units: machine 0 has 1 to 9 (`S/pairsrun`, checkout `S/pairscode`), helper N 9N + 1 to 9N + 9, helper 8 73 to 80. **Nobody opens a games file before all 80 units are there.** Then one look: `python3 candidate/match/pairs.py DIR strength1 80`, and the raw files' commit and the output go to the manager, who recomputes before anybody calls it passed or failed. Until then no commit touches `candidate/match` or `candidate/build`. After a stop: the same command again plays only unfinished pairs.
 
 **Settled today:** the final build is fixed: `g2`, `r8` (`dcc70495`) in battle with 8 bits, `c128` (`aff47bdc`) at preview. The preview match: 50.43 ± 0.69 for `w4`, missed (16,200 games). `w4` against it: **50.35 ± 0.65**, not shown (16,000 games). `r8` against `c128`: 50.50 ± 0.92, not shown (8,000). Fault hunt: 4,160 games, only the known fault, repaired. Practice games by the wide network ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): the manager says yes, after the strength test's first try; over by Jan 4.
 
 The illegal answer in 1 of 8,000 games is explained, repaired in v1.6 and closed (`results/phase1/faults_show/`).
 
-**Next, in this order:** (1) done at 14:39: 4,100 clean games of the final build, no fault; (2) done at 13:53: teams drawn, 100 locked away (only on this machine, `S/draw1/reserved.txt`, and with the owner), 75 for the first try; (3) send the manager the package named in [`STRENGTH_TEST.md`](STRENGTH_TEST.md) and wait for its go; (4) the strength test against v1.6; (5) the wide rounds. A piece that slips past Jan 2 is left out. Where more than a point could still come from: [`LARGER_GAINS.md`](LARGER_GAINS.md).
+**Next, in this order:** (1) done at 14:39: 4,100 clean games of the final build, no fault; (2) done at 13:53: teams drawn, 100 locked away (only on this machine, `S/draw1/reserved.txt`, and with the owner), 75 for the first try; (3) the strength test against v1.6 (running); (4) the wide rounds. A piece that slips past Jan 2 is left out. Where more than a point could still come from: [`LARGER_GAINS.md`](LARGER_GAINS.md).
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.

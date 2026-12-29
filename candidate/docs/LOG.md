@@ -3098,3 +3098,7 @@ The 100 reserved teams stand outside the repository (this machine, and a copy wi
 `g2` with `r8` (8 bits) and `c128` at preview against itself in real Showdown, 2 s a move, development teams: units 1 to 41, 2,100 games closed, 2,000 open, 86,963 moves. **No illegal answer, stand-in, crash, timeout or refusal; slowest move 2,444 ms, slowest preview 6,980 ms; no pair begun again.** Each of the three program files (`81fa7564`, `74a63fb6`, `2b208792`) played both sheet kinds. Units 1 to 19 with the runner before 10:18, 20 to 41 with today's. For units 1 to 19 starts weren't recorded; each of their runners warmed up exactly once, so none was started again. Unit 41 was added because machine 0's file had only an open unit. Raw: `results/phase1/clean/`; `python3 candidate/match/clean.py candidate/results/phase1/clean cleanr 41`.
 
 No fault in 4,100 games still allows about 1 in 1,400 games at worst (95%).
+
+## The strength test's first try has started (14:41 UTC)
+
+The manager checked the package itself (all 41 clean units, teams, runner, patch, settings against Salamence's own state page, networks) and said go at 14:40. Commit `0afe0c6af` on all nine machines; rule, seeds, split and the one look: [`STRENGTH_TEST.md`](STRENGTH_TEST.md). 16,000 games, until about 21:30. My forecast before the first game: 65% that it passes, most likely score between 50.5 and 51.5.
