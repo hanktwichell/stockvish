@@ -77,7 +77,6 @@ Nothing on this machine (23:03 Dec 29).
   v1.5 against Dragonite v1.14: closed 52.0% ± 1.8, open 49.8%. Their Elo shows no order among our last four versions.
 - Versus, v1.5 (final 10:47 Dec 28, with tiles): Tyranitar v1.12 closed 57.5% ± 2.2, open 56.2% ± 2.3; Dragonite v1.13 closed 55.2% ± 2.2, open 54.7% ± 2.0; a gain in closed games isn't shown.
 - Versus, v1.4 against the newest (final 00:30 Dec 28): Tyranitar v1.12 closed 55.2% ± 2.2, open 51.6% ± 2.2; Dragonite v1.12 closed 64.6% ± 2.1, open 59.6% ± 2.3; no fallbacks.
-- Versus earlier rounds (v1.4 against Metagross v0.2 and Tyranitar v1.10, v1.11): LOG.md.
 - Garchomp's builder no longer needs numbers on the kept-back ladder games. Their narrow network after eight rounds beat `c64` 51.54% ± 0.65 over 16,000 games (their own simulator test) and, they report, 51.08% ± 0.98 in real Showdown over 8,000 games (neither checked by us); it stays theirs until their strength test or January 7.
   They want our commit when v1.7 is frozen (told: no v1.7 from this work).
 - Garchomp's big self-play run does not start for now. **Tell both their builder and the manager before any second training round.** If a network of round 11 goes into v1.6, give them the commit.
@@ -89,7 +88,7 @@ Nothing on this machine (23:03 Dec 29).
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
 4. **v1.7:** waits for the owner's answer (Open questions). If work goes on, the best hope is Garchomp's networks, after their strength test or January 7 at the latest.
-5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches (v1.4 +6.3 ± 7.0, v1.5 +3.3 ± 7.4 points, second half minus first); nothing changed for it.
+5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches; nothing changed for it.
 
 ## Open questions and known faults
 - **With the owner, not decided: a side-by-side ladder test,** v1.4 and v1.6 taking turns over the same hours with Team S Snow, 250 games each. It would settle the ladder question; it puts an old version back for a time.
@@ -99,10 +98,8 @@ Nothing on this machine (23:03 Dec 29).
   `move 1 1` for `move 1` (harmless there); Encore on Gigaton Hammer after a turn of Struggle gives an illegal answer (a stand-in is played). Also Pressure's extra use isn't counted for benched Pokémon or theirs.
   Repair for the first two, not taken in: `candidate/repair/open_moves.patch` on their branch. **v1.6 stays frozen;** check and take it in if there is another version.
 - v1.4 (off the ladder since 07:07 Dec 29) can answer `move 1` illegally when Imprison seals what is left (costs nothing) and, with a Zoroark on our team, after its disguise; both repaired in v1.6. It also answers illegally when the one move Showdown leaves open is one our guess at the Imprison seals, beside a choosing ally (v1.6 doesn't).
-- Without AMX the wide network is too slow at preview: v1.0's notes warned of it; v1.5 was handed over without being tried that way.
 - Target (65% against each) not met; v1.4 about 62% on the first locked teams, v1.5 61.1% on `final2` against the newest two.
 - `ladder.bin`, `habit.json` were judged partly by our own network and picked on data they were measured on (LOG).
-- Damage estimates still wrong in cases Ditto's session listed (LOG, "For a next version"); some were corrected in v1.2.
 
 ## Only on this machine
 | What | Size | How to remake |
@@ -141,12 +138,10 @@ export SAL_SET="floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:
 for k in 1 2 3 4 5 6; do for o in dragonite19 tyranitar110; do
   for p in 0 1; do match/sal.sh $W $o $((k*50)) $O/un.$o $p 2 >> $O/un.$o.$p.log 2>&1 & done; wait; done; done
 ```
-- Score `python3 match/score.py $O/*/`; two runs on the same games, `match/compare.py`.
-- More: [README.md](../README.md), "Running it", "Measuring it".
+- Score `python3 match/score.py $O/*/`; two runs on the same games, `match/compare.py`. More: [README.md](../README.md).
 
 ## What to read
-- [LOG.md](LOG.md): every trial with its number and interval, failures included.
+- [LOG.md](LOG.md): every trial with its number and interval, failures included. [README.md](../README.md): results and how it plays.
 - [DECISIONS.md](DECISIONS.md): what was decided, why, by whom.
 - [HANDOFF.md](HANDOFF.md): release notes for the integrator (how to build and run each version).
-- [README.md](../README.md): results and how it plays.
 - `../../docs/WORKING_TOGETHER.md`: folders, branches, how work reaches main.
