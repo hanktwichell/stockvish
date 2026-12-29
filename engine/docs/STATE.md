@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-29 11:53 UTC
+Updated: 2026-12-29 19:21 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -36,6 +36,7 @@ v1.15's (normal ladder, hidden sheets): v1.14.1's with `mo` where it has `mb`, a
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+- **v1.14.1 also plays on a second account** (Stockvishy, since 2026-12-29 19:16 UTC, the owner's yes in the integrator's session): normal ladder, cautious, 250 games each with Mega Salamence + Kingambit + Arcanine-Hisui (our spreads, d-09), Team A (run5 built-02) and Mega Raichu-Y + Mega Salamence + Basculegion, dealt together; arms vishy1 to vishy3 in `ladder/games.json`. **Filter by arm** when judging v1.14.1's Team S round (50-15 after 65 of 250) against v1.15's. In practice the first preview after a cold start made 0 searches, the other nine 22 to 44; the first five real ones 34 to 57.
 - **Open sheets: v1.14.1 keeps best of three** (study finished 2026-12-29 11:53 UTC; read with `/home/user/cache/v14/po/sc.py`, on this machine only). On 6,764 turns of 839 of our best-of-three games of Dec 28-29, against v1.14.1's moves: Dragonite's own (greedy, 2 guesses) +0.00 ±0.32 points a move, `ph=0.9` -0.23 ±0.21. The rule set beforehand asked for a whole interval above zero. The two judges disagree about our own moves: the people's model +0.41 ±0.30, Salamence's policy -0.41 ±0.38, so each favours the moves of its own family; a result from one judge alone isn't evidence. One turn left out: the second judge's older program couldn't read its reply. Nothing is running here now.
 - **v1.15 candidate: v1.14.1's preview, Dragonite's own moves** (client option `mo`: the `mv=` engine plans the preview, this one moves). The study on people's replies is done: our own moves (v1.12's) are **+0.63 ±0.34** points a move over v1.14.1's on 6,593 turns, so the rule set beforehand gives them v1.15. By judge: people's model +0.95 ±0.33, Salamence's policy +0.31 ±0.39 (not clear by itself). On the 5,068 turns whose replies were seen +0.74 ±0.40, on 1,525 with an unseen one drawn (`--unseen 1`, `--fill`) +0.24 ±0.71; 712 of 7,305 couldn't be used (the record's move matches no legal choice, mostly for want of a target). `ph=0.9` +0.25 ±0.23, `ph=0` -0.03 ±0.26. Against that: between our engines Salamence's moves win (v1.13 beat v1.12 120-80), so only the ladder decides which matters there; v1.13 and v1.12 were level on it (+1 ±80).
 - **The v1.15 candidate against v1.14.1: 148-252 (37 ±4.7%)**, no faults (1 s a move, closed sheets). As expected (about 40%, alarm under 35%): Salamence's moves win between our engines. Not the bar; the ladder decides.
