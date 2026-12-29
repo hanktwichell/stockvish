@@ -1,0 +1,174 @@
+|t:|1798581682
+|gametype|doubles
+|player|p1|Opponent|1|1940
+|player|p2|StockvishTyranitar|265|2093
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798581690
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798581693
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Froslass|atk|1
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|55/181
+|move|p2a: Floette|Dazzling Gleam|p1b: Froslass|[spread] p1a,p1b
+|-damage|p1a: Sneasler|51/100
+|-damage|p1b: Froslass|66/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Froslass|72/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|57/100|[from] Grassy Terrain
+|-heal|p2a: Floette|66/181|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798581696
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Froslass|Blizzard|p2a: Floette|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-resisted|p2b: Incineroar|1
+|-damage|p2b: Incineroar|170/202
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Incineroar|140/202|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Froslass|79/100|[from] Grassy Terrain
+|-heal|p2a: Floette|77/181|[from] Grassy Terrain
+|-heal|p2b: Incineroar|152/202|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798581696
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798581698
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Froslass|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Floette|28/181
+|-damage|p2b: Incineroar|123/202
+|-status|p2b: Incineroar|frz
+|move|p2a: Floette|Dazzling Gleam|p1a: Kingambit|[spread] p1a,p1b
+|-damage|p1a: Kingambit|68/100
+|-damage|p1b: Froslass|43/100
+|-curestatus|p2b: Incineroar|frz|[from] move: Flare Blitz
+|move|p2b: Incineroar|Flare Blitz|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|-damage|p2b: Incineroar|98/202|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Floette|39/181|[from] Grassy Terrain
+|-heal|p2b: Incineroar|110/202|[from] Grassy Terrain
+|-heal|p1a: Kingambit|73/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798581699
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798581701
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2b
+|-activate|p2a: Floette|move: Protect
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|move|p1a: Kingambit|Iron Head|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Floette|50/181|[from] Grassy Terrain
+|-heal|p1a: Kingambit|79/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798581704
+|switch|p2b: Rillaboom|Rillaboom, L50, F|175/175
+|turn|5
+|
+|t:|1798581706
+|move|p2b: Rillaboom|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|76/100
+|move|p2a: Floette|Moonblast|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|cant|p1a: Kingambit|flinch
+|
+|-weather|none
+|-heal|p2a: Floette|61/181|[from] Grassy Terrain
+|-heal|p1a: Kingambit|82/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798581708
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Floette|Moonblast|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798581710
+|move|p1a: Kingambit|Sucker Punch|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|6/181
+|-damage|p1a: Kingambit|72/100|[from] item: Life Orb
+|move|p2a: Floette|Dazzling Gleam|p1a: Kingambit
+|-damage|p1a: Kingambit|9/100
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|StockvishTyranitar
