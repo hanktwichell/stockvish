@@ -2891,3 +2891,17 @@ Helper 6, our build on v1.6 (`1f00ae0e` on its processor), `build/prove.sh`: wit
 **Slow previews:** both engines are warmed up before the first clock runs, on an invented position, never on the game's own teams, alike for both sides; on the ladder and in the final test too. `pv=6800` stays.
 
 **The pupil's shards** (helper 6's own, names from its folder, 01:47 UTC): of its 168, 148 stand clear of place 387 on (earlier I had written 144); the newest 120 of those, `9029` to `9168` with gaps, are `results/phase1/wide/shards.pupil.txt`, 1.2 million games. The script picks them by the same rule and must come to the same list. The three courses of the teacher use helpers 3, 4 and 5's own shards and the first one helper 1's, so the teacher has learned from none of these except where a shard also went to helper 1's last window, and those are left out.
+
+## The same 80 pairs with the repaired build: clean (02:00 UTC)
+
+Helpers 6 and 7, `show11` pair 71, 40 pairs each, build on v1.6. Raw: `results/phase1/faults_show/again.g1.*`.
+
+| | Old program | Repaired |
+|---|---|---|
+| illegal answer, stand-in used | 2 pairs of 80 | **0** |
+| choice filled in by the harness | 6 | **0** |
+| only a refusal Showdown can't announce beforehand | 0 more | 3 pairs, 17 refusals, each answered legally at the second asking |
+
+- **Expected:** clean, 90%. **Happened:** clean. Together with the tests that fail without the repair the case is **closed**.
+- What stays: against a hidden seal our first answer can be refused once a turn. That is Showdown's way of hiding it and no fault, but the turn then takes two thinking times, up to about 4 s.
+- Helpers 6 and 7 hunt with the repaired build now, 2 and 8 with the old one. Nothing in the first 160 games.
