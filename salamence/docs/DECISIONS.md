@@ -165,3 +165,45 @@ entry that overturns one names it.
 - Note: it starts from the same networks as Garchomp's training, so the two are not independent. Round 10's first-half shards were deleted for room.
 - Rejected: reason not given for other options. Decided: session.
 - Added: Garchomp's manager also cleared the round (17:26): builder and manager both had no objection. Tell both before any second round.
+
+## D35. v1.5 replaces v1.4 on the ladder (Dec 27, after 20:00)
+- What: the integrator was asked to make the switch; build commit `79534031b`, release notes HANDOFF.md "v1.5" (`b65cdefbb`).
+- Why and on what evidence: the owner answered "yes", knowing that D23's rule "without faults" was not met (one illegal answer, our own Zoroark in disguise; neither ladder team has one). Final match 733 of 1,200 (715 needed); simulator 53.4% ± 1.5 against v1.4.
+- Not a pass: the rule was not met and not changed. Decided: owner. Overtakes D23's "v1.4 stays on the ladder" for this case.
+
+## D36. No more self-play rounds for a 64-wide network (Dec 27, about 20:00)
+- What: `c64` stays the battle network; further gains are to come from a wider network that is cheaper to run. `e128` against `c64` at equal search size added as a diagnostic before `e128` was trained.
+- Why: the narrow network is full. `e64` 50.0% ± 1.2 against `c64` (4,000 games); held-out value loss on shard 24 -0.0003 ± 0.0016, while `c128` is -0.0064 ± 0.0038.
+- Rejected: more rounds at this size. Decided: session.
+
+## D37. v1.5 does not go on the ladder; candidates are also measured without tiles (Dec 27, about 21:00). Overtakes D35
+- What: the integrator stopped the switch. The owner's yes (20:13) was for the setting with the wide preview network and is void in practice. Every ladder candidate is from now on also measured with `SAL_NOTILES=1`.
+- Why: the ladder machine has no AMX. Its preview searches: v1.4 45-55, v1.5 0-17. v1.5 was handed over without being tried that way. Decided: integrator (stop), session (measuring).
+
+## D38. v1.5 without the wide preview network does not replace v1.4 (Dec 27, 22:43)
+- Why: rule set beforehand (interval clear of 50% against v1.4). Result 51.1% ± 1.5 over 3,600 games. Decided: session, by the rule.
+
+## D39. No more self-play rounds like round 11 (Dec 27). Widens D36
+- Why: `e64` 50.0% ± 1.2 against `c64`; `e128` held-out loss +0.0002 ± 0.0025 against `c128`. 300,000 more games taught neither size anything. Decided: session.
+
+## D40. v1.6, second plan: the wide network at preview in one world only (Dec 27, 22:50)
+- What: `pvnet=own:pvgrid=1` (`d08099d32`); three rules set beforehand (LOG.md "v1.6, the second plan").
+- Why: the ladder machine can afford it: here without tiles 48 to 62 searches against 61 to 71 with no wide network.
+- Rejected: the preview as in v1.5 (too slow there), the narrow preview (D38). Decided: session.
+
+## D41. v1.6 candidate and rule 3 in full (Dec 27-28, before rule 3's games)
+- What: candidate `823bb98dc` (main `9481acd0b` merged). Rule 1 passed: 52.9% ± 1.5 against v1.4 at the ladder machine's counted searches (28 to 45). Added before its games: 15 searches against 35, lower end above 48.5%. Rule 3: fresh locked `teams/final3.txt`, v1.6 and v1.4 each 1,200 games against Dragonite v1.12 and Tyranitar v1.12, `SAL_NOTILES=1`; at least as many wins and no fault of its own.
+- Why: the newest opponents that play on the ladder or were made for it; the four matches in turn share the machine's better and worse hours. Decided: session.
+
+## D42. The one-world preview is for the ladder machine only (Dec 28, about 00:40). Completes D40
+- What: with tiles the candidate plays `pvnet=own` alone (v1.5's preview); `pvgrid=1` only without tiles. v1.6, if it comes, is an improvement for the ladder machine, not a stronger engine than v1.5 with tiles, and has to be described so.
+- Why: rule 2 failed: 49.3% ± 1.5 against v1.5 here (lower end 47.8, 48.5 asked).
+- Note: **decided after seeing that result.** D40's rule 2 was not met and is not rewritten; rule 3 stays as it was. The program is unchanged. Decided: session.
+
+## D43. v1.6 goes to rule 3's match (Dec 28, 01:22)
+- What: the match of D41 started. Why: the check added before its games passed, 15 preview searches against v1.4's 35: 55.5% ± 1.4 over 3,600 games (rule 1: 52.9% ± 1.5). Decided: session, by the rules.
+
+## D44. Rule 3 after two illegal answers (Dec 28, about 03:30). Completes D41
+- What: the frozen `823bb98dc` does not pass rule 3 (no fault). The match still runs to its 1,200 games a version and its wins count. Fewer wins than v1.4: the candidate fails, with no replay. At least as many: the repaired build must play 400 more games (both opponents, `teams/final3.txt`, seed `final3b`) without any fault before it gets the number v1.6.
+- Why: the rule is not rewritten because v1.4 shares the fault. Likely cause, reproduced on constructed positions only: the engine believes Imprison seals all usable moves and answers Struggle. The repaired build differs only where the answer would have been refused.
+- Note: **decided after seeing the fault and a partial score** (v1.6 minus v1.4 -7.0 ± 8.2 on 100 pairs). Decided: session.

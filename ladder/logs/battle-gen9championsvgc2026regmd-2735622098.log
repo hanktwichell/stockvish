@@ -1,0 +1,170 @@
+|t:|1798480752
+|gametype|doubles
+|player|p1|Opponent|169|1905
+|player|p2|StockvishSalamence|102|1963
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798480804
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|turn|1
+|
+|t:|1798480821
+|move|p1b: Sneasler|Fake Out|p2b: Milotic
+|-damage|p2b: Milotic|169/202
+|move|p2a: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|11/100
+|cant|p2b: Milotic|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p2b: Milotic|181/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798480851
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|193/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798480873
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-damage|p2b: Milotic|54/202
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-status|p2b: Milotic|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|move|p1a: Farigiraf|Thunderbolt|p2b: Milotic
+|-supereffective|p2b: Milotic|1
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|move|p2a: Arcanine|Head Smash|p1a: Farigiraf
+|-damage|p1a: Farigiraf|18/100
+|
+|upkeep
+|
+|t:|1798480873
+|switch|p2b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798480892
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1a: Farigiraf|Psychic|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798480912
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Sneasler|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|117/207
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-status|p2a: Rillaboom|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|move|p1a: Farigiraf|Psychic|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-heal|p1b: Sneasler|17/100|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|25/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|129/207 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|104/207 psn|[from] psn
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798480912
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|6
+|
+|t:|1798480928
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|move|p2b: Arcanine|Head Smash|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Rillaboom|85/207 psn|[from] Recoil
+|
+|-heal|p2a: Rillaboom|97/207 psn|[from] Grassy Terrain
+|-damage|p2a: Rillaboom|72/207 psn|[from] psn
+|upkeep
+|
+|t:|1798480929
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Sneasler|Sneasler, L50, F|17/100
+|turn|7
+|
+|t:|1798480940
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|43/207 psn
+|cant|p2a: Rillaboom|flinch
+|move|p1b: Basculegion|Liquidation|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1a: Sneasler|23/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798480942
+|move|p1b: Basculegion|Aqua Jet|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|move|p2b: Arcanine|Head Smash|p1b: Basculegion|[miss]
+|-miss|p2b: Arcanine|p1b: Basculegion
+|move|p1a: Sneasler|Fling|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|-enditem|p1a: Sneasler|Iron Ball|[from] move: Fling
+|faint|p2b: Arcanine
+|
+|win|Opponent

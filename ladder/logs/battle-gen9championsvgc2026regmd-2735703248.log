@@ -1,0 +1,141 @@
+|t:|1798492610
+|gametype|doubles
+|player|p1|Opponent|169|1916
+|player|p2|StockvishMetagross|170|2001
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798492665
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|turn|1
+|
+|t:|1798492684
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Sneasler|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|8/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Kingambit|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798492689
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|2
+|
+|t:|1798492716
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2b: Kingambit|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|57/100
+|move|p2a: Dragonite|Heat Wave|p1b: Basculegion|[spread] p1a
+|-miss|p2a: Dragonite|p1b: Basculegion
+|-resisted|p1a: Charizard|1
+|-damage|p1a: Charizard|37/100
+|move|p1a: Charizard|Heat Wave|p2a: Dragonite|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Dragonite|144/168
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798492717
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798492739
+|switch|p1b: Kingambit|Kingambit, L50, M|90/100
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p2b: Basculegion|Last Respects|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|48/100
+|move|p1a: Charizard|Scorching Sands|p2b: Basculegion
+|-damage|p2b: Basculegion|138/210
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798492750
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Basculegion|Aqua Jet|p1a: Charizard
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|7/100
+|move|p2a: Dragonite|Heat Wave|p1b: Basculegion|[spread] p1b
+|-miss|p2a: Dragonite|p1a: Charizard
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|86/100
+|move|p1a: Charizard|Weather Ball|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|69/168
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798492760
+|switch|p1b: Kingambit|Kingambit, L50, M|48/100
+|move|p2a: Dragonite|Heat Wave|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Charizard|1
+|-supereffective|p1b: Kingambit|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1a: Charizard
+|faint|p1b: Kingambit
+|move|p2b: Basculegion|Last Respects|p1: Charizard|[notarget]
+|-fail|p2b: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798492761
+|switch|p1b: Basculegion|Basculegion, L50, M|86/100
+|turn|6
+|
+|t:|1798492766
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|StockvishMetagross

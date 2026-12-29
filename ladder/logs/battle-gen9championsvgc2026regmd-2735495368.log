@@ -1,0 +1,203 @@
+|t:|1798458733
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2020
+|player|p2|Opponent|169|1895
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798458742
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798458745
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|72/100
+|-status|p2a: Rillaboom|par
+|move|p1b: Gholdengo|Shadow Ball|p2a: Rillaboom
+|-damage|p2a: Rillaboom|28/100 par
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|
+|-heal|p1b: Gholdengo|158/164|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|34/100 par|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798458748
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Rillaboom|Fake Out|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2b: Staraptor|Close Combat|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|33/100
+|-boost|p2b: Staraptor|spd|1
+|-damage|p1b: Gholdengo|142/164|[from] item: Life Orb
+|
+|-heal|p1b: Gholdengo|152/164|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|40/100 par|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798458750
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1a: Raichu
+|-damage|p1a: Raichu|16/137
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Gholdengo|136/164|[from] item: Life Orb
+|
+|-heal|p1a: Raichu|24/137|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|146/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798458751
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|turn|4
+|
+|t:|1798458754
+|switch|p1b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|-boost|p2b: Staraptor|atk|1
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Garchomp|Stomping Tantrum|p1b: Staraptor
+|-immune|p1b: Staraptor
+|
+|-heal|p1a: Raichu|32/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798458754
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1798458757
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Gholdengo
+|-damage|p2b: Gholdengo|20/100y
+|-status|p2b: Gholdengo|par
+|move|p2a: Garchomp|Rock Slide|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2a: Garchomp|90/100|[from] item: Life Orb
+|move|p2b: Gholdengo|Make It Rain|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-heal|p2a: Garchomp|96/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|26/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798458757
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|6
+|
+|t:|1798458759
+|switch|p1b: Gholdengo|Gholdengo, L50|146/164
+|move|p2a: Garchomp|Rock Slide|p1b: Gholdengo|[spread] p1a,p1b
+|-supereffective|p1a: Arcanine|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Arcanine|102/172
+|-damage|p1b: Gholdengo|132/164
+|-damage|p2a: Garchomp|86/100|[from] item: Life Orb
+|move|p1a: Arcanine|Flare Blitz|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|upkeep
+|turn|7
+|
+|t:|1798458762
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Garchomp|atk|1
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Gholdengo|Make It Rain|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798458764
+|move|p2a: Garchomp|Rock Slide|p1b: Gholdengo|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Gholdengo|1
+|-damage|p1a: Staraptor|100/162
+|-damage|p1b: Gholdengo|120/164
+|-damage|p2a: Garchomp|76/100|[from] item: Life Orb
+|move|p1a: Staraptor|Brave Bird|p2a: Garchomp
+|-damage|p2a: Garchomp|15/100
+|-damage|p1a: Staraptor|80/162|[from] ability: Rough Skin|[of] p2a: Garchomp
+|-damage|p1a: Staraptor|42/162|[from] Recoil
+|cant|p1b: Gholdengo|flinch
+|
+|upkeep
+|turn|9
+|
+|t:|1798458766
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|102/172
+|move|p2a: Garchomp|Protect|p2a: Garchomp
+|-singleturn|p2a: Garchomp|Protect
+|move|p1b: Gholdengo|Shadow Ball|p2a: Garchomp
+|-activate|p2a: Garchomp|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798458768
+|move|p1b: Gholdengo|Protect|p1b: Gholdengo
+|-singleturn|p1b: Gholdengo|Protect
+|move|p1a: Arcanine|Extreme Speed|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1a: Arcanine|81/172|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|
+|win|StockvishSalamence

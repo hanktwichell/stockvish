@@ -1,0 +1,155 @@
+|t:|1798477667
+|gametype|doubles
+|player|p1|StockvishSalamence|102|1932
+|player|p2|Opponent|169|1926
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Charizard, L50, M|
+|teampreview|4
+|
+|t:|1798477723
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798477736
+|move|p2b: Sneasler|Fake Out|p1b: Milotic
+|-damage|p1b: Milotic|167/202
+|move|p1a: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|22/100
+|-damage|p2b: Sneasler|6/100
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|148/164|[from] item: Life Orb
+|cant|p1b: Milotic|flinch
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p1b: Milotic|179/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798477756
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p2a: Farigiraf|Thunderbolt|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|move|p1a: Gholdengo|Make It Rain|p2b: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Farigiraf|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Farigiraf
+|faint|p2b: Sneasler
+|-damage|p1a: Gholdengo|132/164|[from] item: Life Orb
+|
+|-heal|p1b: Milotic|191/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798477756
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798477788
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Milotic
+|-crit|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|move|p2b: Charizard|Heat Wave|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798477788
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|4
+|
+|t:|1798477810
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p2b: Charizard|Heat Wave|p1b: Arcanine|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798477810
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Charizard|atk|1
+|turn|5
+|
+|t:|1798477828
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Arcanine|Extreme Speed|p2b: Charizard
+|-damage|p2b: Charizard|72/100
+|move|p2a: Basculegion|Liquidation|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|4/172
+|move|p2b: Charizard|Heat Wave|p1a: Staraptor|[spread] 
+|-activate|p1a: Staraptor|move: Protect
+|-miss|p2b: Charizard|p1b: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798477840
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Charizard
+|-damage|p2b: Charizard|0 fnt
+|faint|p2b: Charizard
+|-damage|p1a: Staraptor|118/162|[from] Recoil
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798477844
+|move|p1a: Staraptor|Brave Bird|p2a: Basculegion
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1a: Staraptor|48/162|[from] Recoil
+|
+|win|StockvishSalamence

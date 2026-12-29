@@ -93,21 +93,16 @@
    }
   ],
   "next": {
-   "version": "1.9",
+   "version": "1.14.1",
    "keep": false,
-   "from": "Dragonite v1.9 goes on after v1.13’s round. ",
+   "from": "Dragonite v1.14.1 plays one round, as the owner approved. ",
+   "notes": "Takes v1.13’s place as the owner asked of every new version: in best of three since 2026-12-29 with the same team, settings and memory, and on the normal ladder after v1.13’s round, first with the same team.",
    "queue": [
     {
      "file": "n-team-s-basculegion-regidrago.txt",
      "style": "cautious",
      "pinned": true,
-     "why": "Team S with Basculegion and Regidrago for Glimmora and Raichu won 7.8 ± 2.0 points more than Team S with Dragonite’s spreads over 4,512 simulated games each"
-    },
-    {
-     "file": "n-martyrs-staraptor-regidrago.txt",
-     "style": "cautious",
-     "pinned": true,
-     "why": "the owner chose it to follow the new Team S, on the same version, settings and memory, so the two teams can be compared"
+     "why": "v1.9, v1.12 and v1.13 have played the same team, so the four versions can be compared"
     },
     {
      "file": "d-00.txt",
@@ -168,7 +163,45 @@
     "style": "its own",
     "why": "52% of v1.1’s 300 closed-sheet games with it"
    }
-  ]
+  ],
+  "next": {
+   "version": "salamence-1.6",
+   "keep": false,
+   "from": "Salamence v1.6 takes v1.4’s place, as the owner approved. ",
+   "notes": "Takes v1.4’s place on the normal ladder, as the owner approved. Best of three stays with v1.2.",
+   "queue": [
+    {
+     "file": "team-00.txt",
+     "style": "its own",
+     "why": "v1.4 went 158-92 with this team and v1.3 155-96, so the versions can be compared"
+    },
+    {
+     "file": "x-team-a-fake-out.txt",
+     "style": "its own",
+     "why": "v1.1 went 128-122 with it, Dragonite v1.8 182-68 and Metagross v0.1 140-110"
+    },
+    {
+     "file": "team-08.txt",
+     "style": "its own",
+     "why": "59% of v1.1’s 300 closed-sheet games with it against Dragonite v1.8 and Tyranitar v1.9"
+    },
+    {
+     "file": "team-06.txt",
+     "style": "its own",
+     "why": "55% of v1.1’s 300 closed-sheet games with it"
+    },
+    {
+     "file": "team-10.txt",
+     "style": "its own",
+     "why": "55% of v1.1’s 300 closed-sheet games with it"
+    },
+    {
+     "file": "x-forge-floette-kingambit.txt",
+     "style": "its own",
+     "why": "52% of v1.1’s 300 closed-sheet games with it"
+    }
+   ]
+  }
  },
  "stockvishmetagross": {
   "account": "StockvishMetagross",

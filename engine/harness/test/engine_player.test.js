@@ -242,6 +242,12 @@ test('mv=: another engine chooses the moves, this one team preview and any move 
   const st = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mp=50`, 'random', 2, 'mover-mp')).statsA;
   assert.strictEqual(seen(states).filter(r => r === 'teampreview').length, 2);
   assert.strictEqual(st.fallbacks + (st.moverFailed || 0), 0, JSON.stringify(st));
+  // mb: it chooses the preview too, so this engine isn't asked anything
+  fs.rmSync(mine);
+  const mb = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mb`, 'random', 2, 'mover-mb')).statsA;
+  assert.strictEqual(mb.fallbacks + (mb.moverFailed || 0), 0, JSON.stringify(mb));
+  assert.strictEqual(mb.moved, mb.engine);
+  assert.strictEqual(fs.existsSync(mine) ? seen(mine).length : 0, 0);
   fs.rmSync(dir, {recursive: true});
 });
 

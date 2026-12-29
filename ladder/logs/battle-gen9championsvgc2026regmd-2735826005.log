@@ -1,0 +1,180 @@
+|t:|1798512341
+|gametype|doubles
+|player|p1|Opponent|102|1700
+|player|p2|StockvishTyranitar|265|1996
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798512350
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Rillaboom|Rillaboom, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798512352
+|switch|p2b: Incineroar|Incineroar, L50, M|201/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1b: Sneasler|Fake Out|p2a: Floette
+|-damage|p2a: Floette|165/181
+|move|p1a: Dragonite|Heat Wave|p2b: Incineroar|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Floette|128/181
+|-damage|p2b: Incineroar|176/201
+|cant|p2a: Floette|flinch
+|
+|-heal|p2a: Floette|139/181|[from] Grassy Terrain
+|-heal|p2b: Incineroar|188/201|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798512354
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2b: Incineroar|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|95/100
+|move|p2a: Floette|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|16/100
+|
+|-heal|p2a: Floette|150/181|[from] Grassy Terrain
+|-heal|p2b: Incineroar|200/201|[from] Grassy Terrain
+|-heal|p1b: Kingambit|22/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798512356
+|switch|p2a: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Dragonite|Heat Wave|p2a: Sneasler|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Sneasler|122/187
+|-damage|p2b: Incineroar|174/201
+|move|p2b: Incineroar|Parting Shot|p1a: Dragonite
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1a: Dragonite|spa|1
+|
+|t:|1798512358
+|switch|p2b: Floette|Floette-Mega, L50, F|150/181|[from] Parting Shot
+|-ability|p2b: Floette|Fairy Aura
+|
+|-heal|p2a: Sneasler|133/187|[from] Grassy Terrain
+|-heal|p2b: Floette|161/181|[from] Grassy Terrain
+|-heal|p1b: Kingambit|28/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798512361
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|44/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Floette|Calm Mind|p2b: Floette
+|-boost|p2b: Floette|spa|1
+|-boost|p2b: Floette|spd|1
+|
+|-heal|p2a: Sneasler|144/187|[from] Grassy Terrain
+|-heal|p1b: Sneasler|50/100g|[from] Grassy Terrain
+|-heal|p2b: Floette|172/181|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798512363
+|move|p1b: Sneasler|Fake Out|p2b: Floette
+|-damage|p2b: Floette|149/181
+|move|p2a: Sneasler|Close Combat|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Sneasler
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p2b: Floette|flinch
+|
+|-heal|p2a: Sneasler|155/187|[from] Grassy Terrain
+|-heal|p2b: Floette|160/181|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798512363
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|turn|6
+|
+|t:|1798512365
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Floette
+|-damage|p2b: Floette|93/181
+|move|p1a: Dragonite|Heat Wave|p2b: Floette|[spread] p2b
+|-activate|p2a: Sneasler|move: Protect
+|-damage|p2b: Floette|76/181
+|move|p2b: Floette|Dazzling Gleam|p1a: Dragonite|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-supereffective|p1b: Garchomp|1
+|-damage|p1a: Dragonite|41/100
+|-damage|p1b: Garchomp|0 fnt
+|faint|p1b: Garchomp
+|
+|upkeep
+|
+|t:|1798512366
+|switch|p1b: Kingambit|Kingambit, L50, F|28/100
+|turn|7
+|
+|t:|1798512368
+|move|p1b: Kingambit|Sucker Punch|p2b: Floette
+|-resisted|p2b: Floette|1
+|-damage|p2b: Floette|44/181
+|move|p1a: Dragonite|Dragon Pulse|p2a: Sneasler
+|-damage|p2a: Sneasler|17/187
+|move|p2a: Sneasler|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Kingambit
+|move|p2b: Floette|Dazzling Gleam|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|faint|p1a: Dragonite
+|
+|win|StockvishTyranitar

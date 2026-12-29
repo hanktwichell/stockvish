@@ -102,15 +102,17 @@ impl Table {
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone(); p.steps = 40; p.mine = 12; p.theirs = 12;
         let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
-        let (n, st) = match self.s.wide.as_mut() { Some((n, st)) => (*n, st), None => (self.s.net, &mut self.s.st) };
-        let f = preview::preview(n, st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref());
+        let wide = self.s.wide.as_mut().map_or(false, |(n, st)| preview::quick(n, st, if self.s.grid { &w[..1] } else { &w }, left));
+        let (n, st, x) = match self.s.wide.as_mut() { Some((n, st)) if wide && !self.s.grid => (*n, st, None), x => (self.s.net, &mut self.s.st, x.filter(|_| wide).map(|(n, st)| (*n, st))) };
+        let left = Duration::from_millis(ms.saturating_sub(60)).saturating_sub(t0.elapsed());
+        let f = preview::preview(n, st, &w, me, left, &p, 0, self.r.next_u64(), past.as_ref(), self.s.habit.as_ref(), x);
         let c = preview::take(&f.mix, self.s.pfloor, &mut self.r);
         let ix = &v[0].1.source_index[1 - me]; let six = list(&self.state, 1 - me).iter().map(name).collect();
         if self.theirs.len() > 40 { self.theirs.remove(0); }
         self.theirs.push(Theirs { six, guess: f.guess.iter().map(|(c, p)| (c.0.map(|i| ix[i as usize] as u8), *p)).collect() });
         let mut l: Vec<_> = f.mix.iter().filter(|x| x.1 > 0.005).collect(); l.sort_by(|a, b| b.1.total_cmp(&a.1));
         let pol: Vec<String> = l.iter().map(|(c, p)| format!("{{\"choice\":\"{}\",\"p\":{p:.3}}}", team_choice_string(&v[0].1, &c.0))).collect();
-        Ok(format!("info worlds {} searches {} value {:.3}\nbestmove {}\npolicy [{}]", w.len(), f.refined, f.value, team_choice_string(&v[0].1, &c.0), pol.join(",")))
+        Ok(format!("info worlds {} searches {} value {:.3} judge {}\nbestmove {}\npolicy [{}]", w.len(), f.refined, f.value, if !wide { "battle" } else if self.s.grid { "both" } else { "wide" }, team_choice_string(&v[0].1, &c.0), pol.join(",")))
     }
     /// The slots' choices Showdown's request allows, when the state says.
     fn allowed(&self) -> Vec<Vec<String>> { self.state.get("options").and_then(|x| x.as_array()).map(|x| x.iter().map(|l| l.as_array().into_iter().flatten().filter_map(|y| y.as_str().map(str::to_string)).collect()).collect()).unwrap_or_default() }
@@ -121,7 +123,12 @@ impl Table {
         let me = v[0].1.side;
         let opts = self.allowed();
         let mended = fitting(&v[0].1.battle, me, &opts).is_empty();
-        if mended { for q in &mut v { relock(&mut q.1.battle, me, &opts) } }
+        // (first a seal: a guessed set of theirs with Imprison may close moves that the request leaves open)
+        if mended {
+            let mut s = v[0].1.battle; unseal(&mut s, me);
+            if fitting(&s, me, &opts).is_empty() { for q in &mut v { relock(&mut q.1.battle, me, &opts) } }
+            if fitting(&v[0].1.battle, me, &opts).is_empty() { for q in &mut v { unseal(&mut q.1.battle, me) } }
+        }
         let b = v[0].1.battle;
         let text = |c: &Choice| b.choice_string(me, c);
         let open = fitting(&b, me, &opts);
@@ -167,6 +174,8 @@ fn relock(b: &mut Battle, me: usize, opts: &[Vec<String>]) {
         if let [i] = open[..] { if i < m.nmoves as usize { if choice { m.vol.choice_lock = Some(m.moves[i]) } else { m.vol.encore_turns = 1; m.vol.encore_move = i as u8 } } }
     }
 }
+/// Takes Imprison's seal off our moves. Showdown hides a true seal from our last active Pokémon: it then refuses the move and asks again.
+fn unseal(b: &mut Battle, me: usize) { for slot in 0..2 { if let Some(m) = b.mon_mut(Pos::new(1 - me, slot)) { m.vol.imprison = false } } }
 fn main() {
     let path = std::env::var("SAL_NET").unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin").into());
     let set = std::env::var("SAL_SET").unwrap_or_default();
@@ -213,6 +222,19 @@ mod tests {
                 for s in 0..2 { let m = p.battle.sides[s].mons.iter().find(|m| m.status == Status::Slp).unwrap(); if m.status_turns + 1 == left { early[s] += w } else { assert_eq!(m.status_turns, left) } }
             } }
             for e in early { assert!((e / all - share).abs() < 0.03, "{slept} turns asleep, {moves:?}: {} of the worlds, not {share}", e / all) }
+        }
+    }
+    /// Moves we think sealed by Imprison but which the request leaves open are played, not Struggle.
+    #[test]
+    fn the_request_overrules_a_seal() {
+        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
+        for (theirs, pp, right) in [(["Psychic", "Protect", "Trick Room", "Imprison"], [5, 5, 5, 0], vec!["move 1", "move 2", "move 3"]), (["Expanding Force", "Protect", "Trick Room", "Imprison"], [0, 5, 5, 0], vec!["move 2", "move 3"])] {
+            let right: Vec<&str> = right.into_iter().map(|x| if x == "move 1" { "move 1 1" } else { x }).collect();
+            t.state = serde_json::json!({"side": 0, "request": "move", "turn": 26, "options": [right, ["pass"]], "sides": [
+                {"pokemon": [{"species": "Farigiraf", "active": 0, "hpPercent": 60, "status": "", "item": "sitrusberry", "moves": ["Psychic", "Protect", "Trick Room", "Sunny Day"], "pp": pp, "volatiles": []}]},
+                {"pokemon": [{"species": "Farigiraf", "active": 0, "hpPercent": 60, "status": "", "item": "colburberry", "moves": theirs, "volatiles": ["imprison"]}]}]});
+            let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
+            assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == best), "{say}"); assert!(say.contains(" mended"), "{say}");
         }
     }
     /// A lock remembered wrongly must not lead to a choice Showdown refuses: its request decides.
