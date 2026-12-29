@@ -3124,3 +3124,9 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - **Also:** unit 11, one choice refused for something Showdown had hidden (no fault), slowest turn 2,747 ms with the second asking.
 - **What I saw that I would rather not have:** the log of this one game shows its last turn, so I could tell how it was going. One game of 16,000; no score, no other game. From now on the logs of faults are read only up to the turn before the fault.
 - So far 3,400 of 16,000 games, 2 faults, one on each side.
+
+### 16:12 UTC: the manager's ruling on the second repair (16:16, before any score); patch changed
+
+- **Covered, not as first written.** Condition 1 now reads: the repaired program may act differently only in turns where the old one found no choice that fits the request (it says "odd"). My second repair sat inside `relock`, which also runs in turns the old program mends well by itself. It is now a step of its own that runs only when nothing fits after the old mending. Still on paper: not compiled, not tested. Conditions in full: [`../repair/README.md`](../repair/README.md).
+- **Condition 3 grew:** besides the 1,000 recorded turns, every turn marked "mended" but not "odd" that can be found; their number is to be reported.
+- **One more line with the result,** only described: the score without the pairs that had a fault on either side. Reader written before the look, not yet run: [`../repair/without.py`](../repair/without.py). It counts as faults what the test's rule does; a choice refused for something hidden isn't one.

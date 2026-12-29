@@ -25,8 +25,17 @@ Written on paper during the test; nothing compiled, nothing tested. Both are in 
 
 **Cause:** `engine/src/position.rs` notes an encored move as the last one used, over what the log says (Struggle). Gigaton Hammer can't be used twice in a row, so the engine thinks it shut. The repair for wrong locks (`relock`) opens locks, but not this.
 
-**Repair:** in `relock`, a move that can't be used twice in a row and that the request leaves open is no longer taken for the last one used. Reached, like the first, only where the engine had no fitting choice at all. Test: `an_encored_hammer_after_a_struggle`.
+**Repair** (`unbar`, a step of its own after the old mending): a move that can't be used twice in a row and that the request leaves open is no longer taken for the last one used. Test: `an_encored_hammer_after_a_struggle` (also with an unexpected Struggle beside it).
+
+My first version sat inside `relock`. That also runs in turns the old build mends well by itself, and could have changed an answer there; the manager saw it. Now both repairs run only where the old build finds nothing that fits (it says "odd"), and if neither helps, the position is left as the old build leaves it.
 
 ## Conditions
 
-**Set by the manager (15:27 UTC, before any score is known):** the strength test's result belongs to the build that played, `0afe0c6af`. It counts for the repaired build only if (1) the repair touches nothing but a forced Struggle or a move without uses left (the second repair goes beyond these words; asked at 16:12), (2) the test fails without it and passes with it, (3) with a fixed number of steps old and new give the same answers in at least 1,000 recorded turns where no move is used up. Otherwise the repaired build needs a strength test of its own. The 4,000 clean games start again either way.
+Set by the manager at 15:27 UTC, condition 1 reworded at 16:16, before any score is known. The strength test's result belongs to the build that played, `0afe0c6af`. It counts for the repaired build only if
+1. the repaired program can act differently only in turns where the old one found no choice that fits the request (its answer says "odd");
+2. each of the two tests fails without its own repair and passes with it;
+3. with the same seed and a fixed number of steps, old and new give the same answers in at least 1,000 recorded turns, and also in every turn marked "mended" but not "odd" that can be found in the clean games' logs or the recorded positions (their number is to be reported).
+
+Otherwise the repaired build needs a strength test of its own. The 4,000 clean games start again either way.
+
+With the test's result comes one more line, only described: the verdict without the pairs that had a fault on either side. The verdict itself stays as the rule says; if the two disagree, both go in one sentence.
