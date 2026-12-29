@@ -2829,3 +2829,11 @@ Helpers 6 and 7 played pair 71 of `show11` again 80 times with the old program (
 - **Still to show, on helpers 6 and 7:** both tests pass, both fail with the repair taken out (`build/prove.sh`), and the same 80 pairs give no illegal answer and nothing filled in. Then the two join the hunt with the repaired build, while helpers 2 and 8 go on with the old one.
 - **Expected:** all of it, 90%.
 - A clean-up command of mine ran beside the 8-bit match here from 01:36 to 01:40 (disk and some processor, lot 12). Both sides had it alike.
+
+## Why a preview took 7,765 ms: the program's start is counted in (01:42 UTC)
+
+Counted in the 16,000 previews of the Showdown check, all with `pv=6800`: median 6,834 ms, 99% under 6,943, 99.9% under 7,041; 35 over 7,000, 4 over 7,200, 2 over 7,500.
+
+- **The 25 slowest were all in the first game of a freshly started program,** which reads its networks inside that preview. The four over 7,200 ms are one moment: the very first game of helper 2, both programs starting together on a machine that had just built them.
+- **Proposal, costs no strength:** start each engine and let it answer once before the first game's clock runs, in the match runner for the strength test and the final test and in whatever plays on the ladder. `pv=6800` stays.
+- **If the runner can't be changed:** `pv=6000` would leave room for a start like that one (+965 ms), at 12% less time for every preview.
