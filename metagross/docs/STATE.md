@@ -31,6 +31,7 @@ question; post commit, player line, settings and files on PR 3, and test at the 
 self-play. Question, arms and the rule set beforehand: [`../exp/hard/README.md`](../exp/hard/README.md).
 - Command, from `metagross/`: `exp/hard/run.sh`; run again after a stop, finished stages are skipped. Needs `pip install torch` (CPU) and both builds
   (`metagross/`, `metagross/panel/`). About 3 hours on 4 cores; started 06:40 UTC Dec 29.
+- First run open (50.6% ± 1.3 against plain, 50.8% ± 1.9 against n122): then the one repeat, `exp/hard/run.sh data/hard2 1000`, about 3 hours.
 - Output: `data/hard/` (ignored by git; `log.txt` has the results). Only on this machine until recorded.
 
 ## Next steps

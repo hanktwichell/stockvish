@@ -263,3 +263,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 
 ## Dec 29: a stronger network, small trial
 - Started 06:40 UTC: self-play from positions where our win chance fell in games lost to Salamence, against as much ordinary self-play (`exp/hard/README.md`, rule set beforehand). New: `gen starts=FILE startp=P`, `src/starts.rs`, `panel/src/bin/hard.rs`; the training teams made again by `exp/hard/teams.py`.
+- First run: aimed against plain 50.6% ± 1.3 (4,000 games), against n122 50.8% ± 1.9 (2,000): the rule's middle case. One repeat with new seeds (`exp/hard/run.sh data/hard2 1000`), decided on both runs together, no third.

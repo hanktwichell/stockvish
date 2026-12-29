@@ -20,3 +20,13 @@ against n122, 2,000 each; all three against Salamence, 2,000 each on the same pa
 - The Salamence matches are for information; they do not decide.
 
 Run: `exp/hard/run.sh` from `metagross/` (stages already done are skipped); output in `data/hard/` (not in the repository).
+
+## First run (Dec 29)
+
+8,000 games with Salamence (ours 51.1%), 5,854 positions kept. Aimed against plain **50.6% ± 1.3** (4,000 games), aimed against n122 **50.8% ± 1.9**
+(2,000). By the rule: *open*, so one repeat. The other matches are in `data/hard/log.txt` until recorded here.
+
+## The repeat (written before it started)
+
+Everything anew with other seeds: harvest, self-play, training, matches: `exp/hard/run.sh data/hard2 1000`. Decided on the games of both runs
+together (aimed against plain 8,000, aimed against n122 4,000): *promising* only if both 95% ranges are above 50%; **otherwise dropped**. No third run.
