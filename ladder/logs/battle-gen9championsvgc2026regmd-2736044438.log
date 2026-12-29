@@ -1,0 +1,194 @@
+|t:|1798558575
+|gametype|doubles
+|player|p1|Opponent|102|1876
+|player|p2|StockvishSalamence|102|2000
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798558585
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|turn|1
+|
+|t:|1798558591
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|
+|upkeep
+|turn|2
+|
+|t:|1798558596
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-damage|p2b: Staraptor|143/189
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|38/100
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|67/189
+|move|p2b: Staraptor|Brave Bird|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|-damage|p2b: Staraptor|16/189|[from] Recoil
+|
+|upkeep
+|
+|t:|1798558596
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798558601
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1a: Basculegion|Aqua Jet|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|30/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|67/150|[from] item: Sitrus Berry
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798558602
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|4
+|
+|t:|1798558606
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Ninetales|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|21/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|172/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798558609
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ninetales|Blizzard|p1a: Froslass|[spread] p1b
+|-activate|p1a: Froslass|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|88/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|137/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798558612
+|move|p1a: Froslass|Protect||[still]
+|-fail|p1a: Froslass
+|move|p2b: Ninetales|Blizzard|p1a: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Froslass|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Froslass|7/100
+|-damage|p1b: Kingambit|76/100
+|-status|p1b: Kingambit|frz
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|cant|p1b: Kingambit|frz
+|
+|-weather|Snowscape|[upkeep]
+|-end|p1b: Kingambit|Encore
+|upkeep
+|turn|7
+|
+|t:|1798558614
+|move|p2b: Ninetales|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|cant|p1b: Kingambit|frz
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|63/100 frz
+|
+|-weather|none
+|upkeep
+|turn|8
+|
+|t:|1798558616
+|move|p2b: Ninetales|Freeze-Dry|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|53/100 frz
+|-curestatus|p1b: Kingambit|frz|[msg]
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|98/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|39/100
+|
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|9
+|
+|t:|1798558618
+|move|p2b: Ninetales|Blizzard|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|15/100
+|-status|p1b: Kingambit|frz
+|cant|p1b: Kingambit|frz
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|win|StockvishSalamence
