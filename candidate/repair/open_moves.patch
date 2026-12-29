@@ -16,7 +16,12 @@
          }
          let b = v[0].1.battle;
          let text = |c: &Choice| b.choice_string(me, c);
-@@ -174,6 +180,10 @@
+@@ -171,9 +177,15 @@
+         let Some(m) = b.mon_mut(p) else { continue };
+         let mut open: Vec<usize> = l.iter().filter_map(|x| x.strip_prefix("move ")?.split(' ').next()?.parse::<usize>().ok()).map(|x| x - 1).collect(); open.dedup();
+         let u = &mut m.vol; u.encore_turns = 0; u.choice_lock = None; u.disable_turns = 0; u.taunt_turns = 0; u.throat_chop = 0; u.heal_block = 0; u.torment = false;
++        // (`vgc::position` takes an encored move for the last one used; after a Struggle under Encore a move that can't be used twice in a row is open again)
++        if let Some(id) = m.last_move { if vgc::dex::dex().mv(id).has(vgc::dex::flags::CANTUSETWICE) && open.iter().any(|&i| i < m.nmoves as usize && m.moves[i] == id) { m.last_move = None } }
          if let [i] = open[..] { if i < m.nmoves as usize { if choice { m.vol.choice_lock = Some(m.moves[i]) } else { m.vol.encore_turns = 1; m.vol.encore_move = i as u8 } } }
      }
  }
@@ -27,7 +32,7 @@
  /// Takes Imprison's seal off our moves. Showdown hides a true seal from our last active Pokémon: it then refuses the move and asks again.
  fn unseal(b: &mut Battle, me: usize) { for slot in 0..2 { if let Some(m) = b.mon_mut(Pos::new(1 - me, slot)) { m.vol.imprison = false } } }
  fn main() {
-@@ -267,4 +277,22 @@
+@@ -267,4 +279,34 @@
          }
          fn right_has(v: &Value, b: &str) -> bool { v["options"][1].as_array().unwrap().iter().any(|x| x == b) }
      }
@@ -48,5 +53,17 @@
 +            let last = best.split(", ").last().unwrap(); assert_eq!(last, "move 1", "{say}"); assert!(!say.contains(" odd"), "{say}");
 +            if !alone { let first = best.split(", ").next().unwrap(); assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == first), "{say}"); }
 +        }
++    }
++    /// Encore on Gigaton Hammer: a turn of Struggle, then the Hammer is open again and the only choice.
++    #[test]
++    fn an_encored_hammer_after_a_struggle() {
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], pp: [u8; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 60, "status": "", "item": item, "moves": moves, "pp": pp, "volatiles": vol});
++        t.state = serde_json::json!({"side": 0, "request": "move", "turn": 10, "options": [["move 2 1", "move 2 2", "move 2 -2"], ["move 1", "move 2 1", "move 2 2", "move 2 -1", "move 3 1", "move 3 2", "move 3 -1", "move 4"]], "sides": [
++            {"pokemon": [mon("Tinkaton", 0, "assaultvest", ["Fake Out", "Gigaton Hammer", "Play Rough", "Knock Off"], [12, 5, 12, 20], &["fakeoutused", "lastmove:struggle", "movesused:fakeout,gigatonhammer,playrough", "encore:1:gigatonhammer"]), mon("Charizard", 1, "charizarditey", ["Heat Wave", "Weather Ball", "Scorching Sands", "Protect"], [10, 11, 12, 7], &["lastmove:protect", "protect_count:1"])]},
++            {"pokemon": [{"species": "Salamence", "active": 0, "hpPercent": 24, "status": "", "item": "salamencite", "moves": ["Hyper Voice", "Draco Meteor", "Tailwind", "Protect"], "volatiles": []}]}]});
++        let say = t.go(200, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap(); let (a, b) = best.split_once(", ").unwrap();
++        for (i, x) in [a, b].iter().enumerate() { assert!(t.state["options"][i].as_array().unwrap().iter().any(|y| y == x), "{say}"); }
++        assert!(say.contains(" mended") && !say.contains(" odd"), "{say}");
 +    }
  }

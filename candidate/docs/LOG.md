@@ -3116,3 +3116,11 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 ### 15:29 UTC: cause of the Struggle fault found on paper, repair written, nothing compiled
 
 [`../repair/README.md`](../repair/README.md). When Struggle is all that's left, Showdown's request gives no numbers, and our own count of a move's uses leaves out what a foe's Pressure takes. The repair is reached only where the engine finds no choice that fits the request. The harder version (a wrong count while other moves are left) can't happen to our Pokémon on the field, but can to our bench and to theirs; it only matters once a move is empty or nearly so. The manager's conditions for letting the strength test count for the repaired build were set at 15:27, before anybody knows a score.
+
+### 16:09 UTC: second fault in the strength test (unit 74, open sheets, Salamence's side); the match goes on
+
+- **What:** pair 17, first game, turn 10. Salamence's Tinkaton stood under Encore on Gigaton Hammer after a turn of Struggle; the Hammer was its only choice, the engine answered Struggle. An illegal answer, and the stand-in chose (`illegal: 1`, `fallbacks: 1`). There was only that one move, with three targets; the stand-in took the foe.
+- **Cause, on paper:** the shared code takes the encored move for the last one used, and Gigaton Hammer can't be used twice in a row. Ours has it as well. Repair and test written beside the first one, nothing compiled: [`../repair/README.md`](../repair/README.md).
+- **Also:** unit 11, one choice refused for something Showdown had hidden (no fault), slowest turn 2,747 ms with the second asking.
+- **What I saw that I would rather not have:** the log of this one game shows its last turn, so I could tell how it was going. One game of 16,000; no score, no other game. From now on the logs of faults are read only up to the turn before the fault.
+- So far 3,400 of 16,000 games, 2 faults, one on each side.
