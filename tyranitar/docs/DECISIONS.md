@@ -311,3 +311,16 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   (800 games each). Simulator with Salamence's full match settings: 47.9 ± 2.3 over 1,600 games against 48.9 ± 2.3 without.
 - Hidden information is at most a couple of points, unproven. The simulator-harness gap is within the error: no harness fault shown, none ruled out.
 - Next: use the turn-by-turn comparison (`leaks1`, reading rule above) to choose the v1.13 candidate.
+
+## 2026-12-29: every new version replaces the previous one on both ladders (owner)
+- The owner, about 00:00 UTC, word for word: "you should always be replacing the previous version on ladder every time a new version comes out".
+- Read as (session): each new Tyranitar version that passes and is merged by the Integrator replaces the previous one on both ladders right away,
+  without waiting for a 250-game round to finish and without a separate yes; versions after v1.14 too. The pass rule is unchanged. Building versions
+  after v1.14 has not been separately asked for. Where earlier entries ask for another yes before a new version goes on a ladder, this replaces them.
+- The Integrator has been told, and asked to check with the owner before applying it to other engines.
+
+## 2026-12-29: how leaks1 picks the v1.13 candidate; time it on the ladder machine (session)
+- If `trust=1.5` is still ahead on both the even and the odd games when leaks1 finishes, it is built as the v1.13 candidate and played against v1.12
+  at 2 s a move by the pass rule; otherwise early Mega Evolution turns are looked at. (At 1,916 rows: +0.31 ± 0.31, even +0.22, odd +0.41.)
+- Before v1.13 is called ready it is timed on the ladder machine, through the Integrator: per Dragonite's notes that machine has no AMX, so
+  Salamence's networks run slower there.

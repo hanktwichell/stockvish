@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-28 23:00 UTC
+Updated: 2026-12-29 00:04 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
@@ -41,11 +41,13 @@ e33c50cdfb1761dd8ffd2a50f500a5036631bca1e7fe4a908b0932b6bea9b5c6  open.picks
 - 700 games, about 2 positions each, both seats, ten specs: v1.12 and Salamence v1.5 at 0.5 s, v1.12 at 2 s, `root=40`, `root=14`, `one=8:joint=14`,
   `explore=0.25`, `trust=1.5`, `widen=0.4`, `hold=2:shy=0.02`.
 - **Rule:** a setting is of interest only if ahead on the even games **and** the odd ones; then it needs matches at 2 s by v1.13's pass rule.
+- **Partial, 00:03 Dec 29** (1,916 of about 2,800 rows; points against v1.12 at 0.5 s): Salamence v1.5 +0.06 ± 0.48, v1.12 at 2 s +0.28 ± 0.35,
+  `trust=1.5` +0.31 ± 0.31 (even games +0.22, odd +0.41), `root=40` -0.27 ± 0.36, `root=14` -0.21 ± 0.35, the rest within 0.1. Salamence gains on
+  turns 2-3 (+1.1 ± 1.0).
 
-**Where the loss comes** (Versus's 4,275 games, `tyranitar23` and `24`): right after the leads come in, with everything known, Salamence's battle
-network gives us 49.1% open / 47.6% hidden, its wide one 48.7 / 46.6, our judge 52.5 / 51.0; we won 43.8 / 42.5. So **team preview is not the main
-cause**: about 4 to 5 points are lost in the turns after it, as Salamence's judge sees it. Both engines' win estimates in those games have about the
-same log loss (within ±0.014 for turns 1-5), though ours starts about 8 points too hopeful.
+**Where the loss comes** (Versus's 4,275 games): after the leads come in, everything known, Salamence's battle network gives us 49.1% open / 47.6%
+hidden (wide one 48.7 / 46.6, our judge 52.5 / 51.0); we won 43.8 / 42.5. So **team preview is not the main cause**: 4 to 5 points are lost in the
+later turns, as Salamence's judge sees it. Both engines' win estimates have about the same log loss (±0.014, turns 1-5); ours starts 8 points high.
 
 **Harness and simulator tests against Salamence v1.5** (done; 0.5 s, open sheets; `python3 S/w14/hn_read.py`, outputs not pushed):
 
@@ -60,9 +62,9 @@ same log loss (within ±0.014 for turns 1-5), though ours starts about 8 points 
 So hidden information is at most a couple of points (unproven), and Salamence's people and habit settings don't explain the deficit either. The
 simulator-harness gap (3.7 ± 4.1 against normal, 1.9 ± 4.2 against all shown) is within the error: no harness fault is shown or ruled out.
 
-**Before that** (done; numbers in [DECISIONS.md](DECISIONS.md)): in Salamence's arena on Versus's 15 teams v1.12 scores 48.9% ± 2.3 (43.8% ± 2.3 in
-Versus's open match, played at 2 s with memory), so the teams are not the main cause; neither its wide preview network nor longer thinking is shown
-to be. Our judge is about as good as Salamence's battle network. Team `N2` failed its confirmation (+0.9 ± 3.3; sets in commit `41730c6a4`).
+**Before that** (done; [DECISIONS.md](DECISIONS.md)): on Versus's 15 teams v1.12 scores 48.9% ± 2.3 in Salamence's arena (43.8 in Versus's open match,
+at 2 s with memory), so teams aren't the main cause; nor is its wide preview network or longer thinking shown to be. Our judge is about as good as
+Salamence's battle one. Team `N2` failed its confirmation (+0.9 ± 3.3; sets in commit `41730c6a4`).
 
 **v1.12 on the ladder** (Integrator, Dec 28 09:34 UTC), opponent-adjusted differences:
 
@@ -86,13 +88,17 @@ Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/
 `TYR_LADDER` unset, for v1.12 as for v1.10 and v1.11.
 
 ## Next steps
-The owner's authorisation: send v1.13 to the Integrator when it passes, both ladders when merged. Same pass rules as before
+The owner's authorisation: send v1.13 to the Integrator when it passes; building through v1.14, nothing after that asked for.
+**Ladders (owner, Dec 29):** every new version that passes and is merged replaces the previous one on **both** ladders at once, no waiting for a
+250-game round and no separate yes; after v1.14 too. The Integrator has been told. Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `leaks1.sh` and use it to choose the v1.13 candidate. A retrained judge is not the first choice: earlier better judges came out even in matches. The judge-swap diagnostic is replaced by the direct comparison above.
-2. Also for v1.13: find out why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
-3. Still open: the likeliest pick at preview on best of three on the ladder; open sheets against engines; refit the predictors with every version.
-Longer thinking and memory of earlier games gain nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new match opponents, one shared memory of all our engines' games, why we use Protect less than Salamence.
+1. When `leaks1` finishes: if `trust=1.5` is still ahead on both halves, build it as the v1.13 candidate and play v1.12 at 2 s by the pass rule;
+   otherwise look at early Mega Evolution turns. Before calling it ready, time it on the ladder machine through the Integrator (no AMX there, so
+   Salamence's networks run slower, per Dragonite's notes). A retrained judge isn't first choice: better judges came out even in matches.
+2. Also for v1.13: why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
+3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
+   nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
