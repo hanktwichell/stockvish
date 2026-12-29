@@ -2967,3 +2967,19 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - Measured here with a copy of Salamence's game maker at `240eefb29`, four at once, the settings of our rounds: `w1` 105,000 games an hour with 16 bits, 101,000 with 8; `r8` 142,000 and 194,000.
 - The match script's own previews work: 4 games, no error (their score means nothing).
 - Clean games of `g2` with `r8` so far: units 1 to 7, 700 games, no fault, slowest turn 2,347 ms, slowest preview 6,963 ms.
+
+## The taught wide network passed its look: +0.00366 (read once, 05:01 UTC); the big match starts
+
+`w4` (`6d5bda3a`) after four courses of 12,000 steps, 4.8 million games in all, against `c128`, on 150,002 games neither learned from (helper 1, `wide.py`, raw `results/phase1/wide/loss.w4.txt`, training logs beside it):
+
+| Games | Number | Better than `c128` by |
+|---|---|---|
+| held back from the window | 30,002 | +0.00343 [0.00274, 0.00416] |
+| made after the window | 120,000 | +0.00372 [0.00338, 0.00407] |
+| **together, for the rule** | 150,002 | **+0.00366 [0.00337, 0.00396]** |
+
+- **Rule:** 0.0022 in all, lower end above zero. **Passed.** Expected: 85% that it passes. Three more courses added 0.0014 to the first one's 0.0023, less each time than the first.
+- **What it isn't:** strength. By our yardstick it is worth about 1.6 points over `c128` at equal steps; `c128` and `r8` were level at equal time (50.5 for `r8`).
+- **The big match starts:** `w4.bin:6d5bda3a` against `r8.bin:dcc70495` by the split and rule of 03:43. Machines 0, 1, 3, 4, 5 now; 2, 7, 8 when their fault hunt ends (about 05:45). One look when all 80 lots are there.
+- **Now expected:** 50.7, from 49.3 to 52.0; the wide one shown better: 40%. This is written after its look and before any game.
+- **The teacher lever starts** on helper 6 after its hunt, as approved: `pupil.sh /root/swarm claude/garchomp-helper-6 claude/garchomp-helper-5/w4.bin claude/garchomp-helper-1/r8.bin`. Rule of Dec 29, unchanged. Odds: 1 in 6.
