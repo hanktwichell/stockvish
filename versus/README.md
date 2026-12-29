@@ -60,6 +60,7 @@ the ladder's. The results are for play without AMX: don't put them beside the ro
 
 - **Dragonite v1.14.1 and Salamence v1.6 were level, 1,006-1,019 (49.7% ± 2.2), with open sheets.** See `results/salamence29/RESULTS.md`.
 - **Salamence v1.6 beat Dragonite v1.14.1 1,188-1,062 (Dragonite 47.2% ± 1.7) with closed sheets.** See `results/salamence30/RESULTS.md`.
+- **Dragonite v1.14.1 beat Tyranitar v1.12 1,090-935 (53.8% ± 2.1) with open sheets.** See `results/tyranitar27/RESULTS.md`.
 
 ## Dragonite v1.14 against Salamence v1.5 and Tyranitar v1.12
 
