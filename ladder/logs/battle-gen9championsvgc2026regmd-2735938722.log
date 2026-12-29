@@ -1,0 +1,208 @@
+|t:|1798537407
+|gametype|doubles
+|player|p1|Opponent|101|1774
+|player|p2|StockvishSalamence|102|2034
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798537415
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Excadrill|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798537421
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Gholdengo
+|-immune|p1a: Gholdengo
+|move|p2a: Ninetales|Blizzard|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|84/100
+|-status|p1a: Gholdengo|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798537430
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Gholdengo|68/100 frz
+|-damage|p1b: Staraptor|30/100
+|-status|p1b: Staraptor|frz
+|-curestatus|p1b: Staraptor|frz|[msg]
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1a: Gholdengo|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798537435
+|switch|p2b: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Ninetales|Blizzard|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|52/100 frz
+|cant|p1a: Gholdengo|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798537444
+|switch|p1b: Excadrill|Excadrill, L50, F|100/100
+|-curestatus|p1a: Gholdengo|frz|[msg]
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Ninetales|Blizzard|p1a: Gholdengo|[spread] p1b
+|-activate|p1a: Gholdengo|move: Protect
+|-damage|p1b: Excadrill|51/100
+|move|p2b: Ceruledge|Bitter Blade|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798537453
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|10/100
+|move|p2a: Ninetales|Blizzard|p1b: Excadrill|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|-damage|p1b: Excadrill|2/100
+|faint|p1a: Gholdengo
+|move|p1b: Excadrill|High Horsepower|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798537455
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|189/189
+|switch|p1a: Sinistcha|Sinistcha, L50|100/100
+|-heal|p1b: Excadrill|26/100|[from] ability: Hospitality|[of] p1a: Sinistcha
+|turn|6
+|
+|t:|1798537460
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Staraptor|Close Combat|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|move|p1b: Excadrill|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|174/207
+|
+|upkeep
+|turn|7
+|
+|t:|1798537464
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Staraptor|Close Combat|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|move|p1b: Excadrill|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|107/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798537469
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2a: Ninetales|Blizzard|p1b: Excadrill|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-damage|p1a: Sinistcha|31/100
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798537469
+|switch|p1b: Staraptor|Staraptor-Mega, L50, F|30/100
+|turn|9
+|
+|t:|1798537471
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p1a: Sinistcha|Protect|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p2a: Ninetales|Freeze-Dry|p1a: Sinistcha
+|-activate|p1a: Sinistcha|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|10
+|
+|t:|1798537474
+|move|p1b: Staraptor|Protect||[still]
+|-fail|p1b: Staraptor
+|move|p1a: Sinistcha|Rage Powder|p1a: Sinistcha
+|-singleturn|p1a: Sinistcha|move: Rage Powder
+|move|p2b: Staraptor|Close Combat|p1a: Sinistcha
+|-immune|p1a: Sinistcha
+|move|p2a: Ninetales|Blizzard|p1a: Sinistcha|[spread] p1a,p1b
+|-supereffective|p1a: Sinistcha|1
+|-supereffective|p1b: Staraptor|1
+|-damage|p1a: Sinistcha|0 fnt
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1a: Sinistcha
+|faint|p1b: Staraptor
+|
+|win|StockvishSalamence
