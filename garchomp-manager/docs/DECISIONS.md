@@ -67,3 +67,8 @@ Each entry: date (UTC), what, why, who, and the heading in [LOG.md](../LOG.md) w
 - **2026-12-29. The wide network as a teacher of the small one is dropped.** Why: +0.00023 in loss, 0.0022 asked. Manager with builder, by the rule written first. LOG: "the wide network can't teach the small one".
 - **2026-12-29. The battle network of the final build is dcc70495 with 8 bits, not the taught wide one.** Why: 50.35 ± 0.65 over 16,000 games, lower end above 50 asked. Manager with builder, by the rule written first. LOG: "the taught wide network isn't shown better".
 - **2026-12-29. Practice games played by the taught wide network may run after the strength test's first try, two rounds, over by Jan 4.** Manager. LOG: same entry.
+
+## 2026-12-29 13:35: Salamence's own network keeps choosing the four; the final build is fixed
+- **What:** `g2` with `r8` (8 bits) in battle and `c128` at preview goes into the strength test. Nothing changes until its first try is over, except to repair a fault, and then the clean games start again.
+- **Why:** the taught wide network at preview scored 50.43 ± 0.69 over 16,200 games; the rule asked for a lower end above 50.
+- **Rejected:** taking it because the number is above 50; playing more games for the same question.

@@ -1,10 +1,10 @@
 # Garchomp manager: state
 
-Updated: 2026-12-29 08:58 UTC
+Updated: 2026-12-29 13:36 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
-This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. The owner wants the best bot by Jan 8 to 14, 2027, and at the least better than the newest Salamence; the aim and the six bars are unchanged. Fourteen levers (ideas for more strength) are finished, one is kept: the network after eight rounds of self-play (`dcc70495`) beats the one it replaces, `c64` (`46a47ab6`), with 51.54 ± 0.65 in the simulator and 51.08 ± 0.98 in real Showdown. Not shown: a strength test on fresh teams, open sheets, machines without AMX, people. Bar 2 is not met and no way is known. Builder's odds of passing the strength test against the newest Salamence (v1.6) by Jan 7: 70%.
+This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. The owner wants the best bot by Jan 8 to 14, 2027, and at the least better than the newest Salamence; the aim and the six bars are unchanged. Fifteen levers (ideas for more strength) are finished, one is kept: the network after eight rounds of self-play (`dcc70495`) beats the one it replaces, `c64` (`46a47ab6`), with 51.54 ± 0.65 in the simulator and 51.08 ± 0.98 in real Showdown. Not shown: a strength test on fresh teams, open sheets, machines without AMX, people. Bar 2 is not met and no way is known. Builder's odds of passing the strength test against the newest Salamence (v1.6) by Jan 7: 70%.
 
 ## The job
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
@@ -24,7 +24,7 @@ This session builds nothing. It reviews the builder session "Stockvish Engine - 
 ## Versions
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
-| Garchomp | no final candidate; build used in tests | builder's branch, `candidate/build/build.sh` | settings in `candidate/match/show.sh`; battle network `dcc70495` | [LOG.md](../LOG.md), Dec 28 20:30 and Dec 29 01:27 |
+| Garchomp | build for the strength test, fixed Dec 29 13:35; nothing passed yet | builder's branch, `candidate/build/build.sh` | settings: job `strength1` in `candidate/match/pairs.sh`; battle network `dcc70495` with 8 bits, preview `aff47bdc` | [LOG.md](../LOG.md), Dec 28 20:30 and Dec 29 01:27 |
 | Base and opponent: Salamence v1.6 | newest; v1.7 failed its tests | `8b0896f8a` | on our machines v1.5's play plus repairs | `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4` |
 
 ## Running now
@@ -32,8 +32,7 @@ This machine runs only a sleep timer (about 2 hours) as a fallback wake-up: noth
 
 | Test | Where | Read | Rule |
 |---|---|---|---|
-| Clean games of the final build with `dcc70495` (they count only if it is the network that fights) | helpers 3, 4 | - | 4,000 without a fault |
-| **`w4` (`6d5bda3a`, taught wide network) against `c128` at preview**, `dcc70495` fights on both sides, 16,200 games, seeds from 47001 | all nine | about 16:00 Dec 29, once | lower end above 50: w4 chooses fours and leads, otherwise `c128` |
+| Clean games of the final build with `dcc70495` (units 1 to 19 of 40 done, all count) | all nine since 13:30 | about 14:45 Dec 29 | 4,000 without a fault |
 
 ## Next steps
 Calendar: strength test as soon as its conditions are met, perhaps on the night of Dec 29, by Jan 7 at the latest; candidate frozen about Jan 8, final test 3.5 to 4.6 days on three machines, reserve to Jan 14.
@@ -41,8 +40,8 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 1. Each reading: recompute from the raw file, apply its rule, add to [LOG.md](../LOG.md), tell the owner.
 2. Decided: `dcc70495` fights, 8 bits (the taught wide network had 50.35 ± 0.65 over 16,000 games, not shown).
 3. Keep a refused turn under 3 s in all; fault check of at least 4,000 games on the final base; explain the slowest preview (7,765 ms of 8,000).
-4. One lever before the strength test: the taught wide network at preview, 16,200 games, running, lower end above 50 (teaching the small one is dropped). Prepared, not started: practice games played by the taught wide network, only on spare machines (`candidate/docs/WIDE_ROUNDS.md`, approved, only after the strength test's first try, over by Jan 4). Due from the builder: what plays on the ladder machine (no AMX), before the final test goes to the owner.
-5. Strength test: 16,000 paired Showdown games against Salamence v1.6, half open and half closed sheets, one verdict, at most two tries, the second at 99%, new seeds and teams; conditions in LOG.md, "no Salamence v1.7".
+4. No lever is left before the strength test (the taught wide network at preview: 50.43 ± 0.69 over 16,200 games, not shown). Prepared, not started: practice games played by the taught wide network, only on spare machines (`candidate/docs/WIDE_ROUNDS.md`, approved, only after the strength test's first try, over by Jan 4). Due from the builder: what plays on the ladder machine (no AMX), before the final test goes to the owner.
+5. Strength test: 16,000 paired Showdown games against Salamence v1.6, half open and half closed sheets, one verdict, at most two tries, the second at 99%, new seeds and teams; rule in `candidate/docs/STRENGTH_TEST.md`. **It starts only after the manager's go:** builder sends the package (clean units, team counts and hashes, seeds, build commit), manager checks it.
 6. Put the final test to the owner; a yes is needed by Jan 7 (see below).
 
 ## Waiting on the owner (unanswered; don't nag)

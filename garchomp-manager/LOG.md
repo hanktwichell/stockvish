@@ -928,3 +928,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **The builder corrected me:** the shorter second asking is given to both sides, so it is no part of our lead. Right. The sides differ in `r8` and the 8-bit weights only.
 - **Not shown yet:** the new record was tried with stand-ins only; clean unit 20 is its first real use.
 - **Decision:** clean units 1 to 19 count. The change to the runner only writes notes; engine, networks, settings and times are the same.
+
+## 2026-12-29 13:35: Preview match missed; the final build is fixed
+- **Question:** does the taught wide network (`w4`) choose four and leads better than Salamence's `c128`, with `r8` fighting on both sides? Rule written before: 16,200 games at one second, one look, lower end above 50.
+- **Happened:** 50.43 ± 0.69 [49.74, 51.12], recomputed by me from all 81 files (8,100 pairs, 81 seeds, 1,123 against 1,122 ms a turn). Expected 1 in 6.
+- **Decision:** MISSED, `c128` stays at preview. No more games for this pair.
+- **Count:** 15 levers finished, 1 kept (the builder counts `w4` in battle and at preview as one: 14, 1 kept).
+- **Final build fixed:** `g2`, `r8` (`dcc70495`) with 8 bits, `c128` (`aff47bdc`) at preview. No change until the first try of the strength test is over, except for a fault.
+- **Next:** clean units 20 to 40 (running since 13:30, about 14:45), team draw once, the builder's package, my check, go.
