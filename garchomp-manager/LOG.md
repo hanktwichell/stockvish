@@ -955,3 +955,7 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Running** on all nine machines since 14:40 to 14:43, commit `0afe0c6af`, end about 21:30.
 - **Ladder-machine plan read** (`candidate/docs/LADDER_MACHINE.md`, 7d7f4360a): same settings there, preview fits by Salamence's own timing (median 32 searches, at most 7.34 s); whether `r8`'s gain holds at 1,600 to 1,800 steps a move has never been played.
 - **Decision:** the check (16,000 simulator games by fixed steps, about three hours, lower end above 50) is approved. After a passed strength test it runs before the practice games by the wide network; after a missed one, after them. It changes nothing in the build. No ladder play is approved.
+
+## 2026-12-29 15:27: One fault on our side in the strength test; the match goes on
+- **What (builder's report from faults only):** unit 46, pair 77, second game, turn 10: a Pokemon locked into a used-up move could only Struggle; the engine named a target, the harness filled in the one legal answer. The game wasn't changed. Likely cause, not proven: a move's uses counted wrongly under Pressure, in code shared with Salamence v1.6.
+- **Decision, before any score is known:** the match goes on by its rule. Its result counts for the repaired build only if the repair touches nothing else, a test fails without it, and both programs give the same answers at fixed steps in at least 1,000 recorded turns without a used-up move. Otherwise a new strength test. The 4,000 clean games start again either way.
