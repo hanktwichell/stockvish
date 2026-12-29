@@ -34,8 +34,7 @@ Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `drago
   evidence. Limits: open information only, moves at 0.5 s; a gap under about 2 points can't be excluded.
 - (b) `swap_mv` **running** since ~06:09: Salamence v1.5's moves against ours, both 2 s, same random fours and leads; 1,200 games, seed 7402; due about
   09:30. Result `swap_mv.txt`, marker `swap_mv.done`. (Dec 28's version: ours 46.7% ± 3.5, 600 games, other teams.)
-- **Rule, fixed beforehand:** if Salamence is clearly above 50% here, v1.13 rebuilds the move search/judge; if not, look for the gap in the harness and
-  real match setup.
+- **Rule, fixed beforehand:** Salamence clearly above 50% here: v1.13 rebuilds the move search/judge; if not, look in the harness and match setup.
 
 **Last match, `m14`** (`cand14` against v1.12, 2 s, 100 tournament teams; `python3 S/w14/match14.py`): 763-837, **47.7% ± 2.4, z -1.85**; open 46.5 ± 3.5,
 hidden 48.9 ± 3.5; no errors. Failed; not extended: the bar at 3,200 needed about 893 of the next 1,600 (55.8%), and it was behind open and hidden. The screen that picked it (`leaks1`, both engines and our other settings choosing in the same 2,800
