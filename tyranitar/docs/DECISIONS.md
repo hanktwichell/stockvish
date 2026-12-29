@@ -407,3 +407,8 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   network. First teacher: Salamence v1.5's published policy (1.09 million positions with 5-25% random moves); later our own searches can teach it.
 - Order: train p1, check speed, screen see=6 and see=6 + first=24 against v1.12 at 2 s (same random fours, 800 games each), then the normal pass rule
   on fresh games.
+
+## 2026-12-29: how the screens of the network p1 are read, fixed beforehand (session)
+- pol_b (see=6, first=24) and pol_a (see=6) against v1.12's search, 2 s, same random fours, everything known, 800 games each, seed 7411.
+- The better one goes on if clearly above 50%, then the normal pass rule on fresh games in Showdown. If neither is above 50%, first improve the network
+  (bigger, or taught by searches), not the settings.

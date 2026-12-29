@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-29 16:29 UTC
+Updated: 2026-12-29 16:47 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
 (`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13. Simulator swap tests say: not team preview, not the judge; the gap to Salamence v1.5 at 2 s is **which moves are considered**. So **v1.13 = our own
-move-choosing network**, now training. The second candidate, `cand14`, **failed**.
+move-choosing network**, trained (`p1`) and now being screened. The second candidate, `cand14`, **failed**.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -27,15 +27,19 @@ Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `drago
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17.
 
 ## Running now
-**Training `p1`** (our move-choosing network) since 16:29 UTC Dec 29, about 17 minutes: `python3 root/tyranitar/tools/policy.py pol/p1.net
-root/tyranitar/data/judge.net pol/a.rows --epochs 4`, from `S/w14`; log `pol/p1.log`, result `pol/p1.net`.
-- **Next:** speed check; then our search with `see=6`, and with `see=6` + `first=24`, against v1.12 at 2 s, same random fours, 800 games each (a screen);
-  then the normal pass rule on fresh games.
-- **New code, not pushed**, in `S/w14/root`: `tyranitar/src/policy.rs` (the value network's reading of the Pokémon as a warm start, then a reading of each
+**Screens of `p1`, running** since about 16:47 UTC Dec 29: `S/w14/pol1.sh` (binary `panel16`, `TYR_POLICY=pol/p1.net`): our search with the network
+against v1.12's, both 2 s, same random fours, everything known, 800 games each, seed 7411, one after the other. Results `NAME.txt`, markers `NAME.done`.
+- `pol_b` (`see=6` and `first=24`: below the root and at the root), due about 19:10; then `pol_a` (`see=6`: below the root only), due about 21:30.
+- **Rule:** the better one goes on if clearly above 50%, then the normal pass rule on fresh games in Showdown. If neither is above 50%, first improve
+  the network (bigger, or taught by searches), not the settings.
+- **`p1`** (trained, done 16:44; `S/w14/pol/p1.net`): held-out loss 2.2155 (least possible 1.928), same first choice as Salamence's network 58.5%. In the
+  engine, on choices with 20 or more options its six likeliest hold 65.6% of the chance Salamence's network gives (that one's own six 72.0%; v1.12's
+  eight 50.3%). The search does about 11,300-13,000 nodes a decision against 7,400 before.
+- **New code, not pushed**, in `S/w14/root`: `tyranitar/src/policy.rs` (value network's reading of the Pokémon as a warm start, then a reading of each
   action, pairs scored together), `src/value.rs` split into front and rest, `src/search.rs` `Limits::see` (actions a side below the root by the network)
   and `first` (at the root), 0 = v1.12's way; `tyranitar/tools/policy.py` (trainer); `salamence/panel/src/bin/rows.rs` (makes the rows).
-- **Rows** `S/w14/pol/a.rows` (4.9 GB, delete when done): 1.09 million positions from quick games of Salamence v1.5's bare policy with 5-25% random
-  moves, its chances for each action as the target. First teacher is Salamence's published network; later our own searches can teach it.
+- **Rows:** `pol/a.rows` deleted; remade in 1 minute with `rows.rs` (seed 11, 130,000 games): quick games of Salamence v1.5's bare policy with 5-25%
+  random moves, its chances as the target. First teacher is its published network; later our own searches can teach it.
 
 **Swap tests done** (`S/w14/swap.sh`, `swap2.sh`; simulator, everything known, Versus's 15 teams, outputs not pushed):
 - `swap_pv`: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against our preview (7.5 s), same moves: **49.7% ± 2.4** for theirs over
@@ -93,7 +97,7 @@ The owner's authorisation: send v1.13 to the Integrator when it passes; building
 practice games), once merged; it says the owner told Dragonite and Salamence the same. v1.12's Team A round is over (above). Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Screen `p1` as above, then confirm by the pass rule. Before calling a version ready, time it on the ladder machine (no AMX).
+1. Read the screens of `p1` by the rule above, then confirm by the pass rule or improve the network. Before calling a version ready, time it on the ladder machine (no AMX).
 2. Also for v1.13: why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
@@ -111,7 +115,7 @@ practice games), once merged; it says the owner told Dragonite and Salamence the
 |---|---|---|
 | `S/exp13`: **not pushed**. `tyra`: the failed `cand13`'s source, networks and the `a_long_game` fix (build `S/cand13`); `head`: `replies_h` | 25 MB when last measured | source can't be, except by writing it again |
 | `S/exp14/tyranitar`: **not pushed**, the failed `cand14`'s source; `S/tgt14`, `S/cand14` (built) | size not measured | one line in `choose_worlds` (`src/player.rs`, `trust: 1.5`); also the `a_long_game` fix |
-| `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` patch and `stray`; `panel15`; `policy.rs`, `tools/policy.py`, `rows.rs`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
+| `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` patch and `stray`; `panel15`, `panel16`; `policy.rs`, `tools/policy.py`, `rows.rs`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
 | `S/w13`: team fields, the dropped candidate teams, screen and confirmation scripts and results; `root/tyranitar` holds the dropped `mend.rs` | size not measured | `w13/tm.sh`, `run3.sh`, `read3.py`; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |
 | `S/lad`, `S/lad2`: ladder games as training rows | 1.4 GB, 744 MB | as for `S/v12/g`; time not recorded |
