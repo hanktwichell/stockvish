@@ -152,3 +152,6 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 28, 06:10: drawing on four kinds of turn is out
 - **Evidence:** -1.71 ± 0.41 over 40,000 games, allowed was 1. **Proposed, not decided:** no other form of drawing is tested, bar 2 is reported as not met. **Who:** by the rule; the proposal waits for the manager.
+
+## Dec 29, 01:42: the strength test has 16,000 games, half open sheets, and may start earlier
+- **Evidence:** our edge is about one point (51.08 ± 0.98 in Showdown); 8,000 games show that about every second time; Salamence has no v1.7. **What:** 16,000 games, 8,000 closed and 8,000 open, one verdict, against v1.6 `8b0896f8a`; start once network, build and 4,000 clean games are there (log, "The strength test: rule set"). **Rejected:** 8,000 games around Jan 5; the ladder settings of v1.6 on machines with AMX. **Who:** builder's proposal, manager's yes with open sheets added.

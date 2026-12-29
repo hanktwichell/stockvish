@@ -2837,3 +2837,32 @@ Counted in the 16,000 previews of the Showdown check, all with `pv=6800`: median
 - **The 25 slowest were all in the first game of a freshly started program,** which reads its networks inside that preview. The four over 7,200 ms are one moment: the very first game of helper 2, both programs starting together on a machine that had just built them.
 - **Proposal, costs no strength:** start each engine and let it answer once before the first game's clock runs, in the match runner for the strength test and the final test and in whatever plays on the ladder. `pv=6800` stays.
 - **If the runner can't be changed:** `pv=6000` would leave room for a start like that one (+965 ms), at 12% less time for every preview.
+
+## The strength test: rule set by the manager before any game, and where the next point could come from (01:44 UTC)
+
+**The strength test (manager, 01:42 UTC; replaces 8,000 games around Jan 5):**
+- **16,000 games** in real Showdown, 2 s a move, **8,000 closed and 8,000 open sheets, one verdict over all**, the halves described. One look, no peek at half time. Passed: lower end of the 95% interval above 50. A second try at 99%.
+- **Opponent:** Salamence `8b0896f8a` (v1.6: v1.5's play with its repairs) with its best settings for our machines: `c64` in battle, `pvnet=own`, not the ladder machine's `pvgrid`. A newer Salamence that passes its tests before our first game takes its place; after the first game none does.
+- **Starts when:** the 16,000-game match has picked the network; the build is final (base, 8 bits or not, repair); 4,000 games of exactly that build, both sheet kinds, without an illegal answer or stand-in; rule, seeds, teams and settings committed. If the wide network wins, its own Showdown check comes first.
+- **Written beforehand:** program files may differ between machines, never inside a pair; refusals are printed before any score.
+- **Teams:** the final test's are set aside first, then the first try's, then the second's. Not Salamence's final3.
+
+**Fresh teams, counted again** (`lab/fresh.py`, stores of v1.6 with final3, ladder up to today): **171 new sixes since Dec 24** (43, 6, 30, 27, 65 a day). Three sets of 57 today; about 30 more a day, so around 250 on Dec 31. Proposed on the start day: 100 for the final test, then half of the rest for each try, about 75 and 75. The final's set is topped up at the freeze.
+
+**How many games the edge we have needs** (each sheet kind must pass by itself in bar 1; ± 0.98 at 8,000 games):
+
+| True edge | 2,000 a kind: both pass | 8,000 | 13,000 | 20,000 |
+|---|---|---|---|---|
+| 0.8 | 2% | 13% | 28% | 51% |
+| 1.1 | 4% | 35% | 64% | 88% |
+| 1.5 | 10% | 72% | 94% | 99% |
+| 2 | 27% | 96% | 100% | 100% |
+
+**Proposal for the final test: 20,000 games a sheet kind against Salamence,** 40,000 together, 143 machine-hours, 18 hours on eight machines. It buys certainty, not strength. The owner decides about the final test.
+
+**The two best levers if the wide network doesn't win in battle.** Both use what it has learned without paying for its slowness:
+1. **It teaches the small one.** `r8` learns 12,000 steps from the games as before, but half its target is what the taught wide network says of the position, not only who won in the end. *Why:* the wide one took 0.0023 out of games from which `r8` took nothing more in rounds 7 and 8. *Reachable:* half the gap of about 0.005, that is 0.0025 or about one point. *Cost:* two courses side by side, with and without the teacher, 2 hours on two helpers; then a match of 16,000 games, 48 machine-hours. *Likeliest failure:* the small network is simply full. *Outside:* Stockfish 14 learned from billions of positions judged by the much larger Leela network; how much of its gain came from that isn't given. *Odds:* 35% the reading, 20% the match.
+2. **It sits at the preview.** There time isn't short: `c128` already chooses our four and leads. `w4` would take its place, `r8` fights on. *Why:* v1.5 had 53.4 ± 1.5 against v1.4 with the wide preview and 51.1 ± 1.5 without. *Reachable:* +0.5, at most +1. *Cost:* no training; 16,000 games with own previews, about 50 machine-hours. *Likeliest failure:* its courses taught it battles, not first positions; Salamence's networks taught for the preview alone all failed. *Odds:* 20%.
+- They add up if both hold. Neither needs the other. More rounds of fresh games are third: rounds 7 and 8 brought nothing.
+
+**The ladder machine (no AMX):** plan owed before the final test goes to the owner; not tonight.
