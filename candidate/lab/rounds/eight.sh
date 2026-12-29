@@ -13,6 +13,7 @@ tag=${x##*:}; tag=${tag:0:4}${y##*:}; tag=${tag:0:8}; K=$W/keep/eight/$tag; mkdi
 grep -q '"EACH"' $F/src/salamence/src/arena.rs || git -C $F/src apply $H/each.patch || die patch; [ "$(git -C $F/src diff --name-only)" = salamence/src/arena.rs ] || die "the program was changed"; A=$F/target/release/arena
 (cd $F/src/salamence && CARGO_TARGET_DIR=$F/target RUSTFLAGS="-C target-cpu=native" cargo build --release --bin arena --bin netcheck > $W/logs/eight.build.txt 2>&1) || die "build: $(tail -2 $W/logs/eight.build.txt | tr '\n' ' ')"
 T=$F/src/salamence/teams/dev.txt; run() { (cd $F/src/salamence; "$@"); }
+for x in c64:v15-battle:46a47ab6 c128:v15-preview:aff47bdc; do IFS=: read -r x y s <<< $x; [ -s $W/nets/$x.bin ] || cp $F/src/salamence/nets/$y.bin $W/nets/$x.bin; [ "$(sha256sum $W/nets/$x.bin | cut -c1-8)" = $s ] || die "$x is another network"; done
 # the identity check: c64 against c128, 8 bits, 48 fixed steps, twenty pairs must give the score written down in LOG.md
 s=$(run $A sal:$W/nets/c64.bin:steps=48:w8=1 sal:$W/nets/c128.bin:steps=48:w8=1 20 4 7 $T same 2>&1 | grep -o ': [0-9.]*% .* turns'); [ "$s" = "$(cat $H/eight.reference.txt)" ] || die "plays differently: $s"
 for i in $(seq ${WAITS:-60}); do o=$(ps -eo pcpu,comm --no-headers | awk '$1 > 30 {print $2}' | grep -E 'arena|play|python|cargo|rustc|cl$|node|engine' | sort -u | tr '\n' ' '); [ -z "$o" ] && break; sleep 10; done; [ -z "$o" ] || [ "$IDLE" = 1 ] || die "still computing beside it: $o"
