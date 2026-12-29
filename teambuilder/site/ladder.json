@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 78,
+  "up": 84,
   "at": "2026-12-29T06"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,8 +128,14 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2528,
+    "games": 2531,
     "weak": [
+     {
+      "mon": "Tyranitar",
+      "w": 171,
+      "l": 112,
+      "pts": -7
+     },
      {
       "mon": "Latios",
       "w": 42,
@@ -141,12 +147,6 @@
       "w": 24,
       "l": 20,
       "pts": -7
-     },
-     {
-      "mon": "Tyranitar",
-      "w": 170,
-      "l": 111,
-      "pts": -6
      },
      {
       "mon": "Flamigo",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 3878,
+    "games": 3883,
     "weak": [
      {
       "mon": "Armarouge",
@@ -356,7 +356,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 245,
+      "w": 247,
       "l": 80,
       "pts": 9
      },
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 3878,
+    "games": 3883,
     "weak": [
      {
       "mon": "Armarouge",
@@ -548,7 +548,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 245,
+      "w": 247,
       "l": 80,
       "pts": 9
      },
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 3878,
+    "games": 3883,
     "weak": [
      {
       "mon": "Armarouge",
@@ -930,7 +930,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 245,
+      "w": 247,
       "l": 80,
       "pts": 9
      },
@@ -1133,9 +1133,9 @@
       "pts": 10
      },
      {
-      "mon": "Whimsicott",
-      "w": 53,
-      "l": 26,
+      "mon": "Rillaboom",
+      "w": 188,
+      "l": 86,
       "pts": 10
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 3878,
+    "games": 3883,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1309,7 +1309,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 245,
+      "w": 247,
       "l": 80,
       "pts": 9
      },
@@ -1668,15 +1668,15 @@
       "pts": 8
      },
      {
-      "mon": "Raichu",
-      "w": 63,
-      "l": 31,
-      "pts": 7
-     },
-     {
       "mon": "Basculegion",
       "w": 136,
       "l": 79,
+      "pts": 7
+     },
+     {
+      "mon": "Raichu",
+      "w": 63,
+      "l": 31,
       "pts": 7
      }
     ]
@@ -1849,12 +1849,6 @@
       "w": 66,
       "l": 38,
       "pts": 8
-     },
-     {
-      "mon": "Heatran",
-      "w": 42,
-      "l": 31,
-      "pts": 5
      }
     ]
    },
@@ -2677,15 +2671,15 @@
       "pts": -8
      },
      {
-      "mon": "Froslass",
-      "w": 24,
-      "l": 30,
-      "pts": -6
-     },
-     {
       "mon": "Salamence",
       "w": 23,
       "l": 33,
+      "pts": -6
+     },
+     {
+      "mon": "Froslass",
+      "w": 24,
+      "l": 30,
       "pts": -6
      }
     ],
@@ -3027,7 +3021,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-29T07:25:21.000Z",
+ "trialsTo": "2026-12-29T07:35:39.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3046,7 +3040,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 758,
+    "games": 762,
     "weak": [
      {
       "mon": "Delphox",
@@ -3063,7 +3057,7 @@
      {
       "mon": "Salamence",
       "w": 202,
-      "l": 157,
+      "l": 158,
       "pts": -5
      }
     ],
@@ -3403,15 +3397,15 @@
     ],
     "good": [
      {
-      "mon": "Staraptor",
-      "w": 22,
-      "l": 2,
-      "pts": 6
-     },
-     {
       "mon": "Golisopod",
       "w": 28,
       "l": 9,
+      "pts": 6
+     },
+     {
+      "mon": "Staraptor",
+      "w": 22,
+      "l": 2,
       "pts": 6
      },
      {
@@ -3730,15 +3724,15 @@
       "pts": -8
      },
      {
-      "mon": "Delphox",
-      "w": 51,
-      "l": 96,
-      "pts": -7
-     },
-     {
       "mon": "Salamence",
       "w": 54,
       "l": 100,
+      "pts": -7
+     },
+     {
+      "mon": "Delphox",
+      "w": 51,
+      "l": 96,
       "pts": -7
      }
     ],
@@ -4237,7 +4231,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 3878,
+    "games": 3883,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4273,7 +4267,7 @@
      },
      {
       "mon": "Floette-Eternal",
-      "w": 245,
+      "w": 247,
       "l": 80,
       "pts": 9
      },
@@ -4413,8 +4407,14 @@
    },
    "sim": null,
    "foes": {
-    "games": 2528,
+    "games": 2531,
     "weak": [
+     {
+      "mon": "Tyranitar",
+      "w": 171,
+      "l": 112,
+      "pts": -7
+     },
      {
       "mon": "Latios",
       "w": 42,
@@ -4426,12 +4426,6 @@
       "w": 24,
       "l": 20,
       "pts": -7
-     },
-     {
-      "mon": "Tyranitar",
-      "w": 170,
-      "l": 111,
-      "pts": -6
      },
      {
       "mon": "Flamigo",
@@ -4590,8 +4584,14 @@
    },
    "sim": null,
    "foes": {
-    "games": 2528,
+    "games": 2531,
     "weak": [
+     {
+      "mon": "Tyranitar",
+      "w": 171,
+      "l": 112,
+      "pts": -7
+     },
      {
       "mon": "Latios",
       "w": 42,
@@ -4603,12 +4603,6 @@
       "w": 24,
       "l": 20,
       "pts": -7
-     },
-     {
-      "mon": "Tyranitar",
-      "w": 170,
-      "l": 111,
-      "pts": -6
      },
      {
       "mon": "Flamigo",
@@ -5292,9 +5286,9 @@
       "pts": -10
      },
      {
-      "mon": "Golisopod",
-      "w": 6,
-      "l": 21,
+      "mon": "Gholdengo",
+      "w": 11,
+      "l": 23,
       "pts": -9
      }
     ],
