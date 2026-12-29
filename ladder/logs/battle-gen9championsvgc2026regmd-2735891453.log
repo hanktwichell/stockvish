@@ -1,0 +1,184 @@
+|t:|1798525387
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2052
+|player|p2|Opponent|169|1945
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798525395
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798525399
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-fail|p1a: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p1a: Dragonite
+|-unboost|p1b: Sneasler|atk|1
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2a: Rillaboom|High Horsepower|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798525403
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|move|p2b: Incineroar|Fake Out||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Fake Out|[of] p2b: Incineroar
+|move|p1a: Dragonite|Heat Wave|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Rillaboom|58/100
+|-damage|p2b: Incineroar|88/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Farigiraf
+|-damage|p1b: Farigiraf|147/224
+|
+|-heal|p2a: Rillaboom|64/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|94/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|161/224|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798525408
+|move|p1a: Dragonite|Heat Wave|p2b: Incineroar|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Rillaboom|22/100
+|-damage|p2b: Incineroar|83/100
+|move|p2a: Rillaboom|High Horsepower|p1b: Farigiraf|[miss]
+|-miss|p2a: Rillaboom|p1b: Farigiraf
+|move|p2b: Incineroar|Parting Shot|p1a: Dragonite
+|-unboost|p1a: Dragonite|atk|1
+|-unboost|p1a: Dragonite|spa|1
+|
+|t:|1798525409
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100|[from] Parting Shot
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|-heal|p1b: Farigiraf|175/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798525410
+|switch|p2a: Garchomp|Garchomp, L50, F|100/100
+|turn|4
+|
+|t:|1798525414
+|detailschange|p2b: Floette|Floette-Mega, L50, F
+|-mega|p2b: Floette|Floette|Floettite
+|-ability|p2b: Floette|Fairy Aura
+|move|p2a: Garchomp|Rock Slide|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|128/168
+|-damage|p1b: Farigiraf|118/224
+|-damage|p2a: Garchomp|90/100|[from] item: Life Orb
+|move|p2b: Floette|Dazzling Gleam|p1b: Farigiraf|[spread] p1a,p1b
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|0 fnt
+|-damage|p1b: Farigiraf|24/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|80/224|[from] item: Sitrus Berry
+|faint|p1a: Dragonite
+|move|p1b: Farigiraf|Psychic|p2a: Garchomp
+|-damage|p2a: Garchomp|52/100
+|
+|-heal|p2a: Garchomp|58/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|94/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798525415
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|5
+|
+|t:|1798525420
+|move|p1a: Sneasler|Dire Claw|p2b: Floette
+|-supereffective|p2b: Floette|1
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|-damage|p1a: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Garchomp|Stomping Tantrum|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Garchomp|49/100|[from] item: Life Orb
+|move|p1b: Farigiraf|Psychic|p2a: Garchomp
+|-damage|p2a: Garchomp|11/100
+|
+|-heal|p2a: Garchomp|17/100|[from] Grassy Terrain
+|-heal|p1b: Farigiraf|108/224|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798525421
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Incineroar|Incineroar, L50, M|83/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|turn|6
+|
+|t:|1798525423
+|move|p1a: Basculegion|Aqua Jet|p2a: Garchomp
+|-damage|p2a: Garchomp|0 fnt
+|-damage|p1a: Basculegion|184/210|[from] ability: Rough Skin|[of] p2a: Garchomp
+|faint|p2a: Garchomp
+|move|p2b: Incineroar|Flare Blitz|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|128/210
+|-damage|p2b: Incineroar|74/100|[from] Recoil
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1798525425
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Incineroar
+|-activate|p2b: Incineroar|move: Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldend|move: Trick Room
+|
+|upkeep
+|turn|8
+|
+|t:|1798525427
+|move|p1b: Farigiraf|Helping Hand|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Basculegion|Liquidation|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|StockvishMetagross
