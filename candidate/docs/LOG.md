@@ -2929,3 +2929,9 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - **8 bits:** whichever network wins the big match fights with 8 bits, because that is how both play that match. For the narrow one this is a tenth more steps and nothing shown in games (50.2 ± 1.3 at Salamence).
 - **`match/pairs.sh`** plays the clean games, the wide network's Showdown check and the strength test through `match/pairs.js`: a warm-up before the first preview, closed and open sheets in turn, the whole turn's time counted.
 - **Trial on helper 3** (job `try`, 2 units of 20 pairs, 80 games): our side with `r8` and 8 bits, the other side v1.6 built without the patch. **Passes if** both programs build and pass their tests, all 80 games end, nothing illegal and nothing filled in, no turn over 3 s in all, no preview over 7.5 s. **No score is read from it, ever:** it is the strength test's pairing. Expected: a slip in the script, as in most first tries.
+
+## The Showdown runner's trial: passed at the first try (read 02:46 UTC)
+
+- **Happened** (helper 3, 02:27 to 02:45, raw `results/phase1/runner/`): both programs built and passed their tests (`81fa7564` ours, `3ffd7025` plain v1.6), 80 games ended, nothing illegal, nothing filled in, slowest whole turn 2,187 ms, slowest preview 6,879 ms. Expected was a slip; there was none. No score was read or sent.
+- The warm-up takes 9 seconds each time the programs are started. The first real preview is no longer the slow one.
+- **Next trial, on the same machine:** the teacher scripts in miniature (`lab/rounds/pupil_try.sh`: 100 steps, 3 shards, `w1` as teacher because its loss is known already, a stand-in hub). It passes if `pupil.sh` and `look.py` run to the end and the teacher makes a difference to the weights. Its losses mean nothing and decide nothing.
