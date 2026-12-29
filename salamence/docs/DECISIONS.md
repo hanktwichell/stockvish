@@ -273,3 +273,13 @@ entry that overturns one names it.
 - What: the owner's words: "you should always be replacing the previous version on ladder every time a new version comes out". A Salamence version that has passed its tests and has its number goes to the integrator for the ladder. It has to run in time on the ladder machine and be tested at its speed; the integrator's checks there stay, and the old version stays if they fail. A version only better on machines with AMX isn't a new version for the ladder.
 - Does not cover other engines, new teams or spending.
 - Decided: owner.
+
+## D59. No v1.7 from 8-bit weights and the wide network (Dec 29, 01:32). Settles D56
+- Why: by D56's rule it failed: with AMX, wide with 8 bits against v1.5's battle play 50.4% ± 1.3 (4,000 games). Nothing was shown better for the ladder machine either (D55). The number 1.7 stays free for the next thing that passes; v1.6 (without AMX) and v1.5 (with) stay the newest.
+- Next idea: better training for the battle network; Garchomp's network only after their strength test or January 7.
+- Decided: session, by the rule.
+
+## D60. Test for best of three: v1.6 against v1.2 (Dec 29, rule set before any game; the sets began about 01:34)
+- What: real Showdown, open sheets, first to two, 800 sets, 1 s a move, 2.5 s previews, no tiles, `teams/final3.txt`, seed `bo3a`. Lower end of v1.6's share of sets above 50% and no fault of its own: the integrator is asked to put v1.6 on best of three.
+- Why: v1.2 still plays there, and no newer version had been tested with open sheets in sets; the owner's standing instruction (D58) asks for newer versions to replace older ones.
+- Decided: session.
