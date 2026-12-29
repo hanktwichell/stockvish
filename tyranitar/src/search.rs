@@ -29,7 +29,7 @@ pub struct Limits { pub time: Duration, pub nodes: usize, /// actions a side in 
     pub race: Race, /// at preview, how slowly what the searches change spreads to plans alike; 0: not at all
     pub alike: f32, /// in a game as good as decided, what all the HP left on one side is worth, so that the winner gets on with it; 0: nothing
     pub press: f32, /// share of the walks in which one side strays from its mix; every walk then draws its line from the mixes instead of taking the cell most in need; 0: off
-    pub stray: f32, /// actions a side in the games below the root by the move-choosing network, and how many it puts forward for the root's (0: the old way)
+    pub stray: f32, /// actions a side in the games below the root by the move-choosing network, and how many it puts forward for the root's (0: the small network of `brief` and rough scores choose)
     pub see: usize, pub first: usize }
 /// The last `share` of a turn's time plays our `keep` best actions on against the same expected replies with the same dice: `turns` more turns
 /// as the fast pilot plays them, then the evaluation (or the result). `weight` is how far to go from the search's differences to the race's
@@ -37,7 +37,7 @@ pub struct Limits { pub time: Duration, pub nodes: usize, /// actions a side in 
 pub const NO_RACE: Race = Race { share: 0.0, turns: 0, keep: 6, weight: 1.0 };
 /// so many games of a race count as much as the search does
 const DOUBT: f32 = 60.0;
-pub const LIMITS: Limits = Limits { time: Duration::from_millis(2000), nodes: usize::MAX, root: 24, one: 5, joint: 8, trust: 0.5, widen: 0.6, explore: 0.1, hold: 0, shy: 0.0, race: NO_RACE, alike: 30.0, press: 0.05, stray: 0.0, see: 0, first: 0 };
+pub const LIMITS: Limits = Limits { time: Duration::from_millis(2000), nodes: usize::MAX, root: 24, one: 5, joint: 8, trust: 0.5, widen: 0.6, explore: 0.1, hold: 0, shy: 0.0, race: NO_RACE, alike: 30.0, press: 0.05, stray: 0.0, see: 6, first: 24 };
 
 struct Node { b: Battle, js: [Vec<Joint>; 2], fixed: Vec<f32>, val: Vec<f32>, n: Vec<u32>, kids: Vec<Vec<u32>>, p: [Vec<f32>; 2], v: f32, visits: u32, since: u32 }
 

@@ -28,7 +28,9 @@ let joint = p.choose(&battle);  p.saw(&battle, &what_they_did);  p.replace(&batt
 - **Search** (`src/search.rs`). A tree of matrix games. Each new position gets the game between both sides' likely actions, one turn
   ahead with middle rolls; walks down the tree roll real dice, add a position, and solve the games again on the way back.
 - **Values** (`src/value.rs`, `data/judge.net`). From v1.9 on a larger network judges the search's positions; what it learned from is [below](#v110-a-judge-taught-by-results), and grew again in [v1.11](#v111-play-the-favourite-and-count-on-predictions-only-where-they-fit). The small one
-  (`src/net.rs`, `data/value.net`), trained on self-play, is what the predictions see; its sister `data/brief.net` picks which moves are looked at inside the tree.
+  (`src/net.rs`, `data/value.net`), trained on self-play, is what the predictions see; its sister `data/brief.net` picked which moves are looked at inside the tree until v1.13, and still does wherever there is no `moves.net`.
+- **Moves worth a look** (`src/policy.rs`, `data/moves.net`), from [v1.13](#v113-looking-at-better-moves) on: a network says how likely a strong player is to take each joint action, and the search looks at the 24 likeliest a side
+  in the position itself and 6 in every one after it.
 - **Predictions** (`src/foresee.rs`), in a turn only on the ladder since [v1.11](#v111-play-the-favourite-and-count-on-predictions-only-where-they-fit). Five small networks give the chance of each action of the other side, from how it does against
   likely, balanced and worst answers, what kind of action it is, and which moves they are. `data/ladder.net` learned what our
   opponents chose in our own ladder games, and `data/open.net` the same for best of three (both a larger kind since [v1.12](#v112-knowing-the-two-ladders)); `data/dragonite.net` learned Dragonite's choices; `data/people.net` learned what people did in public
@@ -496,6 +498,38 @@ Each line from the second on is the same games for both versions. Salamence is i
 where predictions made for the ladder don't fit. Matches against engines are where to look first next time.
 
 Safety, 420 games with the ladder's settings: no errors, illegal moves or fallbacks; slowest move 2.0 s, slowest preview 7.8 s, with 130 restarts in the middle of games.
+
+## v1.13: looking at better moves
+
+v1.12 lost to Salamence v1.5 with open sheets (43.8% ± 2.3) and hidden ones (42.5% ± 2.2), and two better judges had changed nothing in matches. So we put parts of one engine into the other and played them in the simulator,
+everything known to both, on the 15 teams of our big matches:
+
+| Salamence v1.5 with | against | games | score |
+|---|---|---|---|
+| its own preview, our moves | v1.12 (0.5 s) | 1,600 | 49.7% ± 2.4 |
+| its own moves, the same fours brought | v1.12 (2 s) | 1,200 | 53.9% ± 2.5 |
+| the same, but our judge | v1.12 (2 s) | 1,200 | 55.1% ± 2.5 |
+| the same, but our judge and our choice of moves to search | v1.12 (3.4 s for it, 2 s for us) | 800 | 49.6% ± 3.1 |
+
+Neither its preview nor its judge nor its way of searching gives anything we can measure. **What it has over us is the choice of moves to look at**: a trained network, where ours were rough scores and a small judge's glance.
+
+- **`data/moves.net`** (`src/policy.rs`, 541,000 numbers). It reads the Pokémon as the judge does, then every action of each (who, with what, at whom, what it does, whether it goes first or takes out its target), then pairs of actions together.
+- **What it learned from**: 1.06 million positions of quick games by Salamence's own move network, with 5 to 25% random moves so that odd positions come up too. The goal was that network's chances for every action (`tools/policy.py`; the rows
+  come from `rows` in `tools/salamence.patch`).
+- **How good it is**: on positions held out it has the same first choice 58.5% of the time. Where there are 20 actions or more, its six likeliest hold 66% of the chance, v1.12's eight held 50% and Salamence's own six 72%.
+- **More positions for the same time**: 11,300 a decision at 2 s instead of 7,400, because choosing no longer takes a glance at every pair.
+
+Used only after the first move it scored 51.1% ± 3.2 against v1.12 in the simulator, used for the first as well 53.5% ± 3.1 (the same 800 games); the second went on. The rule, fixed beforehand: beat v1.12 at 2 s a move, not behind with open or hidden sheets, no worse against
+Salamence and Dragonite, no mistakes.
+
+| against | games | v1.12 | v1.13 | difference |
+|---|---|---|---|---|
+| **v1.12, 2 s a move** | 1,600 | | **865-735, 54.1% ± 2.4** | |
+| the same, open sheets | 800 | | 53.1% ± 3.5 | |
+| the same, hidden | 800 | | 55.0% ± 3.4 | |
+| Salamence v1.0 and Dragonite v1.7 | 1,960 | | being measured | |
+
+**Not released yet**: the checks against Salamence and Dragonite, the safety run and the timing on the ladder machine are still to come.
 
 ## Predicting people
 
