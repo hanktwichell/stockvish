@@ -3088,3 +3088,7 @@ All 81 lots there, 16,200 games, one second a move, `r8` with 8 bits fighting on
 - **First try: the other 75**, `match/teams/try1.txt`, sha256 `eaba6b1fcb7fce2c8d16221b9b6556a34b9e83dc83dcbc1a1442a9756ab2e416`. No six in both parts, none among the development teams.
 - **Can both programs play them?** Each side against itself, 0.1 s a move, on this machine: our build 240 games closed and 240 open, Salamence v1.6 the same, 960 games in all: every one of the 75 teams played by both, 0 faults. A program against itself says nothing about strength, and only faults were read. My first scan of Salamence stopped at the warm-up: my script had overwritten a variable and gave it a folder as a setting; the real runner isn't touched by that. Nothing was changed because of these games.
 - Clean games so far today: units 20, 23, 26, 29, 32, 34, 36, 38 and 40 without a fault.
+
+### 14:08 UTC: the draw can be repeated and proven
+
+The 100 reserved teams stand outside the repository (this machine, and a copy with the owner since 14:04). So that losing them would lose nothing, `match/teams/draw1.json` records the draw: the 25 events with a hash of each one's lists, the commits of the tool, of the team stores and of the ladder's games, and both sha256. `fresh.py` got `same:FILE` for repeating a recorded draw; it names any event whose lists have changed since. Tried at 14:07 with everything downloaded again: both files byte for byte the same.
