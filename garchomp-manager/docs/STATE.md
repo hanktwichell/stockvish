@@ -1,10 +1,10 @@
 # Garchomp manager: state
 
-Updated: 2026-12-28 22:06 UTC
+Updated: 2026-12-29 01:27 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
-This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. No Garchomp candidate exists, and the manager's and builder's judgement is that this kind of engine on one machine won't clearly beat the newest engines. Ideas are still being tested because the owner asked to keep going. On Dec 27 the owner set a date (the best bot by Jan 8 to 14, 2027) and allowed a swarm of helper sessions. Training apart missed its marks twice on Dec 27, so games are to be brought to one training machine; ten rounds of self-play training run since 14:50 UTC on Dec 27.
+This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. The owner wants the best bot by Jan 8 to 14, 2027, and at the least better than the newest Salamence; the aim and the six bars are unchanged. Twelve levers (ideas for more strength) are finished, one is kept: the network after eight rounds of self-play (`dcc70495`) beats the one it replaces, `c64` (`46a47ab6`), with 51.54 ± 0.65 in the simulator and 51.08 ± 0.98 in real Showdown. Not shown: anything against Salamence v1.7 or people. Bar 2 is not met and no way is known. Builder's odds of beating the newest Salamence by Jan 7: 45%.
 
 ## The job
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
@@ -24,39 +24,33 @@ This session builds nothing. It reviews the builder session "Stockvish Engine - 
 ## Versions
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
-| Garchomp | no candidate exists | - | - | levers 1 and 2 dropped, lever 3 closed by a check without a match ([LOG.md](../LOG.md)) |
-| Base: Salamence v1.4 | frozen, another project's | `a2f16218e` | `candidate/match/base.sh` on the builder's branch | 51.9% ± 2.7 against Metagross v0.2, 1,200 games, not shown ahead |
-
-Also closed: drawing moves from the mix as a training fix, and teaching from game results alone (stopped at its first gate). The ceiling report (`candidate/docs/CEILING.md`) expects a new bot of this kind to score 50 to 52% against Salamence v1.4.
+| Garchomp | no final candidate; build used in tests | builder's branch, `candidate/build/build.sh` | settings in `candidate/match/show.sh`; battle network `dcc70495` | [LOG.md](../LOG.md), Dec 28 20:30 and Dec 29 01:27 |
+| Base now: Salamence v1.4 to v1.5 code and networks | another project's | see builder's `PAST_SALAMENCE.md` | - | - |
+| Base to come: Salamence v1.7 | in its last tests, not passed yet | branch `claude/determined-brown-qly6k4` | 8-bit weights, wide network at preview | `salamence/docs/LOG.md` there |
 
 ## Running now
-On the builder's machine unless said otherwise. This machine runs only a sleep timer (about 2 hours, started 06:47 UTC on Dec 27) as a fallback wake-up: nothing to resume. Scheduled tasks are off for this account.
+This machine runs only a sleep timer (about 2 hours) as a fallback wake-up: nothing to resume. Scheduled tasks are off for this account. A helper's status: `gh api "repos/hanktwichell/stockvish/contents/swarm/status.txt?ref=claude/garchomp-helper-N" -H "Accept: application/vnd.github.raw"` (a fetch can weigh over 100 MB). Exact commands, seeds and rules: builder's `candidate/docs/STATE.md` and `LOG.md`.
 
-- **Two-helper test of training apart** (started 09:17 UTC on Dec 27, commit `03eace5c4`, 4 to 5 hours; helper sessions on branches `claude/garchomp-helper-1`, trains together, and `claude/garchomp-helper-2`, trains apart). Command: `candidate/lab/swarm/test.sh ROLE W MYBRANCH OTHERBRANCH`, instructions in `candidate/lab/swarm/HELPER.md`; skips finished steps after a restart. Rule: works if training in eight parts keeps at least 75% of the gain of training in one place, lower end above 50%, and 16,000 quick games aren't clearly below 50; under 50%: doesn't work; between or not: one repair, the same training with a momentum that fades to zero (LOG.md, "how the helpers' networks are averaged"). For the big run the better held-out loss decides if clear, otherwise the fixed momentum.
-  - **Missed twice:** share kept 61% [46, 75], with the repair 64% [53, 75]; 75% asked. The six other helpers didn't start on this result. The separate test of training apart (LOG.md, "two-helper test between") is parked.
-- **Eight times the games: passed** (51.5% ± 0.45, 32,000 quick games), but the comparison network was worse than its parent. Together against its parent a64: 51.3% ± 0.6 (16,000), so round 1 may start.
-- **Thin games dropped** (kept -4% [-29, 15] of the gain). **Ten rounds with whole games** (`candidate/lab/rounds/`) run since about 14:50 on Dec 27; rounds 1 to 6 read (round 6: 51.9 ± 1.8 against its parent, player 304b8391; round 7: 50.0 ± 1.8, neither loss reading clear, player 7863906f; round 8: 49.5 ± 1.7, no clear gain either: **the ordinary rounds are over** and its network dcc70495 **beat c64 51.54 ± 0.65** over 16,000 games at one second and is kept); look after round 5: 51.1 ± 0.9 against c64 over 8,000 quick games, goes on; each round teaches less. The kill point is passed. Ten rounds of 600,000 games on two machines, no more helpers for now; conditions in LOG.md, "two machines first". Games travel through a draft release, never published, files deleted after use: **the owner said yes late on Dec 27, but the cloud sessions may not create releases (HTTP 403), so nothing was sent. The owner chose branches instead: games wait in `swarm/games/` on the helpers' own branches (public while they wait; read a helper's status with `gh api repos/hanktwichell/stockvish/contents/swarm/status.txt?ref=BRANCH`, a fetch can weigh over 100 MB). The owner may delete the empty `claude/garchomp-games-trial-1` and `-2`. From round 4 on (about 05:20 on Dec 28) five machines make games; round 10 about 19:30 on Dec 28, deciding match about 20:30 after.** The owner also asked for more helpers; the builder was told up to six, game making first, joining only at a round's start; **helpers 3 to 6** (branches `claude/garchomp-helper-3` to `-6`) were created 23:44 on Dec 27, share the full-time switches run until about 05:15 on Dec 28 (split: builder's LOG.md, "The full-time run on five machines"), then make games from round 4. Helpers 7 and 8 measure the price of drawing (20,000 pairs, seed 7603, ready in the morning of Dec 28 UTC). Eight helpers is the limit.
-- **Exploiter with an exact copy** (bar 2): done 00:45 on Dec 28. It scores 65.9 without drawing, 58.8 with; at most 55 allowed, so **bar 2 is not met, and no way to it is known that keeps bar 1**. Drawing is dropped: it costs 1.71 ± 0.41 points in normal play (1 allowed). A second step still finishes for knowledge only (4,000 pairs, seed 7602, helper 2 and the builder's machine, about 10:00 UTC; lead if the highest level is at most 53, upper end below 55). Drawing cost 3.4 [1.0, 5.8] points against an exploiter that ignores the copy. LOG.md, "an exact copy wins 66 in 100".
-- Finished 09:08 UTC on Dec 27: the preview check. Averaging dropped, no ladder model not shown (LOG.md).
-- **Prepared for weights, to be changed for games, not started: the big run** (`candidate/lab/big/run.sh K N W`, eight helpers, three lots of 2 million games, about 10 hours). First the test's results are copied off the helper branches. The scripts are read and accepted (LOG.md). Reading rule: narrow against wide 8,000 games at one second picks; the winner against c64, 16,000 games on new seeds, lower end above 50, decides.
-- **Then, by itself** (`candidate/lab/queue/after2.sh`):
-  1. Done 09:35: check 2 step 2, the reader of opponents' habits, dropped (+0.92 ± 0.62 points, 2 needed; LOG.md).
-  2. Done 09:37: count (b), do people keep a plan that won, fails (LOG.md). About Jan 3: one check whether a small correction of the best-of-three forecast holds on new public sets.
-  3. "All switches in one run": first run read 17:49 on Dec 27, it counts, four leads. **Second run at one second: failed** (50.24 ± 0.83, Dec 28), lever closed. New lever from it, "lean on their likeliest move" (54.25 ± 0.82 against our own twin, the best case): tested alone against Metagross's search with n76 (5,000 pairs with, the same without) and the copy of people (2,500 and 2,500); rule in LOG.md, "switches at full time FAIL".
-  4. The free training run that learns from results alone: **only with the manager's OK**.
+| Test | Where | Read | Rule |
+|---|---|---|---|
+| `dcc70495` against the wide network `c128`, both 8 bits, 8,000 games at one second | helper 1, builder's machine | about 04:15 Dec 29, once | lower end above 50: ours fights |
+| Teaching the wide network, courses 2 to 4 (course 1: +0.00228 [0.00202, 0.00255]) | helpers 3, 4, 5 in turn | about 06:00 Dec 29, once | 0.0022 in all over `c128`, lower end above 0; otherwise course 1's network `w1` plays |
+| One real fault (illegal answer after refused choices around a trap): that pairing again with full logs | helpers 6, 7 | about 02:10 Dec 29 | no score; cause, repair and test wanted |
 
 ## Next steps
-Calendar: final candidate frozen about Jan 8, final tests Jan 8 to 11, reserve to Jan 14.
+Calendar: strength test Jan 5 to 7, candidate frozen about Jan 8, final test 3.5 to 4.6 days on three machines, reserve to Jan 14.
 
-0. Swarm plan (`candidate/docs/SWARM.md`, checked with changes, see LOG.md): the builder starts two helper sessions for a 4-hour test of training apart. Six more start when it passes; check the raw files at once. First kill point about Dec 29, strength test Jan 5 to 7. The final test, brought up to date by Dec 30, goes to the owner, who must say yes by Jan 7.
-1. Each queued test: recompute from the raw file, apply its rule, add to [LOG.md](../LOG.md), tell the owner.
-2. Next readings: Showdown check of dcc70495 against c64 about 01:10 on Dec 29 (8,000 paired games, helpers 2 to 8; lower end above 50 = shown); dcc70495 against the wide network c128, both 8 bits, 8,000 games, running; the wide network's first course passed (+0.00228), courses 2 to 4 on helpers 3, 4, 5 until about 05:30, then one look and 16,000 games against dcc70495 (rules in LOG.md, "the wide network learns"). Closed on Dec 28: training rounds, longer searches, leaning on the likeliest reply, rehearsal at preview, telling an engine by its moves. Plan: `candidate/docs/PAST_SALAMENCE.md` on the builder's branch.
-3. Salamence v1.5 won 733 of 1,200 (enough) but gave one illegal answer, so its rule is not met; v1.4 stays the base until the owner or a repaired version settles it. Follow its tests (its log, `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4`). If it passes, it is the new base and an opponent in the final test.
+1. Each reading: recompute from the raw file, apply its rule, add to [LOG.md](../LOG.md), tell the owner.
+2. Match that decides the battle network: taught wide against `dcc70495` (against `c128` if ours loses to it), both 8 bits, one second, 16,000 games, new seeds, lower end above 50 = wide fights. If it wins, a Showdown check like the last one.
+3. Repair the fault; fault check of at least 4,000 games on the final base; explain the slowest preview (7,765 ms of 8,000).
+4. Salamence v1.7 becomes the base once it has passed its tests.
+5. Strength test: 8,000 paired Showdown games against the newest Salamence that has passed, at most two tries, the second at 99%, new seeds and teams.
+6. Put the final test to the owner; a yes is needed by Jan 7 (see below).
 
 ## Waiting on the owner (unanswered; don't nag)
 
 - With the final test: is a gain that comes only from remembering an opponent over 50 pairs wanted, and how is it reported? (Manager's reading: allowed, reported apart.)
-- (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No final candidate before that; internal versions may be built and compared. To be asked once Salamence v1.5's result is in, by Jan 7 at the latest, together with: (1) our networks start from the ones inside v1.5, (2) how to repair the habit half of bar 3.
+- (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No final candidate before that; internal versions may be built and compared. To be asked once Salamence v1.7's result is in, by Jan 7 at the latest, together with: (1) our networks start from the ones inside v1.5, (2) how to repair the habit half of bar 3, (3) bar 2 is not met.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.
 - Withdrawn on Dec 27, 08:01: whether Garchomp's machine should run test matches for Salamence. The match it was for has been played by Salamence itself. The four roads and their costs: builder's log, "Half page for the owner: which road next". None has been started.

@@ -845,3 +845,13 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **r8 against c128, both 8 bits, 8,000 games:** helper 1 and the builder's machine start now, one look at the end. On our machines the wide one makes about 0.52 of r8's steps.
 - **Price of leaning against a player who draws well:** -11.15 ± 1.47 (builder's number). The lever stays closed.
 - **Showdown check of r8:** no fault so far, done about 01:10 UTC.
+
+## 2026-12-29 01:27: our network is SHOWN in real Showdown, by a hair; one real fault found
+
+- **Evidence (recomputed by me from all 8,000 single games):** dcc70495 against c64 in the same build, real Showdown, 2 s, closed sheets, development teams, 40 seeds: **51.08 ± 0.98 [50.10, 52.05]**, 4,000 complete mirrored pairs; ± 0.94 by unit; think time 1,714 against 1,711 ms. Helpers 2 to 8: 51.3, 49.7, 51.6, 51.4, 52.2, 50.8, 50.3.
+- **Weak spot, stated:** the builder's reader refused at first because 12 of 40 units carry another program file (compiled for another processor); that check was changed after the machines' scores had been printed. By file: 51.14 ± 1.17 (28 units), 50.92 ± 1.77 (12 units).
+- **Decision, by the rule of 20:53:** shown, network kept. The rule asks for the same program on both sides, which holds in every pair; the change adds and removes no game. Dropping or replaying units after seeing scores would be worse. Size: about one point, thin.
+- **From now on:** refusals are printed before any score; files may differ between machines, never inside a pair.
+- **A real fault:** one of 8,000 games (unit 11, pair 71, the c64 side, shared code) had seven refused choices around a trap, then the illegal answer "move 1", and the stand-in chose. Bar 6 fails on that. Two more games had one refused switch each. Slowest move 2,441 ms, slowest preview 7,765 ms (limit 8,000).
+- **Asked of the builder:** cause, repair and a test that fails before the repair; tell Salamence; helpers 2 and 8 hunt for faults with trapping teams; at least 4,000 games instead of 600 in the fault check before the strength test; explain the preview time beyond 6.8 s.
+- **Builder's odds** of passing the strength test by Jan 7: 45%, unchanged.
