@@ -1,0 +1,120 @@
+|t:|1798556697
+|gametype|doubles
+|player|p1|Opponent|169|1921
+|player|p2|StockvishDragonite|102|2242
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798556706
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|1
+|
+|t:|1798556710
+|move|p2a: Regidrago|Dragon Energy|p1b: Charizard|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Charizard|22/100
+|faint|p1a: Regidrago
+|move|p1b: Charizard|Scorching Sands|p2a: Regidrago
+|-damage|p2a: Regidrago|214/277
+|-status|p2a: Regidrago|brn
+|move|p2b: Ceruledge|Bitter Blade|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|-damage|p2a: Regidrago|197/277 brn|[from] brn
+|upkeep
+|
+|t:|1798556711
+|switch|p1a: Indeedee|Indeedee-F, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1a: Indeedee
+|turn|2
+|
+|t:|1798556714
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Whimsicott|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-damage|p1a: Indeedee|54/100
+|move|p2b: Ceruledge|Bitter Blade|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p1a: Indeedee|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|118/178
+|
+|-damage|p2a: Regidrago|180/277 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798556717
+|move|p1b: Whimsicott|Protect||[still]
+|-fail|p1b: Whimsicott
+|move|p2a: Regidrago|Dragon Energy|p1b: Whimsicott|[spread] p1a
+|-immune|p1b: Whimsicott
+|-damage|p1a: Indeedee|11/100
+|-enditem|p1a: Indeedee|Sitrus Berry|[eat]
+|-heal|p1a: Indeedee|36/100|[from] item: Sitrus Berry
+|move|p2b: Ceruledge|Bitter Blade|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100
+|-heal|p2b: Ceruledge|178/178|[from] drain|[of] p1b: Whimsicott
+|move|p1a: Indeedee|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|118/178
+|
+|-damage|p2a: Regidrago|163/277 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798556720
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Indeedee|[spread] p1a
+|-activate|p1b: Whimsicott|move: Protect
+|-damage|p1a: Indeedee|0 fnt
+|faint|p1a: Indeedee
+|move|p2b: Ceruledge|Bitter Blade|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-damage|p2a: Regidrago|146/277 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798556722
+|move|p2a: Regidrago|Dragon Energy|p1b: Whimsicott
+|-immune|p1b: Whimsicott
+|move|p1b: Whimsicott|Moonblast|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Ceruledge|Bitter Blade|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|-heal|p2b: Ceruledge|119/178|[from] drain|[of] p1b: Whimsicott
+|faint|p1b: Whimsicott
+|
+|win|StockvishDragonite
