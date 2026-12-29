@@ -2935,3 +2935,10 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - **Happened** (helper 3, 02:27 to 02:45, raw `results/phase1/runner/`): both programs built and passed their tests (`81fa7564` ours, `3ffd7025` plain v1.6), 80 games ended, nothing illegal, nothing filled in, slowest whole turn 2,187 ms, slowest preview 6,879 ms. Expected was a slip; there was none. No score was read or sent.
 - The warm-up takes 9 seconds each time the programs are started. The first real preview is no longer the slow one.
 - **Next trial, on the same machine:** the teacher scripts in miniature (`lab/rounds/pupil_try.sh`: 100 steps, 3 shards, `w1` as teacher because its loss is known already, a stand-in hub). It passes if `pupil.sh` and `look.py` run to the end and the teacher makes a difference to the weights. Its losses mean nothing and decide nothing.
+
+## The teacher scripts run; the clean games start with the small network (02:48 UTC)
+
+- **Miniature trial passed** (helper 3, 02:46 to 02:47): both courses and the reading ran to the end, and the teacher changes the weights. Two real courses should take about 70 minutes together with unpacking, not 2 to 3 hours. The losses it printed decide nothing: a hundred steps, and part of the games had been learned from.
+- **Helper 3 plays the first clean games now** (`match/pairs.sh`, job `cleanr`, units 1 to 5 of 40, 100 games each): the final build with `r8` and 8 bits against itself, development teams, closed and open in turn, 2 s. Both sides are the same, so there is no score in it.
+- **Rule, as the manager set it:** 4,000 games without an illegal answer, a filled-in one, a timeout or a crash, no whole turn over 3 s; previews under 8 s. **They count only if `r8` is the network that fights.** If the wide one wins the big match, its 4,000 start from zero (these then only tell about the program). A fault found stops the count: cause and repair first, then from zero.
+- **Expected:** clean. A fault as rare as 1 in 1,000 games would show in 4,000 with 98%; one in 10,000 only with 33%.

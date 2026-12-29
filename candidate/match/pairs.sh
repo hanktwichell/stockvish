@@ -6,6 +6,7 @@ mkdir -p $G $W/logs $W/keep $V; exec 9> $W/lock; flock -w 30 9 || { echo "alread
 BASIC=floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own; MS=2000; AGAIN=700; OLDB=$B; TEAMS=$V/m02/metagross/teams/dev.txt; r8=r8.bin:dcc70495:claude/garchomp-helper-1; c64=c64.bin:46a47ab6
 case $JOB in
   try) NEW=$r8; OLD=$c64; NEW_SET=$BASIC:w8=1; OLD_SET=$BASIC; OLDB=v16; P=20; HIDE=1;;   # does the runner work, with the strength test's two sides; no score is read or sent
+  cleanr) NEW=$r8; OLD=$r8; NEW_SET=$BASIC:w8=1; OLD_SET=$NEW_SET; P=50;;   # 4,000 clean games: the final build against itself, 40 units; both sides are the same, so there is no score
   *) echo "no job $JOB"; exit 2;; esac
 grep -q amx_tile /proc/cpuinfo && grep -q avx512_vnni /proc/cpuinfo || die "another processor: no AMX or no VNNI"
 net() { local f s b; IFS=: read -r f s b <<< "$1"; [ "$(sha256sum $W/nets/$f 2>/dev/null | cut -c1-8)" = $s ] || { [ -n "$b" ] && timeout 900 python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME get $b $f $W/nets/$f; }; [ "$(sha256sum $W/nets/$f 2>/dev/null | cut -c1-8)" = $s ] && echo $W/nets/$f; }
