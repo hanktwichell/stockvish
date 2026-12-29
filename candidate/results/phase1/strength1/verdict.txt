@@ -1,0 +1,10 @@
+325023 moves; trouble new {'trapped': 2, 'corrected': 1}, old {'trapped': 2, 'fallbacks': 1, 'illegal': 1}; slowest ms {'new': 2747, 'new preview': 7039, 'old': 2702, 'old preview': 7073}
+pairs begun again: 0
+ALL GAMES, the verdict: 50.78 ± 0.68 [50.09, 51.46] over 16000
+  closed sheets: 50.46 ± 0.99 [49.47, 51.45] over 8000
+  open sheets: 51.09 ± 0.95 [50.14, 52.04] over 8000
+  by memories: 50.77 ± 0.66 [50.11, 51.44] over 160
+SHOWN: lower end above 50
+  programs 2b208792 and 229d9cb6: 49.44 ± 1.95 [47.50, 51.39] over 1800
+  programs 74a63fb6 and 6b259541: 50.63 ± 0.85 [49.79, 51.48] over 10600
+  programs 81fa7564 and 3ffd7025: 51.86 ± 1.46 [50.41, 53.32] over 3600

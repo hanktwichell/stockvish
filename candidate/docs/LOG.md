@@ -3130,3 +3130,13 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - **Covered, not as first written.** Condition 1 now reads: the repaired program may act differently only in turns where the old one found no choice that fits the request (it says "odd"). My second repair sat inside `relock`, which also runs in turns the old program mends well by itself. It is now a step of its own that runs only when nothing fits after the old mending. Still on paper: not compiled, not tested. Conditions in full: [`../repair/README.md`](../repair/README.md).
 - **Condition 3 grew:** besides the 1,000 recorded turns, every turn marked "mended" but not "odd" that can be found; their number is to be reported.
 - **One more line with the result,** only described: the score without the pairs that had a fault on either side. Reader written before the look, not yet run: [`../repair/without.py`](../repair/without.py). It counts as faults what the test's rule does; a choice refused for something hidden isn't one.
+
+### 21:07 UTC: strength test, first try, the one look: 50.78 ± 0.68 [50.09, 51.46] against Salamence v1.6; not called passed or failed until the manager has recomputed it
+
+- **Expected** (before the test): 65% that the lower end is above 50, most likely 50.5 to 51.5.
+- **What happened:** 16,000 games on real Showdown, 2 s a move, 75 teams nothing was tuned on, build of `0afe0c6af`. All games together, by pairs: **50.78 ± 0.68 [50.09, 51.46]**. The reader says SHOWN: the lower end is above 50, by nine hundredths of a point.
+- **By memories** (160 of 50 pairs each): 50.77 ± 0.66 [50.11, 51.44], also above 50.
+- **Described only:** closed sheets 50.46 ± 0.99 [49.47, 51.45], not shown by themselves; open sheets 51.09 ± 0.95 [50.14, 52.04]. By program files: 49.44 ± 1.95 (machine 0, 1,800 games), 50.63 ± 0.85 (helpers 1, 2, 4, 5, 7, 8), 51.86 ± 1.46 (helpers 3 and 6).
+- **Clean:** 325,023 moves, two faults, one on each side (units 46 and 74, both known), four choices refused for something hidden, slowest move 2,747 ms, slowest preview 7,073 ms, no pair begun again. Without the two pairs with a fault the score is the same: 50.78 ± 0.68 [50.09, 51.46] over 15,996.
+- **What it does not say:** nothing about the final test's bars (60% as the goal, eight matches), about people, or about the ladder machine. An edge of this size is about one game in 130.
+- Raw files were committed before the look (`fa960006b`); outputs: [`verdict.txt`](../results/phase1/strength1/verdict.txt), [`without.txt`](../results/phase1/strength1/without.txt).
