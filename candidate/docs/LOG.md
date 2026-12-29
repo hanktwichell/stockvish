@@ -2942,3 +2942,12 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - **Helper 3 plays the first clean games now** (`match/pairs.sh`, job `cleanr`, units 1 to 5 of 40, 100 games each): the final build with `r8` and 8 bits against itself, development teams, closed and open in turn, 2 s. Both sides are the same, so there is no score in it.
 - **Rule, as the manager set it:** 4,000 games without an illegal answer, a filled-in one, a timeout or a crash, no whole turn over 3 s; previews under 8 s. **They count only if `r8` is the network that fights.** If the wide one wins the big match, its 4,000 start from zero (these then only tell about the program). A fault found stops the count: cause and repair first, then from zero.
 - **Expected:** clean. A fault as rare as 1 in 1,000 games would show in 4,000 with 98%; one in 10,000 only with 33%.
+
+## The big match, split (03:43 UTC, before `w4` exists and before any score of the running match is known)
+
+- `w3` = `d373237c` done at 03:40; `w4` is being taught on helper 5.
+- **Who plays:** if `w4` passes its look (0.0022 over `c128` in all, lower end above zero), `w4` against `r8`; if not, `w1` against `r8`. Both 8 bits, one second, same fours and leads. Should `r8` lose to `c128` in the match now running (upper end under 50), `c128` takes `r8`'s place, as decided on Dec 28.
+- **16,000 games:** machines 0 (the builder's), 1, 2, 3, 4, 5, 7, 8, ten lots of 100 pairs each, seeds 45000 + 100 N + lot. `bash candidate/lab/rounds/eight.sh W BRANCH N WIDE:SHA r8.bin:dcc70495 10 45000`. About 3 h 10. Helper 6 teaches meanwhile.
+- **One look when all 80 lots are there:** `python3 candidate/lab/rounds/final.py all DIR 0,1,2,3,4,5,7,8 10 100` ("new" is the wide one). Lower end above 50: the wide one fights; otherwise `r8`.
+- **Expected:** 50.3, from 49.0 to 51.8. The wide one shown better: 25%. I'm lower than on Dec 28 (45%), because extra steps and a better judge both count for less at this depth than I assumed ([`LARGER_GAINS.md`](LARGER_GAINS.md)).
+- **For the preview match** `eight.sh` can now let each side choose its own four and leads with a named network (`PVA`, `PVB`), 6.8 s each, with our real settings on both sides. It has not run yet; a small trial comes first.
