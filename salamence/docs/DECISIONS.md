@@ -283,3 +283,8 @@ entry that overturns one names it.
 - What: real Showdown, open sheets, first to two, 800 sets, 1 s a move, 2.5 s previews, no tiles, `teams/final3.txt`, seed `bo3a`. Lower end of v1.6's share of sets above 50% and no fault of its own: the integrator is asked to put v1.6 on best of three.
 - Why: v1.2 still plays there, and no newer version had been tested with open sheets in sets; the owner's standing instruction (D58) asks for newer versions to replace older ones.
 - Decided: session.
+
+## D61. A second best-of-three match for v1.6, and no third (Dec 29, about 03:25, set before any of its games). Follows D60
+- What: the first match did not pass (419 of 800 sets, 52.4% ± 3.0, lower end 49.4; D60's rule asked more than 50), so v1.2 stays on best of three. Second match: 2,000 new sets, seed `bo3b`, judged by itself with the same rule. If it passes: log, tell the owner, ask the integrator to put v1.6 there. If not, no third for v1.6.
+- Why: 800 sets were too few to show a gain of this size. With two tries an engine that is only equal passes about 5 times in 100, not 2.5.
+- Decided: session.
