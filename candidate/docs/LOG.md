@@ -3069,3 +3069,14 @@ No game was played for this. `pairs.py` now refuses a match that isn't the one i
 Tested without engines, to leave the running match alone: a stand-in that dies in one answer and one that is killed (both pairs listed and played again); 80 invented units read right; seven wrong matches (network, settings, same program, teams, time, runner, teams not drawn) all refused before any number was printed. The manager's list named the shorter second asking as part of our lead: both sides have it, so it isn't.
 
 Clean units 1 to 19 were played with the runner before this change; the engine is the same. From unit 20 on the clean games use the new one. In units 1 to 5 each runner warmed up once, so nothing was begun again there; the others will be counted the same way when they are collected.
+
+## The preview match: MISSED, Salamence's own network keeps choosing (read once, 13:31 UTC)
+
+All 81 lots there, 16,200 games, one second a move, `r8` with 8 bits fighting on both sides; `w4` against `c128` choosing four and leads.
+
+- **50.43 ± 0.69 [49.74, 51.12].** Rule: lower end above 50. **Missed: `c128` (`aff47bdc`) stays at preview.** Not shown, in either direction; it is about what I expected (+0.3, odds 1 in 6).
+- By machine (0 to 8): 49.9, 50.1, 49.3, 51.4, 49.1, 51.9, 51.2, 50.2, 50.6, each ± 2.0 to 2.1. Milliseconds a turn 1123 and 1122 (the reader calls the second side "c64"; here it is `r8` with `c128` at preview).
+- Raw files and `verdict.txt`: `results/phase1/preview/`. Command: `python3 candidate/lab/rounds/final.py all candidate/results/phase1/preview 0,1,2,3,4,5,6,7,8 9 100`.
+- **So the wide network taught by four courses, `w4`, is in no part of the final build:** missed in battle (50.35 ± 0.65), missed as a teacher, missed at preview. I count it as the 13th failed lever. It can still make training games ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)).
+- **The final build is fixed:** `g2`, `r8` in battle with 8 bits, `c128` at preview. Clean units 1 to 19 count. Units 20 to 40 started at 13:30: helper 3: 20 to 22, 4: 23 to 25, 5: 26 to 28, 6: 29 to 31, 1: 32 and 33, 2: 34 and 35, 7: 36 and 37, 8: 38 and 39, here: 40.
+- Machine 0's program file is a third one from the same source, `2b208792` (plain v1.6: `229d9cb6`). It goes into `pairs.py`'s list once unit 40 is clean, like those of helpers 1, 2, 7 and 8.

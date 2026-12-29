@@ -161,3 +161,8 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 29, 08:22: every fresh team that isn't reserved goes to the first try
 - **What:** 100 for the final test by a hash order, all others (at least 70) for the first try of the strength test, a second try gets only teams that turn up later. **Why:** 170 teams are usable, 35 a try were thin. **Who:** the manager's proposal, agreed.
+
+## Dec 29, 13:30: Salamence's own network stays at preview; the final build is fixed
+- **What:** build `g2`, `r8` in battle with 8 bits, `c128` choosing four and leads. The taught wide network `w4` is in no part of it.
+- **Why:** rule "lower end above 50". **Evidence:** 50.43 ± 0.69 [49.74, 51.12] over 16,200 games (log, "The preview match: MISSED").
+- **Rejected:** taking it anyway because the middle is above 50. **Who:** builder's rule, approved by the manager before the match.

@@ -7,7 +7,7 @@ Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot 
 | **Games** | 16,000 in real Showdown (`6b6a5c7b`), 80 units of 100 pairs: odd units closed sheets (8,000 games), even units open sheets (8,000) |
 | **Pairs** | two games with the teams swapped, sides of the table in turn; memories start empty every 50 pairs; two games at once on a machine, nothing else beside them |
 | **Time** | 2 s a move, 6.8 s for the preview, both sides alike; both are warmed up on an invented position before the first clock |
-| **Ours** ("new") | build `g2` (`candidate/build/`, base v1.6), network `r8` (`dcc70495`) with 8-bit weights, preview network Salamence's own (`aff47bdc`) unless the preview match changes it, settings `$BASIC:w8=1` |
+| **Ours** ("new") | build `g2` (`candidate/build/`, base v1.6), network `r8` (`dcc70495`) with 8-bit weights, preview network Salamence's own (`aff47bdc`), settings `$BASIC:w8=1` |
 | **Salamence** ("old") | commit `8b0896f8ad117529aa256e08ba48906280168b40` built without any change, network `c64` (`46a47ab6`), its own preview network, settings `$BASIC` (the same as ours but for `w8`), 16-bit weights as it plays today |
 | **For both** | the same harness files, a refused choice is answered again in 0.7 s |
 | **Teams** | the first try's: every fresh team not reserved for the final test, **at least 70**, from tournaments since Dec 24, no team in any store of ours or Salamence's; `candidate/match/teams/try1.txt`, sha256 below |
@@ -26,7 +26,7 @@ Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot 
 **What it can see** (interval ± 0.65 to 0.7): a true edge of 0.5 points passes about 3 times in 10, 1.0 about 8 in 10, 1.5 nearly always, none at all 1 time in 40. Our best estimate of the edge is 1.1 (51.08 ± 0.98, development teams).
 
 **It starts** when these are there, and the manager has said go:
-- [ ] preview match read, preview network fixed
+- [x] preview match read (13:30 UTC, Dec 29): 50.43 ± 0.69, missed; Salamence's own `c128` chooses four and leads on both sides
 - [ ] 4,000 clean games of exactly this build, closed and open
 - [ ] teams drawn: ... for the final test (sha256 ...), ... for this try (sha256 ...)
 - [ ] the teams' sha256 written into `pairs.py`, and every machine's program file among those of the clean games
