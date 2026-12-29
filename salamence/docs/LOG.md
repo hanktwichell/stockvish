@@ -779,3 +779,5 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 **Ladder, v1.4's third round so far** (public record, 23:02 UTC): 90 of 140 (64.3%) with the Mega Raichu-Y and Mega Staraptor team; not finished.
 
 **The owner approved v1.6 for the ladder** (00:03 UTC, Dec 29): "yes, replace v1.4 with v1.6 on the ladder". The integrator has been asked: after v1.4's current round, the crate's tests and practice games there first, then `8b0896f8a` with Team S Snow, 250 games.
+
+**Standing instruction from the owner** (00:03 UTC, Dec 29): "you should always be replacing the previous version on ladder every time a new version comes out". So a Salamence version that has passed its tests and has its number goes to the integrator for the ladder without a separate question. This replaces "ask before each switch". A version has to run in time on the ladder machine and be tested at its speed; one that is only better on machines with AMX isn't a new version for the ladder.
