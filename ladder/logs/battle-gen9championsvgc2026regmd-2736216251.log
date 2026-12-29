@@ -1,0 +1,156 @@
+|t:|1798583866
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2026
+|player|p2|Opponent|170|1804
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Pelipper, L50, F|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Basculegion-F, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798583875
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Pelipper|Pelipper, L50, F|100/100
+|switch|p2b: Basculegion|Basculegion-F, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Pelipper
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798583878
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Pelipper
+|-damage|p2a: Pelipper|80/100
+|cant|p2a: Pelipper|flinch
+|move|p1a: Annihilape|Rage Fist|p2a: Pelipper
+|-damage|p2a: Pelipper|44/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798583880
+|move|p1b: Rillaboom|Grassy Glide|p2a: Pelipper
+|-damage|p2a: Pelipper|0 fnt
+|faint|p2a: Pelipper
+|move|p2b: Basculegion|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|59/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|105/187|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Annihilape|116/187|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798583881
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|turn|3
+|
+|t:|1798583884
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p2b: Basculegion|Shadow Ball|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|move|p2a: Golisopod|Leech Life|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Basculegion|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798583884
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|4
+|
+|t:|1798583887
+|move|p1a: Raichu|Fake Out|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|97/100
+|cant|p2a: Golisopod|flinch
+|move|p2b: Basculegion|Muddy Water|p1a: Raichu|[spread] p1a,p1b
+|-supereffective|p1b: Arcanine|2
+|-damage|p1a: Raichu|34/137
+|-enditem|p1b: Arcanine|Focus Sash
+|-damage|p1b: Arcanine|1/202
+|move|p1b: Arcanine|Flare Blitz|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Raichu|42/137|[from] Grassy Terrain
+|-heal|p1b: Arcanine|13/202|[from] Grassy Terrain
+|-heal|p2a: Golisopod|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798583887
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|turn|5
+|
+|t:|1798583889
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p1a: Raichu|Focus Blast|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|12/100
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-enditem|p2b: Archaludon|Sitrus Berry|[eat]
+|-heal|p2b: Archaludon|37/100|[from] item: Sitrus Berry
+|move|p2b: Archaludon|Dragon Pulse|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Arcanine|25/202|[from] Grassy Terrain
+|-heal|p2b: Archaludon|43/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798583891
+|move|p1b: Arcanine|Protect||[still]
+|-fail|p1b: Arcanine
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Archaludon|Aura Sphere|p1b: Arcanine
+|-supereffective|p1b: Arcanine|1
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|win|Opponent
