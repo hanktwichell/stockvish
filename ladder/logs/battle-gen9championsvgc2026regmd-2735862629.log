@@ -1,0 +1,206 @@
+|t:|1798519107
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2023
+|player|p2|Opponent|265|1860
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798519134
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Rillaboom|Rillaboom, L50, F|198/198
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798519144
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|72/100
+|cant|p2b: Sneasler|flinch
+|move|p1a: Floette|Dazzling Gleam|p2a: Regidrago|[spread] p2b
+|-activate|p2a: Regidrago|move: Protect
+|-damage|p2b: Sneasler|7/100
+|
+|-heal|p2b: Sneasler|13/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798519154
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|move|p1b: Rillaboom|Grassy Glide|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Floette|Moonblast|p2a: Heatran
+|-resisted|p2a: Heatran|2
+|-damage|p2a: Heatran|85/100
+|
+|-heal|p2a: Heatran|91/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798519155
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798519165
+|detailschange|p2a: Heatran|Heatran-Mega, L50, M
+|-mega|p2a: Heatran|Heatran|Heatranite
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Heatran|Heat Wave|p1a: Floette|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Floette|121/181
+|-damage|p1b: Rillaboom|52/198
+|-status|p1a: Floette|brn
+|
+|-heal|p1a: Floette|132/181 brn|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|64/198|[from] Grassy Terrain
+|-heal|p2a: Heatran|97/100|[from] Grassy Terrain
+|-damage|p1a: Floette|121/181 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798519175
+|switch|p1b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p1b: Sneasler|Grassy Seed
+|-boost|p1b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Floette|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|15/100
+|move|p2a: Heatran|Flash Cannon|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|-heal|p2b: Kingambit|21/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798519178
+|switch|p1a: Rillaboom|Rillaboom, L50, F|64/198
+|turn|5
+|
+|t:|1798519188
+|switch|p1a: Incineroar|Incineroar, L50, M|201/201
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Incineroar
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|117/201
+|
+|-heal|p2b: Kingambit|27/100|[from] Grassy Terrain
+|-heal|p1a: Incineroar|129/201|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798519197
+|switch|p1a: Rillaboom|Rillaboom, L50, F|64/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Heatran
+|move|p2b: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-heal|p1a: Rillaboom|76/198|[from] Grassy Terrain
+|-heal|p2b: Kingambit|33/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798519198
+|switch|p1b: Incineroar|Incineroar, L50, M|129/201
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|7
+|
+|t:|1798519208
+|move|p1a: Rillaboom|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|83/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|cant|p2a: Regidrago|flinch
+|move|p1b: Incineroar|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Incineroar|109/201|[from] Recoil
+|
+|-heal|p2a: Regidrago|89/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|88/198|[from] Grassy Terrain
+|-heal|p1b: Incineroar|121/201|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798519218
+|move|p1a: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|66/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|0 fnt
+|-damage|p1b: Incineroar|18/201
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|68/201|[from] item: Sitrus Berry
+|faint|p1a: Rillaboom
+|-damage|p2a: Regidrago|56/100|[from] item: Life Orb
+|move|p1b: Incineroar|Throat Chop|p2a: Regidrago
+|-damage|p2a: Regidrago|11/100
+|-start|p2a: Regidrago|Throat Chop|[silent]
+|
+|-heal|p2a: Regidrago|17/100|[from] Grassy Terrain
+|-heal|p1b: Incineroar|80/201|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798519222
+|move|p2a: Regidrago|Earth Power|p1b: Incineroar
+|-supereffective|p1b: Incineroar|1
+|-damage|p1b: Incineroar|0 fnt
+|faint|p1b: Incineroar
+|-damage|p2a: Regidrago|7/100|[from] item: Life Orb
+|
+|win|Opponent
