@@ -28,7 +28,9 @@ The integrator's session plays the ladder games, not this one.
 - **Why**: `h4` judged positions no better than `h3`, and a held-out loss is mostly luck, so it cannot say how much is left.
 - **What it does** ([truth.rs](../singles/src/bin/truth.rs), [truth.py](../singles/train/scripts/truth.py)): from one position of each game it plays on 8 more times with new luck; the pairs of results give each figure's squared distance from the true win chance, luck taken out.
   Figures: the network's own (`h1`, `h3`, `h4`) and the search's at 400 and 4,000 lines, sets known.
-- **Command**: from `/home/user/cache/sin`, `./truth1 6300 4 11 8 sp/truth1.bin PLAY SPEC...` (PLAY is `mcts:iters=100:...:net=sp/h3.keep.bin`; the full line is in `ps` on this machine and is not kept in the repository); then `truth.py sp/truth1.txt h1 h3 h4`.
+- **Command**, from `/home/user/cache/sin`, with `O=mcts:open=1:steer=0.25:even=1` (the first spec plays the games, each later one gives its network's and its search's figure):
+  `./truth1 6300 4 11 8 sp/truth1.bin mcts:iters=100:steer=0.25:even=1:net=sp/h3.keep.bin $O:iters=400:net=sp/h3.keep.bin $O:iters=4000:net=sp/h3.keep.bin $O:iters=100:net=sp/h1.keep.bin $O:iters=400:net=sp/h4.bin > sp/truth1.txt`;
+  then `truth.py sp/truth1.txt h3-400 h3-4000 h1-100 h4-400` (one name a later spec, in that order).
 - **Where and when**: this machine; started 16:31 UTC Dec 29, 6,300 s (ends about 18:17), some 2,000 positions.
 - **Output**: `sp/truth1.txt`, positions `sp/truth1.bin`, in the lab folder; not pushed. **If cut off**: start again.
 - **How it is read, set beforehand**: network far off and a search of 400 lines clearly nearer: the network should learn from the search's figure or from positions deeper in the search, not from more games of the same kind. Search and network equally far off: something is missing
