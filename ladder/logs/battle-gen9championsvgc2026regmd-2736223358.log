@@ -1,0 +1,97 @@
+|t:|1798584981
+|gametype|doubles
+|player|p1|Opponent|1|1982
+|player|p2|Stockvishy|101|2027
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798584989
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798584992
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798584993
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Whimsicott|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|2
+|
+|t:|1798584995
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Whimsicott|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|150/202
+|move|p2b: Raichu|Zap Cannon|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Incineroar|Snarl|p1b: Regidrago|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|92/100
+|-unboost|p1a: Whimsicott|spa|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798584997
+|move|p1a: Whimsicott|Moonblast|p2a: Incineroar
+|-damage|p2a: Incineroar|119/202
+|move|p1b: Regidrago|Dragon Energy|p2a: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Incineroar|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Incineroar
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798584999
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798585001
+|move|p1a: Whimsicott|Moonblast|p2a: Basculegion
+|-damage|p2a: Basculegion|140/195
+|move|p1b: Regidrago|Dragon Energy|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent
