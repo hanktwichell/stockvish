@@ -3002,3 +3002,11 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - **Expected:** the known fault once or twice in the old program, another kind with odds of 30%. **Happened:** the known one once, no other.
 - **What it can't rule out:** with no fault in the repaired program's 1,920 games, a fault as rare as 1 in 640 games is still possible (95%). The 4,000 clean games bring that to 1 in 1,300.
 - The big match: helpers 2, 7, 8 joined between 05:37 and 05:40.
+
+## Both courses of the teacher lever are done; the preview match gets its split (written 07:29 UTC, before any score of the big match is read)
+
+- **Taught:** `p1` = `9c5ffea7` (teacher `w4`), `p0` = `1c90dc37` (no teacher), helper 6, 05:39 to 07:27, 12,000 steps each from `r8`. The 120 shards it used are the ones committed before the first step. Nobody has looked at their losses.
+- **The one reading** runs on helper 1 as soon as its ten lots of the big match are in (about 08:20): `lab/rounds/look_pupil.sh`, places 507 on and the twentieth held back from 447 to 506. Rule unchanged.
+- **The preview match:** `w4` (`6d5bda3a`, "new") against `c128` (`aff47bdc`) choosing our four and leads, 6.8 s each, our real settings on both sides, 8 bits, one second a move; the big match's winner fights on both sides. **Nine machines, 0 to 8, nine lots of 100 pairs each: 81 lots, 16,200 games** (200 more than the approved 16,000, so that every machine has equally many). Seeds 47000 + 100 N + lot. One look when all 81 lots are there, `final.py all DIR 0,1,2,3,4,5,6,7,8 9 100`. **Lower end above 50: `w4` chooses at preview; otherwise `c128` stays.** Expected +0.3 points; odds 1 in 6.
+- **The pupil's match,** if its reading passes: same form at one second with the same fours and leads, seeds 49000 + 100 N + lot, against the network that then fights in our build, 80 lots.
+- **Helper 6 meanwhile:** clean games of the final build with `r8`, units 10 to 13. They count only if `r8` wins the big match.
