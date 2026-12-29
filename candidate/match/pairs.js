@@ -11,7 +11,8 @@
 //     BLOCK           pairs a memory lasts (default 50)     UNTIL  unix time after which no new pair starts     WARM  teams of the warm-up (default warm.txt here; 'no': none)
 //
 // A pair is two games: teams (i, j) and then (j, i), so each player has each team once, and p1 changes hands too.
-// Stopped, it carries on with the next unfinished pair.
+// Stopped, it carries on with the next unfinished pair. begun.PART.jsonl keeps every start of a game (at the second game with the first one's winner) and, if this program dies, where and in whose
+// answer: so a pair played again can be seen afterwards. (An engine that dies doesn't end up there: its harness starts it again, the game goes on, and it counts under trouble.)
 const fs = require('fs'), path = require('path');
 const E = process.env, [part, parts] = process.argv.slice(2).map(Number), at = (d, f) => require(path.join(path.resolve(d), 'harness', f));
 const {runBattle} = at(E.REF || E.A, 'battle.js'), {loadTeams} = at(E.A, 'lib/teams'), {rng, hashSeed} = at(E.A, 'lib/stats');
@@ -24,6 +25,7 @@ const done = new Set(Object.keys(n).filter(k => n[k] === 2).map(Number));
 // a pair cut in half is played again from its start
 fs.writeFileSync(file, lines.filter(r => done.has(r.pair)).map(r => JSON.stringify(r) + '\n').join(''));
 
+const note = x => fs.appendFileSync(path.join(E.OUT, `begun.${part}.jsonl`), JSON.stringify(x) + '\n'); let now = {pair: null, g: null};
 const cold = E.WARM === 'no' ? [] : loadTeams(E.WARM || path.join(__dirname, 'warm.txt'));
 /** One invented game: each engine plans its preview and one turn, then Showdown's default choices end it. The memory file is only read. */
 async function warm(players) {
@@ -44,16 +46,17 @@ async function warm(players) {
       if (players) for (const p of players) await p.close();
       mem = K.map(k => path.resolve(E.OUT, 'mem', `${k}.${part}.${b}.json`));
       players = [E.A, E.B].map((d, x) => at(d, 'engine_player.js').fromSpec(E[x ? 'B_SPEC' : 'A_SPEC'].replace('MEM', mem[x])));
-      block = b;
+      block = b; now = {pair, g: 'warm-up'};
       if (E.WARM !== 'no') await warm(players);
     }
     const r = rng(hashSeed(`${SEED}:${pair}`)), i = r.int(teams.length); let j = r.int(teams.length - 1); if (j >= i) j++;
     const rows = [];
     for (const g of [0, 1]) {
       const [ta, tb] = g ? [j, i] : [i, j], sides = (pair + g) % 2 ? [1, 0] : [0, 1], memo = [], slow = [0, 0], slowPv = [0, 0], took = [[], []], whole = [0, 0];      // slow: the longest time for one choice, asking again after a refusal included
+      now = {pair, g}; note(g ? {...now, first: rows[0].winner} : now);
       const before = players.map(p => ({...p.stats})), t0 = Date.now();
       const spy = z => ({
-        choose: async (q, c) => { memo[z] = c.memo; const t = Date.now(), a = await players[z].choose(q, c); let ms = Date.now() - t; if (q.teamPreview) { slowPv[z] = Math.max(slowPv[z], ms); return a; } took[z].push(ms); whole[z] = c.error ? whole[z] + ms : ms; slow[z] = Math.max(slow[z], whole[z]); return a; },
+        choose: async (q, c) => { memo[z] = c.memo; const t = Date.now(), a = await players[z].choose(q, c).catch(e => { now.side = K[z]; throw e; }); let ms = Date.now() - t; if (q.teamPreview) { slowPv[z] = Math.max(slowPv[z], ms); return a; } took[z].push(ms); whole[z] = c.error ? whole[z] + ms : ms; slow[z] = Math.max(slow[z], whole[z]); return a; },
         endGame: (c, w) => players[z].endGame && players[z].endGame(c, w)});
       const spec = sides.map(z => ({name: K[z], team: teams[z ? tb : ta].sets, player: spy(z)}));
       const res = await runBattle({seed: `${SEED}:${pair}:${g}`, p1: spec[0], p2: spec[1], keepLog: !!E.LOGS});
@@ -68,4 +71,4 @@ async function warm(players) {
   }
   if (players) for (const p of players) await p.close();
   process.exit(0);
-})().catch(e => { console.error(`part ${part}:`, e); process.exit(1); });
+})().catch(e => { note({...now, died: String(e && e.message || e).slice(0, 300)}); console.error(`part ${part}:`, e); process.exit(1); });

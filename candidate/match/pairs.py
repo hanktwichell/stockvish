@@ -1,19 +1,31 @@
-"""pairs.py DIR JOB UNITS: the one look at a match of pairs.sh. DIR holds JOB.U.txz for U = 1 to UNITS. Score of "new" by pairs, 95% interval (the verdict is on all games together); described only: closed and open sheets apart, memories of 50 pairs, program files, faults and slowest answers of both. Refuses when a unit or game is missing or double, a seed comes twice, or units differ in network, settings or teams."""
+"""pairs.py DIR JOB UNITS: the one look at a match of pairs.sh. DIR holds JOB.U.txz for U = 1 to UNITS. Score of "new" by pairs, 95% interval (the verdict is on all games together); described only: closed and open sheets apart, memories of 50 pairs, program files, faults and slowest answers of both. Refuses when a unit or game is missing or double, a seed comes twice, units differ in network, settings, teams or runner, or they aren't what the job's rule says (WANT: written here before the match starts, by hand, not taken from pairs.sh). Pairs played again after a stop are listed with the faults."""
 import sys, json, math, tarfile, collections
-D, J, U = sys.argv[1], sys.argv[2], int(sys.argv[3]); R = {}; same = set(); seeds = set(); bad = {s: collections.Counter() for s in ('new', 'old')}; slow = collections.Counter(); moves = 0; T = collections.Counter()
+BASIC = 'floor=1:pfloor=1:learn=1:people=ladder:ph=0.6:pe=0:ps=0:cap=0.5:habit=ladder:wont=0.5:pgames=6:pmost=0.9:pvnet=own'; OURS = {'81fa7564', '74a63fb6'}   # OURS: the program files the clean games were played with, one for each kind of processor
+WANT = {'strength1': dict(new=['dcc70495', BASIC + ':w8=1'], old=['46a47ab6', BASIC], ms=2000, again=700, pairs=100, units=80, teams=None),   # teams: the first 8 of try1.txt's sha256, written at the draw; until then nothing can be read
+        'cleanr': dict(new=['dcc70495', BASIC + ':w8=1'], old=['dcc70495', BASIC + ':w8=1'], ms=2000, again=700, pairs=50, units=None, teams='b99b4aa1')}
+D, J, U = sys.argv[1], sys.argv[2], int(sys.argv[3]); R = {}; same = set(); seeds = set(); bad = {s: collections.Counter() for s in ('new', 'old')}; slow = collections.Counter(); moves = 0; cut = []; run = set(); W = WANT[J]; assert W['units'] in (None, U), 'another number of units'
 def ci(x): n = len(x); m = sum(x) / n; return 100 * m, 196 * math.sqrt(sum((a - m) ** 2 for a in x) / (n - 1) / n)
 def say(name, x, k=2): m, e = ci(x); print(f'{name}: {m:.2f} ± {e:.2f} [{m - e:.2f}, {m + e:.2f}] over {k * len(x)}'); return m, e
 for u in range(1, U + 1):
     with tarfile.open(f'{D}/{J}.{u}.txz') as t:
-        m = json.load(t.extractfile(f'{u}/match.json')); g = [json.loads(l) for n in t.getnames() if n.startswith(f'{u}/games.') for l in t.extractfile(n).read().decode().splitlines()]
+        m = json.load(t.extractfile(f'{u}/match.json')); g, b = [[json.loads(l) for n in t.getnames() if n.startswith(f'{u}/{k}.') for l in t.extractfile(n).read().decode().splitlines()] for k in ('games', 'begun')]
     assert (m['job'], m['unit']) == (J, u) and m['seed'] not in seeds and m['sheets'] == ('cts' if u % 2 else 'ots'), f'unit {u}: another match'; seeds.add(m['seed']); same.add(json.dumps([m['new'][0], m['new'][2], m['old'][0], m['old'][2], m['ms'], m['again'], m['pairs'], m['teams']])); p = {}
+    assert [m['new'][0], m['new'][2]] == W['new'] and [m['old'][0], m['old'][2]] == W['old'] and m['teams'] == W['teams'] and all(m[k] == W[k] for k in ('ms', 'again', 'pairs')), f'unit {u}: not what the rule says: {m}'
+    assert m['new'][1] in OURS and (W['new'] == W['old']) == (m['new'][1] == m['old'][1]), f'unit {u}: programs {m["new"][1]} and {m["old"][1]}'; run.add(m.get('runner')); N = collections.Counter((x['pair'], x['g']) for x in b if 'died' not in x)
+    assert J != 'strength1' or (m.get('runner') and len(N) == 2 * m['pairs']), f'unit {u}: no record of its starts'
     for x in g:
         k = x['pair'], x['g']; assert k not in p, (u, k); p[k] = 0.5 if x['winner'] is None else float(x['winner'] == 'new'); moves += sum(x['moves'])
         for z, s in enumerate(('new', 'old')): bad[s].update(x['trouble'][s]); slow[s] = max(slow[s], x['slow'][z]); slow[s + ' preview'] = max(slow[s + ' preview'], x['slowPv'][z])
-    assert sorted(p) == [(a, b) for a in range(m['pairs']) for b in (0, 1)], f'unit {u}: {len(p)} games'; R[u] = m, [(p[a, 0] + p[a, 1]) / 2 for a in range(m['pairs'])]
-assert len(same) == 1, 'units differ in networks, settings or teams'
+    assert sorted(p) == [(a, b) for a in range(m['pairs']) for b in (0, 1)], f'unit {u}: {len(p)} games'; 
+    for a in sorted({k[0] for k, v in N.items() if v > 1} | {x['pair'] for x in b if 'died' in x}):
+        d = [f"{x['g']}, {x.get('side', 'neither side')}: {x['died']}" for x in b if 'died' in x and x['pair'] == a]; f = [x['first'] for x in b if x.get('g') == 1 and x['pair'] == a and 'first' in x][:-1]
+        cut.append(f"unit {u} pair {a}: begun {N[a, 0]} times, " + (f"the runner died in game {'; '.join(d)}" if d else 'stopped from outside') + (f"; first game had already been won by {f}, counted now {[x['winner'] for x in g if (x['pair'], x['g']) == (a, 0)][0]}" if f else ''))
+    R[u] = m, [(p[a, 0] + p[a, 1]) / 2 for a in range(m['pairs'])]
+assert len(same) == 1 and (J != 'strength1' or len(run) == 1), 'units differ in networks, settings, teams or runner'
 print(f'{moves} moves; trouble new {dict(+bad["new"]) or "none"}, old {dict(+bad["old"]) or "none"}; slowest ms {dict(slow)}')
-m, e = say('ALL GAMES, the verdict', [x for r in R.values() for x in r[1]]); print('SHOWN: lower end above 50' if m - e > 50 else 'NOT SHOWN')
+print(f'pairs begun again: {len(cut)}'); [print('  ' + c) for c in cut]
+m, e = say('ALL GAMES, the verdict', [x for r in R.values() for x in r[1]])
 for k, w in (('cts', 'closed sheets'), ('ots', 'open sheets')): say('  ' + w, [x for r in R.values() if r[0]['sheets'] == k for x in r[1]])
-B = [sum(v) / len(v) for r in R.values() for h in (0, 1) for v in [r[1][h::2][i:i + 50] for i in range(0, len(r[1][h::2]), 50)]]; say('  by memories', B, 1)
+B = [sum(v) / len(v) for r in R.values() for h in (0, 1) for v in [r[1][h::2][i:i + 50] for i in range(0, len(r[1][h::2]), 50)]]; a, c = say('  by memories', B, 1)
+print('NOT SHOWN' if m - e <= 50 else 'SHOWN: lower end above 50' + ('' if a - c > 50 else f', BUT by memories, which 50 pairs share, the lower end is {a - c:.2f}: the two belong in one sentence'))
 for f in sorted({(r[0]['new'][1], r[0]['old'][1]) for r in R.values()}): say(f'  programs {f[0]} and {f[1]}', [x for r in R.values() if (r[0]['new'][1], r[0]['old'][1]) == f for x in r[1]])

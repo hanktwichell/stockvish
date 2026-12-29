@@ -15,10 +15,12 @@ Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot 
 | **Machines** | nine, cloud, four cores with AMX and VNNI: 0 plays units 1 to 9, helper N units 9N + 1 to 9N + 9, helper 8 73 to 80. The program files may differ between machines, never inside a unit |
 | **Cost** | about 57 machine-hours, 6 to 7 hours on nine machines |
 
-**Verdict:** all 16,000 games together, by pairs, 95% interval. **Passed: lower end above 50.** Closed and open sheets apart, memories and machines are described only.
-**One look,** when all 80 units are there: `python3 candidate/match/pairs.py DIR strength1 80`. It prints refusals and faults before any score and refuses to read an incomplete match. No peek before that; the machines' status lines show faults only.
+**Verdict:** all 16,000 games together, by pairs, 95% interval. **Passed: lower end above 50.** Closed and open sheets apart and machines are described only.
+**Memories:** fifty pairs share a memory, so pairs aren't quite independent. The verdict stays by pairs. If the lower end by memories is at or below 50 while the one by pairs is above, both stand in the same sentence wherever the result is told.
+**What a pass would show:** our whole build beats Salamence v1.6 on fresh teams, on cloud machines at 2 s. Two things differ between the sides: the battle network (`r8`) and Salamence's own 8-bit weights, which let it think more in the same time; so it would not show how much is `r8` alone. The 0.7 s for a second asking is given to both sides (v1.6 as released takes the full time again there; it happens only after a hidden trap or seal). It says nothing about machines without AMX, such as the ladder's.
+**One look,** when all 80 units are there: `python3 candidate/match/pairs.py DIR strength1 80`. It refuses an incomplete match, and one whose networks, settings, teams, time, pairs or runner aren't those of this rule (they stand in `pairs.py` by hand, not taken from the runner) or whose two sides ran the same program. It prints faults and pairs begun again before any score. No peek before that; the machines' status lines show faults only.
 **A fault** (illegal answer, stand-in, crash, a turn over 3 s in all) doesn't stop the match. It is reported with the result, gets a cause and a repair, and the clean games start again.
-**After a stop** of a machine only unfinished pairs are played again, with the same seeds.
+**After a stop** of a machine only unfinished pairs are played again, with the same seeds. An engine that dies doesn't stop its game: it is started again, the game goes on and counts, and the crash counts as a fault of its side. If the runner itself dies or is stopped, its open pair is played again; every such pair is listed with the result: how often it was begun, in whose answer the runner died, and who had won its first game if that was over. If a machine is lost with its disk, the unit starts from zero; the status file shows that, and I say so with the result.
 **A second try,** at 99%, needs a changed bot, new seeds and only teams that turned up after this draw.
 
 **What it can see** (interval ± 0.65 to 0.7): a true edge of 0.5 points passes about 3 times in 10, 1.0 about 8 in 10, 1.5 nearly always, none at all 1 time in 40. Our best estimate of the edge is 1.1 (51.08 ± 0.98, development teams).
@@ -27,4 +29,5 @@ Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot 
 - [ ] preview match read, preview network fixed
 - [ ] 4,000 clean games of exactly this build, closed and open
 - [ ] teams drawn: ... for the final test (sha256 ...), ... for this try (sha256 ...)
+- [ ] the teams' sha256 written into `pairs.py`, and every machine's program file among those of the clean games
 - [ ] this file committed with the build's commit: ...

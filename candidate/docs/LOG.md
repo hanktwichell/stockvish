@@ -3061,3 +3061,11 @@ On 150,002 games none of the four learned from (helper 1, `lab/rounds/look_pupil
 - **[`WIDE_ROUNDS.md`](WIDE_ROUNDS.md): yes,** after the preview match, the clean games and the first try, in that order. Rule of 04:42 unchanged: at most two rounds, 50.5 after the first, lower end above 50.5 after the second, then 16,000 games at one second against the network in our build. Whatever the first try says. Over by **Jan 4** or closed as not finished in time. Rule, seeds and shards committed before the first step.
 - **The strength test** starts as soon as its conditions are there, tonight if they are. Its rule file is drafted: [`STRENGTH_TEST.md`](STRENGTH_TEST.md); runner job `strength1`. The reader prints refusals before any score. Before the first game the manager gets the build's commit, networks, settings, team counts, seeds, split and command, and says go.
 - **Checked:** build, runner, warm-up and second asking are unchanged since the clean games began (02:48), so units 1 to 19 stand if `c128` stays at preview.
+
+### 10:18 UTC: the strength test's reader and runner made stricter (manager's four points)
+
+No game was played for this. `pairs.py` now refuses a match that isn't the one in the rule (networks, settings, teams, time, pairs, runner, two different programs), not only one whose units differ. The runner writes down every start of a game (`begun.*.jsonl`), so a pair played again after a stop can't vanish. An engine that crashes was never lost: its game goes on and the crash counts. The verdict stays by pairs; an interval by memories that reaches 50 is told in the same sentence.
+
+Tested without engines, to leave the running match alone: a stand-in that dies in one answer and one that is killed (both pairs listed and played again); 80 invented units read right; seven wrong matches (network, settings, same program, teams, time, runner, teams not drawn) all refused before any number was printed. The manager's list named the shorter second asking as part of our lead: both sides have it, so it isn't.
+
+Clean units 1 to 19 were played with the runner before this change; the engine is the same. From unit 20 on the clean games use the new one. In units 1 to 5 each runner warmed up once, so nothing was begun again there; the others will be counted the same way when they are collected.

@@ -10,8 +10,9 @@ else:
     for f in glob.glob(f'{D}/logs.*.jsonl'):
         for l in open(f):
             x = json.loads(l); L[x['pair'], x['g']] = x['log']
+    S = collections.Counter((x['pair'], x['g']) for f in glob.glob(f'{D}/begun.*.jsonl') for x in map(json.loads, open(f)) if 'died' not in x); again = len({k[0] for k, v in S.items() if v > 1})
     for g in G:
         g.pop('winner'); [n.update(t) for t in g['trouble'].values()]
         if some(g): g['log'] = L.get((g['pair'], g['g']))
     json.dump({'sheets': sheets, 'games': G}, open(f'{D}/faults.json', 'w'))
-    print(f"{len(G)} games {sheets}, {sum(map(hard, G))} with a fault, {sum(map(some, G)) - sum(map(hard, G))} only a hidden trap or seal; {dict(n) or 'nothing'}; slowest {max(max(g['slow']) for g in G)}, preview {max(max(g['slowPv']) for g in G)} ms")
+    print(f"{len(G)} games {sheets}, {sum(map(hard, G))} with a fault, {sum(map(some, G)) - sum(map(hard, G))} only a hidden trap or seal; {dict(n) or 'nothing'}; slowest {max(max(g['slow']) for g in G)}, preview {max(max(g['slowPv']) for g in G)} ms" + (f'; {again} pairs begun again' if again else ''))
