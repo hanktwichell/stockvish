@@ -1,22 +1,21 @@
 # Versus: state
 
-Updated: 2026-12-29 05:47 UTC
+Updated: 2026-12-29 06:15 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
 
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
-final scores and keeps the engine Elo page. Three matches of the round with Dragonite v1.14 and v1.14.1 are finished (`salamence27`,
-`salamence28`, `tyranitar25`); five are running: `tyranitar26` (due about 06:30 UTC Dec 29) and four of v1.14.1 without AMX (about
-08:00-10:00 UTC). The very next step is to take each in as it ends. The round with Dragonite v1.13 is complete and merged to `main`
-(`0b939507d`).
+final scores and keeps the engine Elo page. The round with Dragonite v1.14 is complete (`salamence27`, `salamence28`, `tyranitar25`,
+`tyranitar26`); its results are not yet on `main`. Four matches of v1.14.1 without AMX are running (due about 07:00-10:00 UTC Dec 29).
+The very next step is to take each in as it ends. The round with Dragonite v1.13 is complete and merged to `main` (`0b939507d`).
 
 ## Versions
 
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
 | Dragonite v1.14.1 | final; replaces v1.14 for machines without AMX (the ladder's); **not on the ladder yet** (waits for the owner's yes); matches running | `669ed34fa3804d9d5fa88f9a904460c2aae04f43`, mover: Salamence v1.6 `8b0896f8ad117529aa256e08ba48906280168b40` with `engine/patches/salamence_v16_look.patch` | `results/tyranitar27/`, `salamence29/` (open), `tyranitar28/`, `salamence30/` (closed). Settings under Running now; no AMX needed | its session, without AMX, against v1.13: 564-436 closed, 558-442 open |
-| Dragonite v1.14 | `tyranitar25`, `salamence27`, `salamence28` final, `tyranitar26` running; **will not go on the ladder** (see Open questions) | `57d75356d5b52dc0c2b64a4deb4ed2cc31f5dcc0`, mover: Salamence v1.5 `79534031ba5b90f95b16ff3258eecec47d0f8799` with `engine/patches/salamence_v15_look.patch` | `results/tyranitar25/`, `salamence27/` (open), `tyranitar26/`, `salamence28/` (closed). Dragonite's harness and opponent memory; the mover also chooses team preview (`mb`); needs AMX | its session's 1,000 games against v1.13; Dragonite's state file |
+| Dragonite v1.14 | all four matches final; **will not go on the ladder** (see Open questions) | `57d75356d5b52dc0c2b64a4deb4ed2cc31f5dcc0`, mover: Salamence v1.5 `79534031ba5b90f95b16ff3258eecec47d0f8799` with `engine/patches/salamence_v15_look.patch` | `results/tyranitar25/`, `salamence27/` (open), `tyranitar26/`, `salamence28/` (closed). Dragonite's harness and opponent memory; the mover also chooses team preview (`mb`); needs AMX | its session's 1,000 games against v1.13; Dragonite's state file |
 | Dragonite v1.13 | final (its session and the integrator); matches final; on the ladder since 04:43 UTC Dec 28 (`ladder/docs/STATE.md`) | `c3614310b7324fb6ba8cb18b1da978736dbf3c09` | `results/tyranitar21/run.sh` (open), `22/` (closed). Its preview and memory, every battle move by Salamence v1.4's program, so setup needs `s14` too; needs AMX in practice | Dragonite's state file |
 | Salamence v1.6 | final (its session); matches against Dragonite v1.14.1 running; chooses v1.14.1's moves, patched | `8b0896f8ad117529aa256e08ba48906280168b40` | For machines without AMX: v1.5's `SAL_SET` plus `pvgrid=1`. With AMX leave `pvgrid` out: it plays as v1.5 plus two rare repairs | `salamence/docs/HANDOFF.md` on `claude/determined-brown-qly6k4` |
 | Salamence v1.5 | final (its session and the integrator); not on the ladder, its preview is too slow there | `79534031ba5b90f95b16ff3258eecec47d0f8799` | `results/tyranitar23/run.sh` (open), `24/` (closed). `SAL_SET` as v1.4 plus `pvnet=own`, `SAL_NET` unset; needs AMX | README; `salamence/docs/HANDOFF.md` |
@@ -43,39 +42,37 @@ Salamence 54.7% ± 2.0, `salamence26` 55.2% ± 2.2.
 Elo after that round's refit (closed matches only): Salamence v1.3 1962 ± 52, v1.5 1958 ± 27, v1.4 1953 ± 22, Tyranitar v1.11 1923 ± 23,
 Dragonite v1.13 1921 ± 27, Tyranitar v1.12 1906 ± 24, Metagross v0.3 1900 ± 37 (ladder games only), Dragonite v1.12 1854 ± 25.
 
-## This round's results so far
+## The v1.14 round (complete) and v1.14.1's results so far
 
-All complete and clean on every check, pushed to this branch, not yet merged to `main`. Details: `results/<name>/RESULTS.md`.
+All complete and clean on every check, pushed to this branch; their results are not yet on `main` (only `match.json` and `run.sh`).
+Details: `results/<name>/RESULTS.md`. README section marked "Played"; the four are out of the pages' link lists (`tools/relink.py`), their pages
+stay at their addresses. No v1.14.1 match is taken in yet.
 
 | Match | Against, sheets | Dragonite v1.14 - opponent | v1.14 against v1.13 in the same pairings | Taken in |
 |---|---|---|---|---|
 | `salamence27` | Salamence v1.5, open | 1,016-1,009 (50.2% ± 2.0): level | 4.9 points better ± 2.9 (`salamence25`) | `162055f71` |
 | `salamence28` | Salamence v1.5, closed | 1,079-1,171 (48.0% ± 1.8, Elo -14) | 3.2 points better ± 3.0 (`salamence26`) | `b103b9646` |
 | `tyranitar25` | Tyranitar v1.12, open | 1,112-913 (54.9% ± 2.0) | 4.5 points better ± 2.8 (`tyranitar21`) | `f492bf50a` |
+| `tyranitar26` | Tyranitar v1.12, closed | 1,244-1,006 (55.3% ± 2.2, Elo +37) | 3.0 points better ± 2.8 (`tyranitar22`) | `271be305b` |
 
 ## Running now
 
-Five matches, one cloud session each, on branch `claude/versus-<name>`. Session titles: "Versus: Dragonite <version> vs <opponent>,
+Four matches, one cloud session each, on branch `claude/versus-<name>`. Session titles: "Versus: Dragonite v1.14.1 vs <opponent>,
 <open or closed> sheets".
 
-| Name | Match | Sheets | Session | Games pushed, 05:43-05:47 UTC Dec 29 |
+| Name | Match | Sheets | Session | Games pushed, 06:11-06:15 UTC Dec 29 |
 |---|---|---|---|---|
-| `tyranitar26` | v1.14 - Tyranitar v1.12 | closed | `session_012Cc21WWZFB2dVUS1HVFtMU` | 2,210 of 2,250 |
-| `tyranitar27` | v1.14.1 - Tyranitar v1.12 | open | `session_012Cc21YrV7fCPstuDtHeZX2` | 1,609 of 2,025 |
-| `tyranitar28` | v1.14.1 - Tyranitar v1.12 | closed | `session_012Cc21ZQPWEhrWsrCKtyFuF` | 1,549 of 2,250 |
-| `salamence29` | v1.14.1 - Salamence v1.6 | open | `session_012Cc21XXTMLD9sc8moeEdTt` | 1,877 of 2,025 |
-| `salamence30` | v1.14.1 - Salamence v1.6 | closed | `session_012Cc21WXCS66UzJTW4mhTfQ` | 1,971 of 2,250 |
+| `tyranitar27` | v1.14.1 - Tyranitar v1.12 | open | `session_012Cc21YrV7fCPstuDtHeZX2` | 1,740 of 2,025 |
+| `tyranitar28` | v1.14.1 - Tyranitar v1.12 | closed | `session_012Cc21ZQPWEhrWsrCKtyFuF` | 1,656 of 2,250 |
+| `salamence29` | v1.14.1 - Salamence v1.6 | open | `session_012Cc21XXTMLD9sc8moeEdTt` | 1,958 of 2,025 |
+| `salamence30` | v1.14.1 - Salamence v1.6 | closed | `session_012Cc21WXCS66UzJTW4mhTfQ` | 2,074 of 2,250 |
 
 - **Command and settings:** setup line in the header of `results/<name>/run.sh`; steps in `RUNNING.md`; from `versus/`, on
   `claude/versus-<name>`. Output: `results/<name>/` on that branch, pushed during the run.
 - **If cut off:** check the branch for pushed games and follow `RUNNING.md`; don't read half a match as a result.
 - **Reading:** complete matches only.
 
-**`tyranitar26`:** started about 20:22-20:25 UTC Dec 28, expected end about 06:30 UTC Dec 29, on a machine with AMX. Compare with
-`tyranitar22`. The result must say it shows v1.14 at its best. No engine process of `d114`'s own appears, because the mover chooses
-everything.
-
-**v1.14.1's four:** started about 23:43-23:47 UTC Dec 28, expected ends about 08:00-10:00 UTC Dec 29. The Versus machine's 20 test games and
+**v1.14.1's four:** started about 23:43-23:47 UTC Dec 28, expected ends about 07:00-10:00 UTC Dec 29. The Versus machine's 20 test games and
 each session's short test were clean (`moved` equals all decisions, `preview` "35 both"). All four machines have AMX, turned off by
 `SAL_NOTILES=1`.
 - **Setup:** `setup.sh W` with `d1141=669ed34fa3804d9d5fa88f9a904460c2aae04f43`,
@@ -88,27 +85,24 @@ each session's short test were clean (`moved` equals all decisions, `preview` "3
 - **Reading:** they are "without AMX, 35 searches": don't compare with the AMX rounds without saying so, so there is no clean older match.
   Moves still go by the clock, on machines faster than the ladder's.
 
-The match sessions of the round before v1.14's are idle; their branches `claude/versus-<name>` are left for the owner to delete.
+The match sessions of v1.14's round and the one before are idle; their branches `claude/versus-<name>` are left for the owner to delete.
 
 ## Next steps
 
-1. **Watch the five matches** (above).
+1. **Watch the four matches** (above).
 2. **For each match, as it finishes:** `tools/take.sh <name>` (`PLANNED=2025` for open sheets); `tools/fin3.py` (open) or `tools/fin2.py`
    (closed); `python3 report.py results/<name>/games.jsonl`; write the "How to read it" notes (examples in `tools/`); `tools/done.sh`;
    tell the owner the final score. `take.sh` resolves a merge conflict in `elo/elo.json` with `main`'s copy.
-3. **When all eight are in:** Elo (closed matches only): add to `MATCHES` in `elo.py`
+3. **When v1.14.1's four are in:** Elo (closed matches only): add to `MATCHES` in `elo.py`
    `('d114','t112',*score('results/tyranitar26/games.jsonl'))`, `('d114','s15',*score('results/salamence28/games.jsonl'))`,
    `('d1141','t112',*score('results/tyranitar28/games.jsonl'))`, `('d1141','s16',*score('results/salamence30/games.jsonl'))`.
    From `versus/` run `OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python3 elo.py ../ladder/games.json elo/elo.json`; update the notes in
-   `elo/index.html` and the README; change the README's "Running since" to "Played"; take v1.14's matches (`tyranitar25`, `tyranitar26`,
-   `salamence27`, `salamence28`) out of `tools/relink.py`'s `CUR`; then the merge request to the integrator and the results to the
+   `elo/index.html` and the README; change the v1.14.1 section's "Running since" in the README to "Played"; then the merge request to the integrator and the results to the
    engine sessions.
 4. **Not planned for now:** Salamence v1.6 against Tyranitar v1.12 without AMX.
 5. **Waits on the owner:** whether to play Metagross v0.3 against the newest three (no answer; don't start without one), and the yes for
    putting v1.14.1 on the ladder.
 6. **Merged:** the live pages for v1.14.1 (`aceeb1fe2`) are on `main`.
-
-v1.14's matches play to the end, as the owner asked (decision 28).
 
 ## Open questions and known faults
 
