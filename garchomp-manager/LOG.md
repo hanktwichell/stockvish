@@ -922,3 +922,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Asked for, before the first game:** the reader checks the exact networks, settings, time and team file, not only that units agree; what happens if the interval by memories and the one by pairs disagree; replayed pairs after a crash are counted; the rule says that a pass is about the whole build, not `r8` alone.
 - **Decision:** no go yet. Open: preview match, 4,000 clean games, team draw, build commit.
 - **Preview match:** two of nine lots done on each of the eight helpers at 10:00, no fault line; no score read.
+
+## 2026-12-29 10:22: The four additions are in (ba3898b7c)
+- **Read in the diff:** the reader holds networks, settings, times, counts and team hash by hand and refuses anything else; every start of a game is recorded and replayed pairs are listed before the score; the two intervals stand in one line if they disagree; the rule says what a pass shows and what not.
+- **The builder corrected me:** the shorter second asking is given to both sides, so it is no part of our lead. Right. The sides differ in `r8` and the 8-bit weights only.
+- **Not shown yet:** the new record was tried with stand-ins only; clean unit 20 is its first real use.
+- **Decision:** clean units 1 to 19 count. The change to the runner only writes notes; engine, networks, settings and times are the same.
