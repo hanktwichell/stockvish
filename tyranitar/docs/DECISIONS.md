@@ -336,3 +336,9 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-29: the Integrator confirms ladder replacement, after its checks (Integrator, 00:07 UTC)
 - Each new version that passes ours and its checks (tests, timing on the ladder machine without AMX, practice games) replaces the previous one on
   both ladders once merged. It says the owner told the Dragonite and Salamence sessions the same.
+
+## 2026-12-29: leaks1 finished, the gate held, cand14 goes to its match (session)
+- 2,800 rows: trust=1.5 +0.29 ± 0.27 a decision against v1.12 (even games +0.18 ± 0.38, odd +0.40 ± 0.38), ahead on both halves, so built and
+  matched; rule unchanged. No other setting is shown to differ; Salamence v1.5 itself +0.17 ± 0.38.
+- Read: no large general fault in our choices; what there is sits on turns 2-3 (+1.18 ± 0.83, one of many categories, provisional).
+- If cand14 fails, the next lead is turns 2-3.
