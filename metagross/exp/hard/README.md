@@ -24,7 +24,9 @@ Run: `exp/hard/run.sh` from `metagross/` (stages already done are skipped); outp
 ## First run (Dec 29)
 
 8,000 games with Salamence (ours 51.1%), 5,854 positions kept. Aimed against plain **50.6% ± 1.3** (4,000 games), aimed against n122 **50.8% ± 1.9**
-(2,000). By the rule: *open*, so one repeat. The other matches are in `data/hard/log.txt` until recorded here.
+(2,000). By the rule: *open*, so one repeat.
+For information, 2,000 games each: plain against n122 49.9% ± 1.8; against Salamence v1.1's network and search aimed 49.6% ± 1.8, plain 48.8% ± 1.9,
+n122 50.9% ± 1.8: no sign that the aimed network does better where it was aimed.
 
 ## The repeat (written before it started)
 
