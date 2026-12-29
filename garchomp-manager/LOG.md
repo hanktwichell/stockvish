@@ -936,3 +936,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Count:** 15 levers finished, 1 kept (the builder counts `w4` in battle and at preview as one: 14, 1 kept).
 - **Final build fixed:** `g2`, `r8` (`dcc70495`) with 8 bits, `c128` (`aff47bdc`) at preview. No change until the first try of the strength test is over, except for a fault.
 - **Next:** clean units 20 to 40 (running since 13:30, about 14:45), team draw once, the builder's package, my check, go.
+
+## 2026-12-29 14:12: Teams drawn, checked
+- **Drawn once by the builder (13:53):** 175 usable fresh teams since Dec 24; 100 for the final test by hash order, 75 for the first try (at least 70 asked).
+- **Checked by me:** hash of `try1.txt`, 75 different sixes, no overlap with any team file on the builder's branch, Salamence's branch or v1.6 (3,016 known sixes). That no six is in both parts is the builder's word; the reserved teams aren't public.
+- **Risk raised:** the reserved 100 exist only on the builder's machine. Asked for everything needed to draw the same 100 again to be committed (event ids, command, commits, hash).
+- **Clean games:** units 20, 23, 26, 29, 32, 34, 36, 38, 40 without a fault; rest running.
