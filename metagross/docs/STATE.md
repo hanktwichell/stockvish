@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-29 23:16 UTC
+Updated: 2026-12-29 23:45 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -8,7 +8,7 @@ Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from s
 v0.3 (opponent memory, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
 Memory on open sheets: not shown. A better-weighed team preview: not shown. Expecting people's choices: not shown.
-Now: teaching the network the search's own judgement (`exp/distil`).
+Teaching the network the search's own judgement: no gain. Now: can a larger network learn it (offline, `exp/distil`)?
 
 ## Versions
 Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd5904ca6639b4591aafac049f2ef03efc`.
@@ -28,10 +28,10 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-**Teaching the network the search's judgement**: why, trial and rule in [`../exp/distil/README.md`](../exp/distil/README.md).
-From `metagross/`, after building it: `exp/distil/run.sh` (about 2.5 hours, started 21:06 UTC Dec 29; restarted 23:05 for its last two matches; run it again after a stop, finished stages are skipped). Output `data/distil/`, this machine only.
+**Can a larger network learn the search's judgement?** Offline training only; rule in [`../exp/distil/README.md`](../exp/distil/README.md), last section.
+From `metagross/`: `exp/distil/big.sh` (about 1.5 hours, started 23:45 UTC Dec 29; needs `data/distil/g?.rec` from `exp/distil/run.sh`, this machine only; a stop loses the training).
 
-**Finished Dec 29:** expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
+**Finished Dec 29:** the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
 ## Next steps
 1. The trial above and its rule. Search time and search settings gave nothing: these engines are limited by their networks.

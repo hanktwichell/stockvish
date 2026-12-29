@@ -25,3 +25,12 @@ Held-out positions of the 90,000 games (`held.py`, `fit.py`), loss against resul
 - The distance is not the search's noise (`src/bin/twice.rs`): two 32-step searches of one position differ by 0.057, two 400-step ones by 0.029, and n122 from the 400-step search by 0.117.
 - The search's imagined turns draw fresh dice, so it does not see the real game's (`Search::play`).
 What is left: the network's size or inputs can't express what a short look ahead sees. Both were tried before only on noisier targets.
+
+## Result (Dec 29, 23:41 UTC): dropped
+`search` against n122 **50.3% ± 1.3**, against `result` 50.4% ± 1.3 (4,000 games each). Under 50.5%: dropped by the rule, no repeat.
+The control is worth noting: `result` is worse by 0.0086 of loss than `search`, yet scores level with it. A better value of that size does not show in games at 100 steps.
+
+## Next: can a larger network see it? (offline only, rule written before the training)
+The same 90,000 games, search values only, from scratch: 128 wide, 4 layers, 5,000 steps (`big.sh`). Read with `held.py`'s sum on the held-out positions.
+- Distance from the search 0.090 or more (n122 0.0994, noise of the search itself about 0.04): size is not what is missing; dropped, no games.
+- Under 0.090: matches at **equal time**, not equal steps, since it costs about five times as much a position.
