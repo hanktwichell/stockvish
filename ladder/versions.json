@@ -675,7 +675,8 @@
    "start": "2026-12-29T02:47:24Z",
    "end": null,
    "accounts": [
-    "StockvishDragonite"
+    "StockvishDragonite",
+    "Stockvishy"
    ],
    "engine": "669ed34",
    "player": "Salamence v1.6 now chooses the team preview as well as the moves, with a network trained on our ladder games mixed into the preview; v1.13’s opening book still comes first where it has a page",
@@ -695,6 +696,36 @@
       "start": "2026-12-29T06:30:39Z",
       "end": null,
       "why": "v1.9, v1.12 and v1.13 have played the same team, so the four versions can be compared"
+     }
+    ]
+   },
+   "side": {
+    "account": "Stockvishy",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "vishy1",
+      "team": "Mega Salamence + Kingambit + Arcanine-Hisui; Dragonite spreads",
+      "style": "cautious",
+      "start": "2026-12-29T19:14:09Z",
+      "end": null,
+      "why": "rated 1804 ± 20 (144-106) in the search for the best team and play style, the best pair there; now with Dragonite’s own spreads"
+     },
+     {
+      "arm": "vishy2",
+      "team": "Team A (run5 built-02)",
+      "style": "cautious",
+      "start": "2026-12-29T19:14:09Z",
+      "end": null,
+      "why": "rated 1801 (145-105) in the search, second best"
+     },
+     {
+      "arm": "vishy3",
+      "team": "Mega Raichu-Y + Mega Salamence + Basculegion (match-built)",
+      "style": "cautious",
+      "start": "2026-12-29T19:14:09Z",
+      "end": null,
+      "why": "rated 1794 (142-108) in the search, third best"
      }
     ]
    }
@@ -1993,6 +2024,11 @@
    "date": "2026-12-29T07:46:00Z",
    "takes_effect": "now",
    "change": "Salamence v1.6 takes over best of three on StockvishSalamence from v1.2, with the same team (Mega Tyranitar Sand), as the owner asked of every new version."
+  },
+  {
+   "date": "2026-12-29T19:14:09Z",
+   "takes_effect": "now",
+   "change": "Stockvishy plays Dragonite v1.14.1 with the three best teams from its search, all cautious, 250 games each, shuffled together."
   }
  ]
 }

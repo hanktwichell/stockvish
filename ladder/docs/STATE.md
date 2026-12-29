@@ -17,7 +17,7 @@ The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v
 | StockvishSalamence | v1.6 (`8b0896f8a`) since 07:07 UTC Dec 29, Team S Snow, 250 games. Before: v1.4 (`a2f16218e`) | v1.6, Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`), new memory of its own, since 07:46 UTC Dec 29. Before: v1.2 (`975289046`), 583-417 matches |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Team A (run5 built-02, `team-01.txt`) since 17:52 UTC Dec 28, 250 games; memory of opponents on | v0.2 (`7c52c5f27`), Team S |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.4 (`e76db8861`) since 06:19 UTC Dec 29, v1.3 (`476681597`) from 09:38 UTC Dec 28, v1.2 (`1149bb506`) from 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
-| Stockvishy | **Idle since 19:21 UTC Dec 27**: the search for the best team and play style on Dragonite v1.5 (`059d7bc3`, `grid.sh`) is finished. What it plays next is a question for the owner. | none |
+| Stockvishy | Since 19:20 UTC Dec 29 (the owner: "yes, start stockvishy with those three teams"): Dragonite v1.14.1, cautious, with d-09 (Mega Salamence + Kingambit + Arcanine-Hisui, Dragonite spreads), team-01 (Team A) and x-match-basculegion, 250 games each, dealt together (arms `vishy1`-`vishy3`, `vishy.sh`, `vishy.json`; `side` in `versions.json`), reading the shared memory. When all 750 are played it stops; what follows is a question for the owner. | none |
 | Stockvish Bot | Idle; kept for Garchomp's early games | none |
 | Stockvish 1.0 | Idle until it has Showdown's bot rank | none |
 
@@ -118,6 +118,7 @@ for b in stockvishdragonite stockvishtyranitar stockvishsalamence stockvishmetag
   CONC=1 setsid nohup bash $S/bo3.sh $b >> $S/ladder-$b-bo3.log 2>&1 < /dev/null &
 done
 # Stockvishy's grid.sh is finished: not started again
+(CONC=3 setsid nohup bash $S/vishy.sh >> $S/ladder-vishy.log 2>&1 < /dev/null & disown)
 CONC=3 setsid nohup bash $S/ditto.sh >> $S/ladder-stockvishbot-random.log 2>&1 < /dev/null &
 CONC=2 setsid nohup bash $S/ditto-singles.sh >> $S/ladder-stockvishditto-singles.log 2>&1 < /dev/null &
 setsid nohup bash $S/sync-main.sh loop >> $S/sync-main.log 2>&1 < /dev/null &
