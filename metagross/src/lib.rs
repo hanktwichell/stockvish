@@ -7,6 +7,7 @@ pub mod net;
 pub mod rec;
 pub mod search;
 pub mod setmem;
+pub mod starts;
 pub mod tile;
 pub mod preview;
 pub mod player;

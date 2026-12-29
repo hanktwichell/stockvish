@@ -259,3 +259,7 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - **Memory against Salamence v1.1, closed sheets, full time, six returning teams: +9.3 [+3.8, +14.8]** (300-300 without, 356-244 with; 300 shared pairs, clean; `results/memory/README.md`). v1.1 does not remember us. v1.2 started 09:47 UTC, v1.3 next.
 - **Memory against Salamence v1.2, which remembers us, same setting: +8.3 [+3.1, +13.6]** (247-353 = 41.2% without, 297-303 = 49.5% with; 300 shared pairs, clean). Without memory we lose to it; with memory about level. v1.3 started 14:40 UTC.
 - **Memory against Salamence v1.3, which remembers us, same setting: +8.5 [+3.2, +13.8]** (223-377 = 37.2% without, 274-326 = 45.7% with; 300 shared pairs, clean). v1.1 to v1.3 together +8.7 [+5.5, +11.9]. The gain in v1.3's last third is +1.5 [-8.1, +11.1]; the drop is not shown (-10.5 ± 11.5). With memory we still lose to v1.3. This series is complete; nothing is running.
+- **v0.3 on the ladder** (integrator, PR 3): Team S 141-109, +122 ± 74 over v0.2 allowing for opponents; Team A Fake Out 130-120, -17 ± 80; Raichu-Y + Staraptor 136-114.
+
+## Dec 29: a stronger network, small trial
+- Started 06:40 UTC: self-play from positions where our win chance fell in games lost to Salamence, against as much ordinary self-play (`exp/hard/README.md`, rule set beforehand). New: `gen starts=FILE startp=P`, `src/starts.rs`, `panel/src/bin/hard.rs`; the training teams made again by `exp/hard/teams.py`.

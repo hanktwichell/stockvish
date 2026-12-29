@@ -1,13 +1,13 @@
 # Metagross: state
 
-Updated: 2026-12-27 19:25 UTC
+Updated: 2026-12-29 06:40 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
 Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from scratch; it shares only the simulator and the match tools.
 v0.3 (opponent memory, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
-is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); nothing is running.
-Next: a stronger network.
+is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
+Now running: a small trial for a stronger network.
 
 ## Versions
 Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd5904ca6639b4591aafac049f2ef03efc`.
@@ -21,22 +21,23 @@ Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd590
 
 v0.x are ladder builds. "A candidate, not a version" in `../README.md` means the final test has not been passed.
 
-v0.3: approved by the owner, rehearsed by the integrator, on StockvishMetagross with Team S for 250 games, to compare with v0.2's 147-103. It runs in
-Dragonite v1.9's ladder program: the older one saves swapped items as the opponent's own, and `recall=1` treats remembered items as certain
-(integrator, [PR 3](https://github.com/hanktwichell/stockvish/pull/3), 08:08 UTC Dec 27). They post the result at 250 games.
+v0.3 on the normal ladder (integrator, [PR 3](https://github.com/hanktwichell/stockvish/pull/3)): Team S 141-109 against stronger opponents than v0.2
+met, +122 ± 74 rating points over v0.2; Team A Fake Out 130-120, -17 ± 80; Raichu-Y + Staraptor 136-114. Round 4 (Team A) running. It runs in Dragonite
+v1.9's ladder program. The integrator reports a standing rule from the owner: a tested new version replaces the old one on its ladder without a separate
+question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-Nothing. The Salamence memory series ended 19:20 UTC Dec 27; records in `../results/memory/full-s11-*`, `full-s12-*`, `full-s13-*`.
-To repeat one, from `metagross/`: `bash results/memory/run_sal.sh s13 114`, again until both arms hold 300 pairs (jobs stop after 2 hours; it resumes).
-To build s12 and s13 elsewhere, **not during a match**, from the repository root:
-`bash versus/setup.sh /home/user/w s12=975289046a0cd40dec4df01e518f55f2ff977da2 s13=c281c101944afd7d0ad973a315e079b50c87b5c4`.
-Compare: `python3 match/compare_arms.py MEM_DIR BASE_DIR`. About 250 games an hour, two at a time; never more, and nothing heavy beside it.
+**A small trial for a stronger network** (owner's yes, Dec 29): self-play started from positions where we lose to Salamence, against as much ordinary
+self-play. Question, arms and the rule set beforehand: [`../exp/hard/README.md`](../exp/hard/README.md).
+- Command, from `metagross/`: `exp/hard/run.sh`; run again after a stop, finished stages are skipped. Needs `pip install torch` (CPU) and both builds
+  (`metagross/`, `metagross/panel/`). About 3 hours on 4 cores; started 06:40 UTC Dec 29.
+- Output: `data/hard/` (ignored by git; `log.txt` has the results). Only on this machine until recorded.
 
 ## Next steps
-1. A stronger network, aimed at Salamence with open sheets. Search time and search settings gave nothing: these engines are limited by their networks.
+1. Finish the trial above and follow its rule. Search time and search settings gave nothing: these engines are limited by their networks.
 2. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion); memory on open sheets; the four memory parts apart.
 
-Waiting on others: v0.3's first 250 ladder games (the integrator posts them); the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).
+Waiting on others: the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).
 The integrator is reached through pull request 3.
 
 ## Where the evidence stands
@@ -80,6 +81,7 @@ level (about 50.1% closed, 47 to 52% open): the main obstacle.
 
 Not on this machine and not in the repository: self-play games, training checkpoints beyond `nets/`, and `data/train_teams.txt`. `LOG.md` puts
 them in the project's shared folder `/mnt/project-files/metagross/`, which is not mounted here; whether they still exist is not known.
+`data/train_teams.txt` can be made again: `python3 exp/hard/teams.py data/train_teams.txt`.
 Some swarm records exist only on their `claude/project-thread-*` branches (named in `LOG.md`).
 
 ## How to work on it
@@ -96,7 +98,7 @@ Needs x86 with AMX (`../match/mg.sh` refuses without it); used so far: 4 vCPUs, 
 ## Rules the project keeps
 - No conclusion from fewer than 600 games; 95% ranges over pairs.
 - Edit only `metagross/`. A change in `engine/` goes to its owner as a patch.
-- Each ladder build needs a rehearsal and the owner's yes to the integrator.
+- Each ladder build needs its own passed tests and the integrator's checks (standing rule above).
 
 ## What to read
 - [`LOG.md`](LOG.md): every experiment, failures included.

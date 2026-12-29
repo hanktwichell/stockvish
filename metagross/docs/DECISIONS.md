@@ -63,3 +63,12 @@ three stays on v0.2. [PR 3 comment](https://github.com/hanktwichell/stockvish/pu
 ## 2026-12-27 · v0.3 on the normal ladder (owner)
 **What:** `54f7c92e6` with opponent memory, Team S, 250 games from 07:40 UTC; best of three stays on v0.2. Runs in Dragonite v1.9's ladder program.
 **Why:** the evidence in the entry of Dec 26 that proposes it; the integrator's rehearsal found no faults. Approved to the integrator, and again in this project's session.
+
+## 2026-12-29 · Development goes on without asking at each step (owner)
+**What:** "you dont need my approval to continue your quest developing this engine". Read as: experiments, training and tests inside `metagross/`.
+Not read as covering pull requests, `engine/`, or best-of-three changes the integrator says need the owner.
+
+## 2026-12-29 · Small trial: self-play from positions lost to Salamence (owner)
+**What:** `../exp/hard/README.md`, rule fixed before any result. **Loosens** "nothing is trained on games with Salamence" (Dec 25): the positions are
+used as starting points, but no move, value or result of Salamence. The owner was asked for a trial aimed at those positions and said yes.
+**Why:** more time, search settings, larger networks and other self-play gave nothing; what the network is shown is what is left.
