@@ -268,3 +268,8 @@ entry that overturns one names it.
 - What: the owner's words: "yes, replace v1.4 with v1.6 on the ladder". The integrator has been asked: v1.4 finishes its current round, then the crate's tests and practice games there, then `8b0896f8a` with Team S Snow, 250 games. Not yet confirmed by the integrator.
 - Covers v1.6 only; later versions are asked for separately.
 - Decided: owner.
+
+## D58. New numbered versions replace the previous one on the ladder without a separate question (Dec 29, 00:03). Overturns "ask before each switch" and D57's "v1.6 only"
+- What: the owner's words: "you should always be replacing the previous version on ladder every time a new version comes out". A Salamence version that has passed its tests and has its number goes to the integrator for the ladder. It has to run in time on the ladder machine and be tested at its speed; the integrator's checks there stay, and the old version stays if they fail. A version only better on machines with AMX isn't a new version for the ladder.
+- Does not cover other engines, new teams or spending.
+- Decided: owner.

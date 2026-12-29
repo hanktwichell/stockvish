@@ -6,18 +6,21 @@ Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "St
 ## In short
 A third VGC doubles engine (Reg M-D only) beside Dragonite and Tyranitar. v1.4 is on the ladder. **v1.6 is final and numbered (`8b0896f8a`), for machines without AMX only** (`pvgrid=1`); v1.5 is too slow at preview
 there. **The owner approved replacing v1.4 with v1.6 on the ladder** (00:03 Dec 29: "yes, replace v1.4 with v1.6 on the ladder"). The integrator has been asked and hasn't confirmed; v1.4 plays on until the switch there
-(first its current round, then the crate's tests and practice games). The yes covers v1.6 only.
-**v1.7 has no number. For the ladder machine nothing in it is shown better than v1.6.** It is now possible only as a version for machines with AMX, compared with v1.5; its last test is running.
+(first its current round, then the crate's tests and practice games). Since then a standing instruction covers later numbered versions too (below).
+**v1.7 has no number. For the ladder machine nothing in it is shown better than v1.6.** It is now possible only as a version for machines with AMX, compared with v1.5 (and then not for the ladder); its last test is running.
 
 **Goal (owner's brief):** beat each of Dragonite v1.5 and v1.6, Tyranitar v1.2 and v1.3, in closed-sheet games in real Showdown, 2 s a move, 8 s preview,
 same hardware, at least 65% each with the lower 95% bound above 60%, over 2,000+ paired games each on teams never trained or tuned on. **No version has met it.**
 
-**Constraints:** Reg M-D only. No Showdown logins or live games by this session (only the integrator runs ladder accounts, after the owner approves).
+**Constraints:** Reg M-D only. No Showdown logins or live games by this session (only the integrator runs ladder accounts; for new versions see the standing instruction below).
 No spending without the owner's yes. Opponents' names never in the repository. No edits to other projects' folders. Push only to this branch.
 A version number is given only after its tests pass, and never changes.
 
 **Owner's standing requests:** carry v1.5 through tests, ladder and ladder results; report v1.2/v1.3/v1.4 ladder results; keep going through v1.10; keep going until v1.6 is built and tested (08:56 Dec 27).
-The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it passes; from v1.6 ask before each switch (v1.6's switch: approved 00:03 Dec 29).
+The owner approved the shared memory for v1.4. v1.5 may go on the ladder if it passes; 
+**Standing instruction (00:03 Dec 29):** "you should always be replacing the previous version on ladder every time a new version comes out". A Salamence version that has passed its tests and has its number goes to the
+integrator for the ladder without a separate question (replaces "ask before each switch"). It has to run in time on the ladder machine and be tested at its speed; the integrator's checks there stay, and the old version
+stays if they fail. One that is only better with AMX isn't a new version for the ladder. It doesn't cover other engines, new teams or spending.
 
 ## Versions
 | Version | State | Build from | Settings, network files (sha256 start) | Evidence |
@@ -69,7 +72,7 @@ target/release/arena sal:nets/v15-preview.bin:ms=400:floor=1:w8=1 sal:nets/v15-b
 ### Ladder (other machine, run by the integrator)
 - v1.4: Team S Snow 158 of 250 (63.2%); Team A Fake Out 145 of 250 (58.0%), over. Third round (Mega Raichu-Y and Mega Staraptor Tailwind team, 250 games) began 11:51 Dec 28; 90 of 140 (64.3%) at 23:02, not finished.
 - **v1.6 replaces v1.4** (owner's yes, 00:03 Dec 29). Asked of the integrator, not confirmed yet: v1.4 finishes its current round (250 games), then the crate's tests and practice games on the ladder machine, then `8b0896f8a`
-  (settings: [HANDOFF.md](HANDOFF.md), v1.6) with Team S Snow, 250 games. Later versions are asked for separately.
+  (settings: [HANDOFF.md](HANDOFF.md), v1.6) with Team S Snow, 250 games. Later numbered versions need no separate question (standing instruction, above).
 
 ### Other projects
 - Versus, v1.5 (final 10:47 Dec 28, with tiles): Tyranitar v1.12 closed 57.5% ± 2.2, open 56.2% ± 2.3; Dragonite v1.13 closed 55.2% ± 2.2, open 54.7% ± 2.0; a gain in closed games isn't shown. v1.6 needs no games on AMX machines.
@@ -87,7 +90,7 @@ target/release/arena sal:nets/v15-preview.bin:ms=400:floor=1:w8=1 sal:nets/v15-b
 1. **Integrator:** to confirm the v1.6 switch and carry it out (Ladder, above). Then follow v1.6's ladder results and report them to the owner.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** read the AMX test (Running now, 1) by its rule. If it passes: a new locked team set (`tools/heldout.py`), the Showdown match against the newest Dragonite and Tyranitar (compared with v1.5), then the number.
+4. **v1.7:** read the AMX test (Running now, 1) by its rule. If it passes: a new locked team set (`tools/heldout.py`), the Showdown match against the newest Dragonite and Tyranitar (compared with v1.5), then the number. Such a v1.7 is for AMX machines only, so it does not go to the ladder.
    If not: no v1.7 from this work. Give the Garchomp builder the commit if v1.7 is frozen.
 5. Late rounds against Tyranitar v1.10: not seen in our own `final2` matches (v1.4 +6.3 ± 7.0, v1.5 +3.3 ± 7.4 points, second half minus first); nothing changed for it.
 
