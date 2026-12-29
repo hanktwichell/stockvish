@@ -23,3 +23,6 @@ preview, same network, 4,000 games (`run.sh`, seeds 501 to 504). **Rule, written
 - *Otherwise*: 4,000 more games (seeds 505 to 508), then on both together: go on only if the range is above 50%.
 
 **First 4,000 games (18:15 UTC): 50.3% ± 1.4** (50.0, 50.6, 50.0, 50.6 by seed). By the rule, 4,000 more: `run.sh 505`.
+
+**Second 4,000 (19:43 UTC): 50.6% ± 1.4** (50.3, 50.9, 51.3, 49.7). **All 8,000: 50.4% ± 1.0. Not shown, so by the rule it goes no further:** `share` stays
+in the code, off. If it gains anything, it is under 1.5 points at this setting. Better estimates of the plans did not make a visibly better choice of plan.

@@ -81,3 +81,6 @@ used as starting points, but no move, value or result of Salamence. The owner wa
 **Why:** memory is the only thing that has gained lately, and best of three still plays without it. Memory of one set alone showed nothing (`../results/sets/`);
 opponents who return are a different case.
 **Outcome:** -1.3 [-6.2, +3.5], not shown: best of three stays without memory; no v0.4 from this.
+
+## 2026-12-29 · The better-weighed team preview stays off (session, by the rule set beforehand)
+**Outcome:** with `share=1` the estimates of plan pairs are clearly better (`../exp/preview/README.md`), play 50.4% ± 1.0 over 8,000 games.

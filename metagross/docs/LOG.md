@@ -268,3 +268,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - Next, from about 11:30 UTC: opponent memory on open sheets (`results/memory/README.md`, "Open sheets"), for the best-of-three ladder.
 - 16:10 UTC: memory on open sheets against Salamence v1.3, 300 pairs an arm: 43.2% with, 44.5% without, **-1.3 [-6.2, +3.5]: not shown.** Best of three stays on v0.2's play.
 - 16:50 UTC: the team preview's evidence measured (`exp/preview/README.md`): averaging a search with the first guess is worse than the search alone (6.4 against 5.5 points of error). New option `share=1` weighs them as measured and corrects similar plans too; simulator match started, rule set beforehand.
+- 19:43 UTC: `share=1` against the present preview, 8,000 simulator games: **50.4% ± 1.0**, not shown; stays off.
