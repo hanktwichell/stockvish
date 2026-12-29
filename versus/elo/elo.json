@@ -1,5 +1,5 @@
 {
- "updated": 1798542611,
+ "updated": 1798543211,
  "ref": "d15",
  "engines": [
   {
@@ -15,7 +15,7 @@
   {
    "key": "s15",
    "name": "Salamence v1.5",
-   "elo": 1954,
+   "elo": 1953,
    "pm": 25,
    "ladder": 0,
    "matches": 6750
@@ -33,15 +33,15 @@
   {
    "key": "s16",
    "name": "Salamence v1.6",
-   "elo": 1950,
+   "elo": 1948,
    "pm": 30,
-   "ladder": 53,
+   "ladder": 55,
    "matches": 2250
   },
   {
    "key": "d114",
    "name": "Dragonite v1.14",
-   "elo": 1940,
+   "elo": 1939,
    "pm": 26,
    "ladder": 0,
    "matches": 4500
@@ -49,7 +49,7 @@
   {
    "key": "d1141",
    "name": "Dragonite v1.14.1",
-   "elo": 1931,
+   "elo": 1930,
    "pm": 27,
    "ladder": 27,
    "matches": 4500
@@ -57,22 +57,12 @@
   {
    "key": "t111",
    "name": "Tyranitar v1.11",
-   "elo": 1921,
+   "elo": 1920,
    "pm": 22,
    "ladder": 146,
    "matches": 6750,
    "only": 1986,
    "onlypm": 61
-  },
-  {
-   "key": "d113",
-   "name": "Dragonite v1.13",
-   "elo": 1917,
-   "pm": 26,
-   "ladder": 251,
-   "matches": 4500,
-   "only": 2151,
-   "onlypm": 50
   },
   {
    "key": "s12",
@@ -85,11 +75,21 @@
    "onlypm": 47
   },
   {
+   "key": "d113",
+   "name": "Dragonite v1.13",
+   "elo": 1916,
+   "pm": 26,
+   "ladder": 251,
+   "matches": 4500,
+   "only": 2151,
+   "onlypm": 50
+  },
+  {
    "key": "t112",
    "name": "Tyranitar v1.12",
    "elo": 1902,
    "pm": 23,
-   "ladder": 861,
+   "ladder": 864,
    "matches": 13500,
    "only": 1980,
    "onlypm": 25
@@ -127,7 +127,7 @@
   {
    "key": "t19",
    "name": "Tyranitar v1.9",
-   "elo": 1865,
+   "elo": 1864,
    "pm": 20,
    "ladder": 269,
    "matches": 6750,
@@ -155,16 +155,6 @@
    "onlypm": 24
   },
   {
-   "key": "s11",
-   "name": "Salamence v1.1",
-   "elo": 1839,
-   "pm": 21,
-   "ladder": 501,
-   "matches": 4500,
-   "only": 1871,
-   "onlypm": 32
-  },
-  {
    "key": "d17",
    "name": "Dragonite v1.7",
    "elo": 1839,
@@ -173,6 +163,16 @@
    "matches": 7750,
    "only": 1874,
    "onlypm": 41
+  },
+  {
+   "key": "s11",
+   "name": "Salamence v1.1",
+   "elo": 1838,
+   "pm": 21,
+   "ladder": 501,
+   "matches": 4500,
+   "only": 1871,
+   "onlypm": 32
   },
   {
    "key": "s10",
