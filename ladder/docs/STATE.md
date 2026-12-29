@@ -12,7 +12,7 @@ The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v
 
 | Account | Normal ladder | Bo3 |
 |---|---|---|
-| StockvishDragonite | Dragonite v1.13 (`c3614310b`) since 04:43 UTC Dec 28, cautious, Team S + Basculegion + Regidrago, 250 games; v1.14.1 next, by itself | v1.14.1, greedy, new Team S since 02:47 UTC Dec 29 (`setup/switch/d1141-bo3-*`). Before: v1.13 43-14, v1.9 103-47 matches with it |
+| StockvishDragonite | Dragonite v1.14.1 (`669ed34fa`) since 06:31 UTC Dec 29, cautious, Team S + Basculegion + Regidrago, 250 games. Before: v1.13 183-67 with it | v1.14.1, greedy, new Team S since 02:47 UTC Dec 29 (`setup/switch/d1141-bo3-*`). Before: v1.13 43-14, v1.9 103-47 matches with it |
 | StockvishTyranitar | Tyranitar v1.12 (`fb5280ef8`) since 14:30 UTC Dec 27; now Mega Floette Goodstuff (Kingambit) with its own spreads (`t-forge-floette-kingambit.txt`), 250 games since 01:54 UTC Dec 29 | v1.12, Team S with Tyranitar's spreads, `TYR_LADDER=open` |
 | StockvishSalamence | v1.4 (`a2f16218e`), Mega Raichu-Y + Mega Staraptor Tailwind since about 11:50 UTC Dec 28, 250 games | v1.2 (`975289046`), Mega Tyranitar Sand (`setup/teamfiles/team-10.txt`) |
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), Team A (run5 built-02, `team-01.txt`) since 17:52 UTC Dec 28, 250 games; memory of opponents on | v0.2 (`7c52c5f27`), Team S |
@@ -65,6 +65,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 - **Dragonite v1.14 (`57d75356d`) was withdrawn on Dec 28**: its preview needs AMX and makes only a median of 17.5 searches in 8 s on the ladder machine, against 75 in its matches. Time every new build here before a switch.
 - **Dragonite v1.13 plays best of three since 18:02 UTC Dec 28** (arm `bo3-3`, greedy, Team S + Basculegion + Regidrago; owner's yes, Dec 27, 22:00 UTC). v1.9 finished at 103-47 matches with the same team; Team A had 253-171. First 8 games of v1.13: no faults. That Salamence chooses its moves shows in the notes of a decision: `sims, steps, worlds, depth` is Salamence's, `sims, rows, cols, dets` would be Dragonite's own.
 - **Ditto singles 1.4** (`e76db8861`, merged at `5d772611d`) on the ladder since 06:19 UTC Dec 29 (owner's standing rule for Ditto; `setup/switch/singles14-switch.sh`). New network, and the setting `read=0.3` in place of `read=1`. Its own match against 1.3: 52.1% of 2,366 games (95%: 50.2 to 53.9). Checked here: builds, tests pass, same speed as 1.3, 6 practice games without a fault. Send its session the figures at about 250 and 500 games.
+- **Dragonite v1.13 finished at 183-67** with the new Team S (06:30 UTC Dec 29), no faults. Not shown stronger: `ladder_fit.py` gives -99 ± 97 against v1.9 (159-91) and +1 ± 80 against v1.12 (144-106), as its opponents were weaker (mean rating 1964; v1.9's 2062). f14 team 56-32, the rest 127-35. v1.14.1 took its place by itself at 06:31 UTC.
 
 ## Next steps
 1. Repeat the combined-bot test on newer games (see above).
