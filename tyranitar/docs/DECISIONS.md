@@ -342,3 +342,10 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   matched; rule unchanged. No other setting is shown to differ; Salamence v1.5 itself +0.17 ± 0.38.
 - Read: no large general fault in our choices; what there is sits on turns 2-3 (+1.18 ± 0.83, one of many categories, provisional).
 - If cand14 fails, the next lead is turns 2-3.
+
+## 2026-12-29: v1.12's third normal-ladder round, and a check on regular opponents (Integrator's figures; session's checks)
+- Team A (run5 built-02): 155-95, no fault. Integrator's fit (allows for opponents): -114 ± 96 against v1.10 with the same team (152-99), -105 ± 72
+  against v1.12's own Team S round (158-92). Three rounds, none shows v1.12 ahead of v1.9 or v1.10; this one points the other way.
+- The session's quick fit on the same games: -37 against v1.10 (no error). Few different opponents (15 and 17), so such fits lean on few accounts.
+- No sign that regular opponents learn to beat us since v1.11 always plays the likeliest move (won minus expected, by times met).
+- Next round, started by the Integrator: `t-forge-floette-kingambit` with our spreads, 250 games.

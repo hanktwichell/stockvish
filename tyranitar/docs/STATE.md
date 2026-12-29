@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-29 00:33 UTC
+Updated: 2026-12-29 01:55 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
@@ -27,7 +27,7 @@ Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `drago
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17.
 
 ## Running now
-**`S/w14/go14.sh`: `cand14`'s match, running** since 00:32 UTC Dec 29, due about 03:10. `bash S/v11/match.sh m14 cand14 te40 133000 134000 20`: 1,600
+**`S/w14/go14.sh`: `cand14`'s match, running** since 00:32 UTC Dec 29, due about 03:15 (20 of 40 parts done at 01:54). `bash S/v11/match.sh m14 cand14 te40 133000 134000 20`: 1,600
 games against v1.12, 2 s, half open and half hidden, 100 tournament teams. Read `python3 S/w14/match14.py`; marker `match14.done`.
 - `cand14`: "trust" (how many looks a cell's first estimate counts for against the deeper positions under it) changed in `src/player.rs`,
   `choose_worlds` only; preview and replacements unchanged. Source `S/exp14/tyranitar` (also the `a_long_game` test fix), build `S/cand14`.
@@ -37,8 +37,7 @@ games against v1.12, 2 s, half open and half hidden, 100 tournament teams. Read 
 **The screen that picked it, `leaks1`** (finished 00:32; `python3 S/w14/leaks_read.py leaks1.txt`; scratch tool `leaks.rs`): 2,800 positions, each
 choice played out 400 times by Salamence's policy, so it leans toward Salamence. Points a decision against v1.12 at 0.5 s:
 - `trust=1.5` +0.29 ± 0.27 (even games +0.18 ± 0.38, odd +0.40 ± 0.38), the gate held; best of eight settings, so likely flattered.
-- Salamence v1.5 +0.17 ± 0.38, v1.12 at 2 s +0.21 ± 0.28, `root=40` -0.16, `root=14` -0.18, `one=8:joint=14` +0.06, `explore=0.25` +0.09,
-  `widen=0.4` +0.01, `hold=2:shy=0.02` +0.04.
+- Salamence v1.5 +0.17 ± 0.38, v1.12 at 2 s +0.21 ± 0.28, `root=40` -0.16, `root=14` -0.18, four other settings +0.01 to +0.09.
 - Salamence minus ours by turn: 1 -0.58 ± 1.22, 2-3 +1.18 ± 0.83, 4-6 -0.19 ± 0.65, 7+ +0.04 ± 0.50. So no large general fault in our choices;
   what there is sits on turns 2-3 (one of many categories looked at: provisional).
 
@@ -59,16 +58,21 @@ later turns, as Salamence's judge sees it. Both engines' win estimates have abou
 So hidden information is at most a couple of points (unproven), and Salamence's people and habit settings don't explain the deficit either. The
 simulator-harness gap (3.7 ± 4.1 against normal, 1.9 ± 4.2 against all shown) is within the error: no harness fault is shown or ruled out.
 
-**v1.12 on the ladder** (Integrator, Dec 28 09:34 UTC), opponent-adjusted differences:
+**v1.12 on the ladder** (Integrator's figures), opponent-adjusted differences:
 
 | Round, 250 games | Result | Compared with |
 |---|---|---|
 | Team A-Volcarona | 130-120 | v1.11 -17 ± 75; v1.10 +23 ± 76 |
 | Team S (our spreads), mean opponent 1953 | 158-92 | v1.9, same team (175-75, mean opponent 1914): -76 ± 96, not shown different |
 | the same round | 158-92 | Salamence v1.4 with Team S Snow: **-156 ± 88, clearly behind** |
-| Team A (run5 built-02), original spreads, since 09:33 UTC | running | v1.10 went 152-99 |
+| Team A (run5 built-02), original spreads; no fault | 155-95 | v1.10, same team (152-99): -114 ± 96 |
+| the same round | 155-95 | the Team S round above (158-92): -105 ± 72 |
 
-Over 500 games **v1.12 isn't shown ahead of v1.9 to v1.11 on the ladder**: the gains in self-play and simulation haven't been showing up there.
+Over three rounds **none shows v1.12 ahead of v1.9 or v1.10, and the third points the other way**; gains in self-play and simulation haven't shown up
+there (those gains were replayed turns, not games). A quick fit of this session's (one strength per opponent account, no error): -37 against v1.10 with Team A; only 15 and 17 different opponents
+in those rounds. No sign that regulars learn to beat us since v1.11's always-likeliest move: won minus expected by times met (first, 2-4, 5-14, 15+)
+is -8.0 ± 7.8, +0.6 ± 6.5, +0.6 ± 6.2, +3.8 ± 6.1 for v1.11-v1.12 (v1.8-v1.10: -2.8, 0.0, +0.4, +3.0). Next round, started by the Integrator:
+`t-forge-floette-kingambit` with our spreads, 250 games.
 
 **v1.12 in Versus's matches** (v1.11's match settings; the score is ours; Elo 1906 ± 24; no trouble or fallbacks in the latest):
 
@@ -79,7 +83,6 @@ Over 500 games **v1.12 isn't shown ahead of v1.9 to v1.11 on the ladder**: the g
 
 Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/results/tyranitar21` to `tyranitar24/RESULTS.md` on branch
 `claude/optimistic-fermi-8y2jab`. **Salamence v1.5 is the strongest engine we have been matched with, and we are clearly behind it.**
-
 **Match settings** (Versus's): `TYR_TRUST=0.3/0.05/0.5/0.95` for open sheets (as `tyranitar23`), `0.65/0.05/0.2/0.95` for hidden; `TYR_TURN` and
 `TYR_LADDER` unset, for v1.12 as for v1.10 and v1.11.
 
@@ -87,7 +90,7 @@ Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/
 The owner's authorisation: send v1.13 to the Integrator when it passes; building through v1.14, nothing after that asked for.
 **Ladders (owner, Dec 29):** every new version that passes and is merged replaces the previous one on **both** ladders at once, no waiting for a
 250-game round and no separate yes; after v1.14 too. The Integrator confirmed (00:07): after our checks and its own (tests, timing without AMX,
-practice games), once merged; it says the owner told Dragonite and Salamence the same. v1.12 is at about 180 of 250 with Team A. Same pass rules as before
+practice games), once merged; it says the owner told Dragonite and Salamence the same. v1.12's Team A round is over (above). Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
 1. Read `cand14`'s match by the rule above. If it fails, the next lead is turns 2-3 (not a retrained judge first). Before calling a version
@@ -99,9 +102,8 @@ practice games), once merged; it says the owner told Dragonite and Salamence the
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
 - v1.12 is clearly behind Salamence v1.5 (see Running now). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
-- The v1.12 gains on ladder turns are replayed turns, not games; on the ladder v1.12 isn't shown ahead of earlier versions.
 - `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed (3 s; checks unchanged) in `S/exp13/tyra` and `S/exp14/tyranitar`, not in the repository.
-- "errors" counted in some runs are refused Protects under a hidden Imprison: harmless. Stale predictors lose value within days.
+- "errors" in some runs are refused Protects under a hidden Imprison: harmless. Stale predictors lose value within days.
 
 ## Only on this machine
 `S` = `/tmp/claude-0/s/709236539211/scratchpad`. Sizes by `du` on 2026-12-27.
@@ -143,7 +145,5 @@ For open sheets use `ots`, `mw=0.9/4/0.35`, `TYR_LADDER=open` (v1.12 on), and se
 
 ## What to read
 - [PLAYER.md](PLAYER.md): every version of the player, with evidence and what was tried and left out.
-- [../README.md](../README.md): what Tyranitar is, the spread optimizer and its commands. [METHOD.md](METHOD.md), [RESULTS.md](RESULTS.md): how the spread tuning works and its results.
-- `tyranitar/ladder/src/main.rs`, top comment: the protocol and the `TYR_*` variables.
-- [DECISIONS.md](DECISIONS.md): what was decided and why.
+- [../README.md](../README.md): what Tyranitar is, the spread optimizer and its commands. [METHOD.md](METHOD.md), [RESULTS.md](RESULTS.md): how the spread tuning works and its results. `tyranitar/ladder/src/main.rs`, top comment: the protocol and the `TYR_*` variables. [DECISIONS.md](DECISIONS.md): what was decided and why.
 - `ladder/versions.json` on `main`: what ran on the ladder and when. Branch `session-notes/tyranitar-v1.4-to-v1.6`, `docs/sessions/`: an older session's summary (2026-12-24, partly overtaken).
