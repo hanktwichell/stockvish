@@ -253,3 +253,5 @@ at 1,000 games. (An honest estimate does not show that better play was not there
   This can only show estimates that are wrong, not better choices that were missed.
 - **Round 7's 40 files were done at 01:51 UTC Dec 29**; `h3`'s training began at once (`trh3.sh`). If it passes the judge, its match is `mh3.sh`: the rule above, seeds 9301-9304 and 9401-9404, `ms=300`, the second run not played if the first is below 50% (then `h3` has failed). The local server run is `sd17.sh`.
 - **`h3` finished (02:15 UTC Dec 29) and passes the judge**: on `g7-40`, `g6-24` and `g5-8` less `h1`: result **-0.0033 ±0.0019**, policy -0.0113 ±0.0007. A third of what `h1` brought over `f4`, so a small gain at best is to be expected. The engine reads it as the trainer does (0 of 10,000 off). Its match (`mh3.sh`) began at 02:15 UTC.
+- **`h3`'s first run (9301-9304)**: 51.4% ±2.6 (1,182 games). Above 50%, so the second (9401-9404) began 04:06 UTC Dec 29; nothing is decided before both are read together.
+- **1.3 at 606 ladder games** (integrator, 03:51 UTC Dec 29): 323-283, performance **2325 ±30**, mean opponent 2296, peak 2514: 38 ±42 above 1.1, 93 ±52 above 1.2.
