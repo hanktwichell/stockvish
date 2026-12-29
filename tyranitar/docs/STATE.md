@@ -1,13 +1,13 @@
 # Tyranitar: state
 
-Updated: 2026-12-29 06:09 UTC
+Updated: 2026-12-29 09:41 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
 Tyranitar is the second engine, written from scratch; the owner's brief is strength through team-building stat-point spreads tuned to the
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
-(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13. Harness tests of why v1.12 loses to Salamence v1.5 are done: the loss comes in the turns after
-team preview, and hidden information, Salamence's settings, thinking time and teams don't explain it. The second candidate, `cand14`, also **failed**. Now: a swap test in the simulator: preview done (no clear gap), moves running.
+(`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13. Simulator swap tests say: not team preview; Salamence v1.5 chooses moves better than we do at 2 s, so **v1.13 rebuilds how we choose moves**. The
+second candidate, `cand14`, also **failed**. Running: a test of whether the gap is their search or their judge.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -27,37 +27,25 @@ Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `drago
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17.
 
 ## Running now
-**`S/w14/swap.sh`: the swap test**, detached since 03:15 UTC Dec 29: simulator, everything known, Versus's 15 teams, 4 threads, new spec
-`mix=PREVIEW|MOVES`. Outputs not pushed (games in `.err`). A partial arm can't resume; rerun `swap.sh` and finished arms are skipped.
-- (a) `swap_pv` **done ~06:09**: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against v1.12's own preview (7.5 s) with the same
-  moves: **49.7% ± 2.4** for the Salamence-preview side over 1,600 games, no errors. Not clearly ahead, so **v1.13 doesn't rebuild team preview** on this
-  evidence. Limits: open information only, moves at 0.5 s; a gap under about 2 points can't be excluded.
-- (b) `swap_mv` **running** since ~06:09: Salamence v1.5's moves against ours, both 2 s, same random fours and leads; 1,200 games, seed 7402; due about
-  09:30. Result `swap_mv.txt`, marker `swap_mv.done`. (Dec 28's version: ours 46.7% ± 3.5, 600 games, other teams.)
-- **Rule, fixed beforehand:** Salamence clearly above 50% here: v1.13 rebuilds the move search/judge; if not, look in the harness and match setup.
+**`S/w14/swap2.sh`, arm `swap_oj`, running** since 09:40 UTC Dec 29, due about 13:20: Salamence's search and move-choosing network with **our judge**
+valuing positions (new panel option `:other=1`; patch in `S/w14/root/salamence/src/player.rs` and `panel/src/main.rs`, **not pushed**) against our whole
+engine, 2 s, the same 1,200 games as `swap_mv` (seed 7402, `same`). Result `swap_oj.txt`, marker `swap_oj.done`.
+- **Rule, fixed beforehand:** clearly above 50%: their search/menus (policy) are better, v1.13 rebuilds the search around a learned move-choosing
+  network. Not above 50% and clearly below `swap_mv` on the same games: their judge is what gains, v1.13 rebuilds the judge. In between: undecided,
+  more games before choosing.
 
-**Last match, `m14`** (`cand14` against v1.12, 2 s, 100 tournament teams; `python3 S/w14/match14.py`): 763-837, **47.7% ± 2.4, z -1.85**; open 46.5 ± 3.5,
-hidden 48.9 ± 3.5; no errors. Failed; not extended: the bar at 3,200 needed about 893 of the next 1,600 (55.8%), and it was behind open and hidden. The screen that picked it (`leaks1`, both engines and our other settings choosing in the same 2,800
-positions at 0.5 s, played out by Salamence's policy, so leaning its way) had `trust=1.5` +0.29 ± 0.27 a decision: again a gain at 0.5 s that did not hold
-at 2 s. **From now on the `leaks` tool's settings are read only at 2 s.** It showed no large general fault in our choices; turns 2-3 +1.18 ± 0.83 for
-Salamence (provisional).
+**Swap tests done** (`S/w14/swap.sh`; simulator, everything known, Versus's 15 teams, outputs not pushed):
+- `swap_pv`: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against our preview (7.5 s), same moves: **49.7% ± 2.4** for theirs over
+  1,600 games. So **preview stays**. Limits: open information, moves at 0.5 s; a gap under about 2 points can't be excluded.
+- `swap_mv`: Salamence v1.5's moves against ours, both 2 s, same random fours, 1,200 games, seed 7402: **Salamence 53.9% ± 2.5** (2234 against 2053 ms a
+  turn), no errors. At 0.5 s the same comparison was even (ours 49.2 ± 2.9): the gap shows only with longer thinking.
 
-**Where the loss comes** (Versus's 4,275 games): after the leads come in, everything known, Salamence's battle network gives us 49.1% open / 47.6%
-hidden (wide one 48.7 / 46.6, our judge 52.5 / 51.0); we won 43.8 / 42.5. So **team preview is not the main cause**: 4 to 5 points are lost in the
-later turns, as Salamence's judge sees it. Both engines' win estimates have about the same log loss (±0.014, turns 1-5); ours starts 8 points high.
+**Last match, `m14`** (`cand14` against v1.12, 2 s; `python3 S/w14/match14.py`): 763-837, **47.7% ± 2.4**, open 46.5, hidden 48.9; failed, not extended
+(would have needed 55.8% of the next 1,600). Its screen (`leaks1`) was a 0.5 s gain that did not hold at 2 s: **read the `leaks` tool only at 2 s now**.
 
-**Harness and simulator tests against Salamence v1.5** (done; 0.5 s, open sheets; `python3 S/w14/hn_read.py`, outputs not pushed):
-
-| Arm (harness unless said) | Score | Against normal, same games |
-|---|---|---|
-| normal, 8 guesses (`open_w8`) | 44.2% ± 3.4 (800) | |
-| told their stat points (`truth_w1`) | 46.4% ± 3.5 (800) | +2.1 ± 4.5 |
-| told stat points and unseen back pair (`full_w1`) | 46.0% ± 3.5 (800) | +1.8 ± 4.7 |
-| 1 guess (`open_w1`); 3 guesses (`open_w3`) | 43.8 and 44.0% ± 4.3 (520) | -0.6 and -0.4 ± 5.7 |
-| simulator, Salamence's full match settings | 47.9% ± 2.3 (1,600) | without them 48.9 ± 2.3 |
-
-So hidden information is at most a couple of points (unproven), and Salamence's people and habit settings don't explain the deficit either. The
-simulator-harness gap (3.7 ± 4.1 against normal, 1.9 ± 4.2 against all shown) is within the error: no harness fault is shown or ruled out.
+**Earlier diagnostics against Salamence v1.5** (done; details in [DECISIONS.md](DECISIONS.md)): in Versus's games 4 to 5 points are lost in the turns
+after preview. Harness at 0.5 s, open: normal 44.2 ± 3.4, their stat points told 46.4, stat points and back pair 46.0 (800 games each); simulator with
+Salamence's full match settings 47.9 ± 2.3. So hidden information is at most a couple of points, and no harness fault is shown or ruled out.
 
 **v1.12 on the ladder** (Integrator's figures), opponent-adjusted differences:
 
@@ -75,14 +63,16 @@ in those rounds. No sign that regulars learn to beat us since v1.11's always-lik
 is -8.0 ± 7.8, +0.6 ± 6.5, +0.6 ± 6.2, +3.8 ± 6.1 for v1.11-v1.12 (v1.8-v1.10: -2.8, 0.0, +0.4, +3.0). Next round, started by the Integrator:
 `t-forge-floette-kingambit` with our spreads, 250 games.
 
-**v1.12 in Versus's matches** (v1.11's match settings; the score is ours; Elo 1906 ± 24; no trouble or fallbacks in the latest):
+**v1.12 in Versus's matches** (v1.11's match settings; the score is ours; Elo v1.12 1903 ± 23, v1.11 1921 ± 22: **not measurably stronger than v1.11 there**):
 
 | against | open sheets | hidden |
 |---|---|---|
 | Salamence v1.5 | 887-1,138 (43.8% ± 2.3) | 956-1,294 (42.5% ± 2.2) |
 | Dragonite v1.13 (Salamence v1.4's moves; its own preview and memory) | 1,004-1,021 (49.6% ± 2.3) | 1,074-1,176 (47.7% ± 2.0) |
+| Dragonite v1.14 | 913-1,112 (45.1% ± 2.0) | 1,006-1,244 (44.7% ± 2.2) |
+| Dragonite v1.14.1 (no AMX, previews capped at 35 searches) | 935-1,090 (46.2% ± 2.1) | 1,033-1,217 (45.9% ± 2.1) |
 
-Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/results/tyranitar21` to `tyranitar24/RESULTS.md` on branch
+Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/results/tyranitar21` to `tyranitar28/RESULTS.md` (25-28 in `40144fcab`) on branch
 `claude/optimistic-fermi-8y2jab`. **Salamence v1.5 is the strongest engine we have been matched with, and we are clearly behind it.**
 **Match settings** (Versus's): `TYR_TRUST=0.3/0.05/0.5/0.95` for open sheets (as `tyranitar23`), `0.65/0.05/0.2/0.95` for hidden; `TYR_TURN` and
 `TYR_LADDER` unset, for v1.12 as for v1.10 and v1.11.
@@ -94,14 +84,14 @@ The owner's authorisation: send v1.13 to the Integrator when it passes; building
 practice games), once merged; it says the owner told Dragonite and Salamence the same. v1.12's Team A round is over (above). Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `swap_mv` by the rule above. Before calling a version ready, time it on the ladder machine (no AMX).
+1. Read `swap_oj` by the rule above and start that rebuild. Before calling a version ready, time it on the ladder machine (no AMX).
 2. Also for v1.13: why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
-- v1.12 is clearly behind Salamence v1.5 (see Running now). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
+- v1.12 is clearly behind Salamence v1.5 (see the swap tests and Versus's table). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
 - `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed (3 s; checks unchanged) in `S/exp13/tyra` and `S/exp14/tyranitar`, not in the repository.
 - "errors" in some runs are refused Protects under a hidden Imprison: harmless. Stale predictors lose value within days.
 
@@ -112,7 +102,7 @@ practice games), once merged; it says the owner told Dragonite and Salamence the
 |---|---|---|
 | `S/exp13`: **not pushed**. `tyra`: the failed `cand13`'s source, networks and the `a_long_game` fix (build `S/cand13`); `head`: `replies_h` | 25 MB when last measured | source can't be, except by writing it again |
 | `S/exp14/tyranitar`: **not pushed**, the failed `cand14`'s source; `S/tgt14`, `S/cand14` (built) | size not measured | one line in `choose_worlds` (`src/player.rs`, `trust: 1.5`); also the `a_long_game` fix |
-| `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap.sh` with their patched arena | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
+| `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (and the `:other=1` patch) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
 | `S/w13`: team fields, the dropped candidate teams, screen and confirmation scripts and results; `root/tyranitar` holds the dropped `mend.rs` | size not measured | `w13/tm.sh`, `run3.sh`, `read3.py`; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |
 | `S/lad`, `S/lad2`: ladder games as training rows | 1.4 GB, 744 MB | as for `S/v12/g`; time not recorded |

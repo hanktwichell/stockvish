@@ -374,3 +374,13 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Limits: open information only, moves at 0.5 s; a gap under about 2 points can't be excluded.
 - Next, by the same rule: if the moves swap (swap_mv) shows Salamence clearly above 50%, v1.13 rebuilds the move search/judge; if not, the gap is
   looked for in the harness and the real match setup.
+
+## 2026-12-29: v1.13 rebuilds how we choose moves (session, by the rule fixed beforehand)
+- swap_mv: Salamence v1.5's moves against ours, both 2 s, same random fours, everything known, 1,200 games: Salamence 53.9% ± 2.5 (2234 against 2053 ms
+  a turn), no errors. At 0.5 s the same comparison was even (ours 49.2 ± 2.9), so the gap shows only with longer thinking.
+- So v1.13 rebuilds the search and/or judge; team preview stays.
+
+## 2026-12-29: swap_oj decides between search and judge; reading fixed beforehand (session)
+- Salamence's search and move-choosing network with our judge, against our whole engine, 2 s, the same games as swap_mv (seed 7402), 1,200 games.
+- Clearly above 50%: their search/menus (policy) are better than ours; v1.13 rebuilds the search around a learned move-choosing network. Not above 50%
+  and clearly below swap_mv on the same games: their judge is what gains; v1.13 rebuilds the judge. In between: undecided, more games before choosing.
