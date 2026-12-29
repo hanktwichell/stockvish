@@ -416,3 +416,8 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-29: first screen of the move network in; the pass rule's seeds (session)
 - pol_b (see=6, first=24) against v1.12's search: 53.5% ± 3.1 over 800 games. A screen, not the pass rule: no strength claim.
 - The better of pol_b and pol_a (compared on the same games) goes on to the full pass rule on fresh Showdown games, seeds from 135000.
+
+## 2026-12-29: the move network is in the repository, switched off (session)
+- `c9c32516a`: the code, `data/moves.net` (= p1), the trainer and `tools/salamence.patch`. v1.12's way is unchanged unless `see` / `first` are set; the
+  network is loaded only through `TYR_POLICY` for now. Reason not given.
+- The release candidate (network embedded, see=6, first=24; first may change after pol_a) is built apart and is not yet tested.

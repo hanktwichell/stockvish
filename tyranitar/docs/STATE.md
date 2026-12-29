@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-29 18:59 UTC
+Updated: 2026-12-29 19:01 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar"
 
 ## In short
@@ -34,13 +34,12 @@ everything known, Versus's 15 teams, same random fours, 800 games each, seed 741
 - `pol_a` (`see=6`: below the root only) **running** since 18:58, due about 21:15; then `pair.py` compares the two on the same games.
 - **Rule:** the better one goes on if clearly above 50%, to the full pass rule on fresh Showdown games (seeds from 135000). If neither is above 50%,
   first improve the network (bigger, or taught by searches), not the settings.
-- Meanwhile the policy code is being ported from the scratchpad into a release candidate; **still not in the repository**.
-- **`p1`** (trained, done 16:44; `S/w14/pol/p1.net`): held-out loss 2.2155 (least possible 1.928), same first choice as Salamence's network 58.5%. In the
-  engine, on choices with 20 or more options its six likeliest hold 65.6% of the chance Salamence's network gives (that one's own six 72.0%; v1.12's
-  eight 50.3%). The search does about 11,300-13,000 nodes a decision against 7,400 before.
-- **New code, not pushed**, in `S/w14/root`: `tyranitar/src/policy.rs` (network warm-started from the value network), `src/value.rs` split, `src/search.rs`
-  `Limits::see` / `first` (0 = v1.12's way), `tools/policy.py` (trainer), `salamence/panel/src/bin/rows.rs`. Rows (deleted; `rows.rs`, seed 11, 130,000
-  games, 1 minute): Salamence v1.5's bare policy with 5-25% random moves, its chances the target; later our own searches can teach the network.
+- **In the repository, switched off** (`c9c32516a`): `src/policy.rs` (network warm-started from the value network), `src/search.rs` `Limits::see` / `first`
+  (0 = v1.12's way), weights `data/moves.net` (= `p1.net`, loaded only through env `TYR_POLICY` for now), trainer `tools/policy.py`, and
+  `tools/salamence.patch` (measuring tools and the row maker `rows.rs`, a patch on `salamence/` of `abb5fe5d7`; its header says how to use it).
+- **Release candidate** `S/exp15/tyranitar` (not pushed): the same with `moves.net` embedded in `player.rs` and `see: 6, first: 24` (`first` may change
+  after `pol_a`). Type-checks; **not yet built or tested**.
+- Rows (deleted; 1 minute with `rows.rs`, seed 11, 130,000 games): Salamence v1.5's bare policy with 5-25% random moves, its chances the target.
 
 **Swap tests done** (`S/w14/swap.sh`, `swap2.sh`; simulator, everything known, Versus's 15 teams, outputs not pushed):
 - `swap_pv`: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against our preview (7.5 s), same moves: **49.7% ± 2.4** for theirs over
@@ -112,7 +111,8 @@ practice games), once merged; it says the owner told Dragonite and Salamence the
 |---|---|---|
 | `S/exp13`: **not pushed**. `tyra`: the failed `cand13`'s source, networks and the `a_long_game` fix (build `S/cand13`); `head`: `replies_h` | 25 MB when last measured | source can't be, except by writing it again |
 | `S/exp14/tyranitar`: **not pushed**, the failed `cand14`'s source; `S/tgt14`, `S/cand14` (built) | size not measured | one line in `choose_worlds` (`src/player.rs`, `trust: 1.5`); also the `a_long_game` fix |
-| `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` patch and `stray`; `panel15`, `panel16`; `policy.rs`, `tools/policy.py`, `rows.rs`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
+| `S/exp15/tyranitar`: **not pushed**, the release candidate | size not measured | from `c9c32516a`: embed `moves.net`, set `see`, `first` |
+| `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` and `stray` work; `panel15`, `panel16`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
 | `S/w13`: team fields, the dropped candidate teams, screen and confirmation scripts and results; `root/tyranitar` holds the dropped `mend.rs` | size not measured | `w13/tm.sh`, `run3.sh`, `read3.py`; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |
 | `S/lad`, `S/lad2`: ladder games as training rows | 1.4 GB, 744 MB | as for `S/v12/g`; time not recorded |
