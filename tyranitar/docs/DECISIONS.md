@@ -384,3 +384,14 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - Salamence's search and move-choosing network with our judge, against our whole engine, 2 s, the same games as swap_mv (seed 7402), 1,200 games.
 - Clearly above 50%: their search/menus (policy) are better than ours; v1.13 rebuilds the search around a learned move-choosing network. Not above 50%
   and clearly below swap_mv on the same games: their judge is what gains; v1.13 rebuilds the judge. In between: undecided, more games before choosing.
+
+## 2026-12-29: v1.13 rebuilds the search, not the judge (session, by the rule fixed beforehand)
+- swap_oj: Salamence's search and move-choosing network with our judge against our whole engine, 2 s, 1,200 games: 55.1% ± 2.5; full Salamence on the
+  same games minus this is -1.2 ± 3.5. So our judge is fine; v1.13 rebuilds what is looked at and how.
+- Mean depth is about the same at 2 s (1.9 against 1.8), so depth isn't the difference; line-picking, move choice and the simulator are left.
+
+## 2026-12-29: how swap3 is read, fixed beforehand (session)
+- (a) swap_om: their search with our judge and our move-choosing. Clearly below swap_oj on the same games and about even with us: their learned
+  move-choosing is what gains, v1.13 trains our own small move-choosing network. Still clearly above 50%: structure or simulator.
+- (b) stray1: our search picking lines their way against v1.12's. Clearly above 50%: line-picking gains and becomes the v1.13 candidate, to be
+  confirmed by the normal pass rule on fresh games.
