@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-29 00:02 UTC
+Updated: 2026-12-29 01:53 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.3, both on the account StockvishDitto.
 Singles 1.3 (1.2 with the larger network `h1`) has played on the ladder since 09:38 UTC Dec 28.
 Doubles development is on hold until Jan 3, 2027 (owner).
-1.3 stays on the ladder after a match against 1.1 at the ladder's depth (53.5% +-3.2). Running: self-play round 7 by `h1`. Next: train `h3` on its games by the rule below; the next version reads the foe's choices with less trust (`read=0.3`).
+1.3 stays on the ladder after a match against 1.1 at the ladder's depth (53.5% +-3.2). Round 7's games are in. Running: training of `h3` on them and its judgement. Next: if it passes, its match and a local server run for 1.4.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -23,22 +23,23 @@ Doubles development is on hold until Jan 3, 2027 (owner).
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles round 7: self-play of `h1`
-- **Why**: size was not the lever with the games there are (`h2`), so new games, by the larger network.
-- **Command**: `bash train/scripts/gen7.sh 01 80`, from `ditto/singles/`, run detached ([gen7.sh](../singles/train/scripts/gen7.sh), works in `/home/user/cache/sin`, with `selfplay7` there): `h1` against itself at 400 lines, 500 games a file, four at a time.
-- **Where and when**: this machine; started 16:06 UTC Dec 28, about 70 minutes for four files (some 1,700 games an hour). 40 files (20,000 games, some 760,000 positions) about 04:00 UTC Dec 29. At 23:58 31 files were finished; 40 are expected about 04:00 UTC.
-- **Stop it by hand at 40 files**: `gen7.sh` goes on to 80 by itself. End the `gen7.sh`, its `xargs` and the `selfplay7` processes (by process id).
-- **Output**: `sp/g7-NN.bin` and `.pr` in the lab folder, not pushed. **If cut off**: run the same command; finished files are kept.
-- **Then** (once `g7-40.bin` is there and `gen7.sh` stopped): `bash ditto/singles/train/scripts/trh3.sh` ([trh3.sh](../singles/train/scripts/trh3.sh)), which trains `h3` and judges it beside `h1`; output `sp/h3.pt`, `.bin`, `.log` in the lab folder.
-- **Rule, set before any file was finished**: `h3` starts from `h1`'s weights (`--init`), two passes over rounds 6 and 7 (files 01 to 39; `g6-24`, `g5-8` and `g7-40` left out) at a third of `h1`'s first learning rate; judged beside `h1` on `g7-40` with `g6-24` and `g5-8`.
-  It goes on only if its result loss there is below `h1`'s with the whole 95% range. Then a match against `h1` at equal time (0.3 s, two runs of 6,600 s, read together), `h3` with `read=0.3:again=1` against 1.3's spec word for word: the whole 95% interval above 50% and a clean local server run: 1.4.
+### 1. Singles: training and judging `h3`
+- **Why**: `h1` trained on with round 7's games (`h1` against itself, 40 files, 20,000 games, finished 01:51 UTC Dec 29; `gen7.sh` stopped).
+- **Command**: [trh3.sh](../singles/train/scripts/trh3.sh), started by `then3.sh` in `/home/user/cache/sin`: from `h1`'s weights, two passes over rounds 6 and 7 (files 01 to 39) at a third of `h1`'s first learning rate; judged beside `h1` on `g7-40`, `g6-24`, `g5-8`.
+- **Where and when**: this machine; started 01:51 UTC Dec 29, about half an hour.
+- **Output**: verdict in `sp/h3.out`, log `sp/h3.log`, network `sp/h3.pt`/`.bin` in the lab folder, not pushed. **If cut off**: run `trh3.sh` again.
+- **Rule, set before any file of round 7 was finished**: `h3` goes on only if its result loss is below `h1`'s with the whole 95% range. Then:
+  1. `bash ditto/singles/train/scripts/mh3.sh` ([mh3.sh](../singles/train/scripts/mh3.sh); all four cores free, some 3 h 40 min): `h3` with `read=0.3:again=1` against 1.3's spec at 0.3 s, two runs of 6,600 s (seeds 9301-9304, 9401-9404).
+     A first run below 50%: `h3` has failed, no second run. Else both read together: the whole 95% interval above 50%.
+  2. `sd17.sh` ([sd17.sh](../singles/train/scripts/sd17.sh)): a clean run on the local server.
+  Both passed: 1.4 (1.3's spec with `read=0.3`, `h3` as `net.bin`), sent to the integrator to replace 1.3 on the ladder.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: at 40 files (about 04:00 UTC Dec 29), stop `gen7.sh`** by hand.
-2. **Singles: run `trh3.sh`** and judge `h3` by the rule under "Running now".
-3. **Singles: if `h3` goes on, its match** (with `read=0.3`), then the local server run.
+1. **Singles: read `h3`'s judgement** in `sp/h3.out` by the rule under "Running now".
+2. **Singles: if it goes on, run `mh3.sh`** with all four cores free; then, if passed, `sd17.sh`.
+3. **Singles: if both pass, 1.4**: `h3` to `ditto/singles/data/net.bin`, `VERSION` 1.4, send the integrator the commit, spec, match, fault-free run, one sentence for the owner and the version.
 4. **Singles: look at 1.3's ladder figures** when the integrator next sends them.
 5. Singles: look at ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
 6. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
@@ -81,7 +82,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | `/home/user/cache/sin/sp/f2.pt` (`f2.bin` is `net.bin` as of `1149bb506`, same weights) | 7 MB | training command in [PLAN](../singles/PLAN.md), "How `f1` and `f2` were made"; needs the games below |
 | Same folder: other networks (r0-r3, k1, k2, f0, f1, s1, w1, b0-b2) | in the 8 GB | r3 and f2 are in the repository's history; the rest only by training again |
 | Same folder: `f3a` to `f3d`, `f4` (none passed) | 7 MB each | [tr5.sh](../singles/train/scripts/tr5.sh), [tr5b.sh](../singles/train/scripts/tr5b.sh), [tr6.sh](../singles/train/scripts/tr6.sh); needs the games below |
-| Same folder: self-play games g0-g6, and g7 as it comes | several GB | `selfplay`, as in [gen4.sh](../singles/train/scripts/gen4.sh), [gen5.sh](../singles/train/scripts/gen5.sh), [gen6.sh](../singles/train/scripts/gen6.sh), [gen7.sh](../singles/train/scripts/gen7.sh); g4 (12,000 games) about 1 h 40 min on 4 cores, g5 (12,000) about 3 h, g6 (36,000) some hours, g1-g3 several hours. `.pr` files: `pairs`, minutes |
+| Same folder: self-play games g0-g7 | several GB | `selfplay`, as in [gen4.sh](../singles/train/scripts/gen4.sh), [gen5.sh](../singles/train/scripts/gen5.sh), [gen6.sh](../singles/train/scripts/gen6.sh), [gen7.sh](../singles/train/scripts/gen7.sh); g4 (12,000 games) about 1 h 40 min on 4 cores, g5 (12,000) about 3 h, g6 (36,000) some hours, g1-g3 several hours. `.pr` files: `pairs`, minutes |
 | `/home/user/cache/sin/sp/h1.pt` (`h1.bin` is in the repository as `net.bin`, same weights) | 4 MB | [trh1.sh](../singles/train/scripts/trh1.sh), about 1 h 25 min on 4 cores; needs the games above |
 | `/home/user/cache/sin`: binaries, one-off scripts, ladder and local-server files | about 1 GB | builds from the branch; kept scripts are in [train/scripts](../singles/train/scripts/README.md) |
 | `ditto/singles/target/release/pool-40000.bin`: the dealt teams 1.1 guesses from | 9 MB | made by the first run of the built program |
