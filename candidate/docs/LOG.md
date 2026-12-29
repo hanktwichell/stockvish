@@ -3148,3 +3148,16 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - **The count of levers stays:** 13 failed, 1 kept. This was a test of the whole build, not of one piece.
 - **Repair of the two faults:** compiles; six tests pass; without `starve` only its test fails, without `unbar` only its test fails. The comparison on recorded turns comes next.
 - **Now:** the check at the ladder machine's steps, by [`LADDER_MACHINE.md`](LADDER_MACHINE.md): 16,200 simulator games on nine machines, seeds 49000 + 100 N + lot, one look. `lab/rounds/slow.sh` tried here on 16 games with seeds 54001 and 54002 (deleted, not part of anything): it works. With the smaller edge I lower my odds that it is shown from 75% to 60%.
+
+### 22:55 UTC, Dec 29: the repair of the two faults changes nothing outside the turns it is for; it is now in the build (`g3`)
+
+- **Expected:** old and repaired program answer the same in every turn the old one doesn't call "odd".
+- **What happened,** same seed, 200 steps, eight recordings of 50 pairs of our own games ([`same.txt`](../results/phase1/repair/same.txt), tool [`same.py`](../repair/same.py)):
+  - as recorded: 8,618 turns and 808 previews, **none differs**. None of these turns was mended or odd by itself;
+  - bent on purpose (a lock that is wrong): 6,571 mended turns, 513 others, 2 odd. Both odd turns differ, as they should. **In one of the eight files 680 mended turns, 11 plain ones and 85 previews differ as well, all after that file's odd turn.**
+- **Why, checked:** both programs draw from one random stream through all games. In the odd turn (119) the repaired one had one choice and didn't search, so every later draw shifted. With turn 119 left out for both, nothing in the file differs. In the other file with an odd turn both searched, and nothing after it differs.
+- **By the letter** of condition 3 one file has mended turns that differ; by its sense (the repair touches only odd turns) it holds. That judgement is the manager's.
+- **Corrected:** I had seen previews that don't repeat with the same seed, old against old, and suspected the clock or hash maps. Here all 1,616 previews repeat except the 85 after the shift. That was with one preview search and our small network at preview; for the wide one and 30 searches the question is open.
+- **Limits:** one machine's program file, `r8` at preview instead of `c128`, 200 steps.
+- `garchomp.patch` now holds the repair; built from the repo here: six tests pass, program `a5beeec7`. Every job of `pairs.sh` builds `g3` from now on; the strength test's build stays that of `0afe0c6af`.
+- **Next:** 4,000 clean games (job `cleanf`) once the check at the ladder machine's steps is over (about 00:20) and the manager agrees.

@@ -1,7 +1,7 @@
 # Our build (not a version, nothing here has passed a test of strength)
 
 - **Base:** Salamence v1.6, commit `8b0896f8a`. It has the repair for choices that a guessed Imprison seals.
-- **Ours:** `garchomp.patch`: `again=MS` (less time when Showdown asks again after refusing a choice for something hidden), Salamence's own 8-bit weights (`w8=1`, two files of `240eefb29` unchanged), and one more test. Off unless asked for.
+- **Ours:** `garchomp.patch`: `again=MS` (less time when Showdown asks again after refusing a choice for something hidden), Salamence's own 8-bit weights (`w8=1`, two files of `240eefb29` unchanged), and one more test, all off unless asked for. Since Dec 29 also the repair of the strength test's two faults ([`../repair/`](../repair/README.md)): this build is called `g3`, the strength test's `g2` is that of commit `0afe0c6af`.
 - **Networks** come from outside: `SAL_NET=FILE` in battle, `pvnet=FILE` in `SAL_SET` at preview. Ours for battle is `r8` (`dcc70495`) so far.
 - **`PLAIN=1`** builds the base alone, as the other side of the strength test.
 

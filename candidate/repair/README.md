@@ -1,6 +1,6 @@
 # Two faults of the strength test: the request leaves a move open or shut that we think otherwise (Dec 29)
 
-Written on paper during the test; nothing compiled, nothing tested. Both are in code shared with Salamence v1.6 (`8b0896f8a`), and either side can have them. `open_moves.patch` holds both repairs.
+Written on paper during the test, compiled and tested after it (below, "What came out"). Both are in code shared with Salamence v1.6 (`8b0896f8a`), and either side can have them. `open_moves.patch` holds both repairs.
 
 ## 1. The Struggle we didn't expect (our side)
 
@@ -39,3 +39,13 @@ Set by the manager at 15:27 UTC, condition 1 reworded at 16:16, before any score
 Otherwise the repaired build needs a strength test of its own. The 4,000 clean games start again either way.
 
 With the test's result comes one more line, only described: the verdict without the pairs that had a fault on either side. The verdict itself stays as the rule says; if the two disagree, both go in one sentence.
+
+## What came out (Dec 29, 22:53 UTC)
+
+1. By the code: `unbar` and `starve` stand behind "nothing fits" after the old mending, the case the old build calls "odd".
+2. Six tests pass; without `starve` only its test fails, without `unbar` only its test fails.
+3. `same.py`, 200 steps, eight recordings of 50 pairs of our own games ([`same.txt`](../results/phase1/repair/same.txt)):
+   - **as recorded:** 8,618 turns (7,970 searched, 648 with one choice) and 808 previews, none differs. No turn was mended or odd by itself, so the clean games gave no such turn;
+   - **bent on purpose:** 6,571 mended turns, 513 others and 2 odd ones. Both odd turns differ, as they should. **In one of the eight files 680 mended turns, 11 plain ones and 85 previews differ too, all after its odd turn (turn 119).** Reason: both programs draw from one random stream through all games; in that turn the repaired one had a single choice and didn't search, so every later draw shifted. With turn 119 left out for both, nothing in that file differs (790 mended, 11 plain, 43 with one choice, 101 previews). In the other file with an odd turn both searched, and nothing after it differs.
+- So: identical in every turn except the odd ones and what the shifted draws do after them; in play a shifted draw is just another draw.
+- Limits: one machine's program (base `2b208792`), our network `r8` for battle and preview (not `c128` at preview), one preview search, a fixed number of steps.
