@@ -901,3 +901,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence (raw files run through the builder's reader by me):** 4,160 Showdown games, half the teams with something that seals, traps, locks or disguises. Repaired program, 1,920 games: nothing illegal, nothing filled in, slowest turn 2,367 ms, slowest preview 7,025 ms. Old program, 2,240 games: the known sealed-move case once.
 - **Limit:** a fault as rare as 1 in 640 games isn't ruled out; 4,000 clean games bring that to about 1 in 1,300. The final test plays many more games than that, so a rare fault can still show there.
 - **Running:** the big match on eight machines, look about 09:00; the teacher courses on helper 6 since 05:35.
+
+## 2026-12-29 08:25: the wide network can't teach the small one: DROPPED
+
+- **Evidence (builder's result file read, not recomputed):** on 150,002 unseen games the pupil is better than dcc70495 by 0.00023 [0.00009, 0.00037]; its twin without a teacher by 0.00009 [-0.00006, 0.00022]; the teacher itself by 0.00604. Asked: 0.0022 for a match, 0.0012 for one more course. **Dropped, no match.** Builder had expected 0.0015. The small network looks full.
+- **Count:** 13 levers finished, 1 kept.
+- **Plan of 04:42 (practice games by w4):** now needs w4 at 50.0 or more in the big match, and the manager's word.
+- **Fresh teams:** Showdown rejects 21 of 191 new sixes for typing slips; 170 usable. Proposed by the manager: 100 for the final test, all others for the first try (at least 70), the second try only with sixes that turn up later.
