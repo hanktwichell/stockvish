@@ -19,7 +19,7 @@ The match against `result` only says where a gain comes from.
 
 `run.sh` does it all and carries on where it stopped.
 
-## Measured while the matches run (Dec 29, 23:10-23:30 UTC; not part of the rule)
+## Measured while the matches run (Dec 29, 23:06-23:15 UTC; not part of the rule)
 Held-out positions of the 90,000 games (`held.py`, `fit.py`), loss against results: n122 0.3520, **search 0.3543** (+0.0023), result 0.3629 (+0.0109), the 32-step search itself 0.3289.
 - The network taught the search's values came no closer to them: rms distance 0.0987 held out (n122 0.0994), and only 0.0962 on the very positions it learned from. It hardly fits them, so more games of the same kind won't help this network.
 - The distance is not the search's noise (`src/bin/twice.rs`): two 32-step searches of one position differ by 0.057, two 400-step ones by 0.029, and n122 from the 400-step search by 0.117.
