@@ -2817,3 +2817,15 @@ Salamence's own count (`match/steps.sh`, its 36 recorded moves), its program at 
 - **What the Showdown check already says:** with AMX, v1.6 plays `c64` in battle and `pvnet=own` at preview, the same settings as ours. So its 51.08 ± 0.98 was, but for that rare repair, **our build against v1.6** on development teams.
 - **8 bits and the wide network** stay ours to take from `240eefb29` if the running matches speak for them.
 - **Belief now:** strength test passed by Jan 7: 55% with 8,000 games, 70% with 16,000 (45% before; what goes is the risk of a stronger v1.7).
+
+## The illegal answer: cause seen in the logs, repair taken over (01:41 UTC)
+
+Helpers 6 and 7 played pair 71 of `show11` again 80 times with the old program (`match/again.sh`, 01:20 to 01:37): **trouble in 6 of 80 pairs, an illegal answer in 2.** Raw with whole logs: `candidate/results/phase1/faults_show/`. (The two scripts were started under the same seeds; the games differ because play goes by the clock.)
+
+- **Always the same picture:** Farigiraf against a Farigiraf that has used Imprison. Showdown hides the seal, refuses our move once, then says what is open: only Helping Hand (`move 4 -2`). Our guess at their fourth move has Helping Hand too, so our simulator holds everything sealed and answers `move 1` (Struggle).
+  - A single open choice is filled in by the harness: no harm (`corrected`).
+  - With an ally beside, nothing of ours fits, the request is dropped for **both** Pokémon, and the ally chose a sealed Protect: illegal answer, stand-in used. That's the fault.
+- **v1.6's repair covers it:** the guessed seal comes off before anything else. Its test has a Farigiraf alone; I added the case from our log with an ally (`the_request_overrules_a_seal_beside_an_ally`, in `build/garchomp.patch`).
+- **Still to show, on helpers 6 and 7:** both tests pass, both fail with the repair taken out (`build/prove.sh`), and the same 80 pairs give no illegal answer and nothing filled in. Then the two join the hunt with the repaired build, while helpers 2 and 8 go on with the old one.
+- **Expected:** all of it, 90%.
+- A clean-up command of mine ran beside the 8-bit match here from 01:36 to 01:40 (disk and some processor, lot 12). Both sides had it alike.

@@ -1,5 +1,5 @@
 diff --git a/salamence/src/main.rs b/salamence/src/main.rs
-index 77515bdbd..cebb4b66f 100644
+index 77515bdbd..48d6a6f38 100644
 --- a/salamence/src/main.rs
 +++ b/salamence/src/main.rs
 @@ -149,7 +149,7 @@ impl Table {
@@ -11,6 +11,27 @@ index 77515bdbd..cebb4b66f 100644
          let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect(); l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
          let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
          Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3}{}\nbestmove {}\npolicy [{}]", f.sims, f.steps, w.len(), f.depth, f.value, if odd { " odd" } else if mended { " mended" } else { "" }, text(&c), pol.join(",")))
+@@ -237,6 +237,20 @@ mod tests {
+             assert!(t.state["options"][0].as_array().unwrap().iter().any(|x| x == best), "{say}"); assert!(say.contains(" mended"), "{say}");
+         }
+     }
++    /// The same with an ally beside: the sealed slot has one move left, which our guess at theirs seals too, and the ally's choice must be allowed as well.
++    #[test]
++    fn the_request_overrules_a_seal_beside_an_ally() {
++        let mut t = Table { s: Sal::new(&format!("sal:{}", concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-battle.bin")), 1), state: Value::Null, r: Xoshiro::new(7), worlds: 2, pworlds: 2, past: false, mend: true, games: HashMap::new(), theirs: vec![] };
++        let mon = |sp: &str, slot: u8, item: &str, moves: [&str; 4], vol: &[&str]| serde_json::json!({"species": sp, "active": slot, "hpPercent": 70, "status": "", "item": item, "moves": moves, "volatiles": vol});
++        let options = [vec!["move 4 -2"], vec!["move 1", "move 2"]];
++        t.state = serde_json::json!({"side": 0, "request": "move", "turn": 7, "options": options, "sides": [
++            {"pokemon": [mon("Farigiraf", 0, "sitrusberry", ["Psychic", "Trick Room", "Protect", "Helping Hand"], &[]), mon("Sinistcha", 1, "colburberry", ["Rage Powder", "Matcha Gotcha", "Protect", "Trick Room"], &[])]},
++            {"pokemon": [mon("Farigiraf", 0, "sitrusberry", ["Psychic", "Helping Hand", "Protect", "Imprison"], &["imprison"]), mon("Rillaboom", 1, "assaultvest", ["Fake Out", "Grassy Glide", "Wood Hammer", "High Horsepower"], &[])]}]});
++        for _ in 0..10 {
++            let say = t.go(100, "x").unwrap(); let best = say.lines().find_map(|l| l.strip_prefix("bestmove ")).unwrap();
++            let (a, b) = best.split_once(", ").unwrap(); assert!(options[0].contains(&a) && options[1].contains(&b), "{say}"); assert!(say.contains(" mended"), "{say}");
++        }
++    }
+     /// A lock remembered wrongly must not lead to a choice Showdown refuses: its request decides.
+     #[test]
+     fn the_request_overrules_a_wrong_lock() {
 diff --git a/salamence/src/player.rs b/salamence/src/player.rs
 index 12d158771..4c4f8e3b0 100644
 --- a/salamence/src/player.rs
