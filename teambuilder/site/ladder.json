@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 68,
+  "up": 64,
   "at": "2026-12-29T06"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -128,7 +128,7 @@
    ],
    "hardest": [],
    "foes": {
-    "games": 2518,
+    "games": 2519,
     "weak": [
      {
       "mon": "Latios",
@@ -1127,15 +1127,15 @@
       "pts": 11
      },
      {
-      "mon": "Kingambit",
-      "w": 168,
-      "l": 93,
-      "pts": 10
-     },
-     {
       "mon": "Froslass",
       "w": 71,
       "l": 35,
+      "pts": 10
+     },
+     {
+      "mon": "Rillaboom",
+      "w": 188,
+      "l": 86,
       "pts": 10
      }
     ]
@@ -1979,7 +1979,7 @@
     }
    ],
    "foes": {
-    "games": 1039,
+    "games": 1042,
     "weak": [
      {
       "mon": "Sylveon",
@@ -1991,18 +1991,18 @@
       "mon": "Delphox",
       "w": 48,
       "l": 76,
-      "pts": -8
-     },
-     {
-      "mon": "Charizard",
-      "w": 107,
-      "l": 106,
       "pts": -7
      },
      {
       "mon": "Farigiraf",
-      "w": 64,
+      "w": 65,
       "l": 72,
+      "pts": -6
+     },
+     {
+      "mon": "Charizard",
+      "w": 108,
+      "l": 106,
       "pts": -6
      }
     ],
@@ -2697,12 +2697,6 @@
       "pts": 10
      },
      {
-      "mon": "Farigiraf",
-      "w": 27,
-      "l": 14,
-      "pts": 8
-     },
-     {
       "mon": "Incineroar",
       "w": 29,
       "l": 14,
@@ -2712,6 +2706,12 @@
       "mon": "Raichu",
       "w": 40,
       "l": 18,
+      "pts": 8
+     },
+     {
+      "mon": "Farigiraf",
+      "w": 27,
+      "l": 14,
       "pts": 8
      }
     ]
@@ -3027,7 +3027,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-29T06:31:39.000Z",
+ "trialsTo": "2026-12-29T06:37:26.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3046,7 +3046,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 751,
+    "games": 753,
     "weak": [
      {
       "mon": "Delphox",
@@ -4413,7 +4413,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2518,
+    "games": 2519,
     "weak": [
      {
       "mon": "Latios",
@@ -4590,7 +4590,7 @@
    },
    "sim": null,
    "foes": {
-    "games": 2518,
+    "games": 2519,
     "weak": [
      {
       "mon": "Latios",
