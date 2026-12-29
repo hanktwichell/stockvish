@@ -66,3 +66,11 @@ and the day it was decided is not. Where no reason is written, none was given.
 | 27 | Dec 28 | Dragonite v1.14.1 is matched without AMX, against Salamence v1.6 and Tyranitar v1.12. For v1.6 this replaces 24's "no matches now". Salamence v1.6 against Tyranitar v1.12 without AMX isn't planned for now (reason not given) | v1.14.1 is made for the ladder machine, which has no AMX; v1.6 is the Salamence version for such machines | Matching it against Salamence v1.5 |
 | 28 | Dec 29 | Dragonite v1.14's matches are played to the end. Closes the open point in 26 | The owner: "keep cooking, tell me when it's done" | Stopping them |
 | 29 | Dec 29 | Dragonite v1.14's four matches are taken out of the pages' link lists (`tools/relink.py`); their pages stay at their addresses | v1.14.1 is the newer version | |
+
+## Session, the round with Dragonite v1.15
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 30 | Dec 29 | Dragonite v1.15 is matched against Salamence v1.6 and Tyranitar v1.12, started without asking, without AMX, as v1.14.1's closed matches were | The owner's standing request to keep battling the newest versions (4). Same conditions give pairing-by-pairing comparisons with `salamence30` and `tyranitar28` | |
+| 31 | Dec 29 | v1.15 is matched with closed sheets only | Its session made it for closed sheets only; with open sheets v1.14.1 stays newest | Matches with open sheets |
+| 32 | Dec 29 | Salamence v1.6 against Tyranitar v1.12, "not planned for now" in 27, is now proposed to the owner (with Metagross v0.3 against the newest three; eight matches). Not decided: none starts without a yes | They have never played, and v1.6 is on both ladders since Dec 29 | |
