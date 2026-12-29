@@ -1,0 +1,171 @@
+|t:|1798567956
+|gametype|doubles
+|player|p1|Opponent|169|1806
+|player|p2|StockvishTyranitar|265|2069
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798567964
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Rillaboom|Rillaboom, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798567974
+|switch|p2b: Incineroar|Incineroar, L50, M|201/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Floette|Moonblast|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Golisopod|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|37/181
+|
+|-heal|p2a: Floette|48/181|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798567979
+|switch|p1a: Excadrill|Excadrill, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p2a: Floette|Moonblast|p1a: Excadrill
+|-resisted|p1a: Excadrill|1
+|-damage|p1a: Excadrill|51/100
+|move|p1b: Golisopod|Iron Head|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|
+|-heal|p1a: Excadrill|57/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798567980
+|switch|p2a: Incineroar|Incineroar, L50, M|201/201
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Excadrill|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|3
+|
+|t:|1798567986
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2b: Sneasler|Rock Slide|p1a: Sneasler|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|80/100
+|-damage|p1b: Regidrago|77/100
+|move|p2a: Incineroar|Flare Blitz|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|44/100
+|-damage|p2a: Incineroar|171/201|[from] Recoil
+|
+|-heal|p1b: Regidrago|50/100g|[from] Grassy Terrain
+|-heal|p1a: Sneasler|86/100|[from] Grassy Terrain
+|-heal|p2a: Incineroar|183/201|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798567988
+|switch|p2a: Rillaboom|Rillaboom, L50, F|198/198
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|161/187
+|cant|p2b: Sneasler|flinch
+|move|p1b: Regidrago|Draco Meteor|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Regidrago|56/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|92/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798567989
+|switch|p2b: Incineroar|Incineroar, L50, M|183/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|5
+|
+|t:|1798567993
+|switch|p1b: Excadrill|Excadrill, L50, F|57/100
+|switch|p1a: Golisopod|Golisopod-Mega, L50, F|100/100
+|move|p2b: Incineroar|Fake Out|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|96/100
+|move|p2a: Rillaboom|High Horsepower|p1a: Golisopod
+|-damage|p1a: Golisopod|75/100
+|
+|-heal|p1b: Excadrill|63/100|[from] Grassy Terrain
+|-heal|p2b: Incineroar|195/201|[from] Grassy Terrain
+|-heal|p1a: Golisopod|81/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798567995
+|move|p1b: Excadrill|High Horsepower|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|3/201
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|53/201|[from] item: Sitrus Berry
+|move|p2a: Rillaboom|High Horsepower|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|faint|p1b: Excadrill
+|move|p2b: Incineroar|Throat Chop|p1a: Golisopod
+|-damage|p1a: Golisopod|57/100
+|-start|p1a: Golisopod|Throat Chop|[silent]
+|move|p1a: Golisopod|Leech Life|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|-heal|p1a: Golisopod|100/100|[from] drain|[of] p2a: Rillaboom
+|faint|p2a: Rillaboom
+|
+|upkeep
+|
+|t:|1798567995
+|switch|p1b: Regidrago|Regidrago, L50|56/100
+|turn|7
+|
+|t:|1798567998
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p1b: Regidrago|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|
+|win|Opponent
