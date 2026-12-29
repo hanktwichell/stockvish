@@ -58,6 +58,8 @@ Dragonite v1.14.1 replaces v1.14 for machines without AMX, such as the ladder's.
 So AMX is turned off here (`SAL_NOTILES=1`) and both stop a preview at 35 searches, a little under what the ladder's machine usually manages (`preview` in `games.jsonl`). Battle moves still go by the clock, and these machines are faster than
 the ladder's. The results are for play without AMX: don't put them beside the rounds below without saying so.
 
+- **Dragonite v1.14.1 and Salamence v1.6 were level, 1,006-1,019 (49.7% ± 2.2), with open sheets.** See `results/salamence29/RESULTS.md`.
+
 ## Dragonite v1.14 against Salamence v1.5 and Tyranitar v1.12
 
 Played December 28 and 29, 2026: Dragonite v1.14 (`57d75356`) against Salamence v1.5 (`79534031`) and Tyranitar v1.12 (`fb5280ef`), played exactly like the rounds below:
