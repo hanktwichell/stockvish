@@ -90,3 +90,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 29, session.** `h4` is not taken on, by the rule set before round 8: result loss less `h3` -0.0006 ±0.0019. No match; 1.4 stays.
 - **Dec 29, session.** No more self-play of the same kind until it is known whether the network's judgement of positions has room left, measured by `truth` (distance from the true win chance, luck taken out). Why: the policy still improves on new games, the judgement
   no longer does, and a held-out loss cannot say how much is left, as most of it is luck. How the figures are read was written before the run.
+- **Dec 29, session.** The network learns from the search's figures, not from more games of the same kind, by the reading written before `truth`: distance from the true win chance 17.1 points for `h3` alone against 13.8 for a 400-line search (squared, search less network -103 ±21).
+- **Dec 29, session (rule set before any of its positions).** `h5` is `h3` trained on positions round about games, each judged by a 100-line search with the sets known (`around`), with rounds 7 and 8. It goes to a match only if the result loss on held-out games or the distance on `truth`'s positions is better with its whole range and neither worse;
+  1.5 only if the match's whole 95% interval is above 50% and the local server run and `cargo test` are clean.
