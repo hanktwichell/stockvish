@@ -324,3 +324,15 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   at 2 s a move by the pass rule; otherwise early Mega Evolution turns are looked at. (At 1,916 rows: +0.31 ± 0.31, even +0.22, odd +0.41.)
 - Before v1.13 is called ready it is timed on the ladder machine, through the Integrator: per Dragonite's notes that machine has no AMX, so
   Salamence's networks run slower there.
+
+## 2026-12-29: second v1.13 candidate, cand14: search trust 1.5; pass rule fixed before the match (session)
+- What: v1.12 with one change, the move search's trust 0.5 -> 1.5 (`src/player.rs`, `choose_worlds` only; preview and replacements unchanged).
+- Why: the turn-by-turn comparison: +0.34 ± 0.29 a decision at 2,194 rows (even games +0.25 ± 0.43, odd +0.43 ± 0.40). Best of eight settings
+  tried, so likely flattered. It is built only if ahead on both halves when the comparison finishes.
+- Rule: 1,600 games against v1.12 at 2 s, half open and half hidden sheets, 100 tournament teams. Part 1 passes at z >= 2.80 (else extended to
+  3,200, z >= 1.977) and not behind in either open or hidden; then part 2 (no worse against Salamence and Dragonite on the same games) and part 3
+  (tests, safety).
+
+## 2026-12-29: the Integrator confirms ladder replacement, after its checks (Integrator, 00:07 UTC)
+- Each new version that passes ours and its checks (tests, timing on the ladder machine without AMX, practice games) replaces the previous one on
+  both ladders once merged. It says the owner told the Dragonite and Salamence sessions the same.
