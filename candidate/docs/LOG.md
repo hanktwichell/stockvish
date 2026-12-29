@@ -3102,3 +3102,7 @@ No fault in 4,100 games still allows about 1 in 1,400 games at worst (95%).
 ## The strength test's first try has started (14:41 UTC)
 
 The manager checked the package itself (all 41 clean units, teams, runner, patch, settings against Salamence's own state page, networks) and said go at 14:40. Commit `0afe0c6af` on all nine machines; rule, seeds, split and the one look: [`STRENGTH_TEST.md`](STRENGTH_TEST.md). 16,000 games, until about 21:30. My forecast before the first game: 65% that it passes, most likely score between 50.5 and 51.5.
+
+### 14:44 UTC: the check at the ladder machine's number of steps, rule set, nothing played
+
+Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHINE.md`](LADDER_MACHINE.md). 16,200 simulator games by fixed steps, our build (1,822 steps, 30 preview searches) against v1.6 as the ladder plays it (1,623 and 45). Expected: +1 to +1.5; odds 75%. `lab/rounds/slow.sh` is written; it couldn't be tried yet, because nothing may compute beside the strength test.
