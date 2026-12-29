@@ -1,0 +1,142 @@
+|t:|1798522430
+|gametype|doubles
+|player|p1|Opponent|102|1846
+|player|p2|StockvishDragonite|102|2104
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798522439
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p1b: Delphox|Delphox, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|1
+|
+|t:|1798522441
+|detailschange|p1b: Delphox|Delphox-Mega, L50, M
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|147/277
+|move|p2a: Regidrago|Dragon Energy|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|64/100
+|-damage|p1b: Delphox|60/100
+|move|p1b: Delphox|Psychic|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798522443
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Delphox|atk|1
+|turn|2
+|
+|t:|1798522445
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2b: Ceruledge|Shadow Sneak|p1b: Delphox
+|-activate|p1b: Delphox|move: Protect
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|upkeep
+|
+|t:|1798522446
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|3
+|
+|t:|1798522448
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Basculegion|Aqua Jet|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|86/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798522448
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798522451
+|move|p1a: Sneasler|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|174/192
+|cant|p2a: Staraptor|flinch
+|move|p2b: Basculegion|Last Respects|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798522451
+|switch|p1b: Delphox|Delphox-Mega, L50, M|60/100
+|turn|5
+|
+|t:|1798522453
+|move|p1b: Delphox|Protect|p1b: Delphox
+|-singleturn|p1b: Delphox|Protect
+|move|p2a: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|26/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p2b: Basculegion|Liquidation|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798522455
+|move|p1b: Delphox|Protect||[still]
+|-fail|p1b: Delphox
+|move|p2b: Basculegion|Aqua Jet|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|0 fnt
+|faint|p1b: Delphox
+|
+|win|StockvishDragonite
