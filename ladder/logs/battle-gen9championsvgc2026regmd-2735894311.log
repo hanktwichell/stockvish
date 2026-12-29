@@ -1,0 +1,156 @@
+|t:|1798526072
+|gametype|doubles
+|player|p1|StockvishSalamence|102|1977
+|player|p2|Opponent|101|1933
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Golisopod, L50, M|
+|teampreview|4
+|
+|t:|1798526080
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798526083
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|move|p1b: Rillaboom|Fake Out|p2a: Golisopod
+|-damage|p2a: Golisopod|88/100
+|move|p1a: Gholdengo|Shadow Ball|p2b: Heatran
+|-damage|p2b: Heatran|47/100
+|-damage|p1a: Gholdengo|148/164|[from] item: Life Orb
+|
+|-heal|p1a: Gholdengo|158/164|[from] Grassy Terrain
+|-heal|p2b: Heatran|54/100|[from] Grassy Terrain
+|-heal|p2a: Golisopod|94/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798526086
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p1b: Rillaboom|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p2a: Golisopod|Leech Life|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|-heal|p2a: Golisopod|100/100|[from] drain|[of] p1b: Rillaboom
+|faint|p1b: Rillaboom
+|
+|-heal|p1a: Gholdengo|164/164|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798526087
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798526090
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1b
+|-activate|p1a: Gholdengo|move: Protect
+|-damage|p1b: Arcanine|10/172
+|move|p1b: Arcanine|Head Smash|p2b: Regidrago|[miss]
+|-miss|p1b: Arcanine|p2b: Regidrago
+|
+|-heal|p1b: Arcanine|20/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798526092
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Regidrago|Dragon Energy|p1a: Gholdengo|[spread] p1a
+|-activate|p1b: Arcanine|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|85/164
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|
+|-heal|p1b: Arcanine|30/172|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|95/164|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798526094
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p1b: Arcanine|Extreme Speed|p2b: Regidrago
+|-damage|p2b: Regidrago|67/100
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1b
+|-activate|p1a: Gholdengo|move: Protect
+|-crit|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p2b: Regidrago|73/100|[from] Grassy Terrain
+|-heal|p1a: Gholdengo|105/164|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798526094
+|switch|p1b: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Golisopod|atk|1
+|-unboost|p2b: Regidrago|atk|1
+|turn|6
+|
+|t:|1798526098
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Gholdengo|Protect||[still]
+|-fail|p1a: Gholdengo
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p2b: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-crit|p1b: Staraptor
+|-damage|p1a: Gholdengo|49/164
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|turn|7
+|
+|t:|1798526100
+|move|p2a: Golisopod|Sucker Punch|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|win|Opponent
