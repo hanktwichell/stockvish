@@ -6,7 +6,7 @@ Exchange: a part's change goes as 16-bit floats to W/x/ROUND.PART.npy, then `HUB
 import argparse, os, sys, time, glob, subprocess, json
 import numpy as np, torch
 ap = argparse.ArgumentParser(); ap.add_argument('w'); ap.add_argument('out')
-for k, t, d in (('init', str, None), ('net', str, 'big:64:2:2'), ('parts', int, 8), ('mine', str, '0,1,2,3,4,5,6,7'), ('files', str, None), ('shards', str, None), ('local', int, 1500), ('every', int, 250), ('procs', int, 1), ('hub', str, ''), ('lr', float, 1e-3), ('bs', int, 2048), ('olr', float, .7), ('omom', float, .9), ('fade', int, 0), ('seed', int, 0), ('rank', int, -1), ('port', int, 29531), ('need', int, 0)): ap.add_argument('--' + k, type=t, default=d)
+for k, t, d in (('init', str, None), ('net', str, 'big:64:2:2'), ('parts', int, 8), ('mine', str, '0,1,2,3,4,5,6,7'), ('files', str, None), ('shards', str, None), ('local', int, 1500), ('every', int, 250), ('procs', int, 1), ('hub', str, ''), ('lr', float, 1e-3), ('bs', int, 2048), ('olr', float, .7), ('omom', float, .9), ('fade', int, 0), ('seed', int, 0), ('rank', int, -1), ('port', int, 29531), ('need', int, 0), ('teacher', str, ''), ('tnet', str, 'big:128:3:4'), ('tw', float, .5)): ap.add_argument('--' + k, type=t, default=d)
 a = ap.parse_args(); CORES = 4; sys.path.insert(0, a.w + '/sal/salamence/train'); from model import Tables, make, batch, losses; from frombin import from_bin
 if a.rank < 0:
     ps = [subprocess.Popen([sys.executable, *sys.argv, '--rank', str(r)], env={**os.environ, 'OMP_NUM_THREADS': '1'}) for r in range(CORES)]
@@ -18,6 +18,8 @@ if a.rank < 0:
 import torch.distributed as dist
 torch.set_num_threads(1); dist.init_process_group('gloo', timeout=__import__('datetime').timedelta(hours=24), init_method=f'tcp://127.0.0.1:{a.port}', rank=a.rank, world_size=CORES)
 T = Tables(a.w + '/tables.json'); X = a.w + '/x'; os.makedirs(X, exist_ok=True); say = lambda *x: a.rank == 0 and print(time.strftime('%H:%M:%S', time.gmtime()), *x, flush=True)
+TE = make(T, a.tnet) if a.teacher else None      # --teacher NET.bin: the value target becomes (1 - tw) of the games' own and tw of what this network says of the same position; the policy target stays
+if TE is not None: from_bin(TE, a.teacher); TE.eval()
 net = make(T, a.net); from_bin(net, a.init); P = list(net.parameters()); flat = lambda: torch.cat([p.detach().reshape(-1) for p in P]).numpy().astype(np.float32)
 def put(v):
     i = 0
@@ -40,7 +42,11 @@ class Part:
         for i in range(start, min(start + a.every, a.local)):
             for g in opt.param_groups: g['lr'] = float(a.lr * min(1, (i + 1) / 200) * (.05 + .95 * .5 * (1 + np.cos(np.pi * min(1, i / a.local)))))
             r, ix = s.src[rng.choice(len(s.src), p=s.p)]; b_ = np.array(r[np.sort(rng.choice(ix, min(bs, len(ix)), replace=False))]); pol = 'opt' in b_.dtype.names
-            with torch.autocast('cpu', dtype=torch.bfloat16): lv, lp, w, la, _, _ = losses(net, batch(T, b_, tuple(rng.integers(0, 2, 4))), 1.0, pol)
+            q = batch(T, b_, tuple(rng.integers(0, 2, 4)))
+            if TE is not None:
+                with torch.no_grad(), torch.autocast('cpu', dtype=torch.bfloat16): t = TE(q, False)[0].float()
+                q['value'] = (1 - a.tw) * q['value'] + a.tw * torch.sigmoid((t[:, 0] - t[:, 1]) / 2)
+            with torch.autocast('cpu', dtype=torch.bfloat16): lv, lp, w, la, _, _ = losses(net, q, 1.0, pol)
             loss = lv.mean() + .1 * la.mean() + (lp.sum() / w.sum().clamp(min=1) if pol else 0); opt.zero_grad(); loss.backward()
             for p in P:
                 if p.grad is None: p.grad = torch.zeros_like(p)

@@ -1,0 +1,15 @@
+#!/bin/bash
+# pupil.sh W MYBRANCH TEACHER PREV: does the taught wide network make the small one better? Two courses one after the other from PREV, the small network: "p1" with TEACHER saying half of the value target, "p0" without; same games, steps, order and dice. TEACHER, PREV: BRANCH/NAME.bin. Rule: LOG.md, "The taught wide network as a teacher".
+# Learns from the newest MOST shards in W/out that stand before place 387 of the training machine's have.txt (as course.sh). Waits until TEACHER is there. Plays nothing. Start it again after a stop: it goes on from its last exchange.
+W=$1; ME=$2; TEACH=$3; PREV=$4; H=$(cd "$(dirname "$0")" && pwd); SW=$H/../swarm; ROOT=${HUBREPO:-$(git -C "$H" rev-parse --show-toplevel)}; PY=$W/venv/bin/python; ST=${STEPS:-12000}; MOST=${MOST:-120}; LEAST=${LEAST:-60}; FROM=${FROM:-387}; LEAD=${LEAD:-claude/garchomp-helper-1}
+hub() { python3 $SW/hub.py $W $ROOT $ME $ME "$@"; }; die() { hub status "pupil: FAILED, $*"; exit 1; }; mkdir -p $W/{in,logs,keep,nets,sp}; exec 9> $W/lock; flock -n 9 || { echo "something else runs here"; exit 1; }; rm -f $W/hub.index.lock
+get() { [ -s $W/nets/$2 ] || { hub status "pupil: waits for $1"; hub get ${1%/*} $(basename $1) $W/nets/$2.new && mv $W/nets/$2.new $W/nets/$2 || die "no $1"; }; }; get $TEACH teacher.bin; get $PREV pupil.first.bin; hub get $LEAD have.txt $W/course.have || die "no have.txt"; [ $(wc -l < $W/course.have) -ge 506 ] || [ -n "$STEPS" ] || die "have.txt is too short"
+if [ ! -s $W/shards.pupil.txt ]; then tail -n +$FROM $W/course.have | cut -d. -f2 | sort -u > $W/course.not
+  for p in $W/out/*.pack; do n=$(basename $p .pack); k=${n#*.}; grep -qx "${k%%.*}" $W/course.not || echo "${k%%.*} $n"; done | sort -n | cut -d' ' -f2 | tail -n $MOST > $W/shards.pupil.txt; fi; n=$(wc -l < $W/shards.pupil.txt); [ $n -ge $LEAST ] || die "only $n shards left"
+un() { [ -e $W/in/$1.ok ] || { $PY $SW/pack.py $W unpack $W/out/$1.pack $W/in/$1 && touch $W/in/$1.ok; }; }; export -f un; export W PY SW
+[ -s $W/nets/p1.bin ] && [ -s $W/nets/p0.bin ] || { hub status "pupil: unpacks $n shards"; xargs -P 3 -I{} bash -c 'un {}' < $W/shards.pupil.txt > $W/logs/pupil.unpack 2>&1 || die "unpacking: $(tail -1 $W/logs/pupil.unpack)"
+  rm -f $W/sp/ppl.*; i=0; while read x; do i=$((i + 1)); for e in .rec .rec.val; do ln -s $W/in/$x$e $W/sp/ppl.$i$e; done; done < $W/shards.pupil.txt; }
+for p in p1 p0; do [ -s $W/nets/$p.bin ] && continue; t=; [ $p = p1 ] && t="--teacher $W/nets/teacher.bin --tw ${TW:-0.5}"; hub status "pupil: $p learns, $ST steps from $(sha256sum $W/nets/pupil.first.bin | cut -c1-8)${t:+, teacher $(sha256sum $W/nets/teacher.bin | cut -c1-8)}"
+  $PY $SW/apart.py $W $W/nets/$p --init $W/nets/pupil.first.bin --net big:64:2:2 --files ppl.{} --shards 1:$n --parts 1 --mine 0 --procs 4 --local $ST --every ${EVERY:-500} --seed ${SEED:-11} --port 29541 $t >> $W/logs/$p.log 2>&1 || die "$p: $(tail -1 $W/logs/$p.log)"
+  cp $W/logs/$p.log $W/train.$p.log; hub put $W/nets/$p.bin $W/train.$p.log $W/shards.pupil.txt; hub status "pupil: $p done, $(sha256sum $W/nets/$p.bin | cut -c1-8)"; done
+rm -rf $W/in; hub status "pupil: ALL DONE"
