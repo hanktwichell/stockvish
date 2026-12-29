@@ -427,3 +427,9 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   goes on: `S/cand15`, `moves.net` embedded, see=6, first=24, plain release build.
 - Pass rule: 1,600 fresh Showdown games against v1.12 at 2 s (seeds 135000 / 136000); z >= 2.80 passes, else 3,200 with z >= 1.977; not behind in open
   or hidden. Then no worse than v1.12 against Salamence and Dragonite on the same games, the safety run, and no-AMX timing through the Integrator.
+
+## 2026-12-29: cand15 met part 1 of the pass rule; next checks (session, by the rule fixed beforehand)
+- 23:52 UTC: 865-735 (54.1% ± 2.4, z 3.25, rule 2.80) against v1.12 over 1,600 fresh games at 2 s; open 53.1 ± 3.5, hidden 55.0 ± 3.4. One logged
+  choice error, a Protect refused under an opponent's Imprison: harmless, earlier versions had it.
+- Next: no worse within the error against Salamence v1.0 and Dragonite v1.7 on the same games as v1.12; then the v1.13.0 release build on the branch,
+  unit tests, safety run, no-AMX timing through the Integrator, and hand over.

@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-29 21:15 UTC
+Updated: 2026-12-29 23:53 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -8,7 +8,7 @@ Tyranitar is the second engine, written from scratch; the owner's brief is stren
 changing metagame, and to be stronger than Dragonite. v1.12.0 is in play on both ladders since 2026-12-27 14:30 UTC. The first v1.13 candidate
 (`cand13`) **failed** and was not sent. Work on hidden-set guesses is dropped after a screen, and the new team `N2` failed its confirmation. Now: engine work for v1.13. Simulator swap tests say: not team preview, not the judge; the gap to Salamence v1.5 at 2 s is **which moves are considered**. So **v1.13 = our own
 move-choosing network**, trained (`p1`) and screened; the candidate
-`cand15` is frozen and in its pass-rule match. No strength claim yet. The second candidate, `cand14`, **failed**.
+`cand15` **met part 1 of the pass rule** (54.1% ± 2.4 against v1.12); the other checks are running. The second candidate, `cand14`, **failed**.
 
 ## Versions
 | Version | State | Commit | Settings, networks | Evidence |
@@ -17,7 +17,7 @@ move-choosing network**, trained (`p1`) and screened; the candidate
 | v1.11.0 | replaced by v1.12; still the baseline in the matches below | `61d36946a` | [PLAYER.md](PLAYER.md) | 888-712 (55.5% ± 2.4) against v1.10 |
 | `cand13` | **failed and dropped**, not sent; the number v1.13 goes to the next engine version that passes | none (not pushed) | see [DECISIONS.md](DECISIONS.md) | 798-802 against v1.12 at 2 s a move |
 | `cand14` | second v1.13 candidate, **failed and dropped** (03:13 Dec 29), not sent | none (not pushed) | v1.12 with the move search's trust 0.5 -> 1.5 | 763-837 (47.7% ± 2.4) against v1.12 at 2 s |
-| `cand15` | **third v1.13 candidate, frozen**; match running since 21:15 UTC Dec 29 | not pushed (the switched-off code is `c9c32516a`) | v1.12 with `moves.net` embedded, `see=6`, `first=24` | screen only: 53.5% ± 3.1 |
+| `cand15` | **third v1.13 candidate**; part 1 passed Dec 29 23:52, parts 2 and 3 to do; not handed over | not pushed (the switched-off code is `c9c32516a`) | v1.12 with `moves.net` embedded, `see=6`, `first=24` | 865-735 (54.1% ± 2.4, z 3.25) against v1.12 at 2 s |
 
 v1.12 ladder settings (`FILE` is the memory file, `.../` the build folder):
 - Normal ladder: `eng:2000:cts:pv=7500:ad:mem=FILE:mw=0.9/4:own:op:tp:path=.../tyranitar-engine`, env `TYR_TRUST=0.9/0.02/0.05/0.95 TYR_TURN=0.95`
@@ -29,11 +29,13 @@ Network files in `tyranitar/data/` as of v1.12, start of each sha256 (the `drago
 `ladder.picks` 0a6907721090, `open.net` b02574c922f6, `open.picks` e33c50cdfb17.
 
 ## Running now
-**`cand15`'s pass-rule match**, detached (`S/v11/go15.sh`), since 21:16 UTC Dec 29: unit tests first (`S/exp15/tests.log`: **passed**, exit 0), then
-`bash S/v11/match.sh m15 cand15 te40 135000 136000 20`: 1,600 games against v1.12 in Showdown, open and hidden, 2 s, fresh seeds; due about 00:15 UTC
-Dec 30. Read `python3 S/v13/match15.py`. Binary `S/cand15`, a plain release build of `S/exp15/tyranitar`.
-- **Rule:** z >= 2.80 passes at 1,600, otherwise 3,200 with z >= 1.977; not behind in open or hidden. Then the same games against Salamence
-  (`sal.sh`) and Dragonite (`vd.sh`) no worse than v1.12, the safety run `gateR.sh`, and timing without AMX through the Integrator.
+**`S/v13/q15.sh`, running** detached since 23:53 UTC Dec 29: `cand15` against Salamence v1.0, open and hidden (`sal.sh C15`, 960 games), then against
+Dragonite v1.7, hidden (1,000 games). Marker `S/v13/crit15.done`; read `python3 S/v13/pass.py C15 cand15` (same games as v1.12; **rule: no worse within
+the error**).
+- **Part 1, done 23:52** (`python3 S/v13/match15.py`): 865-735 over 1,600 fresh Showdown games at 2 s, **54.1% ± 2.4, z 3.25** (rule 2.80); open 53.1 ±
+  3.5, hidden 55.0 ± 3.4. One logged choice error: a Protect refused under the opponent's Imprison (shown only when tried; earlier versions too), harmless.
+- **Then:** release build as v1.13.0 on the branch (embed `data/moves.net`, `see: 6, first: 24`), unit tests, safety run `gateR.sh`, timing without AMX
+  through the Integrator, hand over.
 - **Screens** (simulator, everything known, 2 s, 800 games each, same random fours, against v1.12): `pol_b` (network below the root and at it)
   53.5% ± 3.1; `pol_a` (below only) 51.1% ± 3.2; difference 2.4 ± 4.3 (not shown). By the rule fixed beforehand `pol_b` goes on.
 - **In the repository, switched off** (`c9c32516a`): `src/policy.rs`, `Limits::see` / `first` in `src/search.rs` (0 = v1.12's way), `data/moves.net` (= `p1`,
@@ -92,7 +94,7 @@ The owner's authorisation: send v1.13 to the Integrator when it passes; building
 practice games), once merged; it says the owner told Dragonite and Salamence the same. v1.12's Team A round is over (above). Same pass rules as before
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
-1. Read `cand15`'s match by the rule above, then the rest of the checks. Before calling a version ready, time it on the ladder machine (no AMX).
+1. Read `q15.sh`, then finish the steps under Running now. Before calling v1.13 ready, it is timed on the ladder machine (no AMX).
 2. Also for v1.13: why gains in our tests don't show on the ladder. Versus will match v1.13 when told it is final.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
@@ -110,7 +112,7 @@ practice games), once merged; it says the owner told Dragonite and Salamence the
 |---|---|---|
 | `S/exp13`: **not pushed**. `tyra`: the failed `cand13`'s source, networks and the `a_long_game` fix (build `S/cand13`); `head`: `replies_h` | 25 MB when last measured | source can't be, except by writing it again |
 | `S/exp14/tyranitar`: **not pushed**, the failed `cand14`'s source; `S/tgt14`, `S/cand14` (built) | size not measured | one line in `choose_worlds` (`src/player.rs`, `trust: 1.5`); also the `a_long_game` fix |
-| `S/exp15/tyranitar`: **not pushed**, `cand15`'s source; build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
+| `S/exp15/tyranitar`: **not pushed**, `cand15`'s source; build `S/cand15`; `S/v11/go15.sh`, `S/v13/match15.py`, `q15.sh`, `pass.py` | size not measured | from `c9c32516a`: embed `moves.net`, `see: 6, first: 24` |
 | `S/w14`: judge comparison (`versus_net.rs`, **not in the repository**) and the `split*.sh`, `hn*.sh`, `leaks*` diagnostics and `go14.sh`, `match14.py`, `swap*.sh` with their patched arena (the `:other` and `stray` work; `panel15`, `panel16`, `pol/`) | size not measured | scripts described under Running now or in DECISIONS.md; code only by writing it again |
 | `S/w13`: team fields, the dropped candidate teams, screen and confirmation scripts and results; `root/tyranitar` holds the dropped `mend.rs` | size not measured | `w13/tm.sh`, `run3.sh`, `read3.py`; `mend.rs` only by writing it again |
 | `S/v13`: newest games' rows (`new`, `rows`), judge positions, judges `j*.net`, match scripts | over 665 MB | games from public ladder logs; time to remake not recorded |
