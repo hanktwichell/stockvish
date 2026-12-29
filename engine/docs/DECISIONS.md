@@ -89,3 +89,6 @@ Newest at the end. An overturned decision gets a new entry. Evidence and details
 
 ## 2026-12-29 09:12 UTC: v1.15 plays Dragonite's own moves again (hidden sheets)
 The rule set before the study: the arm that beats v1.14.1's moves on people's real replies, both judges averaged, with its whole interval above zero, becomes v1.15's. Dragonite's own (v1.12's) did: +0.63 ±0.34 points a move on 6,593 ladder turns. The turns with an unseen reply were added after the first 5,068 were read, before theirs were; they halve no conclusion but lower the figure (+0.74 to +0.63). Known against it: one of the two judges alone isn't clear (+0.31 ±0.39), and Salamence's moves win matches between our engines. Lesson: a new source of moves is checked on people's replies before it is frozen, not only in matches; v1.13 wasn't.
+
+## 2026-12-29 11:53 UTC: best of three stays with v1.14.1 (open sheets)
+Dragonite's own moves are level with v1.14.1's on people's real replies with open sheets (+0.00 ±0.32 points a move, 6,764 turns), and `ph=0.9` is lower (-0.23 ±0.21), so neither met the rule set before the study. v1.15 is for hidden sheets only. The judges disagreed in sign (+0.41 and -0.41), which also weakens the hidden-sheet result a little: there both were positive, but only one was clear. v1.15's ladder round decides.
