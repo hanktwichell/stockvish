@@ -51,7 +51,7 @@ games are played that way, and open sheets change who wins (Salamence does 6 to 
 
 ## Dragonite v1.14.1 against Salamence v1.6 and Tyranitar v1.12, without AMX
 
-Running since December 28, 2026: Dragonite v1.14.1 (`669ed34f`) against Salamence v1.6 (`8b0896f8`) and Tyranitar v1.12 (`fb5280ef`), played like the rounds below:
+Played December 28 and 29, 2026: Dragonite v1.14.1 (`669ed34f`) against Salamence v1.6 (`8b0896f8`) and Tyranitar v1.12 (`fb5280ef`), played like the rounds below:
 2,025 games in sets of three with open sheets and 2,250 games with closed sheets for each pair.
 
 Dragonite v1.14.1 replaces v1.14 for machines without AMX, such as the ladder's. Salamence v1.6's program, with Dragonite's patch, chooses its battle moves and team preview. Salamence v1.6 is v1.5 for such machines, with two repairs.
@@ -61,6 +61,7 @@ the ladder's. The results are for play without AMX: don't put them beside the ro
 - **Dragonite v1.14.1 and Salamence v1.6 were level, 1,006-1,019 (49.7% ± 2.2), with open sheets.** See `results/salamence29/RESULTS.md`.
 - **Salamence v1.6 beat Dragonite v1.14.1 1,188-1,062 (Dragonite 47.2% ± 1.7) with closed sheets.** See `results/salamence30/RESULTS.md`.
 - **Dragonite v1.14.1 beat Tyranitar v1.12 1,090-935 (53.8% ± 2.1) with open sheets.** See `results/tyranitar27/RESULTS.md`.
+- **Dragonite v1.14.1 beat Tyranitar v1.12 1,217-1,033 (54.1% ± 2.1) with closed sheets.** See `results/tyranitar28/RESULTS.md`.
 
 ## Dragonite v1.14 against Salamence v1.5 and Tyranitar v1.12
 
