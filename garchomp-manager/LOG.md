@@ -879,3 +879,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Evidence (raw files counted by me):** the faulty pairing 80 times with each program. Old: 2 illegal answers, 26 filled-in choices. Repaired: none of either, 17 refusals because of a hidden Imprison, each answered legally at the second asking. The tests fail without the repair. **Closed.**
 - **Still open:** a refused turn takes two thinking times, up to about 4 s; bar 6 says 1 to 3 s. Asked: the second answer gets only what is left, both together under 3 s, and the 4,000-game check counts time per turn.
 - **Lever 13:** both courses run on helper 6 one after the other, as they need the same games and the teacher hasn't learned from those. Rule unchanged; shards named beforehand.
+
+## 2026-12-29 04:35: our network against Salamence's wide one: not shown; no known road to 60%
+
+- **Evidence (recomputed by me from all 8,000 games):** dcc70495 against c128, both 8 bits, one second: **50.50 ± 0.92 [49.58, 51.42]**, 40 seeds, equal time. Asked: lower end above 50. **Not shown.** It didn't lose either, so by the rule it stays the one the taught wide network has to beat.
+- **Next match, rule and split written before any score (builder, 03:43):** taught wide against dcc70495, 16,000 games on eight machines, seeds from 45101, about 3 h 10 after the look at course 4 (about 05:00). Whichever wins fights with 8 bits. Builder's odds for the wide one: 25%, down from 45%.
+- **Final build tried (builder's report):** 80 games, no fault, slowest whole turn 2.19 s, slowest preview 6.88 s. 600 clean games so far; they count only if dcc70495 fights.
+- **Builder's page on larger gains (LARGER_GAINS.md, no tests):** nothing known is worth more than a point. Best idea: practice games played by the taught wide network, 1 in 4 for more than a point. Forecast for mid January: 1 to 2 points better than Salamence v1.6; the 60% goal is out of reach by all it knows.
+- **Decision:** that idea is to be prepared with a rule, not started; only on spare machines, never in the strength test's first try. Rounds with the narrow network stay closed.

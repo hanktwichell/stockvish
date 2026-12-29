@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-29 02:03 UTC
+Updated: 2026-12-29 04:35 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -32,17 +32,17 @@ This machine runs only a sleep timer (about 2 hours) as a fallback wake-up: noth
 
 | Test | Where | Read | Rule |
 |---|---|---|---|
-| `dcc70495` against the wide network `c128`, both 8 bits, 8,000 games at one second | helper 1, builder's machine | about 04:15 Dec 29, once | lower end above 50: ours fights |
-| Teaching the wide network, courses 2 to 4 (course 1: +0.00228 [0.00202, 0.00255]) | helpers 3, 4, 5 in turn | about 06:00 Dec 29, once | 0.0022 in all over `c128`, lower end above 0; otherwise course 1's network `w1` plays |
+| Clean games of the final build with `dcc70495` (they count only if it is the network that fights) | helpers 3, 4 | - | 4,000 without a fault |
+| Teaching the wide network, courses 2 to 4 (course 1: +0.00228 [0.00202, 0.00255]) | helpers 3, 4, 5 in turn | about 05:15 Dec 29, once | 0.0022 in all over `c128`, lower end above 0; otherwise course 1's network `w1` plays |
 | Hunt for other faults, full logs (the illegal answer is repaired and closed) | helpers 2, 6, 7, 8 | about 05:45 Dec 29 | no score |
 
 ## Next steps
 Calendar: strength test as soon as its conditions are met, about Dec 31, by Jan 7 at the latest; candidate frozen about Jan 8, final test 3.5 to 4.6 days on three machines, reserve to Jan 14.
 
 1. Each reading: recompute from the raw file, apply its rule, add to [LOG.md](../LOG.md), tell the owner.
-2. Match that decides the battle network: taught wide against `dcc70495` (against `c128` if ours loses to it), both 8 bits, one second, 16,000 games, new seeds, lower end above 50 = wide fights. If it wins, a Showdown check like the last one.
+2. Match that decides the battle network: taught wide against `dcc70495` (50.50 ± 0.92 against `c128`, not shown, not lost), both 8 bits, one second, 16,000 games, new seeds, lower end above 50 = wide fights. If it wins, a Showdown check like the last one.
 3. Keep a refused turn under 3 s in all; fault check of at least 4,000 games on the final base; explain the slowest preview (7,765 ms of 8,000).
-4. Two levers before the strength test, rules in LOG.md, "two next levers approved": the wide network teaches the small one (helper 6, from about 06:00 Dec 29), the wide network at preview (after step 2). Due from the builder: what plays on the ladder machine (no AMX), before the final test goes to the owner; half a page on gains larger than one point, by noon UTC Dec 30.
+4. Two levers before the strength test, rules in LOG.md, "two next levers approved": the wide network teaches the small one (helper 6, from about 06:00 Dec 29), the wide network at preview (after step 2). Prepared, not started: practice games played by the taught wide network, only on spare machines (`candidate/docs/LARGER_GAINS.md`). Due from the builder: what plays on the ladder machine (no AMX), before the final test goes to the owner.
 5. Strength test: 16,000 paired Showdown games against Salamence v1.6, half open and half closed sheets, one verdict, at most two tries, the second at 99%, new seeds and teams; conditions in LOG.md, "no Salamence v1.7".
 6. Put the final test to the owner; a yes is needed by Jan 7 (see below).
 
