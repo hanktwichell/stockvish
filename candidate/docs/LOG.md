@@ -3080,3 +3080,11 @@ All 81 lots there, 16,200 games, one second a move, `r8` with 8 bits fighting on
 - **So the wide network taught by four courses, `w4`, is in no part of the final build:** missed in battle (50.35 ± 0.65), missed as a teacher, missed at preview. I count it as the 13th failed lever. It can still make training games ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)).
 - **The final build is fixed:** `g2`, `r8` in battle with 8 bits, `c128` at preview. Clean units 1 to 19 count. Units 20 to 40 started at 13:30: helper 3: 20 to 22, 4: 23 to 25, 5: 26 to 28, 6: 29 to 31, 1: 32 and 33, 2: 34 and 35, 7: 36 and 37, 8: 38 and 39, here: 40.
 - Machine 0's program file is a third one from the same source, `2b208792` (plain v1.6: `229d9cb6`). It goes into `pairs.py`'s list once unit 40 is clean, like those of helpers 1, 2, 7 and 8.
+
+### 14:03 UTC: teams drawn, once, for the final test and the strength test's first try
+
+- **Command** (13:53 UTC): `fresh.py ROOT NEWCACHE 2026-12-24 draw:OUT:100`, with v1.6's stores, the ladder's games of today (`cf6b7cbd3`) and an empty download folder, so that no half-finished event of yesterday stayed in. 25 events since Dec 24, 1,190 full teams, 196 new sixes, 21 rejected by Showdown, 175 usable.
+- **Final test: 100**, set aside first, in hash order; sha256 `f781c77b46fae4e9361f2d1cfe0abd7d212da9b1ab7115939b19fb541df81ee1`. The teams are not in the repository and nobody plays them before the final test.
+- **First try: the other 75**, `match/teams/try1.txt`, sha256 `eaba6b1fcb7fce2c8d16221b9b6556a34b9e83dc83dcbc1a1442a9756ab2e416`. No six in both parts, none among the development teams.
+- **Can both programs play them?** Each side against itself, 0.1 s a move, on this machine: our build 240 games closed and 240 open, Salamence v1.6 the same, 960 games in all: every one of the 75 teams played by both, 0 faults. A program against itself says nothing about strength, and only faults were read. My first scan of Salamence stopped at the warm-up: my script had overwritten a variable and gave it a folder as a setting; the real runner isn't touched by that. Nothing was changed because of these games.
+- Clean games so far today: units 20, 23, 26, 29, 32, 34, 36, 38 and 40 without a fault.

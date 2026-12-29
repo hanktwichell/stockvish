@@ -1,6 +1,6 @@
 # Garchomp: state
 
-Updated: 2026-12-29 13:35 UTC
+Updated: 2026-12-29 14:04 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
@@ -17,7 +17,7 @@ Garchomp is the attempt to build the strongest VGC doubles bot. **Our first gain
 
 The illegal answer in 1 of 8,000 games is explained, repaired in v1.6 and closed (`results/phase1/faults_show/`).
 
-**Next, in this order:** (1) finish 4,000 clean games of the final build; (2) draw the fresh teams (`lab/fresh.py` with `draw:`: 100 for the final test, all others, at least 70, for the first try); (3) send the manager the package named in [`STRENGTH_TEST.md`](STRENGTH_TEST.md) and wait for its go; (4) the strength test against v1.6; (5) the wide rounds. A piece that slips past Jan 2 is left out. Where more than a point could still come from: [`LARGER_GAINS.md`](LARGER_GAINS.md).
+**Next, in this order:** (1) finish 4,000 clean games of the final build; (2) done at 13:53: teams drawn, 100 locked away (only on this machine, `S/draw1/reserved.txt`, and with the owner), 75 for the first try; (3) send the manager the package named in [`STRENGTH_TEST.md`](STRENGTH_TEST.md) and wait for its go; (4) the strength test against v1.6; (5) the wide rounds. A piece that slips past Jan 2 is left out. Where more than a point could still come from: [`LARGER_GAINS.md`](LARGER_GAINS.md).
 
 ## The brief (a summary; the owner has the exact text)
 - Build the strongest VGC doubles bot possible: beat every engine we have, beat people, hold up against opponents who study it, first meeting and fiftieth, best of one and three, open and closed team sheets. Sound normal play by default, adapting on evidence. Measure how close to "unbeatable" it gets and say what is open. Any architecture. If the repo disagrees with the brief, the repo wins.

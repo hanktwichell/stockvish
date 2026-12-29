@@ -1,4 +1,4 @@
-# The strength test against Salamence v1.6: rule of the first try (draft, Dec 29; nothing drawn, no game played)
+# The strength test against Salamence v1.6: rule of the first try (Dec 29; teams drawn, no game played)
 
 Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot is better than the newest Salamence. It is not the final test.
 
@@ -10,7 +10,7 @@ Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot 
 | **Ours** ("new") | build `g2` (`candidate/build/`, base v1.6), network `r8` (`dcc70495`) with 8-bit weights, preview network Salamence's own (`aff47bdc`), settings `$BASIC:w8=1` |
 | **Salamence** ("old") | commit `8b0896f8ad117529aa256e08ba48906280168b40` built without any change, network `c64` (`46a47ab6`), its own preview network, settings `$BASIC` (the same as ours but for `w8`), 16-bit weights as it plays today |
 | **For both** | the same harness files, a refused choice is answered again in 0.7 s |
-| **Teams** | the first try's: every fresh team not reserved for the final test, **at least 70**, from tournaments since Dec 24, no team in any store of ours or Salamence's; `candidate/match/teams/try1.txt`, sha256 below |
+| **Teams** | the first try's: all **75** fresh teams not reserved for the final test (at least 70 were asked for), from tournaments since Dec 24, no team in any store of ours or Salamence's; `candidate/match/teams/try1.txt`, sha256 below |
 | **Seeds** | `strength1` + unit number |
 | **Machines** | nine, cloud, four cores with AMX and VNNI: 0 plays units 1 to 9, helper N units 9N + 1 to 9N + 9, helper 8 73 to 80. The program files may differ between machines, never inside a unit |
 | **Cost** | about 57 machine-hours, 6 to 7 hours on nine machines |
@@ -28,6 +28,7 @@ Set by the manager at 01:42 and 08:55 UTC on Dec 29. It decides whether our bot 
 **It starts** when these are there, and the manager has said go:
 - [x] preview match read (13:30 UTC, Dec 29): 50.43 ± 0.69, missed; Salamence's own `c128` chooses four and leads on both sides
 - [ ] 4,000 clean games of exactly this build, closed and open
-- [ ] teams drawn: ... for the final test (sha256 ...), ... for this try (sha256 ...)
-- [ ] the teams' sha256 written into `pairs.py`, and every machine's program file among those of the clean games
+- [x] teams drawn once (13:53 UTC, Dec 29): 100 for the final test, locked away outside the repository (sha256 `f781c77b46fae4e9361f2d1cfe0abd7d212da9b1ab7115939b19fb541df81ee1`), 75 for this try (sha256 `eaba6b1fcb7fce2c8d16221b9b6556a34b9e83dc83dcbc1a1442a9756ab2e416`); no six in both
+- [x] the teams' sha256 written into `pairs.py`
+- [ ] every machine's program file among those of the clean games
 - [ ] this file committed with the build's commit: ...
