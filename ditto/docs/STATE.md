@@ -1,6 +1,6 @@
 # Ditto: state
 
-Updated: 2026-12-29 01:53 UTC
+Updated: 2026-12-29 02:15 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
@@ -8,7 +8,7 @@ Ditto is Stockvish's pair of players for Showdown's random formats, developed si
 singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.3, both on the account StockvishDitto.
 Singles 1.3 (1.2 with the larger network `h1`) has played on the ladder since 09:38 UTC Dec 28.
 Doubles development is on hold until Jan 3, 2027 (owner).
-1.3 stays on the ladder after a match against 1.1 at the ladder's depth (53.5% +-3.2). Round 7's games are in. Running: training of `h3` on them and its judgement. Next: if it passes, its match and a local server run for 1.4.
+1.3 stays on the ladder after a match against 1.1 at the ladder's depth (53.5% +-3.2). `h3` (`h1` trained on with round 7's games) passed the judge. Running: its match against 1.3. Next: if passed, a local server run, then 1.4.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -19,26 +19,24 @@ Doubles development is on hold until Jan 3, 2027 (owner).
 | Singles 1.1 | ended on the ladder | built from `df56bfe21` (plays as `5ba2fc209`) | `mcts:steer=0.25:even=1:net=ditto/singles/data/net.bin:ms=2000`; network f2 `9f835ab1bbc81271e3d095303a67cd7e659ec956fe41a691d7d78c5b11201708` | 53.1% +-2.6 over 1,088 games against 1.0. Ladder, last count: 343-253 in 596 games, performance 2287 +-30, peak 2421; [PLAN](../singles/PLAN.md) |
 | Singles 1.2 | ended on the ladder | `1149bb506`; on main at `75c9f302a` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; 1.1's network (`f2`, that file as of this commit) | 51.3% +-0.8 over 12,440 games at 1,600 lines against 1.1. Ladder, final: 182-118 in 300 games, performance 2232 +-42, peak 2366; [PLAN](../singles/PLAN.md) |
 | Singles 1.3 | in play since 09:38 UTC Dec 28 | `476681597`; on main at `158534604` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; `ditto/singles/data/net.bin` (`h1`) `904765c6a31b2c52340cab9a8c2202d93f79454f678348d0edfd255a8f81da8f` | against `f2` at 0.3 s: 53.3% +-1.9 (2,364 games, [51.5, 55.2]); clean local server run. Ladder at 490 games (23:57 UTC Dec 28): 254-236, performance 2323 +-33, mean opponent 2305, peak 2514, then 2433: the best so far, range still overlapping 1.1's |
+| Singles 1.4 | candidate, match running | engine as at `b385bcbba` | `h3.bin` `8d748eeee5eb864e25b0b744af7c05058f374c1c16f50c5c59385bab485d25e3`, not in the repository | passed the judge: result loss less `h1` -0.0033 +-0.0019, policy -0.0113 +-0.0007; engine as the trainer on 10,000 of 10,000 positions |
 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: training and judging `h3`
-- **Why**: `h1` trained on with round 7's games (`h1` against itself, 40 files, 20,000 games, finished 01:51 UTC Dec 29; `gen7.sh` stopped).
-- **Command**: [trh3.sh](../singles/train/scripts/trh3.sh), started by `then3.sh` in `/home/user/cache/sin`: from `h1`'s weights, two passes over rounds 6 and 7 (files 01 to 39) at a third of `h1`'s first learning rate; judged beside `h1` on `g7-40`, `g6-24`, `g5-8`.
-- **Where and when**: this machine; started 01:51 UTC Dec 29, about half an hour.
-- **Output**: verdict in `sp/h3.out`, log `sp/h3.log`, network `sp/h3.pt`/`.bin` in the lab folder, not pushed. **If cut off**: run `trh3.sh` again.
-- **Rule, set before any file of round 7 was finished**: `h3` goes on only if its result loss is below `h1`'s with the whole 95% range. Then:
-  1. `bash ditto/singles/train/scripts/mh3.sh` ([mh3.sh](../singles/train/scripts/mh3.sh); all four cores free, some 3 h 40 min): `h3` with `read=0.3:again=1` against 1.3's spec at 0.3 s, two runs of 6,600 s (seeds 9301-9304, 9401-9404).
-     A first run below 50%: `h3` has failed, no second run. Else both read together: the whole 95% interval above 50%.
-  2. `sd17.sh` ([sd17.sh](../singles/train/scripts/sd17.sh)): a clean run on the local server.
-  Both passed: 1.4 (1.3's spec with `read=0.3`, `h3` as `net.bin`), sent to the integrator to replace 1.3 on the ladder.
+### 1. Singles: `h3` against 1.3 (`mh3.sh`)
+- **Why**: `h3` passed the judge (02:15 UTC Dec 29); the gain there is a third of what `h1` brought over `f4`, so a small gain in play at best is expected.
+- **Command**: `bash mh3.sh` from `/home/user/cache/sin`, the same as [mh3.sh](../singles/train/scripts/mh3.sh): `h3` with `read=0.3:again=1` against 1.3's spec at 0.3 s a choice, two runs of 6,600 s (seeds 9301-9304, 9401-9404). The opponent reads `ditto/singles/data/net.bin` (`h1`): do not change that file until the match is over.
+- **Where and when**: this machine, all four cores (keep it otherwise idle); started 02:15 UTC Dec 29; the first run ends about 04:06, the second about 05:57.
+- **Output**: `sp/mh3.out` in the lab folder, not pushed. **If cut off**: a run that was cut off starts again from nothing.
+- **Rule, set beforehand**: a first run below 50%: `h3` has failed, the second is not played (the script does this). Else both read together: the whole 95% interval above 50%, then `sd17.sh` ([sd17.sh](../singles/train/scripts/sd17.sh)), a clean run on the local server.
+  Both passed: 1.4 (1.3's spec with `read=0.3`, `h3` as `net.bin`), sent to the integrator to replace 1.3 on the ladder. No added games.
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: read `h3`'s judgement** in `sp/h3.out` by the rule under "Running now".
-2. **Singles: if it goes on, run `mh3.sh`** with all four cores free; then, if passed, `sd17.sh`.
+1. **Singles: read `sp/mh3.out` when the match ends** (about 05:57 UTC Dec 29) by the rule, and record it in PLAN.
+2. **Singles: if passed, run `sd17.sh`**.
 3. **Singles: if both pass, 1.4**: `h3` to `ditto/singles/data/net.bin`, `VERSION` 1.4, send the integrator the commit, spec, match, fault-free run, one sentence for the owner and the version.
 4. **Singles: look at 1.3's ladder figures** when the integrator next sends them.
 5. Singles: look at ladder losses when the integrator sends figures (planned at 200 new games, then every 500).
@@ -88,6 +86,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | `ditto/singles/target/release/pool-40000.bin`: the dealt teams 1.1 guesses from | 9 MB | made by the first run of the built program |
 | Helper session's machine, `/home/user/ditto-nets/`: `n2.1000.bin`, `n2.1000.pt` (round 6 starts from it); .bin sha256 a032a8901d0c19feaeaeacde6a1863d8a9414fe711655dad8bd9e935818071b1, .pt 48f0e09a0e01e231b22e26d516a8f5c1451e15fc3787002e7cb9833fc07df66a; both also sent to the owner in that session | 2.2 MB | lost if that container goes; only by round 5 again (32,000 games and training, [LOG](LOG.md)) |
 | `/home/user/cache/sin/sp/h2.pt`, `.bin`: not taken on | 6 MB each | [trh2.sh](../singles/train/scripts/trh2.sh), about 3 h on 4 cores; needs the games above |
+| `/home/user/cache/sin/sp/h3.bin` (copy `h3.keep.bin`), `h3.pt`: on trial for 1.4 | 4 MB each | [trh3.sh](../singles/train/scripts/trh3.sh), about 25 min on 4 cores; needs `h1.pt` and the games g6, g7 |
 | `/home/user/cache/rand`: doubles replays and lab files | 931 MB | from public replays |
 | `/home/user/venv`: Python with PyTorch | 963 MB | install PyTorch and NumPy |
 | `/home/user/smogon/pokemon-showdown`: public Showdown checkout, built (`54ec6f0`) | | clone and build |
