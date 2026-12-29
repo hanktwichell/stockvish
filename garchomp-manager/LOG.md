@@ -887,3 +887,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Final build tried (builder's report):** 80 games, no fault, slowest whole turn 2.19 s, slowest preview 6.88 s. 600 clean games so far; they count only if dcc70495 fights.
 - **Builder's page on larger gains (LARGER_GAINS.md, no tests):** nothing known is worth more than a point. Best idea: practice games played by the taught wide network, 1 in 4 for more than a point. Forecast for mid January: 1 to 2 points better than Salamence v1.6; the 60% goal is out of reach by all it knows.
 - **Decision:** that idea is to be prepared with a rule, not started; only on spare machines, never in the strength test's first try. Rounds with the narrow network stay closed.
+
+## 2026-12-29 05:07: the taught wide network passes its look and plays for the place in battle
+
+- **Evidence (builder's result file read, not recomputed):** after four courses `w4` (`6d5bda3a`) judges 150,002 unseen games better than c128 by 0.00366 [0.00337, 0.00396]. Asked: 0.0022, lower end above zero. **Passed.** It judges better; that it plays better isn't shown.
+- **Running since 05:01:** w4 against dcc70495, 16,000 games, one look about 09:00, lower end above 50 = w4 fights. Builder's forecast before any game: 50.7, 40%.
+- **Lever 13 (w4 teaches the small one):** starts on helper 6 after its hunt; one look about 08:30.
+- **Plan for practice games played by w4 (`candidate/docs/WIDE_ROUNDS.md`):** rule accepted: two rounds at most, 50.5 after the first, lower end above 50.5 after the second, then 16,000 games at one second. Odds 1 in 7 (builder). Not started; needs the manager's word after the big match, and falls away if w4 scores under 50.0 there and the pupil hasn't passed.
+- **Clean games of the final build:** 800, no fault. One fault line of the old program is to be confirmed as the known case.
