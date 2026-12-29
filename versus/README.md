@@ -69,6 +69,8 @@ Its own tests against v1.13 had it ahead with closed sheets (554-446) and level 
 The machines of these matches have AMX, a processor feature Salamence's program needs to be fast. The ladder's machine doesn't: there v1.14's preview gets far fewer searches (a median of 17.5 in 8 s), so these matches show
 it at its best, not as it would play on the ladder.
 
+- **Dragonite v1.14 and Salamence v1.5 were level, 1,016-1,009 (50.2% ± 2.0), with open sheets.** Dragonite did 4.9 points better (± 2.9) than v1.13 did. See `results/salamence27/RESULTS.md`.
+
 ## Dragonite v1.13, Salamence v1.5 and Tyranitar v1.12
 
 Played December 28, 2026: Dragonite v1.13 (`c3614310`), Salamence v1.5 (`79534031`) and Tyranitar v1.12 (`fb5280ef`) against each other, played exactly like the rounds below:
