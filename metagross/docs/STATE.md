@@ -28,7 +28,7 @@ question; post commit, player line, settings and files on PR 3, and test at the 
 
 ## Running now
 **A better-weighed team preview**, `share=1` (off by default). Measurement, match and rule: [`../exp/preview/README.md`](../exp/preview/README.md).
-From `metagross/`: `exp/preview/run.sh` (about 1.5 hours; again after a stop). Output `data/pv/m50*.txt`, this machine only until recorded.
+First 4,000 games 50.3% ± 1.4: by the rule, 4,000 more, started 18:16 UTC, `exp/preview/run.sh 505` (about 1.5 hours; again after a stop). Output `data/pv/m50*.txt`, this machine only until recorded.
 
 **Finished Dec 29:** memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 

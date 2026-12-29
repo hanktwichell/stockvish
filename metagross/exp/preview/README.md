@@ -21,3 +21,5 @@ preview, same network, 4,000 games (`run.sh`, seeds 501 to 504). **Rule, written
 - *Dropped* if the upper end is under 51%.
 - *Go on* if the whole 95% range is above 50%: Showdown at full time, both against Salamence, 300 pairs an arm.
 - *Otherwise*: 4,000 more games (seeds 505 to 508), then on both together: go on only if the range is above 50%.
+
+**First 4,000 games (18:15 UTC): 50.3% ± 1.4** (50.0, 50.6, 50.0, 50.6 by seed). By the rule, 4,000 more: `run.sh 505`.
