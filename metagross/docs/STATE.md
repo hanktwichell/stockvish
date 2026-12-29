@@ -1,13 +1,13 @@
 # Metagross: state
 
-Updated: 2026-12-29 16:25 UTC
+Updated: 2026-12-29 20:05 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
 Metagross is a fourth engine for Champions VGC doubles (Reg M-D), written from scratch; it shares only the simulator and the match tools.
 v0.3 (opponent memory, closed sheets) plays the normal ladder and v0.2 best of three; it has not passed its final test (`FINAL_TEST.md`), so there
 is no v1.0. Opponent memory helps against Salamence v1.1, v1.2 and v1.3 (+8 to +9 points each); done.
-Memory on open sheets: not shown. Now: the team preview.
+Memory on open sheets: not shown. A better-weighed team preview: not shown. Now: expecting people's choices.
 
 ## Versions
 Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd5904ca6639b4591aafac049f2ef03efc`.
@@ -27,13 +27,13 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-**A better-weighed team preview**, `share=1` (off by default). Measurement, match and rule: [`../exp/preview/README.md`](../exp/preview/README.md).
-First 4,000 games 50.3% ± 1.4: by the rule, 4,000 more, started 18:16 UTC, `exp/preview/run.sh 505` (about 1.5 hours; again after a stop). Output `data/pv/m50*.txt`, this machine only until recorded.
+**Expecting people's choices**, option `people=NET:plean=S` (off by default): match, opponents and rule in [`../exp/people/README.md`](../exp/people/README.md).
+From `metagross/`, after building it and `panel2/`: `exp/people/run.sh` (about 1.5 hours, started 20:05 UTC Dec 29; again after a stop). Output `data/people/`, this machine only.
 
-**Finished Dec 29:** memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
+**Finished Dec 29:** a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 
 ## Next steps
-1. The preview work above. Search time and search settings gave nothing: these engines are limited by their networks.
+1. The match above and its rule. Search time and search settings gave nothing: these engines are limited by their networks.
 2. Smaller: a longer match against Salamence v1.3 (does it catch up as it learns us?); re-measure `blind=0.3` at full time (the integrator's suggestion); the four memory parts apart.
 
 Waiting on others: the Commander patch (the owner of `engine/`); the exploiter limit (below, the owner).
