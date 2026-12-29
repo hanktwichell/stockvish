@@ -1,0 +1,157 @@
+|t:|1798573066
+|gametype|doubles
+|player|p1|Stockvishy|101|1862
+|player|p2|Opponent|101|1623
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798573075
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|184/184
+|switch|p1b: Rillaboom|Rillaboom, L50, M|199/199
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798573081
+|switch|p1b: Raichu|Raichu, L50, F|161/161
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Arcanine|Flare Blitz|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798573093
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Raichu|Fake Out|p2b: Whimsicott
+|-damage|p2b: Whimsicott|87/100
+|cant|p2b: Whimsicott|flinch
+|move|p2a: Charizard|Weather Ball|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Arcanine|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798573102
+|switch|p1b: Rillaboom|Rillaboom, L50, M|199/199
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798573112
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Rillaboom|Fake Out|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798573117
+|switch|p2b: Floette|Floette-Eternal, L50, F|100/100
+|turn|4
+|
+|t:|1798573124
+|move|p2b: Floette|Protect|p2b: Floette
+|-singleturn|p2b: Floette|Protect
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Arcanine
+|-damage|p1a: Arcanine|62/184
+|move|p1a: Arcanine|Flare Blitz|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2b: Floette
+|-activate|p2b: Floette|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Arcanine|73/184|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798573128
+|move|p2b: Floette|Protect||[still]
+|-fail|p2b: Floette
+|move|p1a: Arcanine|Extreme Speed|p2b: Floette
+|-damage|p2b: Floette|49/100
+|move|p1b: Rillaboom|Grassy Glide|p2b: Floette
+|-damage|p2b: Floette|0 fnt
+|faint|p2b: Floette
+|move|p2a: Charizard|Solar Beam||[still]
+|-prepare|p2a: Charizard|Solar Beam
+|-anim|p2a: Charizard|Solar Beam|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798573129
+|switch|p1a: Annihilape|Annihilape, L50, M|215/215
+|turn|6
+|
+|t:|1798573138
+|move|p2a: Charizard|Heat Wave|p1a: Annihilape|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Annihilape|113/215
+|-damage|p1b: Rillaboom|5/199
+|move|p1a: Annihilape|Drain Punch|p2a: Charizard
+|-resisted|p2a: Charizard|1
+|-damage|p2a: Charizard|78/100
+|-heal|p1a: Annihilape|130/215|[from] drain|[of] p2a: Charizard
+|move|p1b: Rillaboom|High Horsepower|p2a: Charizard
+|-immune|p2a: Charizard
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798573142
+|move|p2a: Charizard|Heat Wave|p1a: Annihilape|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Annihilape|58/215
+|-damage|p1b: Rillaboom|0 fnt
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|111/215|[from] item: Sitrus Berry
+|faint|p1b: Rillaboom
+|move|p1a: Annihilape|Rage Fist|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|Stockvishy
