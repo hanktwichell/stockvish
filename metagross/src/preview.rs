@@ -17,6 +17,45 @@ pub fn options(n: usize) -> Vec<TeamChoice> {
 }
 pub fn start(b: &Battle, picks: [TeamChoice; 2], seed: u64) -> Battle { let mut t = *b; t.team_preview(&mut Ctx::new(&mut Xoshiro::new(seed)), picks); t }
 
+/// What the searches say of the first guesses' errors, for every cell: a Gaussian process on (search - guess). Cells err alike the more
+/// of the leads and fours they share; how much was fitted by `exp/preview/fit.py` on 16,000 cells of 160 pairings (n122, 24 steps).
+struct Share { like: [Vec<[f32; 5]>; 2], n: usize, k: usize, at: Vec<usize>, sum: Vec<f32>, looks: Vec<f32>, rows: Vec<Vec<f32>> }
+impl Share {
+    fn new(a: &[Vec<TeamChoice>; 2]) -> Share {
+        let ov = |x: &[u8], y: &[u8]| x.iter().filter(|c| y.contains(c)).count() as f32 / x.len() as f32;
+        // plan against plan of one side: the same, the same leads, the same four, the share of the leads and of the four in common
+        let like = |v: &[TeamChoice]| v.iter().flat_map(|x| v.iter().map(move |y| { let (l, f) = (ov(&x.0[..2], &y.0[..2]), ov(&x.0, &y.0)); let (sl, sf) = ((l == 1.0) as u8 as f32, (f == 1.0) as u8 as f32); [sl * sf, sl, sf, l, f] })).collect();
+        Share { like: [like(&a[0]), like(&a[1])], n: a[0].len(), k: a[1].len(), at: vec![], sum: vec![], looks: vec![], rows: vec![] }
+    }
+    /// A search of cell `q` came out `err` above the guess.
+    fn saw(&mut self, q: usize, err: f32) {
+        if let Some(i) = self.at.iter().position(|x| *x == q) { self.sum[i] += err; self.looks[i] += 1.0; return; }
+        let (i, j) = (q / self.k, q % self.k);
+        let mut row = Vec::with_capacity(self.n * self.k);
+        for x in &self.like[0][i * self.n..(i + 1) * self.n] { for y in &self.like[1][j * self.k..(j + 1) * self.k] {
+            row.push(1e-4 * (2.80 * x[0] + 1.41 * y[0] + 1.38 * x[1] + 2.75 * y[1] + 2.99 * x[2] + 2.49 * y[2] + 1.43 * x[3] + 2.03 * x[4] + 7.52 * y[4] + 17.64 * x[1] * y[1] + 18.35 * x[3] * y[3] + 19.73 * x[0] * y[0]));
+        } }
+        self.at.push(q); self.sum.push(err); self.looks.push(1.0); self.rows.push(row);
+    }
+    /// The expected error of every cell's guess.
+    fn errors(&self) -> Vec<f32> {
+        let s = self.at.len();
+        let mut c = vec![0f64; s * s];
+        for i in 0..s { for j in 0..=i { c[i * s + j] = self.rows[i][self.at[j]] as f64 } c[i * s + i] += 11.98e-4 / self.looks[i] as f64; }
+        for i in 0..s { for j in 0..=i {
+            let (a, b) = (&c[i * s..i * s + j], &c[j * s..j * s + j]);
+            let d = c[i * s + j] - a.iter().zip(b).map(|(x, y)| x * y).sum::<f64>();
+            c[i * s + j] = if i == j { d.max(1e-9).sqrt() } else { d / c[j * s + j] };
+        } }
+        let mut w: Vec<f64> = (0..s).map(|i| (self.sum[i] / self.looks[i]) as f64).collect();
+        for i in 0..s { for j in 0..i { w[i] -= c[i * s + j] * w[j] } w[i] /= c[i * s + i]; }
+        for i in (0..s).rev() { for j in i + 1..s { w[i] -= c[j * s + i] * w[j] } w[i] /= c[i * s + i]; }
+        let mut out = vec![0f32; self.n * self.k];
+        for (r, w) in self.rows.iter().zip(&w) { let w = *w as f32; for (o, x) in out.iter_mut().zip(r) { *o += w * x } }
+        out
+    }
+}
+
 pub struct Picked { pub mix: Vec<(TeamChoice, f32)>, pub theirs: Vec<(TeamChoice, f32)>, pub value: f32, pub searched: usize }
 
 /// Solves the preview for `me` over weighted worlds. `subset`: only this many random plans a side (self-play). `p`: the search of a cell.
@@ -53,6 +92,7 @@ pub fn preview_known(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize,
     let s0 = r.next_u64();
     // every world costs a full table of first guesses: with little time, fewer worlds
     let mut used = 0.0;
+    let mut tabs: Vec<Vec<f32>> = vec![];
     let hard = if time > Duration::ZERO { Some(t0 + time) } else { None };
     let late = |by: Duration| hard.map_or(false, |d| Instant::now() + by >= d);
     for (wi, (w, b)) in worlds.iter().enumerate() {
@@ -74,6 +114,7 @@ pub fn preview_known(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize,
         }
         for (x, y) in m.iter_mut().zip(&tab) { *x += w * y }
         used += w;
+        tabs.push(if rows < n { vec![] } else { tab });
         if rows < n { break; }
     }
     for x in m.iter_mut() { *x /= used }
@@ -100,13 +141,15 @@ pub fn preview_known(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize,
     let raw = m.clone();
     let (mut sum, mut done) = (vec![0f32; n * k], vec![0u32; n * k]);
     let mut searched = 0;
+    let mut share = if p.share > 0.0 && subset == 0 { Some(Share::new(&a)) } else { None };
     let wt: Vec<f32> = worlds.iter().map(|w| w.0).collect();
     while time > Duration::ZERO && !late(room) {
         // the cell that carries the most weight for the looks it has had
         let (mut bq, mut bw) = (0, -1.0);
         for i in 0..n { if mix[0][i] <= 0.0 { continue; } for j in 0..k { let q = i * k + j; let z = (mix[0][i] + 0.02) * (mix[1][j] + 0.02) / (1.0 + done[q] as f32 * 3.0); if z > bw { bw = z; bq = q } } }
         let (i, j) = (bq / k, bq % k);
-        let w = &worlds[draw(&wt, &mut r)];
+        let wi = draw(&wt, &mut r);
+        let w = &worlds[wi];
         let t = start(&w.1, [a[0][i], a[1][j]], r.next_u64());
         if t.ended { break; }
         // steps 0: a one-turn look (the cell's first turn as a game of its own, solved), many cells; else a search of that many steps, few cells
@@ -117,10 +160,15 @@ pub fn preview_known(judge: &mut dyn Judge, worlds: &[(f32, Battle)], me: usize,
         // a search the deadline cut before its table was judged says nothing
         if f.worlds == 0 { break; }
         sum[bq] += f.value; done[bq] += 1; searched += 1;
-        // a search counts as much as the first guess
-        m[bq] = (sum[bq] + p.pblend * raw[bq]) / (done[bq] as f32 + p.pblend);
+        // a search counts as much as the first guess, unless `share` weighs them
+        if let Some(s) = &mut share {
+            // against the guess for the same world, where there is one
+            s.saw(bq, f.value - tabs.get(wi).and_then(|t| t.get(bq)).copied().unwrap_or(raw[bq]));
+            if searched % 4 == 0 { for ((x, e), g) in m.iter_mut().zip(s.errors()).zip(&raw) { *x = (g + p.share * e).clamp(0.0, 1.0) } }
+        } else { m[bq] = (sum[bq] + p.pblend * raw[bq]) / (done[bq] as f32 + p.pblend); }
         if searched % (if p.steps == 0 { 32 } else { 4 }) == 0 { for s in 0..2 { for x in reg[s].iter_mut() { *x *= 0.5 } } v = go(&m, &mut reg, &mut mix, 150); }
     }
+    if let (Some(s), true) = (&share, searched % 4 != 0) { if !late(room) { for ((x, e), g) in m.iter_mut().zip(s.errors()).zip(&raw) { *x = (g + p.share * e).clamp(0.0, 1.0) } } }
     if searched > 0 { v = go(&m, &mut reg, &mut mix, 400) }
     let list = |s: usize| a[s].iter().copied().zip(mix[s].iter().copied()).collect::<Vec<_>>();
     Picked { mix: list(me), theirs: list(1 - me), value: if me == 0 { v } else { 1.0 - v }, searched }
@@ -131,4 +179,24 @@ pub fn take(mix: &[(TeamChoice, f32)], floor: f32, r: &mut Xoshiro) -> TeamChoic
     if floor >= 1.0 { return top.0; }
     let l: Vec<f32> = mix.iter().map(|x| if x.1 >= floor.min(top.1) { x.1 } else { 0.0 }).collect();
     mix[draw(&l, r)].0
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    /// The corrections solve (K + noise) w = err, whatever the order and with cells looked at twice.
+    #[test]
+    fn share_solves_its_equations() {
+        let a = [options(6), options(6)];
+        let mut s = Share::new(&a);
+        let seen = [(5usize, 0.1f32), (4_000, -0.05), (5, 0.06), (4_001, 0.02), (8_099, 0.2), (95, -0.1)];
+        for (q, e) in seen { s.saw(q, e) }
+        assert_eq!(s.at.len(), 5);
+        let out = s.errors();
+        // K w = out at the seen cells, so w = (mean err - out) / noise: put back, it must give `out` everywhere
+        let w: Vec<f64> = (0..5).map(|i| ((s.sum[i] / s.looks[i]) as f64 - out[s.at[i]] as f64) / (11.98e-4 / s.looks[i] as f64)).collect();
+        for q in 0..out.len() { let f: f64 = (0..5).map(|i| w[i] * s.rows[i][q] as f64).sum(); assert!((f - out[q] as f64).abs() < 1e-4, "{q}: {f} {}", out[q]) }
+        // likeness is symmetric, and a cell is most like itself
+        for i in 0..5 { for j in 0..5 { assert!((s.rows[i][s.at[j]] - s.rows[j][s.at[i]]).abs() < 1e-7); assert!(s.rows[i][s.at[j]] <= s.rows[i][s.at[i]] + 1e-7) } }
+    }
 }

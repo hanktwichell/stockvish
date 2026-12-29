@@ -267,3 +267,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - Repeat: 49.6% ± 1.3 against plain, 49.6% ± 1.8 against n122; both runs 50.1% ± 0.9 (8,000) and 50.2% ± 1.3 (4,000). **Dropped** by the rule. More self-play, aimed or not, gives this network nothing.
 - Next, from about 11:30 UTC: opponent memory on open sheets (`results/memory/README.md`, "Open sheets"), for the best-of-three ladder.
 - 16:10 UTC: memory on open sheets against Salamence v1.3, 300 pairs an arm: 43.2% with, 44.5% without, **-1.3 [-6.2, +3.5]: not shown.** Best of three stays on v0.2's play.
+- 17:20 UTC: the team preview's evidence measured (`exp/preview/README.md`): averaging a search with the first guess is worse than the search alone (6.4 against 5.5 points of error). New option `share=1` weighs them as measured and corrects similar plans too; simulator match started, rule set beforehand.

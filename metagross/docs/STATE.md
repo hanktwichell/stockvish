@@ -27,10 +27,8 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-**Is our team preview weighing its evidence badly?** Each 24-step search of a plan pair counts only as much as the network's first guess (`pblend=1`,
-`src/preview.rs`), and teaches nothing about similar pairs. Salamence v1.2 found and fixed the same in its own preview. Measuring first:
-`target/release/pvdata nets/metagross.bin data/train_teams.txt 160 100 600 4 401 > data/pv/a.tsv` (about 30 minutes; 600-step searches as the yardstick).
-Then, if the measurement supports it: our own correction, simulator matches with previews played, then Showdown at full time.
+**A better-weighed team preview**, `share=1` (off by default). Measurement, match and rule: [`../exp/preview/README.md`](../exp/preview/README.md).
+From `metagross/`: `exp/preview/run.sh` (about 1.5 hours; again after a stop). Output `data/pv/m50*.txt`, this machine only until recorded.
 
 **Finished Dec 29:** memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 

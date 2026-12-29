@@ -34,6 +34,8 @@ pub struct Params {
     pub depth: usize,
     /// Team preview: how much the network's first guess of a cell counts beside one search of it.
     pub pblend: f32,
+    /// Above 0: a preview search corrects the first guesses of similar plans too, by this much (`preview::Share`; 1 = as measured), and `pblend` is not used.
+    pub share: f32,
     /// Share of the opponent that is taken to play as the network's first guess says, whatever we do (0: it answers us exactly).
     pub lean: f32,
     /// Inside the tree: regret matching in which the column side answers first and the row side answers that, with `alt` times the usual rounds (0: both sides at once, the usual rounds).
@@ -45,7 +47,7 @@ pub struct Params {
     pub anchor: f32,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, lean: 0.0, alt: 0.0, ralt: 0.0, anchor: 0.0 } }
+    fn default() -> Self { Params { mine: 16, theirs: 14, inner: 5, time: Duration::from_millis(1000), steps: 0, explore: 0.4, widen: 1.0, extra: 0, depth: 6, pblend: 1.0, share: 0.0, lean: 0.0, alt: 0.0, ralt: 0.0, anchor: 0.0 } }
 }
 
 const LEAF: u32 = u32::MAX;
