@@ -3010,3 +3010,11 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - **The preview match:** `w4` (`6d5bda3a`, "new") against `c128` (`aff47bdc`) choosing our four and leads, 6.8 s each, our real settings on both sides, 8 bits, one second a move; the big match's winner fights on both sides. **Nine machines, 0 to 8, nine lots of 100 pairs each: 81 lots, 16,200 games** (200 more than the approved 16,000, so that every machine has equally many). Seeds 47000 + 100 N + lot. One look when all 81 lots are there, `final.py all DIR 0,1,2,3,4,5,6,7,8 9 100`. **Lower end above 50: `w4` chooses at preview; otherwise `c128` stays.** Expected +0.3 points; odds 1 in 6.
 - **The pupil's match,** if its reading passes: same form at one second with the same fours and leads, seeds 49000 + 100 N + lot, against the network that then fights in our build, 80 lots.
 - **Helper 6 meanwhile:** clean games of the final build with `r8`, units 10 to 13. They count only if `r8` wins the big match.
+
+## The team draw works; fewer usable teams than counted (08:16 UTC)
+
+- `lab/fresh.py ROOT CACHE 2026-12-24 draw:OUT:100` (ROOT: v1.6's stores; tried, not the real draw): **191 new sixes since Dec 24, of which Showdown rejects 21** for typing slips in the lists (an item or move that doesn't exist, two Life Orbs). **170 usable today,** 87 of the 191 from Dec 28 alone. My earlier counts (171, about 250 by Dec 31) were before this check, so about a ninth too high.
+- Order by a hash of the six, so nobody chooses: the first 100 that pass are the final test's, the rest go by turns to the two tries of the strength test. The same call twice gives the same files.
+- **Drawn today: 100, 35 and 35.** The plan said about 75 a try. The real draw happens once, on the start day; the manager hears the counts first.
+- While the last lots of the big match play, helpers 3, 4 and 5 play clean games with `r8`, units 14 to 19; helper 6 plays 10 to 13, no fault in 10 and 11. They count only if `r8` wins.
+- `match/pairs.py` reads a match of the Showdown runner; tried on the clean games of units 1 to 4, where both sides are the same (48.25 ± 3.95, means nothing).
