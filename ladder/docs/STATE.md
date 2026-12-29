@@ -72,7 +72,7 @@ All on this session's machine. Raw games are only there; results are pushed at e
 5. Garchomp may play on Stockvish Bot as a candidate before its long final test. Waiting for its manager.
 6. Start Stockvish 1.0 when its bot rank appears (`https://pokemonshowdown.com/users/stockvish10.json`, group 10).
 
-**Waits on the owner:** Metagross after v0.3, or v0.3 in Bo3; Salamence v1.3 or v1.4 in Bo3; memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
+**Waits on the owner:** memory shared between more models; any other change in how a bot plays; publishing the Fair Play image.
 **Held back:** nothing.
 
 ## Open questions and known faults
