@@ -1,0 +1,143 @@
+|t:|1798518565
+|gametype|doubles
+|player|p1|Opponent|101|1737
+|player|p2|StockvishTyranitar|265|2038
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798518573
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|198/198
+|switch|p2b: Sneasler|Sneasler, L50, M|187/187
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798518575
+|move|p1b: Sneasler|Fake Out|p2a: Rillaboom
+|-damage|p2a: Rillaboom|169/198
+|move|p2b: Sneasler|Dire Claw|p1a: Farigiraf
+|-damage|p1a: Farigiraf|45/100
+|cant|p2a: Rillaboom|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p1a: Farigiraf|51/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|181/198|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798518577
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|move|p1a: Farigiraf|Psychic|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Rillaboom|146/198|[from] Recoil
+|
+|-heal|p2a: Rillaboom|158/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798518578
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Incineroar|Incineroar, L50, F|201/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Charizard|atk|1
+|turn|3
+|
+|t:|1798518580
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Incineroar|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|87/100
+|move|p1a: Kingambit|Low Kick|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|cant|p1b: Charizard|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Kingambit|96/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798518581
+|switch|p2b: Rillaboom|Rillaboom, L50, F|158/198
+|turn|4
+|
+|t:|1798518584
+|move|p2b: Rillaboom|Fake Out|p1b: Charizard
+|-damage|p1b: Charizard|72/100
+|move|p1a: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1a: Kingambit|86/100|[from] item: Life Orb
+|cant|p1b: Charizard|flinch
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Kingambit|92/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|170/198|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798518586
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|78/100
+|move|p1a: Kingambit|Low Kick|p2b: Rillaboom
+|-damage|p2b: Rillaboom|45/198
+|-damage|p1a: Kingambit|68/100|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Kingambit|74/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|57/198|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798518588
+|switch|p1a: Charizard|Charizard-Mega-Y, L50, F|72/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|58/100
+|-damage|p2b: Rillaboom|34/198|[from] Recoil
+|move|p1b: Sneasler|Close Combat|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Rillaboom
+|
+|win|Opponent
