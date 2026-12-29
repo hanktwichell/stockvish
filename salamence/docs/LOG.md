@@ -777,3 +777,5 @@ Rule 3's match started at 01:22 UTC: v1.6 from `823bb98dc` (sha256 `d46da8404d72
 - **Test, set before any game:** the same with the tiles on, as such a machine would play it: wide with 8 bits against v1.5's battle play, 400 ms a move, given leads, development teams, 4,000 games, seed 9707. If the lower end is above 50%, v1.7 is a version for machines with AMX, compared with v1.5, and goes to the Showdown match on fresh teams. If not, there is no v1.7 from this work.
 
 **Ladder, v1.4's third round so far** (public record, 23:02 UTC): 90 of 140 (64.3%) with the Mega Raichu-Y and Mega Staraptor team; not finished.
+
+**The owner approved v1.6 for the ladder** (00:03 UTC, Dec 29): "yes, replace v1.4 with v1.6 on the ladder". The integrator has been asked: after v1.4's current round, the crate's tests and practice games there first, then `8b0896f8a` with Team S Snow, 250 games.
