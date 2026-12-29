@@ -72,3 +72,16 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
   server run at 2 s a move: 1.3. No added games. Why 0.3 s and not the ladder's 2 s: for the number of games; that the dearer network loses least by more time is expected, not measured.
 - **Dec 28, session.** `h1` passed its match by the rule set before: both runs together 53.3% ±1.9 over 2,364 games ([51.5, 55.2]) against `f2` at 0.3 s. It is the 1.3 candidate and is now `ditto/singles/data/net.bin`; `VERSION` stays 1.2 and 1.3 is handed
   over only after a clean run on the local server at 2 s a move.
+- **Dec 28, session.** Singles 1.3 is 1.2 with the larger network `h1`, by the rule set before its match: 53.3% ±1.9 over 2,364 games, then a clean local server run (18 games, 1,786 choices, none refused or `default`).
+- **Dec 28, session.** Next: a faster look at a position for the larger network (same figures), then self-play round 7 by `h1` and a network trained on it. This takes up speed work again, dropped on Dec 27 for the small network, and self-play again: the Dec 27 entry ruled out
+  only another round of the same kind, and the games are now by a different, larger network.
+- **Dec 28, session.** AVX-512 for the larger network's products was tried and taken out: same figures (0 of 10,000 positions off), 268 ms a choice against 264 (260 with the weights on cache lines). The faster look named above as next work is not pursued this way.
+- **Dec 28, session (rule set before the training).** `h2` (128 wide, 3 layers; `h1`'s games and recipe) is tried before round 7. It goes on only if its result loss on `g5-8` and `g6-24` is below `h1`'s with the whole 95% range, then a match at equal time
+  with its own rule. If not, size is not the lever with these games and round 7 by `h1` is next.
+- **Dec 28, session.** The next version reads the foe's choices with `read=0.3`, not `read=1`; `again=1` stays. Why: on 19,545 people's replays trust 0.3 is best (-0.0067 ±0.0019 bits) and trust 1 worse than none (+0.0106 ±0.0066); self-play favours 1 by its nature, so people's games
+  settle it, not a match. The next version's match is played with it, so that its cost against ourselves is counted. The effect is small.
+- **Dec 28, session (plan; on the integrator's suggestion).** 1.3 against 1.1 at 2 s a move after `h2` is judged; its size and rule are written before it. Why: 1.2 ran 55 ±52 below 1.1 on the ladder.
+- **Dec 28, session.** `h2` is not taken on, by the rule set before: result loss less `h1` -0.0001 ±0.0023 (policy -0.0113 ±0.0007) at some twice the cost. Size is not the lever with these games; round 7, games by `h1`, is next.
+- **Dec 28, session (rule set before its games; replaces the plan of 2 s a move).** 1.3 against 1.1 at 0.9 s a choice, which here gives about the lines of the ladder's machine in 2 s, two runs of 6,600 s read together: the whole 95% interval below 50% puts 1.1 back on the ladder, else 1.3 stays.
+- **Dec 28, session.** 1.3 stays on the ladder, by the rule set before: against 1.1 at 0.9 s a choice 53.5% ±3.2 over 828 games ([50.3, 56.7]), not wholly below 50%.
+- **Dec 28, session.** Round 7 is self-play of `h1` at 400 lines, after which `h1` is trained on with the games at about 40 files. The training's way and rule are to be written before it.
