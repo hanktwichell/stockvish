@@ -1,0 +1,186 @@
+|t:|1798519843
+|gametype|doubles
+|player|p1|Opponent|101|1807
+|player|p2|StockvishSalamence|102|2055
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798519851
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798519853
+|move|p1b: Sneasler|Fake Out|p2b: Milotic
+|-damage|p2b: Milotic|167/202
+|move|p2a: Arcanine|Flare Blitz|p1b: Sneasler
+|-damage|p1b: Sneasler|14/100
+|cant|p2b: Milotic|flinch
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-heal|p2b: Milotic|179/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798519855
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Sneasler|Poison Jab|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|move|p1a: Farigiraf|Hyper Voice|p2a: Arcanine|[spread] 
+|-activate|p2a: Arcanine|move: Protect
+|-activate|p2b: Milotic|move: Protect
+|
+|-heal|p2b: Milotic|191/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798519858
+|move|p1b: Sneasler|Close Combat|p2b: Milotic
+|-crit|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Milotic
+|move|p1a: Farigiraf|Thunderbolt|p2a: Arcanine
+|-damage|p2a: Arcanine|101/172
+|move|p2a: Arcanine|Flare Blitz|p1a: Farigiraf
+|-damage|p1a: Farigiraf|32/100
+|
+|upkeep
+|
+|t:|1798519858
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|4
+|
+|t:|1798519860
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798519862
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Farigiraf|Psychic|p2b: Rillaboom
+|-damage|p2b: Rillaboom|98/207
+|move|p1b: Charizard|Heat Wave|p2b: Rillaboom|[spread] p2b
+|-activate|p2a: Arcanine|move: Protect
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Farigiraf|38/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|111/172|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798519863
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Charizard|atk|1
+|turn|6
+|
+|t:|1798519865
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1a: Basculegion
+|-immune|p1a: Basculegion
+|move|p2a: Arcanine|Flare Blitz|p1a: Basculegion
+|-resisted|p1a: Basculegion|1
+|-damage|p1a: Basculegion|54/100
+|move|p1b: Charizard|Weather Ball|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|121/172|[from] Grassy Terrain
+|-heal|p1a: Basculegion|60/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798519868
+|switch|p1b: Sneasler|Sneasler, L50, M|14/100
+|move|p1a: Basculegion|Aqua Jet|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|9/172
+|move|p2a: Arcanine|Head Smash|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|19/172|[from] Grassy Terrain
+|-heal|p1b: Sneasler|20/100y|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798519868
+|switch|p1a: Farigiraf|Farigiraf, L50, M|38/100
+|turn|8
+|
+|t:|1798519870
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1b: Sneasler|Fake Out|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1a: Farigiraf|Thunderbolt|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Arcanine|29/172|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|43/100|[from] Grassy Terrain
+|-heal|p1b: Sneasler|26/100|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798519872
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|100/100
+|move|p2a: Arcanine|Flare Blitz|p1b: Charizard
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|57/100
+|move|p1a: Farigiraf|Thunderbolt|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent

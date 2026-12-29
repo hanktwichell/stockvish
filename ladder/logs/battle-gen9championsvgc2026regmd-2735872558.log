@@ -1,0 +1,246 @@
+|t:|1798521145
+|gametype|doubles
+|player|p1|Opponent|102|1789
+|player|p2|StockvishSalamence|102|2069
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798521153
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Milotic|Milotic, L50, M|202/202
+|turn|1
+|
+|t:|1798521155
+|detailschange|p1a: Delphox|Delphox-Mega, L50, F
+|-mega|p1a: Delphox|Delphox|Delphoxite
+|move|p1a: Delphox|Protect|p1a: Delphox
+|-singleturn|p1a: Delphox|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-enditem|p2a: Arcanine|Focus Sash
+|-damage|p2a: Arcanine|1/172
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2a: Arcanine|Flare Blitz|p1b: Sneasler
+|-enditem|p1b: Sneasler|Focus Sash
+|-damage|p1b: Sneasler|1/100
+|move|p2b: Milotic|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|2
+|
+|t:|1798521157
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|cant|p1b: Sneasler|slp
+|move|p2a: Arcanine|Extreme Speed|p1a: Garchomp
+|-damage|p1a: Garchomp|73/100
+|-damage|p2a: Arcanine|0 fnt|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p2a: Arcanine
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1798521158
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Garchomp|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|3
+|
+|t:|1798521161
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|-curestatus|p1b: Sneasler|slp|[msg]
+|move|p1b: Sneasler|Dire Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|114/162
+|move|p2a: Staraptor|Tailwind|p2a: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|move|p1a: Garchomp|Dragon Claw|p2a: Staraptor
+|-damage|p2a: Staraptor|46/162
+|-damage|p1a: Garchomp|63/100|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798521163
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Staraptor|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2b: Milotic|Hypnosis|p1a: Garchomp
+|-status|p1a: Garchomp|slp|[from] move: Hypnosis
+|cant|p1a: Garchomp|slp
+|
+|upkeep
+|turn|5
+|
+|t:|1798521166
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Milotic|Hypnosis|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|cant|p1a: Garchomp|slp
+|
+|-heal|p1a: Garchomp|69/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798521168
+|switch|p1b: Sneasler|Sneasler, L50, F|1/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Garchomp
+|-crit|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2a: Rillaboom|182/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|-damage|p2a: Rillaboom|140/207|[from] Recoil
+|move|p2b: Milotic|Hypnosis|p1b: Sneasler
+|-status|p1b: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Rillaboom|152/207|[from] Grassy Terrain
+|-heal|p1b: Sneasler|6/100 slp|[from] Grassy Terrain
+|-sideend|p2: StockvishSalamence|move: Tailwind
+|upkeep
+|
+|t:|1798521169
+|switch|p1a: Delphox|Delphox-Mega, L50, F|100/100
+|turn|7
+|
+|t:|1798521171
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|46/162
+|cant|p1b: Sneasler|slp
+|move|p1a: Delphox|Flamethrower|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Milotic|Hypnosis|p1a: Delphox
+|-status|p1a: Delphox|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Sneasler|12/100 slp|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798521172
+|switch|p2a: Rillaboom|Rillaboom, L50, M|152/207
+|turn|8
+|
+|t:|1798521174
+|move|p2a: Rillaboom|Grassy Glide|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|cant|p1a: Delphox|slp
+|move|p2b: Milotic|Muddy Water|p1a: Delphox
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|39/100 slp
+|-unboost|p1a: Delphox|accuracy|1
+|
+|-heal|p2a: Rillaboom|164/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798521174
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|9
+|
+|t:|1798521176
+|cant|p1a: Delphox|slp
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|move|p2b: Milotic|Muddy Water|p1a: Delphox|[spread] p1a
+|-activate|p1b: Basculegion|move: Protect
+|-supereffective|p1a: Delphox|1
+|-damage|p1a: Delphox|0 fnt
+|faint|p1a: Delphox
+|
+|-heal|p2a: Rillaboom|176/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|10
+|
+|t:|1798521178
+|move|p1b: Basculegion|Last Respects|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|move|p2b: Milotic|Muddy Water|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|82/100
+|
+|upkeep
+|turn|11
+|
+|t:|1798521180
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Milotic|Protect||[still]
+|-fail|p2b: Milotic
+|
+|upkeep
+|turn|12
+|
+|t:|1798521182
+|move|p2b: Milotic|Protect|p2b: Milotic
+|-singleturn|p2b: Milotic|Protect
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-activate|p2b: Milotic|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798521184
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|52/202
+|move|p2b: Milotic|Hypnosis|p1b: Basculegion
+|-status|p1b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Milotic|64/202|[from] item: Leftovers
+|upkeep
+|turn|14
+|
+|t:|1798521187
+|cant|p1b: Basculegion|slp
+|move|p2b: Milotic|Muddy Water|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|63/100 slp
+|-unboost|p1b: Basculegion|accuracy|1
+|
+|-heal|p2b: Milotic|76/202|[from] item: Leftovers
+|upkeep
+|turn|15
+|
+|t:|1798521189
+|-curestatus|p1b: Basculegion|slp|[msg]
+|move|p1b: Basculegion|Last Respects|p2b: Milotic
+|-damage|p2b: Milotic|0 fnt
+|faint|p2b: Milotic
+|
+|win|Opponent
