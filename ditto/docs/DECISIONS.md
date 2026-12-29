@@ -87,3 +87,6 @@ Added to at the end; an entry that is overturned gets a new one that names it. "
 - **Dec 28, session.** Round 7 is self-play of `h1` at 400 lines, after which `h1` is trained on with the games at about 40 files. The training's way and rule are to be written before it.
 - **Dec 29, session.** Singles 1.4 is network `h3` with `read=0.3`, by the rule set before its match: against 1.3 at 0.3 s 52.1% ±1.8 over 2,366 games ([50.2, 53.9]), a narrow pass, then a clean local server run.
 - **Dec 29, session (rule set before any of its games).** Round 8 is `h3` against itself, 40 files; `h4` is `h3` trained on over rounds 7 and 8. It goes on only if its result loss on the four held-out files is below `h3`'s with the whole 95% range, then the same match and server run as `h3`'s, against 1.4's exact spec.
+- **Dec 29, session.** `h4` is not taken on, by the rule set before round 8: result loss less `h3` -0.0006 ±0.0019. No match; 1.4 stays.
+- **Dec 29, session.** No more self-play of the same kind until it is known whether the network's judgement of positions has room left, measured by `truth` (distance from the true win chance, luck taken out). Why: the policy still improves on new games, the judgement
+  no longer does, and a held-out loss cannot say how much is left, as most of it is luck. How the figures are read was written before the run.
