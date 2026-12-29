@@ -38,11 +38,9 @@ everything known, Versus's 15 teams, same random fours, 800 games each, seed 741
 - **`p1`** (trained, done 16:44; `S/w14/pol/p1.net`): held-out loss 2.2155 (least possible 1.928), same first choice as Salamence's network 58.5%. In the
   engine, on choices with 20 or more options its six likeliest hold 65.6% of the chance Salamence's network gives (that one's own six 72.0%; v1.12's
   eight 50.3%). The search does about 11,300-13,000 nodes a decision against 7,400 before.
-- **New code, not pushed**, in `S/w14/root`: `tyranitar/src/policy.rs` (value network's reading of the Pokémon as a warm start, then a reading of each
-  action, pairs scored together), `src/value.rs` split into front and rest, `src/search.rs` `Limits::see` (actions a side below the root by the network)
-  and `first` (at the root), 0 = v1.12's way; `tyranitar/tools/policy.py` (trainer); `salamence/panel/src/bin/rows.rs` (makes the rows).
-- **Rows** (`a.rows`, deleted; `rows.rs`, seed 11, 130,000 games remakes it in 1 minute): Salamence v1.5's bare policy playing with 5-25% random moves,
-  its chances as the target. First teacher is its published network; later our own searches can teach it.
+- **New code, not pushed**, in `S/w14/root`: `tyranitar/src/policy.rs` (network warm-started from the value network), `src/value.rs` split, `src/search.rs`
+  `Limits::see` / `first` (0 = v1.12's way), `tools/policy.py` (trainer), `salamence/panel/src/bin/rows.rs`. Rows (deleted; `rows.rs`, seed 11, 130,000
+  games, 1 minute): Salamence v1.5's bare policy with 5-25% random moves, its chances the target; later our own searches can teach the network.
 
 **Swap tests done** (`S/w14/swap.sh`, `swap2.sh`; simulator, everything known, Versus's 15 teams, outputs not pushed):
 - `swap_pv`: Salamence v1.5's preview (8 s, wide network) with our moves (0.5 s) against our preview (7.5 s), same moves: **49.7% ± 2.4** for theirs over
