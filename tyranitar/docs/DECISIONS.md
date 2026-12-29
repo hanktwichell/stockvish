@@ -395,3 +395,15 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   move-choosing is what gains, v1.13 trains our own small move-choosing network. Still clearly above 50%: structure or simulator.
 - (b) stray1: our search picking lines their way against v1.12's. Clearly above 50%: line-picking gains and becomes the v1.13 candidate, to be
   confirmed by the normal pass rule on fresh games.
+
+## 2026-12-29: the gap is which moves are considered (session, by the rule fixed beforehand)
+- swap_om: Salamence's search with our judge and our move-choosing (3.4 s against 2 s, to equalise looks), 800 games: 49.6% ± 3.1 against our whole
+  engine; swap_oj on the same games had 55.9%, difference 6.2 ± 4.3. Their simulator and the rest of their search give nothing measurable.
+- stray1 (our search with their line-picking) was stopped at 29 of 800 games to free the machine, since swap_om already says the structure isn't the
+  gap. No result; nothing tried and failed.
+
+## 2026-12-29: v1.13 = our own move-choosing network (session)
+- A network of our own picks the actions the search considers (`see` below the root, `first` at it; 0 = v1.12's way), warm-started from the value
+  network. First teacher: Salamence v1.5's published policy (1.09 million positions with 5-25% random moves); later our own searches can teach it.
+- Order: train p1, check speed, screen see=6 and see=6 + first=24 against v1.12 at 2 s (same random fours, 800 games each), then the normal pass rule
+  on fresh games.
