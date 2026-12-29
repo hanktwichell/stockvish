@@ -1,0 +1,177 @@
+|t:|1798582334
+|gametype|doubles
+|player|p1|Opponent|169|1875
+|player|p2|StockvishSalamence|102|2025
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798582343
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Froslass|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798582348
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/150
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2b: Staraptor|138/189|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798582349
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798582351
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|150/150
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Ninetales|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-immune|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798582356
+|move|p1a: Regidrago|Dragon Energy|p2a: Ceruledge|[spread] p2a
+|-immune|p2b: Ninetales
+|-damage|p2a: Ceruledge|39/150
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|76/150|[from] item: Sitrus Berry
+|move|p2b: Ninetales|Blizzard|p1b: Heatran|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Heatran|2
+|-damage|p1a: Regidrago|47/100
+|-damage|p1b: Heatran|94/100
+|move|p2a: Ceruledge|Bitter Blade|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|29/100
+|-heal|p2a: Ceruledge|102/150|[from] drain|[of] p1a: Regidrago
+|move|p1b: Heatran|Heat Wave|p2b: Ninetales|[spread] p2b
+|-start|p2a: Ceruledge|ability: Flash Fire
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|12/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798582361
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100
+|move|p2b: Ninetales|Encore|p1b: Heatran
+|-start|p1b: Heatran|Encore
+|move|p2a: Ceruledge|Bitter Blade|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|-heal|p2a: Ceruledge|150/150|[from] drain|[of] p1a: Froslass
+|faint|p1a: Froslass
+|move|p1b: Heatran|Heat Wave|p2b: Ninetales|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2b: Ninetales|1
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798582362
+|switch|p1a: Regidrago|Regidrago, L50|29/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|5
+|
+|t:|1798582366
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Ceruledge|Bitter Blade|p1b: Heatran
+|-start|p1b: Heatran|ability: Flash Fire
+|move|p1b: Heatran|Heat Wave|p2b: Kingambit|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798582366
+|switch|p2b: Staraptor|Staraptor-Mega, L50, F|138/189
+|turn|6
+|
+|t:|1798582368
+|move|p2b: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|9/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Ceruledge|Bitter Blade|p2b: Staraptor
+|-damage|p2b: Staraptor|48/189
+|move|p1b: Heatran|Heat Wave|p2b: Staraptor|[spread] p2b
+|-immune|p2a: Ceruledge|[from] ability: Flash Fire
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-end|p1b: Heatran|Encore
+|upkeep
+|turn|7
+|
+|t:|1798582370
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798582372
+|move|p1b: Heatran|Protect||[still]
+|-fail|p1b: Heatran
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|win|StockvishSalamence
