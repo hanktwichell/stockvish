@@ -1,0 +1,193 @@
+|t:|1798510680
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1945
+|player|p2|Opponent|101|1823
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|poke|p2|Excadrill, L50, F|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798510688
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2b: Excadrill|Excadrill, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|turn|1
+|
+|t:|1798510696
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Excadrill|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|move|p1a: Floette|Dazzling Gleam|p2b: Excadrill|[spread] p2a,p2b
+|-supereffective|p2a: Tyranitar|1
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|39/100
+|-damage|p2b: Excadrill|70/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Floette|170/181|[from] Sandstorm
+|upkeep
+|turn|2
+|
+|t:|1798510701
+|move|p2b: Excadrill|Protect|p2b: Excadrill
+|-singleturn|p2b: Excadrill|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Tyranitar|Knock Off|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|150/207
+|-enditem|p1b: Kingambit|Life Orb|[from] move: Knock Off|[of] p2a: Tyranitar
+|move|p1a: Floette|Moonblast|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Floette|159/181|[from] Sandstorm
+|upkeep
+|
+|t:|1798510706
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100
+|turn|3
+|
+|t:|1798510714
+|switch|p1a: Rillaboom|Rillaboom, L50, M|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Excadrill|Iron Head|p1a: Rillaboom
+|-damage|p1a: Rillaboom|102/198
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Rillaboom|90/198|[from] Sandstorm
+|-heal|p2b: Excadrill|75/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|102/198|[from] Grassy Terrain
+|-heal|p1b: Kingambit|162/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798510724
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-damage|p2b: Staraptor|87/100
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2b: Staraptor|81/100|[from] Sandstorm
+|-damage|p1a: Rillaboom|90/198|[from] Sandstorm
+|-heal|p1a: Rillaboom|102/198|[from] Grassy Terrain
+|-heal|p1b: Kingambit|174/207|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798510728
+|switch|p1a: Floette|Floette-Mega, L50, F|159/181
+|-ability|p1a: Floette|Fairy Aura
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|
+|-weather|none
+|-heal|p1a: Floette|170/181|[from] Grassy Terrain
+|-heal|p1b: Kingambit|186/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798510736
+|move|p1b: Kingambit|Sucker Punch|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Floette|Moonblast|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-heal|p1a: Floette|181/181|[from] Grassy Terrain
+|-heal|p1b: Kingambit|198/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798510743
+|switch|p2a: Excadrill|Excadrill, L50, F|75/100
+|turn|7
+|
+|t:|1798510746
+|switch|p1a: Rillaboom|Rillaboom, L50, M|102/198
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|
+|-heal|p2a: Excadrill|81/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|114/198|[from] Grassy Terrain
+|-heal|p1b: Kingambit|207/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798510752
+|move|p2a: Excadrill|Protect|p2a: Excadrill
+|-singleturn|p2a: Excadrill|Protect
+|move|p1a: Rillaboom|Fake Out|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Excadrill
+|-activate|p2a: Excadrill|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798510758
+|move|p2a: Excadrill|Protect||[still]
+|-fail|p2a: Excadrill
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Rillaboom|Wood Hammer|p2a: Excadrill
+|-damage|p2a: Excadrill|0 fnt
+|faint|p2a: Excadrill
+|-damage|p1a: Rillaboom|64/198|[from] Recoil
+|
+|win|StockvishTyranitar

@@ -1,0 +1,190 @@
+|t:|1798510463
+|gametype|doubles
+|player|p1|Opponent|101|1841
+|player|p2|StockvishSalamence|102|2024
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798510471
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798510477
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Arcanine|Flare Blitz|p1b: Garchomp
+|-resisted|p1b: Garchomp|1
+|-damage|p1b: Garchomp|70/100
+|-status|p1b: Garchomp|brn
+|-damage|p2a: Arcanine|151/172|[from] ability: Rough Skin|[of] p1b: Garchomp
+|move|p2b: Rillaboom|Wood Hammer|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2b: Rillaboom|182/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|-damage|p2b: Rillaboom|136/207|[from] Recoil
+|
+|-heal|p2a: Arcanine|161/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|148/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798510485
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1798510495
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|67/100
+|move|p1b: Kingambit|Low Kick|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|
+|-heal|p1a: Whimsicott|72/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|171/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|160/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798510499
+|move|p1a: Whimsicott|Encore|p2a: Arcanine
+|-start|p2a: Arcanine|Encore
+|move|p2a: Arcanine|Protect||[still]
+|-fail|p2a: Arcanine
+|move|p2b: Rillaboom|Wood Hammer|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|1/100
+|-damage|p2b: Rillaboom|127/207|[from] Recoil
+|move|p1b: Kingambit|Iron Head|p2b: Rillaboom
+|-damage|p2b: Rillaboom|27/207
+|
+|-heal|p1a: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p2a: Arcanine|172/172|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|39/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798510519
+|switch|p2a: Milotic|Milotic, L50, F|202/202
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Milotic
+|-damage|p2a: Milotic|94/202
+|
+|-heal|p1a: Whimsicott|12/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|51/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|106/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|118/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798510531
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Milotic
+|-damage|p2a: Milotic|7/202
+|move|p2a: Milotic|Hypnosis|p1b: Kingambit|[miss]
+|-miss|p2a: Milotic|p1b: Kingambit
+|
+|-heal|p2b: Rillaboom|63/207|[from] Grassy Terrain
+|-heal|p2a: Milotic|19/202|[from] Grassy Terrain
+|-heal|p2a: Milotic|31/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798510547
+|switch|p1a: Floette|Floette-Mega, L50, F|100/100
+|-ability|p1a: Floette|Fairy Aura
+|turn|6
+|
+|t:|1798510556
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Milotic|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Kingambit|Low Kick|p2a: Milotic
+|-activate|p2a: Milotic|move: Protect
+|
+|-heal|p2a: Milotic|43/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798510557
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|7
+|
+|t:|1798510569
+|move|p2a: Milotic|Protect|p2a: Milotic
+|-singleturn|p2a: Milotic|Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Milotic|[spread] p2b
+|-activate|p2a: Milotic|move: Protect
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|120/172
+|move|p2b: Arcanine|Head Smash|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Kingambit|Low Kick|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|-heal|p2a: Milotic|55/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798510569
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|8
+|
+|t:|1798510574
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|win|StockvishSalamence
