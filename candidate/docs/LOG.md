@@ -2959,3 +2959,11 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - **What it means:** our small network and Salamence's wide one are about equal at equal time. **By the rule nothing changes:** `r8` didn't lose (upper end 51.42), so it stays the one the taught wide network has to beat.
 - Speed, both machines alike: a position costs 10.9 µs with `r8` and 29 to 31 µs with `c128`; `c128` gets about 0.52 of the steps.
 - It fits [`LARGER_GAINS.md`](LARGER_GAINS.md): `c128` judges better by 0.0029, worth about 1.3 points at 48 steps, and with half the steps at one second it comes out level. The taught wide one judges better still by 0.0023 and more, so by the same yardstick it should end between 50 and 51.5 against `r8`. My forecast of 50.3 stays.
+
+## Practice games by the taught wide network: plan and rule, nothing started (04:42 UTC)
+
+- The manager (04:30): the 8-bit result recomputed and confirmed; 8 bits for whichever network fights agreed; the big match's split agreed. Of the ideas in `LARGER_GAINS.md` only the first, and only with games **played by the wide network**; rounds with the small one stay closed.
+- Plan, rule and odds: [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md). Two rounds at most, then one match at one second. I give it 1 in 7.
+- Measured here with a copy of Salamence's game maker at `240eefb29`, four at once, the settings of our rounds: `w1` 105,000 games an hour with 16 bits, 101,000 with 8; `r8` 142,000 and 194,000.
+- The match script's own previews work: 4 games, no error (their score means nothing).
+- Clean games of `g2` with `r8` so far: units 1 to 7, 700 games, no fault, slowest turn 2,347 ms, slowest preview 6,963 ms.
