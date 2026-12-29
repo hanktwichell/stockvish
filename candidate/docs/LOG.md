@@ -3018,3 +3018,19 @@ The page the manager asked for is [`LARGER_GAINS.md`](LARGER_GAINS.md). It is wr
 - **Drawn today: 100, 35 and 35.** The plan said about 75 a try. The real draw happens once, on the start day; the manager hears the counts first.
 - While the last lots of the big match play, helpers 3, 4 and 5 play clean games with `r8`, units 14 to 19; helper 6 plays 10 to 13, no fault in 10 and 11. They count only if `r8` wins.
 - `match/pairs.py` reads a match of the Showdown runner; tried on the clean games of units 1 to 4, where both sides are the same (48.25 ± 3.95, means nothing).
+
+## The wide network as a teacher: closed (+0.00023, needed 0.0022; read once, 08:21 UTC)
+
+On 150,002 games none of the four learned from (helper 1, `lab/rounds/look_pupil.sh`; raw `results/phase1/wide/loss.p1.txt`, training logs beside it):
+
+| Network | Better than `r8` by |
+|---|---|
+| **`p1`, taught by `w4`** | **+0.00023 [0.00009, 0.00037]** |
+| `p0`, its twin without a teacher | +0.00009 [-0.00006, 0.00022] |
+| `w4`, the teacher itself | +0.00604 [0.00570, 0.00638] |
+
+- **Rule:** 0.0022 to go to its match, 0.0012 for one more course, below that closed. **Closed, no second course.** The twelfth failed lever.
+- **Expected** +0.0015 (35% that the reading passes). **Happened:** the teacher did something (`p1` ahead of its twin by 0.00015 [0.00007, 0.00022]), but that is about a tenth of a point by our yardstick, and it passed on 4% of what it knows better.
+- **What it says:** the small network is full, as feared under "likeliest failure". Rounds 7 and 8 said the same with games, this says it with a better teacher. A larger gain from networks needs a larger network that is fast enough; that is what the big match measures now.
+- **Not said:** that no other way of teaching works (another share, longer courses, from an empty start). None is tried before the strength test.
+- **Count: 12 levers failed, 1 kept.** What is left before the strength test: the big match and the preview match.
