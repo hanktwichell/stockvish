@@ -271,3 +271,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 19:43 UTC: `share=1` against the present preview, 8,000 simulator games: **50.4% ± 1.0**, not shown; stays off.
 - 19:49 UTC: new option `people=` (part of the opponent is expected to choose as our human network says); 12,000 simulator games started, rule set beforehand (`exp/people/README.md`).
 - 20:53 UTC: `people=` finished: a share of 0.2 gains **+1.6 ± 2.3** against the ladder-like opponents, 0.4 loses 0.6 ± 2.3 (1,000 games an arm and member). Fails its rule, stays off (`exp/people/README.md`).
+- 21:06 UTC: on fresh self-play the 32-step search foretells results better than n122 alone by 0.020 of loss; all retraining since n122 moved it by about 0.001. Trial started: the network learns the search's own values instead of results (`exp/distil/README.md`, rule set beforehand). Averaging our five networks' weights: 0.3505 against 0.3509, not worth a match.
