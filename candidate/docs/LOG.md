@@ -3106,3 +3106,9 @@ The manager checked the package itself (all 41 clean units, teams, runner, patch
 ### 14:44 UTC: the check at the ladder machine's number of steps, rule set, nothing played
 
 Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHINE.md`](LADDER_MACHINE.md). 16,200 simulator games by fixed steps, our build (1,822 steps, 30 preview searches) against v1.6 as the ladder plays it (1,623 and 45). Expected: +1 to +1.5; odds 75%. `lab/rounds/slow.sh` is written; it couldn't be tried yet, because nothing may compute beside the strength test.
+
+### 15:27 UTC: first fault in the strength test (unit 46, open sheets, our side); the match goes on
+
+- **What:** pair 77, second game, turn 10. Our Dragapult, locked into Draco Meteor by its item, had no use of it left, so its only legal action was Struggle. The engine answered `move 1 1` (Draco Meteor at a target); a Struggle takes no target, so the harness put in the one legal option, `move 1`. Count: `corrected: 1`. Nothing illegal reached Showdown, no stand-in chose, the game went as it had to: there was no other choice.
+- **Likely cause:** the engine didn't know the move was used up. Seven uses, one of them at a Sneasler with Pressure, which costs two: eight in all. Not yet proven. The answer comes from code we share with Salamence v1.6, not from the network or the 8 bits, so the other side can do the same.
+- **By the rule** it counts as a fault: reported with the result, then cause, repair and new clean games. Read from `faults.json` and the error log only; nobody has opened a games file.
