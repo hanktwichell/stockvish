@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T05:58:17.168Z",
+ "updated": "2026-12-29T06:08:45.715Z",
  "versions": [
   {
    "version": "1.0",
@@ -1480,6 +1480,85 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735885866",
+   "date": "2026-12-29T06:00:50.000Z",
+   "result": "win",
+   "turns": 9,
+   "version": "tyranitar-1.12",
+   "arm": "ace4",
+   "bot": "StockvishTyranitar",
+   "team": "Mega Floette Goodstuff (Kingambit); Tyranitar spreads",
+   "teamId": null,
+   "rating": 1922,
+   "ratingAfter": 1930,
+   "oppRating": 1687,
+   "opp": "d1118703cb",
+   "oppBot": null,
+   "ourBrought": [
+    "Rillaboom",
+    "Sneasler",
+    "Basculegion",
+    "Incineroar"
+   ],
+   "oppTeam": [
+    "Charizard",
+    "Floette-Eternal",
+    "Sneasler",
+    "Kingambit",
+    "Garchomp",
+    "Whimsicott"
+   ],
+   "oppBrought": [
+    "Charizard",
+    "Sneasler",
+    "Garchomp",
+    "Kingambit"
+   ],
+   "archetype": "Mega Charizard Y / Mega Floette / Basculegion / Floette-Eternal",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735885866",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735885866.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735885866.log"
+  },
+  {
+   "room": "battle-gen9championsvgc2026regmd-2735885191",
+   "date": "2026-12-29T05:58:14.000Z",
+   "result": "win",
+   "turns": 6,
+   "version": "salamence-1.4",
+   "arm": "ace3",
+   "bot": "StockvishSalamence",
+   "team": "Mega Raichu-Y + Mega Staraptor Tailwind (Pereira)",
+   "teamId": "raichu-staraptor-tailwind",
+   "rating": 2075,
+   "ratingAfter": 2082,
+   "oppRating": 1800,
+   "opp": "12a18c7d3c",
+   "oppBot": false,
+   "ourBrought": [
+    "Staraptor",
+    "Arcanine-Hisui",
+    "Milotic"
+   ],
+   "oppTeam": [
+    "Dondozo",
+    "Tatsugiri",
+    "Glimmora",
+    "Talonflame",
+    "Pawmot",
+    "Froslass"
+   ],
+   "oppBrought": [
+    "Pawmot",
+    "Froslass",
+    "Glimmora",
+    "Talonflame"
+   ],
+   "archetype": "Mega Tatsugiri-Curly / Mega Froslass / Dondozo / Garchomp",
+   "replay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735885191",
+   "file": "replays/battle-gen9championsvgc2026regmd-2735885191.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2735885191.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2735884625",
    "date": "2026-12-29T05:56:03.000Z",
