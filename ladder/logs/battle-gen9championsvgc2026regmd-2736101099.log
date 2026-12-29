@@ -1,0 +1,128 @@
+|t:|1798567005
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2033
+|player|p2|Opponent|102|1934
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798567015
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|turn|1
+|
+|t:|1798567021
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|37/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Basculegion|Wave Crash|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|-damage|p1a: Basculegion|130/195|[from] Recoil
+|move|p2a: Regidrago|Dragon Energy|p1b: Kingambit|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Basculegion|64/195
+|-damage|p1b: Kingambit|159/207
+|
+|upkeep
+|
+|t:|1798567022
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|2
+|
+|t:|1798567026
+|switch|p1a: Rillaboom|Rillaboom, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1b: Kingambit|139/207|[from] item: Life Orb
+|
+|-heal|p1b: Kingambit|151/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798567027
+|switch|p2a: Regidrago|Regidrago, L50|37/100
+|turn|3
+|
+|t:|1798567030
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|-damage|p1b: Kingambit|131/207|[from] item: Life Orb
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p1b: Kingambit|143/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798567032
+|move|p1a: Rillaboom|High Horsepower|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|47/100
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|24/100
+|-damage|p1b: Kingambit|123/207|[from] item: Life Orb
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|104/198
+|
+|-heal|p1a: Rillaboom|116/198|[from] Grassy Terrain
+|-heal|p1b: Kingambit|135/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|29/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798567034
+|switch|p1b: Basculegion|Basculegion, L50, M|64/195
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Rillaboom|Wood Hammer|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-heal|p1b: Basculegion|76/195|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|128/198|[from] Grassy Terrain
+|-heal|p2b: Kingambit|35/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798567037
+|move|p1b: Basculegion|Aqua Jet|p2b: Kingambit
+|-damage|p2b: Kingambit|14/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1a: Rillaboom|Wood Hammer|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1a: Rillaboom|118/198|[from] Recoil
+|
+|win|StockvishTyranitar
