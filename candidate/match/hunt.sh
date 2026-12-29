@@ -1,0 +1,14 @@
+#!/bin/bash
+# hunt.sh W MYBRANCH K MINUTES: looks for faults, measures nothing. Our build with r8 against itself with c64, real Showdown, 2 s a move, full logs; units of 40 pairs, closed and open sheets in turn, seeds huntK.U. Teams: the 100 development teams once, and three times more those with something that seals, traps, locks or disguises (hunt.py): about half of all picks.
+# Winners are thrown away. A unit goes to the branch as hunt.K.U.txz: per game teams, turns, times and faults, and the whole log of games with a fault. Needs show.sh's setup in W/vs. No new unit after MINUTES; start it again after a stop: finished pairs are skipped.
+W=$1; ME=$2; K=$3; MIN=$4; P=${PAIRS:-40}; H=$(cd "$(dirname "$0")" && pwd); ROOT=${HUBREPO:-$(git -C "$H" rev-parse --show-toplevel)}; V=${VS:-$W/vs}; G=$W/hunt; hub() { python3 $H/../lab/swarm/hub.py $W $ROOT $ME $ME "$@"; }; die() { hub status "hunt: FAILED, $*"; exit 1; }
+mkdir -p $G $W/logs $W/keep; exec 9> $W/lock; flock -w 30 9 || { echo "already running"; exit 1; }; rm -f $W/hub.index.lock; [ -s $G/end ] || echo $(($(date +%s) + MIN * 60)) > $G/end
+export NEW_NET=$W/nets/r8.bin OLD_NET=$W/nets/c64.bin OUR_BIN=${BIN:-$V/g0/salamence/target/release/salamence-engine}; eval "$(grep -o 'OUR_SET=[^ ]*' $H/show.sh | head -1 | sed 's/^/export /')"; [ -x $OUR_BIN ] || die "no program"
+python3 $H/hunt.py teams $V/m02/metagross/teams/dev.txt $G/teams.txt > $W/logs/hunt.teams.txt 2>&1 || die "teams: $(tail -1 $W/logs/hunt.teams.txt)"
+export A=$V/g0/engine B=$V/g0/engine A_KEY=new B_KEY=old SHOWDOWN_DIR=$V/sd/pokemon-showdown TEAMS=$G/teams.txt REF=$V/m02/engine PAIRS=$P BLOCK=50 LOGS=1 ENGINE_DEBUG=1
+hub status "hunt: starts, program $(sha256sum $OUR_BIN | cut -c1-8)"; u=0; while :; do u=$((u + 1)); [ -s $W/keep/hunt.$K.$u.txz ] && continue; [ $(date +%s) -lt $(cat $G/end) ] || break; o=$G/$u; mkdir -p $o
+  if [ $((u % 2)) = 1 ]; then s=cts:pv=6800:ad:mem=MEM:mw=0.9/8@0.8:own:op:bk:tp=$V/book/book.json; else s=ots:pv=6800:ad:mem=MEM:mw=0.9/8/0.35@0.8:own:op; fi
+  for t in 1 2 3; do [ "$(cat $o/games.*.jsonl 2>/dev/null | wc -l)" -ge $((2 * P)) ] && break; seq 0 1 | OUT=$o SEED=hunt$K.$u A_SPEC=eng:${MS:-2000}:$s:path=$H/new.sh B_SPEC=eng:${MS:-2000}:$s:path=$H/old.sh xargs -P 2 -I{} sh -c "node '$V/m02/metagross/match/match.js' {} 2 2>> '$o/err.{}.log'" > $W/logs/hunt.$u.txt 2>&1 9>&-; done
+  [ "$(cat $o/games.*.jsonl | wc -l)" = $((2 * P)) ] || die "unit $u: $(tail -c 300 $W/logs/hunt.$u.txt $o/err.*.log | tr '\n' ' ')"
+  python3 $H/hunt.py unit $o ${s%%:*} > $W/logs/hunt.unit.txt 2>&1 || die "unit $u: $(tail -1 $W/logs/hunt.unit.txt)"; tar -C $G -cJf $W/hunt.$K.$u.txz $u/faults.json $u/err.0.log $u/err.1.log && hub put $W/hunt.$K.$u.txz; hub status "hunt: unit $u, $(cat $W/logs/hunt.unit.txt)"; rm -f $o/logs.*.jsonl; done
+hub status "hunt: ALL DONE, $((u - 1)) units"

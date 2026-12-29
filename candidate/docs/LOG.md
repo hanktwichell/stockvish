@@ -2798,3 +2798,12 @@ Salamence's own count (`match/steps.sh`, its 36 recorded moves), its program at 
 - **Bar 6 (no illegal move, no fallback) would have failed on this game.** The 600 games of the fault check were too few to see it. `match/again.sh` plays that pairing again with full logs on two free helpers; no score is read from it.
 - Slowest move 2,441 ms, slowest preview 7,765 ms (bar: 8,000), the narrowest we've seen.
 - **Belief now:** strength test passed by Jan 7: 45%, unchanged. A gain of one point needs 8,000 games to be seen half the time, and that is the size we have.
+
+## The manager on the Showdown check, and the fault hunt (01:22 UTC)
+
+- **Decision:** SHOWN, `r8` kept. The manager recomputed it from the 8,000 single games: the same. To be said as what it is: about one point, thin, the lower end 0.10 above the bar, and the check of the program file was changed after scores had been seen. The rule asked for the same program on both sides, which holds in every pair; leaving units out or playing them again after seeing scores would be worse.
+- **From now on, for every match:** refusals are printed before any score, and it is written beforehand that program files may differ between machines but never inside a pair.
+- **The fault comes first:** cause (helpers 6 and 7), repair in our build, a test that fails before and passes after, cause and repair to Salamence. Before the strength test the fault check on the final base is at least 4,000 games, not 600; games played anyway count if faults are read from every one.
+- **Fault hunt on helpers 2 and 8** until about 05:45 (`match/hunt.sh`, no score kept): the unrepaired program, 2 s, full logs, closed and open sheets in turn, 100 development teams plus three more times the 24 with something that seals, traps, locks or disguises. **Expected:** the known fault again once or twice, one other kind with odds of 30%.
+- **First lead, from reading the code:** no team in the faulty game traps. The other side's Farigiraf has Imprison, ours (the `c64` side) shares three of its four moves with it. Showdown refuses a sealed move with the same word as a trap. Not yet the cause of the illegal answer.
+- **Preview up to 7,765 ms of 8,000:** what is spent beyond `pv=6800`, and a proposal, before the strength test.
