@@ -251,6 +251,33 @@ test('mv=: another engine chooses the moves, this one team preview and any move 
   fs.rmSync(dir, {recursive: true});
 });
 
+test('mt=: among moves the mover holds nearly as good, the one this engine values most', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tie-'));
+  // engines that offer every joint choice of the state's options with a weight or value of its own
+  const say = (file, worst) => fs.writeFileSync(file, `#!${process.execPath}
+let s; require('readline').createInterface({input: process.stdin}).on('line', l => {
+  const [w] = l.split(' ');
+  if (w === 'vgc') console.log('id name x\\nvgcok');
+  if (w === 'position') s = JSON.parse(l.slice(9));
+  if (w === 'teampreview') console.log('bestmove default');
+  if (w === 'go') { let c = ['']; for (const o of s.options || []) c = c.flatMap(a => o.map(b => a ? a + ', ' + b : b));
+    c = c.slice(0, 40); console.log('bestmove ' + c[0]);
+    console.log('policy ' + JSON.stringify(c.map((x, i) => ({choice: x, p: ${worst} && i ? 0.1 : 1, v: i})))); }
+  if (w === 'isready') console.log('readyok');
+  if (w === 'quit') process.exit(0);
+});
+`, {mode: 0o755});
+  const [own, even, sure] = ['own', 'even', 'sure'].map(f => path.join(dir, f));
+  say(own, 0); say(even, 0); say(sure, 1);
+  const a = (await match(`eng:50:slack=600:path=${own}:mv=${even}:mt=0.25/20`, 'random', 2, 'tie-even')).statsA;
+  assert.ok(a.ties > 0 && a.tiesChanged > 0, JSON.stringify(a));
+  assert.strictEqual(a.tiesUnknown || 0, 0, JSON.stringify(a));
+  // one clear best move: this engine isn't asked
+  const b = (await match(`eng:50:slack=600:path=${own}:mv=${sure}:mt=0.25`, 'random', 2, 'tie-sure')).statsA;
+  assert.strictEqual(b.ties || 0, 0, JSON.stringify(b));
+  fs.rmSync(dir, {recursive: true});
+});
+
 test('a move Imprison seals is asked of the engine again, not left to the fallback', async () => {
   const sets = teams.flatMap(t => t.sets);
   const user = sets.find(s => s.moves.includes('Imprison'));

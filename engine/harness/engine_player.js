@@ -64,6 +64,8 @@
 //              the same states and memory; if FILE's engine fails or answers badly, this engine chooses that move itself
 //   ms=K=V,K=V...   mv='s settings ($SAL_SET, with commas for its colons)
 //   mb         mv='s engine chooses at team preview too, except against a six the preview book has a page for
+//   mt=SHARE[/MS]   moves with mv=: when mv='s engine gives other moves at least SHARE of its best one's weight, this engine
+//              searches too (MS, else the movetime) and the one of those moves it values most is played
 //   mp=MS      mv='s engine also thinks for MS at team preview, before this one: it guesses from that who they have in the back
 //   pn         team preview: the preview search models the opponent with the human preview network, not its rates
 //   te=N       endgames: the lookahead tree to the battle's end once N or fewer Pokémon are left in all ($VGC_TREE_END)
@@ -442,6 +444,24 @@ function enginePlayer(o = {}) {
     return null;
   }
 
+  /** The mover's answer `r`, or among the moves it holds nearly as good (mt=) the one this engine's own search values most. */
+  async function breakTie(r, cmd, request) {
+    const top = Math.max(...(r.policy || []).map(x => x.p));
+    const close = (r.policy || []).filter(x => x.p >= o.tie * top && legalize(x.choice, request).ok);
+    if (close.length < 2) return r;
+    stats.ties = (stats.ties || 0) + 1;
+    try {
+      const own = parseResponse(await (await engine()).send(cmd + 'isready\n', l => l === 'readyok', (o.tieTime || o.movetime) + o.slack));
+      const worth = new Map((own.policy || []).filter(x => typeof x.v === 'number').map(x => [x.choice, x.v]));
+      const known = close.filter(x => worth.has(x.choice));
+      if (known.length < 2) { stats.tiesUnknown = (stats.tiesUnknown || 0) + 1; return r; }
+      const best = known.reduce((a, x) => worth.get(x.choice) > worth.get(a.choice) ? x : a);
+      if (best.choice === r.bestmove) return r;
+      stats.tiesChanged = (stats.tiesChanged || 0) + 1;
+      return {...r, bestmove: best.choice, info: [...r.info, `tie ${r.bestmove} -> ${best.choice}`]};
+    } catch (err) { stats.lastError = 'tie: ' + err.message; stats.tiesUnknown = (stats.tiesUnknown || 0) + 1; return r; }
+  }
+
   async function askEngine(request, ctx) {
     const m = ctx.memo;
     m.sb.update();
@@ -497,6 +517,7 @@ function enginePlayer(o = {}) {
     // the adaptive prior (ad): tell the engine what the opponent did on the turn it last chose for, per game
     let adapt = '';
     let pre = '';
+    const before = m.askedTurn;
     if (o.adapt && !pv) {
       m.gid ||= (ctx.room || 'g') + ':' + Math.random().toString(36).slice(2, 8);
       adapt = ` game ${m.gid}${m.beliefStart ? ` belief ${m.beliefStart.toFixed(3)}` : ''}`;
@@ -518,6 +539,13 @@ function enginePlayer(o = {}) {
     const t0 = Date.now();
     // with mb, team preview too, unless the preview book has a page (only this engine reads it)
     let r = o.mover && (!pv || o.moverBrings && !state.previewBook) ? await askMover(cmd, request, budget) : null;
+    if (r && o.tie && !pv) {
+      // what they did on the last turn is only news to a search that looked at that turn
+      const news = pre && m.tieTurn === before ? pre : '';
+      const n = stats.ties || 0;
+      r = await breakTie(r, news + cmd.slice(pre.length).replace(/ movetime \d+/, ` movetime ${o.tieTime || budget}`), request);
+      if ((stats.ties || 0) > n && request.active && !request.forceSwitch) m.tieTurn = m.askedTurn;
+    }
     // started at team preview, so that turn 1 doesn't wait for it
     if (o.mover && pv && !r) {
       try {
@@ -734,6 +762,12 @@ function single(spec) {
     else if (p.startsWith('path=')) o.cmd = p.slice(5);
     else if (p.startsWith('mv=')) o.mover = path.isAbsolute(p.slice(3)) ? p.slice(3) : path.join(REPO, p.slice(3));
     else if (p === 'mb') o.moverBrings = true;
+    else if (/^mt=[\d.]+(\/\d+)?$/.test(p)) {
+      const [w, ms] = p.slice(3).split('/');
+      o.tie = +w;
+      if (ms) o.tieTime = +ms;
+      o.env = {...(o.env || {}), VGC_POLICY_VALUES: '1'};
+    }
     else if (/^mp=\d+$/.test(p)) o.moverPreview = +p.slice(3);
     else if (p.startsWith('ms=')) o.moverEnv = {SAL_SET: p.slice(3).replace(/,/g, ':')};
     else if (p.startsWith('slack=')) o.slack = +p.slice(6);

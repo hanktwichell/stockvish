@@ -540,10 +540,17 @@ fn go(
     )
     .ok();
     writeln!(out, "bestmove {}", b.choice_string(p.side, &pick)).ok();
-    let mut pol: Vec<(f32, String)> =
-        r.choices.iter().zip(&r.policy).filter(|(_, &q)| q >= 0.01).map(|(c, &q)| (q, b.choice_string(p.side, c))).collect();
+    // $VGC_POLICY_VALUES: every choice with what the search makes of it (`v`), for a client that asks for a second opinion
+    let values = std::env::var("VGC_POLICY_VALUES").is_ok() && r.row_values.len() == r.choices.len();
+    let mut pol: Vec<(f32, String, f32)> = (0..r.choices.len())
+        .filter(|&i| if values { r.row_values[i] > f32::MIN } else { r.policy[i] >= 0.01 })
+        .map(|i| (r.policy[i], b.choice_string(p.side, &r.choices[i]), if values { r.row_values[i] } else { 0.0 }))
+        .collect();
     pol.sort_by(|a, b| b.0.partial_cmp(&a.0).unwrap());
-    let js: Vec<String> = pol.iter().map(|(q, c)| format!("{{\"choice\":\"{c}\",\"p\":{q:.3}}}")).collect();
+    let js: Vec<String> = pol
+        .iter()
+        .map(|(q, c, v)| if values { format!("{{\"choice\":\"{c}\",\"p\":{q:.3},\"v\":{v:.4}}}") } else { format!("{{\"choice\":\"{c}\",\"p\":{q:.3}}}") })
+        .collect();
     writeln!(out, "policy [{}]", js.join(",")).ok();
     // only a turn's own choice is what `oppdid` reports on (not a switch in the middle of the turn)
     (b.request == RequestKind::Move).then(|| (*b, p.side, r))
