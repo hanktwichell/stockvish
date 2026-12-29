@@ -1,0 +1,175 @@
+|t:|1798555748
+|gametype|doubles
+|player|p1|Opponent|265|1825
+|player|p2|StockvishSalamence|102|2061
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, F|
+|poke|p1|Archaludon, L50, F|
+|poke|p1|Politoed, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798555756
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Politoed|Politoed, L50, F|100/100
+|switch|p1b: Garchomp|Garchomp, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-weather|RainDance|[from] ability: Drizzle|[of] p1a: Politoed
+|turn|1
+|
+|t:|1798555760
+|switch|p1b: Archaludon|Archaludon, L50, F|100/100
+|move|p2a: Raichu|Fake Out|p1b: Archaludon
+|-resisted|p1b: Archaludon|1
+|-damage|p1b: Archaludon|96/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|move|p1a: Politoed|Weather Ball|p2b: Kingambit
+|-damage|p2b: Kingambit|105/207
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Archaludon
+|-damage|p1b: Archaludon|70/100
+|-ability|p1b: Archaludon|Stamina|boost
+|-boost|p1b: Archaludon|def|1
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1b: Archaludon|76/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798555764
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Focus Blast|p1b: Archaludon
+|-supereffective|p1b: Archaludon|1
+|-damage|p1b: Archaludon|0 fnt
+|faint|p1b: Archaludon
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Garchomp
+|-damage|p1a: Garchomp|37/100
+|-damage|p2b: Kingambit|80/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798555765
+|switch|p1b: Gengar|Gengar, L50, F|100/100
+|turn|3
+|
+|t:|1798555768
+|switch|p1a: Politoed|Politoed, L50, F|100/100
+|detailschange|p1b: Gengar|Gengar-Mega, L50, F
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p2a: Raichu|Zap Cannon|p1b: Gengar
+|-damage|p1b: Gengar|14/100
+|-status|p1b: Gengar|par
+|move|p1b: Gengar|Perish Song|p1b: Gengar
+|-start|p1a: Politoed|perish3|[silent]
+|-start|p1b: Gengar|perish3|[silent]
+|-start|p2a: Raichu|perish3|[silent]
+|-start|p2b: Kingambit|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|
+|-weather|RainDance|[upkeep]
+|-start|p2a: Raichu|perish3
+|-start|p1b: Gengar|perish3
+|-start|p1a: Politoed|perish3
+|-start|p2b: Kingambit|perish3
+|upkeep
+|turn|4
+|
+|t:|1798555772
+|switch|p1a: Garchomp|Garchomp, L50, M|37/100
+|move|p1b: Gengar|Protect|p1b: Gengar
+|-singleturn|p1b: Gengar|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Gengar
+|-activate|p1b: Gengar|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Kingambit|55/207|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|
+|-weather|RainDance|[upkeep]
+|-start|p2a: Raichu|perish2
+|-start|p1b: Gengar|perish2
+|-start|p2b: Kingambit|perish2
+|upkeep
+|
+|t:|1798555773
+|switch|p1a: Politoed|Politoed, L50, F|100/100
+|turn|5
+|
+|t:|1798555776
+|move|p1b: Gengar|Protect||[still]
+|-fail|p1b: Gengar
+|move|p1a: Politoed|Protect|p1a: Politoed
+|-singleturn|p1a: Politoed|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Politoed
+|-activate|p1a: Politoed|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Gengar
+|-supereffective|p1b: Gengar|1
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|
+|-weather|none
+|-start|p2a: Raichu|perish1
+|-start|p2b: Kingambit|perish1
+|upkeep
+|turn|6
+|
+|t:|1798555778
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Politoed|atk|1
+|switch|p2b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2b: Ninetales
+|move|p1a: Politoed|Ice Beam|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|97/189
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798555780
+|switch|p2a: Kingambit|Kingambit, L50, F|55/207
+|move|p2b: Ninetales|Freeze-Dry|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-crit|p1a: Politoed
+|-damage|p1a: Politoed|16/100
+|-enditem|p1a: Politoed|Sitrus Berry|[eat]
+|-heal|p1a: Politoed|41/100|[from] item: Sitrus Berry
+|move|p1a: Politoed|Weather Ball|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|34/207
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798555782
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|137/137
+|move|p2b: Ninetales|Freeze-Dry|p1a: Politoed
+|-supereffective|p1a: Politoed|1
+|-crit|p1a: Politoed
+|-damage|p1a: Politoed|0 fnt
+|faint|p1a: Politoed
+|
+|win|StockvishSalamence
