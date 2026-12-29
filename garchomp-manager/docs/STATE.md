@@ -1,10 +1,10 @@
 # Garchomp manager: state
 
-Updated: 2026-12-29 14:43 UTC
+Updated: 2026-12-29 21:08 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
-This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. The owner wants the best bot by Jan 8 to 14, 2027, and at the least better than the newest Salamence; the aim and the six bars are unchanged. Fifteen levers (ideas for more strength) are finished, one is kept: the network after eight rounds of self-play (`dcc70495`) beats the one it replaces, `c64` (`46a47ab6`), with 51.54 ± 0.65 in the simulator and 51.08 ± 0.98 in real Showdown. Not shown: a strength test on fresh teams, open sheets, machines without AMX, people. Bar 2 is not met and no way is known. Builder's odds of passing the strength test against the newest Salamence (v1.6) by Jan 7: 70%.
+This session builds nothing. It reviews the builder session "Stockvish Engine - Garchomp" (branch `claude/youthful-thompson-ap1qo2`, folder `candidate/`), which is to make the strongest Pokemon VGC doubles bot. The owner wants the best bot by Jan 8 to 14, 2027, and at the least better than the newest Salamence; the aim and the six bars are unchanged. Fifteen levers (ideas for more strength) are finished, one is kept: the network after eight rounds of self-play (`dcc70495`) beats the one it replaces, `c64` (`46a47ab6`), with 51.54 ± 0.65 in the simulator and 51.08 ± 0.98 in real Showdown. **Strength test passed on Dec 29: 50.78 ± 0.68 [50.09, 51.46] over 16,000 Showdown games on fresh teams against Salamence v1.6.** Not shown: closed sheets alone (50.46 ± 0.99), machines without AMX, people. Bar 2 is not met and no way is known.
 
 ## The job
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
@@ -24,7 +24,7 @@ This session builds nothing. It reviews the builder session "Stockvish Engine - 
 ## Versions
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
-| Garchomp | build for the strength test, fixed Dec 29 13:35; nothing passed yet | builder's branch, `candidate/build/build.sh` | settings: job `strength1` in `candidate/match/pairs.sh`; battle network `dcc70495` with 8 bits, preview `aff47bdc` | [LOG.md](../LOG.md), Dec 28 20:30 and Dec 29 01:27 |
+| Garchomp | build `0afe0c6af` passed the strength test on Dec 29: 50.78 ± 0.68 against v1.6; repair of two rare faults under way | builder's branch, `candidate/build/build.sh` | settings: job `strength1` in `candidate/match/pairs.sh`; battle network `dcc70495` with 8 bits, preview `aff47bdc` | [LOG.md](../LOG.md), Dec 28 20:30 and Dec 29 01:27 |
 | Base and opponent: Salamence v1.6 | newest; v1.7 failed its tests | `8b0896f8a` | on our machines v1.5's play plus repairs | `salamence/docs/LOG.md` on `claude/determined-brown-qly6k4` |
 
 ## Running now
@@ -32,7 +32,8 @@ This machine runs only a sleep timer (about 2 hours) as a fallback wake-up: noth
 
 | Test | Where | Read | Rule |
 |---|---|---|---|
-| **Strength test, first try:** `g2` with `dcc70495` against Salamence v1.6, 16,000 Showdown games, seeds `strength1` + unit, commit `0afe0c6af` (4,100 clean games before it, checked) | all nine, since the manager's go at 14:45 Dec 29 | about 22:00 Dec 29, once, all 80 units: `python3 candidate/match/pairs.py DIR strength1 80` | lower end above 50 = passed |
+| Check at the ladder machine's number of steps, 16,000 simulator games (`candidate/docs/LADDER_MACHINE.md`) | eight helpers, go given 21:12 Dec 29 | about three hours, once | lower end above 50 = "the gain holds at that number of steps" |
+| Repair of two faults (forced Struggle, encored Gigaton Hammer), `candidate/repair/` | machine 0 | - | different answers only in turns marked "odd"; two tests; 1,000 recorded turns equal |
 
 ## Next steps
 Calendar: strength test as soon as its conditions are met, perhaps on the night of Dec 29, by Jan 7 at the latest; candidate frozen about Jan 8, final test 3.5 to 4.6 days on three machines, reserve to Jan 14.
@@ -41,7 +42,7 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 2. Decided: `dcc70495` fights, 8 bits (the taught wide network had 50.35 ± 0.65 over 16,000 games, not shown).
 3. Keep a refused turn under 3 s in all; fault check of at least 4,000 games on the final base; explain the slowest preview (7,765 ms of 8,000).
 4. No lever is left before the strength test (the taught wide network at preview: 50.43 ± 0.69 over 16,200 games, not shown). Prepared, not started: practice games played by the taught wide network, only on spare machines (`candidate/docs/WIDE_ROUNDS.md`, approved, only after the strength test's first try, over by Jan 4). Also approved: a check at the ladder machine's speed (`candidate/docs/LADDER_MACHINE.md`, 16,000 simulator games, 3 hours): before the practice games if the strength test passes, after them if not.
-5. Strength test: 16,000 paired Showdown games against Salamence v1.6, half open and half closed sheets, one verdict, at most two tries, the second at 99%, new seeds and teams; rule in `candidate/docs/STRENGTH_TEST.md`. Go given 14:45 Dec 29 for commit `0afe0c6af`.
+5. Strength test: passed (first try, one look). Then 4,000 clean games of the repaired build; the builder's page on the final test is due Dec 30, evening.
 6. Put the final test to the owner; a yes is needed by Jan 7 (see below).
 
 ## Waiting on the owner (unanswered; don't nag)

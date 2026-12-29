@@ -72,3 +72,8 @@ Each entry: date (UTC), what, why, who, and the heading in [LOG.md](../LOG.md) w
 - **What:** `g2` with `r8` (8 bits) in battle and `c128` at preview goes into the strength test. Nothing changes until its first try is over, except to repair a fault, and then the clean games start again.
 - **Why:** the taught wide network at preview scored 50.43 ± 0.69 over 16,200 games; the rule asked for a lower end above 50.
 - **Rejected:** taking it because the number is above 50; playing more games for the same question.
+
+## 2026-12-29 21:08: Our build counts as better than Salamence v1.6
+- **What:** the first try of the strength test is passed: 50.78 ± 0.68 [50.09, 51.46] over 16,000 Showdown games on 75 fresh teams. Build `0afe0c6af`.
+- **Limits:** machines with AMX, 2 s a move, both sheet kinds together. Closed sheets alone, the ladder machine and people: not shown.
+- **The repaired build inherits the result** only if it acts differently solely in turns the old one marked "odd", both repair tests fail without their repair, and at least 1,000 recorded turns give equal answers. Set before the score was known. Otherwise it needs its own strength test.

@@ -967,3 +967,12 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision, no score known:** covered, if it moves into a step that runs only where the old program found no fitting choice. Condition 1 now reads: different answers only in turns the old program marks "odd". Two tests, 1,000 recorded turns with equal answers, plus all "mended" turns that can be found. Otherwise a new strength test.
 - **Also asked:** the verdict once more without the pairs that had a fault, described only.
 - **Disclosed by the builder:** while reading the fault's log it saw how one game was going. No score seen.
+
+## 2026-12-29 21:08: STRENGTH TEST PASSED at the first try
+- **Question:** is our build (`0afe0c6af`: Salamence v1.6 with `r8` and 8-bit weights) better than Salamence v1.6 on fresh teams in real Showdown at 2 s? Rule before: 16,000 paired games, one look, lower end above 50.
+- **Happened:** **50.78 ± 0.68 [50.09, 51.46]**. Closed sheets 50.46 ± 0.99 (not shown alone), open 51.09 ± 0.95.
+- **Recounted by me** with an own script from the 80 raw files (committed before the look, fa960006b): same numbers; by memories 50.77 ± 0.66; by matchups [50.07, 51.48]; without the two pairs with a fault the same; leaving out any one team 50.67 to 50.93; thinking time 1,689 and 1,686 ms; nothing begun again; settings and networks as in the rule.
+- **Faults:** one on each side (Struggle answered with a target; an encored Gigaton Hammer), both in shared code; repairs written.
+- **Decision:** PASSED, by a hair. Wording: "beats v1.6 by 0.8 ± 0.7 points on fresh teams, on machines with AMX, both sheet kinds together". Not a version, not the final test, nothing about the ladder machine.
+- **Belief now:** edge about 0.8, down from 1.1.
+- **Next:** repair and its proof; check at the ladder machine's steps (helpers, go given); 4,000 clean games of the repaired build; then the practice games by the wide network only if a winner could still be tested before Jan 8; the final test's page for the owner by Dec 30, evening.
