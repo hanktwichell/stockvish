@@ -3291,3 +3291,14 @@ Against an older Salamence (the bench's, 50 steps; the student 250), 8 runs of 2
 - **Not done:** sending round 1's network to the match instead. The rule asks for both rounds, and choosing the better of two after the look would be picking.
 - **What it says:** 2.4 million practice games by a better judge bring at most about a point at quick speed. More self-play has now stopped helping the wide network too, as it had the small one after eight rounds.
 - **Count: 14 levers failed, 1 kept** (the manager counts one more).
+
+
+### 16,000 more clean games of `g3`: split and rule, before the first one, 08:21 UTC
+
+- **What:** the same job `cleanf` as on Dec 29, same commit `27b96dbdd`, so the same program, runner, networks and settings: `g3` against itself in real Showdown, 2 s, development teams, 160 new units of 50 pairs, numbers 42 to 201, seeds `cleanf42` to `cleanf201`; odd units closed sheets, even ones open. No score is read; both sides are the same.
+- **Split:** helper N plays units 42 + 20 (N - 1) to 61 + 20 (N - 1). Helpers 1 to 8, nothing else beside it, about seven to eight hours.
+- **Clean means** what it meant: no illegal answer, no stand-in choice, no crash, no answer over 3 s, no preview over 8 s. Refusals because of something hidden are counted, no fault. Every mended turn is counted, every odd one listed, legal or not.
+- **Rule:** every fault is reported with its cause. A fault in our or the shared code is repaired only if (1) the repair acts only where the old program had a fault, (2) a test fails without it and passes with it, (3) on recorded turns the old and the repaired program answer alike, now with a random stream of its own for every turn or the odd turn left out. Then 4,000 clean games again. All units are played whatever the first ones show.
+- **What it can say:** no fault in all 20,100 games means fewer than about one in 6,700 games (95%).
+- **Expected:** no fault 70%. One look when all 160 are there: `python3 candidate/match/clean.py DIR cleanf 201`, with the 41 old units in the same folder.
+- **Why:** the manager's order (08:21). The wide rounds are closed, so `g3` is what will be frozen.
