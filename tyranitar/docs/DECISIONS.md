@@ -449,3 +449,13 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 ## 2026-12-30: first idea for v1.14, a stronger move network (session; being planned)
 - Bigger and/or taught by deeper searches rather than Salamence's bare policy. Why: move choice was the whole gap. Pass rule as for v1.13, but against
   v1.13.0.
+
+## 2026-12-30: v1.13 on both ladders (Integrator)
+- Merged (`main` `8c0ebfd11`), on both ladders since 02:18 / 02:19 UTC with v1.12's settings, replacing it. Ladder machine: moves median 2.01 s, max
+  2.02; previews max 7.65; playouts a move 69,279 against v1.12's 114,950, nodes 2,188 against 822. v1.12's fifth round stopped at 87-34.
+
+## 2026-12-30: v1.14 is move choice again, taught by our own searches (session)
+- Teach `moves.net` from our own searches (`Search::lesson`, `src/bin/moves.rs`) instead of Salamence v1.5's bare policy.
+- Why: move choice was the whole gap, and in choices of 20 or more joint actions v1.13's network's 1/3/6/8/24 likeliest hold only 0.19/0.42/0.60/0.67/0.91
+  of the mix of our own search (800 nodes).
+- The lesson length is chosen after measuring how short searches agree with 6,000 nodes. Pass rule: as v1.13's, against v1.13 (`S/te41`).
