@@ -999,3 +999,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Belief now:** the edge there is probably about the same as elsewhere, 0.7; expected odds were 60%.
 - **Running:** 4,100 clean games of `g3` (27b96dbdd), over about 02:00.
 - **Then:** the wide rounds may start. Seeds and shards were written before (9958340c7), the rule is unchanged; eight helpers instead of four change only the time.
+
+## 2026-12-30 01:37: Draft of the final test's page read, odds recomputed
+- **Checked (4002666d3):** the builder's odds for bar 1 are 1 (as written), 16 (A: 20,000 games a sheet kind against Salamence) and 34 (B: also against Dragonite, open sheets) in 100. My own exact calculation with the same assumptions: 0.8 / 16.0 / 34.1.
+- **Doubt:** the assumptions are kind. If the edge doesn't carry over to other engines at all: 0.3 / 6 / 17. If the true edge is 0.5 ± 0.55: 0.2 / 6 / 14. Asked for ranges on the page.
+- **Also asked:** the details file brought up to date (it still names Salamence v1.4), the habit players' state, one recommended choice with price and wording.
+- **Present view, not a decision:** B. Only the owner can change the test.
+- **Clean games of g3:** three helpers done, no fault in the status lines so far; to be recounted.
