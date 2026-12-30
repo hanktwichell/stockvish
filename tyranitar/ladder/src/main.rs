@@ -12,6 +12,7 @@
 //! $TYR_LADDER=open: LADDER stands for the regulars of the best-of-three ladder (open team sheets), not the normal one's.
 //! $TYR_SHARP: the action is drawn from the mix to this power (0: always the likeliest; 1: the mix itself).
 //! $TYR_BACK: the share of the other side's possible back pairs nobody expects (0.1); 1 to take all pairs as equally likely, as before v1.9.
+//! $TYR_EVEN=1: the guesses at hidden sets are shared out evenly instead of drawn one by one, the likeliest first.
 #[allow(dead_code)]
 mod convert;
 use serde_json::Value;
@@ -32,10 +33,26 @@ struct Game { p: Player<'static>, last: Vec<tb::Battle>, /// whom the other side
     leads: Option<Vec<String>> }
 /// What we expected the other side to bring at a preview: its six by name, ours, and each plan's chance
 struct Expected { six: Vec<String>, ours: Vec<String>, plans: Vec<(tyranitar::bring::Plan, f32)> }
-struct Table { mind: &'static Mind, games: HashMap<String, Game>, state: Value, r: Rng, max: bool, worlds: usize, expected: Vec<Expected>, open: f32, led: Option<Vec<String>> }
+struct Table { mind: &'static Mind, games: HashMap<String, Game>, state: Value, r: Rng, max: bool, worlds: usize, expected: Vec<Expected>, open: f32, even: bool, led: Option<Vec<String>> }
 
 /// Makes an item or ability in the state one to be guessed
 fn reopen(v: &mut Value, key: &str, open: &str, x: &str) { match v { Value::Object(o) => for (k, y) in o.iter_mut() { if k == key && y.as_str() == Some(x) { *y = open.into(); } else { reopen(y, key, open, x); } }, Value::Array(l) => l.iter_mut().for_each(|y| reopen(y, key, open, x)), _ => {} } }
+/// `n` positions over which each hidden Pokémon's guessed sets are shared out as evenly as their weights allow (`determinizations` draws them one by
+/// one and always starts with the likeliest). Teammates' sets are paired so that few hold the same item, which the rules forbid.
+fn spread_out(state: &Value, n: usize, r: &mut Rng) -> Result<Vec<Position>, String> {
+    let foe = 1 - (state["side"].as_u64().unwrap_or(0) as usize & 1); let list = state["sides"][foe]["pokemon"].as_array().cloned().unwrap_or_default();
+    let mut held: Vec<Vec<String>> = vec![vec![]; n]; let mut all: Vec<Value> = vec![state.clone(); n];
+    for (i, p) in list.iter().enumerate() {
+        let known = p["item"].as_str().filter(|x| *x != "?"); let Some(sets) = p["sets"].as_array().filter(|s| !s.is_empty()) else { if let Some(k) = known { held.iter_mut().for_each(|h| h.push(k.to_string())); } continue };
+        let mut l: Vec<(&Value, f64)> = sets.iter().map(|s| (s, s["w"].as_f64().unwrap_or(1.0).max(0.0))).collect(); let item = |s: &Value| known.or(s["item"].as_str()).unwrap_or("").to_string(); l.sort_by_cached_key(|x| (item(x.0), x.0["moves"].to_string(), x.0["sp"].to_string()));
+        let total: f64 = l.iter().map(|x| x.1).sum(); let u = r.f() as f64; let (mut k, mut sum) = (0, l[0].1);
+        let picks: Vec<&Value> = (0..n).map(|z| { let at = (z as f64 + u) / n as f64 * total; while sum < at && k + 1 < l.len() { k += 1; sum += l[k].1; } l[k].0 }).collect();
+        let mut best: (usize, Vec<usize>) = (usize::MAX, vec![]); for _ in 0..24 { let mut o: Vec<usize> = (0..n).collect(); for a in (1..n).rev() { o.swap(a, (r.next() % (a as u64 + 1)) as usize); } let same = (0..n).filter(|&z| { let x = item(picks[o[z]]); !x.is_empty() && held[z].contains(&x) }).count(); if same < best.0 { best = (same, o); } if same == 0 { break; } }
+        for z in 0..n { let s = picks[best.1[z]]; held[z].push(item(s)); all[z]["sides"][foe]["pokemon"][i]["sets"] = Value::Array(vec![s.clone()]); }
+    }
+    // the second of two is a draw: who is in the back, how long someone sleeps
+    all.iter().map(|v| Ok(determinizations(v, 2, r.next())?.swap_remove(1))).collect()
+}
 fn arg<T: std::str::FromStr>(w: &[&str], key: &str, or: T) -> T { w.iter().position(|x| *x == key).and_then(|i| w.get(i + 1)).and_then(|x| x.parse().ok()).unwrap_or(or) }
 /// The Pokémon of a side in the state, in its order
 fn names(v: &Value, side: usize) -> Vec<String> { v["sides"][side]["pokemon"].as_array().into_iter().flatten().map(|p| p["baseSpecies"].as_str().or(p["species"].as_str()).unwrap_or("").to_string()).collect() }
@@ -56,7 +73,7 @@ impl Table {
     }
     /// Positions with their hidden sets filled in: the likeliest first. An item or ability the engine doesn't know (the harness's guesses come from
     /// lists that hold a few) is left open instead of failing the decision
-    fn guesses(&mut self, n: usize) -> Result<Vec<Position>, String> { let mut tries = 0; let v = loop { match determinizations(&self.state, n, self.r.next()) { Ok(v) => break v, Err(e) => { let odd = [("item", "?"), ("ability", "")].into_iter().find_map(|(k, open)| Some((k, open, e.split_once(&format!("unknown {k} "))?.1.trim().to_string()))); match odd { Some((k, open, x)) if tries < 8 => { tries += 1; reopen(&mut self.state, k, open, &x); } _ => return Err(e) } } } }; let k = v[0].battle.request; Ok(v.into_iter().filter(|p| p.battle.request == k).collect()) }
+    fn guesses(&mut self, n: usize) -> Result<Vec<Position>, String> { let mut tries = 0; let v = loop { let drawn = if self.even && n > 1 { spread_out(&self.state, n, &mut self.r) } else { determinizations(&self.state, n, self.r.next()) }; match drawn { Ok(v) => break v, Err(e) => { let odd = [("item", "?"), ("ability", "")].into_iter().find_map(|(k, open)| Some((k, open, e.split_once(&format!("unknown {k} "))?.1.trim().to_string()))); match odd { Some((k, open, x)) if tries < 8 => { tries += 1; reopen(&mut self.state, k, open, &x); } _ => return Err(e) } } } }; let k = v[0].battle.request; Ok(v.into_iter().filter(|p| p.battle.request == k).collect()) }
     fn take<T: Copy>(&mut self, mix: &[(T, f32)]) -> T { if self.max { return mix.iter().max_by(|x, y| x.1.total_cmp(&y.1)).unwrap().0; } let mut x = self.r.f() as f32; for (a, w) in mix { x -= w; if x < 0.0 { return *a; } } mix.last().unwrap().0 }
     fn preview(&mut self, ms: u64, dets: usize) -> Result<String, String> {
         let v = self.guesses(dets)?; let me = v[0].side; let team = |p: &Position, s: usize| p.battle.sides[s].mons[..p.battle.sides[s].n as usize].iter().map(convert::mon).collect::<Vec<_>>();
@@ -106,7 +123,7 @@ fn main() {
     let mut mind = Mind::standard(); match std::env::var("TYR_LADDER").as_deref() { Ok("open") => mind = mind.open(), Ok("") | Err(_) => {} Ok(x) => panic!("TYR_LADDER={x}: only \"open\"") } if let Ok(f) = std::env::var("TYR_JUDGE") { mind = mind.judged_by(&f); } if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP")).collect(); assert!(v.len() == 4 || v.len() == 5, "TYR_TRUST=LADDER/DRAGONITE/PEOPLE[/SALAMENCE]/CAP"); let cap = v[v.len() - 1]; let s = if v.len() == 5 { v[3] } else { v[1] }; mind.start = [v[0], v[1], v[2], s, (1.0 - v[0] - v[1] - v[2] - s).max(if cap > 0.0 { 0.01 } else { 0.0 })]; mind.cap = cap; if mind.cap == 0.0 { mind.readers.clear(); } }
     let set = |k: &str, x: &mut f32| if let Ok(v) = std::env::var(k) { *x = v.parse().expect(k); }; set("TYR_TURN", &mut mind.turn); set("TYR_SHARP", &mut mind.sharp); set("TYR_PRESS", &mut mind.press);
     let seed = std::env::var("TYR_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
-    let mut t = Table { mind: Box::leak(Box::new(mind)), games: HashMap::new(), state: Value::Null, r: Rng::new(seed), max: std::env::var("VGC_PICK").as_deref() == Ok("max"), worlds: std::env::var("TYR_WORLDS").ok().and_then(|x| x.parse().ok()).unwrap_or(8), expected: vec![], open: std::env::var("TYR_BACK").ok().and_then(|x| x.parse().ok()).unwrap_or(0.1), led: None };
+    let mut t = Table { mind: Box::leak(Box::new(mind)), games: HashMap::new(), state: Value::Null, r: Rng::new(seed), max: std::env::var("VGC_PICK").as_deref() == Ok("max"), worlds: std::env::var("TYR_WORLDS").ok().and_then(|x| x.parse().ok()).unwrap_or(8), expected: vec![], even: std::env::var("TYR_EVEN").as_deref() == Ok("1"), open: std::env::var("TYR_BACK").ok().and_then(|x| x.parse().ok()).unwrap_or(0.1), led: None };
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {
         let Ok(line) = line else { break }; let line = line.trim(); let (cmd, rest) = line.split_once(' ').unwrap_or((line, "")); let words: Vec<&str> = rest.rsplit('}').next().unwrap_or("").split_whitespace().collect();
