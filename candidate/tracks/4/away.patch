@@ -1,0 +1,220 @@
+diff --git a/salamence/src/bin/away.rs b/salamence/src/bin/away.rs
+new file mode 100644
+index 000000000..ad620c575
+--- /dev/null
++++ b/salamence/src/bin/away.rs
+@@ -0,0 +1,87 @@
++//! Track 4: what the search gives away.
++//! `away make GAMES THREADS SEED TEAMS OUT SPEC`: SPEC (`sal:NET:...`) plays itself with open sheets, own previews, the other side's unseen Pokémon hidden (every pair they could be is one world, all alike likely, as many as `g3` guesses).
++//!   Of each game one whole turn of one seat is kept, drawn evenly among all with more than one legal choice, with their number: loss of that turn x their number / 2 is the loss of one side in that game.
++//! `away run POSITIONS OUT THREADS SEED FROM TO SPEC...`: searches positions FROM to TO by every SPEC, `NAME@sal:NET:...`. Name first letter `J`: a judge: it also steps on the choices of all SPECs before it (`probes`). `NAME/A-B@`: only with A to B Pokémon standing.
++//!   `PICKS=FILE,FILE`: the choices of those runs on the same positions are the judge's too.
++//!   A line: position, seat's decisions in the game x 2, standing, worlds, NAME, steps, seconds, its choice, win chance it expects, then for judges choice:win chance of every legal choice, `;` at the end.
++use salamence::{player::Sal, search::*};
++use std::io::Write;
++use std::sync::{atomic::{AtomicUsize, Ordering}, Mutex};
++use vgc::rng::{Rng, Xoshiro};
++use vgc::search::player::Player;
++use vgc::sim::{choice::{Choice, TeamChoice}, Ctx};
++use vgc::state::*;
++type Team = Vec<vgc::team::PokemonSet>;
++fn alive(b: &Battle) -> usize { (0..2).map(|s| b.sides[s].mons.iter().take(b.sides[s].n as usize).filter(|m| !m.fainted).count()).sum() }
++/// What a side that sees the sheets can't tell apart: who waits unseen.
++fn worlds(b: &Battle, foe: usize, team: &Team, pick: TeamChoice, seen: [bool; 4]) -> Vec<(f32, Battle)> {
++    let hid: Vec<usize> = (0..b.sides[foe].n as usize).filter(|&j| !seen[j]).collect();
++    let left: Vec<u8> = (0..team.len() as u8).filter(|x| !(0..4).any(|j| seen[j] && pick.0[j] == *x)).collect();
++    let mut sets: Vec<Vec<u8>> = vec![vec![]];
++    for _ in &hid { sets = sets.iter().flat_map(|s| left.iter().filter(|x| s.last().map_or(true, |y| y < x)).map(|x| { let mut t = s.clone(); t.push(*x); t }).collect::<Vec<_>>()).collect(); }
++    let n = sets.len() as f32;
++    // a pair that holds one of the true two leaves it where it stands, so that the true world is the game's own position
++    sets.into_iter().map(|s| { let mut t = *b; let mut s = s; let mut free = vec![]; for &j in &hid { if let Some(i) = s.iter().position(|x| *x == pick.0[j]) { s.remove(i); } else { free.push(j) } }
++        for (j, x) in free.into_iter().zip(s) { let old = b.sides[foe].mons[j]; let mut m = Mon::from_set(&team[x as usize], old.team_index); m.added_type = old.added_type; t.sides[foe].mons[j] = m }
++        (1.0 / n, t) }).collect()
++}
++struct Kept { w: Vec<(f32, Battle)>, side: usize, types: [f32; 3], n: u32 }
++fn raw(b: &Battle) -> &[u8] { unsafe { std::slice::from_raw_parts(b as *const Battle as *const u8, std::mem::size_of::<Battle>()) } }
++fn main() {
++    let a: Vec<String> = std::env::args().collect();
++    if a[1] == "make" {
++        let (games, threads, seed): (usize, usize, u64) = (a[2].parse().unwrap(), a[3].parse().unwrap(), a[4].parse().unwrap());
++        let teams = vgc::team::parse_team_file(&std::fs::read_to_string(&a[5]).unwrap()).unwrap();
++        let next = AtomicUsize::new(0); let out = Mutex::new(vec![]);
++        std::thread::scope(|sc| for _ in 0..threads { sc.spawn(|| loop {
++            let g = next.fetch_add(1, Ordering::SeqCst); if g >= games { break; }
++            let mut r = Xoshiro::new((seed + g as u64).wrapping_mul(0x9e37_79b9_7f4a_7c15));
++            let t = [0, 1].map(|_| &teams[r.random(teams.len() as u32) as usize].1);
++            let mut p = [0, 1].map(|_| Sal::new(&a[7], r.next_u64())); let mut dice = Xoshiro::new(r.next_u64());
++            let mut b = Battle::new([t[0], t[1]]); let picks = [0, 1].map(|s| p[s].team_preview(&b, s)); b.team_preview(&mut Ctx::new(&mut dice), picks);
++            let mut seen = [[false; 4]; 2]; let mut all: Vec<Kept> = vec![]; let mut n = 0;
++            while !b.ended && n < 400 {
++                n += 1;
++                for s in 0..2 { for q in 0..2 { let i = b.sides[s].active[q]; if i != NONE && i < 4 { seen[s][i as usize] = true } } }
++                let mut c = [0, 1].map(|s| b.legal_choices(s, false)[0]); let mut f: [Option<(Vec<(f32, Battle)>, Vec<Vec<(Choice, [f32; 4])>>)>; 2] = [None, None];
++                for s in 0..2 {
++                    if b.legal_choices(s, false).len() < 2 { continue; }
++                    let w = worlds(&b, 1 - s, t[1 - s], picks[1 - s], seen[1 - s]); let q = &mut p[s]; let mut z = q.p.clone(); z.types = q.belief.types();
++                    let turn = b.request == RequestKind::Move; if !turn { z.steps = z.steps.div_ceil(4) }
++                    if turn { all.push(Kept { w: w.clone(), side: s, types: z.types, n: 0 }) }
++                    let mut x = Search::new(q.net, &mut q.st, z, r.next_u64()); if let Some((n, st)) = q.people.as_mut() { x.people = Some((*n, st)) }
++                    let y = x.run(&w, s, None); c[s] = take(&y.mix, 1.0, &mut r); if turn { f[s] = Some((w, y.types)) }
++                }
++                for s in 0..2 { if let Some((w, y)) = f[s].take() { if !y.is_empty() { p[s].belief.saw(&w.iter().map(|x| x.0).zip(&y).collect::<Vec<_>>(), |x| *x == c[1 - s]) } } }
++                b.choose(&mut Ctx::new(&mut dice), c);
++            }
++            if all.is_empty() { continue; }
++            let k = all.len(); let mut x = all.swap_remove(r.random(k as u32) as usize); x.n = k as u32; out.lock().unwrap().push((g, x));
++        }); });
++        let mut v = out.into_inner().unwrap(); v.sort_by_key(|x| x.0); let mut o: Vec<u8> = vec![];
++        for (_, k) in &v { for x in [k.w.len() as u32, k.side as u32, k.n] { o.extend(x.to_le_bytes()) } for x in k.types { o.extend(x.to_le_bytes()) } for (_, b) in &k.w { o.extend(raw(b)) } }
++        std::fs::write(&a[6], o).unwrap(); println!("{} positions, {:.1} decisions a game for both seats", v.len(), v.iter().map(|x| x.1.n as f64).sum::<f64>() / v.len() as f64); return;
++    }
++    let d = std::fs::read(&a[2]).unwrap(); let mut at = 0; let mut v = vec![]; let mut u = || { let x = u32::from_le_bytes(d[at..at + 4].try_into().unwrap()); at += 4; x }; let z = std::mem::size_of::<Battle>(); let mut v2 = 0;
++    loop { if v2 >= d.len() { break; } let (n, side, k) = (u() as usize, u() as usize, u()); let types = [0; 3].map(|_| f32::from_bits(u())); v2 += 24;
++        let w = (0..n).map(|i| (1.0 / n as f32, unsafe { std::ptr::read_unaligned(d[v2 + i * z..].as_ptr() as *const Battle) })).collect(); v2 += n * z; for _ in 0..n * z / 4 { u(); } v.push(Kept { w, side, types, n: k }) }
++    let (threads, seed, from, to): (usize, u64, usize, usize) = (a[4].parse().unwrap(), a[5].parse().unwrap(), a[6].parse().unwrap(), a[7].parse().unwrap());
++    let old = std::fs::read_to_string(&a[3]).unwrap_or_default(); let done: std::collections::HashSet<usize> = old.lines().filter_map(|l| l.strip_prefix("done ")).filter_map(|l| l.parse().ok()).collect();
++    let given: Vec<(usize, usize)> = std::env::var("PICKS").map_or(vec![], |f| f.split(',').flat_map(|f| std::fs::read_to_string(f).unwrap().lines().filter(|l| l.ends_with(';')).map(|l| { let w: Vec<&str> = l.split(' ').collect(); (w[0].parse().unwrap(), w[7].parse().unwrap()) }).collect::<Vec<_>>()).collect());
++    let out = Mutex::new(std::fs::OpenOptions::new().create(true).append(true).open(&a[3]).unwrap()); let next = AtomicUsize::new(from);
++    std::thread::scope(|sc| for _ in 0..threads { sc.spawn(|| loop {
++        let i = next.fetch_add(1, Ordering::SeqCst); if i >= to.min(v.len()) { break; } if done.contains(&i) { continue; }
++        let k = &v[i]; let l = k.w[0].1.legal_choices(k.side, false); let at = |c: &Choice| l.iter().position(|x| x == c).unwrap(); let left = alive(&k.w[0].1);
++        let mut picked: Vec<Choice> = vec![]; for (_, c) in given.iter().filter(|x| x.0 == i) { if !picked.contains(&l[*c]) { picked.push(l[*c]) } } let mut text = String::new();
++        for (q, spec) in a[8..].iter().enumerate() {
++            let (name, spec) = spec.split_once('@').unwrap(); let (name, most) = name.split_once('/').map_or((name, [0, 8]), |(x, y)| { let (y, z) = y.split_once('-').unwrap(); (x, [y.parse().unwrap(), z.parse().unwrap()]) }); if left < most[0] || left > most[1] { continue; }
++            let t0 = std::time::Instant::now(); let mut s = Sal::new(spec, 0); let mut p = s.p.clone(); p.types = k.types;
++            let mut z = Search::new(s.net, &mut s.st, p, (seed + i as u64).wrapping_mul(1_000_003).wrapping_add(q as u64 * 7_919)); if let Some((n, st)) = s.people.as_mut() { z.people = Some((*n, st)) }
++            let judge = name.starts_with('J'); if judge { z.probe = picked.clone() }
++            let f = z.run(&k.w, k.side, None); let c = f.mix.iter().max_by(|a, b| a.1.total_cmp(&b.1)).unwrap().0; if !picked.contains(&c) { picked.push(c) }
++            let e: Vec<String> = if judge { f.mix.iter().zip(&f.each).map(|(m, e)| format!("{}:{:.3}:{:.5}", at(&m.0), m.1, e)).collect() } else { vec![] };
++            text += &format!("{i} {} {left} {} {name} {} {:.1} {} {:.5} {} ;\n", k.n, k.w.len(), f.steps, t0.elapsed().as_secs_f64(), at(&c), f.value, e.join(" "));
++        }
++        text += &format!("done {i}\n"); let mut o = out.lock().unwrap(); o.write_all(text.as_bytes()).unwrap(); o.flush().unwrap();
++    }); });
++}
+diff --git a/salamence/src/player.rs b/salamence/src/player.rs
+index 3c6737ae4..d84304989 100644
+--- a/salamence/src/player.rs
++++ b/salamence/src/player.rs
+@@ -29,7 +29,7 @@ impl Sal {
+             let (k, v) = kv.split_once('=').unwrap_or((kv, "1"));
+             let f = || v.parse::<f32>().unwrap_or_else(|_| panic!("{kv}"));
+             match k { "ms" => s.p.time = Duration::from_millis(f() as u64), "steps" => { s.p.steps = f() as usize; s.p.time = Duration::from_secs(60) } "mine" => s.p.mine = f() as usize, "theirs" => s.p.theirs = f() as usize, "inner" => s.p.inner = f() as usize,
+-                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "w8" => (), "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, _ => panic!("unknown setting {kv}") }
++                "explore" => s.p.explore = f(), "widen" => s.p.widen = f(), "base" => s.p.base = f() as usize, "depth" => s.p.depth = f() as usize, "floor" => s.floor = f(), "pfloor" => s.pfloor = f(), "pv" => s.pv = f() as u64, "psub" => s.psub = f() as usize, "policy" => s.policy = true, "people" => s.people = Some((net(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/ladder.bin") } else { v }), Store::new())), "pvnet" => s.wide = Some((net(if v == "own" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/v15-preview.bin") } else { v }), Store::new())), "ph" => s.belief.odds[0] = f(), "pe" => s.belief.odds[1] = f(), "ps" => s.belief.odds[2] = f(), "plean" => s.p.plean = f(), "learn" => s.p.learn = f() > 0.0, "wont" => s.p.wont = f(), "pgames" => s.p.pgames = f(), "pmost" => s.p.pmost = f(), "pn" => s.p.pn = f() as usize, "pvgrid" => s.grid = f() > 0.0, "w8" => (), "habit" => s.habit = Some(Habit::load(if v == "ladder" { concat!(env!("CARGO_MANIFEST_DIR"), "/nets/habit.json") } else { v }).unwrap_or_else(|e| panic!("{v}: {e}"))), "sway" => s.p.sway = f(), "cap" => s.belief.cap = f(), "temp" => s.p.temp = f(), "judge" => s.judge = f() as usize, "oracle" => s.p.oracle = true, "every" => s.p.every = f() as usize, "same" => s.p.same = f() > 0.0, "probes" => s.p.probes = f() as usize, _ => panic!("unknown setting {kv}") }
+         }
+         s.belief.odds[3] = (1.0 - s.belief.odds[0] - s.belief.odds[1] - s.belief.odds[2]).max(0.0);
+         s
+diff --git a/salamence/src/search.rs b/salamence/src/search.rs
+index 06ebfd391..fa4b2b077 100644
+--- a/salamence/src/search.rs
++++ b/salamence/src/search.rs
+@@ -53,9 +53,15 @@ pub struct Params {
+     pub pmost: f32,
+     /// Team preview: at most this many searches (0: until the time is up), to test at another machine's speed.
+     pub pn: usize,
++    /// Track 4, all off by default. Root solved every so many steps (long searches of whole lists: the solving costs more than the steps).
++    pub every: usize,
++    /// The k-th sample of every cell of a node has the same dice.
++    pub same: bool,
++    /// After the search: so many more steps on the choices in `Search::probe` alone, alike, against the other side's mix; solved again eight times on the way.
++    pub probes: usize,
+ }
+ impl Default for Params {
+-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75, pn: 0 } }
++    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75, pn: 0, every: 16, same: false, probes: 0 } }
+ }
+ 
+ const LEAF: u32 = u32::MAX;
+@@ -65,7 +71,7 @@ struct Sample { v: f32, node: u32, seed: u64, n: u32 }
+ pub struct Game { pub n: [usize; 2], pub m: Vec<f32>, pub reg: [Vec<f32>; 2], pub mix: [Vec<f32>; 2] }
+ impl Game { pub fn new(n: [usize; 2]) -> Game { Game { n, m: vec![0.0; n[0] * n[1]], reg: [vec![0.0; n[0]], vec![0.0; n[1]]], mix: [vec![1.0 / n[0] as f32; n[0]], vec![1.0 / n[1] as f32; n[1]]] } } }
+ 
+-struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], g: Game, cells: Vec<Vec<Sample>>, visits: Vec<u32>, v: f32, best: Vec<f32> }
++struct Node { b: Battle, a: [Vec<Choice>; 2], prior: [Vec<f32>; 2], g: Game, cells: Vec<Vec<Sample>>, salt: u64, visits: Vec<u32>, v: f32, best: Vec<f32> }
+ 
+ /// Regret matching (the "plus" kind, later rounds weighing more) on a game side 0 wants high; warm-started from the
+ /// regrets in `g`. Returns the value under the average strategies, which it leaves in `g.mix`.
+@@ -199,6 +205,8 @@ pub struct Search<'a> {
+     pub past: Option<&'a Openings>,
+     /// Choices of ours to look at in any case (the app's wish to know what a play is worth).
+     pub want: Vec<Choice>,
++    /// See `Params::probes`.
++    pub probe: Vec<Choice>,
+ }
+ 
+ pub struct Found {
+@@ -219,7 +227,7 @@ pub struct Found {
+ }
+ 
+ impl<'a> Search<'a> {
+-    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, want: vec![] } }
++    pub fn new(net: &'a Net, st: &'a mut Store, p: Params, seed: u64) -> Search<'a> { if st.full() { *st = Store::new() } Search { net, st, p, r: Xoshiro::new(seed), nodes: vec![], sims: 0, judge: None, people: None, past: None, want: vec![], probe: vec![] } }
+ 
+     fn leaf(&mut self, b: &Battle) -> f32 {
+         if b.ended { return match b.winner { Some(0) => 1.0, Some(_) => 0.0, None => 0.5 }; }
+@@ -269,7 +277,8 @@ impl<'a> Search<'a> {
+         // start from the policy, so that ties and noise fall its way
+         for s in 0..2 { for (r, p) in g.reg[s].iter_mut().zip(&prior[s]) { *r = p * 0.1 } }
+         let visits = vec![0; n[0] * n[1]];
+-        Node { b, a, prior, g, cells, visits, v: 0.5, best: vec![] }
++        let salt = if self.p.same { self.r.next_u64() } else { 0 };
++        Node { b, a, prior, g, cells, salt, visits, v: 0.5, best: vec![] }
+     }
+     fn expand(&mut self, b: Battle) -> u32 {
+         let k = self.p.inner;
+@@ -288,12 +297,12 @@ impl<'a> Search<'a> {
+         (go(0, o0), go(1, o1))
+     }
+     /// One growth step in a cell; returns its new mean and how deep it went.
+-    fn grow_cell(&mut self, b: &Battle, c: [Choice; 2], cell: &mut Vec<Sample>, visits: &mut u32, depth: usize) -> (f32, usize) {
++    fn grow_cell(&mut self, b: &Battle, c: [Choice; 2], cell: &mut Vec<Sample>, visits: &mut u32, depth: usize, salt: u64) -> (f32, usize) {
+         *visits += 1;
+         let want = ((self.p.widen * (*visits as f32).sqrt()).ceil() as usize).max(1);
+         let mut deep = 0;
+         if cell.len() < want {
+-            let seed = self.r.next_u64();
++            let seed = if self.p.same { Xoshiro::new(salt.wrapping_add(cell.len() as u64)).next_u64() } else { self.r.next_u64() };
+             let (_, v) = self.sample(b, c, seed);
+             cell.push(Sample { v, node: LEAF, seed, n: 0 });
+         }
+@@ -315,7 +324,8 @@ impl<'a> Search<'a> {
+         let k = self.nodes[n].g.n[1]; let q = i * k + j;
+         let b = self.nodes[n].b; let c = [self.nodes[n].a[0][i], self.nodes[n].a[1][j]];
+         let mut cell = std::mem::take(&mut self.nodes[n].cells[q]); let mut vis = self.nodes[n].visits[q];
+-        let (v, d) = self.grow_cell(&b, c, &mut cell, &mut vis, depth);
++        let salt = self.nodes[n].salt;
++        let (v, d) = self.grow_cell(&b, c, &mut cell, &mut vis, depth, salt);
+         let it = self.p.iters[1];
+         let nd = &mut self.nodes[n];
+         nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = v;
+@@ -395,16 +405,28 @@ impl<'a> Search<'a> {
+             let nd = &mut w[z].1;
+             let q = i * nd.g.n[1] + j; let c = [nd.a[0][i], nd.a[1][j]]; let b = nd.b;
+             let mut cell = std::mem::take(&mut nd.cells[q]); let mut vis = nd.visits[q];
+-            let (x, d) = self.grow_cell(&b, c, &mut cell, &mut vis, 0);
++            let salt = nd.salt;
++            let (x, d) = self.grow_cell(&b, c, &mut cell, &mut vis, 0, salt);
+             deep += d;
+             nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = x;
+-            if steps % 16 == 0 {
++            if steps % self.p.every == 0 {
+                 for r in reg.iter_mut() { *r *= 0.5 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.5 } }
+                 model = blend(&w);
+                 v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] / 2, lean, &model);
+             }
+         }
+         if steps > 0 { model = blend(&w); for r in reg.iter_mut() { *r *= 0.2 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.2 } } v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model); }
++        let at: Vec<usize> = self.probe.iter().filter_map(|c| mine.iter().position(|x| x == c)).collect();
++        if !at.is_empty() { for s in 0..self.p.probes {
++            let z = draw(&ws, &mut self.r); let i = at[s % at.len()]; let o = draw(&w[z].1.g.mix[1 - me], &mut self.r);
++            let (i, j) = if me == 0 { (i, o) } else { (o, i) };
++            let nd = &mut w[z].1; let q = i * nd.g.n[1] + j; let c = [nd.a[0][i], nd.a[1][j]]; let b = nd.b; let salt = nd.salt;
++            let mut cell = std::mem::take(&mut nd.cells[q]); let mut vis = nd.visits[q];
++            let (x, _) = self.grow_cell(&b, c, &mut cell, &mut vis, 0, salt);
++            nd.cells[q] = cell; nd.visits[q] = vis; nd.g.m[q] = x;
++            // both sides answer what the steps found, so that no choice looks good against a mix that never replies to it
++            if (s + 1) % (self.p.probes / 8).max(1) == 0 { model = blend(&w); for r in reg.iter_mut() { *r *= 0.2 } for y in w.iter_mut() { for r in y.1.g.reg[1 - me].iter_mut() { *r *= 0.2 } } v = solve_worlds(&mut w, me, &mut reg, &mut mix, self.p.iters[2] * 2, lean, &model); }
++        } }
+         let each = (0..n).map(|i| { let mut u = 0.0; for (p, nd) in &w { let k = nd.g.n[1 - me]; for j in 0..k { u += p * nd.g.mix[1 - me][j] * if me == 0 { nd.g.m[i * k + j] } else { 1.0 - nd.g.m[j * n + i] } } } u }).collect();
+         let types = if known { let e = engine(&w); w.iter().enumerate().map(|(q, (_, nd))| nd.a[1 - me].iter().enumerate().map(|(j, c)| (*c, [person[q][j], e[q][j], strong[q][j], nd.best[j]])).collect()).collect() } else { vec![] };
+         let game = { let g = &w[0].1.g; let k = g.n[1 - me]; (0..n).flat_map(|i| (0..k).map(move |j| (i, j))).map(|(i, j)| if me == 0 { g.m[i * k + j] } else { 1.0 - g.m[j * n + i] }).collect() };
