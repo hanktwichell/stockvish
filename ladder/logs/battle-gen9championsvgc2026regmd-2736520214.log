@@ -1,0 +1,163 @@
+|t:|1798644959
+|gametype|doubles
+|player|p1|Opponent|acetrainerf|1925
+|player|p2|StockvishDragonite|102|2204
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798644968
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Raichu|Raichu, L50, F|165/165
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|1
+|
+|t:|1798644971
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|24/100
+|move|p2a: Ninetales|Blizzard|p1a: Sylveon|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Sylveon|70/100
+|-damage|p1b: Kingambit|7/100
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798644971
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|turn|2
+|
+|t:|1798644975
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Sylveon|Hyper Beam|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798644978
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Kingambit|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|181/207
+|move|p1a: Sylveon|Hyper Beam|p2a: Ceruledge
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|96/178
+|-mustrecharge|p1a: Sylveon
+|move|p2b: Kingambit|Iron Head|p1a: Sylveon
+|-supereffective|p1a: Sylveon|1
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798644979
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798644982
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, F|165/165
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798644983
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798644985
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798644988
+|move|p1a: Salamence|Double-Edge|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|130/207
+|-damage|p1a: Salamence|90/100|[from] Recoil
+|move|p1b: Basculegion|Wave Crash|p2b: Kingambit
+|-damage|p2b: Kingambit|12/207
+|-damage|p1b: Basculegion|81/100|[from] Recoil
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Salamence
+|-damage|p1a: Salamence|12/100
+|
+|upkeep
+|turn|7
+|
+|t:|1798644991
+|switch|p2b: Ceruledge|Ceruledge, L50, F|96/178
+|move|p1a: Salamence|Tailwind||[still]
+|-fail|p1a: Salamence
+|move|p2a: Raichu|Focus Blast|p1a: Salamence
+|-resisted|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|win|StockvishDragonite
