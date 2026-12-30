@@ -45,6 +45,7 @@ Two readings of bar 6 were put to the owner too. Until answered, both are read w
 - Bar 3, habits: they sit on Salamence v1.3, an ancestor of ours.
 - Bar 6 covers bars 1, 3 and 4 only; the simulator games of bar 2 have no Showdown to refuse a move.
 - A new build from the present development takes g3's place only if its Showdown check, clean games and a strength test at 99% on new teams are all read by Jan 7. Otherwise `g3` plays.
+- Dragonite v1.14.1 (open sheets) plays with the settings of its published matches. On the ladder it also has a book of pages for its own teams, which isn't tested here. This stands beside its result too.
 - Our bot is built from Salamence v1.6 and its networks started from Salamence's. "Never trained against those versions" is true of the games, not of the descent.
 
 **Teams:** 100 from tournaments since Dec 24 that no engine of ours has seen, locked away on Dec 29. The verdict is about these teams.

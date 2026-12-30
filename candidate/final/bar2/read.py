@@ -1,4 +1,4 @@
-"""read.py student|copy|final-student|final-copy|tune DIR [trial]: the one look at a job of play.sh or tune.sh (README.md). Refuses when a run or game is missing or double. `trial` prints no score, only what was read, clocks and work between games."""
+"""read.py student|copy|final-student|final-copy|tune DIR [trial|b]: the one look at a job of play.sh or tune.sh (README.md). Refuses when a run or game is missing or double. `trial` prints no score, only what was read, clocks and work between games."""
 import sys, glob, lzma, math, collections
 J, D, TRY = sys.argv[1], sys.argv[2], sys.argv[3:] == ['trial']
 def lines(f): return [l.split() for l in (lzma.open(f, 'rt') if f.endswith('.xz') else open(f)) if l.endswith(' .\n')]
@@ -31,7 +31,9 @@ def verdict(m, e, halves=()): return 'FAIL' if m - e > 55 else 'PASS' if m + e <
 if J == 'tune':
     best = []
     for f in sorted(glob.glob(f'{D}/tune.*.txt.xz')):
-        r = load([f], 10, 100); m, e = ci([(pts(v[g]) + pts(v[g + 1])) / 2 for v in r.values() for g in range(0, 100, 2)]) if not TRY else (0, 0); best.append((m, f)); TRY or line(f.split('/')[-1][5:-7], m, e)
+        r = load([f], 10, 100); m, e = ci([(pts(v[g]) + pts(v[g + 1])) / 2 for v in r.values() for g in range(0, 100, 2)]) if not TRY else (0, 0); best.append((m, f)); TRY or sys.argv[3:] == ['b'] or line(f.split('/')[-1][5:-7], m, e)
+    if sys.argv[3:] == ['b']:      # E1a's best setting against the same with the trained network (tune.*.net.txt.xz): the name alone, no number (README.md, E1b)
+        b = [x for x in best if '.net' in x[1]]; assert len(best) == 7 and len(b) == 1; print('E1 is played by', 'E1b' if b[0][0] == max(best)[0] else 'E1a'); sys.exit()
     assert TRY or len(best) == 6, len(best); print('taken:' if not TRY else 'read:', len(best) if TRY else max(best)[1].split('/')[-1][5:-7])
 else:
     F = glob.glob(f'{D}/b2.{"try." if TRY else ""}{J}.*.txt.xz')
