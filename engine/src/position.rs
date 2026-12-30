@@ -345,10 +345,18 @@ fn apply_volatile(m: &mut Mon, v: &str) {
         "throatchop" => m.vol.throat_chop = num(a).max(1) as u8,
         "healblock" => m.vol.heal_block = num(a).max(1) as u8,
         "saltcure" => m.vol.salt_cure = true,
-        "leechseed" => m.vol.leech_seed = None,
+        // "leechseed:SLOT", the slot it was planted from (":ally": on its own side). The sides are filled in by `link_sources`:
+        // here 0 = the other side, 1 = its own; an unknown slot is u8::MAX
+        "leechseed" => m.vol.leech_seed = Some(((b == Some("ally")) as u8, a.and_then(|x| x.parse().ok()).filter(|&x| x < 2).unwrap_or(u8::MAX))),
         "focusenergy" => m.vol.focus_energy = true,
         "substitute_hp" => m.vol.substitute = num(a) as u16,
-        "partiallytrapped" => m.vol.partial_trap = num(a).max(1) as u8,
+        // "partiallytrapped:TURNS:SLOT", the slot of the one that bound it (`link_sources` fills in who that is)
+        "partiallytrapped" => {
+            m.vol.partial_trap = num(a).max(1) as u8;
+            m.vol.ptrap_source = Some((0, b.and_then(|x| x.parse().ok()).filter(|&x| x < 2).unwrap_or(u8::MAX)));
+        }
+        "curse" => m.vol.curse = true,
+        "destinybond" => m.vol.destiny_bond = true,
         "aquaring" => m.vol.aqua_ring = true,
         "ingrain" => m.vol.ingrain = true,
         "torment" => m.vol.torment = true,
@@ -449,6 +457,24 @@ fn link_commander(b: &mut Battle) {
             }
             let t = if j != NONE && b.sides[s].mons[j as usize].vol.commanding { j } else { u8::MAX };
             b.sides[s].mons[i as usize].vol.commanded = Some(t);
+        }
+    }
+}
+
+/// Who planted a Leech Seed or bound a Pokémon (Whirlpool...), once both sides are built: a slot the state's sender
+/// doesn't know is the first one with a living Pokémon in it.
+fn link_sources(b: &mut Battle) {
+    for s in 0..2 {
+        for i in 0..b.sides[s].n as usize {
+            let at = |from: usize, slot: u8| if slot < 2 { slot } else { (0..2).find(|&k| b.is_active_alive(Pos::new(from, k))).unwrap_or(0) as u8 };
+            let vol = &b.sides[s].mons[i].vol;
+            let seed = vol.leech_seed.map(|(own, slot)| {
+                let from = if own == 1 { s } else { 1 - s };
+                (from as u8, at(from, slot))
+            });
+            let bound = vol.ptrap_source.map(|(_, slot)| (1 - s as u8, b.sides[1 - s].active[at(1 - s, slot) as usize])).filter(|x| x.1 != NONE);
+            let vol = &mut b.sides[s].mons[i].vol;
+            (vol.leech_seed, vol.ptrap_source) = (seed, bound);
         }
     }
 }
@@ -711,6 +737,7 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
         side_ref.order = [0, 1, 2, 3, 4, 5];
     }
     link_commander(&mut b);
+    link_sources(&mut b);
     longer_effects(&mut b, v, &src);
     b.request = match request {
         "teampreview" => RequestKind::TeamPreview,
@@ -948,6 +975,32 @@ mod tests {
             v[k] = x.clone();
         }
         v
+    }
+
+    /// A seeded Pokémon stays seeded, by the slot the log names, on either side.
+    #[test]
+    fn leech_seed_is_kept() {
+        let of = |vol: &str, foe0: u32| {
+            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+                {"pokemon": [mon("Lopunny", "", &["protect"], Some(0), serde_json::json!({"volatiles": [vol]})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({}))]},
+                {"pokemon": [mon("Whimsicott", "", &["leechseed"], Some(0), serde_json::json!({"hpPercent": foe0, "fainted": foe0 == 0})), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({"volatiles": [vol]}))]}]});
+            let b = from_json(&v).unwrap().battle;
+            [b.m(Pos::new(0, 0)).vol.leech_seed, b.m(Pos::new(1, 1)).vol.leech_seed]
+        };
+        assert_eq!(of("leechseed:1", 100), [Some((1, 1)), Some((0, 1))]);
+        assert_eq!(of("leechseed:0:ally", 100), [Some((0, 0)), Some((1, 0))]);
+        assert_eq!(of("leechseed", 100), [Some((1, 0)), Some((0, 0))]);
+        assert_eq!(of("leechseed", 0), [Some((1, 1)), Some((0, 0))]);
+        assert_eq!(of("yawn", 100), [None, None]);
+        // bound by the foe's second slot: stuck until that one leaves
+        let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [
+            {"pokemon": [mon("Lopunny", "", &["protect"], Some(0), serde_json::json!({"volatiles": ["partiallytrapped:3:1", "curse"]})), mon("Garchomp", "", &["protect"], Some(1), serde_json::json!({})), mon("Sneasler", "", &["protect"], None, serde_json::json!({}))]},
+            {"pokemon": [mon("Whimsicott", "", &["leechseed"], Some(0), serde_json::json!({"volatiles": ["glaiverush", "destinybond"]})), mon("Kingambit", "", &["protect"], Some(1), serde_json::json!({}))]}]});
+        let b = from_json(&v).unwrap().battle;
+        let (l, w) = (&b.m(Pos::new(0, 0)).vol, &b.m(Pos::new(1, 0)).vol);
+        assert_eq!((l.partial_trap, l.ptrap_source, l.curse, w.glaive_rush, w.destiny_bond), (3, Some((1, b.sides[1].active[1])), true, 1, true));
+        assert!(!b.slot_options(0, 0, false).iter().any(|o| matches!(o, crate::sim::choice::SlotChoice::Switch(_))));
+        assert!(b.slot_options(0, 1, false).iter().any(|o| matches!(o, crate::sim::choice::SlotChoice::Switch(_))));
     }
 
     /// Last Resort can be chosen once the log has shown every other move used since switching in.
