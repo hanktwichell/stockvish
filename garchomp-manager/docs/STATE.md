@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-30 09:05 UTC
+Updated: 2026-12-30 09:29 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -32,7 +32,7 @@ This machine runs only a sleep timer (about 2 hours) as a fallback wake-up: noth
 
 | Test | Where | Read | Rule |
 |---|---|---|---|
-| Student exploiter's one test against Metagross v0.2 (`candidate/student/README.md`) | machine 0 | about 09:15 Dec 30 | 55 or more, and better than its twin that never learns |
+| Six tracks of the mega swarm | six new helper sessions | ceilings by Dec 31, evening | half page of each track, written before its first game |
 | 16,000 more clean games of `g3` | eight helpers, ordered 08:25 Dec 30 | once | every fault reported with its cause |
 
 ## Next steps
@@ -44,7 +44,7 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 4. No lever is left before the strength test (the taught wide network at preview: 50.43 ± 0.69 over 16,200 games, not shown). Prepared, not started: practice games played by the taught wide network, only on spare machines (`candidate/docs/WIDE_ROUNDS.md`, approved, only after the strength test's first try, over by Jan 4). Also approved: a check at the ladder machine's speed (`candidate/docs/LADDER_MACHINE.md`, 16,000 simulator games, 3 hours): before the practice games if the strength test passes, after them if not.
 5. Done: strength test passed; 4,100 clean games of `g3` without a fault. Builder makes the strong habit players (by Jan 5) and the student exploiter (by Jan 6), tried on older engines only.
 6. **Final test approved by the owner on Dec 30** (words and scope in [DECISIONS.md](DECISIONS.md)), without the ladder part. Before the first game: rules commit read by the manager, clean games and student read, runners and readers tried in miniature, build frozen. Jan 8 at the latest.
-7. Mega swarm: builder writes `candidate/docs/MEGA_SWARM.md` (tracks, ceilings, drop rules); rules against luck in [DECISIONS.md](DECISIONS.md).
+7. Mega swarm: six tracks approved (`candidate/docs/MEGA_SWARM.md`), six new sessions; ceilings by Dec 31 evening, building until Jan 3, last deciding match starts Jan 4, everything read by Jan 7. Rules against luck in [DECISIONS.md](DECISIONS.md).
 
 ## Waiting on the owner (unanswered; don't nag)
 

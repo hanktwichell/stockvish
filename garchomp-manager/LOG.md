@@ -1062,3 +1062,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **To be said with every result:** bar 5 and best of three aren't played in this run.
 - **Cost corrected:** 700 to 790 machine-hours, 3.2 to 3.7 days on nine machines, 1.8 to 2.1 on sixteen, and half a day for breakdowns. The "two to three days" told to the owner was too low for nine.
 - **Swarm:** eight helpers write independent proposals, due 10:20.
+
+## 2026-12-30 09:29: The student counts as an exploiter; six tracks for the mega swarm
+- **Student exploiter:** games 101 to 200 against Metagross v0.2: **64.6 ± 8.1** (55 needed), its twin that never learns 58.5 ± 8.6, learning **+6.1 ± 3.9** (lower end above 0 needed). Rerun by me from the raw files. **It counts.** So bar 2 can now end in "fail" instead of "not shown". It never met `g3`.
+- **Mega swarm page read (7679f0737):** (1) give g3 the student's learning, (2) tell the network what a Mega will become, (3) wrong beliefs of the search, among them Leech Seed lost at every rebuild, (4) what the search gives away, (5) draw moves only where it costs nothing, (6) deeper cells in the plan table. Builder's odds that anything worth a point is kept by Jan 7: 1 in 3; for plain strength no idea above 1 in 6. About 355 machine-hours if all go to the end.
+- **Decision: GO, six new sessions (14 in all).** Track 1 reopens a closed lever because of new evidence, with its own deciding match against engines never met before, a twin with g3's memory, and a check that it isn't easier to fool.
+- **Repairs that change ordinary turns** come in only as one build: 16,000 games against g3 with a lower end above 49, clean games, strength test.
+- **Teams for a second strength test:** 30 or more new ones on Jan 3, otherwise the first 75 with new seeds, said openly. Fixed now.
