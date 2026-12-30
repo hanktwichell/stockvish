@@ -274,3 +274,7 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 21:06 UTC: on fresh self-play the 32-step search foretells results better than n122 alone by 0.020 of loss; all retraining since n122 moved it by about 0.001. Trial started: the network learns the search's own values instead of results (`exp/distil/README.md`, rule set beforehand). Averaging our five networks' weights: 0.3505 against 0.3509, not worth a match.
 - 23:05 UTC: the trial's job hit its two-hour limit during the first match and was started again (finished stages kept, that match from the beginning). The network taught by the search fits it hardly better than n122 even on its own training positions; numbers in `exp/distil/README.md`.
 - 23:41 UTC: network taught by the search's values: **50.3% ± 1.3** against n122, 50.4% ± 1.3 against the one taught by results (4,000 games each). **Dropped.** Next, offline: whether a 128-wide, 4-layer network can learn those values (`exp/distil/big.sh`). The 18 GB of `data/hard*/*.rec` deleted; `exp/hard/run.sh` makes them again.
+
+## Dec 30
+- 00:17 UTC: a 128-wide, 4-layer network taught the same search values stays further from them than n122 (0.1075 against 0.0994). **Dropped** (`exp/distil/README.md`).
+- 00:20 UTC: the parts of the memory apart, fast, against Salamence v1.3: four arms, rule set beforehand (`results/memory/README.md`).

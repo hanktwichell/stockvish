@@ -34,3 +34,6 @@ The control is worth noting: `result` is worse by 0.0086 of loss than `search`, 
 The same 90,000 games, search values only, from scratch: 128 wide, 4 layers, 5,000 steps (`big.sh`). Read with `held.py`'s sum on the held-out positions.
 - Distance from the search 0.090 or more (n122 0.0994, noise of the search itself about 0.04): size is not what is missing; dropped, no games.
 - Under 0.090: matches at **equal time**, not equal steps, since it costs about five times as much a position.
+
+**Result (Dec 30, 00:17 UTC): dropped.** Distance from the search 0.1075 held out, loss against results 0.3580 (n122 0.0994 and 0.3520). Its loss on what it learned from, 0.334, is the
+small network's too (0.333). One training from scratch with one setting; within that, size is not what is missing.

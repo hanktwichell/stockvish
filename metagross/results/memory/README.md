@@ -80,3 +80,10 @@ Ours: `MG_SET=past=1:own=1`, harness `mem=FILE:own:` (`recall`, `bk`, `belief` a
 
 By thirds: with 43.5 / 44.5 / 41.5, without 43.5 / 45.5 / 44.5. Best of three stays without memory. A guess, not tested: on closed sheets the gain
 came mostly from knowing their sets and back two (`recall`, `bk`), which open sheets largely give for free.
+
+## The parts apart (Dec 30, rule written before any game)
+`run_apart.sh`: closed sheets, 0.5 s a move, 2 s of preview, Salamence v1.3 with its own memory, the six returning teams, new seed `apart1`, 300 pairs an arm,
+the same pairs. Arms: `all` (as on the ladder: `past=1:own=1`), `nopast`, `noown`, `own2` (`past=1:own=2`). `recall` and `bk` stay on in every arm.
+No score is read before all four are full.
+- `nopast`, `noown`: information, what each part is worth; nothing is switched off unless its arm beats `all` with its whole 95% range above 0.
+- `own2`: goes on to full time (300 pairs an arm, new seed) only if it beats `all` by 2 points or more. This stage only picks; the full-time match decides.
