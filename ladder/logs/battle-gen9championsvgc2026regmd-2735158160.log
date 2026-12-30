@@ -1,0 +1,172 @@
+|t:|1798393095
+|gametype|doubles
+|player|p1|Opponent|265|1724
+|player|p2|Stockvishy|170|1730
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regirock, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798393121
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Incineroar|Incineroar, L50, M|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|-ability|p1b: Incineroar|Intimidate|boost
+|-fail|p2a: Metagross|unboost|[from] ability: Clear Body|[of] p2a: Metagross
+|-unboost|p2b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798393131
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Incineroar|Fake Out|p2a: Metagross
+|-resisted|p2a: Metagross|1
+|-damage|p2a: Metagross|149/155
+|cant|p2a: Metagross|flinch
+|move|p2b: Regidrago|Dragon Energy|p1b: Incineroar|[spread] p1b
+|-immune|p1a: Floette
+|-damage|p1b: Incineroar|28/100
+|-enditem|p1b: Incineroar|Sitrus Berry|[eat]
+|-heal|p1b: Incineroar|53/100|[from] item: Sitrus Berry
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|move|p1a: Floette|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|upkeep
+|
+|t:|1798393134
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|2
+|
+|t:|1798393144
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Sneasler|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|move|p2a: Metagross|Iron Head|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|3
+|
+|t:|1798393154
+|move|p2b: Sneasler|Dire Claw|p1a: Floette
+|-supereffective|p1a: Floette|1
+|-damage|p1a: Floette|10/100
+|move|p2a: Metagross|Psychic Fangs|p1b: Basculegion
+|-damage|p1b: Basculegion|25/100
+|move|p1a: Floette|Moonblast|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Basculegion|Last Respects|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|69/155
+|
+|upkeep
+|
+|t:|1798393155
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|turn|4
+|
+|t:|1798393165
+|move|p1b: Basculegion|Aqua Jet|p2a: Metagross
+|-damage|p2a: Metagross|35/155
+|move|p2b: Whimsicott|Moonblast|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p2a: Metagross|Stomping Tantrum|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|
+|upkeep
+|
+|t:|1798393166
+|switch|p1a: Incineroar|Incineroar, L50, M|53/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Metagross|atk|1
+|-unboost|p2b: Whimsicott|atk|1
+|turn|5
+|
+|t:|1798393176
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Rillaboom|Fake Out|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|move|p2a: Metagross|Stomping Tantrum|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|6/100
+|move|p1a: Incineroar|Flare Blitz|p2a: Metagross
+|-supereffective|p2a: Metagross|1
+|-damage|p2a: Metagross|0 fnt
+|faint|p2a: Metagross
+|-damage|p1a: Incineroar|1/100|[from] Recoil
+|
+|-heal|p1a: Incineroar|6/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798393185
+|move|p2b: Whimsicott|Encore|p1b: Rillaboom
+|-start|p1b: Rillaboom|Encore
+|move|p1b: Rillaboom|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p1b: Rillaboom
+|move|p1a: Incineroar|Flare Blitz|p2b: Whimsicott
+|-supereffective|p2b: Whimsicott|1
+|-enditem|p2b: Whimsicott|Focus Sash
+|-damage|p2b: Whimsicott|1/137
+|-damage|p1a: Incineroar|0 fnt|[from] Recoil
+|faint|p1a: Incineroar
+|
+|-heal|p2b: Whimsicott|9/137|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798393187
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|-activate|p1b: Rillaboom|move: Struggle
+|move|p1b: Rillaboom|Struggle|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-heal|p2b: Whimsicott|17/137|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798393189
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Stockvishy|move: Tailwind
+|-activate|p1b: Rillaboom|move: Struggle
+|move|p1b: Rillaboom|Struggle|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|-damage|p1b: Rillaboom|74/100|[from] recoil
+|
+|win|Opponent

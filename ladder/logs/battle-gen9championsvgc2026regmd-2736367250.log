@@ -1,0 +1,149 @@
+|t:|1798611424
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2014
+|player|p2|Opponent|1|2069
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798611433
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Golisopod|Golisopod, L50, F|100/100
+|turn|1
+|
+|t:|1798611436
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Farigiraf
+|-damage|p2b: Farigiraf|36/100
+|-status|p2b: Farigiraf|par
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|60/100 par|[from] item: Sitrus Berry
+|move|p2a: Sneasler|Close Combat|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Raichu
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-enditem|p2a: Sneasler|Focus Sash
+|-damage|p2a: Sneasler|1/100
+|
+|upkeep
+|
+|t:|1798611436
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|turn|2
+|
+|t:|1798611439
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|move|p1b: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Farigiraf|Thunderbolt|p1b: Ceruledge
+|-damage|p1b: Ceruledge|113/150
+|
+|upkeep
+|
+|t:|1798611440
+|switch|p2a: Primarina|Primarina, L50, F|100/100
+|turn|3
+|
+|t:|1798611442
+|move|p1b: Ceruledge|Bitter Blade|p2a: Primarina
+|-resisted|p2a: Primarina|1
+|-damage|p2a: Primarina|69/100
+|-heal|p1b: Ceruledge|142/150|[from] drain|[of] p2a: Primarina
+|move|p2a: Primarina|Moonblast|p1a: Kingambit
+|-damage|p1a: Kingambit|99/207
+|-unboost|p1a: Kingambit|spa|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|move|p1a: Kingambit|Iron Head|p2a: Primarina
+|-damage|p2a: Primarina|0 fnt
+|faint|p2a: Primarina
+|cant|p2b: Farigiraf|par
+|
+|upkeep
+|
+|t:|1798611443
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|turn|4
+|
+|t:|1798611445
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2a: Golisopod|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798611445
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|150/150
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|turn|5
+|
+|t:|1798611448
+|move|p1b: Ninetales|Encore|p2a: Golisopod
+|-start|p2a: Golisopod|Encore
+|move|p2a: Golisopod|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|69/207
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Golisopod
+|-damage|p2a: Golisopod|32/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798611450
+|move|p2a: Golisopod|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|38/207
+|move|p1b: Ninetales|Freeze-Dry|p2a: Golisopod
+|-resisted|p2a: Golisopod|1
+|-damage|p2a: Golisopod|19/100
+|move|p1a: Kingambit|Kowtow Cleave|p1b: Ninetales
+|-resisted|p1b: Ninetales|1
+|-damage|p1b: Ninetales|57/150
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798611452
+|move|p1a: Kingambit|Sucker Punch|p2a: Golisopod
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|
+|win|StockvishSalamence

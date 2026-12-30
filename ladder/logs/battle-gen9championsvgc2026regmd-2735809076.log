@@ -1,0 +1,194 @@
+|t:|1798509429
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2084
+|player|p2|Opponent|169|1983
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Metagross, L50|
+|teampreview|4
+|
+|t:|1798509436
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Charizard|Charizard, L50, F|100/100
+|turn|1
+|
+|t:|1798509441
+|move|p2b: Charizard|Protect|p2b: Charizard
+|-singleturn|p2b: Charizard|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Charizard
+|-activate|p2b: Charizard|move: Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Charizard|[spread] p2a
+|-activate|p2b: Charizard|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798509442
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798509446
+|detailschange|p2b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2b: Charizard
+|move|p1a: Regidrago|Dragon Energy|p2a: Sneasler|[spread] p2a,p2b
+|-damage|p2a: Sneasler|5/100
+|-damage|p2b: Charizard|35/100
+|move|p2a: Sneasler|Rock Slide|p1a: Regidrago|[spread] p1b
+|-miss|p2a: Sneasler|p1a: Regidrago
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|76/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|120/178|[from] item: Sitrus Berry
+|move|p2b: Charizard|Scorching Sands|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|22/178
+|move|p1b: Ceruledge|Bitter Blade|p2b: Charizard
+|-resisted|p2b: Charizard|1
+|-damage|p2b: Charizard|0 fnt
+|-heal|p1b: Ceruledge|54/178|[from] drain|[of] p2b: Charizard
+|faint|p2b: Charizard
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798509446
+|switch|p2b: Indeedee|Indeedee-F, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|3
+|
+|t:|1798509449
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Regidrago
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798509450
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|4
+|
+|t:|1798509453
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Indeedee|atk|1
+|move|p2a: Sneasler|Gunk Shot|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|21/149
+|move|p1a: Ninetales|Encore|p2b: Indeedee
+|-start|p2b: Indeedee|Encore
+|move|p2b: Indeedee|Helping Hand||[still]
+|-fail|p2b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798509456
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p1b: Staraptor|Close Combat|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798509458
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Sneasler|Gunk Shot|p1b: Staraptor
+|-damage|p1b: Staraptor|63/192
+|-status|p1b: Staraptor|psn
+|move|p1b: Staraptor|Close Combat|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Sneasler
+|move|p1a: Ninetales|Encore|p1b: Staraptor
+|-start|p1b: Staraptor|Encore
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1b: Staraptor|39/192 psn|[from] psn
+|-end|p2b: Indeedee|Encore
+|upkeep
+|turn|7
+|
+|t:|1798509460
+|switch|p1b: Ceruledge|Ceruledge, L50, F|54/178
+|move|p1a: Ninetales|Encore|p2b: Indeedee
+|-start|p2b: Indeedee|Encore
+|move|p2b: Indeedee|Helping Hand|null|[notarget]
+|-fail|p2b: Indeedee
+|
+|-weather|Snowscape|[upkeep]
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|8
+|
+|t:|1798509463
+|move|p2b: Indeedee|Helping Hand|p2: Sneasler|[notarget]
+|-fail|p2b: Indeedee
+|move|p1a: Ninetales|Freeze-Dry|p2b: Indeedee
+|-damage|p2b: Indeedee|71/100
+|move|p1b: Ceruledge|Bitter Blade|p2b: Indeedee
+|-damage|p2b: Indeedee|22/100
+|-heal|p1b: Ceruledge|98/178|[from] drain|[of] p2b: Indeedee
+|-enditem|p2b: Indeedee|Sitrus Berry|[eat]
+|-heal|p2b: Indeedee|46/100|[from] item: Sitrus Berry
+|
+|-weather|none
+|upkeep
+|turn|9
+|
+|t:|1798509465
+|move|p2b: Indeedee|Helping Hand|p2: Sneasler|[notarget]
+|-fail|p2b: Indeedee
+|move|p1a: Ninetales|Freeze-Dry|p2b: Indeedee
+|-damage|p2b: Indeedee|16/100
+|move|p1b: Ceruledge|Bitter Blade|p2b: Indeedee
+|-damage|p2b: Indeedee|0 fnt
+|-heal|p1b: Ceruledge|113/178|[from] drain|[of] p2b: Indeedee
+|faint|p2b: Indeedee
+|
+|win|StockvishDragonite

@@ -1,0 +1,139 @@
+|t:|1798382676
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1962
+|player|p2|Opponent|169|1864
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798382686
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|189/189
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Incineroar|Incineroar, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|1
+|
+|t:|1798382690
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Incineroar|18/100
+|-damage|p2b: Staraptor|0 fnt
+|-enditem|p2a: Incineroar|Sitrus Berry|[eat]
+|-heal|p2a: Incineroar|43/100|[from] item: Sitrus Berry
+|faint|p2b: Staraptor
+|-damage|p1b: Regidrago|250/277|[from] item: Life Orb
+|move|p2a: Incineroar|Parting Shot|p1a: Staraptor
+|-boost|p1a: Staraptor|atk|1
+|-boost|p1a: Staraptor|spa|1
+|
+|t:|1798382690
+|switch|p2a: Gholdengo|Gholdengo, L50|100/100|[from] Parting Shot
+|
+|upkeep
+|
+|t:|1798382691
+|switch|p2b: Incineroar|Incineroar, L50, F|43/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-boost|p1a: Staraptor|atk|1
+|-unboost|p1b: Regidrago|atk|1
+|turn|2
+|
+|t:|1798382696
+|switch|p1a: Heatran|Heatran, L50, M|198/198
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p2a: Gholdengo|Make It Rain|p1b: Regidrago|[spread] p1a
+|-activate|p1b: Regidrago|move: Protect
+|-resisted|p1a: Heatran|2
+|-damage|p1a: Heatran|167/198
+|-unboost|p2a: Gholdengo|spa|2
+|
+|upkeep
+|turn|3
+|
+|t:|1798382702
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|35/100
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Regidrago|223/277|[from] item: Life Orb
+|move|p1a: Heatran|Flash Cannon|p2a: Rillaboom
+|-damage|p2a: Rillaboom|1/100
+|
+|-heal|p1b: Regidrago|240/277|[from] Grassy Terrain
+|-heal|p1a: Heatran|179/198|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798382703
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|4
+|
+|t:|1798382708
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Rillaboom|Fake Out|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p1a: Heatran|Heat Wave|p2b: Gholdengo|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Gholdengo|3/100
+|faint|p2a: Rillaboom
+|move|p2b: Gholdengo|Shadow Ball|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-heal|p1b: Regidrago|257/277|[from] Grassy Terrain
+|-heal|p1a: Heatran|191/198|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|9/100|[from] Grassy Terrain
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798382710
+|move|p1a: Heatran|Protect|p1a: Heatran
+|-singleturn|p1a: Heatran|Protect
+|move|p1b: Regidrago|Earth Power|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Regidrago|230/277|[from] item: Life Orb
+|
+|win|StockvishDragonite

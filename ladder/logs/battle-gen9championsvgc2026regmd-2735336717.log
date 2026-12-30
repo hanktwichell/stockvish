@@ -1,0 +1,186 @@
+|t:|1798422784
+|gametype|doubles
+|player|p1|Opponent|2|1982
+|player|p2|StockvishMetagross|170|1965
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798422793
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-fail|p2b: Dragonite|unboost|atk|[from] ability: Inner Focus|[of] p2b: Dragonite
+|turn|1
+|
+|t:|1798422797
+|switch|p1a: Sylveon|Sylveon, L50, F|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Fake Out|p2b: Dragonite
+|-damage|p2b: Dragonite|156/168
+|cant|p2b: Dragonite|flinch
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|29/100
+|-unboost|p1b: Sneasler|def|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|
+|upkeep
+|turn|2
+|
+|t:|1798422800
+|move|p1b: Sneasler|Gunk Shot|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|119/210
+|move|p2b: Dragonite|Dragon Pulse|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Basculegion|Liquidation|p1a: Sylveon
+|-damage|p1a: Sylveon|59/100
+|move|p1a: Sylveon|Hyper Voice|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2b: Dragonite|1
+|-damage|p2a: Basculegion|14/210
+|-damage|p2b: Dragonite|10/168
+|
+|upkeep
+|
+|t:|1798422800
+|switch|p1b: Salamence|Salamence, L50, M|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Dragonite|atk|1
+|turn|3
+|
+|t:|1798422804
+|detailschange|p1b: Salamence|Salamence-Mega, L50, M
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p2a: Basculegion|Aqua Jet|p1a: Sylveon
+|-crit|p1a: Sylveon
+|-damage|p1a: Sylveon|18/100
+|move|p1b: Salamence|Hyper Voice|p2a: Basculegion|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p1a: Sylveon|Hyper Voice|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|
+|upkeep
+|
+|t:|1798422805
+|switch|p2a: Farigiraf|Farigiraf, L50, F|224/224
+|turn|4
+|
+|t:|1798422807
+|move|p2b: Dragonite|Protect||[still]
+|-fail|p2b: Dragonite
+|move|p2a: Farigiraf|Protect|p2a: Farigiraf
+|-singleturn|p2a: Farigiraf|Protect
+|move|p1b: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2b
+|-activate|p2a: Farigiraf|move: Protect
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p1a: Sylveon|Yawn|p2a: Farigiraf
+|-activate|p2a: Farigiraf|move: Protect
+|
+|upkeep
+|
+|t:|1798422807
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798422810
+|move|p1b: Salamence|Hyper Voice|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|152/224
+|-damage|p2b: Kingambit|167/207
+|move|p1a: Sylveon|Yawn|p2b: Kingambit
+|-start|p2b: Kingambit|move: Yawn|[of] p1a: Sylveon
+|move|p2a: Farigiraf|Psychic|p1a: Sylveon
+|-damage|p1a: Sylveon|0 fnt
+|faint|p1a: Sylveon
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Salamence
+|-damage|p1b: Salamence|61/100
+|
+|upkeep
+|
+|t:|1798422810
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|6
+|
+|t:|1798422812
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|89/224
+|-damage|p2b: Kingambit|125/207
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|145/224|[from] item: Sitrus Berry
+|move|p2b: Kingambit|Iron Head|p1b: Salamence
+|-damage|p1b: Salamence|19/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-end|p2b: Kingambit|move: Yawn|[silent]
+|-status|p2b: Kingambit|slp
+|upkeep
+|turn|7
+|
+|t:|1798422816
+|cant|p2b: Kingambit|slp
+|move|p2a: Farigiraf|Psychic|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|move|p1a: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|19/207 slp
+|
+|upkeep
+|turn|8
+|
+|t:|1798422818
+|cant|p2b: Kingambit|slp
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|59/100
+|move|p1a: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798422820
+|move|p2a: Farigiraf|Psychic|p1a: Basculegion
+|-damage|p1a: Basculegion|23/100
+|move|p1a: Basculegion|Liquidation|p2a: Farigiraf
+|-crit|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|win|Opponent

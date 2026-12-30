@@ -412,3 +412,11 @@ test('an answer the server dropped for typing too quickly is sent again, unless 
   await new Promise(r => setTimeout(r, 80));
   assert.deepStrictEqual(sent, ['battle-1|/choose move 1 +2, switch 3|7']);
 });
+
+test('a random choice in singles names no target', () => {
+  const {slotOptions} = require('../lib/choices');
+  const mon = c => ({condition: c}), moves = [{id: 'sleeppowder', target: 'normal'}, {id: 'protect', target: 'self'}];
+  const bench = [mon('100/100'), mon('100/100'), mon('0 fnt')];
+  assert.deepStrictEqual(slotOptions({active: [{moves}], side: {pokemon: bench}}, 0).map(o => o.choice), ['move 1', 'move 2', 'switch 2']);
+  assert.ok(slotOptions({active: [{moves}, {moves}], side: {pokemon: bench}}, 0).some(o => o.choice === 'move 1 2'));
+});

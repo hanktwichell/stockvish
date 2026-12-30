@@ -1,0 +1,185 @@
+|t:|1798409390
+|gametype|doubles
+|player|p1|StockvishDragonite|102|1878
+|player|p2|Opponent|101|1716
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Tyranitar, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Sinistcha, L50|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Gholdengo, L50|
+|teampreview|4
+|
+|t:|1798409393
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798409398
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1a: Regidrago|Dragon Energy|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798409403
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|turn|2
+|
+|t:|1798409408
+|switch|p2a: Tyranitar|Tyranitar, L50, F|100/100
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p2a: Tyranitar
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Excadrill|High Horsepower|p1a: Regidrago
+|-damage|p1a: Regidrago|106/277
+|move|p1a: Regidrago|Dragon Energy|p2a: Tyranitar|[spread] p2a,p2b
+|-resisted|p2b: Excadrill|1
+|-damage|p2a: Tyranitar|82/100
+|-damage|p2b: Excadrill|79/100
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|89/277|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798409417
+|switch|p1a: Staraptor|Staraptor, L50, F|192/192
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Tyranitar|atk|1
+|-unboost|p2b: Excadrill|atk|1
+|move|p2b: Excadrill|Rock Slide|p1b: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Staraptor|122/192
+|-damage|p1b: Kingambit|196/207
+|move|p2a: Tyranitar|Dragon Dance|p2a: Tyranitar
+|-boost|p2a: Tyranitar|atk|1
+|-boost|p2a: Tyranitar|spe|1
+|move|p1b: Kingambit|Iron Head|p2a: Tyranitar
+|-supereffective|p2a: Tyranitar|1
+|-damage|p2a: Tyranitar|0 fnt
+|faint|p2a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|110/192|[from] Sandstorm
+|upkeep
+|
+|t:|1798409419
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|100/100
+|turn|4
+|
+|t:|1798409422
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Excadrill|Iron Head|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Staraptor|94/100|[from] Sandstorm
+|-damage|p1a: Staraptor|98/192|[from] Sandstorm
+|upkeep
+|turn|5
+|
+|t:|1798409429
+|move|p1b: Kingambit|Sucker Punch|p2b: Excadrill
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Kingambit
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishDragonite|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Staraptor|86/192|[from] Sandstorm
+|-damage|p2a: Staraptor|88/100|[from] Sandstorm
+|upkeep
+|
+|t:|1798409431
+|switch|p1b: Regidrago|Regidrago, L50|89/277
+|turn|6
+|
+|t:|1798409433
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Regidrago|Draco Meteor|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798409435
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|17/100
+|-damage|p1a: Staraptor|42/192|[from] Recoil
+|
+|upkeep
+|turn|8
+|
+|t:|1798409439
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|-sideend|p1: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798409441
+|switch|p1a: Regidrago|Regidrago, L50|89/277
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p1b: Basculegion|Last Respects|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|win|StockvishDragonite

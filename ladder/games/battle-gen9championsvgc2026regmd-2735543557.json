@@ -1,0 +1,305 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735543557",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-28T14:36:26.000Z",
+ "version": "1.13",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 5,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735543557",
+ "us": {
+  "name": "StockvishDragonite",
+  "side": "p2",
+  "team": "Team S + Basculegion + Regidrago; Dragonite members",
+  "ratingBefore": 2191,
+  "ratingAfter": 2198,
+  "preview": [
+   "Ninetales-Alola",
+   "Basculegion",
+   "Regidrago",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Regidrago",
+   "Staraptor",
+   "Kingambit",
+   "Basculegion"
+  ],
+  "leads": [
+   "Regidrago",
+   "Staraptor"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat",
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Basculegion",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1897,
+  "preview": [
+   "Regidrago",
+   "Sneasler",
+   "Staraptor",
+   "Basculegion",
+   "Golisopod",
+   "Tyranitar"
+  ],
+  "brought": [
+   "Regidrago",
+   "Tyranitar",
+   "Golisopod",
+   "Sneasler"
+  ],
+  "leads": [
+   "Regidrago",
+   "Tyranitar"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tyranitar",
+    "moves": [
+     "Protect",
+     "Low Kick"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Golisopod",
+    "moves": [
+     "Iron Head"
+    ],
+    "item": "Golisopite",
+    "ability": null,
+    "mega": "Golisopod-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Fake Out",
+     "Close Combat"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@v1.13/engine/data/candidates/salamence_net.bin:lk=0.3/v1.13/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=data/candidates/reply_v17.json:ag=1:um:book=v1.13/engine/data/candidates/book_team_s.jsonl:mv=salamence-v1.4/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5:path=v1.13/engine",
+  "decisions": 6,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3624",
+   "engine": true,
+   "info": [
+    "playouts 8082 value 0.674",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.523,\"bring\":0.811},{\"name\":\"Sneasler\",\"lead\":0.441,\"bring\":0.735},{\"name\":\"Staraptor\",\"lead\":0.423,\"bring\":0.679},{\"name\":\"Basculegion\",\"lead\":0.129,\"bring\":0.631},{\"name\":\"Golisopod\",\"lead\":0.338,\"bring\":0.666},{\"name\":\"Tyranitar\",\"lead\":0.146,\"bring\":0.479}],\"leads\":[{\"lead\":[\"Regidrago\",\"Staraptor\"],\"p\":0.197},{\"lead\":[\"Regidrago\",\"Sneasler\"],\"p\":0.139},{\"lead\":[\"Regidrago\",\"Golisopod\"],\"p\":0.117},{\"lead\":[\"Sneasler\",\"Staraptor\"],\"p\":0.114},{\"lead\":[\"Sneasler\",\"Golisopod\"],\"p\":0.092}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3624",
+     "p": 0.544
+    },
+    {
+     "choice": "team 3426",
+     "p": 0.259
+    },
+    {
+     "choice": "team 3625",
+     "p": 0.101
+    },
+    {
+     "choice": "team 3645",
+     "p": 0.08
+    }
+   ],
+   "memory": 1
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 1 2 mega",
+   "engine": true,
+   "info": [
+    "sims 26094 steps 1424 worlds 6 depth 1.4 value 0.880"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 2 mega",
+     "p": 0.458,
+     "v": 0.881
+    },
+    {
+     "choice": "move 1, move 2 mega",
+     "p": 0.238,
+     "v": 0.88
+    },
+    {
+     "choice": "move 1, move 4",
+     "p": 0.225,
+     "v": 0.88
+    },
+    {
+     "choice": "move 1, move 2",
+     "p": 0.08,
+     "v": 0.88
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.669",
+    "sims 32925 steps 1220 worlds 6 depth 1.4 value 0.936"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.538,
+     "v": 0.936
+    },
+    {
+     "choice": "move 1, move 1 2",
+     "p": 0.27,
+     "v": 0.936
+    },
+    {
+     "choice": "switch 4, move 1 2",
+     "p": 0.191,
+     "v": 0.936
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "switch 4, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.493",
+    "sims 26837 steps 1220 worlds 6 depth 1.5 value 0.997"
+   ],
+   "policy": [
+    {
+     "choice": "switch 4, move 1 1",
+     "p": 0.739,
+     "v": 0.997
+    },
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.261,
+     "v": 0.997
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 2 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.863",
+    "sims 50200 steps 2812 worlds 6 depth 1.1 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 2, move 3 1",
+     "p": 1,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "switch 3, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.863",
+    "sims 71711 steps 13456 worlds 6 depth 0.9 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 3 1",
+     "p": 1,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

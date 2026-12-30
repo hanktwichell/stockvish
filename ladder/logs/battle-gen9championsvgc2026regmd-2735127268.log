@@ -1,0 +1,209 @@
+|t:|1798387869
+|gametype|doubles
+|player|p1|Opponent|1|1865
+|player|p2|StockvishDragonite|102|1957
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Tatsugiri-Stretchy, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Flamigo, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798387939
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|switch|p1b: Flamigo|Flamigo, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Whimsicott|Whimsicott, L50, M|137/137
+|-copyboost|p1b: Flamigo|p1a: Dondozo|[from] ability: Costar
+|turn|1
+|
+|t:|1798387955
+|switch|p1b: tatsugiristretchy|Tatsugiri-Stretchy, L50, M|100/100
+|-activate|p1b: tatsugiristretchy|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p2a: Regidrago|Dragon Energy|p1a: Dondozo
+|-damage|p1a: Dondozo|39/100
+|-damage|p2a: Regidrago|250/277|[from] item: Life Orb
+|move|p2b: Whimsicott|Moonblast|p1a: Dondozo
+|-damage|p1a: Dondozo|20/100y
+|move|p1a: Dondozo|Earthquake|p2a: Regidrago|[spread] p2a,p2b
+|-resisted|p2b: Whimsicott|1
+|-damage|p2a: Regidrago|96/277
+|-damage|p2b: Whimsicott|101/137
+|
+|-heal|p1a: Dondozo|26/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798387970
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|move|p2a: Regidrago|Draco Meteor|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Dondozo
+|-damage|p2a: Regidrago|69/277|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798387985
+|switch|p1a: Flamigo|Flamigo, L50, M|100/100
+|-copyboost|p1a: Flamigo|p1b: tatsugiristretchy|[from] ability: Costar
+|turn|3
+|
+|t:|1798388000
+|detailschange|p1b: tatsugiristretchy|Tatsugiri-Stretchy-Mega, L50, M
+|-mega|p1b: tatsugiristretchy|Tatsugiri|Tatsugirinite
+|-ability|p1b: tatsugiristretchy|Special Order|boost
+|-boost|p1b: tatsugiristretchy|spa|1
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Flamigo|[spread] p1a
+|-activate|p1b: tatsugiristretchy|move: Protect
+|-damage|p1a: Flamigo|80/100
+|-damage|p2a: Regidrago|42/277|[from] item: Life Orb
+|move|p2b: Whimsicott|Moonblast|p1a: Flamigo
+|-supereffective|p1a: Flamigo|1
+|-damage|p1a: Flamigo|0 fnt
+|faint|p1a: Flamigo
+|
+|upkeep
+|
+|t:|1798388001
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798388016
+|move|p2b: Whimsicott|Encore|p1b: tatsugiristretchy
+|-start|p1b: tatsugiristretchy|Encore
+|move|p1b: tatsugiristretchy|Protect||[still]
+|-fail|p1b: tatsugiristretchy
+|move|p2a: Regidrago|Draco Meteor|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Regidrago
+|-damage|p2a: Regidrago|15/277|[from] item: Life Orb
+|
+|upkeep
+|turn|5
+|
+|t:|1798388018
+|switch|p2a: Basculegion|Basculegion, L50, M|227/227
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1b: tatsugiristretchy|atk|1
+|move|p1b: tatsugiristretchy|Protect||[still]
+|-fail|p1b: tatsugiristretchy
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798388020
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|
+|-end|p1b: tatsugiristretchy|Encore
+|upkeep
+|turn|7
+|
+|t:|1798388035
+|switch|p2a: Regidrago|Regidrago, L50|15/277
+|move|p2b: Staraptor|Brave Bird|p1b: tatsugiristretchy
+|-damage|p1b: tatsugiristretchy|28/100
+|-damage|p2b: Staraptor|155/189|[from] Recoil
+|move|p1b: tatsugiristretchy|Muddy Water|p2b: Staraptor|[spread] p2a
+|-miss|p1b: tatsugiristretchy|p2b: Staraptor
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798388090
+|switch|p2a: Whimsicott|Whimsicott, L50, M|101/137
+|turn|8
+|
+|t:|1798388146
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|
+|upkeep
+|turn|9
+|player|p2|
+|player|p2|StockvishDragonite|102|
+|
+|t:|1798388201
+|move|p2a: Whimsicott|Protect||[still]
+|-fail|p2a: Whimsicott
+|move|p1b: tatsugiristretchy|Protect||[still]
+|-fail|p1b: tatsugiristretchy
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|
+|-sideend|p2: StockvishDragonite|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798388256
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishDragonite|move: Tailwind
+|
+|upkeep
+|turn|11
+|
+|t:|1798388311
+|move|p2a: Whimsicott|Protect||[still]
+|-fail|p2a: Whimsicott
+|move|p1b: tatsugiristretchy|Protect|p1b: tatsugiristretchy
+|-singleturn|p1b: tatsugiristretchy|Protect
+|move|p2b: Staraptor|Tailwind||[still]
+|-fail|p2b: Staraptor
+|
+|upkeep
+|turn|12
+|
+|t:|1798388326
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Whimsicott|Moonblast|p1b: tatsugiristretchy
+|-supereffective|p1b: tatsugiristretchy|1
+|-damage|p1b: tatsugiristretchy|0 fnt
+|faint|p1b: tatsugiristretchy
+|
+|win|StockvishDragonite

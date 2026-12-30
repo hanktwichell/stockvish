@@ -1,0 +1,360 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735892821",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-29T06:28:42.000Z",
+ "version": "1.13",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 6,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735892821",
+ "us": {
+  "name": "StockvishDragonite",
+  "side": "p2",
+  "team": "Team S + Basculegion + Regidrago; Dragonite members",
+  "ratingBefore": 2130,
+  "ratingAfter": 2135,
+  "preview": [
+   "Ninetales-Alola",
+   "Basculegion",
+   "Regidrago",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Ceruledge",
+   "Staraptor",
+   "Ninetales-Alola",
+   "Basculegion"
+  ],
+  "leads": [
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "revealed": [
+   {
+    "species": "Ceruledge",
+    "moves": [
+     "Bitter Blade",
+     "Shadow Sneak"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Staraptor",
+    "moves": [
+     "Close Combat",
+     "Brave Bird"
+    ],
+    "item": "Staraptite",
+    "ability": "Intimidate",
+    "mega": "Staraptor-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Blizzard"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Aqua Jet"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1810,
+  "preview": [
+   "Regidrago",
+   "Sneasler",
+   "Basculegion",
+   "Floette-Eternal",
+   "Heatran",
+   "Golisopod"
+  ],
+  "brought": [
+   "Regidrago",
+   "Basculegion",
+   "Floette-Eternal",
+   "Sneasler"
+  ],
+  "leads": [
+   "Regidrago",
+   "Basculegion"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Basculegion",
+    "moves": [
+     "Wave Crash",
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Floette-Eternal",
+    "moves": [
+     "Dazzling Gleam"
+    ],
+    "item": "Floettite",
+    "ability": "Fairy Aura",
+    "mega": "Floette-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Sneasler",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@v1.13/engine/data/candidates/salamence_net.bin:lk=0.3/v1.13/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=data/candidates/reply_v17.json:ag=1:um:book=v1.13/engine/data/candidates/book_team_s.jsonl:mv=salamence-v1.4/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5:path=v1.13/engine",
+  "decisions": 9,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 5612",
+   "engine": true,
+   "info": [
+    "playouts 10280 value 0.768",
+    "oppbring {\"mons\":[{\"name\":\"Regidrago\",\"lead\":0.290,\"bring\":0.662},{\"name\":\"Sneasler\",\"lead\":0.379,\"bring\":0.597},{\"name\":\"Basculegion\",\"lead\":0.226,\"bring\":0.697},{\"name\":\"Floette-Eternal\",\"lead\":0.390,\"bring\":0.720},{\"name\":\"Heatran\",\"lead\":0.325,\"bring\":0.603},{\"name\":\"Golisopod\",\"lead\":0.390,\"bring\":0.720}],\"leads\":[{\"lead\":[\"Sneasler\",\"Golisopod\"],\"p\":0.100},{\"lead\":[\"Sneasler\",\"Floette-Eternal\"],\"p\":0.100},{\"lead\":[\"Floette-Eternal\",\"Golisopod\"],\"p\":0.097},{\"lead\":[\"Heatran\",\"Golisopod\"],\"p\":0.077},{\"lead\":[\"Floette-Eternal\",\"Heatran\"],\"p\":0.077}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 5624",
+     "p": 0.707
+    },
+    {
+     "choice": "team 5623",
+     "p": 0.108
+    },
+    {
+     "choice": "team 5612",
+     "p": 0.085
+    },
+    {
+     "choice": "team 1526",
+     "p": 0.038
+    },
+    {
+     "choice": "team 3526",
+     "p": 0.033
+    },
+    {
+     "choice": "team 4526",
+     "p": 0.029
+    }
+   ]
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "switch 3, move 1 1 mega",
+   "engine": true,
+   "info": [
+    "sims 31751 steps 1220 worlds 6 depth 1.4 value 0.867"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, move 1 1 mega",
+     "p": 0.736,
+     "v": 0.867
+    },
+    {
+     "choice": "move 3 2, move 1 1 mega",
+     "p": 0.2,
+     "v": 0.867
+    },
+    {
+     "choice": "switch 3, move 4",
+     "p": 0.034,
+     "v": 0.867
+    },
+    {
+     "choice": "move 2 2, move 1 1 mega",
+     "p": 0.03,
+     "v": 0.867
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 1 1",
+   "engine": true,
+   "info": [
+    "belief 0.912",
+    "sims 33894 steps 1604 worlds 6 depth 1.5 value 0.889"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 1 1",
+     "p": 0.617,
+     "v": 0.889
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.383,
+     "v": 0.889
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "switch 3, pass",
+   "engine": true,
+   "info": [
+    "sims 9326 steps 436 worlds 6 depth 1.8 value 0.937"
+   ],
+   "policy": [
+    {
+     "choice": "switch 3, pass",
+     "p": 1,
+     "v": 0.937
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 2 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.912",
+    "sims 42197 steps 2060 worlds 6 depth 1.7 value 0.946"
+   ],
+   "policy": [
+    {
+     "choice": "move 2 1, move 3 2",
+     "p": 0.884,
+     "v": 0.946
+    },
+    {
+     "choice": "move 3 2, move 2",
+     "p": 0.086,
+     "v": 0.946
+    },
+    {
+     "choice": "move 3 2, move 3 1",
+     "p": 0.03,
+     "v": 0.946
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "pass, switch 4",
+   "engine": true,
+   "info": [],
+   "policy": null,
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 3 2, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.873",
+    "sims 51111 steps 2368 worlds 6 depth 1.8 value 0.951"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 2, move 3 1",
+     "p": 1,
+     "v": 0.951
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 5,
+   "preview": false,
+   "choice": "move 3 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.846",
+    "sims 98641 steps 5960 worlds 6 depth 1.2 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 1,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 6,
+   "preview": false,
+   "choice": "move 3 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.704",
+    "sims 82395 steps 16056 worlds 5 depth 0.4 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 3 2",
+     "p": 1,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

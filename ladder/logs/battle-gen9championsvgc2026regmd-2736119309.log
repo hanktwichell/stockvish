@@ -1,0 +1,171 @@
+|t:|1798569655
+|gametype|doubles
+|player|p1|Opponent|1|1923
+|player|p2|StockvishMetagross|170|1990
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798569663
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798569665
+|move|p1a: Sneasler|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|116/155
+|cant|p2b: Sneasler|flinch
+|move|p1b: Primarina|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|129/207
+|-damage|p2b: Sneasler|40/155
+|move|p2a: Kingambit|Iron Head|p1a: Sneasler
+|-crit|p1a: Sneasler
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798569668
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Sneasler|Dire Claw|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|
+|upkeep
+|
+|t:|1798569668
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|turn|3
+|
+|t:|1798569671
+|move|p1a: Golisopod|Aqua Jet|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Primarina|Moonblast|p2a: Kingambit
+|-damage|p2a: Kingambit|20/207
+|move|p2a: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|47/100
+|
+|-heal|p1b: Primarina|52/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798569671
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798569674
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Golisopod
+|-damage|p1a: Golisopod|71/100
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|
+|-heal|p1b: Primarina|58/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798569676
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2a: Kingambit|Sucker Punch||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Farigiraf
+|-immune|p1b: Farigiraf
+|move|p1a: Golisopod|Leech Life|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|132/210
+|-heal|p1a: Golisopod|92/100|[from] drain|[of] p2b: Basculegion
+|
+|upkeep
+|turn|6
+|
+|t:|1798569679
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1798569681
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Golisopod|Leech Life|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|144/168
+|-heal|p1a: Golisopod|99/100|[from] drain|[of] p2a: Dragonite
+|move|p1b: Farigiraf|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|28/210
+|move|p2b: Basculegion|Last Respects|p1a: Golisopod
+|-damage|p1a: Golisopod|55/100
+|move|p2a: Dragonite|Heat Wave|p1a: Golisopod|[spread] p1a
+|-miss|p2a: Dragonite|p1b: Farigiraf
+|-supereffective|p1a: Golisopod|2
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|upkeep
+|
+|t:|1798569681
+|switch|p1a: Primarina|Primarina, L50, F|58/100
+|turn|8
+|
+|t:|1798569683
+|switch|p2b: Kingambit|Kingambit, L50, M|20/207
+|move|p1a: Primarina|Moonblast|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|move|p1b: Farigiraf|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-heal|p1a: Primarina|64/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798569686
+|switch|p2a: Basculegion|Basculegion, L50, M|28/210
+|turn|9
+|
+|t:|1798569688
+|move|p1a: Primarina|Hyper Voice|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Opponent

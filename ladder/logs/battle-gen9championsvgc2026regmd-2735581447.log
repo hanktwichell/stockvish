@@ -1,0 +1,123 @@
+|t:|1798474694
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1917
+|player|p2|Opponent|169|1786
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Charizard, L50, M|
+|teampreview|4
+|
+|t:|1798474747
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798474767
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1a: Dragonite|Heat Wave|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|67/100
+|-damage|p2b: Kingambit|38/100
+|move|p2b: Kingambit|Iron Head|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|164/207
+|-damage|p2b: Kingambit|28/100|[from] item: Life Orb
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798474792
+|move|p2b: Kingambit|Low Kick|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-enditem|p1b: Kingambit|Chople Berry|[eat]
+|-enditem|p1b: Kingambit|Chople Berry|[weaken]
+|-damage|p1b: Kingambit|18/207
+|-damage|p2b: Kingambit|18/100|[from] item: Life Orb
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|move|p1a: Dragonite|Dragon Pulse|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798474793
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798474824
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|move|p1b: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|14/100
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2a: Charizard|Weather Ball|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|134/168
+|move|p1a: Dragonite|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798474825
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|turn|4
+|
+|t:|1798474839
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p1a: Dragonite|Dragon Pulse|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798474846
+|move|p1b: Basculegion|Last Respects|p2a: Charizard
+|-damage|p2a: Charizard|25/100
+|move|p2a: Charizard|Scorching Sands|p1b: Basculegion
+|-damage|p1b: Basculegion|143/210
+|-status|p1b: Basculegion|brn
+|move|p1a: Dragonite|Dragon Pulse|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|
+|win|StockvishTyranitar

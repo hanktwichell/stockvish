@@ -9,6 +9,7 @@
 //! Without SALAMENCE it is as likely as Dragonite.
 //! $TYR_TURN: the most a turn's search counts on the predictions (0, none: right against other engines; **0.95 on the ladder**, whose
 //! players they know, see docs/PLAYER.md, v1.11). `trust` in the info line is 0.00 all game when they are off. CAP is team preview's.
+//! $TYR_LADDER=open: LADDER stands for the regulars of the best-of-three ladder (open team sheets), not the normal one's.
 //! $TYR_SHARP: the action is drawn from the mix to this power (0: always the likeliest; 1: the mix itself).
 //! $TYR_BACK: the share of the other side's possible back pairs nobody expects (0.1); 1 to take all pairs as equally likely, as before v1.9.
 #[allow(dead_code)]
@@ -102,8 +103,8 @@ impl Table {
     }
 }
 fn main() {
-    let mut mind = Mind::standard(); if let Ok(f) = std::env::var("TYR_JUDGE") { mind = mind.judged_by(&f); } if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP")).collect(); assert!(v.len() == 4 || v.len() == 5, "TYR_TRUST=LADDER/DRAGONITE/PEOPLE[/SALAMENCE]/CAP"); let cap = v[v.len() - 1]; let s = if v.len() == 5 { v[3] } else { v[1] }; mind.start = [v[0], v[1], v[2], s, (1.0 - v[0] - v[1] - v[2] - s).max(if cap > 0.0 { 0.01 } else { 0.0 })]; mind.cap = cap; if mind.cap == 0.0 { mind.readers.clear(); } }
-    let set = |k: &str, x: &mut f32| if let Ok(v) = std::env::var(k) { *x = v.parse().expect(k); }; set("TYR_TURN", &mut mind.turn); set("TYR_SHARP", &mut mind.sharp);
+    let mut mind = Mind::standard(); match std::env::var("TYR_LADDER").as_deref() { Ok("open") => mind = mind.open(), Ok("") | Err(_) => {} Ok(x) => panic!("TYR_LADDER={x}: only \"open\"") } if let Ok(f) = std::env::var("TYR_JUDGE") { mind = mind.judged_by(&f); } if let Ok(x) = std::env::var("TYR_TRUST") { let v: Vec<f32> = x.split('/').map(|x| x.parse().expect("TYR_TRUST=LADDER/DRAGONITE/PEOPLE/CAP")).collect(); assert!(v.len() == 4 || v.len() == 5, "TYR_TRUST=LADDER/DRAGONITE/PEOPLE[/SALAMENCE]/CAP"); let cap = v[v.len() - 1]; let s = if v.len() == 5 { v[3] } else { v[1] }; mind.start = [v[0], v[1], v[2], s, (1.0 - v[0] - v[1] - v[2] - s).max(if cap > 0.0 { 0.01 } else { 0.0 })]; mind.cap = cap; if mind.cap == 0.0 { mind.readers.clear(); } }
+    let set = |k: &str, x: &mut f32| if let Ok(v) = std::env::var(k) { *x = v.parse().expect(k); }; set("TYR_TURN", &mut mind.turn); set("TYR_SHARP", &mut mind.sharp); set("TYR_PRESS", &mut mind.press);
     let seed = std::env::var("TYR_SEED").ok().and_then(|x| x.parse().ok()).unwrap_or_else(|| std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos() as u64);
     let mut t = Table { mind: Box::leak(Box::new(mind)), games: HashMap::new(), state: Value::Null, r: Rng::new(seed), max: std::env::var("VGC_PICK").as_deref() == Ok("max"), worlds: std::env::var("TYR_WORLDS").ok().and_then(|x| x.parse().ok()).unwrap_or(8), expected: vec![], open: std::env::var("TYR_BACK").ok().and_then(|x| x.parse().ok()).unwrap_or(0.1), led: None };
     let mut out = std::io::stdout();

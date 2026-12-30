@@ -1,0 +1,155 @@
+|t:|1798382146
+|gametype|doubles
+|player|p1|Opponent|169|1909
+|player|p2|StockvishDragonite|102|1965
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798382163
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|189/189
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Sylveon|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798382167
+|switch|p2b: Heatran|Heatran, L50, M|198/198
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Sneasler|Fake Out|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Staraptor|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Heatran|2
+|-damage|p2b: Heatran|181/198
+|
+|upkeep
+|turn|2
+|
+|t:|1798382171
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|137/189|[from] Recoil
+|move|p1b: Sylveon|Hyper Voice|p2a: Staraptor|[spread] p2a
+|-activate|p2b: Heatran|move: Protect
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|
+|t:|1798382183
+|switch|p2a: Kingambit|Kingambit, L50, M|193/193
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|-activate|p2a: Kingambit|ability: Supreme Overlord
+|-start|p2a: Kingambit|fallen1|[silent]
+|turn|3
+|
+|t:|1798382187
+|move|p1a: Basculegion|Liquidation|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|move|p1b: Sylveon|Yawn|p2a: Kingambit
+|-start|p2a: Kingambit|move: Yawn|[of] p1b: Sylveon
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/100
+|
+|upkeep
+|
+|t:|1798382188
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|turn|4
+|
+|t:|1798382190
+|move|p1b: Sylveon|Detect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p1a: Basculegion|Aqua Jet|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|191/227
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|-end|p2a: Kingambit|move: Yawn|[silent]
+|-status|p2a: Kingambit|slp
+|upkeep
+|turn|5
+|
+|t:|1798382193
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|cant|p2a: Kingambit|slp
+|move|p1a: Basculegion|Last Respects|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|6
+|
+|t:|1798382195
+|cant|p2a: Kingambit|slp
+|move|p1a: Basculegion|Liquidation|p2a: Kingambit
+|-damage|p2a: Kingambit|109/193 slp
+|move|p1b: Kingambit|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|70/193 slp
+|
+|upkeep
+|turn|7
+|
+|t:|1798382198
+|-curestatus|p2a: Kingambit|slp|[msg]
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Basculegion|Liquidation|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798382200
+|move|p1a: Basculegion|Liquidation|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-end|p2a: Kingambit|fallen1|[silent]
+|
+|win|Opponent

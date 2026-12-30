@@ -1,0 +1,134 @@
+|t:|1798512395
+|gametype|doubles
+|player|p1|Opponent|265|1778
+|player|p2|StockvishSalamence|102|2029
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Froslass, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Regieleki, L50|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Latias, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798512422
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|1
+|
+|t:|1798512432
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p2a: Raichu|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|96/100
+|move|p1a: Froslass|Blizzard|p2a: Raichu|[spread] p2a,p2b
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Raichu|59/137
+|-damage|p2b: Arcanine|132/172
+|-status|p2b: Arcanine|frz
+|-curestatus|p2b: Arcanine|frz|[from] move: Flare Blitz
+|move|p2b: Arcanine|Flare Blitz|p1a: Froslass
+|-supereffective|p1a: Froslass|1
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|cant|p1b: Heatran|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798512433
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798512443
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Sneasler
+|-damage|p1a: Sneasler|39/100
+|-status|p1a: Sneasler|par
+|move|p1b: Heatran|Heat Wave|p2a: Raichu|[spread] p2a
+|-activate|p2b: Arcanine|move: Protect
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1a: Sneasler|Close Combat|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798512444
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Heatran|atk|1
+|turn|3
+|
+|t:|1798512454
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-activate|p1b: Heatran|move: Protect
+|move|p2b: Arcanine|Flare Blitz|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Arcanine|142/172|[from] Grassy Terrain
+|-heal|p1b: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798512455
+|switch|p1a: Sneasler|Sneasler, L50, F|39/100 par
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798512465
+|cant|p1a: Sneasler|par
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Heatran
+|-supereffective|p1b: Heatran|1
+|-damage|p1b: Heatran|0 fnt
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|faint|p1b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|44/100 par|[from] Grassy Terrain
+|-heal|p2b: Arcanine|152/172|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798512475
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|137/162|[from] Recoil
+|
+|win|StockvishSalamence

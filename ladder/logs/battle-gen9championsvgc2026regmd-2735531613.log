@@ -1,0 +1,225 @@
+|t:|1798466411
+|gametype|doubles
+|player|p1|Opponent|101|1683
+|player|p2|StockvishSalamence|102|1930
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798466420
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|switch|p2b: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798466428
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Arcanine|Flare Blitz|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798466439
+|switch|p2b: Milotic|Milotic, L50, F|202/202
+|move|p1b: Whimsicott|Moonblast|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|131/172
+|move|p1a: Sneasler|Close Combat|p2a: Arcanine
+|-supereffective|p2a: Arcanine|1
+|-damage|p2a: Arcanine|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Arcanine
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798466440
+|switch|p2a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Whimsicott|atk|1
+|turn|3
+|
+|t:|1798466444
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Sneasler|Gunk Shot|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1b: Whimsicott|Moonblast|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p2b: Milotic|Hypnosis|p1b: Whimsicott
+|-status|p1b: Whimsicott|slp|[from] move: Hypnosis
+|
+|upkeep
+|turn|4
+|
+|t:|1798466454
+|move|p1a: Sneasler|Gunk Shot|p2a: Staraptor
+|-damage|p2a: Staraptor|75/162
+|cant|p1b: Whimsicott|slp
+|move|p2a: Staraptor|Brave Bird|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|-damage|p2a: Staraptor|23/162|[from] Recoil
+|move|p2b: Milotic|Coil|p2b: Milotic
+|-boost|p2b: Milotic|atk|1
+|-boost|p2b: Milotic|def|1
+|-boost|p2b: Milotic|accuracy|1
+|
+|upkeep
+|
+|t:|1798466458
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|5
+|
+|t:|1798466463
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|cant|p1b: Whimsicott|slp
+|move|p2a: Staraptor|Brave Bird|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-enditem|p1b: Whimsicott|Focus Sash
+|-damage|p1b: Whimsicott|1/100 slp
+|-damage|p2a: Staraptor|0 fnt|[from] Recoil
+|faint|p2a: Staraptor
+|move|p2b: Milotic|Hypnosis|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|-heal|p1b: Whimsicott|6/100 slp|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798466463
+|switch|p2a: Rillaboom|Rillaboom, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|6
+|
+|t:|1798466470
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|-curestatus|p1b: Whimsicott|slp|[msg]
+|move|p1b: Whimsicott|Encore||[still]
+|-fail|p1b: Whimsicott
+|move|p2a: Rillaboom|Grassy Glide|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|83/100
+|move|p2b: Milotic|Hypnosis|p1a: Kingambit
+|-status|p1a: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Whimsicott|12/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|89/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798466479
+|move|p1b: Whimsicott|Encore|p2b: Milotic
+|-start|p2b: Milotic|Encore
+|move|p2a: Rillaboom|Wood Hammer|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|48/100 slp
+|-damage|p2a: Rillaboom|179/207|[from] Recoil
+|move|p2b: Milotic|Hypnosis|p1b: Whimsicott
+|-status|p1b: Whimsicott|slp|[from] move: Hypnosis
+|cant|p1a: Kingambit|slp
+|
+|-heal|p1b: Whimsicott|18/100 slp|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|191/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|54/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798466486
+|cant|p1b: Whimsicott|slp
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|1/100 slp
+|move|p2b: Milotic|Hypnosis|p1b: Whimsicott
+|-fail|p1b: Whimsicott|slp
+|cant|p1a: Kingambit|slp
+|
+|-heal|p1b: Whimsicott|24/100 slp|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|203/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|6/100 slp|[from] Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798466493
+|cant|p1b: Whimsicott|slp
+|move|p2a: Rillaboom|Grassy Glide|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|-curestatus|p1a: Kingambit|slp|[msg]
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Milotic|Hypnosis|p1a: Kingambit
+|-status|p1a: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Rillaboom|207/207|[from] Grassy Terrain
+|-heal|p1a: Kingambit|12/100 slp|[from] Grassy Terrain
+|-end|p2b: Milotic|Encore
+|upkeep
+|
+|t:|1798466496
+|switch|p1b: Floette|Floette-Mega, L50, F|100/100
+|-ability|p1b: Floette|Fairy Aura
+|turn|10
+|
+|t:|1798466499
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2a: Rillaboom|Grassy Glide|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|cant|p1a: Kingambit|slp
+|move|p2b: Milotic|Muddy Water|p1b: Floette|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|11
+|
+|t:|1798466501
+|move|p1b: Floette|Protect||[still]
+|-fail|p1b: Floette
+|move|p2a: Rillaboom|Wood Hammer|p1b: Floette
+|-damage|p1b: Floette|0 fnt
+|faint|p1b: Floette
+|-damage|p2a: Rillaboom|157/207|[from] Recoil
+|
+|win|StockvishSalamence

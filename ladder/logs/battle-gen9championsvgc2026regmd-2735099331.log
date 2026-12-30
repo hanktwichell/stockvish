@@ -1,0 +1,138 @@
+|t:|1798382650
+|gametype|doubles
+|player|p1|Opponent|170|1671
+|player|p2|Stockvishy|170|1657
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798382659
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|1
+|
+|t:|1798382663
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Glimmora|Spiky Shield|p1a: Glimmora
+|-singleturn|p1a: Glimmora|move: Protect
+|move|p2b: Raichu|Zap Cannon|p1a: Glimmora
+|-activate|p1a: Glimmora|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Garchomp
+|-damage|p1b: Garchomp|32/100
+|-damage|p2a: Kingambit|182/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-damage|p2a: Kingambit|162/207|[from] item: Life Orb
+|
+|upkeep
+|turn|2
+|
+|t:|1798382667
+|move|p2a: Kingambit|Sucker Punch|p1b: Garchomp
+|-damage|p1b: Garchomp|0 fnt
+|-damage|p2a: Kingambit|137/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|faint|p1b: Garchomp
+|-damage|p2a: Kingambit|117/207|[from] item: Life Orb
+|move|p2b: Raichu|Zap Cannon|p1a: Glimmora
+|-damage|p1a: Glimmora|11/100
+|-status|p1a: Glimmora|par
+|move|p1a: Glimmora|Earth Power|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|23/167
+|
+|upkeep
+|
+|t:|1798382668
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798382672
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|move|p1a: Glimmora|Earth Power|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798382675
+|switch|p2b: Incineroar|Incineroar, L50, M|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|4
+|
+|t:|1798382677
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Stockvishy|move: Toxic Spikes
+|faint|p1a: Glimmora
+|-damage|p2a: Kingambit|97/207|[from] item: Life Orb
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798382679
+|switch|p1a: Metagross|Metagross, L50|100/100
+|turn|5
+|
+|t:|1798382681
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p2a: Kingambit|Sucker Punch|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|31/100
+|-damage|p2a: Kingambit|77/207|[from] item: Life Orb
+|move|p1a: Metagross|Stomping Tantrum|p2a: Kingambit
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Incineroar|Flare Blitz|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|-damage|p2b: Incineroar|140/202|[from] Recoil
+|
+|upkeep
+|
+|t:|1798382682
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|-status|p2a: Basculegion|psn
+|turn|6
+|
+|t:|1798382684
+|move|p2a: Basculegion|Liquidation|p1a: Metagross
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|win|Stockvishy

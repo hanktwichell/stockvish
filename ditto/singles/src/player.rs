@@ -11,21 +11,28 @@ pub struct Player { pub net: Option<Arc<Net>>, pub random: bool, /// Plays as pe
     pub foe: Option<Arc<Net>>, pub open: bool, /// Sees the sets of the foe's Pokemon that have shown themselves: what the best guesser could know.
     /// Or only some of each set: 1 moves, 2 item, 4 ability, 8 Tera type.
     pub shown: u8, /// How far the foe's choices are trusted to tell of its sets (0: not at all, 1: as if it played by the network's policy).
-    pub read: f32, /// With `veil`: how many hands of ours the foe thinks of.
+    pub read: f32, /// How far the damage and the order of moves seen are trusted to tell of its sets (0: not at all).
+    pub again: f32, /// With `veil`: how many hands of ours the foe thinks of.
     pub hands: usize, pub worlds: usize, pub p: Params }
 impl Player {
     /// `rand`, or `mcts[:iters=N][:ms=N][:c=EXPLORE][:w=WORLDS][:net=FILE][:steer=S][:open=1]` (`open`: sees the foe's sets; 2: only those of Pokemon already seen; `shown=`: of those only moves 1, item 2, ability 4, Tera type 8, added up), or `people:net=FILE[:sharp=P][:w=WORLDS][:val=FILE:sense=S:iters=N]`.
     /// `foe=FILE[:habit=H][:hd=TURNS]`: the foe's choices drawn from people's policy that often. `own=N`: the foe in the search knows its set (`Params::own`); `even=1`: our policy averaged over the worlds.
     pub fn new(spec: &str) -> Player {
-        let mut a = Player { net: None, random: spec == "rand", people: spec.starts_with("people").then_some(1.0), val: None, sense: 0.0, foe: None, open: false, shown: 0, read: 0.0, hands: 16, worlds: 32, p: Params::default() };
-        for kv in spec.split(':').skip(1) { let (k, v) = kv.split_once('=').expect("key=value"); match k { "iters" => a.p.iters = v.parse().unwrap(), "c" => a.p.explore = v.parse().unwrap(), "w" => a.worlds = v.parse().unwrap(), "open" => { a.open = v == "1"; a.shown = if v == "2" { 15 } else { 0 } } "shown" => a.shown = v.parse().unwrap(), "val" => a.val = Some(Arc::new(Net::read(v).expect("a network"))), "foe" => a.foe = Some(Arc::new(Net::read(v).expect("a network"))), "sense" => a.sense = v.parse().unwrap(), "habit" => a.p.habit = v.parse().unwrap(), "fine" => a.p.fine = v.parse().unwrap(), "read" => a.read = v.parse().unwrap(), "veil" => a.p.veil = v.parse().unwrap(), "leak" => a.p.leak = v.parse().unwrap(), "lend" => a.p.lend = v.parse().unwrap(), "hands" => a.hands = v.parse().unwrap(), "own" => a.p.own = Some(v.parse().unwrap()), "even" => a.p.even = v == "1", "hd" => a.p.habit_depth = v.parse().unwrap(), "sharp" => a.people = Some(v.parse().unwrap()), "steer" => a.p.steer = v.parse().unwrap(), "net" => a.net = Some(Arc::new(Net::read(v).expect("a network"))), "fpu" => a.p.fpu = Some(v.parse().unwrap()), "shared" => a.p.shared = v == "1",
+        let mut a = Player { net: None, random: spec == "rand", people: spec.starts_with("people").then_some(1.0), val: None, sense: 0.0, foe: None, open: false, shown: 0, read: 0.0, again: 0.0, hands: 16, worlds: 32, p: Params::default() };
+        for kv in spec.split(':').skip(1) { let (k, v) = kv.split_once('=').expect("key=value"); match k { "iters" => a.p.iters = v.parse().unwrap(), "c" => a.p.explore = v.parse().unwrap(), "w" => a.worlds = v.parse().unwrap(), "open" => { a.open = v == "1"; a.shown = if v == "2" { 15 } else { 0 } } "shown" => a.shown = v.parse().unwrap(), "val" => a.val = Some(Arc::new(Net::read(v).expect("a network"))), "foe" => a.foe = Some(Arc::new(Net::read(v).expect("a network"))), "sense" => a.sense = v.parse().unwrap(), "habit" => a.p.habit = v.parse().unwrap(), "fine" => a.p.fine = v.parse().unwrap(), "read" => a.read = v.parse().unwrap(), "again" => a.again = v.parse().unwrap(), "veil" => a.p.veil = v.parse().unwrap(), "leak" => a.p.leak = v.parse().unwrap(), "lend" => a.p.lend = v.parse().unwrap(), "hands" => a.hands = v.parse().unwrap(), "own" => a.p.own = Some(v.parse().unwrap()), "even" => a.p.even = v == "1", "hd" => a.p.habit_depth = v.parse().unwrap(), "sharp" => a.people = Some(v.parse().unwrap()), "steer" => a.p.steer = v.parse().unwrap(), "net" => a.net = Some(Arc::new(Net::read(v).expect("a network"))), "fpu" => a.p.fpu = Some(v.parse().unwrap()), "shared" => a.p.shared = v == "1",
             "ms" => { a.p.time = std::time::Duration::from_millis(v.parse().unwrap()); a.p.iters = usize::MAX } _ => panic!("{kv}") } }
         a
     }
     /// Reads the turns gone by since the last look: each set the foe's Pokemon may have had is as likely as the policy makes what it chose.
     pub fn read(&self, k: &mut Known, base: &Battle, seed: u64) {
-        let todo = std::mem::take(&mut k.read.todo); let Some(net) = self.net.as_deref().filter(|_| self.read > 0.0 && !self.open) else { return }; let p = pool(); let foe = k.me.foe(); let mut r = BattleRng::new(Seed::fast(mix(seed ^ 0x4ead)));
-        for (was, did) in todo {
+        let todo = std::mem::take(&mut k.read.todo);
+        if self.again > 0.0 && !self.open { for (i, (was, did, saw)) in todo.iter().enumerate() {
+            // whatever goes wrong here costs only this reading
+            let x = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| crate::replay::weigh(k, was, did, saw, mix(seed ^ (i as u64) << 40)))).unwrap_or(None);
+            if let Some((w, l)) = x { for (c, l) in l { *k.read.odds.entry((w, c)).or_insert(0.0) += self.again * l } } } }
+        let Some(net) = self.net.as_deref().filter(|_| self.read > 0.0 && !self.open) else { return }; let p = pool(); let foe = k.me.foe(); let mut r = BattleRng::new(Seed::fast(mix(seed ^ 0x4ead)));
+        for (was, did, _) in todo {
+            let did = did[foe.index()];
             let Some(w) = was.foe().slots[0].row else { continue }; if was.foe().slots[0].transformed.is_some() { continue }
             if !(did.to.is_some() || did.over && did.mv.is_some_and(|m| m.0 != Default::default())) { continue }
             // the rest of its team as we take it to be now

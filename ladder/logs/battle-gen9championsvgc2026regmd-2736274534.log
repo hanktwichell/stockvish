@@ -1,0 +1,182 @@
+|t:|1798593498
+|gametype|doubles
+|player|p1|Opponent|1|1880
+|player|p2|StockvishMetagross|170|2072
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798593506
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|1
+|
+|t:|1798593508
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p2a: Raichu|Fake Out|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798593511
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|57/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p2a: Raichu|Zap Cannon|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|28/100
+|-status|p1a: Whimsicott|par
+|move|p1b: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Raichu|23/137
+|-damage|p2b: Kingambit|130/207
+|
+|upkeep
+|turn|3
+|
+|t:|1798593513
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|73/207
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798593514
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|4
+|
+|t:|1798593516
+|switch|p2a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1b: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|122/204
+|-damage|p2b: Arcanine|75/202
+|move|p2b: Arcanine|Head Smash|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-heal|p2b: Arcanine|87/202|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|134/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798593516
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|5
+|
+|t:|1798593519
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Charizard|Ancient Power|p2b: Arcanine
+|-activate|p2b: Arcanine|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|41/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|66/100|[from] item: Sitrus Berry
+|-damage|p2a: Rillaboom|90/204|[from] Recoil
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Rillaboom|102/204|[from] Grassy Terrain
+|-heal|p2b: Arcanine|99/202|[from] Grassy Terrain
+|-heal|p1a: Farigiraf|72/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798593521
+|move|p1a: Farigiraf|Psychic|p2b: Arcanine
+|-damage|p2b: Arcanine|32/202
+|move|p2a: Rillaboom|High Horsepower|p1a: Farigiraf
+|-damage|p1a: Farigiraf|49/100
+|move|p1b: Charizard|Ancient Power|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-damage|p2b: Arcanine|0 fnt
+|-boost|p1b: Charizard|atk|1
+|-boost|p1b: Charizard|def|1
+|-boost|p1b: Charizard|spa|1
+|-boost|p1b: Charizard|spd|1
+|-boost|p1b: Charizard|spe|1
+|faint|p2b: Arcanine
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p1a: Farigiraf|55/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|114/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798593522
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|23/137
+|turn|7
+|
+|t:|1798593524
+|move|p1a: Farigiraf|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-damage|p2a: Rillaboom|74/204
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Rillaboom|Wood Hammer|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|-damage|p2a: Rillaboom|32/204|[from] Recoil
+|move|p1b: Charizard|Heat Wave|p2a: Rillaboom|[miss]
+|-miss|p1b: Charizard|p2a: Rillaboom
+|
+|-weather|SunnyDay|[upkeep]
+|-heal|p2a: Rillaboom|44/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798593524
+|switch|p1a: Whimsicott|Whimsicott, L50, F|28/100 par
+|turn|8
+|
+|t:|1798593526
+|cant|p1a: Whimsicott|par
+|move|p2a: Rillaboom|Grassy Glide|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|2/100 par
+|move|p1b: Charizard|Heat Wave|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|
+|win|Opponent

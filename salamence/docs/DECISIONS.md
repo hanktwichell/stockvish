@@ -1,0 +1,209 @@
+# Salamence: design decisions
+
+In order of time. Times are UTC, dates December 2026. Numbers and intervals are from [LOG.md](LOG.md), which has the full record.
+"Owner" is the person who set the brief; "session" is the Claude session working on Salamence. New entries go at the end; a later
+entry that overturns one names it.
+
+## D1. An engine of its own on the shared simulator (Dec 23)
+- What: network, training, search, team preview and opponent model are Salamence's own; simulator, state reading and harness are `engine/`'s.
+- Why: the brief is a third engine that beats Dragonite and Tyranitar. Those two never play in training; they are the test.
+- Evidence: reference match Dragonite v1.5 v Tyranitar v1.2, 37.8% [29.4, 46.1] for Dragonite over 98 games, as on record.
+- Rejected: reason not given. Decided: owner (brief), session (design).
+
+## D2. Damage, knock-outs and move order are worked out before the network (Dec 23)
+- What: `src/facts.rs` gives the network the facts; the network only judges. Inference is written by hand in Rust.
+- Why: the network is left to judge, not to do arithmetic.
+- Evidence: 295,392 hits against the simulator, mean error 1.5% of HP; inference within 0.003 of PyTorch. Decided: session.
+
+## D3. Start from games between people, then self-play (Dec 23)
+- What: `h0`, fitted on 491,275 positions of open-sheet Reg M-A/M-B games; self-play starts from its step-2,000 weights.
+- Why: the win chance overfits game results after step 2,000 (held-out 0.513 at 2,000, 0.556 at 6,000).
+- Evidence: bare policy beats Dragonite's human-like player 63.2% ± 4.1 (400 games). Decided: session.
+
+## D4. Effort goes into the evaluation and prediction, not search time (Dec 23)
+- What and why: past about 40 ms a turn the search has got what the evaluation can give.
+- Evidence: told the opponent's real move 79.0% ± 5.1; 160 ms v 40 ms 49.0% ± 4.6; r8 at 2,000 ms v 500 ms 50.9% ± 4.2 (340).
+- The likeliest choice is played (`floor=1`), not a draw from the mix: 54.2% ± 4.3 (400).
+- Search settings (menu sizes, exploring, samples) kept after a `regret` check against 10-second searches. Decided: session.
+
+## D5. Opponent types not used against engines (Dec 23)
+- What: no leaning on "person / engine that expects people / best play" against engines.
+- Why: no gain. Evidence: best mix 56.6% ± 3.7 against 57.8% ± 3.8 with none (500 fresh games).
+- Rejected: leaning at most 0.5 or 0.9. Decided: session.
+
+## D6. A small attention network, 64 wide and two deep (Dec 23)
+- What: attention over ten tokens (248k parameters).
+- Why: attention beat plain networks on held-out loss; at equal time the small one did better than 128 wide.
+- Evidence: 64 v 128 wide at 300 ms, 53.8% ± 5.2 (260 games).
+- Rejected: plain MLPs of 215k and 1.0M; attention 256 four deep (no better, five times slower). Decided: session.
+
+## D7. Value target from the later searches of the same game (Dec 23)
+- What: searched values of this and later positions, weight 0.75 a step, from round 6.
+- Why: lowest held-out loss against results (compared 0.8 and 0.93 a step with half search, half result).
+- Evidence: round 6 53.5% ± 3.8 over the network before. Rejected: half search, half result. Decided: session.
+
+## D8. Self-play stops after round 9; `salamence.bin` is r8 (Dec 24). Overturned by D22
+- What: stop after three rounds without a gain in play (r7, r8, r9), as planned. r8 chosen on simulator development games only.
+- Evidence: r9 v r8 47.4% ± 3.6; r8 v r7 50.0% ± 3.6, although held-out loss improved.
+- Rejected: a 128-wide three-deep network at equal time (47.7% ± 4.9), averaging two networks (48.2% ± 4.2). Decided: session.
+
+## D9. Final-match rules fixed beforehand, on locked teams (Dec 24)
+- What: unprepared 300 pairs an opponent on `teams/final.txt`, 2 s a move, 8 s preview, closed sheets, settings `floor=1:pfloor=1`.
+- Why: 2,000 games each, as the brief asks, would take about 67 hours for all eight runs here.
+- Added: 300 pairs each against Dragonite v1.7 and Tyranitar v1.6, after the owner asked for the latest versions. Decided: session; owner (latest versions).
+
+## D10. v1.0 released although the target is not met (Dec 24)
+- Evidence: 65.5% [61.9, 69.1] Dragonite v1.5, 61.7% [57.9, 65.4] v1.6, 60.2% [56.8, 63.5] Tyranitar v1.2, 61.0% [57.5, 64.5] v1.3.
+- Why: reason not given in the LOG. On the ladder since Dec 24. Decided: reason and decider not given.
+
+## D11. No preparing against a known opponent (Dec 24)
+- What: the models fitted to one engine's choices are not used.
+- Evidence: 736 of 1,200 prepared against 738 unprepared on the same games, -0.2 ± 3.4 points. Decided: session.
+
+## D12. Preview: search the likeliest pairs; no allowance for inexact picks (Dec 23-24)
+- Evidence: 1 s of preview search v none 57.2% ± 3.8; `plean=0.5` 49.2% ± 3.9, off. Decided: session.
+
+## D13. v1.1: corrections to sleep and damage estimates (Dec 24-25)
+- What: sleep length, four damage estimates, two harness faults. Why: found in 4,500 games and ladder games.
+- Evidence: 660 v 653 of 1,200, +0.6 ± 3.6; not shown stronger, taken for the corrections. Decided: session.
+
+## D14. Harness memory alone off in v1.1 (Dec 25). Overturned by D16
+- Why: rule set beforehand asked +3 points; got +2.7 [-2.4, +7.8]. Decided: session.
+
+## D15. Protect is not made rarer (Dec 25)
+- Why: v1.1 protected 30 times in 100 turns, Dragonite 16; weighting it down did not help.
+- Evidence: in the simulator 54.9% ± 2.5 as is, 53.8% ± 2.4 at 0.5, 50.9% ± 2.5 at 0.2. Setting dropped. Decided: session.
+
+## D16. v1.2: remember opponents, mend guessed sets, learn inside preview (Dec 25)
+- What: `past=1` with `mem=FILE`, `mend=1`, `learn=1`; more damage corrections.
+- Why: seeing the opponent's sheet all game was worth +8.1 points [+0.9, +15.4]; on the ladder v1.1 fell from 64% to 40% against opponents met often.
+- Evidence: final match 719 v 660 of 1,200, +4.9 [+1.3, +8.5]; 60 meetings of the same teams 153 v 112 of 240. Decided: session.
+
+## D17. v1.3: lean on a network of what ladder opponents choose (Dec 25-26)
+- What: `nets/ladder.bin` (`l5`), `people=ladder:ph=0.6:pe=0:ps=0:cap=0.5`.
+- Why: best play predicts ladder choices poorly (mean log chance -1.99, the ladder network -1.20).
+- Evidence: simulator 70.2% ± 2.5 v 64.2% ± 2.4 against a player built from people; final 747 v 719, +2.3 [-1.3, +6.0]. Made for the ladder, so the rule was "not worse".
+- Rejected: `ph=0.8` at most 0.8; training on the ladder alone or people first. Caveat: `l5` was picked among six on data that included the 500 measured games. Decided: session.
+
+## D18. v1.4: a model of ladder opponents' picks and one memory shared by all our bots (Dec 26)
+- What: `nets/habit.json` (`habit=ladder`, `wont=0.5:pgames=6:pmost=0.9`), shared memory `by=salamence:mw=0.9/8@0.8`.
+- Why: the pick model predicts what is brought far better (log chance -3.10 v -4.07 on later games).
+- Evidence: final 744 v 747 of 1,200, -0.2 [-3.8, +3.3]: level against engines. Versus closed: 62.8% and 60.0% v Dragonite v1.9 and Tyranitar v1.10.
+- Decided: owner (approved the shared memory), session (the rest).
+
+## D19. A second locked team set, `teams/final2.txt` (Dec 26)
+- What: 147 unseen sixes of Dec 23-25. Why: the first 79 had been in five final matches.
+- Evidence: v1.4 on them 715 of 1,200 against Dragonite v1.9 and Tyranitar v1.10, 59.6% [57.0, 62.1]. Decided: session.
+
+## D20. Do not wait for the ladder round before v1.5 (Dec 26)
+- Why: at about six games in two hours a round of 250 each takes days. Decided: session.
+
+## D21. v1.5 aims at judgement: much more self-play and tighter tests (Dec 26)
+- Why: closed sheets score as open ones against the same engines (56.1/55.2 v 56.5/56.1), so what is hidden costs little there.
+- What: several times the games, current damage estimates and teams in the pool, more odd previews, tests of ±1.5. Decided: session.
+
+## D22. Round 10 of self-play, 900,000 games (Dec 26-27). Overturns D8
+- Why: earlier rounds had at most 90,000 games and tests of ±3.6 points.
+- Evidence: `a64` 52.4% ± 1.2 over r8, `b64` 51.4% ± 1.3 over `a64`, `c64` 51.8% ± 1.3 over `b64`. Decided: session.
+
+## D23. What v1.5 must do (set Dec 26, 20:07, before its matches)
+- (a) beat v1.4 in the simulator on the development teams, 95% interval clear of 50%; (b) at least v1.4's 715 of the same 1,200 `final2` games, without faults.
+- Failing either, v1.4 stays on the ladder. Decided: session.
+
+## D24. Ladder models learn only what opponents chose (checked Dec 26)
+- Why: Versus asked whether they could know our engines. Checked: in 16,872 of 17,446 games with both names exactly one account is ours. 14,371 opponents-games were against bot-rank accounts. Decided: session.
+
+## D25. No self-play from likeliest moves for now (Dec 27, 03:47)
+- Why: Garchomp's measurement that drawn moves differ does not show ours learned wrong lessons (r8's error 25% [8, 40] lower against drawn play; three other engines drop about as much). Decided: session.
+
+## D26. Narrow network in battle, wide network at team preview (Dec 27)
+- What: battle `c64`, preview `c128` (`pvnet=own`).
+- Why: at 1 s a move better judging and slower search cancel; the narrow one is safer on a slower ladder machine; the preview has time to spare.
+- Evidence: `c128` v `c64` in battle 49.3% ± 2.2 (1,400); `pvnet` on `a128` 51.5% ± 1.5 (3,600); `a128` v `a64` at 500 ms 48.0% ± 2.2.
+- Rejected: wide network in battle, for now. Decided: session.
+
+## D27. A version number only for what has passed; fresh locked teams after v1.5 (Dec 27)
+- What: a failed attempt is logged and takes no number. Versions after v1.5 get a freshly drawn locked set, and the older version plays it too.
+- Why: many versions on the same final teams would pass by luck.
+- Scope: owner asked at 02:10 to carry on through v1.15, at 07:26 through v1.10. Decided: owner (scope and numbering rule), session (team sets).
+
+## D28. v1.5 frozen (Dec 27, 07:12)
+- What: v1.4 with `nets/v15-battle.bin` (= `c64`) and `nets/v15-preview.bin` (= `c128`), `pvnet=own`; `nets/salamence.bin` stays.
+- Why: older builds must keep loading what they were tested with.
+- Status: under test (D23). Decided: session.
+
+## D29. When v1.5 goes to the ladder, and later switches (Dec 27)
+- What: v1.5 may go on the ladder if it passes its tests; from v1.6 the session asks before each switch. Only the integrator runs ladder accounts.
+- Why: reason not given. Decided: owner (v1.5, accounts); the session said it will ask from v1.6 on.
+
+## D30. v1.5 passed rule (a) and goes to the final match (Dec 27, 08:05)
+- What: the final match of D23 rule (b) started on `teams/final2.txt`.
+- Why: rule (a) holds. Evidence: 53.4% ± 1.5 against v1.4 in the simulator, 3,600 games, full release settings and own previews.
+- Note: less than the gains of the steps before it would add up to (those had no ladder models, mostly given leads). Decided: session.
+
+## D31. Larger self-play is Garchomp's job (Dec 27, 08:43)
+- What: it starts from our `c64`/`c128`; their networks come into Salamence only after their strength test, by January 7 at the latest.
+- Why: so that they don't measure against themselves. Reason for giving them the job: reason not given.
+- Reservation: small rounds of our own if the three v1.6 items (preview network on honest first positions, cheaper wide network, late rounds against Tyranitar v1.10) run dry, after telling them. If their test fails, our own rounds go on.
+- Decided: Garchomp's manager; this session agreed.
+
+## D32. v1.6's first two trials, and how they are read (Dec 27, about 09:00). Completed by D33
+- What: after v1.5's final match, (a) the preview network trained on who won ladder games, by Dragonite's recipe (they agreed; source to be named), then (b) `d64`, the narrow network taught by `c128` (share 0.7).
+- Why: (a) the first item of D31's list; (b) the wide network judges better but its cost cancels that out (D26).
+- Rules: (a) "trained" clearly above "as it was" in who won explained, from `c128` (no other pass mark set), then not losing to v1.5 in the simulator with own previews. (b) 95% interval clear of 50% against `c64` over 4,000 games.
+- Decided: session. The owner asked (08:56) to keep going until v1.6 is built and tested.
+
+## D33. Pass marks for v1.6's trials, set before either had started (Dec 27, 09:00). Completes D32
+- Preview trial (runs first): goes on if `c128` trained explains more of who won than `c128` as it was, over the four days together and on at least three of them; then it must not lose to v1.5's preview in the simulator, own previews, with the interval's lower end above 48.5%. Games from main at `2e85ca889`.
+- `d64`: goes on if its interval against `c64` is clear of 50%.
+- v1.6 is what passes, together against v1.5: clear of 50% in the simulator, then a match in Showdown on a freshly drawn locked team set that v1.5 plays too.
+- Why: rules are set before the results (reason for these particular marks not given). Decided: session.
+
+## D34. A small round 11 of self-play on this machine (Dec 27, 17:25). Uses D31's reservation
+- What: 300,000 games by `c64` (shards 19-24), then `e64` from `c64` and `e128` from `c128`. Rules for both set beforehand (LOG.md "Round 11"). Garchomp's session was told beforehand, as D31 asks, and had no objection.
+- Why: v1.6 had nothing left that had passed, and self-play has gained each time. First justified by "the three items agreed with Garchomp have run dry", which was wrong (8-bit weights, wide at the root only and the late rounds against Tyranitar are untried); corrected to Garchomp at 17:35, who was asked again. All three v1.6 trials failed: `d64` 50.5% ± 1.3; preview from `c128` 46.9% ± 1.4, from `c64` 46.9% ± 1.5.
+- Note: it starts from the same networks as Garchomp's training, so the two are not independent. Round 10's first-half shards were deleted for room.
+- Rejected: reason not given for other options. Decided: session.
+- Added: Garchomp's manager also cleared the round (17:26): builder and manager both had no objection. Tell both before any second round.
+
+## D35. v1.5 replaces v1.4 on the ladder (Dec 27, after 20:00)
+- What: the integrator was asked to make the switch; build commit `79534031b`, release notes HANDOFF.md "v1.5" (`b65cdefbb`).
+- Why and on what evidence: the owner answered "yes", knowing that D23's rule "without faults" was not met (one illegal answer, our own Zoroark in disguise; neither ladder team has one). Final match 733 of 1,200 (715 needed); simulator 53.4% ± 1.5 against v1.4.
+- Not a pass: the rule was not met and not changed. Decided: owner. Overtakes D23's "v1.4 stays on the ladder" for this case.
+
+## D36. No more self-play rounds for a 64-wide network (Dec 27, about 20:00)
+- What: `c64` stays the battle network; further gains are to come from a wider network that is cheaper to run. `e128` against `c64` at equal search size added as a diagnostic before `e128` was trained.
+- Why: the narrow network is full. `e64` 50.0% ± 1.2 against `c64` (4,000 games); held-out value loss on shard 24 -0.0003 ± 0.0016, while `c128` is -0.0064 ± 0.0038.
+- Rejected: more rounds at this size. Decided: session.
+
+## D37. v1.5 does not go on the ladder; candidates are also measured without tiles (Dec 27, about 21:00). Overtakes D35
+- What: the integrator stopped the switch. The owner's yes (20:13) was for the setting with the wide preview network and is void in practice. Every ladder candidate is from now on also measured with `SAL_NOTILES=1`.
+- Why: the ladder machine has no AMX. Its preview searches: v1.4 45-55, v1.5 0-17. v1.5 was handed over without being tried that way. Decided: integrator (stop), session (measuring).
+
+## D38. v1.5 without the wide preview network does not replace v1.4 (Dec 27, 22:43)
+- Why: rule set beforehand (interval clear of 50% against v1.4). Result 51.1% ± 1.5 over 3,600 games. Decided: session, by the rule.
+
+## D39. No more self-play rounds like round 11 (Dec 27). Widens D36
+- Why: `e64` 50.0% ± 1.2 against `c64`; `e128` held-out loss +0.0002 ± 0.0025 against `c128`. 300,000 more games taught neither size anything. Decided: session.
+
+## D40. v1.6, second plan: the wide network at preview in one world only (Dec 27, 22:50)
+- What: `pvnet=own:pvgrid=1` (`d08099d32`); three rules set beforehand (LOG.md "v1.6, the second plan").
+- Why: the ladder machine can afford it: here without tiles 48 to 62 searches against 61 to 71 with no wide network.
+- Rejected: the preview as in v1.5 (too slow there), the narrow preview (D38). Decided: session.
+
+## D41. v1.6 candidate and rule 3 in full (Dec 27-28, before rule 3's games)
+- What: candidate `823bb98dc` (main `9481acd0b` merged). Rule 1 passed: 52.9% ± 1.5 against v1.4 at the ladder machine's counted searches (28 to 45). Added before its games: 15 searches against 35, lower end above 48.5%. Rule 3: fresh locked `teams/final3.txt`, v1.6 and v1.4 each 1,200 games against Dragonite v1.12 and Tyranitar v1.12, `SAL_NOTILES=1`; at least as many wins and no fault of its own.
+- Why: the newest opponents that play on the ladder or were made for it; the four matches in turn share the machine's better and worse hours. Decided: session.
+
+## D42. The one-world preview is for the ladder machine only (Dec 28, about 00:40). Completes D40
+- What: with tiles the candidate plays `pvnet=own` alone (v1.5's preview); `pvgrid=1` only without tiles. v1.6, if it comes, is an improvement for the ladder machine, not a stronger engine than v1.5 with tiles, and has to be described so.
+- Why: rule 2 failed: 49.3% ± 1.5 against v1.5 here (lower end 47.8, 48.5 asked).
+- Note: **decided after seeing that result.** D40's rule 2 was not met and is not rewritten; rule 3 stays as it was. The program is unchanged. Decided: session.
+
+## D43. v1.6 goes to rule 3's match (Dec 28, 01:22)
+- What: the match of D41 started. Why: the check added before its games passed, 15 preview searches against v1.4's 35: 55.5% ± 1.4 over 3,600 games (rule 1: 52.9% ± 1.5). Decided: session, by the rules.
+
+## D44. Rule 3 after two illegal answers (Dec 28, about 03:30). Completes D41
+- What: the frozen `823bb98dc` does not pass rule 3 (no fault). The match still runs to its 1,200 games a version and its wins count. Fewer wins than v1.4: the candidate fails, with no replay. At least as many: the repaired build must play 400 more games (both opponents, `teams/final3.txt`, seed `final3b`) without any fault before it gets the number v1.6.
+- Why: the rule is not rewritten because v1.4 shares the fault. Likely cause, reproduced on constructed positions only: the engine believes Imprison seals all usable moves and answers Struggle. The repaired build differs only where the answer would have been refused.
+- Note: **decided after seeing the fault and a partial score** (v1.6 minus v1.4 -7.0 ± 8.2 on 100 pairs). Decided: session.

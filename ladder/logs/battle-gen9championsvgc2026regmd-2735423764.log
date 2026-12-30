@@ -1,0 +1,157 @@
+|t:|1798440320
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1958
+|player|p2|Opponent|2|2058
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798440328
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798440331
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Sneasler|Fake Out|p1b: Milotic
+|-damage|p1b: Milotic|171/202
+|move|p1a: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|3/100
+|-status|p2b: Sneasler|par
+|move|p2a: Basculegion|Liquidation|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|cant|p1b: Milotic|flinch
+|
+|-heal|p1b: Milotic|183/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798440332
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798440336
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Rillaboom|Grassy Glide|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|71/100
+|move|p1b: Milotic|Muddy Water|p2a: Delphox|[spread] p2a,p2b
+|-supereffective|p2a: Delphox|1
+|-damage|p2a: Delphox|13/100
+|-damage|p2b: Kingambit|71/100
+|-unboost|p2a: Delphox|accuracy|1
+|
+|-heal|p2a: Delphox|19/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|77/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|195/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|202/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798440338
+|move|p2a: Delphox|Protect|p2a: Delphox
+|-singleturn|p2a: Delphox|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Delphox
+|-activate|p2a: Delphox|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|96/207
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p2a: Delphox|25/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|108/207|[from] Grassy Terrain
+|-heal|p2b: Kingambit|83/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798440340
+|move|p1a: Rillaboom|Grassy Glide|p2a: Delphox
+|-resisted|p2a: Delphox|1
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Milotic|Hypnosis|p2b: Kingambit
+|-status|p2b: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Kingambit|89/100 slp|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798440341
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, M|172/172
+|turn|5
+|
+|t:|1798440343
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|cant|p2b: Kingambit|slp
+|move|p1a: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Milotic|Hypnosis|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|upkeep
+|
+|t:|1798440343
+|switch|p2b: Sneasler|Sneasler, L50, F|3/100 par
+|turn|6
+|
+|t:|1798440345
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|cant|p2b: Sneasler|par
+|
+|-heal|p2b: Sneasler|9/100 par|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798440347
+|move|p1a: Arcanine|Head Smash|p2a: Basculegion
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2a: Basculegion|Last Respects|p1a: Arcanine
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/172
+|move|p1b: Milotic|Muddy Water|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2a: Basculegion
+|faint|p2b: Sneasler
+|
+|win|StockvishMetagross

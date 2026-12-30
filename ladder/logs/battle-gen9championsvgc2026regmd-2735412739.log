@@ -1,0 +1,286 @@
+|t:|1798437613
+|gametype|doubles
+|player|p1|Opponent|2|2037
+|player|p2|StockvishDragonite|102|2171
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798437616
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Regidrago|Regidrago, L50|277/277
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798437620
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Regidrago|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|42/100
+|move|p1a: Kingambit|Iron Head|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Kingambit|[spread] p2a
+|-activate|p2b: Kingambit|move: Protect
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|19/277
+|
+|upkeep
+|turn|2
+|
+|t:|1798437623
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p1a: Kingambit|Sucker Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Kingambit|Iron Head|p1b: Sylveon
+|-activate|p1b: Sylveon|move: Protect
+|
+|upkeep
+|
+|t:|1798437624
+|switch|p2a: Ceruledge|Ceruledge, L50, F|178/178
+|turn|3
+|
+|t:|1798437626
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sylveon|Yawn|p2b: Kingambit
+|-start|p2b: Kingambit|move: Yawn|[of] p1b: Sylveon
+|move|p2b: Kingambit|Iron Head|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|3/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798437628
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798437628
+|switch|p1b: Salamence|Salamence, L50, F|100/100
+|-ability|p1b: Salamence|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|5
+|
+|t:|1798437631
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798437633
+|detailschange|p1b: Salamence|Salamence-Mega, L50, F
+|-mega|p1b: Salamence|Salamence|Salamencite
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|159/207
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798437635
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|48/100
+|
+|upkeep
+|turn|8
+|
+|t:|1798437637
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798437640
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Close Combat|p2b: Basculegion
+|-immune|p2b: Basculegion
+|
+|upkeep
+|turn|10
+|
+|t:|1798437642
+|switch|p2a: Kingambit|Kingambit, L50, F|159/207
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-damage|p1b: Sneasler|1/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Sneasler|Gunk Shot|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|115/195
+|
+|upkeep
+|turn|11
+|
+|t:|1798437645
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Basculegion|Aqua Jet|p1b: Sneasler
+|-crit|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798437646
+|switch|p1b: Salamence|Salamence-Mega, L50, F|100/100
+|turn|12
+|
+|t:|1798437648
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|20/100y
+|move|p1b: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|117/207
+|-damage|p2b: Basculegion|25/195
+|move|p1a: Kingambit|Iron Head|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|84/207
+|cant|p2a: Kingambit|flinch
+|
+|upkeep
+|turn|13
+|
+|t:|1798437650
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1b: Salamence|Hyper Voice|p2b: Basculegion|[spread] 
+|-activate|p2a: Kingambit|move: Protect
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|14
+|
+|t:|1798437652
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Basculegion|Aqua Jet|p1a: Kingambit
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p2a: Kingambit|Sucker Punch|p1b: Salamence
+|-damage|p1b: Salamence|58/100
+|move|p1b: Salamence|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|47/207
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798437653
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|15
+|
+|t:|1798437655
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|16
+|
+|t:|1798437657
+|move|p1b: Salamence|Protect||[still]
+|-fail|p1b: Salamence
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Ceruledge|Bitter Blade|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|37/100
+|
+|upkeep
+|turn|17
+|
+|t:|1798437659
+|move|p1b: Salamence|Protect|p1b: Salamence
+|-singleturn|p1b: Salamence|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Salamence
+|-activate|p1b: Salamence|move: Protect
+|
+|upkeep
+|turn|18
+|
+|t:|1798437661
+|move|p1b: Salamence|Protect||[still]
+|-fail|p1b: Salamence
+|move|p2b: Ceruledge|Bitter Blade|p1b: Salamence
+|-resisted|p1b: Salamence|1
+|-damage|p1b: Salamence|17/100
+|move|p2a: Kingambit|Iron Head|p1b: Salamence
+|-damage|p1b: Salamence|0 fnt
+|faint|p1b: Salamence
+|
+|win|StockvishDragonite

@@ -51,9 +51,11 @@ pub struct Params {
     /// Team preview: how many earlier games count as much as our own idea of their pick, and how far to expect it at most.
     pub pgames: f32,
     pub pmost: f32,
+    /// Team preview: at most this many searches (0: until the time is up), to test at another machine's speed.
+    pub pn: usize,
 }
 impl Default for Params {
-    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75 } }
+    fn default() -> Self { Params { mine: 24, theirs: 16, inner: 6, time: Duration::from_millis(1000), steps: 0, explore: 0.5, widen: 1.0, iters: [120, 40, 200], extra: 0, base: 1, depth: 8, oracle: false, types: [0.0; 3], temp: 0.05, sway: 0.5, plean: 0.0, learn: false, wont: 0.0, pgames: 12.0, pmost: 0.75, pn: 0 } }
 }
 
 const LEAF: u32 = u32::MAX;

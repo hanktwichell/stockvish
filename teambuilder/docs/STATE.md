@@ -6,8 +6,8 @@ Branch: `claude/bold-rubin-02so0h` · Folder: `teambuilder/` · Session: "Teams"
 ## In short
 This project finds, tests and explains the best Reg M-D doubles teams, for tournaments against people and for the Showdown ladder, where our bots play.
 The tournament pick is `teams/salamence-kingambit-arcanine-spreads.txt`.
-Being worked on now: guides on how to play every team (user request), and a full-strength tournament test of versions of the pick.
-Next: as guide results come in, run `node scripts/guides.mjs`, then ask the integrator to merge. Why things are as they are: [DECISIONS.md](DECISIONS.md).
+Being worked on now: nothing. The guides on how to play all 45 teams are finished and tested (Dec 27), and the owner said to stop there.
+Next: wait for the owner. If the Dragonite session changes new Team S's sets, rebuild its guide. Why things are as they are: [DECISIONS.md](DECISIONS.md).
 
 ## Versions
 | Version | State | Commit | Settings, files (sha256) | Evidence |
@@ -16,7 +16,7 @@ Next: as guide results come in, run `node scripts/guides.mjs`, then ask the inte
 | `teams/floette-goodstuff.txt` | frozen | | `25223ff6a8f998ba3e1d6a86fb35e3aa0d23c875df0416949f006722900b29f2` | docs/TEAMS.md |
 | `teams/garchomp-z-floette.txt` | frozen | | `098aaec6ec35744756c75d8d2974d263628c8242a43d0b94ba39c513071c376d` | docs/TEAMS.md |
 | New Team S (Basculegion, Regidrago), `guides/teams/01-new-team-s.txt` | ladder round done; further search is the Dragonite session's | | `74d8267fa359a7f399b989a3d52d8fe918c02fc539da101659346b4e8a2ea093` | 159-91, 2118 ± 27 on Dragonite v1.9, best round so far; docs/FORGE.md |
-| The Martyrs + Staraptor + Regidrago, `guides/teams/02-...txt` | ladder round running | | `41bf1f4d66b7af57a0e7865b23ed7c6687e306315947952ea4ea474e3e350882` | 76.0% on `ladder-field-2` in simulation; ladder below |
+| The Martyrs + Staraptor + Regidrago, `guides/teams/02-...txt` | ladder round done | | `41bf1f4d66b7af57a0e7865b23ed7c6687e306315947952ea4ea474e3e350882` | 76.0% on `ladder-field-2` in simulation; 130-120 on Dragonite v1.9 |
 
 Engine build for the tournament test and the guide games: commit `58bfe059edca3d16431cf332b0f6b298728c924a` (on `origin/main`). Its files in `engine/data/candidates/`:
 - `vnet_v16.json` `da48a07690289e1f50f171f5f0860340f35601e4a3bdfe39f5bfadfd4ec6979f`
@@ -27,26 +27,21 @@ Engine build for the tournament test and the guide games: commit `58bfe059edca3d
 ## Running now
 Partly as of 08:10 UTC Dec 27 (from the session); counts were checked at 08:06.
 
-- **Guide games: every opening of 45 teams against 16 common tournament teams**, for the "how to play it" pages.
+- **Finished Dec 27. Guide games: every opening of 45 teams against 16 common tournament teams**, for the "how to play it" pages.
   - Command, from `teambuilder/`: `scripts/guide-games.sh DIR ROUNDS guides/teams/NN-....txt`, then the same with `CONFIRM=1` (replays the best openings on fresh games). ROUNDS: 3, then 16 with CONFIRM=1, for new Team S; 1, then 8, for every other team.
   - Then `node scripts/guide-picks.mjs --pack DIR/out TEAM...`: one JSON line a team.
-  - Where: this machine, one team at a time in number order, about 30 minutes each, so about 20 hours for the 41 left (the owner ended the helper swarm at 08:45 UTC Dec 27). Done: see `guides/results`. The owner said on Dec 27 to stop when the guides are done: start nothing new after them, the forge search from the Martyrs included, unless asked.
+  - Where: this machine, one team at a time in number order, about 15-20 minutes each (the owner ended the helper swarm at 08:45 UTC Dec 27). Done: see `guides/results`. The owner said on Dec 27 to stop when the guides are done: start nothing new after them, the forge search from the Martyrs included, unless asked.
   - Output: `guides/results/<team>.jsonl`, one team a file; then `node scripts/guides.mjs`, commit `guides/results` and `site/guides`.
   - If cut off: lines not in `guides/results` are lost with this session. Run `guide-games.sh` again for those teams (it resumes only if DIR survives).
 - Finished: the simulator sees the Martyrs' bad matchup (25% against that bot's list, new Team S 72%), so the forge search from the Martyrs with that list weighted up can go ahead, after the guide games. `docs/FORGE.md`.
 - The tournament test of Dec 27 is finished and in `docs/FORGE.md`: the pick stays.
-- **The Martyrs (Regidrago version) ladder round**, run by the integrator. 250 games planned, Dragonite v1.9; 24-22 in `ladder/games.json` on `origin/main` at 07:59 UTC.
+- **The Martyrs (Regidrago version) ladder round finished Dec 27**: 130-120 (52%) on Dragonite v1.9, against 159-91 (64%) for new Team S with the same engine and style (integrator, 18:48 UTC). The simulator had the two level, so it overrates the Martyrs on the ladder; the list f14 matchup is one known cause.
 - **Weather teams on the ladder**, 180 games each planned: rain 73-91 is the one still short; dual, Charizard sun and Torkoal sun have passed 180.
 
 ## Next steps
-1. When teams finish, rebuild the guides, commit and push. Hand-written notes are `guides/notes/<slug>.json` (so far new Team S only).
-2. Update the claude.ai artifact: `node scripts/site.mjs --artifact FILE`, which embeds the guides; see `site/artifact.json` for the artifact and how to republish.
-3. Read the tournament test when it finishes (rule above); note it in docs/FORGE.md.
-4. Ask the integrator to merge so the website gets the guides. The App session builds a "How to play this team" view for any team with `src/guide.mjs`.
-5. Check whether the simulator reproduces the Martyrs' bad ladder record against one bot's Basculegion / Delphox / Kingambit / Salamence / Sneasler / Sylveon team: list f14 of `meta/ladder-field-2`, previews in `meta/ladder-field-2/previews-martyrs.json`.
-6. Then a forge search from the Martyrs with that list weighted up: fit field `ladder-field-2`, guard `tour-field`, holdouts `tour-field-2` and `tour-field-4`. New Team S is left to the Dragonite session.
-
-Waits on the owner: any change to the ladder, the circuit or the tournament pick.
+1. Nothing runs and nothing is planned until the owner asks.
+2. After any new guide result: `node scripts/guides.mjs`, commit `guides` and `site/guides`, update the artifact (`node scripts/site.mjs --artifact FILE`, see `site/artifact.json`), ask the integrator to merge. Hand-written notes are `guides/notes/<slug>.json` (so far new Team S only).
+3. An idea, only if the owner asks: a forge search from the Martyrs with list f14 weighted up; fit field `ladder-field-2`, guard `tour-field`, holdouts `tour-field-2` and `tour-field-4`. New Team S is left to the Dragonite session.
 
 ## Open questions and known faults
 - The simulator is a weak guide to which team is strong (docs/PEOPLE.md, docs/FORGE.md); real matches between people choose tournament teams.

@@ -1,0 +1,163 @@
+|t:|1798589567
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2020
+|player|p2|Opponent|1|2047
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Torkoal, L50, F|
+|teampreview|4
+|
+|t:|1798589575
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|187/187
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798589578
+|move|p1b: Rillaboom|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|73/100
+|cant|p2a: Sneasler|flinch
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2b: Golisopod|Swords Dance|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|2
+|
+|-heal|p2a: Sneasler|79/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798589580
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|52/204
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p1b: Rillaboom|High Horsepower|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Golisopod|Swords Dance|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|2
+|
+|-heal|p1b: Rillaboom|64/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798589581
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798589583
+|move|p1b: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|76/100
+|move|p2b: Golisopod|Sucker Punch|p1a: Annihilape
+|-damage|p1a: Annihilape|61/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|107/187|[from] item: Sitrus Berry
+|move|p2a: Regidrago|Draco Meteor|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|-unboost|p2a: Regidrago|spa|2
+|faint|p1a: Annihilape
+|
+|-heal|p2a: Regidrago|83/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|76/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798589584
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|4
+|
+|t:|1798589587
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Golisopod|Aqua Jet|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Rillaboom|Wood Hammer|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|31/100
+|-damage|p1b: Rillaboom|29/204|[from] Recoil
+|
+|-heal|p2a: Regidrago|37/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|41/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798589589
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Golisopod|Aqua Jet|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Arcanine
+|-activate|p1a: Arcanine|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Regidrago
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-heal|p1b: Rillaboom|53/204|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798589589
+|switch|p2a: Farigiraf|Farigiraf, L50, F|100/100
+|turn|6
+|
+|t:|1798589591
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Golisopod|Sucker Punch|p1a: Arcanine
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/202
+|move|p1a: Arcanine|Flare Blitz|p2b: Golisopod
+|-supereffective|p2b: Golisopod|2
+|-damage|p2b: Golisopod|0 fnt
+|faint|p2b: Golisopod
+|move|p2a: Farigiraf|Psychic|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|upkeep
+|
+|t:|1798589592
+|switch|p1a: Rillaboom|Rillaboom, L50, F|53/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798589594
+|move|p1a: Rillaboom|High Horsepower|p2a: Farigiraf
+|-damage|p2a: Farigiraf|72/100
+|move|p2a: Farigiraf|Psychic|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Farigiraf
+|-supereffective|p2a: Farigiraf|1
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|
+|win|StockvishMetagross

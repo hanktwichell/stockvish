@@ -1,0 +1,120 @@
+|t:|1798609606
+|gametype|doubles
+|player|p1|Opponent|1|1796
+|player|p2|Stockvish Bot|169|1924
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798609615
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798609617
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p1b: Sneasler|Fake Out|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-enditem|p1a: Farigiraf|Focus Sash
+|-damage|p1a: Farigiraf|1/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798609619
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1b: Sneasler|Fling|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|30/178
+|-enditem|p1b: Sneasler|Iron Ball|[from] move: Fling
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|74/178|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Thunderbolt|p2b: Ceruledge
+|-damage|p2b: Ceruledge|25/178
+|move|p2b: Ceruledge|Bitter Blade|p1b: Sneasler
+|-damage|p1b: Sneasler|29/100
+|-heal|p2b: Ceruledge|84/178|[from] drain|[of] p1b: Sneasler
+|
+|upkeep
+|turn|3
+|
+|t:|1798609622
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|move|p1a: Farigiraf|Psychic|p2b: Ceruledge
+|-damage|p2b: Ceruledge|11/178
+|move|p2b: Ceruledge|Bitter Blade|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|32/100
+|-heal|p2b: Ceruledge|81/178|[from] drain|[of] p1b: Kingambit
+|move|p2a: Basculegion|Liquidation|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798609622
+|switch|p1a: Sneasler|Sneasler, L50, M|29/100
+|turn|4
+|
+|t:|1798609624
+|move|p1b: Kingambit|Sucker Punch|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|-damage|p1b: Kingambit|22/100|[from] item: Life Orb
+|move|p1a: Sneasler|Poison Jab|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|132/195
+|move|p2a: Basculegion|Liquidation|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798609626
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798609628
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Sneasler|Poison Jab|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|79/195
+|-status|p2a: Basculegion|psn
+|move|p2a: Basculegion|Liquidation|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|Stockvish Bot

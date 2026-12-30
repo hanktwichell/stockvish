@@ -1,0 +1,139 @@
+|t:|1798389583
+|gametype|doubles
+|player|p1|Stockvishy|170|1778
+|player|p2|Opponent|101|1757
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|teampreview|4
+|
+|t:|1798389592
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Metagross|Metagross, L50|155/155
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p2b: Garchomp|Garchomp, L50, F|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|turn|1
+|
+|t:|1798389595
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Metagross|Metagross-Mega, L50
+|-mega|p1a: Metagross|Metagross|Metagrossite
+|move|p1b: Indeedee|Helping Hand|p1a: Metagross
+|-singleturn|p1a: Metagross|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Metagross|Psychic Fangs|p2b: Garchomp
+|-damage|p2b: Garchomp|0 fnt
+|-damage|p1a: Metagross|136/155|[from] ability: Rough Skin|[of] p2b: Garchomp
+|faint|p2b: Garchomp
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798389596
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|2
+|
+|t:|1798389599
+|move|p1b: Indeedee|Helping Hand|p1a: Metagross
+|-singleturn|p1a: Metagross|Helping Hand|[of] p1b: Indeedee
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1a: Metagross|Psychic Fangs|p2a: Charizard
+|-activate|p2a: Charizard|move: Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|19/177
+|-damage|p2b: Kingambit|83/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798389601
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|move|p1b: Indeedee|Helping Hand|p1a: Metagross
+|-singleturn|p1a: Metagross|Helping Hand|[of] p1b: Indeedee
+|move|p1a: Metagross|Psychic Fangs|p2a: Whimsicott
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|20/155
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798389605
+|switch|p1b: Whimsicott|Whimsicott, L50, M|137/137
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Metagross|Psychic Fangs|p2a: Whimsicott
+|-damage|p2a: Whimsicott|0 fnt
+|faint|p2a: Whimsicott
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|88/137
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798389605
+|switch|p2a: Charizard|Charizard-Mega-Y, L50, M|100/100
+|turn|5
+|
+|t:|1798389608
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Stockvishy|move: Tailwind
+|move|p1a: Metagross|Psychic Fangs|p2a: Charizard
+|-crit|p2a: Charizard
+|-damage|p2a: Charizard|0 fnt
+|faint|p2a: Charizard
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Metagross
+|-supereffective|p1a: Metagross|1
+|-damage|p1a: Metagross|0 fnt
+|faint|p1a: Metagross
+|
+|-weather|none
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798389610
+|switch|p1a: Sneasler|Sneasler, L50, M|155/155
+|turn|6
+|
+|t:|1798389612
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|
+|win|Stockvishy

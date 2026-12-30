@@ -1,0 +1,200 @@
+|t:|1798581609
+|gametype|doubles
+|player|p1|Opponent|169|1838
+|player|p2|StockvishMetagross|170|1944
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798581618
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|187/187
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|1
+|
+|t:|1798581622
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2b: Raichu|Zap Cannon|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|65/100
+|-status|p1a: Regidrago|par
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Annihilape|Drain Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|36/100 par
+|move|p1a: Regidrago|Dragon Energy|p2a: Annihilape|[spread] p2a,p2b
+|-damage|p2a: Annihilape|136/187
+|-damage|p2b: Raichu|77/137
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798581630
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|move|p2b: Raichu|Zap Cannon|p1b: Froslass
+|-damage|p1b: Froslass|49/100
+|-status|p1b: Froslass|par
+|move|p2a: Annihilape|Drain Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|76/100
+|-heal|p2a: Annihilape|154/187|[from] drain|[of] p1a: Sneasler
+|move|p1b: Froslass|Shadow Ball|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798581631
+|switch|p2b: Rillaboom|Rillaboom, L50, M|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|3
+|
+|t:|1798581637
+|move|p1a: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|176/204
+|move|p2a: Annihilape|Rage Fist|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|cant|p2b: Rillaboom|flinch
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|82/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|165/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|188/204|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798581640
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798581647
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Annihilape|Protect|p2a: Annihilape
+|-singleturn|p2a: Annihilape|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|30/204
+|move|p2b: Rillaboom|High Horsepower|p1a: Sneasler
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|8/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Sneasler|14/100|[from] Grassy Terrain
+|-heal|p2a: Annihilape|176/187|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|42/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798581651
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|36/100
+|move|p1b: Basculegion|Last Respects|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|158/207
+|
+|-weather|none
+|-heal|p1a: Sneasler|20/100r|[from] Grassy Terrain
+|-heal|p1b: Basculegion|42/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|54/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|170/207|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|turn|6
+|
+|t:|1798581658
+|switch|p1a: Regidrago|Regidrago, L50|36/100 par
+|move|p1b: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|130/207
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|12/100 par
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|-damage|p2a: Kingambit|110/207|[from] item: Life Orb
+|
+|-heal|p2b: Rillaboom|66/204|[from] Grassy Terrain
+|-heal|p1a: Regidrago|18/100 par|[from] Grassy Terrain
+|-heal|p2a: Kingambit|122/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798581658
+|switch|p1b: Sneasler|Sneasler, L50, F|20/100r
+|turn|7
+|
+|t:|1798581661
+|move|p1b: Sneasler|Fake Out|p2b: Rillaboom
+|-damage|p2b: Rillaboom|41/204
+|cant|p2b: Rillaboom|flinch
+|move|p2a: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|-damage|p2a: Kingambit|102/207|[from] item: Life Orb
+|
+|-heal|p1b: Sneasler|25/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|53/204|[from] Grassy Terrain
+|-heal|p2a: Kingambit|114/207|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798581663
+|switch|p2b: Annihilape|Annihilape, L50, F|176/187
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|9
+|
+|t:|1798581665
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Kingambit
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2b: Annihilape|Drain Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-heal|p2b: Annihilape|187/187|[from] drain|[of] p1b: Sneasler
+|faint|p1b: Sneasler
+|
+|win|StockvishMetagross

@@ -1,0 +1,133 @@
+|t:|1798460727
+|gametype|doubles
+|player|p1|Opponent|169|2004
+|player|p2|StockvishMetagross|170|2055
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798460735
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|1
+|
+|t:|1798460738
+|switch|p2a: Milotic|Milotic, L50, M|202/202
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p1b: Charizard|Scorching Sands|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/172
+|move|p2b: Arcanine|Head Smash|p1b: Charizard
+|-supereffective|p1b: Charizard|2
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|upkeep
+|
+|t:|1798460739
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|2
+|
+|t:|1798460742
+|move|p2b: Arcanine|Extreme Speed|p1b: Regidrago
+|-damage|p1b: Regidrago|74/100
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Regidrago|Dragon Energy|p2b: Arcanine|[spread] p2a,p2b
+|-damage|p2a: Milotic|126/202
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p2a: Milotic|Hypnosis|p1b: Regidrago
+|-status|p1b: Regidrago|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|138/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798460743
+|switch|p2b: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1798460745
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Moonblast|p2b: Raichu
+|-damage|p2b: Raichu|64/137
+|move|p2b: Raichu|Zap Cannon|p1b: Regidrago
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|38/100 slp
+|cant|p1b: Regidrago|slp
+|move|p2a: Milotic|Hypnosis|p1a: Whimsicott
+|-status|p1a: Whimsicott|slp|[from] move: Hypnosis
+|
+|-heal|p2a: Milotic|150/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798460747
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|cant|p1a: Whimsicott|slp
+|move|p2b: Raichu|Focus Blast|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-heal|p2b: Raichu|72/137|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798460748
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|turn|5
+|
+|t:|1798460750
+|move|p2a: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|93/100
+|cant|p1a: Whimsicott|slp
+|cant|p1b: Kingambit|flinch
+|move|p2b: Raichu|Focus Blast|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-heal|p2b: Raichu|80/137|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798460752
+|move|p2b: Raichu|Zap Cannon|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|51/100 slp
+|-curestatus|p1a: Whimsicott|slp|[msg]
+|move|p1a: Whimsicott|Moonblast|p2b: Raichu
+|-damage|p2b: Raichu|8/137
+|move|p2a: Rillaboom|Wood Hammer|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|-damage|p2a: Rillaboom|179/207|[from] Recoil
+|
+|win|StockvishMetagross

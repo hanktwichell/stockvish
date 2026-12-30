@@ -1,0 +1,229 @@
+|t:|1798469366
+|gametype|doubles
+|player|p1|StockvishSalamence|102|1954
+|player|p2|Opponent|2|2022
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798469374
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798469376
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1b
+|-activate|p1a: Gholdengo|move: Protect
+|-damage|p1b: Milotic|114/202
+|move|p2b: Basculegion|Last Respects|p1a: Gholdengo
+|-activate|p1a: Gholdengo|move: Protect
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion
+|-status|p2b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|126/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798469379
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|89/164
+|-damage|p1b: Milotic|41/202
+|cant|p2b: Basculegion|slp
+|move|p1a: Gholdengo|Make It Rain|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Regidrago|29/100
+|-damage|p2b: Basculegion|58/100 slp
+|-unboost|p1a: Gholdengo|spa|2
+|-damage|p1a: Gholdengo|73/164|[from] item: Life Orb
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p1b: Milotic|53/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798469382
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|50/164
+|-damage|p1b: Milotic|28/202
+|-curestatus|p2b: Basculegion|slp|[msg]
+|move|p2b: Basculegion|Wave Crash|p1a: Gholdengo
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|-damage|p2b: Basculegion|49/100|[from] Recoil
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion
+|-status|p2b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|40/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798469382
+|switch|p1a: Staraptor|Staraptor, L50, M|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Basculegion|atk|1
+|turn|4
+|
+|t:|1798469384
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Regidrago|Dragon Energy|p1a: Staraptor|[spread] p1a,p1b
+|-damage|p1a: Staraptor|120/162
+|-damage|p1b: Milotic|15/202
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p1b: Milotic|Hypnosis|p2a: Regidrago
+|-status|p2a: Regidrago|slp|[from] move: Hypnosis
+|cant|p2b: Basculegion|slp
+|
+|-heal|p1b: Milotic|27/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798469387
+|-curestatus|p2b: Basculegion|slp|[msg]
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|cant|p2a: Regidrago|slp
+|
+|-heal|p1b: Milotic|39/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798469390
+|move|p2b: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|90/162
+|move|p1a: Staraptor|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2a: Regidrago
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion
+|-status|p2b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|51/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798469391
+|switch|p2a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-boost|p1a: Staraptor|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|7
+|
+|t:|1798469393
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1a: Staraptor|Close Combat|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p1b: Milotic|Muddy Water|p2b: Basculegion|[spread] p2b
+|-activate|p2a: Staraptor|move: Protect
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|24/100 slp
+|-unboost|p2b: Basculegion|accuracy|1
+|cant|p2b: Basculegion|slp
+|
+|-heal|p1b: Milotic|63/202|[from] item: Leftovers
+|-sideend|p1: StockvishSalamence|move: Tailwind
+|upkeep
+|turn|8
+|
+|t:|1798469395
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: StockvishSalamence|move: Tailwind
+|move|p1b: Milotic|Hypnosis|p2a: Staraptor
+|-status|p2a: Staraptor|slp|[from] move: Hypnosis
+|cant|p2a: Staraptor|slp
+|
+|-heal|p1b: Milotic|75/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798469397
+|move|p2b: Sneasler|Fake Out|p1b: Milotic
+|-damage|p1b: Milotic|58/202
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Staraptor|33/162|[from] Recoil
+|cant|p1b: Milotic|flinch
+|
+|-heal|p1b: Milotic|70/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798469398
+|switch|p2a: Basculegion|Basculegion, L50, M|24/100 slp
+|turn|10
+|
+|t:|1798469400
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|-curestatus|p2a: Basculegion|slp|[msg]
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p1b: Milotic|Muddy Water|p2a: Basculegion|[spread] 
+|-activate|p2a: Basculegion|move: Protect
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p1b: Milotic|82/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798469402
+|move|p2a: Basculegion|Aqua Jet|p1a: Staraptor
+|-damage|p1a: Staraptor|1/162
+|move|p1a: Staraptor|Close Combat|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|faint|p2b: Sneasler
+|move|p1b: Milotic|Muddy Water|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-crit|p2a: Basculegion
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|StockvishSalamence

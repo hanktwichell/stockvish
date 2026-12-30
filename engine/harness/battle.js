@@ -204,6 +204,7 @@ function statsLine(name, st) {
     .map(k => `${st[k]} ${k}`);
   const perDecision = st.ms / Math.max(1, st.engine + st.fallbacks) / 1000;
   return `${name}: ${st.decisions} decisions, ${st.engine} from the engine, ${st.fallbacks} fallbacks` +
+    (st.ties ? `, ${st.ties} ties (${st.tiesChanged || 0} changed, ${st.tiesUnknown || 0} unknown)` : '') +
     (bad.length ? ` (${bad.join(', ')})` : '') + `, ${perDecision.toFixed(2)} s/decision` + (st.slowest ? `, slowest ${(st.slowest / 1000).toFixed(2)} s` : '') +
     (st.lastError ? `\n  last error: ${st.lastError}` : '');
 }

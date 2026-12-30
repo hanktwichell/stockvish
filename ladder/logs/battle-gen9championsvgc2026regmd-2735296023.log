@@ -1,0 +1,119 @@
+|t:|1798415595
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1897
+|player|p2|Opponent|169|1956
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798415603
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Volcarona|Volcarona, L50, F|192/192
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798415606
+|move|p1a: Volcarona|Protect|p1a: Volcarona
+|-singleturn|p1a: Volcarona|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Volcarona|[spread] p1b
+|-activate|p1a: Volcarona|move: Protect
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Sneasler|Dire Claw|p1a: Volcarona
+|-activate|p1a: Volcarona|move: Protect
+|
+|upkeep
+|
+|t:|1798415608
+|switch|p1b: Dragonite|Dragonite, L50, F|172/172
+|turn|2
+|
+|t:|1798415610
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Regidrago|Dragon Energy|p1a: Volcarona|[spread] p1a,p1b
+|-supereffective|p1b: Dragonite|1
+|-damage|p1a: Volcarona|77/192
+|-damage|p1b: Dragonite|60/172
+|move|p2a: Sneasler|Dire Claw|p1a: Volcarona
+|-damage|p1a: Volcarona|1/192
+|-damage|p2a: Sneasler|83/100|[from] item: Rocky Helmet|[of] p1a: Volcarona
+|-status|p1a: Volcarona|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|move|p1b: Dragonite|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p1a: Volcarona|Quiver Dance|p1a: Volcarona
+|-boost|p1a: Volcarona|spa|1
+|-boost|p1a: Volcarona|spd|1
+|-boost|p1a: Volcarona|spe|1
+|
+|-damage|p1a: Volcarona|0 fnt|[from] psn
+|faint|p1a: Volcarona
+|upkeep
+|
+|t:|1798415610
+|switch|p2b: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1a: Basculegion|Basculegion, L50, M|197/197
+|turn|3
+|
+|t:|1798415612
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Sneasler|Dire Claw|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p1a: Basculegion|Last Respects|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Farigiraf|Thunderbolt|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|109/197
+|
+|upkeep
+|
+|t:|1798415613
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|turn|4
+|
+|t:|1798415615
+|move|p2a: Golisopod|Sucker Punch|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p1b: Dragonite|Heat Wave|p2a: Golisopod|[spread] p2b
+|-miss|p1b: Dragonite|p2a: Golisopod
+|-damage|p2b: Farigiraf|80/100
+|move|p2b: Farigiraf|Psychic|p1b: Dragonite
+|-damage|p1b: Dragonite|12/172
+|
+|upkeep
+|turn|5
+|
+|t:|1798415617
+|move|p1b: Dragonite|Tailwind|p1b: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p2b: Farigiraf|Psychic|p1b: Dragonite
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|
+|win|Opponent

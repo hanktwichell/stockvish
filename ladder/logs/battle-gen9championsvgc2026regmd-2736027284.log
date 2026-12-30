@@ -1,0 +1,148 @@
+|t:|1798555870
+|gametype|doubles
+|player|p1|Opponent|102|1674
+|player|p2|StockvishTyranitar|265|1874
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798555878
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|1
+|
+|t:|1798555880
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2b: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|55/100
+|-damage|p2b: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|35/181
+|-status|p2a: Floette|slp
+|cant|p2a: Floette|slp
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798555882
+|switch|p2b: Rillaboom|Rillaboom, L50, F|198/198
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|move|p1a: Sneasler|Close Combat|p2a: Floette
+|-resisted|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2a: Floette
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p1b: Kingambit|Swords Dance|p1b: Kingambit
+|-boost|p1b: Kingambit|atk|2
+|
+|-heal|p1a: Sneasler|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798555883
+|switch|p2a: Incineroar|Incineroar, L50, F|201/201
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|turn|3
+|
+|t:|1798555886
+|switch|p1a: Salamence|Salamence, L50, F|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Incineroar|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2a: Incineroar|Flare Blitz|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798555888
+|switch|p2b: Kingambit|Kingambit, L50, M|187/207
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Incineroar
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|-damage|p1b: Kingambit|90/100|[from] item: Life Orb
+|
+|-heal|p1b: Kingambit|96/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|199/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798555888
+|switch|p2a: Rillaboom|Rillaboom, L50, F|198/198
+|turn|5
+|
+|t:|1798555891
+|move|p2a: Rillaboom|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|90/100
+|move|p1a: Salamence|Hyper Voice|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|94/198
+|-damage|p2b: Kingambit|164/207
+|cant|p1b: Kingambit|flinch
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Salamence
+|-damage|p1a: Salamence|48/100
+|-damage|p2b: Kingambit|144/207|[from] item: Life Orb
+|
+|-heal|p1b: Kingambit|96/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|106/198|[from] Grassy Terrain
+|-heal|p2b: Kingambit|156/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798555894
+|move|p1a: Salamence|Hyper Voice|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Kingambit|122/207
+|faint|p2a: Rillaboom
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1b: Kingambit|86/100|[from] item: Life Orb
+|
+|win|Opponent

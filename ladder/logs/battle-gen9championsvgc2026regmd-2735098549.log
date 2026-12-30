@@ -1,0 +1,120 @@
+|t:|1798382498
+|gametype|doubles
+|player|p1|Opponent|265|1672
+|player|p2|Stockvishy|170|1718
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Delphox, L50, M|
+|poke|p1|Tsareena, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798382528
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Kingambit|atk|1
+|-ability|p2b: Kingambit|Defiant|boost
+|-boost|p2b: Kingambit|atk|2
+|turn|1
+|
+|t:|1798382539
+|switch|p1a: Tsareena|Tsareena, L50, F|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1a: Tsareena|ability: Queenly Majesty|Sucker Punch|[of] p2b: Kingambit
+|move|p1b: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2b
+|-activate|p2a: Raichu|move: Protect
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|123/207
+|
+|upkeep
+|turn|2
+|
+|t:|1798382549
+|move|p1a: Tsareena|Helping Hand|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Helping Hand|[of] p1a: Tsareena
+|move|p2a: Raichu|Zap Cannon|p1a: Tsareena
+|-resisted|p1a: Tsareena|1
+|-damage|p1a: Tsareena|55/100
+|-status|p1a: Tsareena|par
+|move|p1b: Regidrago|Dragon Energy|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Kingambit|12/207
+|faint|p2a: Raichu
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2b: Kingambit|0 fnt|[from] item: Life Orb
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798382551
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|202/202
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Annihilape|atk|1
+|-ability|p2a: Annihilape|Defiant|boost
+|-boost|p2a: Annihilape|atk|2
+|-unboost|p2b: Arcanine|atk|1
+|turn|3
+|
+|t:|1798382562
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1a: Tsareena|Helping Hand|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Helping Hand|[of] p1a: Tsareena
+|move|p2b: Arcanine|Protect|p2b: Arcanine
+|-singleturn|p2b: Arcanine|Protect
+|move|p1b: Staraptor|Dual Wingbeat|p2a: Annihilape
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|65/187
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|111/187|[from] item: Sitrus Berry
+|-supereffective|p2a: Annihilape|1
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|-hitcount|p2: Annihilape|2
+|
+|upkeep
+|turn|4
+|
+|t:|1798382571
+|move|p1b: Staraptor|Close Combat|p2b: Arcanine
+|-supereffective|p2b: Arcanine|1
+|-enditem|p2b: Arcanine|Focus Sash
+|-damage|p2b: Arcanine|1/202
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|move|p2b: Arcanine|Head Smash|p1b: Staraptor
+|-damage|p1b: Staraptor|64/100
+|move|p1a: Tsareena|Power Whip|p2b: Arcanine
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|
+|win|Opponent

@@ -37,3 +37,58 @@ and the day it was decided is not. Where no reason is written, none was given.
 | No. | Date | Decision | Why, evidence |
 |---|---|---|---|
 | 20 | Dec 26 | The Elo fit halves a step that does not lower the cost (commit `b2a43e854`) | The fit did not always settle: Tyranitar v1.10 had come out about 120 points too low |
+
+## Session, the round with Dragonite v1.12 and Tyranitar v1.12
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 21 | Dec 27 | Dragonite v1.12's opening book (`book=`) is left out of matches | Its session said it does nothing with our 15 teams | |
+| 22 | Dec 27 | The new round uses Dragonite v1.12 before its ladder round | It is frozen | Playing Tyranitar v1.12 against Dragonite v1.9 |
+
+## Session, the round with Dragonite v1.13 and Salamence v1.5
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 23 | Dec 28 | Salamence v1.5 is matched although it isn't on the ladder | Its session says it is finished and the version worth matching on machines with AMX, and v1.6 would play about like it there | |
+| 24 | Dec 28 | No Salamence v1.6 matches now | On our machines, which have AMX, v1.6 runs without `pvgrid=1` and would repeat v1.5's results; its session agrees. v1.6 with `pvgrid=1` on a machine without AMX is possible later, but Dragonite v1.13 needs AMX for its moves | Matching v1.6 on AMX machines |
+
+## Session, the round with Dragonite v1.14
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 25 | Dec 28 | Dragonite v1.14 is matched against Salamence v1.5 and Tyranitar v1.12, open and closed, before it is on the ladder; its match against v1.13 isn't repeated here | The owner's standing request to match the newest versions (4). Its own session played 1,000 games of v1.14 against v1.13 | Repeating v1.14 against v1.13 |
+| 26 | Dec 28 | Dragonite v1.14's four matches are left running, although its session asked to hold them and v1.14 will not go on the ladder | The owner asked not to skip or cut short battles (see 1). The owner was asked whether to stop them; no answer yet. The Dragonite session agrees finishing is no loss | Holding or stopping the matches |
+
+## Session, the round with Dragonite v1.14.1
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 27 | Dec 28 | Dragonite v1.14.1 is matched without AMX, against Salamence v1.6 and Tyranitar v1.12. For v1.6 this replaces 24's "no matches now". Salamence v1.6 against Tyranitar v1.12 without AMX isn't planned for now (reason not given) | v1.14.1 is made for the ladder machine, which has no AMX; v1.6 is the Salamence version for such machines | Matching it against Salamence v1.5 |
+| 28 | Dec 29 | Dragonite v1.14's matches are played to the end. Closes the open point in 26 | The owner: "keep cooking, tell me when it's done" | Stopping them |
+| 29 | Dec 29 | Dragonite v1.14's four matches are taken out of the pages' link lists (`tools/relink.py`); their pages stay at their addresses | v1.14.1 is the newer version | |
+
+## Session, the round with Dragonite v1.15
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 30 | Dec 29 | Dragonite v1.15 is matched against Salamence v1.6 and Tyranitar v1.12, started without asking, without AMX, as v1.14.1's closed matches were | The owner's standing request to keep battling the newest versions (4). Same conditions give pairing-by-pairing comparisons with `salamence30` and `tyranitar28` | |
+| 31 | Dec 29 | v1.15 is matched with closed sheets only | Its session made it for closed sheets only; with open sheets v1.14.1 stays newest | Matches with open sheets |
+| 32 | Dec 29 | Salamence v1.6 against Tyranitar v1.12, "not planned for now" in 27, is now proposed to the owner (with Metagross v0.3 against the newest three; eight matches). Not decided: none starts without a yes | They have never played, and v1.6 is on both ladders since Dec 29 | |
+| 33 | Dec 29 | Both v1.15 matches play Dragonite with `style=cautious`, not `greedy` (`00ae799ab`); match sessions that had begun start from 0. The memory setting stays the matches' `mw=0.9/4`, not the ladder's `0.9/8@0.8`, and the result notes say so | The Dragonite session asked: v1.15 chooses its own moves, so the style counts, and it was tested with cautious. Why `mw` stays: reason not given | `style=greedy`, as first set up |
+| 34 | Dec 29 | The owner's "keep cooking, tell me when it's done" (also quoted in 28) is not taken as a yes to the eight matches proposed in 32; they stay unstarted | Why it was not taken as a yes: reason not given | Starting the eight matches |
+| 35 | Dec 29 | v1.14.1's closed-sheet matches (`salamence30`, `tyranitar28`) are taken out of the pages' link lists; its open-sheet ones stay | v1.15 is the newer version with closed sheets; with open sheets v1.14.1 stays newest (31) | |
+
+## Session and owner, the round with Metagross v0.3
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 36 | Dec 30 | The eight matches proposed in 32 are played (`metagross9`-`14`, `tyranitar30`, `31`; started 01:44 UTC). Closes 32 and 34 | The owner: "yes, start all eight matches". They are the last pairs of current versions that had not met | |
+| 37 | Dec 30 | All eight are played without AMX, Salamence's program with `pn=35`; Metagross's preview has no cap (its full 8 s) | The ladder's machine has no AMX; `pn=35` is a little under what it usually manages. Why Metagross's preview is not capped: reason not given | |
+| 38 | Dec 30 | Metagross v0.3 plays closed sheets with its ladder memory settings (book: the match's), and open sheets with default settings and no memory, although its project has not tested it with open sheets and the best-of-three ladder still has v0.2 | Settings as its project gave them; v0.3's memory is for closed sheets only. Why v0.3 and not v0.2 with open sheets: reason not given | |
+
+## Session, Tyranitar v1.13
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 39 | Dec 30 | Tyranitar v1.13 takes v1.12's place in the running matches (`metagross13`, `14`, `tyranitar30`, `31`), and two are added against Dragonite (`tyranitar32` v1.14.1 open, `tyranitar33` v1.15 closed): ten matches (`d2ff661b9`, started 01:52 UTC). The four sessions set up for v1.12 were archived, with no games and nothing pushed. Changes the list in 36. Decided by the Versus session; the owner was being told at the time | v1.13 became final at 01:42 UTC; the owner's standing request to keep battling the newest versions (4) | Playing v1.12 in those matches |
+| 40 | Dec 30 | Gives the reasons 37 and 38 lacked: Metagross's preview has no cap, and v0.3 is also played with open sheets | Its program has no search cap like `pn=`. The owner approved "Metagross v0.3 ... each with open and closed sheets" | |

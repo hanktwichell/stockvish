@@ -1,0 +1,165 @@
+|t:|1798422610
+|gametype|doubles
+|player|p1|Opponent|169|1965
+|player|p2|StockvishDragonite|102|2132
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798422614
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|turn|1
+|
+|t:|1798422616
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Sneasler|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|13/100
+|move|p1b: Primarina|Hyper Voice|p2a: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Basculegion|157/195
+|-damage|p2b: Ceruledge|38/178
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|82/178|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|2
+|
+|t:|1798422619
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2a: Basculegion|Last Respects|p1b: Primarina
+|-damage|p1b: Primarina|62/100
+|move|p1b: Primarina|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2a: Basculegion|118/195
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|
+|-heal|p1b: Primarina|68/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798422621
+|switch|p1a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|turn|3
+|
+|t:|1798422624
+|switch|p2a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Golisopod|atk|1
+|-unboost|p1b: Primarina|atk|1
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|59/100
+|move|p1b: Primarina|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|95/207
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|26/207
+|-heal|p1a: Golisopod|82/100|[from] drain|[of] p2b: Kingambit
+|
+|-heal|p1b: Primarina|74/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798422627
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2a: Staraptor|Close Combat|p1b: Primarina
+|-resisted|p1b: Primarina|1
+|-damage|p1b: Primarina|39/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|move|p1b: Primarina|Moonblast|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|64/192
+|move|p2b: Kingambit|Iron Head|p1b: Primarina
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Golisopod|Leech Life|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1a: Golisopod|91/100|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798422627
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|118/195
+|turn|5
+|
+|t:|1798422630
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p2a: Staraptor|Close Combat|p1b: Farigiraf
+|-damage|p1b: Farigiraf|42/100
+|-boost|p2a: Staraptor|def|1
+|-boost|p2a: Staraptor|spd|1
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|67/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Psychic|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|
+|upkeep
+|turn|6
+|
+|t:|1798422632
+|move|p2b: Basculegion|Aqua Jet||[still]
+|cant|p1b: Farigiraf|ability: Armor Tail|Aqua Jet|[of] p2b: Basculegion
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Farigiraf|Psychic|p2b: Basculegion
+|-damage|p2b: Basculegion|39/195
+|
+|upkeep
+|turn|7
+|
+|t:|1798422634
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1a: Golisopod|Sucker Punch||[still]
+|-fail|p1a: Golisopod
+|move|p1b: Farigiraf|Thunderbolt|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798422636
+|move|p1a: Golisopod|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

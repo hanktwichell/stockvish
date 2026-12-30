@@ -1,0 +1,149 @@
+|t:|1798480567
+|gametype|doubles
+|player|p1|Opponent|169|1927
+|player|p2|StockvishMetagross|170|1891
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Dragonite, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Charizard, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798480622
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|switch|p2b: Dragonite|Dragonite, L50, F|168/168
+|turn|1
+|
+|t:|1798480633
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Sneasler|Fake Out|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Sneasler
+|-damage|p1b: Sneasler|22/100
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798480656
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Sneasler|Fling|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|172/207
+|-enditem|p1b: Sneasler|Iron Ball|[from] move: Fling
+|move|p1a: Farigiraf|Psychic|p2a: Kingambit
+|-immune|p2a: Kingambit
+|move|p2b: Dragonite|Heat Wave|p1a: Farigiraf|[spread] p1a,p1b
+|-damage|p1a: Farigiraf|71/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|upkeep
+|
+|t:|1798480665
+|switch|p1b: Charizard|Charizard, L50, M|100/100
+|turn|3
+|
+|t:|1798480706
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|81/100
+|move|p1b: Charizard|Heat Wave|p2b: Dragonite|[spread] p2b
+|-miss|p1b: Charizard|p2a: Kingambit
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|145/168
+|move|p2b: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a
+|-miss|p2b: Dragonite|p1b: Charizard
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798480706
+|switch|p1a: Farigiraf|Farigiraf, L50, F|71/100
+|turn|4
+|
+|t:|1798480726
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|move|p1b: Charizard|Heat Wave|p2a: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Dragonite|99/168
+|faint|p2a: Kingambit
+|move|p2b: Dragonite|Dragon Pulse|p1b: Charizard
+|-damage|p1b: Charizard|55/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798480727
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798480737
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2a: Basculegion|Liquidation|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798480742
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2a: Basculegion|Liquidation|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798480746
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|move|p1b: Charizard|Protect||[still]
+|-fail|p1b: Charizard
+|move|p2a: Basculegion|Liquidation|p1b: Charizard
+|-supereffective|p1b: Charizard|1
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|
+|win|StockvishMetagross

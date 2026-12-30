@@ -1,0 +1,164 @@
+|t:|1798587741
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2105
+|player|p2|Opponent|169|1835
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798587749
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798587755
+|move|p2b: Sneasler|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|237/277
+|cant|p1a: Regidrago|flinch
+|move|p2a: Regidrago|Dragon Energy|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Regidrago|0 fnt
+|-damage|p1b: Kingambit|118/207
+|faint|p1a: Regidrago
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Regidrago
+|-damage|p2a: Regidrago|33/100
+|
+|upkeep
+|
+|t:|1798587756
+|switch|p1a: Ceruledge|Ceruledge, L50, F|178/178
+|turn|2
+|
+|t:|1798587763
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p1a: Ceruledge|Bitter Blade|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|-start|p1a: Ceruledge|Disable|Bitter Blade|[from] ability: Cursed Body|[of] p2a: Froslass
+|faint|p2a: Froslass
+|
+|upkeep
+|
+|t:|1798587764
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|3
+|
+|t:|1798587769
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Sneasler|Close Combat|p1b: Ceruledge
+|-immune|p1b: Ceruledge
+|move|p2a: Basculegion|Last Respects|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Kingambit|Iron Head|p2b: Sneasler
+|-damage|p2b: Sneasler|21/100
+|
+|upkeep
+|
+|t:|1798587770
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798587773
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|upkeep
+|turn|5
+|
+|t:|1798587776
+|switch|p2b: Regidrago|Regidrago, L50|33/100
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|19/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|
+|upkeep
+|turn|6
+|
+|t:|1798587779
+|move|p1b: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|84/100
+|move|p1a: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Regidrago|Earth Power|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|upkeep
+|
+|t:|1798587780
+|switch|p2a: Sneasler|Sneasler, L50, M|21/100
+|turn|7
+|
+|t:|1798587783
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2b: Regidrago|Earth Power|p1b: Basculegion
+|-activate|p1b: Basculegion|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798587786
+|move|p1b: Basculegion|Aqua Jet|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p2b: Regidrago|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|130/195
+|
+|upkeep
+|turn|9
+|
+|t:|1798587788
+|move|p2b: Regidrago|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|66/195
+|move|p1b: Basculegion|Liquidation|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|win|StockvishDragonite

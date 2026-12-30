@@ -1,0 +1,155 @@
+|t:|1798573801
+|gametype|doubles
+|player|p1|Opponent|169|1904
+|player|p2|StockvishSalamence|102|1975
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Excadrill, L50, F|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798573809
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|160/160
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1b: Tyranitar
+|turn|1
+|
+|t:|1798573811
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-activate|p1a: Primarina|move: Protect
+|move|p1b: Tyranitar|Low Kick|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Primarina|94/100|[from] Sandstorm
+|-heal|p1a: Primarina|100/100|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798573816
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Ceruledge|Ceruledge, L50, F|150/150
+|move|p2a: Glimmora|Sludge Bomb|p1a: Regidrago
+|-damage|p1a: Regidrago|50/100g
+|move|p1b: Tyranitar|Low Kick|p2b: Ceruledge
+|-immune|p2b: Ceruledge
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|44/100|[from] Sandstorm
+|-damage|p2b: Ceruledge|141/150|[from] Sandstorm
+|upkeep
+|turn|3
+|
+|t:|1798573822
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Regidrago|Earth Power|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|move|p1b: Tyranitar|Knock Off|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|166/207
+|-enditem|p2b: Kingambit|Black Glasses|[from] move: Knock Off|[of] p1b: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p1a: Regidrago|38/100|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798573825
+|move|p2b: Kingambit|Sucker Punch|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2a: Glimmora|Power Gem|p1b: Tyranitar
+|-damage|p1b: Tyranitar|73/100
+|move|p1b: Tyranitar|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|Sandstorm|[upkeep]
+|upkeep
+|
+|t:|1798573826
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Primarina|atk|1
+|-unboost|p1b: Tyranitar|atk|1
+|turn|5
+|
+|t:|1798573828
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Tyranitar|Protect|p1b: Tyranitar
+|-singleturn|p1b: Tyranitar|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Primarina
+|-resisted|p1a: Primarina|1
+|-damage|p1a: Primarina|71/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Glimmora|Sludge Bomb|p1a: Primarina
+|-supereffective|p1a: Primarina|1
+|-damage|p1a: Primarina|0 fnt
+|faint|p1a: Primarina
+|
+|-weather|none
+|upkeep
+|
+|t:|1798573829
+|switch|p1a: Golisopod|Golisopod, L50, F|100/100
+|turn|6
+|
+|t:|1798573832
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1b: Tyranitar|Protect||[still]
+|-fail|p1b: Tyranitar
+|move|p2b: Staraptor|Close Combat|p1b: Tyranitar
+|-supereffective|p1b: Tyranitar|2
+|-enditem|p1b: Tyranitar|Chople Berry|[eat]
+|-enditem|p1b: Tyranitar|Chople Berry|[weaken]
+|-damage|p1b: Tyranitar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Tyranitar
+|move|p2a: Glimmora|Power Gem|p1a: Golisopod
+|-damage|p1a: Golisopod|64/100
+|move|p1a: Golisopod|Iron Head|p2b: Staraptor
+|-damage|p2b: Staraptor|134/189
+|
+|upkeep
+|turn|7
+|
+|t:|1798573837
+|move|p2b: Staraptor|Brave Bird|p1a: Golisopod
+|-damage|p1a: Golisopod|31/100
+|-damage|p2b: Staraptor|114/189|[from] Recoil
+|move|p2a: Glimmora|Power Gem|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishSalamence

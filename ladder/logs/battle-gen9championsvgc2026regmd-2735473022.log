@@ -1,0 +1,208 @@
+|t:|1798453342
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1929
+|player|p2|Opponent|169|1912
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798453354
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Milotic|Milotic, L50, M|202/202
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798453359
+|move|p2b: Sneasler|Gunk Shot|p1b: Rillaboom|[miss]
+|-miss|p2b: Sneasler|p1b: Rillaboom
+|move|p1b: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Milotic
+|-damage|p1a: Milotic|64/202
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-heal|p1a: Milotic|76/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|88/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798453366
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Milotic|atk|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|-unboost|p1b: Rillaboom|atk|1
+|turn|2
+|
+|t:|1798453371
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Hyper Voice|p1b: Arcanine|[spread] p1a,p1b
+|-resisted|p1b: Arcanine|1
+|-damage|p1a: Milotic|42/202
+|-damage|p1b: Arcanine|127/172
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p1a: Milotic|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Milotic|54/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|66/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798453372
+|switch|p1b: Raichu|Raichu, L50, M|137/137
+|turn|3
+|
+|t:|1798453374
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2b: Salamence
+|-damage|p2b: Salamence|92/100
+|cant|p2a: Kingambit|slp
+|cant|p2b: Salamence|flinch
+|move|p1a: Milotic|Coil|p1a: Milotic
+|-boost|p1a: Milotic|atk|1
+|-boost|p1a: Milotic|def|1
+|-boost|p1a: Milotic|accuracy|1
+|
+|-heal|p1a: Milotic|78/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|90/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798453376
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|cant|p2a: Kingambit|slp
+|move|p1b: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Milotic|Hypnosis|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-heal|p1a: Milotic|102/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|114/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798453378
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798453382
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Raichu|Zap Cannon|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1a: Milotic|Hypnosis|p2b: Salamence
+|-status|p2b: Salamence|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Milotic|126/202|[from] Grassy Terrain
+|-heal|p1a: Milotic|138/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798453384
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|cant|p2b: Salamence|slp
+|move|p2a: Basculegion|Liquidation|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Milotic|Hypnosis|p2a: Basculegion
+|-status|p2a: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Milotic|150/202|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798453386
+|cant|p2b: Salamence|slp
+|cant|p2a: Basculegion|slp
+|move|p1b: Raichu|Zap Cannon|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100 slp
+|move|p1a: Milotic|Muddy Water|p2b: Salamence|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Salamence|1
+|-damage|p2a: Basculegion|0 fnt
+|-damage|p2b: Salamence|67/100 slp
+|faint|p2a: Basculegion
+|
+|-heal|p1a: Milotic|162/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798453388
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|-curestatus|p2b: Salamence|slp|[msg]
+|move|p2b: Salamence|Hyper Voice|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-damage|p1a: Milotic|114/202
+|move|p1a: Milotic|Hypnosis|p2b: Salamence
+|-status|p2b: Salamence|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Milotic|126/202|[from] item: Leftovers
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798453390
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p1b: Raichu|Focus Blast|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|41/100 slp
+|-unboost|p2b: Salamence|spd|1
+|cant|p2b: Salamence|slp
+|
+|-heal|p1a: Milotic|138/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798453392
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-curestatus|p2b: Salamence|slp|[msg]
+|move|p2b: Salamence|Draco Meteor|p1a: Milotic
+|-damage|p1a: Milotic|65/202
+|-unboost|p2b: Salamence|spa|2
+|move|p1a: Milotic|Muddy Water|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|StockvishMetagross

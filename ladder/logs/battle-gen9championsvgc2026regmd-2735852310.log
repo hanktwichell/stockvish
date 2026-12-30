@@ -1,0 +1,131 @@
+|t:|1798517034
+|gametype|doubles
+|player|p1|Opponent|265|1727
+|player|p2|StockvishSalamence|102|2032
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Latios, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798517060
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|switch|p1b: Latios|Latios, L50, M|100/100
+|switch|p2a: Staraptor|Staraptor, L50, M|162/162
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Staraptor|atk|1
+|-unboost|p1b: Latios|atk|1
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798517070
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Latios|Luster Purge|p2a: Staraptor
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|move|p2b: Gholdengo|Shadow Ball|p1b: Latios
+|-supereffective|p1b: Latios|1
+|-damage|p1b: Latios|0 fnt
+|faint|p1b: Latios
+|-damage|p2b: Gholdengo|148/164|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798517071
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|2
+|
+|t:|1798517081
+|move|p2a: Rillaboom|Fake Out|p1b: Heatran
+|-resisted|p1b: Heatran|1
+|-damage|p1b: Heatran|92/100
+|move|p1a: Staraptor|Close Combat|p2a: Rillaboom
+|-damage|p2a: Rillaboom|137/207
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|cant|p1b: Heatran|flinch
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-heal|p1b: Heatran|98/100|[from] Grassy Terrain
+|-heal|p2b: Gholdengo|158/164|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|149/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798517091
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|move|p1b: Heatran|Heat Wave|p2a: Rillaboom|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-resisted|p2b: Arcanine|2
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Arcanine|146/172
+|faint|p2a: Rillaboom
+|-damage|p1b: Heatran|89/100|[from] item: Life Orb
+|
+|-heal|p1b: Heatran|95/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|156/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798517092
+|switch|p2a: Gholdengo|Gholdengo, L50|158/164
+|turn|4
+|
+|t:|1798517102
+|move|p2a: Gholdengo|Protect|p2a: Gholdengo
+|-singleturn|p2a: Gholdengo|Protect
+|move|p1a: Rillaboom|High Horsepower|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|move|p1b: Heatran|Earth Power|p2a: Gholdengo
+|-activate|p2a: Gholdengo|move: Protect
+|
+|-heal|p1b: Heatran|100/100|[from] Grassy Terrain
+|-heal|p2a: Gholdengo|164/164|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798517111
+|move|p1a: Rillaboom|Grassy Glide|p2a: Gholdengo
+|-resisted|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|127/164
+|move|p2a: Gholdengo|Nasty Plot|p2a: Gholdengo
+|-boost|p2a: Gholdengo|spa|2
+|move|p1b: Heatran|Heat Wave|p2a: Gholdengo
+|-supereffective|p2a: Gholdengo|1
+|-damage|p2a: Gholdengo|0 fnt
+|faint|p2a: Gholdengo
+|-damage|p1b: Heatran|90/100|[from] item: Life Orb
+|
+|win|Opponent

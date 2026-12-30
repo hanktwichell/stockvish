@@ -1,0 +1,147 @@
+|t:|1798494534
+|gametype|doubles
+|player|p1|Opponent|169|1832
+|player|p2|StockvishMetagross|170|2016
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798494542
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798494544
+|switch|p1a: Heatran|Heatran, L50, M|100/100
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Sneasler|Close Combat|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|7/207
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|-enditem|p1b: Sneasler|White Herb
+|-clearnegativeboost|p1b: Sneasler|[silent]
+|move|p2a: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|24/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798494547
+|move|p2a: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Dragonite|Tailwind|p2b: Dragonite
+|-sidestart|p2: StockvishMetagross|move: Tailwind
+|move|p1a: Heatran|Heat Wave|p2b: Dragonite|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-resisted|p2b: Dragonite|1
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Dragonite|154/168
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798494548
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|3
+|
+|t:|1798494551
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2b: Dragonite|Heat Wave|p1a: Heatran|[spread] p1b
+|-start|p1a: Heatran|ability: Flash Fire
+|-damage|p1b: Golisopod|65/100
+|move|p1a: Heatran|Heat Wave|p2b: Dragonite|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-resisted|p2b: Dragonite|1
+|-damage|p2b: Dragonite|114/168
+|
+|upkeep
+|turn|4
+|
+|t:|1798494554
+|move|p1b: Golisopod|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|82/210
+|move|p2b: Dragonite|Heat Wave|p1a: Heatran|[spread] p1b
+|-immune|p1a: Heatran|[from] ability: Flash Fire
+|-damage|p1b: Golisopod|32/100
+|-status|p1b: Golisopod|brn
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798494554
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|move|p2a: Basculegion|Liquidation|p1a: Heatran
+|-supereffective|p1a: Heatran|1
+|-damage|p1a: Heatran|0 fnt
+|faint|p1a: Heatran
+|
+|upkeep
+|
+|t:|1798494555
+|switch|p1a: Golisopod|Golisopod, L50, M|32/100 brn
+|turn|5
+|
+|t:|1798494558
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p1a: Golisopod|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|move|p2b: Dragonite|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-damage|p1a: Golisopod|26/100 brn|[from] brn
+|-sideend|p2: StockvishMetagross|move: Tailwind
+|upkeep
+|
+|t:|1798494558
+|switch|p2a: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2a: Indeedee
+|turn|6
+|
+|t:|1798494560
+|move|p2b: Dragonite|Dragon Pulse|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|4/100 brn
+|move|p2a: Indeedee|Psychic|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-crit|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|win|StockvishMetagross

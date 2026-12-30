@@ -1,0 +1,336 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735825227",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-29T02:43:15.000Z",
+ "version": "1.13",
+ "arm": "ace1",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735825227",
+ "us": {
+  "name": "StockvishDragonite",
+  "side": "p2",
+  "team": "Team S + Basculegion + Regidrago; Dragonite members",
+  "ratingBefore": 2082,
+  "ratingAfter": 2088,
+  "preview": [
+   "Ninetales-Alola",
+   "Basculegion",
+   "Regidrago",
+   "Kingambit",
+   "Ceruledge",
+   "Staraptor"
+  ],
+  "brought": [
+   "Regidrago",
+   "Kingambit",
+   "Ninetales-Alola",
+   "Ceruledge"
+  ],
+  "leads": [
+   "Regidrago",
+   "Kingambit"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Kingambit",
+    "moves": [
+     "Iron Head"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Ninetales-Alola",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Ceruledge",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p1",
+  "rating": 1767,
+  "preview": [
+   "Whimsicott",
+   "Staraptor",
+   "Regidrago",
+   "Gholdengo",
+   "Delphox",
+   "Tsareena"
+  ],
+  "brought": [
+   "Regidrago",
+   "Delphox",
+   "Whimsicott",
+   "Tsareena"
+  ],
+  "leads": [
+   "Regidrago",
+   "Delphox"
+  ],
+  "revealed": [
+   {
+    "species": "Regidrago",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Delphox",
+    "moves": [
+     "Protect",
+     "Encore"
+    ],
+    "item": "Delphoxite",
+    "ability": null,
+    "mega": "Delphox-Mega",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Whimsicott",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Tsareena",
+    "moves": [
+     "High Jump Kick"
+    ],
+    "item": "Focus Sash",
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:rc=3:pm=0,0,1@v1.13/engine/data/candidates/salamence_net.bin:lk=0.3/v1.13/engine/data/candidates/look_v111.bin:mr=4/0.5/1:mw=0.9/8@0.8:by=dragonite:w=data/candidates/vnet_v16.json:h=data/candidates/human_policy_v16.json:ad:mem=shared/mem-shared.json:pick=max:style=cautious:te=5:op:hb:bk:tp:own:rp=data/candidates/reply_v17.json:ag=1:um:book=v1.13/engine/data/candidates/book_team_s.jsonl:mv=salamence-v1.4/mover.sh:ms=floor=1,pfloor=1,learn=1,people=ladder,ph=0.6,pe=0,ps=0,cap=0.5,habit=ladder,wont=0.5:path=v1.13/engine",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 3415",
+   "engine": true,
+   "info": [
+    "playouts 8094 value 0.779",
+    "oppbring {\"mons\":[{\"name\":\"Whimsicott\",\"lead\":0.556,\"bring\":0.863},{\"name\":\"Staraptor\",\"lead\":0.390,\"bring\":0.550},{\"name\":\"Regidrago\",\"lead\":0.323,\"bring\":0.776},{\"name\":\"Gholdengo\",\"lead\":0.173,\"bring\":0.465},{\"name\":\"Delphox\",\"lead\":0.378,\"bring\":0.624},{\"name\":\"Tsareena\",\"lead\":0.179,\"bring\":0.722}],\"leads\":[{\"lead\":[\"Whimsicott\",\"Staraptor\"],\"p\":0.239},{\"lead\":[\"Whimsicott\",\"Delphox\"],\"p\":0.148},{\"lead\":[\"Regidrago\",\"Delphox\"],\"p\":0.110},{\"lead\":[\"Staraptor\",\"Regidrago\"],\"p\":0.081},{\"lead\":[\"Whimsicott\",\"Gholdengo\"],\"p\":0.064}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 3425",
+     "p": 0.448
+    },
+    {
+     "choice": "team 3415",
+     "p": 0.428
+    },
+    {
+     "choice": "team 3456",
+     "p": 0.066
+    },
+    {
+     "choice": "team 1345",
+     "p": 0.03
+    },
+    {
+     "choice": "team 3514",
+     "p": 0.017
+    },
+    {
+     "choice": "team 1546",
+     "p": 0.01
+    }
+   ],
+   "memory": 32
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 1, move 2 1",
+   "engine": true,
+   "info": [
+    "sims 29312 steps 1400 worlds 5 depth 1.5 value 0.953"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 1",
+     "p": 0.709,
+     "v": 0.953
+    },
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.291,
+     "v": 0.953
+    }
+   ],
+   "obvious": false
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 1, move 3 2",
+   "engine": true,
+   "info": [
+    "belief 0.916",
+    "sims 40058 steps 2112 worlds 3 depth 1.8 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.874,
+     "v": 1
+    },
+    {
+     "choice": "move 1, move 3 1",
+     "p": 0.126,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 1, switch 3",
+   "engine": true,
+   "info": [
+    "belief 0.914",
+    "sims 50922 steps 14272 worlds 3 depth 0.8 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.5,
+     "v": 1
+    },
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.5,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "switch 4, move 4",
+   "engine": true,
+   "info": [
+    "belief 0.901",
+    "sims 32725 steps 53504 worlds 2 depth 0.1 value 1.000"
+   ],
+   "policy": [
+    {
+     "choice": "move 1, move 2 2",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "move 1, move 1",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "move 1, switch 4",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "move 1, move 3 2",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "switch 4, move 2 2",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "switch 4, move 1",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "move 1, move 3 -1",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "move 1, switch 3",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "move 1, move 4",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "switch 3, move 2 2",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "switch 3, move 1",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "move 1, move 2 -1",
+     "p": 0.077,
+     "v": 1
+    },
+    {
+     "choice": "switch 4, move 4",
+     "p": 0.077,
+     "v": 1
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

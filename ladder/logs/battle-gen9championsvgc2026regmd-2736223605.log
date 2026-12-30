@@ -1,0 +1,148 @@
+|t:|1798585020
+|gametype|doubles
+|player|p1|Opponent|169|1921
+|player|p2|Stockvishy|101|2004
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798585029
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Froslass|Froslass, L50, F|100/100
+|switch|p1b: Heatran|Heatran, L50, F|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|turn|1
+|
+|t:|1798585032
+|detailschange|p1a: Froslass|Froslass-Mega, L50, F
+|-mega|p1a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|move|p1a: Froslass|Aurora Veil|p1a: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-crit|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Farigiraf|158/224
+|faint|p2a: Kingambit
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798585032
+|switch|p2a: Basculegion|Basculegion, L50, M|210/210
+|turn|2
+|
+|t:|1798585038
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2b: Farigiraf|Helping Hand|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Heatran|Heat Wave|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|169/210
+|-damage|p2b: Farigiraf|95/224
+|-status|p2a: Basculegion|brn
+|-status|p2b: Farigiraf|brn
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|151/224 brn|[from] item: Sitrus Berry
+|move|p2a: Basculegion|Last Respects|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|86/100
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Farigiraf|137/224 brn|[from] brn
+|-damage|p2a: Basculegion|156/210 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798585043
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dragonite
+|-damage|p2a: Dragonite|81/168
+|move|p1b: Heatran|Earth Power|p2a: Dragonite
+|-immune|p2a: Dragonite
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p2b: Farigiraf|123/224 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798585047
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2b: Farigiraf|Helping Hand|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|move|p1b: Heatran|Flash Cannon|p2a: Dragonite
+|-damage|p2a: Dragonite|12/168
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a
+|-start|p1b: Heatran|ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|27/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798585047
+|switch|p2b: Basculegion|Basculegion, L50, M|156/210 brn
+|turn|5
+|
+|t:|1798585049
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|move|p1b: Heatran|Flash Cannon|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-weather|none
+|-damage|p2b: Basculegion|143/210 brn|[from] brn
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798585051
+|move|p1a: Kingambit|Sucker Punch|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Dragonite|Heat Wave|p1b: Heatran|[spread] p1a
+|-immune|p1b: Heatran|[from] ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Heatran|Heat Wave|p2a: Dragonite
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|win|Opponent

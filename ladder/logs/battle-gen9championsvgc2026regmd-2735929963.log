@@ -1,0 +1,174 @@
+|t:|1798535207
+|gametype|doubles
+|player|p1|Opponent|265|1812
+|player|p2|StockvishTyranitar|265|1972
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Gengar, L50, M|
+|poke|p1|Archaludon, L50, M|
+|poke|p1|Politoed, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798535215
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Archaludon|Archaludon, L50, M|100/100
+|switch|p1b: Politoed|Politoed, L50, M|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|1
+|
+|t:|1798535218
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Dazzling Gleam|p1a: Archaludon|[spread] p1a,p1b
+|-damage|p1a: Archaludon|58/100
+|-damage|p1b: Politoed|61/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p1a: Archaludon|Electro Shot||[still]
+|-prepare|p1a: Archaludon|Electro Shot
+|-boost|p1a: Archaludon|spa|1
+|-anim|p1a: Archaludon|Electro Shot|p2b: Kingambit
+|-crit|p2b: Kingambit
+|-damage|p2b: Kingambit|42/207
+|move|p1b: Politoed|Weather Ball|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|64/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798535221
+|switch|p2b: Sneasler|Sneasler, L50, F|187/187
+|turn|2
+|
+|t:|1798535225
+|switch|p1b: Gengar|Gengar, L50, M|100/100
+|move|p1a: Archaludon|Protect|p1a: Archaludon
+|-singleturn|p1a: Archaludon|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Archaludon
+|-activate|p1a: Archaludon|move: Protect
+|move|p2a: Floette|Moonblast|p1b: Gengar
+|-resisted|p1b: Gengar|1
+|-damage|p1b: Gengar|50/100g
+|
+|-weather|RainDance|[upkeep]
+|-heal|p1a: Archaludon|70/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798535229
+|detailschange|p1b: Gengar|Gengar-Mega, L50, M
+|-mega|p1b: Gengar|Gengar|Gengarite
+|move|p1b: Gengar|Sludge Bomb|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|49/181
+|move|p2b: Sneasler|Rock Slide|p1a: Archaludon|[spread] p1a,p1b
+|-resisted|p1a: Archaludon|1
+|-damage|p1a: Archaludon|65/100
+|-damage|p1b: Gengar|22/100
+|-ability|p1a: Archaludon|Stamina|boost
+|-boost|p1a: Archaludon|def|1
+|move|p2a: Floette|Moonblast|p1a: Archaludon
+|-damage|p1a: Archaludon|0 fnt
+|faint|p1a: Archaludon
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798535229
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|turn|4
+|
+|t:|1798535232
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-crit|p2b: Sneasler
+|-damage|p2b: Sneasler|126/187
+|cant|p2b: Sneasler|flinch
+|move|p1b: Gengar|Shadow Ball|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sneasler|137/187|[from] Grassy Terrain
+|-heal|p1b: Gengar|28/100|[from] Grassy Terrain
+|-heal|p2a: Floette|60/181|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798535235
+|move|p2a: Floette|Protect||[still]
+|-fail|p2a: Floette
+|move|p2b: Sneasler|Rock Slide|p1b: Gengar|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|77/100
+|-damage|p1b: Gengar|0 fnt
+|faint|p1b: Gengar
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler|[miss]
+|-miss|p1a: Rillaboom|p2b: Sneasler
+|
+|-weather|none
+|-heal|p2b: Sneasler|148/187|[from] Grassy Terrain
+|-heal|p2a: Floette|71/181|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|83/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798535236
+|switch|p1b: Politoed|Politoed, L50, M|61/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p1b: Politoed
+|turn|6
+|
+|t:|1798535240
+|move|p1a: Rillaboom|Grassy Glide|p2a: Floette
+|-crit|p2a: Floette
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Sneasler|Dire Claw|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p1b: Politoed|Weather Ball|p2b: Sneasler
+|-damage|p2b: Sneasler|45/187
+|
+|-weather|RainDance|[upkeep]
+|-heal|p2b: Sneasler|56/187|[from] Grassy Terrain
+|-heal|p1b: Politoed|67/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798535240
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|7
+|
+|t:|1798535242
+|move|p2b: Sneasler|Close Combat|p1b: Politoed
+|-damage|p1b: Politoed|6/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p1b: Politoed|Sitrus Berry|[eat]
+|-heal|p1b: Politoed|31/100|[from] item: Sitrus Berry
+|move|p2a: Basculegion|Last Respects|p1b: Politoed
+|-damage|p1b: Politoed|0 fnt
+|faint|p1b: Politoed
+|
+|win|StockvishTyranitar

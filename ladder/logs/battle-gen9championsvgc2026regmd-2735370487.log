@@ -1,0 +1,163 @@
+|t:|1798428854
+|gametype|doubles
+|player|p1|Opponent|169|1763
+|player|p2|StockvishTyranitar|265|2064
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Heatran, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798428862
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Ceruledge|Ceruledge, L50, M|182/182
+|turn|1
+|
+|t:|1798428864
+|switch|p1b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Ceruledge|atk|1
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798428866
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Staraptor|Close Combat|p2a: Ceruledge
+|-immune|p2a: Ceruledge
+|move|p2b: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|36/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798428868
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge
+|move|p1a: Whimsicott|Encore|p2a: Ceruledge
+|-start|p2a: Ceruledge|Encore
+|move|p1b: Staraptor|Tailwind||[still]
+|-fail|p1b: Staraptor
+|move|p2b: Kingambit|Iron Head|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|upkeep
+|
+|t:|1798428869
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|4
+|
+|t:|1798428871
+|switch|p2a: Raichu|Raichu, L50, M|151/151
+|move|p2b: Kingambit|Sucker Punch|p1b: Heatran
+|-damage|p1b: Heatran|26/100
+|move|p1a: Whimsicott|Moonblast|p2a: Raichu
+|-damage|p2a: Raichu|93/151
+|move|p1b: Heatran|Heat Wave|p2a: Raichu|[spread] p2a,p2b
+|-supereffective|p2b: Kingambit|1
+|-damage|p2a: Raichu|18/151
+|-damage|p2b: Kingambit|55/207
+|
+|upkeep
+|turn|5
+|
+|t:|1798428873
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Heatran|Protect|p1b: Heatran
+|-singleturn|p1b: Heatran|Protect
+|move|p2a: Raichu|Fake Out|p1a: Whimsicott
+|-damage|p1a: Whimsicott|86/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|cant|p1a: Whimsicott|flinch
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798428875
+|move|p1a: Whimsicott|Encore|p2a: Raichu
+|-start|p2a: Raichu|Encore
+|move|p2a: Raichu|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2a: Raichu
+|move|p2b: Kingambit|Sucker Punch|p1b: Heatran
+|-crit|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|upkeep
+|
+|t:|1798428876
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798428878
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|move|p2b: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|13/100
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p1b: Regidrago|Dragon Pulse|p2a: Ninetales
+|-immune|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798428881
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, M|18/151
+|turn|8
+|
+|t:|1798428883
+|move|p2b: Raichu|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|3/100
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|cant|p1b: Regidrago|flinch
+|move|p2a: Ninetales|Blizzard|p1a: Whimsicott|[spread] p1a,p1b
+|-supereffective|p1a: Whimsicott|1
+|-supereffective|p1b: Regidrago|1
+|-crit|p1b: Regidrago
+|-damage|p1a: Whimsicott|0 fnt
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1a: Whimsicott
+|faint|p1b: Regidrago
+|
+|win|StockvishTyranitar

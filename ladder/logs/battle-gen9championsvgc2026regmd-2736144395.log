@@ -1,0 +1,194 @@
+|t:|1798573259
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2111
+|player|p2|Opponent|169|1937
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798573329
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, M|149/149
+|switch|p1b: Staraptor|Staraptor, L50, M|192/192
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: arcaninehisui|Arcanine-Hisui, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: arcaninehisui|atk|1
+|turn|1
+|
+|t:|1798573345
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|move|p1a: Ninetales|Blizzard|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Raichu|39/100
+|-damage|p2b: Gholdengo|85/100
+|-status|p2a: Raichu|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798573360
+|move|p1b: Staraptor|Protect||[still]
+|-fail|p1b: Staraptor
+|cant|p2a: Raichu|frz
+|move|p1a: Ninetales|Blizzard|p2b: Gholdengo|[spread] p2a,p2b
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: Raichu|0 fnt
+|-damage|p2b: Gholdengo|70/100
+|faint|p2a: Raichu
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798573375
+|switch|p2a: arcaninehisui|Arcanine-Hisui, L50, M|100/100
+|turn|3
+|
+|t:|1798573390
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: arcaninehisui|Protect|p2a: arcaninehisui
+|-singleturn|p2a: arcaninehisui|Protect
+|move|p1a: Ninetales|Blizzard|p2b: Gholdengo|[spread] p2b
+|-activate|p2a: arcaninehisui|move: Protect
+|-resisted|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|54/100
+|move|p2b: Gholdengo|Nasty Plot|p2b: Gholdengo
+|-boost|p2b: Gholdengo|spa|2
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798573406
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|move|p2a: arcaninehisui|Protect||[still]
+|-fail|p2a: arcaninehisui
+|move|p1a: Ninetales|Blizzard|p2a: arcaninehisui|[spread] p2a,p2b
+|-resisted|p2a: arcaninehisui|1
+|-resisted|p2b: Gholdengo|1
+|-damage|p2a: arcaninehisui|75/100
+|-damage|p2b: Gholdengo|39/100
+|-status|p2b: Gholdengo|frz
+|cant|p2b: Gholdengo|frz
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798573421
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|cant|p2b: Gholdengo|frz
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|9/100 frz
+|move|p1a: Ninetales|Encore||[still]
+|-fail|p1a: Ninetales
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798573436
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|move|p1a: Ninetales|Blizzard|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798573437
+|switch|p2b: arcaninehisui|Arcanine-Hisui, L50, M|75/100
+|turn|7
+|
+|t:|1798573452
+|switch|p1b: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Ninetales|Encore|p2a: Staraptor
+|-start|p2a: Staraptor|Encore
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p2b: arcaninehisui|Head Smash|p1b: Basculegion
+|-damage|p1b: Basculegion|2/195
+|
+|upkeep
+|turn|8
+|
+|t:|1798573467
+|switch|p1a: Staraptor|Staraptor-Mega, L50, M|192/192
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: arcaninehisui|Protect|p2b: arcaninehisui
+|-singleturn|p2b: arcaninehisui|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: arcaninehisui
+|-activate|p2b: arcaninehisui|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798573483
+|move|p2a: Staraptor|Protect||[still]
+|-fail|p2a: Staraptor
+|move|p2b: arcaninehisui|Protect|p2b: arcaninehisui
+|-singleturn|p2b: arcaninehisui|Protect
+|move|p1b: Basculegion|Aqua Jet|p2b: arcaninehisui
+|-activate|p2b: arcaninehisui|move: Protect
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-crit|p2a: Staraptor
+|-damage|p2a: Staraptor|4/100
+|-damage|p1a: Staraptor|132/192|[from] Recoil
+|
+|-end|p2a: Staraptor|Encore
+|upkeep
+|turn|10
+|
+|t:|1798573497
+|move|p2b: arcaninehisui|Extreme Speed|p1a: Staraptor
+|-damage|p1a: Staraptor|85/192
+|move|p1b: Basculegion|Aqua Jet|p2b: arcaninehisui
+|-supereffective|p2b: arcaninehisui|2
+|-damage|p2b: arcaninehisui|0 fnt
+|faint|p2b: arcaninehisui
+|move|p1a: Staraptor|Brave Bird|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1a: Staraptor|82/192|[from] Recoil
+|
+|win|StockvishDragonite

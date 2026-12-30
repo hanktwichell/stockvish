@@ -1,0 +1,227 @@
+|t:|1798453631
+|gametype|doubles
+|player|p1|Opponent|169|1961
+|player|p2|StockvishSalamence|102|2047
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Indeedee, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798453639
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|100/100
+|switch|p1b: Metagross|Metagross, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798453642
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|detailschange|p1b: Metagross|Metagross-Mega, L50
+|-mega|p1b: Metagross|Metagross|Metagrossite
+|move|p1b: Metagross|Body Press|p2a: Farigiraf
+|-damage|p2a: Farigiraf|156/224
+|move|p1a: Arcanine|Head Smash|p2a: Farigiraf|[miss]
+|-miss|p1a: Arcanine|p2a: Farigiraf
+|move|p2b: Dragonite|Dragon Pulse|p1a: Arcanine
+|-damage|p1a: Arcanine|37/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798453646
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1a: Milotic|Milotic, L50, F|100/100
+|move|p2b: Dragonite|Heat Wave|p1a: Milotic|[spread] p1a
+|-miss|p2b: Dragonite|p1b: Metagross
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|92/100
+|move|p1b: Metagross|Body Press|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-enditem|p2a: Kingambit|Chople Berry|[eat]
+|-enditem|p2a: Kingambit|Chople Berry|[weaken]
+|-damage|p2a: Kingambit|93/207
+|
+|-heal|p1a: Milotic|98/100|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798453649
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p1a: Milotic|Ice Beam|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|186/210
+|
+|-heal|p1a: Milotic|100/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798453652
+|switch|p1b: Indeedee|Indeedee, L50, M|100/100
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|faint|p1b: Indeedee
+|move|p1a: Milotic|Scald|p2a: Kingambit
+|-damage|p2a: Kingambit|38/207
+|-status|p2a: Kingambit|brn
+|move|p2b: Basculegion|Liquidation|p1a: Milotic
+|-resisted|p1a: Milotic|1
+|-crit|p1a: Milotic
+|-damage|p1a: Milotic|48/100
+|-unboost|p1a: Milotic|def|1
+|-ability|p1a: Milotic|Competitive|boost
+|-boost|p1a: Milotic|spa|2
+|
+|-heal|p1a: Milotic|53/100|[from] item: Leftovers
+|-damage|p2a: Kingambit|26/207 brn|[from] brn
+|upkeep
+|
+|t:|1798453652
+|switch|p1b: Metagross|Metagross-Mega, L50|100/100
+|turn|5
+|
+|t:|1798453655
+|switch|p2b: Farigiraf|Farigiraf, L50, M|156/224
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Metagross
+|-activate|p1b: Metagross|move: Protect
+|move|p1a: Milotic|Scald|p2b: Farigiraf
+|-damage|p2b: Farigiraf|66/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|122/224|[from] item: Sitrus Berry
+|
+|-heal|p1a: Milotic|59/100|[from] item: Leftovers
+|-damage|p2a: Kingambit|14/207 brn|[from] brn
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798453657
+|move|p1b: Metagross|Body Press|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p1a: Milotic|Scald|p2b: Farigiraf
+|-damage|p2b: Farigiraf|23/224
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|-heal|p1a: Milotic|65/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798453658
+|switch|p2a: Basculegion|Basculegion, L50, M|186/210
+|turn|7
+|
+|t:|1798453660
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Metagross|Protect||[still]
+|-fail|p1b: Metagross
+|
+|-heal|p1a: Milotic|71/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798453662
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|37/100
+|move|p2b: Farigiraf|Psychic|p1a: Milotic
+|-damage|p1a: Milotic|49/100
+|move|p1a: Milotic|Scald|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|123/210
+|move|p2a: Basculegion|Last Respects|p1b: Arcanine
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p1a: Milotic|55/100|[from] item: Leftovers
+|-fieldend|move: Psychic Terrain
+|upkeep
+|
+|t:|1798453663
+|switch|p1b: Metagross|Metagross-Mega, L50|100/100
+|turn|9
+|
+|t:|1798453665
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Metagross|Protect|p1b: Metagross
+|-singleturn|p1b: Metagross|Protect
+|move|p1a: Milotic|Scald|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p1a: Milotic|61/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798453668
+|switch|p2b: Dragonite|Dragonite-Mega, L50, M|168/168
+|move|p1b: Metagross|Protect||[still]
+|-fail|p1b: Metagross
+|move|p1a: Milotic|Scald|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|57/210
+|move|p2a: Basculegion|Last Respects|p1b: Metagross
+|-supereffective|p1b: Metagross|1
+|-damage|p1b: Metagross|0 fnt
+|faint|p1b: Metagross
+|
+|-heal|p1a: Milotic|67/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|turn|11
+|
+|t:|1798453671
+|move|p1a: Milotic|Protect|p1a: Milotic
+|-singleturn|p1a: Milotic|Protect
+|move|p2b: Dragonite|Dragon Pulse|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|move|p2a: Basculegion|Last Respects|p1a: Milotic
+|-activate|p1a: Milotic|move: Protect
+|
+|-heal|p1a: Milotic|73/100|[from] item: Leftovers
+|upkeep
+|turn|12
+|
+|t:|1798453673
+|move|p2b: Dragonite|Heat Wave|p1a: Milotic
+|-resisted|p1a: Milotic|1
+|-damage|p1a: Milotic|62/100
+|move|p2a: Basculegion|Last Respects|p1a: Milotic
+|-damage|p1a: Milotic|0 fnt
+|faint|p1a: Milotic
+|
+|win|StockvishSalamence

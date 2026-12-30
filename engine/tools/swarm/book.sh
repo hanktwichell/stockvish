@@ -8,7 +8,8 @@ cd "$(dirname "$0")/../.."; R=$PWD; D=$(cd "$1"; pwd) T=$2 N=$3; shift 3; C=$R/d
 export CARGO_TARGET_DIR=$D/target CARGO_PROFILE_RELEASE_LTO=off CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16 CARGO_PROFILE_RELEASE_DEBUG=0
 cargo build --release --bin previewbook --bin teameval
 export VGC_EVAL_WEIGHTS=$C/vnet_v16.json VGC_HUMAN=$C/human_policy_v16.json
-S=search:50:hp=0.9:mr=4/0.5/1:rp=$C/reply_v17.json:ag=1:te=5:st=greedy
+# 200 ms: since v1.13 the search keeps to its time, and 50 ms is far too short for it (docs/ENGINE.md, Dec 28)
+S=search:200:hp=0.9:mr=4/0.5/1:rp=$C/reply_v17.json:ag=1:te=5:st=greedy
 awk -v n="$N" '/^===/ {on = index($0, n) > 0} on' "$T" > $O/team.txt
 [ "$(grep -c '^===' $O/team.txt)" = 1 ] || { echo "NAME must fit one team"; exit 1; }
 for l; do for f in $F/$l-*.txt; do echo "=== [gen9championsvgc2026regmd] $(basename $f .txt) ==="; echo; grep -v '^#' $f; echo; done; done > $O/foes.txt

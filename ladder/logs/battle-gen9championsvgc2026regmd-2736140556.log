@@ -1,0 +1,153 @@
+|t:|1798572705
+|gametype|doubles
+|player|p1|Stockvishy|101|1829
+|player|p2|Opponent|169|2008
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Golisopod, L50, F|
+|poke|p2|Excadrill, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798572714
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, M|215/215
+|switch|p1b: Rillaboom|Rillaboom, L50, M|199/199
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Excadrill|Excadrill, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798572718
+|switch|p2a: Golisopod|Golisopod, L50, F|100/100
+|move|p1b: Rillaboom|Fake Out|p2a: Golisopod
+|-damage|p2a: Golisopod|88/100
+|move|p2b: Excadrill|Iron Head|p1a: Annihilape
+|-damage|p1a: Annihilape|133/215
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-heal|p1a: Annihilape|146/215|[from] Grassy Terrain
+|-heal|p2a: Golisopod|94/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798572723
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|184/184
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, F
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2b: Excadrill|Iron Head|p1a: Annihilape
+|-damage|p1a: Annihilape|91/215
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|144/215|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Drain Punch|p2b: Excadrill
+|-supereffective|p2b: Excadrill|1
+|-enditem|p2b: Excadrill|Focus Sash
+|-damage|p2b: Excadrill|1/100
+|-heal|p1a: Annihilape|215/215|[from] drain|[of] p2b: Excadrill
+|move|p2a: Golisopod|Iron Head|p1a: Annihilape
+|-damage|p1a: Annihilape|136/215
+|
+|-heal|p2b: Excadrill|6/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|149/215|[from] Grassy Terrain
+|-heal|p2a: Golisopod|100/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798572729
+|move|p2b: Excadrill|Iron Head|p1a: Annihilape
+|-damage|p1a: Annihilape|91/215
+|move|p1b: Arcanine|Flare Blitz|p2a: Golisopod
+|-supereffective|p2a: Golisopod|2
+|-damage|p2a: Golisopod|0 fnt
+|faint|p2a: Golisopod
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|
+|-heal|p2b: Excadrill|12/100|[from] Grassy Terrain
+|-heal|p1a: Annihilape|104/215|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798572730
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|turn|4
+|
+|t:|1798572736
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p1b: Arcanine|Extreme Speed|p2a: Regidrago
+|-damage|p2a: Regidrago|69/100
+|move|p2a: Regidrago|Dragon Energy|p1a: Annihilape|[spread] p1b
+|-activate|p1a: Annihilape|move: Protect
+|-crit|p1b: Arcanine
+|-damage|p1b: Arcanine|12/184
+|move|p2b: Excadrill|Iron Head|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|
+|-heal|p2a: Regidrago|75/100|[from] Grassy Terrain
+|-heal|p2b: Excadrill|18/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|23/184|[from] Grassy Terrain
+|-heal|p1a: Annihilape|117/215|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798572742
+|move|p1b: Arcanine|Extreme Speed|p2b: Excadrill
+|-resisted|p2b: Excadrill|1
+|-damage|p2b: Excadrill|0 fnt
+|faint|p2b: Excadrill
+|move|p2a: Regidrago|Dragon Energy|p1a: Annihilape|[spread] p1a,p1b
+|-damage|p1a: Annihilape|33/215
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p1a: Annihilape|Rage Fist|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-heal|p1a: Annihilape|46/215|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798572743
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|6
+|
+|t:|1798572745
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Rillaboom|Fake Out|p1a: Annihilape
+|-immune|p1a: Annihilape
+|move|p1a: Annihilape|Rage Fist|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|
+|-heal|p1a: Annihilape|59/215|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798572747
+|move|p2b: Sneasler|Gunk Shot|p1b: Rillaboom|[miss]
+|-miss|p2b: Sneasler|p1b: Rillaboom
+|move|p1a: Annihilape|Rage Fist|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|win|Stockvishy

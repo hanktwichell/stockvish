@@ -1,0 +1,172 @@
+|t:|1798460580
+|gametype|doubles
+|player|p1|Opponent|169|2004
+|player|p2|StockvishTyranitar|265|1992
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798460588
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798460590
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Charizard|Weather Ball|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798460593
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2a: Farigiraf|Helping Hand|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798460595
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Farigiraf|Psychic|p1a: Whimsicott
+|-damage|p1a: Whimsicott|53/100
+|move|p1b: Farigiraf|Thunderbolt|p2b: Kingambit
+|-damage|p2b: Kingambit|144/207
+|move|p1a: Whimsicott|Moonblast|p2b: Kingambit
+|-damage|p2b: Kingambit|74/207
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798460598
+|switch|p1b: Charizard|Charizard-Mega-Y, L50, F|100/100
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Charizard
+|-crit|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|move|p2a: Farigiraf|Psychic|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798460598
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798460601
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|move|p2a: Farigiraf|Psychic|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-weather|none
+|-fieldend|move: Trick Room
+|upkeep
+|turn|6
+|
+|t:|1798460603
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2b: Kingambit
+|move|p1b: Regidrago|Dragon Energy|p2a: Farigiraf|[spread] p2a,p2b
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Farigiraf|61/224
+|-damage|p2b: Kingambit|0 fnt
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|117/224|[from] item: Sitrus Berry
+|faint|p2b: Kingambit
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798460604
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|7
+|
+|t:|1798460607
+|move|p2a: Farigiraf|Psychic|p1b: Regidrago
+|-damage|p1b: Regidrago|66/100
+|move|p1a: Farigiraf|Psychic Noise|p2b: Sneasler
+|-supereffective|p2b: Sneasler|2
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Regidrago|Dragon Energy|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798460609
+|switch|p2a: Dragonite|Dragonite, L50, F|168/168
+|turn|8
+|
+|t:|1798460611
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Regidrago|Protect|p1b: Regidrago
+|-singleturn|p1b: Regidrago|Protect
+|move|p1a: Farigiraf|Psychic Noise|p2a: Dragonite
+|-damage|p2a: Dragonite|139/168
+|-start|p2a: Dragonite|move: Heal Block
+|move|p2a: Dragonite|Dragon Pulse|p1b: Regidrago
+|-activate|p1b: Regidrago|move: Protect
+|
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|9
+|
+|t:|1798460613
+|move|p1a: Farigiraf|Thunderbolt|p2a: Dragonite
+|-damage|p2a: Dragonite|95/168
+|move|p1b: Regidrago|Dragon Energy|p2a: Dragonite
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|0 fnt
+|faint|p2a: Dragonite
+|
+|win|Opponent

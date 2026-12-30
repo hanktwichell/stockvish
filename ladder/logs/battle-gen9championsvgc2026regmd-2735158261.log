@@ -1,0 +1,140 @@
+|t:|1798393112
+|gametype|doubles
+|player|p1|Stockvishy|170|1750
+|player|p2|Opponent|170|1610
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Metagross, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Charizard, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p2|Politoed, L50, M|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Dragapult, L50, F|
+|teampreview|4
+|
+|t:|1798393120
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|155/155
+|switch|p1b: Regidrago|Regidrago, L50|277/277
+|switch|p2a: Golisopod|Golisopod, L50, M|100/100
+|switch|p2b: Dragapult|Dragapult, L50, F|100/100
+|turn|1
+|
+|t:|1798393123
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Golisopod|Protect|p2a: Golisopod
+|-singleturn|p2a: Golisopod|Protect
+|move|p2b: Dragapult|Dragon Darts|p1a: Charizard
+|-damage|p1a: Charizard|98/155
+|-anim|p2b: Dragapult|Dragon Darts|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|115/277
+|move|p1a: Charizard|Heat Wave|p2b: Dragapult|[spread] p2b
+|-activate|p2a: Golisopod|move: Protect
+|-resisted|p2b: Dragapult|1
+|-damage|p2b: Dragapult|48/100
+|-status|p2b: Dragapult|brn
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragapult|[spread] p2b
+|-activate|p2a: Golisopod|move: Protect
+|-supereffective|p2b: Dragapult|1
+|-damage|p2b: Dragapult|0 fnt
+|faint|p2b: Dragapult
+|-damage|p1b: Regidrago|88/277|[from] item: Life Orb
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798393123
+|switch|p2b: Annihilape|Annihilape, L50, F|100/100
+|turn|2
+|
+|t:|1798393126
+|switch|p1b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p1b: Indeedee
+|switch|p2b: Politoed|Politoed, L50, M|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2b: Politoed
+|detailschange|p2a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2a: Golisopod|Golisopod|Golisopite
+|move|p2a: Golisopod|Sucker Punch||[still]
+|-fail|p2a: Golisopod
+|move|p1a: Charizard|Weather Ball|p2a: Golisopod
+|-damage|p2a: Golisopod|45/100
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798393128
+|move|p1b: Indeedee|Follow Me|p1b: Indeedee
+|-singleturn|p1b: Indeedee|move: Follow Me
+|move|p2b: Politoed|Muddy Water|p1b: Indeedee|[spread] p1a,p1b
+|-supereffective|p1a: Charizard|1
+|-damage|p1a: Charizard|0 fnt
+|-damage|p1b: Indeedee|111/177
+|faint|p1a: Charizard
+|move|p2a: Golisopod|Leech Life|p1b: Indeedee
+|-supereffective|p1b: Indeedee|1
+|-damage|p1b: Indeedee|0 fnt
+|-heal|p2a: Golisopod|76/100|[from] drain|[of] p1b: Indeedee
+|-damage|p2a: Golisopod|59/100|[from] item: Rocky Helmet|[of] p1b: Indeedee
+|faint|p1b: Indeedee
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798393131
+|switch|p1a: Whimsicott|Whimsicott, L50, F|137/137
+|switch|p1b: Regidrago|Regidrago, L50|88/277
+|turn|4
+|
+|t:|1798393133
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Politoed|Muddy Water|p1a: Whimsicott|[spread] p1b
+|-activate|p1a: Whimsicott|move: Protect
+|-resisted|p1b: Regidrago|1
+|-damage|p1b: Regidrago|21/277
+|move|p1b: Regidrago|Draco Meteor|p2b: Politoed
+|-damage|p2b: Politoed|0 fnt
+|-unboost|p1b: Regidrago|spa|2
+|faint|p2b: Politoed
+|-damage|p1b: Regidrago|0 fnt|[from] item: Life Orb
+|faint|p1b: Regidrago
+|move|p2a: Golisopod|Leech Life|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|upkeep
+|
+|t:|1798393133
+|switch|p2b: Annihilape|Annihilape, L50, F|100/100
+|turn|5
+|
+|t:|1798393135
+|move|p1a: Whimsicott|Moonblast|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|52/100
+|move|p2b: Annihilape|Drain Punch|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|105/137
+|-heal|p2b: Annihilape|60/100|[from] drain|[of] p1a: Whimsicott
+|move|p2a: Golisopod|Iron Head|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|win|Opponent

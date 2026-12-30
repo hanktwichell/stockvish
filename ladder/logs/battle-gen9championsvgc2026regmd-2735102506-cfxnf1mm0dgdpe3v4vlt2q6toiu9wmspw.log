@@ -1,0 +1,176 @@
+|t:|1798383280
+|gametype|doubles
+|player|p1|Opponent|miku-ground|1952
+|player|p2|StockvishDragonite|102|2011
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Volcarona, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798383361
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|switch|p1b: Floette|Floette-Eternal, L50, F|100/100
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|switch|p2b: Regidrago|Regidrago, L50|277/277
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|1
+|
+|t:|1798383384
+|detailschange|p1b: Floette|Floette-Mega, L50, F
+|-mega|p1b: Floette|Floette|Floettite
+|-ability|p1b: Floette|Fairy Aura
+|move|p1a: Rillaboom|Fake Out|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|185/198
+|move|p2b: Regidrago|Earth Power|p1b: Floette
+|-damage|p1b: Floette|76/100
+|-damage|p2b: Regidrago|250/277|[from] item: Life Orb
+|move|p1b: Floette|Moonblast|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|cant|p2a: Heatran|flinch
+|
+|-heal|p1b: Floette|82/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|197/198|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798383386
+|switch|p2b: Staraptor|Staraptor, L50, M|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Floette|atk|1
+|turn|2
+|
+|t:|1798383412
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|31/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|-enditem|p1a: Incineroar|Sitrus Berry|[eat]
+|-heal|p1a: Incineroar|56/100|[from] item: Sitrus Berry
+|move|p2a: Heatran|Heat Wave|p1a: Incineroar|[spread] p1a
+|-activate|p1b: Floette|move: Protect
+|-resisted|p1a: Incineroar|1
+|-damage|p1a: Incineroar|39/100
+|
+|-heal|p1b: Floette|88/100|[from] Grassy Terrain
+|-heal|p2a: Heatran|198/198|[from] Grassy Terrain
+|-heal|p1a: Incineroar|45/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798383440
+|switch|p2b: Basculegion|Basculegion, L50, M|227/227
+|move|p1a: Incineroar|Fake Out|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|190/198
+|move|p1b: Floette|Moonblast|p2b: Basculegion
+|-damage|p2b: Basculegion|80/227
+|cant|p2a: Heatran|flinch
+|
+|-heal|p1b: Floette|94/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|94/227|[from] Grassy Terrain
+|-heal|p2a: Heatran|198/198|[from] Grassy Terrain
+|-heal|p1a: Incineroar|51/100|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798383466
+|move|p1b: Floette|Protect|p1b: Floette
+|-singleturn|p1b: Floette|Protect
+|move|p2b: Basculegion|Wave Crash|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|faint|p1a: Incineroar
+|-damage|p2b: Basculegion|60/227|[from] Recoil
+|move|p2a: Heatran|Heat Wave|p1b: Floette
+|-activate|p1b: Floette|move: Protect
+|
+|-heal|p1b: Floette|100/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|74/227|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798383468
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798383487
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Floette|Moonblast|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-heal|p2b: Basculegion|88/227|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798383503
+|switch|p2a: Staraptor|Staraptor-Mega, L50, M|189/189
+|move|p1a: Basculegion|Wave Crash|p2a: Staraptor
+|-damage|p2a: Staraptor|59/189
+|-damage|p1a: Basculegion|77/100|[from] Recoil
+|move|p1b: Floette|Dazzling Gleam|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Staraptor|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2a: Staraptor
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798383505
+|switch|p2a: Heatran|Heatran, L50, F|198/198
+|turn|7
+|
+|t:|1798383508
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Basculegion|Wave Crash|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Floette|Moonblast|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798383510
+|move|p1a: Basculegion|Wave Crash|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|-damage|p1a: Basculegion|44/100|[from] Recoil
+|
+|win|Opponent

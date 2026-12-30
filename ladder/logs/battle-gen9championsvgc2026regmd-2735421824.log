@@ -1,0 +1,116 @@
+|t:|1798439843
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1947
+|player|p2|Opponent|lady|1874
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798439851
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p1b: Milotic|Milotic, L50, M|202/202
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|100/100
+|turn|1
+|
+|t:|1798439854
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Zap Cannon|p1a: Arcanine
+|-crit|p1a: Arcanine
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/172
+|-status|p1a: Arcanine|par
+|move|p2a: Heatran|Power Gem|p1a: Arcanine
+|-supereffective|p1a: Arcanine|1
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|-damage|p2a: Heatran|90/100|[from] item: Life Orb
+|move|p1b: Milotic|Hypnosis|p2a: Heatran
+|-status|p2a: Heatran|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1798439855
+|switch|p1a: Staraptor|Staraptor, L50, F|162/162
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Heatran|atk|1
+|-unboost|p2b: Raichu|atk|1
+|turn|2
+|
+|t:|1798439858
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2b: Raichu|Zap Cannon|p1a: Staraptor
+|-supereffective|p1a: Staraptor|1
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|move|p1b: Milotic|Hypnosis|p2b: Raichu
+|-status|p2b: Raichu|slp|[from] move: Hypnosis
+|
+|upkeep
+|
+|t:|1798439859
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|turn|3
+|
+|t:|1798439861
+|move|p2a: Rillaboom|Fake Out|p1a: Rillaboom
+|-crit|p1a: Rillaboom
+|-damage|p1a: Rillaboom|164/207
+|cant|p1a: Rillaboom|flinch
+|cant|p2b: Raichu|slp
+|move|p1b: Milotic|Hypnosis|p2a: Rillaboom|[miss]
+|-miss|p1b: Milotic|p2a: Rillaboom
+|
+|-heal|p1a: Rillaboom|176/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798439864
+|cant|p2b: Raichu|slp
+|move|p2a: Rillaboom|Wood Hammer|p1b: Milotic
+|-supereffective|p1b: Milotic|1
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|-damage|p2a: Rillaboom|67/100|[from] Recoil
+|move|p1a: Rillaboom|High Horsepower|p2b: Raichu
+|-supereffective|p2b: Raichu|1
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-heal|p2a: Rillaboom|73/100|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|188/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798439865
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|5
+|
+|t:|1798439867
+|move|p2b: Regidrago|Dragon Energy|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|win|Opponent

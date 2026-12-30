@@ -1,0 +1,128 @@
+|t:|1798396475
+|gametype|doubles
+|player|p1|Opponent|265|1402
+|player|p2|Stockvishy|170|1595
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Metagross, L50|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Regidrago, L50|
+|teampreview|4
+|
+|t:|1798396484
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2a: Sneasler|Sneasler, L50, F|155/155
+|switch|p2b: Indeedee|Indeedee-F, L50, F|177/177
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-fieldstart|move: Psychic Terrain|[from] ability: Psychic Surge|[of] p2b: Indeedee
+|-enditem|p2a: Sneasler|Psychic Seed
+|-boost|p2a: Sneasler|spd|1|[from] item: Psychic Seed
+|turn|1
+|
+|t:|1798396487
+|switch|p1a: Latias|Latias, L50, F|100/100
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|
+|upkeep
+|
+|t:|1798396490
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|turn|2
+|
+|t:|1798396496
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Indeedee|Follow Me|p2b: Indeedee
+|-singleturn|p2b: Indeedee|move: Follow Me
+|move|p2a: Sneasler|Close Combat|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p1a: Latias|Mist Ball|p2b: Indeedee
+|-resisted|p2b: Indeedee|1
+|-damage|p2b: Indeedee|138/177
+|
+|upkeep
+|turn|3
+|
+|t:|1798396505
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Indeedee|Helping Hand|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Helping Hand|[of] p2b: Indeedee
+|move|p2a: Sneasler|Close Combat|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1b: Raichu
+|move|p1a: Latias|Mist Ball|p2a: Sneasler
+|-supereffective|p2a: Sneasler|2
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798396507
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Metagross|Metagross, L50|155/155
+|turn|4
+|
+|t:|1798396511
+|switch|p2b: Whimsicott|Whimsicott, L50, F|137/137
+|detailschange|p2a: Metagross|Metagross-Mega, L50
+|-mega|p2a: Metagross|Metagross|Metagrossite
+|move|p2a: Metagross|Stomping Tantrum|p1b: Heatran
+|-supereffective|p1b: Heatran|2
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|move|p1a: Latias|Tailwind|p1a: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|upkeep
+|turn|5
+|
+|t:|1798396513
+|move|p2b: Whimsicott|Encore|p1a: Latias
+|-start|p1a: Latias|Encore
+|move|p1a: Latias|Tailwind||[still]
+|-fail|p1a: Latias
+|move|p2a: Metagross|Iron Head|p1a: Latias
+|-damage|p1a: Latias|49/100
+|-enditem|p1a: Latias|Sitrus Berry|[eat]
+|-heal|p1a: Latias|74/100|[from] item: Sitrus Berry
+|
+|-fieldend|move: Psychic Terrain
+|upkeep
+|turn|6
+|
+|t:|1798396516
+|move|p1a: Latias|Tailwind||[still]
+|-fail|p1a: Latias
+|move|p2b: Whimsicott|Moonblast|p1a: Latias
+|-supereffective|p1a: Latias|1
+|-damage|p1a: Latias|15/100
+|move|p2a: Metagross|Iron Head|p1a: Latias
+|-damage|p1a: Latias|0 fnt
+|faint|p1a: Latias
+|
+|win|Stockvishy

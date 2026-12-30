@@ -1,0 +1,168 @@
+|t:|1798626813
+|gametype|doubles
+|player|p1|Opponent|1|2015
+|player|p2|Stockvishy|101|2015
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798626822
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Annihilape|Annihilape, L50, F|215/215
+|switch|p2b: Raichu|Raichu, L50, F|161/161
+|turn|1
+|
+|t:|1798626824
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Golisopod|Golisopod-Mega, L50, F
+|-mega|p1b: Golisopod|Golisopod|Golisopite
+|move|p2b: Raichu|Fake Out|p1a: Regidrago
+|-damage|p1a: Regidrago|90/100
+|cant|p1a: Regidrago|flinch
+|move|p2a: Annihilape|Bulk Up|p2a: Annihilape
+|-boost|p2a: Annihilape|atk|1
+|-boost|p2a: Annihilape|def|1
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|upkeep
+|turn|2
+|
+|t:|1798626827
+|move|p1b: Golisopod|Sucker Punch|p2a: Annihilape
+|-damage|p2a: Annihilape|113/215
+|move|p1a: Regidrago|Draco Meteor|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2a: Annihilape
+|move|p2b: Raichu|Zap Cannon|p1b: Golisopod
+|-damage|p1b: Golisopod|48/100
+|-status|p1b: Golisopod|par
+|
+|upkeep
+|
+|t:|1798626827
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|184/184
+|turn|3
+|
+|t:|1798626829
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|183/183
+|move|p1b: Golisopod|Sucker Punch||[still]
+|-fail|p1b: Golisopod
+|move|p2a: Arcanine|Flare Blitz|p1b: Golisopod
+|-supereffective|p1b: Golisopod|2
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|
+|upkeep
+|
+|t:|1798626830
+|switch|p1b: Regidrago|Regidrago, L50|90/100
+|turn|4
+|
+|t:|1798626832
+|move|p1a: Sneasler|Fake Out|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|171/184
+|-status|p2a: Arcanine|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|move|p2b: Kingambit|Sucker Punch|p1b: Regidrago
+|-damage|p1b: Regidrago|33/100
+|-damage|p2b: Kingambit|165/183|[from] item: Life Orb
+|move|p1b: Regidrago|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|77/183
+|cant|p2a: Arcanine|flinch
+|
+|-damage|p2a: Arcanine|148/184 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798626834
+|switch|p1a: Farigiraf|Farigiraf, L50, F|100/100
+|move|p2b: Kingambit|Sucker Punch||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Sucker Punch|[of] p2b: Kingambit
+|move|p1b: Regidrago|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|move|p2a: Arcanine|Head Smash|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-damage|p2a: Arcanine|125/184 psn|[from] psn
+|upkeep
+|
+|t:|1798626835
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Raichu|Raichu-Mega-Y, L50, F|161/161
+|turn|6
+|
+|t:|1798626837
+|move|p1b: Sneasler|Fake Out|p2b: Raichu
+|-damage|p2b: Raichu|130/161
+|cant|p2b: Raichu|flinch
+|move|p2a: Arcanine|Flare Blitz|p1b: Sneasler
+|-enditem|p1b: Sneasler|Focus Sash
+|-damage|p1b: Sneasler|1/100
+|move|p1a: Farigiraf|Psychic|p2b: Raichu
+|-crit|p2b: Raichu
+|-damage|p2b: Raichu|16/161
+|
+|-damage|p2a: Arcanine|102/184 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798626839
+|move|p2b: Raichu|Zap Cannon|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2a: Arcanine|Flare Blitz|p1a: Farigiraf
+|-damage|p1a: Farigiraf|49/100
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|74/100|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Psychic|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-damage|p2a: Arcanine|79/184 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798626841
+|move|p2a: Arcanine|Extreme Speed||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Extreme Speed|[of] p2a: Arcanine
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-damage|p2a: Arcanine|56/184 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798626843
+|move|p1a: Farigiraf|Psychic|p2a: Arcanine
+|-damage|p2a: Arcanine|0 fnt
+|faint|p2a: Arcanine
+|
+|win|Opponent

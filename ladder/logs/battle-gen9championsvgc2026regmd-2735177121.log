@@ -1,0 +1,144 @@
+|t:|1798396201
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2074
+|player|p2|Opponent|2|2129
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798396209
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|137/137
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Delphox|Delphox, L50, M|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|1
+|
+|t:|1798396212
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Delphox|Delphox-Mega, L50, M
+|-mega|p2a: Delphox|Delphox|Delphoxite
+|move|p2a: Delphox|Encore||[still]
+|-fail|p2a: Delphox
+|move|p1a: Raichu|Zap Cannon|p2b: Sylveon
+|-damage|p2b: Sylveon|42/100
+|-status|p2b: Sylveon|par
+|move|p1b: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798396212
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|2
+|
+|t:|1798396214
+|switch|p1b: Ceruledge|Ceruledge, L50, M|150/150
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Fake Out|p1a: Raichu
+|-activate|p1a: Raichu|move: Protect
+|move|p2a: Delphox|Heat Wave|p1b: Ceruledge|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-start|p1b: Ceruledge|ability: Flash Fire
+|
+|upkeep
+|turn|3
+|
+|t:|1798396217
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p2a: Delphox|Encore|p1a: Raichu
+|-start|p1a: Raichu|Encore
+|move|p1a: Raichu|Protect||[still]
+|-fail|p1a: Raichu
+|move|p1b: Ceruledge|Bitter Blade|p2b: Basculegion
+|-resisted|p2b: Basculegion|1
+|-damage|p2b: Basculegion|54/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798396219
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Delphox|Heat Wave|p1a: Kingambit|[spread] p1a
+|-immune|p1b: Ceruledge|[from] ability: Flash Fire
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|39/207
+|
+|upkeep
+|
+|t:|1798396219
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|5
+|
+|t:|1798396222
+|move|p1a: Kingambit|Sucker Punch|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|54/100
+|move|p2a: Delphox|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|17/100
+|move|p2b: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Kingambit
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|
+|upkeep
+|
+|t:|1798396223
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, F|137/137
+|turn|6
+|
+|t:|1798396225
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Delphox|Psychic|p1b: Ceruledge
+|-damage|p1b: Ceruledge|78/150
+|move|p1a: Raichu|Zap Cannon|p2a: Delphox
+|-damage|p2a: Delphox|37/100
+|-status|p2a: Delphox|par
+|
+|upkeep
+|turn|7
+|
+|t:|1798396228
+|move|p1b: Ceruledge|Shadow Sneak|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1a: Raichu|Zap Cannon|p2a: Delphox
+|-damage|p2a: Delphox|0 fnt
+|faint|p2a: Delphox
+|
+|win|StockvishMetagross

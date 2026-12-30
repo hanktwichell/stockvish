@@ -1,0 +1,128 @@
+|t:|1798523174
+|gametype|doubles
+|player|p1|Opponent|169|1839
+|player|p2|StockvishSalamence|102|2091
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Milotic, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798523182
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, M|137/137
+|switch|p2b: Gholdengo|Gholdengo, L50|164/164
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Gholdengo|atk|1
+|turn|1
+|
+|t:|1798523186
+|switch|p1b: Garchomp|Garchomp, L50, F|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1b: Garchomp
+|-immune|p1b: Garchomp
+|move|p1a: Gholdengo|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|
+|upkeep
+|
+|t:|1798523187
+|switch|p2b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Gholdengo|atk|1
+|-unboost|p1b: Garchomp|atk|1
+|turn|2
+|
+|t:|1798523191
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Garchomp|Stomping Tantrum|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Garchomp
+|-damage|p1b: Garchomp|43/100
+|-damage|p2b: Staraptor|142/162|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-damage|p2b: Staraptor|107/162|[from] Recoil
+|
+|-heal|p1b: Garchomp|49/100|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798523194
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|157/172
+|move|p2a: Raichu|Focus Blast|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|
+|-heal|p1b: Garchomp|55/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|167/172|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798523200
+|move|p2a: Raichu|Focus Blast|p1b: Garchomp
+|-damage|p1b: Garchomp|1/100
+|move|p1b: Garchomp|Stomping Tantrum|p2b: Arcanine
+|-supereffective|p2b: Arcanine|2
+|-damage|p2b: Arcanine|0 fnt
+|faint|p2b: Arcanine
+|-damage|p1b: Garchomp|0 fnt|[from] item: Life Orb
+|faint|p1b: Garchomp
+|move|p1a: Rillaboom|Wood Hammer|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|-damage|p1a: Rillaboom|78/100|[from] Recoil
+|
+|-heal|p1a: Rillaboom|84/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798523201
+|switch|p2a: Staraptor|Staraptor, L50, M|107/162
+|switch|p1b: Gholdengo|Gholdengo, L50|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Gholdengo|atk|1
+|turn|5
+|
+|t:|1798523203
+|switch|p1a: Staraptor|Staraptor, L50, F|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Staraptor|atk|1
+|move|p2a: Staraptor|Brave Bird|p1a: Staraptor
+|-crit|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|faint|p1a: Staraptor
+|-damage|p2a: Staraptor|45/162|[from] Recoil
+|move|p1b: Gholdengo|Make It Rain|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|-unboost|p1b: Gholdengo|spa|2
+|faint|p2a: Staraptor
+|
+|win|Opponent

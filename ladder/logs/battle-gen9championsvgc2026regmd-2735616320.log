@@ -1,0 +1,231 @@
+|t:|1798479898
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1967
+|player|p2|Opponent|169|1811
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|teampreview|4
+|
+|t:|1798479906
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798479908
+|switch|p1b: Farigiraf|Farigiraf, L50, M|224/224
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Kingambit|Iron Head|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798479910
+|move|p2a: Ninetales|Aurora Veil|p2a: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p2b: Salamence|Hyper Voice|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|171/207
+|-damage|p1b: Farigiraf|152/224
+|move|p1a: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798479911
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|turn|3
+|
+|t:|1798479913
+|move|p1b: Farigiraf|Helping Hand|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Helping Hand|[of] p1b: Farigiraf
+|move|p1a: Kingambit|Low Kick|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|move|p2b: Salamence|Hyper Voice|p1b: Farigiraf|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|130/207
+|-damage|p1b: Farigiraf|85/224
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|141/224|[from] item: Sitrus Berry
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798479914
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|4
+|
+|t:|1798479916
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Salamence
+|-damage|p2b: Salamence|59/100
+|move|p1b: Farigiraf|Psychic|p2b: Salamence
+|-damage|p2b: Salamence|34/100
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|26/207
+|move|p2b: Salamence|Hyper Voice|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Farigiraf|68/224
+|faint|p1a: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Farigiraf|82/224|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798479919
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798479922
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1b: Farigiraf|Psychic|p2a: Rillaboom
+|-damage|p2a: Rillaboom|82/100
+|move|p2a: Rillaboom|Wood Hammer|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-enditem|p1a: Basculegion|Focus Sash
+|-damage|p1a: Basculegion|1/210
+|-damage|p2a: Rillaboom|49/100|[from] Recoil
+|move|p1a: Basculegion|Last Respects|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-weather|none
+|-heal|p1b: Farigiraf|96/224|[from] Grassy Terrain
+|-heal|p1a: Basculegion|14/210|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|55/100|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798479924
+|move|p1a: Basculegion|Aqua Jet|p2b: Salamence
+|-resisted|p2b: Salamence|1
+|-damage|p2b: Salamence|27/100
+|move|p1b: Farigiraf|Psychic|p2b: Salamence
+|-damage|p2b: Salamence|4/100
+|move|p2a: Rillaboom|High Horsepower|p1a: Basculegion
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|move|p2b: Salamence|Tailwind|p2b: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p1b: Farigiraf|110/224|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|60/100|[from] Grassy Terrain
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798479924
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|7
+|
+|t:|1798479927
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Salamence|Draco Meteor|p1b: Farigiraf
+|-damage|p1b: Farigiraf|2/224
+|-unboost|p2b: Salamence|spa|2
+|move|p2a: Rillaboom|High Horsepower|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|-heal|p1b: Farigiraf|16/224|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|66/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798479929
+|move|p1b: Farigiraf|Protect|p1b: Farigiraf
+|-singleturn|p1b: Farigiraf|Protect
+|move|p1a: Sneasler|Dire Claw|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-crit|p2a: Rillaboom
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1a: Sneasler|140/155|[from] item: Life Orb
+|move|p2b: Salamence|Hyper Voice|p1a: Sneasler|[spread] p1a
+|-activate|p1b: Farigiraf|move: Protect
+|-supereffective|p1a: Sneasler|1
+|-damage|p1a: Sneasler|56/155
+|
+|-heal|p1b: Farigiraf|30/224|[from] Grassy Terrain
+|-heal|p1a: Sneasler|65/155|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|9
+|
+|t:|1798479931
+|move|p1b: Farigiraf|Protect||[still]
+|-fail|p1b: Farigiraf
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|10
+|
+|t:|1798479933
+|move|p2b: Salamence|Protect|p2b: Salamence
+|-singleturn|p2b: Salamence|Protect
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p1b: Farigiraf|Psychic|p2b: Salamence
+|-activate|p2b: Salamence|move: Protect
+|
+|upkeep
+|turn|11
+|
+|t:|1798479935
+|move|p2b: Salamence|Protect||[still]
+|-fail|p2b: Salamence
+|move|p1a: Sneasler|Protect||[still]
+|-fail|p1a: Sneasler
+|move|p1b: Farigiraf|Psychic|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|win|StockvishTyranitar

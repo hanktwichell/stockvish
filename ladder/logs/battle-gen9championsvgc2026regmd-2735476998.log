@@ -1,0 +1,171 @@
+|t:|1798454319
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1947
+|player|p2|Opponent|169|1926
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Golisopod, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Primarina, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Torkoal, L50, M|
+|teampreview|4
+|
+|t:|1798454327
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Gholdengo|Gholdengo, L50|164/164
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Golisopod|Golisopod, L50, M|100/100
+|turn|1
+|
+|t:|1798454330
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1b
+|-activate|p1a: Gholdengo|move: Protect
+|-damage|p1b: Milotic|120/202
+|move|p1b: Milotic|Hypnosis|p2a: Regidrago|[miss]
+|-miss|p1b: Milotic|p2a: Regidrago
+|move|p2b: Golisopod|Swords Dance|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|2
+|
+|-heal|p1b: Milotic|132/202|[from] item: Leftovers
+|upkeep
+|turn|2
+|
+|t:|1798454334
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-crit|p1a: Gholdengo
+|-damage|p1a: Gholdengo|45/164
+|-damage|p1b: Milotic|35/202
+|move|p1a: Gholdengo|Nasty Plot|p1a: Gholdengo
+|-boost|p1a: Gholdengo|spa|2
+|move|p1b: Milotic|Hypnosis|p2a: Regidrago|[miss]
+|-miss|p1b: Milotic|p2a: Regidrago
+|
+|-heal|p1b: Milotic|47/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798454336
+|detailschange|p2b: Golisopod|Golisopod-Mega, L50, M
+|-mega|p2b: Golisopod|Golisopod|Golisopite
+|move|p1a: Gholdengo|Protect|p1a: Gholdengo
+|-singleturn|p1a: Gholdengo|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] 
+|-activate|p1a: Gholdengo|move: Protect
+|-activate|p1b: Milotic|move: Protect
+|move|p2b: Golisopod|Swords Dance|p2b: Golisopod
+|-boost|p2b: Golisopod|atk|2
+|
+|-heal|p1b: Milotic|59/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798454338
+|move|p1a: Gholdengo|Protect||[still]
+|-fail|p1a: Gholdengo
+|move|p1b: Milotic|Protect||[still]
+|-fail|p1b: Milotic
+|move|p2b: Golisopod|Sucker Punch||[still]
+|-fail|p2b: Golisopod
+|move|p2a: Regidrago|Dragon Energy|p1b: Milotic|[spread] p1a,p1b
+|-resisted|p1a: Gholdengo|1
+|-crit|p1a: Gholdengo
+|-damage|p1a: Gholdengo|0 fnt
+|-damage|p1b: Milotic|0 fnt
+|faint|p1a: Gholdengo
+|faint|p1b: Milotic
+|
+|upkeep
+|
+|t:|1798454338
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p1b: Staraptor|Staraptor, L50, M|162/162
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Golisopod|atk|1
+|turn|5
+|
+|t:|1798454340
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Regidrago|Dragon Energy|p1b: Staraptor|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-enditem|p1a: Arcanine|Focus Sash
+|-damage|p1a: Arcanine|1/172
+|move|p1a: Arcanine|Head Smash|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p2b: Golisopod|Leech Life|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|upkeep
+|
+|t:|1798454341
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|6
+|
+|t:|1798454343
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p2b: Golisopod|Sucker Punch|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|32/100
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|56/100|[from] item: Sitrus Berry
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|7
+|
+|t:|1798454345
+|move|p2b: Golisopod|Leech Life|p1b: Staraptor
+|-resisted|p1b: Staraptor|2
+|-damage|p1b: Staraptor|112/162
+|move|p2a: Farigiraf|Psychic|p1b: Staraptor
+|-supereffective|p1b: Staraptor|1
+|-damage|p1b: Staraptor|14/162
+|move|p1b: Staraptor|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|-boost|p1b: Staraptor|def|1
+|-boost|p1b: Staraptor|spd|1
+|faint|p2a: Farigiraf
+|
+|upkeep
+|
+|t:|1798454346
+|switch|p2a: Primarina|Primarina, L50, M|100/100
+|turn|8
+|
+|t:|1798454348
+|move|p2b: Golisopod|Leech Life|p1b: Staraptor
+|-resisted|p1b: Staraptor|2
+|-damage|p1b: Staraptor|0 fnt
+|faint|p1b: Staraptor
+|
+|win|Opponent

@@ -1,0 +1,159 @@
+|t:|1798419292
+|gametype|doubles
+|player|p1|Opponent|169|2018
+|player|p2|StockvishSalamence|102|2064
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Torkoal, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798419300
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|switch|p2a: Farigiraf|Farigiraf, L50, M|224/224
+|switch|p2b: Dragonite|Dragonite, L50, M|168/168
+|turn|1
+|
+|t:|1798419302
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1b: Regidrago|Dragon Energy|p2b: Dragonite|[spread] p2a
+|-activate|p2b: Dragonite|move: Protect
+|-damage|p2a: Farigiraf|85/224
+|-enditem|p2a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2a: Farigiraf|141/224|[from] item: Sitrus Berry
+|move|p1a: Sneasler|Close Combat|p2a: Farigiraf
+|-damage|p2a: Farigiraf|17/224
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798419305
+|switch|p1b: Golisopod|Golisopod, L50, M|100/100
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-enditem|p1a: Sneasler|Focus Sash
+|-damage|p1a: Sneasler|1/100
+|move|p2b: Dragonite|Dragon Pulse|p1b: Golisopod
+|-damage|p1b: Golisopod|48/100
+|-activate|p1b: Golisopod|ability: Emergency Exit
+|
+|t:|1798419306
+|switch|p1b: Farigiraf|Farigiraf, L50, F|100/100
+|move|p1a: Sneasler|Dire Claw|p2b: Dragonite
+|-damage|p2b: Dragonite|133/168
+|-status|p2b: Dragonite|par
+|
+|upkeep
+|turn|3
+|
+|t:|1798419308
+|move|p2a: Farigiraf|Psychic|p1a: Sneasler
+|-supereffective|p1a: Sneasler|2
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Dragonite|Dragon Pulse|p1b: Farigiraf
+|-damage|p1b: Farigiraf|63/100
+|move|p1b: Farigiraf|Psychic|p2b: Dragonite
+|-damage|p2b: Dragonite|78/168 par
+|
+|upkeep
+|
+|t:|1798419309
+|switch|p1a: Golisopod|Golisopod, L50, M|48/100
+|turn|4
+|
+|t:|1798419311
+|move|p2a: Farigiraf|Helping Hand|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Helping Hand|[of] p2a: Farigiraf
+|move|p1a: Golisopod|Protect|p1a: Golisopod
+|-singleturn|p1a: Golisopod|Protect
+|move|p2b: Dragonite|Heat Wave|p1a: Golisopod|[spread] p1b
+|-activate|p1a: Golisopod|move: Protect
+|-damage|p1b: Farigiraf|32/100
+|-enditem|p1b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1b: Farigiraf|57/100|[from] item: Sitrus Berry
+|move|p1b: Farigiraf|Psychic|p2b: Dragonite
+|-damage|p2b: Dragonite|29/168 par
+|
+|upkeep
+|turn|5
+|
+|t:|1798419314
+|detailschange|p1a: Golisopod|Golisopod-Mega, L50, M
+|-mega|p1a: Golisopod|Golisopod|Golisopite
+|move|p2b: Dragonite|Protect|p2b: Dragonite
+|-singleturn|p2b: Dragonite|Protect
+|move|p1a: Golisopod|Leech Life|p2b: Dragonite
+|-activate|p2b: Dragonite|move: Protect
+|move|p2a: Farigiraf|Psychic|p1a: Golisopod
+|-resisted|p1a: Golisopod|1
+|-damage|p1a: Golisopod|33/100
+|move|p1b: Farigiraf|Thunderbolt|p2a: Farigiraf
+|-damage|p2a: Farigiraf|0 fnt
+|faint|p2a: Farigiraf
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798419314
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|turn|6
+|
+|t:|1798419316
+|move|p1b: Farigiraf|Thunderbolt|p2b: Dragonite
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Golisopod
+|-damage|p1a: Golisopod|0 fnt
+|faint|p1a: Golisopod
+|
+|upkeep
+|
+|t:|1798419317
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|turn|7
+|
+|t:|1798419319
+|move|p1a: Regidrago|Dragon Energy|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|122/207
+|-damage|p2b: Basculegion|36/210
+|move|p2b: Basculegion|Last Respects|p1a: Regidrago
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p1b: Farigiraf|Thunderbolt|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Farigiraf
+|-supereffective|p1b: Farigiraf|1
+|-damage|p1b: Farigiraf|0 fnt
+|faint|p1b: Farigiraf
+|
+|win|StockvishSalamence

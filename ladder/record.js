@@ -29,7 +29,8 @@ const teamIndex = +(opt('--team-index') || 3);
 /** The player's settings as published: today's version numbers (they changed on Dec 23, 2026) and no folders of the ladder machine. */
 const named = p => p && String(p).replace(/path=[^:|]*\/((salamence|metagross)-v[\d.]+)\/[^:|]*/g, 'path=$1/$2-engine').replace(/tp=[^:|]*\/(teams_md\.json)/g, 'tp=$1').replace(/path=[^:|]*\/tyranitar-v([\d.]+)\//g, (_, v) => `path=tyranitar-v${v === '0.1' ? '1.2' : v}/`)
   .replace(/(path|rh|rp|w|h)=[^:|]*\/(v[\d.]+)\/engine\/([^:|]*)/g, (_, k, v, f) => k === 'path' ? `path=${v}/engine` : `${k}=${f}`)
-  .replace(/mem=[^:|]*\/(mem-(?:(?:tyranitar|salamence|metagross)-)?v[\d.]+\.json)/g, 'mem=$1').replace(/mem-v1\.3\.1\.json/g, 'mem-v1.4.json').replace(/mem-v1\.3\.2\.json/g, 'mem-v1.5.json').replace(/(vnet|human_policy)_v131\.json/g, '$1_v14.json');
+  .replace(/mem=[^:|]*\/(mem-(?:(?:tyranitar|salamence|metagross)-)?v[\d.]+\.json)/g, 'mem=$1').replace(/mem-v1\.3\.1\.json/g, 'mem-v1.4.json').replace(/mem-v1\.3\.2\.json/g, 'mem-v1.5.json').replace(/(vnet|human_policy)_v131\.json/g, '$1_v14.json')
+  .replace(/\/tmp\/[^:|@]*?\/ladder\//g, '');
 const toID = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const species = details => details.split(',')[0].trim();
@@ -189,9 +190,10 @@ function main() {
     put(path.join(OUT, 'logs', `${g.room}.log`), log.join('\n') + '\n');
     put(path.join(OUT, 'replays', `${g.room}.html`), replayHtml(rec, log));
     // v1.3 and later by the player that played it (its value net, and `tp` for v1.5, which has v1.4's nets; the files were named v131 until Dec 23), so a game running at a switch keeps its own version; earlier ones by start time
-    const sal = /\/((?:salamence|metagross)-)v([\d.]+)\//.exec(String(g.player || ''));
+    // Salamence and Metagross by the program that ran (`path=`): from v1.13 on Dragonite names Salamence's program as its `mv=`
+    const sal = /path=[^:|]*\/((?:salamence|metagross)-)v([\d.]+)\//.exec(String(g.player || ''));
     const ty = /tyranitar-v([\d.]+)\//.exec(String(g.player || ''));   // Tyranitar plays from a folder named after its version (v1.2 from tyranitar-v0.1, its name until Dec 23)
-    rec.version = sal ? sal[1] + sal[2] : ty ? 'tyranitar-' + (ty[1] === '0.1' ? '1.2' : ty[1]) : /\/v1\.9\/engine\//.test(String(g.player || '')) ? '1.9' : /\/v1\.8\/engine\//.test(String(g.player || '')) ? '1.8' : /reply_v17\.json/.test(String(g.player || '')) ? '1.7' : /vnet_v16\.json/.test(String(g.player || '')) ? '1.6' : /vnet_v(131|14)\.json.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.5' : /vnet_v(131|14)\.json/.test(String(g.player || '')) ? '1.4' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
+    rec.version = sal ? sal[1] + sal[2] : ty ? 'tyranitar-' + (ty[1] === '0.1' ? '1.2' : ty[1]) : /\/v1\.(?:[89]|1\d(?:\.\d+)?)\/engine\//.test(String(g.player || '')) ? /\/v(1\.\d+(?:\.\d+)?)\/engine\//.exec(g.player)[1] : /reply_v17\.json/.test(String(g.player || '')) ? '1.7' : /vnet_v16\.json/.test(String(g.player || '')) ? '1.6' : /vnet_v(131|14)\.json.*:tp(:|=|$)/.test(String(g.player || '')) ? '1.5' : /vnet_v(131|14)\.json/.test(String(g.player || '')) ? '1.4' : /vnet_v13\.json/.test(String(g.player || '')) ? '1.3' : versionAt(rec.date);
     if (String(g.player || '').startsWith('pilot:')) { rec.version = 'pilots'; rec.arm = g.arm || String(g.player).slice(6); }   // the pilot campaign: a play style, not an engine
     // teams and styles shuffled together: a game rejoined after its preview may have changed style, so it counts for its team but for no style
     if (!played.sure && (VERSIONS.find(v => v.version === rec.version) || {}).combos) rec.arm = null;
@@ -273,8 +275,8 @@ function results(games, ownGames = 0) {
     });
   }
   // one hand-picked team and play style at a time, on the version's own account
-  for (const v of VERSIONS.filter(v => v.aces)) {
-    const x = v.aces; out.push(`## ${x.account}: ${v.label || 'Stockvish Dragonite v' + v.version}'s picks`, '', `One team and play style at a time, ${x.per} games each, then the next pick.${x.standIn ? ` ${x.standIn} plays them until ${x.account} has Showdown's bot rank.` : ''}`, '', '| Round | Team | Style | Record | Why |', '|---|---|---|---|---|');
+  for (const [v, x] of VERSIONS.flatMap(v => [v.aces, v.side].filter(Boolean).map(x => [v, x]))) {
+    out.push(`## ${x.account}: ${v.label || 'Stockvish Dragonite v' + v.version}'s picks`, '', x === v.side ? `${x.rounds.length} teams shuffled together, ${x.per} games each.` : `One team and play style at a time, ${x.per} games each, then the next pick.${x.standIn ? ` ${x.standIn} plays them until ${x.account} has Showdown's bot rank.` : ''}`, '', '| Round | Team | Style | Record | Why |', '|---|---|---|---|---|');
     x.rounds.forEach((r, i) => { const gs = games.filter(g => g.version === v.version && g.arm === r.arm); out.push(`| ${i + 1} | ${r.team} | ${r.style} | ${gs.filter(g => g.result === 'win').length}-${gs.filter(g => g.result === 'loss').length} | ${r.why} |`); });
     out.push(''); }
   // every team in every play style, the weaker pairs dropped after each round

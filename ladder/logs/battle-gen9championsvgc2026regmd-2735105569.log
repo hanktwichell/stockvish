@@ -1,0 +1,241 @@
+|t:|1798383867
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1933
+|player|p2|Opponent|266|1798
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Volcarona, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Whimsicott, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Gardevoir, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798383876
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|172/172
+|switch|p1b: Sneasler|Sneasler, L50, M|155/155
+|switch|p2a: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|1
+|
+|t:|1798383883
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Heatran|Earth Power|p1b: Sneasler
+|-supereffective|p1b: Sneasler|1
+|-damage|p1b: Sneasler|3/155
+|move|p1b: Sneasler|Dire Claw|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798383887
+|switch|p1a: Farigiraf|Farigiraf, L50, M|227/227
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Farigiraf|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p2a: Whimsicott|Encore||[still]
+|cant|p1a: Farigiraf|ability: Armor Tail|Encore|[of] p2a: Whimsicott
+|move|p1b: Sneasler|Close Combat|p2b: Staraptor
+|-damage|p2b: Staraptor|51/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798383892
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Whimsicott|Charm|p2b: Staraptor
+|-boost|p2b: Staraptor|atk|2
+|move|p1b: Sneasler|Rock Slide|p2a: Whimsicott|[spread] p2a,p2b
+|-damage|p2a: Whimsicott|0 fnt
+|-damage|p2b: Staraptor|39/100
+|faint|p2a: Whimsicott
+|move|p2b: Staraptor|Close Combat|p1a: Farigiraf
+|-damage|p1a: Farigiraf|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798383894
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p1a: Dragonite|Dragonite-Mega, L50, F|172/172
+|turn|4
+|
+|t:|1798383898
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|21/100
+|-status|p2b: Staraptor|psn
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|71/100 psn
+|-singleturn|p2b: Staraptor|move: Roost
+|move|p1a: Dragonite|Dragon Pulse|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-damage|p2b: Staraptor|59/100 psn|[from] psn
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798383901
+|move|p1b: Sneasler|Close Combat|p2a: Regidrago
+|-damage|p2a: Regidrago|57/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Staraptor|Close Combat|p1a: Dragonite
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|126/172
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Dragonite|Dragon Pulse|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|-damage|p2b: Staraptor|47/100 psn|[from] psn
+|upkeep
+|
+|t:|1798383902
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|turn|6
+|
+|t:|1798383904
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|16/100
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|97/100 psn
+|-singleturn|p2b: Staraptor|move: Roost
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishTyranitar|move: Tailwind
+|move|p2a: Heatran|Flash Cannon|p1a: Dragonite
+|-damage|p1a: Dragonite|56/172
+|
+|-damage|p2b: Staraptor|85/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798383907
+|move|p1b: Sneasler|Close Combat|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Heatran
+|move|p1a: Dragonite|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|56/100 psn
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|100/100 psn
+|-singleturn|p2b: Staraptor|move: Roost
+|
+|-damage|p2b: Staraptor|87/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798383909
+|switch|p1b: Basculegion|Basculegion, L50, M|197/197
+|move|p1a: Dragonite|Protect|p1a: Dragonite
+|-singleturn|p1a: Dragonite|Protect
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|100/100 psn
+|-singleturn|p2b: Staraptor|move: Roost
+|
+|-damage|p2b: Staraptor|87/100 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798383911
+|move|p1a: Dragonite|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|59/100 psn
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|26/100 psn
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|76/100 psn
+|-singleturn|p2b: Staraptor|move: Roost
+|
+|-damage|p2b: Staraptor|64/100 psn|[from] psn
+|-sideend|p1: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798383914
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-damage|p2b: Staraptor|52/100 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798383916
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|100/100 psn
+|-singleturn|p2b: Staraptor|move: Roost
+|move|p1a: Dragonite|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|71/100 psn
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|38/100 psn
+|
+|-damage|p2b: Staraptor|26/100 psn|[from] psn
+|upkeep
+|turn|12
+|
+|t:|1798383918
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Dragonite|Dragon Pulse|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-damage|p2b: Staraptor|14/100 psn|[from] psn
+|upkeep
+|turn|13
+|
+|t:|1798383921
+|move|p2b: Staraptor|Roost|p2b: Staraptor
+|-heal|p2b: Staraptor|64/100 psn
+|-singleturn|p2b: Staraptor|move: Roost
+|move|p1a: Dragonite|Dragon Pulse|p2b: Staraptor
+|-damage|p2b: Staraptor|38/100 psn
+|move|p1b: Basculegion|Last Respects|p2b: Staraptor
+|-damage|p2b: Staraptor|3/100 psn
+|
+|-damage|p2b: Staraptor|0 fnt|[from] psn
+|faint|p2b: Staraptor
+|
+|win|StockvishTyranitar

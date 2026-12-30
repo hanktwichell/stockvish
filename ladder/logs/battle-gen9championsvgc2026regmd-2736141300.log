@@ -1,0 +1,168 @@
+|t:|1798572814
+|gametype|doubles
+|player|p1|Opponent|1|1966
+|player|p2|StockvishTyranitar|265|2043
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Golisopod, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Primarina, L50, M|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Torkoal, L50, M|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|teampreview|4
+|
+|t:|1798572823
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Golisopod|Golisopod, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Incineroar|Incineroar, L50, F|201/201
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Golisopod|atk|1
+|turn|1
+|
+|t:|1798572826
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p1a: Sneasler|Fake Out|p2a: Floette
+|-damage|p2a: Floette|164/181
+|-status|p2a: Floette|psn|[from] ability: Poison Touch|[of] p1a: Sneasler
+|cant|p2a: Floette|flinch
+|move|p2b: Incineroar|Flare Blitz|p1b: Golisopod
+|-damage|p1b: Golisopod|56/100
+|-damage|p2b: Incineroar|175/201|[from] Recoil
+|move|p1b: Golisopod|Swords Dance|p1b: Golisopod
+|-boost|p1b: Golisopod|atk|2
+|
+|-damage|p2a: Floette|142/181 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798572828
+|move|p1b: Golisopod|Aqua Jet|p2a: Floette
+|-damage|p2a: Floette|88/181 psn
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-supereffective|p2a: Floette|1
+|-damage|p2a: Floette|0 fnt
+|faint|p2a: Floette
+|move|p2b: Incineroar|Flare Blitz|p1b: Golisopod
+|-crit|p1b: Golisopod
+|-damage|p1b: Golisopod|0 fnt
+|faint|p1b: Golisopod
+|-damage|p2b: Incineroar|141/201|[from] Recoil
+|
+|upkeep
+|
+|t:|1798572831
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|3
+|
+|t:|1798572833
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|move|p1a: Sneasler|Close Combat|p2a: Basculegion
+|-immune|p2a: Basculegion
+|move|p2b: Incineroar|Throat Chop|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|68/100
+|-start|p1a: Sneasler|Throat Chop|[silent]
+|move|p1b: Farigiraf|Thunderbolt|p2b: Incineroar
+|-damage|p2b: Incineroar|105/201
+|
+|upkeep
+|turn|4
+|
+|t:|1798572835
+|switch|p1b: Torkoal|Torkoal, L50, M|100/100
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Torkoal
+|move|p2a: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p2b: Incineroar|Flare Blitz|p1b: Torkoal
+|-resisted|p1b: Torkoal|1
+|-damage|p1b: Torkoal|67/100
+|-damage|p2b: Incineroar|86/201|[from] Recoil
+|-enditem|p2b: Incineroar|Sitrus Berry|[eat]
+|-heal|p2b: Incineroar|136/201|[from] item: Sitrus Berry
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798572836
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|turn|5
+|
+|t:|1798572838
+|move|p1b: Torkoal|Protect|p1b: Torkoal
+|-singleturn|p1b: Torkoal|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Torkoal
+|-activate|p1b: Torkoal|move: Protect
+|move|p2b: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|40/100
+|-start|p1a: Farigiraf|Throat Chop|[silent]
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|65/100|[from] item: Sitrus Berry
+|move|p1a: Farigiraf|Trick Room|p1a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1a: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798572840
+|move|p1b: Torkoal|Protect||[still]
+|-fail|p1b: Torkoal
+|move|p1a: Farigiraf|Thunderbolt|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|93/195
+|move|p2b: Incineroar|Throat Chop|p1b: Torkoal
+|-damage|p1b: Torkoal|37/100
+|-start|p1b: Torkoal|Throat Chop|[silent]
+|move|p2a: Basculegion|Last Respects|p1b: Torkoal
+|-damage|p1b: Torkoal|0 fnt
+|faint|p1b: Torkoal
+|
+|-weather|SunnyDay|[upkeep]
+|-end|p1a: Farigiraf|Throat Chop|[silent]
+|upkeep
+|turn|7
+|
+|t:|1798572842
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Farigiraf|Protect|p1a: Farigiraf
+|-singleturn|p1a: Farigiraf|Protect
+|move|p2b: Incineroar|Flare Blitz|p1a: Farigiraf
+|-activate|p1a: Farigiraf|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|8
+|
+|t:|1798572844
+|move|p2a: Kingambit|Iron Head|p1a: Farigiraf
+|-damage|p1a: Farigiraf|15/100
+|-damage|p2a: Kingambit|187/207|[from] item: Life Orb
+|move|p1a: Farigiraf|Thunderbolt|p2a: Kingambit
+|-damage|p2a: Kingambit|138/207
+|move|p2b: Incineroar|Throat Chop|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|win|StockvishTyranitar

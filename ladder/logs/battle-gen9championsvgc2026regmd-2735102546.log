@@ -1,0 +1,166 @@
+|t:|1798383289
+|gametype|doubles
+|player|p1|Opponent|169|1831
+|player|p2|Stockvishy|170|1724
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Salamence, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798383298
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|turn|1
+|
+|t:|1798383301
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2b: Sneasler|Gunk Shot|p1a: Ninetales
+|-supereffective|p1a: Ninetales|1
+|-damage|p1a: Ninetales|6/100
+|-status|p1a: Ninetales|psn
+|move|p1b: Basculegion|Wave Crash|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|-damage|p1b: Basculegion|74/100|[from] Recoil
+|-damage|p1b: Basculegion|64/100|[from] item: Life Orb
+|move|p2a: Kingambit|Swords Dance|p2a: Kingambit
+|-boost|p2a: Kingambit|atk|2
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Ninetales|0 fnt|[from] psn
+|faint|p1a: Ninetales
+|upkeep
+|
+|t:|1798383303
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, F|167/167
+|turn|2
+|
+|t:|1798383306
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Basculegion|Protect|p1b: Basculegion
+|-singleturn|p1b: Basculegion|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|ability: Lightning Rod
+|-activate|p1a: Raichu|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798383310
+|move|p1a: Raichu|Protect||[still]
+|-fail|p1a: Raichu
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|ability: Lightning Rod
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p1b: Basculegion|Wave Crash|p2a: Kingambit
+|-damage|p2a: Kingambit|51/207
+|-damage|p1b: Basculegion|38/100|[from] Recoil
+|-damage|p1b: Basculegion|28/100|[from] item: Life Orb
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798383312
+|move|p1b: Basculegion|Aqua Jet|p2a: Kingambit
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|-damage|p1b: Basculegion|19/100|[from] item: Life Orb
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|ability: Lightning Rod
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p1a: Raichu|Zap Cannon|p2b: Raichu
+|-resisted|p2b: Raichu|1
+|-damage|p2b: Raichu|92/167
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798383312
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|5
+|
+|t:|1798383315
+|move|p2b: Raichu|Zap Cannon|p1a: Raichu
+|-activate|p1a: Raichu|ability: Lightning Rod
+|-ability|p1a: Raichu|Lightning Rod|boost
+|-boost|p1a: Raichu|spa|1
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion|[miss]
+|-miss|p1a: Raichu|p2a: Basculegion
+|move|p2a: Basculegion|Last Respects|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Basculegion|Last Respects|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/195
+|-damage|p1b: Basculegion|9/100|[from] item: Life Orb
+|
+|-weather|none
+|upkeep
+|
+|t:|1798383316
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798383318
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Basculegion
+|-resisted|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Basculegion|0 fnt|[from] item: Life Orb
+|faint|p1b: Basculegion
+|move|p1a: Rillaboom|Wood Hammer|p2b: Raichu
+|-activate|p2b: Raichu|move: Protect
+|
+|-heal|p2b: Raichu|102/167|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798383320
+|move|p2b: Raichu|Zap Cannon|p1a: Rillaboom
+|-resisted|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|85/100
+|-status|p1a: Rillaboom|par
+|move|p1a: Rillaboom|Wood Hammer|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|-damage|p1a: Rillaboom|68/100 par|[from] Recoil
+|
+|win|Opponent

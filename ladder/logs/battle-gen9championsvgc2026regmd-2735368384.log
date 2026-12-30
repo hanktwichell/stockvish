@@ -1,0 +1,146 @@
+|t:|1798428466
+|gametype|doubles
+|player|p1|Opponent|2|1965
+|player|p2|StockvishMetagross|170|1983
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Delphox, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Salamence, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Sylveon, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798428474
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Delphox|Delphox, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Farigiraf|Farigiraf, L50, F|224/224
+|turn|1
+|
+|t:|1798428477
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1a: Delphox|Encore|p2a: Kingambit
+|-start|p2a: Kingambit|Encore
+|move|p1b: Sylveon|Hyper Voice|p2b: Farigiraf|[spread] p2a,p2b
+|-damage|p2a: Kingambit|107/207
+|-damage|p2b: Farigiraf|143/224
+|move|p2b: Farigiraf|Trick Room|p2b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798428482
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p2a: Kingambit|Sucker Punch|p1b: Sylveon
+|-resisted|p1b: Sylveon|1
+|-damage|p1b: Sylveon|77/100
+|move|p2b: Farigiraf|Psychic|p1b: Sylveon
+|-damage|p1b: Sylveon|52/100
+|-unboost|p1b: Sylveon|spd|1
+|move|p1b: Sylveon|Hyper Voice|p2a: Kingambit|[spread] p2a,p2b
+|-damage|p2a: Kingambit|22/207
+|-damage|p2b: Farigiraf|62/224
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|118/224|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|3
+|
+|t:|1798428485
+|move|p2b: Farigiraf|Protect|p2b: Farigiraf
+|-singleturn|p2b: Farigiraf|Protect
+|move|p1b: Sylveon|Protect|p1b: Sylveon
+|-singleturn|p1b: Sylveon|Protect
+|move|p2a: Kingambit|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|81/100
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798428486
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|turn|4
+|
+|t:|1798428489
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p2a: Dragonite|Protect|p2a: Dragonite
+|-singleturn|p2a: Dragonite|Protect
+|move|p2b: Farigiraf|Psychic|p1b: Sylveon
+|-damage|p1b: Sylveon|13/100
+|-unboost|p1b: Sylveon|spd|1
+|move|p1b: Sylveon|Hyper Voice|p2a: Dragonite|[spread] p2b
+|-activate|p2a: Dragonite|move: Protect
+|-damage|p2b: Farigiraf|34/224
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Farigiraf
+|-supereffective|p2b: Farigiraf|1
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798428489
+|switch|p2b: Basculegion|Basculegion, L50, M|210/210
+|turn|5
+|
+|t:|1798428491
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Sylveon|Hyper Voice|p2a: Dragonite|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-supereffective|p2a: Dragonite|1
+|-damage|p2a: Dragonite|93/168
+|move|p1a: Kingambit|Iron Head|p2a: Dragonite
+|-damage|p2a: Dragonite|21/168
+|move|p2a: Dragonite|Heat Wave|p1b: Sylveon|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|17/100
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798428492
+|switch|p1b: Delphox|Delphox, L50, F|100/100
+|turn|6
+|
+|t:|1798428494
+|detailschange|p1b: Delphox|Delphox-Mega, L50, F
+|-mega|p1b: Delphox|Delphox|Delphoxite
+|move|p2b: Basculegion|Aqua Jet|p1b: Delphox
+|-supereffective|p1b: Delphox|1
+|-damage|p1b: Delphox|29/100
+|move|p1b: Delphox|Heat Wave|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Dragonite|0 fnt
+|-damage|p2b: Basculegion|168/210
+|faint|p2a: Dragonite
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

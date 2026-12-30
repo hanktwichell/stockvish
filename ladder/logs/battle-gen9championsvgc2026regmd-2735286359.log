@@ -1,0 +1,166 @@
+|t:|1798413954
+|gametype|doubles
+|player|p1|Opponent|169|1804
+|player|p2|StockvishTyranitar|265|1918
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Heatran, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Volcarona, L50, M|
+|poke|p2|Farigiraf, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798413962
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Volcarona|Volcarona, L50, M|192/192
+|switch|p2b: Dragonite|Dragonite, L50, M|172/172
+|turn|1
+|
+|t:|1798413964
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2b: Dragonite|Dragonite|Dragoninite
+|move|p2a: Volcarona|Rage Powder|p2a: Volcarona
+|-singleturn|p2a: Volcarona|move: Rage Powder
+|move|p1b: Raichu|Zap Cannon|p2a: Volcarona
+|-damage|p2a: Volcarona|96/192
+|-status|p2a: Volcarona|par
+|move|p2b: Dragonite|Dragon Pulse|p1a: Regidrago
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|
+|upkeep
+|
+|t:|1798413965
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|turn|2
+|
+|t:|1798413967
+|move|p1a: Whimsicott|Encore|p2b: Dragonite
+|-start|p2b: Dragonite|Encore
+|move|p1b: Raichu|Zap Cannon|p2a: Volcarona
+|-damage|p2a: Volcarona|9/192 par
+|move|p2b: Dragonite|Dragon Pulse|p1b: Raichu
+|-damage|p1b: Raichu|32/100
+|move|p2a: Volcarona|Struggle Bug|p1b: Raichu|[spread] p1a,p1b
+|-crit|p1a: Whimsicott
+|-damage|p1a: Whimsicott|57/100
+|-damage|p1b: Raichu|10/100
+|-unboost|p1a: Whimsicott|spa|1
+|-unboost|p1b: Raichu|spa|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798413969
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p1a: Whimsicott|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|138/172
+|move|p2b: Dragonite|Dragon Pulse|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Volcarona|Struggle Bug|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-damage|p1a: Whimsicott|29/100
+|-unboost|p1a: Whimsicott|spa|1
+|
+|upkeep
+|turn|4
+|
+|t:|1798413972
+|move|p1b: Raichu|Zap Cannon|p2b: Dragonite
+|-crit|p2b: Dragonite
+|-damage|p2b: Dragonite|3/172
+|-status|p2b: Dragonite|par
+|move|p1a: Whimsicott|Moonblast|p2b: Dragonite
+|-supereffective|p2b: Dragonite|1
+|-damage|p2b: Dragonite|0 fnt
+|faint|p2b: Dragonite
+|move|p2a: Volcarona|Struggle Bug|p1a: Whimsicott|[spread] p1a,p1b
+|-damage|p1a: Whimsicott|1/100
+|-damage|p1b: Raichu|0 fnt
+|-unboost|p1a: Whimsicott|spa|1
+|faint|p1b: Raichu
+|
+|upkeep
+|
+|t:|1798413973
+|switch|p1b: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|155/155
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1798413977
+|switch|p2a: Farigiraf|Farigiraf, L50, F|227/227
+|move|p1b: Rillaboom|Fake Out||[still]
+|cant|p2a: Farigiraf|ability: Armor Tail|Fake Out|[of] p1b: Rillaboom
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|15/100
+|move|p1a: Whimsicott|Moonblast|p2a: Farigiraf
+|-damage|p2a: Farigiraf|202/227
+|
+|-heal|p1a: Whimsicott|6/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|21/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|216/227|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798413979
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Rillaboom
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p2a: Farigiraf|Psychic|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-heal|p1a: Whimsicott|12/100|[from] Grassy Terrain
+|-heal|p2a: Farigiraf|227/227|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798413982
+|switch|p2a: Volcarona|Volcarona, L50, M|9/192 par
+|move|p1a: Whimsicott|Protect|p1a: Whimsicott
+|-singleturn|p1a: Whimsicott|Protect
+|move|p2b: Sneasler|Close Combat|p1a: Whimsicott
+|-activate|p1a: Whimsicott|move: Protect
+|
+|-heal|p1a: Whimsicott|18/100|[from] Grassy Terrain
+|-heal|p2a: Volcarona|21/192 par|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798413984
+|switch|p2a: Farigiraf|Farigiraf, L50, F|227/227
+|move|p1a: Whimsicott|Protect||[still]
+|-fail|p1a: Whimsicott
+|move|p2b: Sneasler|Close Combat|p1a: Whimsicott
+|-resisted|p1a: Whimsicott|1
+|-damage|p1a: Whimsicott|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Whimsicott
+|
+|win|StockvishTyranitar

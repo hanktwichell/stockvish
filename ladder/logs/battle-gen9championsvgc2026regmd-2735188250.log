@@ -1,0 +1,145 @@
+|t:|1798398007
+|gametype|doubles
+|player|p1|Opponent|101|1655
+|player|p2|Stockvishy|170|1537
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tyranitar, L50, M|
+|poke|p1|Excadrill, L50, M|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Sinistcha, L50|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798398015
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Tyranitar|Tyranitar, L50, M|100/100
+|switch|p1b: Excadrill|Excadrill, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, M|172/172
+|switch|p2b: Annihilape|Annihilape, L50, M|187/187
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Tyranitar|atk|1
+|-unboost|p1b: Excadrill|atk|1
+|-weather|Sandstorm|[from] ability: Sand Stream|[of] p1a: Tyranitar
+|turn|1
+|
+|t:|1798398019
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Excadrill|Rock Slide|p2b: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Annihilape|1
+|-damage|p2a: Salamence|128/172
+|-damage|p2b: Annihilape|171/187
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Stockvishy|move: Tailwind
+|move|p2b: Annihilape|Drain Punch|p1a: Tyranitar
+|-supereffective|p1a: Tyranitar|2
+|-damage|p1a: Tyranitar|0 fnt
+|-heal|p2b: Annihilape|187/187|[from] drain|[of] p1a: Tyranitar
+|faint|p1a: Tyranitar
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|118/172|[from] Sandstorm
+|-damage|p2b: Annihilape|176/187|[from] Sandstorm
+|upkeep
+|
+|t:|1798398020
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|turn|2
+|
+|t:|1798398024
+|move|p1b: Excadrill|Protect|p1b: Excadrill
+|-singleturn|p1b: Excadrill|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Excadrill|[spread] p1a
+|-activate|p1b: Excadrill|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|83/100
+|move|p2b: Annihilape|Rage Fist|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|faint|p1a: Gholdengo
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|108/172|[from] Sandstorm
+|-damage|p2b: Annihilape|165/187|[from] Sandstorm
+|upkeep
+|
+|t:|1798398025
+|switch|p1a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Salamence|atk|1
+|-unboost|p2b: Annihilape|atk|1
+|-ability|p2b: Annihilape|Defiant|boost
+|-boost|p2b: Annihilape|atk|2
+|turn|3
+|
+|t:|1798398028
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p2a: Salamence|Hyper Voice|p1b: Excadrill|[spread] p1a,p1b
+|-supereffective|p1a: Staraptor|1
+|-resisted|p1b: Excadrill|1
+|-damage|p1a: Staraptor|26/100
+|-damage|p1b: Excadrill|73/100
+|move|p1b: Excadrill|Rock Slide|p2b: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-resisted|p2b: Annihilape|1
+|-damage|p2a: Salamence|68/172
+|-damage|p2b: Annihilape|149/187
+|move|p2b: Annihilape|Drain Punch|p1b: Excadrill
+|-supereffective|p1b: Excadrill|1
+|-damage|p1b: Excadrill|0 fnt
+|-heal|p2b: Annihilape|187/187|[from] drain|[of] p1b: Excadrill
+|faint|p1b: Excadrill
+|move|p1a: Staraptor|Tailwind|p1a: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|58/172|[from] Sandstorm
+|-damage|p1a: Staraptor|21/100|[from] Sandstorm
+|-damage|p2b: Annihilape|176/187|[from] Sandstorm
+|upkeep
+|turn|4
+|
+|t:|1798398031
+|move|p1a: Staraptor|Protect|p1a: Staraptor
+|-singleturn|p1a: Staraptor|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Staraptor
+|-activate|p1a: Staraptor|move: Protect
+|move|p2b: Annihilape|Bulk Up|p2b: Annihilape
+|-boost|p2b: Annihilape|atk|1
+|-boost|p2b: Annihilape|def|1
+|
+|-weather|Sandstorm|[upkeep]
+|-damage|p2a: Salamence|48/172|[from] Sandstorm
+|-damage|p1a: Staraptor|15/100|[from] Sandstorm
+|-damage|p2b: Annihilape|165/187|[from] Sandstorm
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798398033
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|move|p1a: Staraptor|Brave Bird|p2b: Annihilape
+|-supereffective|p2b: Annihilape|1
+|-damage|p2b: Annihilape|7/187
+|-enditem|p2b: Annihilape|Sitrus Berry|[eat]
+|-heal|p2b: Annihilape|53/187|[from] item: Sitrus Berry
+|-damage|p1a: Staraptor|0 fnt|[from] Recoil
+|faint|p1a: Staraptor
+|
+|win|Stockvishy

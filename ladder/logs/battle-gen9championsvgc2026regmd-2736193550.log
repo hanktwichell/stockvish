@@ -1,0 +1,159 @@
+|t:|1798580404
+|gametype|doubles
+|player|p1|Opponent|169|1923
+|player|p2|StockvishTyranitar|265|2085
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p1|Heatran, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, M|
+|poke|p2|Garchomp, L50, M|
+|teampreview|4
+|
+|t:|1798580412
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Dragapult|Dragapult, L50, M|163/163
+|switch|p2b: Garchomp|Garchomp, L50, M|193/193
+|turn|1
+|
+|t:|1798580419
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2b: Garchomp|Garchomp-Mega-Z, L50, M
+|-mega|p2b: Garchomp|Garchomp|Garchompite Z
+|move|p2a: Dragapult|Protect|p2a: Dragapult
+|-singleturn|p2a: Dragapult|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Garchomp|Power Gem|p1b: Froslass
+|-supereffective|p1b: Froslass|1
+|-damage|p1b: Froslass|26/100
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798580424
+|move|p2b: Garchomp|Dragon Pulse|p1b: Froslass
+|-damage|p1b: Froslass|0 fnt
+|faint|p1b: Froslass
+|move|p2a: Dragapult|Will-O-Wisp|p1a: Kingambit
+|-status|p1a: Kingambit|brn
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Dragapult
+|-supereffective|p2a: Dragapult|1
+|-damage|p2a: Dragapult|45/163
+|
+|-weather|Snowscape|[upkeep]
+|-damage|p1a: Kingambit|94/100 brn|[from] brn
+|upkeep
+|
+|t:|1798580425
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|3
+|
+|t:|1798580432
+|switch|p2a: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|move|p2b: Garchomp|Protect|p2b: Garchomp
+|-singleturn|p2b: Garchomp|Protect
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p1b: Regidrago|Dragon Energy|p2a: Rillaboom|[spread] p2a
+|-activate|p2b: Garchomp|move: Protect
+|-damage|p2a: Rillaboom|75/175
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Rillaboom|85/175|[from] Grassy Terrain
+|-heal|p1a: Kingambit|100/100 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|94/100 brn|[from] brn
+|upkeep
+|turn|4
+|
+|t:|1798580439
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|move|p2a: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|84/100
+|move|p2b: Garchomp|Dragon Pulse|p1b: Sneasler
+|-damage|p1b: Sneasler|36/100
+|move|p1a: Kingambit|Iron Head|p2b: Garchomp
+|-damage|p2b: Garchomp|144/193
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Sneasler|41/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|95/175|[from] Grassy Terrain
+|-heal|p1a: Kingambit|100/100 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|94/100 brn|[from] brn
+|upkeep
+|turn|5
+|
+|t:|1798580444
+|switch|p2a: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p2a: Sneasler|Grassy Seed
+|-boost|p2a: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Sneasler|Fake Out|p2a: Sneasler
+|-damage|p2a: Sneasler|152/177
+|move|p2b: Garchomp|Dragon Pulse|p1b: Sneasler
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Garchomp
+|-damage|p2b: Garchomp|94/193
+|
+|-weather|none
+|-heal|p2a: Sneasler|163/177|[from] Grassy Terrain
+|-heal|p1a: Kingambit|100/100 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|94/100 brn|[from] brn
+|-sideend|p1: Opponent|move: Aurora Veil
+|upkeep
+|
+|t:|1798580445
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798580447
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Sneasler|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|23/100
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p2b: Garchomp|Dragon Pulse|p1b: Regidrago
+|-supereffective|p1b: Regidrago|1
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|
+|-heal|p2a: Sneasler|174/177|[from] Grassy Terrain
+|-heal|p1a: Kingambit|100/100 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|94/100 brn|[from] brn
+|upkeep
+|turn|7
+|
+|t:|1798580449
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|win|StockvishTyranitar

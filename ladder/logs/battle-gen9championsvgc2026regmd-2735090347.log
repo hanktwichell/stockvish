@@ -1,0 +1,135 @@
+|t:|1798380801
+|gametype|doubles
+|player|p1|Stockvishy|170|1759
+|player|p2|Opponent|266|1848
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Salamence, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798380810
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Heatran|Heatran, L50, M|100/100
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798380817
+|move|p2b: Rillaboom|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|118/155
+|cant|p1b: Sneasler|flinch
+|move|p2a: Heatran|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|51/207
+|-damage|p1b: Sneasler|27/155
+|-status|p1a: Kingambit|brn
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|65/100
+|-damage|p1a: Kingambit|31/207 brn|[from] item: Life Orb
+|
+|-heal|p1b: Sneasler|36/155|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|71/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|43/207 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|31/207 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798380823
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sneasler
+|-activate|p1b: Sneasler|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2b: Rillaboom
+|-damage|p2b: Rillaboom|41/100
+|-damage|p1a: Kingambit|11/207 brn|[from] item: Life Orb
+|
+|-heal|p1b: Sneasler|45/155|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|47/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|23/207 brn|[from] Grassy Terrain
+|-damage|p1a: Kingambit|11/207 brn|[from] brn
+|upkeep
+|turn|3
+|
+|t:|1798380829
+|move|p2a: Kingambit|Sucker Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|move|p2b: Rillaboom|High Horsepower|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-heal|p2b: Rillaboom|53/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798380832
+|switch|p1b: Raichu|Raichu, L50, F|167/167
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798380837
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2b: Rillaboom|Grassy Glide|p1b: Raichu
+|-damage|p1b: Raichu|40/167
+|move|p2a: Kingambit|Sucker Punch|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|
+|upkeep
+|
+|t:|1798380838
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|turn|5
+|
+|t:|1798380840
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-activate|p1a: Basculegion|move: Protect
+|
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798380842
+|move|p1a: Basculegion|Aqua Jet|p2b: Staraptor
+|-crit|p2b: Staraptor
+|-damage|p2b: Staraptor|52/100
+|move|p2b: Staraptor|Brave Bird|p1a: Basculegion
+|-damage|p1a: Basculegion|75/195
+|-damage|p2b: Staraptor|31/100|[from] Recoil
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Basculegion
+|-supereffective|p1a: Basculegion|1
+|-damage|p1a: Basculegion|0 fnt
+|faint|p1a: Basculegion
+|
+|win|Opponent

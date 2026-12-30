@@ -1,0 +1,214 @@
+|t:|1798595183
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1848
+|player|p2|Opponent|102|2011
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Primarina, L50, M|
+|teampreview|4
+|
+|t:|1798595191
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798595195
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2a: Regidrago
+|-crit|p2a: Regidrago
+|-damage|p2a: Regidrago|74/100
+|cant|p2a: Regidrago|flinch
+|move|p1a: Salamence|Hyper Voice|p2a: Regidrago|[spread] p2a,p2b
+|-crit|p2b: Staraptor
+|-damage|p2a: Regidrago|31/100
+|-damage|p2b: Staraptor|13/100
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p2a: Regidrago|37/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798595198
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|move|p2a: Regidrago|Dragon Pulse|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-crit|p1a: Kingambit
+|-damage|p1a: Kingambit|127/207
+|
+|-heal|p2a: Regidrago|43/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|139/207|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798595201
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Heatran|Heat Wave|p1a: Kingambit|[spread] 
+|-miss|p2b: Heatran|p1a: Kingambit
+|-miss|p2b: Heatran|p1b: Annihilape
+|move|p1b: Annihilape|Drain Punch|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|25/100
+|
+|-heal|p2b: Heatran|30/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|151/207|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798595204
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Rillaboom|High Horsepower|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-heal|p2b: Heatran|36/100|[from] Grassy Terrain
+|-heal|p1a: Kingambit|163/207|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798595207
+|move|p2b: Heatran|Heat Wave|p1b: Annihilape|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-crit|p1b: Annihilape
+|-damage|p1a: Kingambit|0 fnt
+|-damage|p1b: Annihilape|74/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|120/187|[from] item: Sitrus Berry
+|faint|p1a: Kingambit
+|-damage|p2b: Heatran|27/100|[from] item: Life Orb
+|move|p2a: Rillaboom|Wood Hammer|p1b: Annihilape
+|-damage|p1b: Annihilape|0 fnt
+|faint|p1b: Annihilape
+|-damage|p2a: Rillaboom|80/100|[from] Recoil
+|
+|-heal|p2b: Heatran|33/100|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|86/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798595208
+|switch|p1b: Salamence|Salamence-Mega, L50, M|172/172
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|6
+|
+|t:|1798595212
+|switch|p2a: Staraptor|Staraptor, L50, F|13/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Salamence|atk|1
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1b: Salamence|Tailwind|p1b: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|move|p1a: Rillaboom|High Horsepower|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|-heal|p2b: Heatran|39/100|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798595215
+|switch|p2b: Rillaboom|Rillaboom, L50, M|86/100
+|move|p1b: Salamence|Hyper Voice|p2a: Staraptor|[spread] p2a,p2b
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Staraptor|0 fnt
+|-damage|p2b: Rillaboom|30/100
+|faint|p2a: Staraptor
+|move|p1a: Rillaboom|High Horsepower|p2b: Rillaboom
+|-resisted|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|19/100
+|
+|-heal|p2b: Rillaboom|25/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798595215
+|switch|p2a: Heatran|Heatran, L50, F|39/100
+|turn|8
+|
+|t:|1798595218
+|move|p2b: Rillaboom|Fake Out|p1a: Rillaboom
+|-damage|p1a: Rillaboom|177/204
+|move|p1b: Salamence|Hyper Voice|p2b: Rillaboom|[spread] p2a,p2b
+|-resisted|p2a: Heatran|1
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Heatran|19/100
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|cant|p1a: Rillaboom|flinch
+|move|p2a: Heatran|Heat Wave|p1b: Salamence|[spread] p1a,p1b
+|-supereffective|p1a: Rillaboom|1
+|-resisted|p1b: Salamence|1
+|-damage|p1a: Rillaboom|18/204
+|-damage|p1b: Salamence|121/172
+|-damage|p2a: Heatran|10/100|[from] item: Life Orb
+|
+|-heal|p1a: Rillaboom|30/204|[from] Grassy Terrain
+|-heal|p2a: Heatran|16/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798595219
+|switch|p2b: Regidrago|Regidrago, L50|43/100
+|turn|9
+|
+|t:|1798595221
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|29/100
+|move|p1b: Salamence|Hyper Voice|p2a: Heatran|[spread] p2b
+|-activate|p2a: Heatran|move: Protect
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|
+|-heal|p1a: Rillaboom|42/204|[from] Grassy Terrain
+|-heal|p2a: Heatran|22/100|[from] Grassy Terrain
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798595223
+|move|p1b: Salamence|Hyper Voice|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|
+|win|StockvishMetagross

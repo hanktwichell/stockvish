@@ -1,11 +1,8 @@
 # the list of current matches into every match.json and page
 import json,re,glob
-CUR=[('tyranitar13','Dragonite v1.9 against Tyranitar v1.11, open sheets'),('tyranitar14','Salamence v1.4 against Tyranitar v1.11, open sheets'),('tyranitar15','Dragonite v1.9 against Tyranitar v1.11, closed sheets'),
-     ('tyranitar16','Salamence v1.4 against Tyranitar v1.11, closed sheets'),
-     ('metagross1','Dragonite v1.9 against Metagross v0.2, open sheets'),('metagross2','Salamence v1.4 against Metagross v0.2, open sheets'),
-     ('metagross7','Metagross v0.2 against Tyranitar v1.11, open sheets'),('metagross8','Metagross v0.2 against Tyranitar v1.11, closed sheets'),
-     ('metagross4','Dragonite v1.9 against Metagross v0.2, closed sheets'),('metagross5','Salamence v1.4 against Metagross v0.2, closed sheets'),
-     ('salamence19','Dragonite v1.9 against Salamence v1.4, open sheets'),('salamence21','Dragonite v1.9 against Salamence v1.4, closed sheets')]
+O,C=', open sheets',', closed sheets'
+CUR=[('salamence29','Dragonite v1.14.1 against Salamence v1.6'+O),('tyranitar32','Dragonite v1.14.1 against Tyranitar v1.13'+O),('tyranitar30','Salamence v1.6 against Tyranitar v1.13'+O),('metagross9','Dragonite v1.14.1 against Metagross v0.3'+O),('metagross11','Salamence v1.6 against Metagross v0.3'+O),('metagross13','Metagross v0.3 against Tyranitar v1.13'+O),
+     ('salamence31','Dragonite v1.15 against Salamence v1.6'+C),('tyranitar33','Dragonite v1.15 against Tyranitar v1.13'+C),('tyranitar31','Salamence v1.6 against Tyranitar v1.13'+C),('metagross10','Dragonite v1.15 against Metagross v0.3'+C),('metagross12','Salamence v1.6 against Metagross v0.3'+C),('metagross14','Metagross v0.3 against Tyranitar v1.13'+C)]
 import os
 for p in sorted(glob.glob('results/*/match.json')+['results/match.json']):
     n='site' if p=='results/match.json' else p.split('/')[1]; t=open(p).read(); links=[['../elo/','Engine Elo']]+[[f'../{k}/',v] for k,v in CUR if k!=n]

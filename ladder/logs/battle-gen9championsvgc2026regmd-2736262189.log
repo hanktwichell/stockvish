@@ -1,0 +1,258 @@
+|t:|1798591376
+|gametype|doubles
+|player|p1|Opponent|1|2022
+|player|p2|StockvishTyranitar|265|2137
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Dragapult, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798591384
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|switch|p2a: Floette|Floette-Eternal, L50, F|181/181
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798591388
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Froslass|atk|1
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|detailschange|p2a: Floette|Floette-Mega, L50, F
+|-mega|p2a: Floette|Floette|Floettite
+|-ability|p2a: Floette|Fairy Aura
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Froslass|Aurora Veil|p1b: Froslass
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p1a: Sneasler|Dire Claw|p2b: Incineroar
+|-damage|p2b: Incineroar|142/202
+|-status|p2b: Incineroar|psn
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Incineroar|154/202 psn|[from] Grassy Terrain
+|-damage|p2b: Incineroar|129/202 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798591391
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2b: Incineroar|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|96/100
+|move|p2a: Floette|Dazzling Gleam|p1b: Froslass|[spread] p1a
+|-activate|p1b: Froslass|move: Protect
+|-damage|p1a: Kingambit|61/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Incineroar|141/202 psn|[from] Grassy Terrain
+|-heal|p1a: Kingambit|67/100|[from] Grassy Terrain
+|-damage|p2b: Incineroar|116/202 psn|[from] psn
+|upkeep
+|turn|3
+|
+|t:|1798591394
+|move|p1b: Froslass|Blizzard|p2a: Floette|[spread] p2a,p2b
+|-resisted|p2b: Incineroar|1
+|-damage|p2a: Floette|130/181
+|-damage|p2b: Incineroar|86/202 psn
+|move|p2a: Floette|Dazzling Gleam|p1b: Froslass|[spread] p1a,p1b
+|-damage|p1a: Kingambit|35/100
+|-damage|p1b: Froslass|63/100
+|move|p2b: Incineroar|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|-damage|p2b: Incineroar|62/202 psn|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Froslass|69/100|[from] Grassy Terrain
+|-heal|p2a: Floette|141/181|[from] Grassy Terrain
+|-heal|p2b: Incineroar|74/202 psn|[from] Grassy Terrain
+|-damage|p2b: Incineroar|49/202 psn|[from] psn
+|upkeep
+|
+|t:|1798591394
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|4
+|
+|t:|1798591396
+|switch|p2b: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p2b: Sneasler|Grassy Seed
+|-boost|p2b: Sneasler|def|1|[from] item: Grassy Seed
+|move|p1b: Froslass|Protect|p1b: Froslass
+|-singleturn|p1b: Froslass|Protect
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Sneasler
+|-resisted|p2b: Sneasler|1
+|-damage|p2b: Sneasler|132/177
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Sneasler|143/177|[from] Grassy Terrain
+|-heal|p1b: Froslass|75/100|[from] Grassy Terrain
+|-heal|p2a: Floette|152/181|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798591399
+|switch|p2a: Incineroar|Incineroar, L50, F|49/202 psn
+|-ability|p2a: Incineroar|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Froslass|atk|1
+|move|p2b: Sneasler|Rock Slide|p1b: Froslass|[spread] p1a,p1b
+|-resisted|p1a: Sneasler|1
+|-supereffective|p1b: Froslass|1
+|-damage|p1a: Sneasler|89/100
+|-damage|p1b: Froslass|48/100
+|move|p1b: Froslass|Blizzard|p2b: Sneasler|[spread] p2a,p2b
+|-resisted|p2a: Incineroar|1
+|-damage|p2a: Incineroar|17/202 psn
+|-damage|p2b: Sneasler|68/177
+|move|p1a: Sneasler|Dire Claw|p2a: Incineroar
+|-damage|p2a: Incineroar|0 fnt
+|faint|p2a: Incineroar
+|
+|-weather|none
+|-heal|p2b: Sneasler|79/177|[from] Grassy Terrain
+|-heal|p1b: Froslass|54/100|[from] Grassy Terrain
+|-heal|p1a: Sneasler|94/100|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Aurora Veil
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798591401
+|switch|p2a: Floette|Floette-Mega, L50, F|152/181
+|-ability|p2a: Floette|Fairy Aura
+|turn|6
+|
+|t:|1798591403
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-damage|p1b: Dondozo|85/100
+|move|p2a: Floette|Moonblast|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|-heal|p1b: Dondozo|92/100|[from] item: Leftovers
+|upkeep
+|turn|7
+|
+|t:|1798591406
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Sneasler|Dire Claw|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|55/100
+|move|p1a: Sneasler|Dire Claw|p2a: Floette
+|-activate|p2a: Floette|move: Protect
+|
+|-heal|p1b: Dondozo|98/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798591408
+|move|p2b: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|0 fnt
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|faint|p1a: Sneasler
+|move|p2a: Floette|Dazzling Gleam|p1b: Dondozo
+|-damage|p1b: Dondozo|42/100
+|move|p1b: Dondozo|Earthquake|p2a: Floette|[spread] p2a,p2b
+|-supereffective|p2b: Sneasler|1
+|-damage|p2a: Floette|117/181
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|
+|-heal|p1b: Dondozo|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798591408
+|switch|p1a: Froslass|Froslass-Mega, L50, F|54/100
+|switch|p2b: Rillaboom|Rillaboom, L50, M|175/175
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Froslass
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|9
+|
+|t:|1798591410
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|move|p2a: Floette|Dazzling Gleam|p1b: Dondozo|[spread] 
+|-activate|p1a: Froslass|move: Protect
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Froslass|61/100|[from] Grassy Terrain
+|-heal|p2a: Floette|128/181|[from] Grassy Terrain
+|-heal|p1b: Dondozo|55/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|61/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798591412
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p1a: Froslass|Blizzard|p2b: Rillaboom|[spread] p2a,p2b
+|-crit|p2a: Floette
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2a: Floette|50/181
+|-damage|p2b: Rillaboom|91/175
+|move|p2a: Floette|Moonblast|p1a: Froslass
+|-damage|p1a: Froslass|0 fnt
+|faint|p1a: Froslass
+|move|p2b: Rillaboom|Wood Hammer|p1b: Dondozo
+|-activate|p1b: Dondozo|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Floette|61/181|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|101/175|[from] Grassy Terrain
+|-heal|p1b: Dondozo|67/100|[from] Grassy Terrain
+|-heal|p1b: Dondozo|73/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798591415
+|move|p2a: Floette|Protect|p2a: Floette
+|-singleturn|p2a: Floette|Protect
+|move|p2b: Rillaboom|Wood Hammer|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|0 fnt
+|faint|p1b: Dondozo
+|-damage|p2b: Rillaboom|46/175|[from] Recoil
+|
+|win|StockvishTyranitar

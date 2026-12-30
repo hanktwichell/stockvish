@@ -1,0 +1,222 @@
+|t:|1798466151
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1980
+|player|p2|Opponent|169|2005
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798466163
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798466169
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|84/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798466171
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|
+|upkeep
+|turn|3
+|
+|t:|1798466174
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|108/202
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1b: Milotic|Hypnosis|p2b: Sneasler
+|-status|p2b: Sneasler|slp|[from] move: Hypnosis
+|
+|-heal|p2b: Sneasler|90/100 slp|[from] Grassy Terrain
+|-heal|p1b: Milotic|120/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|132/202|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798466177
+|move|p1a: Rillaboom|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|93/100
+|cant|p2b: Sneasler|slp
+|cant|p2a: Kingambit|flinch
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p2b: Sneasler|96/100 slp|[from] Grassy Terrain
+|-heal|p2a: Kingambit|99/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|144/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|156/202|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798466179
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|cant|p2b: Sneasler|slp
+|move|p1a: Rillaboom|High Horsepower|p2b: Sneasler
+|-supereffective|p2b: Sneasler|1
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p2a: Kingambit|100/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|168/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|180/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798466183
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Rillaboom|atk|1
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|6
+|
+|t:|1798466187
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Hyper Voice|p1a: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-damage|p1a: Arcanine|131/172
+|-damage|p1b: Milotic|138/202
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|150/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|162/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798466188
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|137/137
+|turn|7
+|
+|t:|1798466190
+|cant|p2a: Kingambit|slp
+|move|p1a: Raichu|Zap Cannon|p2b: Salamence
+|-damage|p2b: Salamence|20/100y
+|-status|p2b: Salamence|par
+|move|p1b: Milotic|Muddy Water|p2b: Salamence|[spread] p2a,p2b
+|-resisted|p2b: Salamence|1
+|-damage|p2a: Kingambit|47/100 slp
+|-damage|p2b: Salamence|0 fnt
+|-unboost|p2a: Kingambit|accuracy|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|faint|p2b: Salamence
+|
+|-heal|p2a: Kingambit|53/100 slp|[from] Grassy Terrain
+|-heal|p1b: Milotic|174/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|186/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798466193
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|8
+|
+|t:|1798466197
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|-curestatus|p2a: Kingambit|slp|[msg]
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Raichu|Focus Blast|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|
+|-heal|p1b: Milotic|198/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798466199
+|move|p1a: Raichu|Focus Blast|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1b: Milotic
+|-damage|p1b: Milotic|38/202
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion
+|-status|p2b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|50/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798466201
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|cant|p2b: Basculegion|slp
+|move|p1a: Raichu|Focus Blast|p2b: Basculegion
+|-immune|p2b: Basculegion
+|
+|upkeep
+|turn|11
+|
+|t:|1798466203
+|move|p1b: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100 slp
+|move|p1a: Raichu|Zap Cannon|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|StockvishMetagross

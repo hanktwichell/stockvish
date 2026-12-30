@@ -1,0 +1,223 @@
+|t:|1798394355
+|gametype|doubles
+|player|p1|Stockvishy|170|1662
+|player|p2|Opponent|170|1673
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Archaludon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Kingambit, L50, F|
+|teampreview|4
+|
+|t:|1798394364
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|1
+|
+|t:|1798394366
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|move|p1b: Arcanine|Flare Blitz|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|
+|upkeep
+|
+|t:|1798394367
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|2
+|
+|t:|1798394370
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Arcanine|Flare Blitz|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|9/100
+|
+|upkeep
+|
+|t:|1798394372
+|switch|p1a: Kingambit|Kingambit, L50, F|207/207
+|turn|3
+|
+|t:|1798394375
+|switch|p2b: Archaludon|Archaludon, L50, M|100/100
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|-damage|p1a: Kingambit|187/207|[from] item: Life Orb
+|
+|upkeep
+|turn|4
+|
+|t:|1798394377
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Archaludon|Aura Sphere|p1a: Annihilape
+|-immune|p1a: Annihilape
+|
+|upkeep
+|turn|5
+|
+|t:|1798394380
+|switch|p1a: Kingambit|Kingambit, L50, F|187/207
+|move|p1b: Arcanine|Protect|p1b: Arcanine
+|-singleturn|p1b: Arcanine|Protect
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Arcanine
+|-activate|p1b: Arcanine|move: Protect
+|
+|upkeep
+|turn|6
+|
+|t:|1798394382
+|switch|p1a: Annihilape|Annihilape, L50, M|187/187
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Arcanine|Flare Blitz|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p2b: Archaludon|Dragon Pulse|p1b: Arcanine
+|-damage|p1b: Arcanine|132/202
+|
+|upkeep
+|turn|7
+|
+|t:|1798394385
+|move|p1a: Annihilape|Protect|p1a: Annihilape
+|-singleturn|p1a: Annihilape|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p2b: Archaludon|Dragon Pulse|p1a: Annihilape
+|-activate|p1a: Annihilape|move: Protect
+|
+|upkeep
+|
+|t:|1798394387
+|switch|p1b: Kingambit|Kingambit, L50, F|187/207
+|turn|8
+|
+|t:|1798394389
+|move|p1b: Kingambit|Sucker Punch|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|-damage|p1b: Kingambit|167/207|[from] item: Life Orb
+|move|p1a: Annihilape|Bulk Up|p1a: Annihilape
+|-boost|p1a: Annihilape|atk|1
+|-boost|p1a: Annihilape|def|1
+|move|p2b: Archaludon|Aura Sphere|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798394389
+|switch|p2a: Kingambit|Kingambit, L50, F|9/100
+|turn|9
+|
+|t:|1798394392
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Annihilape|Rage Fist|p2a: Kingambit
+|-activate|p2a: Kingambit|move: Protect
+|move|p2b: Archaludon|Dragon Pulse|p1a: Annihilape
+|-damage|p1a: Annihilape|135/187
+|
+|upkeep
+|turn|10
+|
+|t:|1798394395
+|move|p2a: Kingambit|Sucker Punch|p1a: Annihilape
+|-damage|p1a: Annihilape|69/187
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|115/187|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Drain Punch|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|-heal|p1a: Annihilape|125/187|[from] drain|[of] p2a: Kingambit
+|faint|p2a: Kingambit
+|move|p2b: Archaludon|Dragon Pulse|p1a: Annihilape
+|-damage|p1a: Annihilape|73/187
+|
+|upkeep
+|turn|11
+|
+|t:|1798394397
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Annihilape|Drain Punch|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|upkeep
+|turn|12
+|
+|t:|1798394400
+|move|p2b: Archaludon|Protect|p2b: Archaludon
+|-singleturn|p2b: Archaludon|Protect
+|move|p1a: Annihilape|Drain Punch|p2b: Archaludon
+|-activate|p2b: Archaludon|move: Protect
+|
+|upkeep
+|turn|13
+|
+|t:|1798394402
+|move|p1a: Annihilape|Drain Punch|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|14/100
+|-heal|p1a: Annihilape|157/187|[from] drain|[of] p2b: Archaludon
+|-ability|p2b: Archaludon|Stamina|boost
+|-boost|p2b: Archaludon|def|1
+|-enditem|p2b: Archaludon|Sitrus Berry|[eat]
+|-heal|p2b: Archaludon|39/100|[from] item: Sitrus Berry
+|move|p2b: Archaludon|Electro Shot||[still]
+|-prepare|p2b: Archaludon|Electro Shot
+|-boost|p2b: Archaludon|spa|1
+|
+|upkeep
+|turn|14
+|
+|t:|1798394404
+|move|p1a: Annihilape|Drain Punch|p2b: Archaludon
+|-supereffective|p2b: Archaludon|1
+|-damage|p2b: Archaludon|0 fnt
+|-heal|p1a: Annihilape|187/187|[from] drain|[of] p2b: Archaludon
+|faint|p2b: Archaludon
+|
+|win|Stockvishy

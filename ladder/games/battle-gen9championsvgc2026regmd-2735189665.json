@@ -1,0 +1,270 @@
+{
+ "room": "battle-gen9championsvgc2026regmd-2735189665",
+ "format": "[Gen 9 Champions] VGC 2026 Reg M-D",
+ "date": "2026-12-27T19:03:58.000Z",
+ "version": "1.5",
+ "arm": "cautious",
+ "result": "win",
+ "turns": 4,
+ "openSheets": false,
+ "showdownReplay": "https://replay.pokemonshowdown.com/gen9championsvgc2026regmd-2735189665",
+ "us": {
+  "name": "Stockvishy",
+  "side": "p1",
+  "team": "Charizard sun: Mega Charizard-Y + Mega Metagross",
+  "ratingBefore": 1581,
+  "ratingAfter": 1595,
+  "preview": [
+   "Metagross",
+   "Sneasler",
+   "Charizard",
+   "Whimsicott",
+   "Indeedee-F",
+   "Regidrago"
+  ],
+  "brought": [
+   "Metagross",
+   "Regidrago"
+  ],
+  "leads": [
+   "Metagross",
+   "Regidrago"
+  ],
+  "revealed": [
+   {
+    "species": "Metagross",
+    "moves": [
+     "Protect",
+     "Stomping Tantrum"
+    ],
+    "item": "Metagrossite",
+    "ability": null,
+    "mega": "Metagross-Mega",
+    "tera": null,
+    "fainted": false
+   },
+   {
+    "species": "Regidrago",
+    "moves": [
+     "Dragon Energy",
+     "Earth Power"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": false
+   }
+  ]
+ },
+ "them": {
+  "name": "Opponent",
+  "side": "p2",
+  "rating": 1473,
+  "preview": [
+   "Latias",
+   "Annihilape",
+   "Raichu",
+   "Rillaboom",
+   "Ninetales-Alola",
+   "Heatran"
+  ],
+  "brought": [
+   "Raichu",
+   "Rillaboom",
+   "Heatran",
+   "Latias"
+  ],
+  "leads": [
+   "Raichu",
+   "Rillaboom"
+  ],
+  "revealed": [
+   {
+    "species": "Raichu",
+    "moves": [
+     "Zap Cannon"
+    ],
+    "item": "Raichunite Y",
+    "ability": null,
+    "mega": "Raichu-Mega-Y",
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Rillaboom",
+    "moves": [
+     "High Horsepower"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Heatran",
+    "moves": [
+     "Protect"
+    ],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   },
+   {
+    "species": "Latias",
+    "moves": [],
+    "item": null,
+    "ability": null,
+    "mega": null,
+    "tera": null,
+    "fainted": true
+   }
+  ]
+ },
+ "engine": {
+  "player": "eng:2000:cts:pv=8000:t1=0.6/0.8:mw=0.9/4:w=data/candidates/vnet_v14.json:h=data/candidates/human_policy_v14.json:ad:mem=mem-v1.5.json:style=cautious:te=5:op:hb:tp",
+  "decisions": 5,
+  "rejected": 0
+ },
+ "thinking": [
+  {
+   "turn": 0,
+   "preview": true,
+   "choice": "team 1624",
+   "engine": true,
+   "info": [
+    "playouts 8100 value 0.743",
+    "oppbring {\"mons\":[{\"name\":\"Latias\",\"lead\":0.303,\"bring\":0.642},{\"name\":\"Annihilape\",\"lead\":0.071,\"bring\":0.218},{\"name\":\"Raichu\",\"lead\":0.626,\"bring\":0.925},{\"name\":\"Rillaboom\",\"lead\":0.334,\"bring\":0.686},{\"name\":\"Ninetales-Alola\",\"lead\":0.264,\"bring\":0.709},{\"name\":\"Heatran\",\"lead\":0.402,\"bring\":0.820}],\"leads\":[{\"lead\":[\"Raichu\",\"Heatran\"],\"p\":0.189},{\"lead\":[\"Raichu\",\"Rillaboom\"],\"p\":0.147},{\"lead\":[\"Latias\",\"Raichu\"],\"p\":0.138},{\"lead\":[\"Raichu\",\"Ninetales-Alola\"],\"p\":0.123},{\"lead\":[\"Rillaboom\",\"Heatran\"],\"p\":0.081}]}"
+   ],
+   "policy": [
+    {
+     "choice": "team 1624",
+     "p": 0.772
+    },
+    {
+     "choice": "team 4612",
+     "p": 0.128
+    },
+    {
+     "choice": "team 2614",
+     "p": 0.1
+    }
+   ],
+   "memory": 22
+  },
+  {
+   "turn": 1,
+   "preview": false,
+   "choice": "move 4 mega, move 1",
+   "engine": true,
+   "info": [
+    "sims 53012 rows 70 cols 88 dets 4 value 0.810 time 2067 human 0.864"
+   ],
+   "policy": [
+    {
+     "choice": "move 4 mega, move 1",
+     "p": 1
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 2,
+   "preview": false,
+   "choice": "move 3 1, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.999",
+    "sims 53219 rows 62 cols 48 dets 4 value 0.998 time 2039 human 0.899"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1",
+     "p": 0.999
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 3,
+   "preview": false,
+   "choice": "move 3 1, move 1",
+   "engine": true,
+   "info": [
+    "belief 0.997",
+    "sims 27029 rows 54 cols 30 dets 4 value 1.000 time 2011 human 0.898"
+   ],
+   "policy": [
+    {
+     "choice": "move 3 1, move 1",
+     "p": 0.893
+    },
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.098
+    }
+   ],
+   "obvious": true
+  },
+  {
+   "turn": 4,
+   "preview": false,
+   "choice": "move 4, move 3 1",
+   "engine": true,
+   "info": [
+    "belief 0.997",
+    "sims 67856 rows 34 cols 5 dets 4 value 1.000 time 2004 human 0.898"
+   ],
+   "policy": [
+    {
+     "choice": "move 1 1, move 3 1",
+     "p": 0.091
+    },
+    {
+     "choice": "move 2 1, move 3 1",
+     "p": 0.091
+    },
+    {
+     "choice": "move 3 1, move 1",
+     "p": 0.091
+    },
+    {
+     "choice": "move 3 1, move 2",
+     "p": 0.091
+    },
+    {
+     "choice": "move 3 1, move 3 1",
+     "p": 0.091
+    },
+    {
+     "choice": "move 3 1, move 4 1",
+     "p": 0.091
+    },
+    {
+     "choice": "move 3 1, switch 3",
+     "p": 0.091
+    },
+    {
+     "choice": "move 3 1, switch 4",
+     "p": 0.091
+    },
+    {
+     "choice": "move 4, move 3 1",
+     "p": 0.091
+    },
+    {
+     "choice": "switch 3, move 3 1",
+     "p": 0.091
+    },
+    {
+     "choice": "switch 4, move 3 1",
+     "p": 0.091
+    }
+   ],
+   "obvious": true
+  }
+ ]
+}

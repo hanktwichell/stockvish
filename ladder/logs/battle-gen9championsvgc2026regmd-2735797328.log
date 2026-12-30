@@ -1,0 +1,137 @@
+|t:|1798507451
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1928
+|player|p2|Opponent|101|1740
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Floette-Eternal, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Garchomp, L50, M|
+|poke|p2|Whimsicott, L50, F|
+|teampreview|4
+|
+|t:|1798507460
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragonite|Dragonite, L50, F|168/168
+|switch|p1b: Sneasler|Sneasler, L50, F|155/155
+|switch|p2a: Charizard|Charizard, L50, F|100/100
+|switch|p2b: Garchomp|Garchomp, L50, M|100/100
+|turn|1
+|
+|t:|1798507473
+|detailschange|p2a: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p2a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p2a: Charizard
+|detailschange|p1a: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Garchomp|Dragon Claw|p1a: Dragonite
+|-supereffective|p1a: Dragonite|1
+|-damage|p1a: Dragonite|98/168
+|move|p2a: Charizard|Heat Wave|p1a: Dragonite|[spread] p1a
+|-activate|p1b: Sneasler|move: Protect
+|-resisted|p1a: Dragonite|1
+|-damage|p1a: Dragonite|42/168
+|move|p1a: Dragonite|Dragon Pulse|p2b: Garchomp
+|-supereffective|p2b: Garchomp|1
+|-damage|p2b: Garchomp|19/100
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798507488
+|move|p2a: Charizard|Protect|p2a: Charizard
+|-singleturn|p2a: Charizard|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Charizard|[spread] p2b
+|-activate|p2a: Charizard|move: Protect
+|-resisted|p2b: Garchomp|1
+|-damage|p2b: Garchomp|6/100
+|-damage|p1b: Sneasler|140/155|[from] item: Life Orb
+|cant|p2b: Garchomp|flinch
+|move|p1a: Dragonite|Tailwind|p1a: Dragonite
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798507498
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|move|p2a: Charizard|Protect||[still]
+|-fail|p2a: Charizard
+|move|p1b: Sneasler|Rock Slide|p2b: Kingambit|[spread] p2a,p2b
+|-supereffective|p2a: Charizard|2
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Charizard|0 fnt
+|-damage|p2b: Kingambit|89/100
+|faint|p2a: Charizard
+|-damage|p1b: Sneasler|125/155|[from] item: Life Orb
+|move|p1a: Dragonite|Heat Wave|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798507505
+|switch|p2a: Garchomp|Garchomp, L50, M|6/100
+|switch|p2b: Whimsicott|Whimsicott, L50, F|100/100
+|turn|4
+|
+|t:|1798507513
+|move|p2b: Whimsicott|Protect|p2b: Whimsicott
+|-singleturn|p2b: Whimsicott|Protect
+|move|p1b: Sneasler|Rock Slide|p2a: Garchomp|[spread] p2a
+|-activate|p2b: Whimsicott|move: Protect
+|-resisted|p2a: Garchomp|1
+|-damage|p2a: Garchomp|0 fnt
+|faint|p2a: Garchomp
+|-damage|p1b: Sneasler|110/155|[from] item: Life Orb
+|move|p1a: Dragonite|Heat Wave|p2b: Whimsicott
+|-activate|p2b: Whimsicott|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798507517
+|switch|p1a: Basculegion|Basculegion, L50, M|210/210
+|move|p2b: Whimsicott|Tailwind|p2b: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Sneasler|Rock Slide|p2b: Whimsicott
+|-damage|p2b: Whimsicott|48/100
+|-damage|p1b: Sneasler|95/155|[from] item: Life Orb
+|
+|-weather|none
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798507520
+|switch|p1b: Dragonite|Dragonite-Mega, L50, F|42/168
+|move|p2b: Whimsicott|Moonblast|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|0 fnt
+|faint|p1b: Dragonite
+|move|p1a: Basculegion|Last Respects|p2b: Whimsicott
+|-damage|p2b: Whimsicott|0 fnt
+|faint|p2b: Whimsicott
+|
+|win|StockvishMetagross

@@ -1,0 +1,149 @@
+|t:|1798627224
+|gametype|doubles
+|player|p1|Opponent|1|1924
+|player|p2|Stockvishy|101|2044
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Golisopod, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798627233
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|161/161
+|switch|p2b: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798627235
+|switch|p1a: Salamence|Salamence, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Raichu|atk|1
+|-unboost|p2b: Rillaboom|atk|1
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Zap Cannon|p1a: Salamence
+|-damage|p1a: Salamence|25/100
+|-status|p1a: Salamence|par
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|35/100
+|-damage|p2b: Rillaboom|156/199|[from] Recoil
+|move|p1b: Sylveon|Hyper Beam|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|-mustrecharge|p1b: Sylveon
+|faint|p2a: Raichu
+|
+|-heal|p2b: Rillaboom|168/199|[from] Grassy Terrain
+|-heal|p1b: Sylveon|41/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798627236
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|184/184
+|turn|2
+|
+|t:|1798627238
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p2b: Rillaboom|Grassy Glide|p1b: Sylveon
+|-damage|p1b: Sylveon|10/100
+|move|p2a: Arcanine|Head Smash|p1a: Salamence
+|-supereffective|p1a: Salamence|1
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|cant|p1b: Sylveon|recharge
+|
+|-heal|p2b: Rillaboom|180/199|[from] Grassy Terrain
+|-heal|p1b: Sylveon|16/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798627239
+|switch|p1a: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798627241
+|move|p1a: Sneasler|Fake Out|p2a: Arcanine
+|-resisted|p2a: Arcanine|1
+|-damage|p2a: Arcanine|171/184
+|cant|p2a: Arcanine|flinch
+|move|p2b: Rillaboom|Wood Hammer|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|-damage|p2b: Rillaboom|169/199|[from] Recoil
+|
+|-heal|p2a: Arcanine|182/184|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|181/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798627241
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798627244
+|switch|p2b: Kingambit|Kingambit, L50, M|183/183
+|move|p2a: Arcanine|Protect|p2a: Arcanine
+|-singleturn|p2a: Arcanine|Protect
+|move|p1a: Sneasler|Close Combat|p2a: Arcanine
+|-activate|p2a: Arcanine|move: Protect
+|move|p1b: Basculegion|Last Respects|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|104/183
+|
+|-heal|p2a: Arcanine|184/184|[from] Grassy Terrain
+|-heal|p2b: Kingambit|115/183|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798627246
+|move|p1b: Basculegion|Aqua Jet|p2a: Arcanine
+|-supereffective|p2a: Arcanine|2
+|-damage|p2a: Arcanine|8/184
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|move|p2a: Arcanine|Flare Blitz|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|-heal|p2a: Arcanine|19/184|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|
+|t:|1798627246
+|switch|p2b: Rillaboom|Rillaboom, L50, M|181/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|6
+|
+|t:|1798627248
+|move|p2b: Rillaboom|Grassy Glide|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|25/100
+|-enditem|p1b: Basculegion|Sitrus Berry|[eat]
+|-heal|p1b: Basculegion|49/100|[from] item: Sitrus Berry
+|move|p2a: Arcanine|Head Smash|p1b: Basculegion
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|win|Stockvishy

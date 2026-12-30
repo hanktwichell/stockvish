@@ -1,0 +1,137 @@
+|t:|1798382268
+|gametype|doubles
+|player|p1|Opponent|265|1502
+|player|p2|Stockvishy|170|1695
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Latias, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Heatran, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798382276
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Latias|Latias, L50, F|100/100
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2a: Raichu|Raichu, L50, F|167/167
+|switch|p2b: Incineroar|Incineroar, L50, F|202/202
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Latias|atk|1
+|-unboost|p1b: Ninetales|atk|1
+|turn|1
+|
+|t:|1798382280
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2b: Incineroar|Fake Out|p1b: Ninetales
+|-damage|p1b: Ninetales|88/100
+|move|p2a: Raichu|Zap Cannon|p1b: Ninetales
+|-damage|p1b: Ninetales|24/100
+|-status|p1b: Ninetales|par
+|move|p1a: Latias|Draco Meteor|p2a: Raichu
+|-damage|p2a: Raichu|32/167
+|-unboost|p1a: Latias|spa|2
+|cant|p1b: Ninetales|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798382287
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|move|p2a: Raichu|Focus Blast|p1b: Raichu
+|-damage|p1b: Raichu|50/100y
+|move|p1a: Latias|Tailwind|p1a: Latias
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Incineroar|Throat Chop|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798382290
+|switch|p1b: Heatran|Heatran, L50, M|100/100
+|turn|3
+|
+|t:|1798382297
+|move|p1a: Latias|Mist Ball|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Heatran|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|85/202
+|-damage|p1b: Heatran|90/100|[from] item: Life Orb
+|move|p2b: Incineroar|Throat Chop|p1b: Heatran
+|-damage|p1b: Heatran|54/100
+|-start|p1b: Heatran|Throat Chop|[silent]
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798382299
+|switch|p2a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798382305
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|24/100 par
+|move|p1b: Heatran|Earth Power|p2b: Incineroar
+|-supereffective|p2b: Incineroar|1
+|-damage|p2b: Incineroar|0 fnt
+|faint|p2b: Incineroar
+|-damage|p1b: Heatran|45/100|[from] item: Life Orb
+|move|p2a: Basculegion|Last Respects|p1b: Heatran
+|-damage|p1b: Heatran|0 fnt
+|faint|p1b: Heatran
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798382305
+|switch|p1b: Latias|Latias, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|5
+|
+|t:|1798382310
+|move|p1b: Latias|Protect|p1b: Latias
+|-singleturn|p1b: Latias|Protect
+|move|p1a: Ninetales|Aurora Veil|p1a: Ninetales
+|-sidestart|p1: Opponent|move: Aurora Veil
+|move|p2a: Basculegion|Liquidation|p1a: Ninetales
+|-damage|p1a: Ninetales|0 fnt
+|faint|p1a: Ninetales
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Latias
+|-activate|p1b: Latias|move: Protect
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798382312
+|move|p1b: Latias|Protect||[still]
+|-fail|p1b: Latias
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p2a: Basculegion|Last Respects|p1b: Latias
+|-supereffective|p1b: Latias|1
+|-damage|p1b: Latias|0 fnt
+|faint|p1b: Latias
+|
+|win|Stockvishy

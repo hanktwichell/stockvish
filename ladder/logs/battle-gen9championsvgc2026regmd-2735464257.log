@@ -1,0 +1,144 @@
+|t:|1798451085
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1846
+|player|p2|Opponent|265|1780
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Staraptor, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Gholdengo, L50|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798451100
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798451125
+|switch|p2b: Staraptor|Staraptor, L50, F|100/100
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Raichu|atk|1
+|-unboost|p1b: Arcanine|atk|1
+|switch|p2a: Heatran|Heatran, L50, F|100/100
+|move|p1a: Raichu|Fake Out|p2a: Heatran
+|-resisted|p2a: Heatran|1
+|-damage|p2a: Heatran|97/100
+|move|p1b: Arcanine|Flare Blitz|p2b: Staraptor
+|-damage|p2b: Staraptor|46/100
+|
+|-heal|p2a: Heatran|100/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798451152
+|switch|p1b: Rillaboom|Rillaboom, L50, F|207/207
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Raichu|Zap Cannon|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|move|p2a: Heatran|Heat Wave|p1b: Rillaboom|[spread] p1a,p1b
+|-supereffective|p1b: Rillaboom|1
+|-damage|p1a: Raichu|50/137
+|-damage|p1b: Rillaboom|15/207
+|
+|-heal|p1a: Raichu|58/137|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|27/207|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798451153
+|switch|p2b: Rillaboom|Rillaboom, L50, M|100/100
+|turn|3
+|
+|t:|1798451166
+|move|p2b: Rillaboom|Grassy Glide|p1b: Rillaboom
+|-resisted|p1b: Rillaboom|1
+|-damage|p1b: Rillaboom|0 fnt
+|faint|p1b: Rillaboom
+|move|p1a: Raichu|Focus Blast|p2a: Heatran
+|-supereffective|p2a: Heatran|1
+|-damage|p2a: Heatran|18/100
+|move|p2a: Heatran|Substitute|p2a: Heatran
+|-fail|p2a: Heatran|move: Substitute|[weak]
+|
+|-heal|p1a: Raichu|66/137|[from] Grassy Terrain
+|-heal|p2a: Heatran|25/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798451167
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|4
+|
+|t:|1798451171
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Rillaboom|Grassy Glide|p1b: Arcanine
+|-crit|p1b: Arcanine
+|-damage|p1b: Arcanine|46/172
+|move|p1b: Arcanine|Flare Blitz|p2b: Rillaboom
+|-supereffective|p2b: Rillaboom|1
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p2a: Heatran|Earth Power|p1b: Arcanine
+|-supereffective|p1b: Arcanine|2
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|
+|-heal|p1a: Raichu|74/137|[from] Grassy Terrain
+|-heal|p2a: Heatran|31/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798451171
+|switch|p1b: Gholdengo|Gholdengo, L50|164/164
+|switch|p2b: Gholdengo|Gholdengo, L50|100/100
+|turn|5
+|
+|t:|1798451173
+|move|p2a: Heatran|Protect|p2a: Heatran
+|-singleturn|p2a: Heatran|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Heatran
+|-activate|p2a: Heatran|move: Protect
+|move|p1b: Gholdengo|Shadow Ball|p2b: Gholdengo
+|-supereffective|p2b: Gholdengo|1
+|-damage|p2b: Gholdengo|0 fnt
+|faint|p2b: Gholdengo
+|-damage|p1b: Gholdengo|148/164|[from] item: Life Orb
+|
+|-heal|p1a: Raichu|82/137|[from] Grassy Terrain
+|-heal|p1b: Gholdengo|158/164|[from] Grassy Terrain
+|-heal|p2a: Heatran|37/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798451175
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Gholdengo|Shadow Ball|p2a: Heatran
+|-damage|p2a: Heatran|0 fnt
+|faint|p2a: Heatran
+|-damage|p1b: Gholdengo|142/164|[from] item: Life Orb
+|
+|win|StockvishMetagross

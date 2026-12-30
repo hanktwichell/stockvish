@@ -1,0 +1,204 @@
+|t:|1798572357
+|gametype|doubles
+|player|p1|Opponent|101|1634
+|player|p2|Stockvishy|101|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, M|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Whimsicott, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|teampreview|4
+|
+|t:|1798572368
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|switch|p1b: Whimsicott|Whimsicott, L50, F|100/100
+|switch|p2a: Arcanine|Arcanine-Hisui, L50, M|184/184
+|switch|p2b: Rillaboom|Rillaboom, L50, F|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|1
+|
+|t:|1798572382
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2a: Arcanine|Flare Blitz|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|4/100
+|move|p2b: Rillaboom|Wood Hammer|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-heal|p1a: Kingambit|10/100|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798572390
+|move|p2a: Arcanine|Extreme Speed|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p2b: Rillaboom|Wood Hammer|p1b: Whimsicott
+|-resisted|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|31/100
+|-damage|p2b: Rillaboom|168/199|[from] Recoil
+|
+|-heal|p1b: Whimsicott|37/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|180/199|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798572403
+|switch|p1a: Garchomp|Garchomp, L50, F|100/100
+|turn|3
+|
+|t:|1798572413
+|switch|p2a: Annihilape|Annihilape, L50, M|215/215
+|move|p1b: Whimsicott|Moonblast|p2b: Rillaboom
+|-damage|p2b: Rillaboom|134/199
+|move|p1a: Garchomp|Dragon Claw|p2b: Rillaboom
+|-damage|p2b: Rillaboom|49/199
+|move|p2b: Rillaboom|Wood Hammer|p1a: Garchomp
+|-damage|p1a: Garchomp|15/100
+|-damage|p2b: Rillaboom|25/199|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-damage|p2b: Rillaboom|0 fnt|[from] Recoil
+|faint|p2b: Rillaboom
+|
+|-heal|p1b: Whimsicott|43/100|[from] Grassy Terrain
+|-heal|p1a: Garchomp|21/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798572414
+|switch|p2b: Arcanine|Arcanine-Hisui, L50, M|184/184
+|turn|4
+|
+|t:|1798572428
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Arcanine|Extreme Speed|p1a: Garchomp
+|-damage|p1a: Garchomp|0 fnt
+|-damage|p2b: Arcanine|161/184|[from] ability: Rough Skin|[of] p1a: Garchomp
+|faint|p1a: Garchomp
+|move|p2a: Annihilape|Rage Fist|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-heal|p1b: Whimsicott|48/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|172/184|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798572435
+|switch|p1a: Floette|Floette-Eternal, L50, F|100/100
+|turn|5
+|
+|t:|1798572442
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p2b: Arcanine|Extreme Speed|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|move|p1a: Floette|Dazzling Gleam|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Annihilape|57/215
+|-damage|p2b: Arcanine|115/184
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|110/215|[from] item: Sitrus Berry
+|move|p2a: Annihilape|Rage Fist|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|-heal|p1b: Whimsicott|54/100|[from] Grassy Terrain
+|-heal|p2b: Arcanine|126/184|[from] Grassy Terrain
+|-heal|p2a: Annihilape|123/215|[from] Grassy Terrain
+|-sideend|p1: Opponent|move: Tailwind
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798572452
+|move|p1b: Whimsicott|Encore|p2b: Arcanine
+|-start|p2b: Arcanine|Encore
+|move|p2b: Arcanine|Extreme Speed|p1a: Floette
+|-damage|p1a: Floette|60/100
+|move|p1a: Floette|Dazzling Gleam|p2a: Annihilape|[spread] p2a,p2b
+|-supereffective|p2a: Annihilape|1
+|-resisted|p2b: Arcanine|1
+|-damage|p2a: Annihilape|0 fnt
+|-damage|p2b: Arcanine|72/184
+|faint|p2a: Annihilape
+|
+|upkeep
+|
+|t:|1798572452
+|switch|p2a: Raichu|Raichu, L50, M|161/161
+|turn|7
+|
+|t:|1798572459
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Whimsicott|Protect|p1b: Whimsicott
+|-singleturn|p1b: Whimsicott|Protect
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2b: Arcanine|Extreme Speed|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Whimsicott
+|-activate|p1b: Whimsicott|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798572467
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Arcanine|Extreme Speed|p1a: Floette
+|-damage|p1a: Floette|25/100
+|move|p1b: Whimsicott|Tailwind|p1b: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Floette|Moonblast|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-end|p2b: Arcanine|Encore
+|upkeep
+|turn|9
+|
+|t:|1798572476
+|move|p2b: Arcanine|Extreme Speed|p1a: Floette
+|-damage|p1a: Floette|0 fnt
+|faint|p1a: Floette
+|move|p1b: Whimsicott|Encore|p2a: Raichu
+|-start|p2a: Raichu|Encore
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798572484
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|move|p1b: Whimsicott|Moonblast|p2b: Arcanine
+|-resisted|p2b: Arcanine|1
+|-damage|p2b: Arcanine|34/184
+|move|p2b: Arcanine|Flare Blitz|p1b: Whimsicott
+|-supereffective|p1b: Whimsicott|1
+|-damage|p1b: Whimsicott|0 fnt
+|faint|p1b: Whimsicott
+|
+|win|Stockvishy

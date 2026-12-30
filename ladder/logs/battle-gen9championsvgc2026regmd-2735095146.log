@@ -1,0 +1,57 @@
+|t:|1798381807
+|gametype|doubles
+|player|p1|Opponent|veteran|1414
+|player|p2|Stockvishy|170|1619
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, F, shiny|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Gengar, L50, M, shiny|
+|poke|p1|Garchomp, L50, M, shiny|
+|poke|p1|Rillaboom, L50, M, shiny|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798381835
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Primarina|Primarina, L50, F|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, M, shiny|100/100
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|-enditem|p1a: Primarina|Grassy Seed
+|-boost|p1a: Primarina|def|1|[from] item: Grassy Seed
+|turn|1
+|
+|t:|1798381843
+|switch|p1b: Garchomp|Garchomp, L50, M, shiny|100/100
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1a: Primarina|Protect|p1a: Primarina
+|-singleturn|p1a: Primarina|Protect
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Garchomp
+|-damage|p1b: Garchomp|33/100
+|-damage|p2b: Kingambit|182/207|[from] ability: Rough Skin|[of] p1b: Garchomp
+|-damage|p2b: Kingambit|162/207|[from] item: Life Orb
+|
+|-heal|p1b: Garchomp|40/100|[from] Grassy Terrain
+|-heal|p2b: Kingambit|174/207|[from] Grassy Terrain
+|upkeep
+|turn|2
+|-message|Opponent forfeited.
+|
+|win|Stockvishy

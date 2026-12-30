@@ -1,0 +1,227 @@
+|t:|1798460193
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2081
+|player|p2|Opponent|169|1990
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Milotic, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Delphox, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Sylveon, L50, M|
+|teampreview|4
+|
+|t:|1798460202
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Milotic|Milotic, L50, F|202/202
+|switch|p2a: Kingambit|Kingambit, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|turn|1
+|
+|t:|1798460206
+|move|p1a: Raichu|Fake Out|p2b: Sneasler
+|-damage|p2b: Sneasler|86/100
+|cant|p2b: Sneasler|flinch
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit|[miss]
+|-miss|p1b: Milotic|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798460207
+|switch|p1a: Rillaboom|Rillaboom, L50, F|207/207
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|2
+|
+|t:|1798460210
+|move|p2b: Sneasler|Protect|p2b: Sneasler
+|-singleturn|p2b: Sneasler|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Sneasler
+|-activate|p2b: Sneasler|move: Protect
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|69/202
+|move|p1b: Milotic|Coil|p1b: Milotic
+|-boost|p1b: Milotic|atk|1
+|-boost|p1b: Milotic|def|1
+|-boost|p1b: Milotic|accuracy|1
+|
+|-heal|p2b: Sneasler|92/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|81/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|93/202|[from] item: Leftovers
+|upkeep
+|turn|3
+|
+|t:|1798460212
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|move|p2b: Sneasler|Gunk Shot|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p2b: Sneasler|98/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|105/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|117/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798460213
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|172/172
+|turn|4
+|
+|t:|1798460215
+|move|p2b: Sneasler|Close Combat|p1b: Milotic
+|-damage|p1b: Milotic|20/202
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-enditem|p2b: Sneasler|White Herb
+|-clearnegativeboost|p2b: Sneasler|[silent]
+|move|p1a: Arcanine|Flare Blitz|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Arcanine
+|-damage|p1a: Arcanine|51/172
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p1a: Arcanine|61/172|[from] Grassy Terrain
+|-heal|p1b: Milotic|32/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|44/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798460218
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|5
+|
+|t:|1798460221
+|move|p1a: Arcanine|Protect|p1a: Arcanine
+|-singleturn|p1a: Arcanine|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|cant|p2a: Kingambit|slp
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|-heal|p1a: Arcanine|71/172|[from] Grassy Terrain
+|-heal|p1b: Milotic|56/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|68/202|[from] item: Leftovers
+|upkeep
+|turn|6
+|
+|t:|1798460223
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|cant|p2a: Kingambit|slp
+|move|p1a: Arcanine|Head Smash|p2b: Basculegion
+|-enditem|p2b: Basculegion|Focus Sash
+|-damage|p2b: Basculegion|1/100
+|move|p2b: Basculegion|Last Respects|p1a: Arcanine
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|-heal|p2b: Basculegion|6/100|[from] Grassy Terrain
+|-heal|p1b: Milotic|80/202|[from] Grassy Terrain
+|-heal|p1b: Milotic|92/202|[from] item: Leftovers
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798460225
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Milotic|Protect|p1b: Milotic
+|-singleturn|p1b: Milotic|Protect
+|-curestatus|p2a: Kingambit|slp|[msg]
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-activate|p1b: Milotic|move: Protect
+|
+|-heal|p1b: Milotic|104/202|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798460227
+|move|p2b: Basculegion|Protect||[still]
+|-fail|p2b: Basculegion
+|move|p2a: Kingambit|Kowtow Cleave|p1b: Milotic
+|-damage|p1b: Milotic|23/202
+|move|p1b: Milotic|Hypnosis|p2b: Basculegion
+|-status|p2b: Basculegion|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|35/202|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798460229
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|cant|p2b: Basculegion|slp
+|move|p1b: Milotic|Hypnosis|p2a: Kingambit
+|-status|p2a: Kingambit|slp|[from] move: Hypnosis
+|
+|-heal|p1b: Milotic|47/202|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798460231
+|-curestatus|p2b: Basculegion|slp|[msg]
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|cant|p2a: Kingambit|slp
+|move|p1b: Milotic|Muddy Water|p2a: Kingambit|[spread] p2a
+|-activate|p2b: Basculegion|move: Protect
+|-damage|p2a: Kingambit|74/100 slp
+|-unboost|p2a: Kingambit|accuracy|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|
+|-heal|p1b: Milotic|59/202|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798460233
+|cant|p2a: Kingambit|slp
+|move|p2b: Basculegion|Liquidation|p1b: Milotic
+|-resisted|p1b: Milotic|1
+|-damage|p1b: Milotic|15/202
+|move|p1b: Milotic|Muddy Water|p2b: Basculegion|[spread] p2a,p2b
+|-resisted|p2b: Basculegion|1
+|-damage|p2a: Kingambit|46/100 slp
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|-heal|p1b: Milotic|27/202|[from] item: Leftovers
+|upkeep
+|
+|t:|1798460236
+|switch|p2b: Salamence|Salamence, L50, M|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1b: Milotic|atk|1
+|-ability|p1b: Milotic|Competitive|boost
+|-boost|p1b: Milotic|spa|2
+|turn|12
+|
+|t:|1798460241
+|detailschange|p2b: Salamence|Salamence-Mega, L50, M
+|-mega|p2b: Salamence|Salamence|Salamencite
+|move|p2b: Salamence|Hyper Voice|p1b: Milotic
+|-damage|p1b: Milotic|0 fnt
+|faint|p1b: Milotic
+|
+|win|Opponent

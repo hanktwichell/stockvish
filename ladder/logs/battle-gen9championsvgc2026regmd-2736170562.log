@@ -1,0 +1,155 @@
+|t:|1798577042
+|gametype|doubles
+|player|p1|Stockvishy|101|1935
+|player|p2|Opponent|169|1955
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, M|
+|teampreview|4
+|
+|t:|1798577052
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Annihilape|Annihilape, L50, F|215/215
+|switch|p1b: Raichu|Raichu, L50, F|161/161
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Sneasler|Sneasler, L50, M|100/100
+|turn|1
+|
+|t:|1798577055
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2b: Sneasler|Fake Out|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|move|p2a: Regidrago|Dragon Energy|p1a: Annihilape|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-damage|p1a: Annihilape|88/215
+|-enditem|p1a: Annihilape|Sitrus Berry|[eat]
+|-heal|p1a: Annihilape|141/215|[from] item: Sitrus Berry
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|64/100
+|-heal|p1a: Annihilape|190/215|[from] drain|[of] p2a: Regidrago
+|
+|upkeep
+|turn|2
+|
+|t:|1798577062
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|20/100r
+|-status|p2b: Sneasler|par
+|move|p2a: Regidrago|Dragon Energy|p1a: Annihilape|[spread] p1a,p1b
+|-damage|p1a: Annihilape|112/215
+|-damage|p1b: Raichu|56/161
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|32/100
+|-heal|p1a: Annihilape|157/215|[from] drain|[of] p2a: Regidrago
+|cant|p2b: Sneasler|par
+|
+|upkeep
+|turn|3
+|
+|t:|1798577068
+|move|p1b: Raichu|Zap Cannon|p2b: Sneasler
+|-damage|p2b: Sneasler|0 fnt
+|faint|p2b: Sneasler
+|move|p2a: Regidrago|Dragon Energy|p1a: Annihilape|[spread] p1a,p1b
+|-damage|p1a: Annihilape|117/215
+|-damage|p1b: Raichu|2/161
+|move|p1a: Annihilape|Drain Punch|p2a: Regidrago
+|-damage|p2a: Regidrago|0 fnt
+|-heal|p1a: Annihilape|161/215|[from] drain|[of] p2a: Regidrago
+|faint|p2a: Regidrago
+|
+|upkeep
+|
+|t:|1798577069
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|turn|4
+|
+|t:|1798577073
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p2a: Basculegion|Aqua Jet|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Annihilape|Rage Fist|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|upkeep
+|
+|t:|1798577074
+|switch|p1b: Rillaboom|Rillaboom, L50, M|199/199
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|5
+|
+|t:|1798577076
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Annihilape|Rage Fist|p2b: Heatran
+|-damage|p2b: Heatran|39/100
+|move|p1b: Rillaboom|High Horsepower|p2b: Heatran
+|-supereffective|p2b: Heatran|2
+|-enditem|p2b: Heatran|Shuca Berry|[eat]
+|-enditem|p2b: Heatran|Shuca Berry|[weaken]
+|-damage|p2b: Heatran|0 fnt
+|faint|p2b: Heatran
+|
+|-heal|p1a: Annihilape|174/215|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798577078
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Focus Sash
+|-damage|p2a: Basculegion|1/100
+|move|p2a: Basculegion|Last Respects|p1a: Annihilape
+|-supereffective|p1a: Annihilape|1
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|-heal|p2a: Basculegion|6/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798577079
+|switch|p1a: Kingambit|Kingambit, L50, F|183/183
+|turn|7
+|
+|t:|1798577081
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|
+|-heal|p2a: Basculegion|12/100|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798577083
+|move|p1b: Rillaboom|Grassy Glide|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Stockvishy
