@@ -77,3 +77,11 @@ and the day it was decided is not. Where no reason is written, none was given.
 | 33 | Dec 29 | Both v1.15 matches play Dragonite with `style=cautious`, not `greedy` (`00ae799ab`); match sessions that had begun start from 0. The memory setting stays the matches' `mw=0.9/4`, not the ladder's `0.9/8@0.8`, and the result notes say so | The Dragonite session asked: v1.15 chooses its own moves, so the style counts, and it was tested with cautious. Why `mw` stays: reason not given | `style=greedy`, as first set up |
 | 34 | Dec 29 | The owner's "keep cooking, tell me when it's done" (also quoted in 28) is not taken as a yes to the eight matches proposed in 32; they stay unstarted | Why it was not taken as a yes: reason not given | Starting the eight matches |
 | 35 | Dec 29 | v1.14.1's closed-sheet matches (`salamence30`, `tyranitar28`) are taken out of the pages' link lists; its open-sheet ones stay | v1.15 is the newer version with closed sheets; with open sheets v1.14.1 stays newest (31) | |
+
+## Session and owner, the round with Metagross v0.3
+
+| No. | Date | Decision | Why, evidence | Rejected |
+|---|---|---|---|---|
+| 36 | Dec 30 | The eight matches proposed in 32 are played (`metagross9`-`14`, `tyranitar30`, `31`; started 01:44 UTC). Closes 32 and 34 | The owner: "yes, start all eight matches". They are the last pairs of current versions that had not met | |
+| 37 | Dec 30 | All eight are played without AMX, Salamence's program with `pn=35`; Metagross's preview has no cap (its full 8 s) | The ladder's machine has no AMX; `pn=35` is a little under what it usually manages. Why Metagross's preview is not capped: reason not given | |
+| 38 | Dec 30 | Metagross v0.3 plays closed sheets with its ladder memory settings (book: the match's), and open sheets with default settings and no memory, although its project has not tested it with open sheets and the best-of-three ladder still has v0.2 | Settings as its project gave them; v0.3's memory is for closed sheets only. Why v0.3 and not v0.2 with open sheets: reason not given | |
