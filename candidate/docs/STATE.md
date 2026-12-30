@@ -15,7 +15,7 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **4,100 clean games of `g3`: no fault** (Dec 30, 02:08), no turn mended or odd, slowest move 2,448 ms, preview 6,966 ms. Raw: `results/phase1/clean3/`.
 
-**Running since 02:10 UTC, Dec 30: wide round 1** ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)) on helpers 1 to 8, commit `22b98eaa6`: `candidate/lab/rounds/wideround.sh /root/swarm claude/garchomp-helper-N N 1 claude/garchomp-helper-5/w4.bin:6d5bda3a`. Helper 1 collects all shards and trains. **Nobody opens `wr.1.match.N.txt` before all eight are there;** then commit them raw and look once: `python3 candidate/lab/rounds/wideround.py 1 DIR`. 50.5 or more: round 2, the same script with `2` and `claude/garchomp-helper-1/wr1.bin:SHA8`. Below: closed.
+**Wide round 1 goes on** (Dec 30, 05:13): its network `cb68851a` scores 51.19 ± 0.64 against its parent `w4` at 48 steps a move; needed 50.5. **Running since about 05:20: wide round 2** ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)) on helpers 1 to 8, commit `dfaf1e213`: `LEARNER=8 candidate/lab/rounds/wideround.sh /root/swarm claude/garchomp-helper-N N 2 claude/garchomp-helper-8/wr1.bin:cb68851a`. Nobody opens `wr.2.match.N.txt` before all eight are there; then commit them raw to `results/phase1/wide2/` and look once: `python3 candidate/lab/rounds/wideround.py 2 DIR`. Lower end above 50.5, else closed.
 
 **On machine 0, meanwhile:**
 - **Strong habit players** ([`../habit/`](../habit/README.md)): built and checked; 48,000 simulator games since 02:26 UTC in `S/habitrun/full`, one look with `read.py` when its `status` says ALL DONE. Then 100 Showdown games of each chosen player, faults only.

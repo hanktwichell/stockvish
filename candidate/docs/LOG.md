@@ -3252,3 +3252,8 @@ Against an older Salamence (the bench's, 50 steps; the student 250), 8 runs of 2
 - It guesses better in all 16 runs (0.17 to 0.41 of log chance a turn) and plays another move than its own search on 36% of its turns.
 - **Bad news for us:** an opponent that studies us without any copy may take a lot, because an engine that always plays the same way against the same six can be learned. Against this weak opponent; the test says whether it holds against Metagross v0.2.
 - The test (`candidate/student/test.sh`, 12,000 games) starts when the habit players' games are over on this machine; about three hours. Size and rule unchanged.
+
+
+### Wide round 1: 51.19 ± 0.64, goes on, 05:14 UTC
+
+16,000 quick games (48 steps a move) of the new wide network `cb68851a` against its parent `w4`, read once; needed 50.5 or more. Raw: `results/phase1/wide1/`, details in [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md). Expected was +0.5, it came out at +1.2. A true gain of nothing would have gone on 7 times in 100. Round 2 is ordered on all eight helpers. **Odds now:** round 2 passes 60%, the match at one second against `r8` 30% (before: a third and 1 in 7).

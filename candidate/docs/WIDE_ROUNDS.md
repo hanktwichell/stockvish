@@ -39,3 +39,11 @@ The rule above stays word for word. `w4` = `6d5bda3a` passed its look, so the co
 
 Then, only if both are passed: 16,000 games at one second against `r8`; its seeds are written before it starts. Eight helpers play the games instead of four, so a round takes about half as long; games, steps and tests are the same. A shard's number is its seed, and none of these numbers was used before. Tried in miniature on machine 0 (two makers, 160 games, 4 steps, 12 match games, shards 21901 to 21904, seeds 56901 and 56902): runs through.
 **Start:** after the 4,100 clean games of `g3`.
+
+## Round 1: goes on (Dec 30, 05:13 UTC, read once)
+
+**51.19 ± 0.64 [50.55, 51.82]** over 16,000 quick games against its parent `w4`; the rule asked for 50.5 or more. The eight machines: 50.7 to 51.5. New network: `cb68851a` (`wr1.bin` on helpers 1 and 8). Raw: `../results/phase1/wide1/`. Helper 8 learned in place of helper 1 (disk), from the same 120 shards, steps, seed and start.
+
+**What it doesn't say:** 48 steps a move, against its own parent. `w4` had 50.35 ± 0.65 against `r8` at one second, so nothing here shows that it beats the network in our build.
+
+**Round 2** as in the table above: shards 22001 to 22120, player and start `cb68851a`, learning on helper 8 (seed 22), then 16,000 quick games against `w4`, seeds 57001 to 57008. It goes on only if the lower end is above 50.5.
