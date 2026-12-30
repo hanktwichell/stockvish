@@ -62,6 +62,7 @@ Metagross v0.3 is v0.2 with a memory of returning opponents, for closed sheets o
 - **Dragonite v1.14.1 beat Metagross v0.3 1,135-890 (56.0% ± 2.3) with open sheets**, and 389-286 in sets. See `results/metagross9/RESULTS.md`.
 - **Dragonite v1.14.1 and Tyranitar v1.13 are level with open sheets: 1,027-998 (Dragonite 50.7% ± 2.0)**, and 343-332 in sets. Tyranitar did 3.1 points better (± 2.9) than v1.12 did. See `results/tyranitar32/RESULTS.md`.
 - **Salamence v1.6 and Tyranitar v1.13 are level with open sheets: 1,037-988 (Salamence 51.2% ± 2.3)**, and 346-329 in sets. See `results/tyranitar30/RESULTS.md`.
+- **Tyranitar v1.13 beat Metagross v0.3 1,124-901 (Metagross 44.5% ± 2.1) with open sheets**, and 389-286 in sets. See `results/metagross13/RESULTS.md`.
 
 ## Dragonite v1.15 against Salamence v1.6 and Tyranitar v1.12, without AMX
 
