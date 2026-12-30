@@ -1,0 +1,106 @@
+|t:|1798609415
+|gametype|doubles
+|player|p1|Opponent|1|1937
+|player|p2|StockvishMetagross|170|1967
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Annihilape, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Arcanine-Hisui, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|teampreview|4
+|
+|t:|1798609423
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Salamence|Salamence, L50, F|172/172
+|switch|p2b: Raichu|Raichu, L50, F|137/137
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|turn|1
+|
+|t:|1798609425
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|86/100
+|cant|p1b: Sneasler|flinch
+|move|p2a: Salamence|Draco Meteor|p1a: Regidrago|[miss]
+|-miss|p2a: Salamence|p1a: Regidrago
+|move|p1a: Regidrago|Dragon Energy|p2a: Salamence|[spread] p2a,p2b
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|0 fnt
+|-damage|p2b: Raichu|0 fnt
+|faint|p2a: Salamence
+|faint|p2b: Raichu
+|
+|upkeep
+|
+|t:|1798609426
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Annihilape|Annihilape, L50, M|187/187
+|turn|2
+|
+|t:|1798609428
+|move|p2b: Kingambit|Protect|p2b: Kingambit
+|-singleturn|p2b: Kingambit|Protect
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-activate|p2b: Kingambit|move: Protect
+|move|p2a: Annihilape|Rage Fist|p1b: Sneasler
+|-damage|p1b: Sneasler|42/100
+|move|p1a: Regidrago|Reflect|p1a: Regidrago
+|-sidestart|p1: Opponent|Reflect
+|
+|upkeep
+|turn|3
+|
+|t:|1798609431
+|move|p2b: Kingambit|Protect||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2b: Kingambit
+|move|p2a: Annihilape|Drain Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|8/100
+|move|p1a: Regidrago|Draco Meteor|p2a: Annihilape
+|-damage|p2a: Annihilape|18/187
+|-unboost|p1a: Regidrago|spa|2
+|-enditem|p2a: Annihilape|Sitrus Berry|[eat]
+|-heal|p2a: Annihilape|64/187|[from] item: Sitrus Berry
+|
+|upkeep
+|turn|4
+|
+|t:|1798609433
+|move|p1b: Sneasler|Close Combat|p2a: Annihilape
+|-immune|p2a: Annihilape
+|move|p2a: Annihilape|Drain Punch|p1b: Sneasler
+|-resisted|p1b: Sneasler|1
+|-damage|p1b: Sneasler|0 fnt
+|-heal|p2a: Annihilape|71/187|[from] drain|[of] p1b: Sneasler
+|faint|p1b: Sneasler
+|move|p1a: Regidrago|Dragon Energy|p2a: Annihilape
+|-damage|p2a: Annihilape|0 fnt
+|faint|p2a: Annihilape
+|
+|win|Opponent
