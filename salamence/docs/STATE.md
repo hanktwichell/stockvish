@@ -1,6 +1,6 @@
 # Salamence: state
 
-Updated: 2026-12-30 09:11 UTC
+Updated: 2026-12-30 11:11 UTC
 Branch: `claude/determined-brown-qly6k4` · Folder: `salamence/` · Session: "Stockvish Salamence"
 
 ## In short
@@ -43,7 +43,7 @@ Player spec, release notes and what to check on the ladder machine (preview info
 Candidate: v1.6 with `r8.bin` (`claude/garchomp-helper-1`, `96eb4f927`, sha256 dcc70495, checked; copy `S/w/r8/r8.bin`) and 8 bits in battle, preview as v1.6. Simulator at the ladder machine's steps for a 2 s move,
 development teams, given leads (only the battle network differs): `r8` with 8 bits, 1,822 steps, against `c64` without, 1,623; 16,000 games in 8 lots, seeds 9801-9808. Build `S/bin/arena-v17a`.
 - Logs `S/w/r8/lot*.log`, marker `S/w/r8/done`; rerun `S/r8.sh` to carry on (finished lots are kept). Not pushed. **No lot's score is read before all 8 are in.**
-- **Rule, set before any counted game:** lower end above 50%: take in Garchomp's repair of two rare illegal answers, then fresh locked teams and a Showdown match with v1.6 on the same games. If not, no v1.7 for the ladder from `r8`. (40 games were played first for speed only, score not read. A gain like the one they saw passes only a little better than evenly.)
+- **Rule, set before any counted game:** lower end above 50%: `r8` goes into the next build and on to fresh locked teams and a Showdown match with v1.6 on the same games. If not, no v1.7 for the ladder from `r8`.
 
 ### On the ladder machine: v1.4 and v1.6 side by side, since 01:34 Dec 30 (owner: "yes, run v1.4 and v1.6 side by side")
 Normal ladder, Team S Snow, 250 new games each, one account, a shuffled deck with one game of each per round, up to 5 at once, one shared memory file learning every half hour from all our bots' closed-sheet games, arm `side`.
@@ -59,15 +59,14 @@ Practice first: 10 games, no faults. A time-limited exception to always replacin
 - **Dragonite's look in the preview: failed** (23:02 Dec 28, seed 9706): 48.5% ± 1.5 over 3,600 games, 0.3 of `look_v114` against without, 30 searches each. Not in v1.7; the settings (`look=FILE:lshare=0.3`, commit `5d674dca1`) stay in the program, off. Dragonite's session has been told. Whether it helps against people on the ladder this test can't say. `S/v17.look.sh` ran it.
 - **The other v1.7 tries** (Dec 28): ladder machine's ratio of steps, wide with 8 bits 51.1% ± 1.3 and narrow with 8 bits 50.2% ± 1.3, both failed (seeds 9704, 9705); all-wide preview 51.1% ± 1.5, passed only as not worse
   (seed 9703); first tests at equal time without tiles, wide with 8 bits 52.0% ± 1.3, narrow 51.2% ± 1.3 (9701, 9702). 8 bits stay in the program (`src/big.rs`), off by default.
-- **v1.6's fault check** (400 games, `match/results/v1.6/repair/`): 239 won, no illegal answer or fallback. The illegal Struggle under a real Imprison seal was caught (`match/cases/imprison_struggle.json`):
-  v1.4 and `823bb98dc` fail all six positions, `8b0896f8a` none.
+- **v1.6's fault check** (400 games, `match/results/v1.6/repair/`): 239 won, no illegal answer or fallback. The illegal Struggle under a real Imprison seal was caught (`match/cases/imprison_struggle.json`): v1.4 and `823bb98dc` fail all six positions, `8b0896f8a` none.
 - **Rule 3's match** (01:22-10:46 Dec 28, `final3`, seed `final3`; games in `match/results/v1.6/`): v1.6 candidate 698 of 1,200 (58.2% ± 2.6), v1.4 679 (56.6% ± 2.7); +1.6 ± 3.7 on the same 600 pairs.
   Dragonite v1.12: 366 v 360 of 600; Tyranitar v1.12: 332 v 319. Not fewer wins (that half met); the match alone doesn't show it stronger. Only faults: the 2 illegal answers (pair 13, game 2).
 - **v1.6 slowest-counts check passed** (seed 9305): 15 searches against v1.4's 35, 55.5% ± 1.4 (3,600 games). From `salamence/`:
   `target/release/arena sal:nets/v15-battle.bin:pvnet=own:pvgrid=1:$Q:pv=60000:pn=15 sal:nets/salamence.bin:$Q:pv=60000:pn=35 1800 4 9305 teams/dev.txt`
 - **v1.6 rule 1 passed** (seed 9303): 52.9% ± 1.5 against v1.4, 3,600 games, 28 searches against 45, the ladder machine's counted means (ranges 14-57 and 33-57; v1.4 45).
 - **Rule 2 failed** (seed 9304): 49.3% ± 1.5 against v1.5 at `pv=1500`; decided after seeing it: `pvgrid=1` only without tiles.
-- v1.5's illegal answer (own Zoroark's disguise; v1.4 has it too): repaired in v1.6. Neither ladder team has a Zoroark. v1.5's final match: `match/results/v1.5/`.
+- v1.5's final match: `match/results/v1.5/`.
 
 ### Ladder (other machine, run by the integrator)
 - **v1.6's first round is over** (23:01 Dec 29): 170-80 (68.0%) with Team S Snow, mean opponent 1877; **no gain over v1.4 shown** (v1.4 158-92 at 2020, v1.3 155-96 at 2037, same team). `ladder_fit.py`: v1.6 against v1.4 -173 ± 106 (those intervals too narrow: few opponents, different days); within equal bands of opponents' ratings level, -0.0 ± 10.1 points of winning chance. **Neither weaker nor as strong is shown.** 2,827 decisions, no faults; previews 243 "judge both", 2 "judge battle", median 49 searches, lowest 20. It goes on with Team A Fake Out (v1.4 had 145-105).
@@ -91,13 +90,15 @@ Practice first: 10 games, no faults. A time-limited exception to always replacin
 1. Read the side-by-side test by its rule when both have 250. Report ladder results to the owner.
 2. Timed on the ladder machine (13:19 Dec 28, `8b0896f8a`, `pv=7200`, 6 recorded previews 8 times each, beside live games; only six positions): wide network used in 47 of 48, median 39 searches (12-63; v1.4 53-63), 7.19-7.36 s with start-up.
 3. Measure every ladder candidate also with `SAL_NOTILES=1`. Report ladder results to the owner.
-4. **v1.7:** read the `r8` test (Running now) by its rule. It goes on under the standing request through v1.10; whether to stop at v1.6 is still open with the owner.
+4. **v1.7:** read the `r8` test (Running now). The next build has the repairs whatever it says, `r8` only if it passes; then a Showdown match, rule set before it, decides on the number 1.7. Stopping at v1.6 is still open.
 
 ## Open questions and known faults
 - **With the owner since about 20:40 Dec 29, open until the side-by-side test is read:** stop at v1.6 and leave new gains to Garchomp (the session's recommendation), or keep working toward v1.7. Garchomp's STATE says "there will be no Salamence v1.7"; the owner
   hasn't said so in this session, and the standing request "through v1.10" holds until they answer. Garchomp's wide network showed no gain (50.35% ± 0.65 in battle, 50.43% ± 0.69 at preview; their tests).
-- **v1.6, two rare faults** (Garchomp's session, one on each side in their 16,000 games; not reproduced here): with only Struggle left after Pressure cost uses `tracker.js` didn't count, it plays without the request and says
-  `move 1 1` for `move 1` (harmless there); Encore on Gigaton Hammer after a turn of Struggle gives an illegal answer (a stand-in is played). Also Pressure's extra use isn't counted for benched Pokémon or theirs. Repair for the first two, not taken in: `candidate/repair/open_moves.patch` on their branch. **v1.6 stays frozen;** check and take it in if there is another version.
+- **v1.6 faults, repaired in the unnumbered build on the branch head** (not in v1.6, which stays frozen): opponents' HP about 1 too low in nearly every turn; Leech Seed, Glaive Rush, Destiny Bond, binding moves, Ghost Curse,
+  the Protect counter through Baton Pass, formes changed in battle and a Mega's Trace lost when a position is rebuilt; two rare illegal answers (Struggle after Pressure; Encore on Gigaton Hammer after Struggle). Pressure's extra
+  use still isn't counted for benched Pokémon or theirs. The first are Dragonite's repairs (`c9e44f272`, `87560e141`), the illegal answers Garchomp's `open_moves.patch`. Worktree `S/w/v17dev`, local branch `sal-v17`, target
+  `S/target-v17`. Tests pass; **no games played with it, no number.** The simulator doesn't use this code, so only real Showdown can show what it is worth (probably little).
 - v1.4 (off the ladder since 07:07 Dec 29) can answer `move 1` illegally when Imprison seals what is left (costs nothing) and, with a Zoroark on our team, after its disguise; both repaired in v1.6. It also answers illegally when the one move Showdown leaves open is one our guess at the Imprison seals, beside a choosing ally (v1.6 doesn't).
 - Target (65% against each) not met; v1.4 about 62% on the first locked teams, v1.5 61.1% on `final2` against the newest two.
 - `ladder.bin`, `habit.json` were judged partly by our own network and picked on data they were measured on (LOG).

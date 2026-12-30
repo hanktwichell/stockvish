@@ -333,3 +333,8 @@ entry that overturns one names it.
 - What: v1.6 with `r8` and 8 bits in battle, preview as v1.6. Simulator, given leads, development teams, the ladder machine's steps: 1,822 against `c64`'s 1,623; 16,000 games in 8 lots (seeds 9801-9808), one look when all are in. Lower end above 50%: take in the repair of two rare illegal answers, then fresh locked teams and a Showdown match with v1.6 on the same games. Otherwise no v1.7 for the ladder from `r8`.
 - Why: at those steps the gain is not shown (their 50.66 ± 0.69), so it is tested at that speed (D68). It runs under the standing request "through v1.10"; D64 (stop at v1.6?) is still open.
 - Decided: session.
+
+## D71. The next build carries the repairs whatever the `r8` test says (Dec 30, about 11:00). Qualifies D70
+- What: Dragonite's `c9e44f272` and `87560e141` and Garchomp's `open_moves.patch` go into the next build (made 11:20, tests pass, no games, no number). `r8` goes in only if it passes D70's test. Then a Showdown match, its rule set before it, decides on the number 1.7.
+- Why: v1.6 has these faults in real games (opponents' HP about 1 too low, Leech Seed and rare effects lost, two rare illegal answers); the simulator doesn't use that code, so only Showdown can show what the repair is worth.
+- Decided: session.
