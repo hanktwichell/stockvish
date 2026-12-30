@@ -1,5 +1,5 @@
 {
- "updated": 1798648381,
+ "updated": 1798648986,
  "ref": "d15",
  "engines": [
   {
@@ -21,6 +21,16 @@
    "onlypm": 47
   },
   {
+   "key": "s16",
+   "name": "Salamence v1.6",
+   "elo": 1948,
+   "pm": 23,
+   "ladder": 363,
+   "matches": 9000,
+   "only": 2047,
+   "onlypm": 40
+  },
+  {
    "key": "s14",
    "name": "Salamence v1.4",
    "elo": 1948,
@@ -29,16 +39,6 @@
    "matches": 13500,
    "only": 2061,
    "onlypm": 26
-  },
-  {
-   "key": "s16",
-   "name": "Salamence v1.6",
-   "elo": 1947,
-   "pm": 23,
-   "ladder": 363,
-   "matches": 9000,
-   "only": 2047,
-   "onlypm": 40
   },
   {
    "key": "d114",
@@ -53,9 +53,9 @@
    "name": "Tyranitar v1.13",
    "elo": 1929,
    "pm": 23,
-   "ladder": 150,
+   "ladder": 152,
    "matches": 6750,
-   "only": 2038,
+   "only": 2036,
    "onlypm": 59
   },
   {
@@ -63,7 +63,7 @@
    "name": "Dragonite v1.14.1",
    "elo": 1927,
    "pm": 23,
-   "ladder": 587,
+   "ladder": 590,
    "matches": 4500,
    "only": 2092,
    "onlypm": 31
@@ -71,7 +71,7 @@
   {
    "key": "t111",
    "name": "Tyranitar v1.11",
-   "elo": 1918,
+   "elo": 1919,
    "pm": 22,
    "ladder": 146,
    "matches": 6750,
@@ -101,7 +101,7 @@
   {
    "key": "t112",
    "name": "Tyranitar v1.12",
-   "elo": 1900,
+   "elo": 1901,
    "pm": 22,
    "ladder": 1125,
    "matches": 15750,
@@ -111,7 +111,7 @@
   {
    "key": "t110",
    "name": "Tyranitar v1.10",
-   "elo": 1877,
+   "elo": 1878,
    "pm": 21,
    "ladder": 425,
    "matches": 9000,
@@ -121,7 +121,7 @@
   {
    "key": "d19",
    "name": "Dragonite v1.9",
-   "elo": 1870,
+   "elo": 1871,
    "pm": 21,
    "ladder": 501,
    "matches": 11250,
@@ -133,15 +133,15 @@
    "name": "Dragonite v1.15",
    "elo": 1869,
    "pm": 23,
-   "ladder": 182,
+   "ladder": 185,
    "matches": 9000,
-   "only": 2087,
+   "only": 2092,
    "onlypm": 57
   },
   {
    "key": "t19",
    "name": "Tyranitar v1.9",
-   "elo": 1864,
+   "elo": 1865,
    "pm": 20,
    "ladder": 269,
    "matches": 6750,
@@ -153,9 +153,9 @@
    "name": "Metagross v0.3",
    "elo": 1858,
    "pm": 23,
-   "ladder": 1520,
+   "ladder": 1524,
    "matches": 6750,
-   "only": 1973,
+   "only": 1974,
    "onlypm": 18
   },
   {
