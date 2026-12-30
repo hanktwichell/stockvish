@@ -1116,3 +1116,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Not followed up:** averaging in the network's answer to the evolved board takes 5.0% off [+2.3, +7.6]. It was a line for information, the best of several, costs a second network call, and by the builder's estimate is worth about 0.3 points at equal search. No match of ours in the time left could show that.
 - **First number for the network g3 uses:** typically 12.6 points off how games end, on 13,000 positions of its kind of play at 100 steps. (The 14.8 of Dec 27 was another network's.) Not known how much of that can be won.
 - **Its machine** has no AMX and can't play timed matches; it stays free.
+
+## 2026-12-30 16:00: g3 has played 20,100 games without a fault
+- **Recounted by me from the raw files** (f361c9a0d, committed before the look): 16,000 new games and the 4,100 of last night, all complete, no trouble of any kind on either side, nothing but warm-up lines in the error logs. Slowest move 2,448 ms, slowest preview (builder's count) 7,007 ms.
+- **What it says:** a fault is rarer than 1 in 6,700 such games (95%). Bar 6 asks for none in 100,000 games or more, against other opponents and teams, so its chance stays at about 1 in 4.
+- **Condition for the final test met.** Still open for it: the owner's answer to the four changes, my reading of the frozen rules, the freeze itself on Jan 8.
+- **g4 against g3** runs on nine machines, over about 20:15.
