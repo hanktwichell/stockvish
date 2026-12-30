@@ -1,6 +1,6 @@
 # Dragonite: state
 
-Updated: 2026-12-30 21:59 UTC
+Updated: 2026-12-30 23:27 UTC
 Branch: `claude/cool-planck-6y2thk` · Folder: `engine/` (also `dragonite/`, a dropped candidate, kept) · Session: the Dragonite engine session
 
 ## In short
@@ -36,6 +36,7 @@ v1.15's (normal ladder, hidden sheets): v1.14.1's with `mo` where it has `mb`, a
 Network files, first 12 of their sha256: vnet_v16 da48a0769028, human_policy_v16 572db7915790, human_policy_v14 39af4e4c13bb, reply_v17 465da912f76a, salamence_net 718ef566b22b, look_v111 0b7b59f8078d. All in `data/candidates/`.
 
 ## Running now
+- **The control match (v1.14.1 against itself) is void** (2026-12-30 23:27 UTC). `battle.js` found the winner by player name; with two identical names every game went to p1 (300 of 300 with A there, 0 of 300 otherwise). Fixed, with a test. Matches between different specs aren't affected: the 262-338 and 267-333 stand. **Running instead:** the candidate again with the seats swapped (v1.14.1 is A), new seeds 6301-6306 (`/home/user/cache/v14/b18.sh`, about 1.4 h, then `b18_done`). Read, set before any result, over both matches (1,200 games): player A should win 566-634 in total if the setup is fair (262 so far); if fair and the candidate has under 566 in total, its loss stands and the repairs are tested one by one; if unfair, find out why before any other match.
 - **The v1.16 candidate failed: 262-338** (2026-12-30 21:59 UTC; 49, 45, 38, 38, 48, 44 of 100; bar 288; no fallbacks or mover failures). It isn't v1.16. Not explained by the teams drawn (they alone predict 50%) or the seat, and both sides used the same time a move. Suspicious, because the repairs only make the position match Showdown and the referee lost at the same rate (267-333), also as player A. **Control running:** v1.14.1 against itself, same settings and seeds (`/home/user/cache/v14/a18.sh`, 600 games, about 1.4 h, then `a18_done`). Read, set before any result: A at 276-324 wins = the setup is fair and the loss stands (next: HP rounding alone, then the volatiles alone); under 276 = player A is held back, find out why and play both candidates' matches again on new seeds; over 324 = also unfair.
 - **v1.15's round with the new Team S: 176-74** (2026-12-30 20:33 UTC; mean opponent 1930, performance 2090). `ladder_fit`, 95%: -65 ±74 against v1.14.1, -26 ±91 on v1.13, +0 ±89 on v1.12, -93 ±97 on v1.9. Not clear alone, but Versus says the same (-58 Elo), so v1.16 is built on v1.14.1's moves. Both versions now play d-00 at the same time.
 - **v1.16 candidate: v1.14.1 with the position repairs** (c9e44f272, 87560e141) in the engine and in its mover: v1.15's mover (Salamence v1.6 + `v16_look` + `v16_preview_time`) + `patches/salamence_v16_position.patch`. **Rule set before any game:** at least 288 wins of 600 against v1.14.1 at ladder settings (`/home/user/cache/v14/r18.sh`, seeds 6201-6206) and no fault. The mark only shows it isn't clearly weaker: the case for it is that the repairs match Showdown. Then the fault check with book and memory, and the hand-over.

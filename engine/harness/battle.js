@@ -54,10 +54,13 @@ async function runBattle(opts) {
   const specs = [opts.p1, opts.p2];
   const teams = specs.map(s => fixGenders(s.team, dex));
   const players = specs.map(s => asPlayer(s.player));
+  // Showdown names the winner by its player name: two of the same name (an engine against itself) would always be p1's win
+  const names = specs.map((s, i) => s.name || `p${i + 1}`);
+  if (names[0] === names[1]) names[1] += ' (p2)';
   const battle = new Battle({
     formatid: format, seed, prng: opts.prng,
-    p1: {name: specs[0].name || 'p1', team: teams[0]},
-    p2: {name: specs[1].name || 'p2', team: teams[1]},
+    p1: {name: names[0], team: teams[0]},
+    p2: {name: names[1], team: teams[1]},
   });
   const sideLogs = [[], []];
   let logPos = 0;

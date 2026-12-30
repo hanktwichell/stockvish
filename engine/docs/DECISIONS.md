@@ -101,3 +101,6 @@ v1.15's ladder round (176-74) is 65 ±74 points behind v1.14.1's with the same t
 
 ## 2026-12-30 21:59 UTC: the v1.16 candidate fails, and the match setup is tested against itself
 v1.14.1 with the position repairs won 262 of 600 against v1.14.1; the rule asked for 288. It doesn't become v1.16. The only code that differs in its mover is `position.rs`, so either a repair costs strength or the setup disadvantages player A, whom the referee (267-333) also was. v1.14.1 now plays itself on the same seeds. If A's wins fall outside 276-324 of 600 the setup is unfair, and earlier results from it are doubted too; the failed candidates then get new matches on new seeds, not a recount of these.
+
+## 2026-12-30 23:27 UTC: the control match is void; the seats are swapped instead
+v1.14.1 against itself gave exactly 50 of 100 six times, because `battle.js` told the winner by name and both players had the same one: always p1. That says nothing about the setup. Only matches of a version against itself were affected. Instead of repeating it, the candidate plays 600 new games as player B: that tests the seat and the candidate at once (the reading, set beforehand, is in STATE.md). The candidate stays failed unless the setup proves unfair.
