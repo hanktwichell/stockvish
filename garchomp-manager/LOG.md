@@ -1122,3 +1122,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **What it says:** a fault is rarer than 1 in 6,700 such games (95%). Bar 6 asks for none in 100,000 games or more, against other opponents and teams, so its chance stays at about 1 in 4.
 - **Condition for the final test met.** Still open for it: the owner's answer to the four changes, my reading of the frozen rules, the freeze itself on Jan 8.
 - **g4 against g3** runs on nine machines, over about 20:15.
+
+## 2026-12-30 19:59: repair1 recounted (g4 passes "no harm"), track 4 closed
+- **Question:** does g4 (g3 with the repairs) do no harm against g3? Rule before the games: 95% lower end above 49.
+- **Evidence:** raw bf8909b4f, committed before the look. Own script: 160 units, 8,000 pairs, every pair complete with teams and seats swapped, 160 different seeds, only the program differs. **50.29 ± 0.69** (± 0.64 by unit); 2 refusals a side for a hidden trap, nothing else; slowest move 1,588 ms, preview 7,013 ms; no game begun twice.
+- **Decision:** passed. No gain is shown. g4 goes to 4,000 clean games, then the 99% strength test against Salamence v1.6 on new teams. g3 stays the candidate until both are passed.
+- **Track 4** (what the 2 s search gives away): reader rerun, same numbers. Cut moves +0.24 ± 0.40, endgames -0.12 ± 0.29, dice and time +0.42 ± 0.46, inner lists +0.18 ± 0.24, all together +0.72 ± 0.46 points a game. Rule: one cause at least 1.0 in the middle with the lower end above 0. None: dropped, nothing built. A 60 s limit cut the widest searches short, so inner lists and "all together" may be understated; accepted without a rerun. The reader was mended after the raw files were in; I read the one changed line, it only picks the judge's line.
+- **Student's entry test:** did not compile on seven helpers (older bench); only setup.sh changed (caa9f475c), no game played before that. All eight helpers have started it by 19:56.
+- **Track 4's machine:** clean games of g4, all 40 units if it gets there before the helpers are free. No new lever.
