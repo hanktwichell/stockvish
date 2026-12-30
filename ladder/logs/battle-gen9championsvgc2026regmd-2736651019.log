@@ -1,0 +1,152 @@
+|t:|1798663939
+|gametype|doubles
+|player|p1|Stockvish Bot|169|2054
+|player|p2|Opponent|acetrainerf|2080
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798663949
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p1b: Ceruledge|Ceruledge, L50, F|178/178
+|switch|p2a: Salamence|Salamence, L50, F|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1a: Ninetales
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Ninetales|atk|1
+|-unboost|p1b: Ceruledge|atk|1
+|turn|1
+|
+|t:|1798663952
+|detailschange|p2a: Salamence|Salamence-Mega, L50, F
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1a: Ninetales|Protect|p1a: Ninetales
+|-singleturn|p1a: Ninetales|Protect
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|50/100g
+|move|p2b: Kingambit|Iron Head|p1a: Ninetales
+|-activate|p1a: Ninetales|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798663954
+|switch|p2a: Basculegion|Basculegion, L50, M|100/100
+|move|p2b: Kingambit|Sucker Punch|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|4/178
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|48/178|[from] item: Sitrus Berry
+|move|p1a: Ninetales|Blizzard|p2b: Kingambit|[spread] p2a,p2b
+|-resisted|p2a: Basculegion|1
+|-resisted|p2b: Kingambit|1
+|-damage|p2a: Basculegion|81/100
+|-damage|p2b: Kingambit|34/100
+|move|p1b: Ceruledge|Bitter Blade|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|-heal|p1b: Ceruledge|84/178|[from] drain|[of] p2b: Kingambit
+|faint|p2b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798663955
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|3
+|
+|t:|1798663957
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Basculegion|atk|1
+|-unboost|p2b: Sylveon|atk|1
+|move|p2a: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|4/178
+|move|p1b: Ceruledge|Bitter Blade|p2b: Sylveon
+|-damage|p2b: Sylveon|61/100
+|-heal|p1b: Ceruledge|41/178|[from] drain|[of] p2b: Sylveon
+|move|p2b: Sylveon|Hyper Beam|p1a: Staraptor
+|-damage|p1a: Staraptor|0 fnt
+|-mustrecharge|p2b: Sylveon
+|faint|p1a: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798663959
+|switch|p1a: Raichu|Raichu, L50, F|165/165
+|turn|4
+|
+|t:|1798663961
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-enditem|p2a: Basculegion|Kasib Berry|[eat]
+|-enditem|p2a: Basculegion|Kasib Berry|[weaken]
+|-damage|p2a: Basculegion|68/100
+|move|p2a: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|move|p1a: Raichu|Zap Cannon|p2b: Sylveon
+|-crit|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798663962
+|switch|p1b: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Salamence|Salamence-Mega, L50, F|100/100
+|turn|5
+|
+|t:|1798663964
+|move|p2a: Basculegion|Protect|p2a: Basculegion
+|-singleturn|p2a: Basculegion|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion
+|-activate|p2a: Basculegion|move: Protect
+|move|p1b: Ninetales|Blizzard|p2a: Basculegion|[spread] p2b
+|-activate|p2a: Basculegion|move: Protect
+|-supereffective|p2b: Salamence|2
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|-weather|none
+|upkeep
+|turn|6
+|
+|t:|1798663966
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p1a: Raichu|Zap Cannon|p2a: Basculegion
+|-supereffective|p2a: Basculegion|1
+|-damage|p2a: Basculegion|0 fnt
+|faint|p2a: Basculegion
+|
+|win|Stockvish Bot

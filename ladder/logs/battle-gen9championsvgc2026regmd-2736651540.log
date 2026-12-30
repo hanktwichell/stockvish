@@ -1,0 +1,158 @@
+|t:|1798664020
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1994
+|player|p2|Opponent|acetrainerf|2056
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798664028
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|184/184
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|switch|p2a: Raichu|Raichu, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798664030
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Raichu|Zap Cannon|p1a: Kingambit
+|-damage|p1a: Kingambit|71/207
+|-status|p1a: Kingambit|par
+|move|p2b: Basculegion|Wave Crash|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798664032
+|switch|p1a: Raichu|Raichu, L50, M|151/151
+|move|p2a: Raichu|Encore|p1b: Ceruledge
+|-start|p1b: Ceruledge|Encore
+|move|p1b: Ceruledge|Protect||[still]
+|-fail|p1b: Ceruledge
+|move|p2b: Basculegion|Wave Crash|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|-damage|p2b: Basculegion|76/100|[from] Recoil
+|
+|upkeep
+|
+|t:|1798664035
+|switch|p1a: Kingambit|Kingambit, L50, M|71/207 par
+|turn|3
+|
+|t:|1798664037
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|cant|p1a: Kingambit|par
+|move|p2b: Basculegion|Aqua Jet|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798664039
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|cant|p1a: Kingambit|par
+|move|p2b: Basculegion|Aqua Jet|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-end|p1b: Ceruledge|Encore
+|upkeep
+|turn|5
+|
+|t:|1798664041
+|move|p1b: Ceruledge|Shadow Sneak|p2a: Raichu
+|-damage|p2a: Raichu|64/100
+|move|p2b: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|74/182
+|-enditem|p1b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p1b: Ceruledge|119/182|[from] item: Sitrus Berry
+|cant|p1a: Kingambit|par
+|move|p2a: Raichu|Zap Cannon|p1b: Ceruledge
+|-damage|p1b: Ceruledge|19/182
+|-status|p1b: Ceruledge|par
+|
+|upkeep
+|turn|6
+|
+|t:|1798664044
+|move|p2b: Basculegion|Aqua Jet|p1b: Ceruledge
+|-supereffective|p1b: Ceruledge|1
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|cant|p1a: Kingambit|par
+|move|p2a: Raichu|Encore||[still]
+|-fail|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798664044
+|switch|p1b: Glimmora|Glimmora, L50, M|184/184
+|turn|7
+|
+|t:|1798664046
+|move|p2b: Basculegion|Aqua Jet|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|80/184
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Kingambit|Sucker Punch|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Glimmora|Power Gem|p2b: Basculegion
+|-damage|p2b: Basculegion|25/100
+|
+|upkeep
+|
+|t:|1798664047
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|-sideend|p2: Opponent|move: Toxic Spikes|[of] p2a: Sneasler
+|turn|8
+|
+|t:|1798664049
+|move|p2b: Basculegion|Aqua Jet|p1b: Glimmora
+|-supereffective|p1b: Glimmora|1
+|-damage|p1b: Glimmora|0 fnt
+|-activate|p1b: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1b: Glimmora
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Sneasler|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|faint|p1a: Kingambit
+|
+|win|Opponent
