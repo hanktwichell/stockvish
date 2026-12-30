@@ -1,0 +1,143 @@
+|t:|1798591909
+|gametype|doubles
+|player|p1|StockvishMetagross|170|2129
+|player|p2|Opponent|1|1936
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, F|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798591917
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, M|137/137
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|turn|1
+|
+|t:|1798591920
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p2a: Whimsicott|Protect|p2a: Whimsicott
+|-singleturn|p2a: Whimsicott|Protect
+|move|p2b: Regidrago|Protect|p2b: Regidrago
+|-singleturn|p2b: Regidrago|Protect
+|move|p1a: Raichu|Fake Out|p2b: Regidrago
+|-activate|p2b: Regidrago|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798591922
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Kingambit|Sucker Punch|p2b: Regidrago
+|-damage|p2b: Regidrago|60/100
+|-damage|p1b: Kingambit|187/207|[from] item: Life Orb
+|move|p2b: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1a,p1b
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Raichu|13/137
+|-damage|p1b: Kingambit|124/207
+|move|p1a: Raichu|Zap Cannon|p2a: Whimsicott
+|-resisted|p2a: Whimsicott|1
+|-crit|p2a: Whimsicott
+|-damage|p2a: Whimsicott|22/100
+|-status|p2a: Whimsicott|par
+|
+|upkeep
+|turn|3
+|
+|t:|1798591925
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2b: Regidrago|Dragon Energy|p1a: Raichu|[spread] p1b
+|-activate|p1a: Raichu|move: Protect
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|64/207
+|move|p2a: Whimsicott|Moonblast|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|upkeep
+|
+|t:|1798591925
+|switch|p1b: Arcanine|Arcanine-Hisui, L50, M|202/202
+|turn|4
+|
+|t:|1798591927
+|switch|p1a: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|switch|p2a: Farigiraf|Farigiraf, L50, M|100/100
+|move|p2b: Regidrago|Dragon Energy|p1b: Arcanine|[spread] p1a,p1b
+|-crit|p1b: Arcanine
+|-damage|p1a: Rillaboom|105/204
+|-damage|p1b: Arcanine|31/202
+|move|p1b: Arcanine|Head Smash|p2b: Regidrago|[miss]
+|-miss|p1b: Arcanine|p2b: Regidrago
+|
+|-heal|p2b: Regidrago|66/100|[from] Grassy Terrain
+|-heal|p1b: Arcanine|43/202|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|117/204|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798591929
+|move|p2b: Regidrago|Dragon Energy|p1a: Rillaboom|[spread] p1a,p1b
+|-damage|p1a: Rillaboom|11/204
+|-damage|p1b: Arcanine|0 fnt
+|faint|p1b: Arcanine
+|move|p1a: Rillaboom|High Horsepower|p2b: Regidrago
+|-damage|p2b: Regidrago|40/100
+|move|p2a: Farigiraf|Trick Room|p2a: Farigiraf
+|-fieldstart|move: Trick Room|[of] p2a: Farigiraf
+|
+|-heal|p1a: Rillaboom|23/204|[from] Grassy Terrain
+|-heal|p2b: Regidrago|46/100|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798591930
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|13/137
+|turn|6
+|
+|t:|1798591932
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Farigiraf|Hyper Voice|p1b: Raichu|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|move|p2b: Regidrago|Draco Meteor|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|-heal|p2b: Regidrago|52/100|[from] Grassy Terrain
+|-heal|p1b: Raichu|21/137|[from] Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798591934
+|move|p1b: Raichu|Protect||[still]
+|-fail|p1b: Raichu
+|move|p2a: Farigiraf|Hyper Voice|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|win|Opponent
