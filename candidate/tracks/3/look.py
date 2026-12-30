@@ -1,12 +1,13 @@
-"""look.py GAMES.xz...: the one look at the ceiling match. Score of 'told', interval by pairs; faults as in candidate/repair/without.py."""
-import sys, json, math, lzma, collections
+"""look.py GAMES.xz...: the one look at a match. Score of the side named by KEY (told, or infer), interval by pairs; faults as in candidate/repair/without.py."""
+import sys, json, math, lzma, collections, os
+K = os.environ.get("KEY", "told")
 P = {}; W = collections.Counter(); T = collections.Counter(); bad = set(); modes = collections.Counter(); slow = [0, 0]
 for f in sys.argv[1:]:
     for l in lzma.open(f, 'rt'):
         x = json.loads(l); w = x['winner']; W[str(w)] += 1
-        assert w in (None, 'told', 'g3'), w
-        P.setdefault(x['pair'], []).append(0.5 if w is None else float(w == 'told'))
-        for z, s in enumerate(('told', 'g3')):
+        assert w in (None, K, 'g3'), w
+        P.setdefault(x['pair'], []).append(0.5 if w is None else float(w == K))
+        for z, s in enumerate((K, 'g3')):
             t = x['trouble'].get(s, {})
             for k, v in t.items():
                 if v: T[s, k] += v

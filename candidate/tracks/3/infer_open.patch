@@ -1,0 +1,139 @@
+diff --git a/engine/harness/engine_player.js b/engine/harness/engine_player.js
+index 3085b6795..1e58e9483 100644
+--- a/engine/harness/engine_player.js
++++ b/engine/harness/engine_player.js
+@@ -554,10 +554,11 @@ function enginePlayer(o = {}) {
+       if (entry) m.memEntry = entry;
+       // a reader of the engine stays one: the adaptive prior starts from where it ended last time
+       if (entry && typeof entry.belief === 'number') m.beliefStart = 0.8 * entry.belief + 0.2 * 0.8;
+-      if (m.mode === 'cts' && o.infer && !m.random) {
++      if ((m.mode === 'cts' && o.infer || m.mode === 'ots' && o.inferOpen) && !m.random) {
+         const {Inference} = require('./infer');
+         const {teamBook} = require('./team_prior');
+-        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: teamBook(o.teamPrior), unmoved: o.unmoved});
++        m.inf = new Inference({side: ctx.side, team: ctx.team, memory: entry || null, book: m.mode === 'ots' ? null : teamBook(o.teamPrior), unmoved: o.unmoved,
++          sheet: m.mode === 'ots' ? ctx.oppSheet : null});
+         m.infFed = 0;
+       }
+     }
+@@ -715,6 +716,7 @@ function single(spec) {
+     else if (/^t\d+$/.test(p)) o.threads = +p.slice(1);
+     else if (/^d\d+$/.test(p)) o.dets = +p.slice(1);
+     else if (p === 'noinfer') o.infer = false;
++    else if (p === 'inferopen') o.inferOpen = true;   // open sheets: stat points from damage and turn order too, held to the sheet
+     else if (p.startsWith('mem=')) o.memory = p.slice(4);
+     else if (/^mw=[\d.]+\/[\d.]+(\/[\d.]+)?(@[\d.]+)?$/.test(p)) {
+       const [weights, other] = p.slice(3).split('@');
+diff --git a/engine/harness/infer.js b/engine/harness/infer.js
+index 0735b6096..1c06ffb3f 100644
+--- a/engine/harness/infer.js
++++ b/engine/harness/infer.js
+@@ -401,9 +401,58 @@ class Belief {
+     this.normalize();
+   }
+ 
++  /** Open sheets (inferopen): item, ability, moves and nature are the sheet's; only the stat points stay unknown. The
++   *  spreads are those listed with that nature; if none is, all of them, under that nature. */
++  holdTo(set) {
++    const item = toID(set.item), nature = toID(set.nature), ability = toID(set.ability);
++    const stone = this.variants.findIndex(v => v.stone === item);
++    const particles = [];
++    this.variants.forEach((v, vi) => {
++      if (stone >= 0 ? vi !== stone : v.mega) return;
++      let list = v.spreads;
++      if (nature) {
++        const same = list.filter(s => toID(s.nature) === nature);
++        if (same.some(s => !s.bg)) list = same;
++        else {
++          const name = dex.natures.get(nature).name, by = new Map();
++          for (const s of list) {
++            const x = {...s, nature: name}, k = spreadKey(x);
++            if (by.has(k)) by.get(k).prior += s.prior;
++            else by.set(k, x);
++          }
++          list = [...by.values()];
++        }
++        v.spreads = list;
++      }
++      const tot = list.reduce((a, s) => a + s.prior, 0);
++      list.forEach((s, si) => particles.push({v: vi, ability, item, s: si, logw: Math.log(s.prior / tot)}));
++    });
++    this.particles = particles;
++    this.item = item;
++    this.ability = ability;
++    this.moves = new Set(set.moves.map(toID));
++    this.held = true;
++    this.normalize();
++  }
++
++  /** The stat points of a held belief with their probabilities, the likeliest first. */
++  pointSets(most = 48) {
++    const by = new Map();
++    for (const p of this.particles) {
++      const s = this.spread(p), k = spreadKey(s);
++      const o = by.get(k) || {w: 0, nature: toID(s.nature), sp: {...s.sp}};
++      o.w += Math.exp(p.logw);
++      by.set(k, o);
++    }
++    const top = [...by.values()].sort((a, b) => b.w - a.w).slice(0, most);
++    const tot = top.reduce((a, x) => a + x.w, 0) || 1;
++    for (const s of top) s.w = +(s.w / tot).toFixed(4);
++    return top;
++  }
++
+   /** A move it has. With real sets, what else the sets with these moves have becomes likelier: Megas and items. */
+   addMove(move) {
+-    if (this.moves.has(move)) return;
++    if (this.held || this.moves.has(move)) return;
+     const real = this.variants.some(v => v.real) && this.moves.size < 4;
+     const before = real ? this.movesGiven() : null;
+     this.moves.add(move);
+@@ -862,6 +911,7 @@ class Inference {
+     this.preResidual = null;          // opponent HP% when the residual phase began
+     this.debug = opts.debug || null;  // (info) => void, called for each damage likelihood evaluation
+     this.memory = opts.memory || null; // an opp_memory.js entry for this opponent and team
++    this.sheet = opts.sheet || null;   // the open team sheet: only stat points are learned
+     this.book = opts.book || null;     // whole real teams to guess sets from, or usage stats alone
+     this.bringPrior = null;            // preview index -> how often it was brought before (from memory)
+   }
+@@ -885,6 +935,10 @@ class Inference {
+     const prev = this.tracker.sides[this.foe].preview;
+     const six = prev.map(p => p.species);
+     this.beliefs = six.map(sp => new Belief(sp, this.foe, this.book ? this.book.sets(sp, six) : null));
++    if (this.sheet) this.beliefs.forEach((b, i) => {
++      const set = this.sheet.find(s => baseIdOf(s.species) === baseIdOf(six[i]));
++      if (set) b.holdTo(set);
++    });
+     if (this.memory) this.applyMemory(this.memory);
+     this.applyItemClause();
+   }
+@@ -1502,6 +1556,7 @@ class Inference {
+     return roster.map((r, idx) => {
+       const b = this.beliefs[idx];
+       if (!b) return null;
++      if (this.sheet) return b.held ? {sets: b.pointSets()} : null;
+       // the particles reweighted by the Item Clause marginals (items a teammate holds become unlikely)
+       const itemW = marg[idx];
+       const itemM = b.marginal(p => p.item);
+diff --git a/engine/harness/test/infer.test.js b/engine/harness/test/infer.test.js
+index 2fe8b3653..8b376ea2b 100644
+--- a/engine/harness/test/infer.test.js
++++ b/engine/harness/test/infer.test.js
+@@ -271,3 +271,17 @@ test('one knocked out before it could move was the slower one: a Scarf shows in
+   assert.ok(ours < 0.3 && ours > 0.01, `ours moved first: ${ours}`);
+   assert.ok(Math.abs(play('p1', false) - play('p2', false)) < 0.1);   // without the option (the default) it says little
+ });
++
++test('open sheets (held): item, ability, moves and nature stay the sheet\'s, only the stat points are open', () => {
++  const sheet = [{species: 'Garchomp', item: 'Sitrus Berry', ability: 'Rough Skin', nature: 'Jolly', moves: ['Earthquake', 'Dragon Claw', 'Protect', 'Rock Slide']}];
++  const inf = new Inference({side: 'p1', team: [], sheet});
++  inf.feedAll(['|clearpoke', '|poke|p2|Garchomp, L50|', '|teampreview']);
++  const b = inf.beliefs[0];
++  b.addMove('outrage');
++  assert.deepStrictEqual([...b.moves].sort(), ['dragonclaw', 'earthquake', 'protect', 'rockslide']);
++  assert.ok(b.particles.every(p => p.item === 'sitrusberry' && p.ability === 'roughskin' && toID(b.spread(p).nature) === 'jolly'));
++  const out = inf.forState()[0];
++  assert.deepStrictEqual(Object.keys(out), ['sets']);
++  assert.ok(out.sets.length > 1 && out.sets.every(s => s.nature === 'jolly' && s.sp && !('item' in s)));
++  assert.ok(Math.abs(out.sets.reduce((a, s) => a + s.w, 0) - 1) < 0.01);
++});
