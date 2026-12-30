@@ -27,3 +27,8 @@ A point is one more win in 100 games. *Ceiling*: the most an idea could give, me
 **Calendar.** Ceilings read by Dec 31, evening. Building until Jan 3. Last start of a deciding match Jan 4. Together: Showdown check, clean games, strength test, Jan 5 to 7. All tracks to the end cost about 355 machine-hours; most should stop at the ceiling (about 90).
 
 **A hole in the calendar:** the strength test needs new teams, and all usable ones were drawn on Dec 29. Few tournaments are played over New Year. I count on Jan 3. If there are fewer than 30, I propose, now and not then: the 75 teams of the first try again with new seeds, and the sentence says so. The 100 locked ones stay locked.
+
+## Ideas for after the final test
+Small, unproven, and too small to show in any match there is time for before Jan 8.
+- **Show the network the evolved board** (track 2, Dec 30, "not shown" as a track): mixing `r8`'s answer to the board after a coming Mega Evolution into its answer to today's, at about 0.4, took 5.0% [+2.3, +7.6] off its squared error on 5,936 such boards. It was the best of several lines for information, so expect less. Worth about 0.3 points at equal steps by our estimate, before the second network call is paid. Files: `candidate/tracks/2/` on claude/garchomp-track-2.
+- **The first number for `g3`'s own network:** typical error 12.6 points against perfect knowledge on who wins (13,000 positions of its own games at 100 steps). A yardstick for later networks, on the same positions only.
