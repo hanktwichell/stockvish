@@ -5,3 +5,7 @@
   - **Rule 2 is dropped:** a worst case 5 points better in **8.2 ± 0.7%** of choices, under 1 in 10. (Without the share floor, which is not the rule of the page: 11.2%.)
   - Rule 1 stays: two candidates or more in 70.9 ± 1.1%.
   - **The value filter does nothing.** With the share floor, E = 0.005, 0.01 and 0.02 give the same figures: every move with a share of 0.15 or more is already within 0.005 of the likeliest one's `each`. So rule 1 is "draw on every turn from all shares of 15 in 100 or more", the form (a) that the main log turned down on Dec 28 without playing it. The price match below plays it.
+- Dec 30 12:55 UTC, **rule 1's price** (400 steps both, 6,000 pairs = 12,000 games, seed 950201; `raw/price1.xz` committed before reading, `price1.txt`). Expected: a loss of 1.0 (0.3 to 1.7).
+  - **It loses 1.82 [1.09, 2.55] points.** Over the 0.7 line: **stopped.** Rule 1's exploiter is not run, and there is no real test. It had two candidates on 70% of its choices and left the likeliest move on 30%.
+  - Nothing new for bar 2: this is plain drawing from shares of 0.15 and more, and it costs about what drawing on four kinds of turn did (1.71 ± 0.41). **What reading would gain against rule 1 is not measured.**
+- Now: the number beside it, the copy at equal search (100 steps each, 4,000 pairs, seed 950400).
