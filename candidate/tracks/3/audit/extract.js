@@ -13,7 +13,7 @@ const LEARN = process.env.LEARN && require(path.join(path.resolve(process.env.LE
 const scramble = team => team.map(s => ({...s, evs: {hp: 11, atk: 11, def: 11, spa: 11, spd: 11, spe: 11}}));
 function learnedSets(it, foe) {
   const roster = it.tracker.sideRoster(foe), out = {};
-  (it.forState() || []).forEach((x, i) => { const r = roster[i]; if (x && x.sets) out[base((r.preview || r.mon).species.replace(/-\*$/, ''))] = x.sets; });
+  (it.forState() || []).forEach((x, i) => { const r = roster[i]; if (x && x.sets) out[toID(baseSpeciesOf((r.preview || r.mon).species.replace(/-\*$/, '')))] = x.sets; });
   return out;
 }
 
