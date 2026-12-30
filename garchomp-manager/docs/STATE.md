@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-30 09:04 UTC
+Updated: 2026-12-30 09:05 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -10,7 +10,7 @@ This session builds nothing. It reviews the builder session "Stockvish Engine - 
 - Keep the builder moving without the owner. At each milestone and at least every two hours ask: was the rule written first? new seeds? real Showdown at full time? at least 600 paired games? a reachable gain or perfect knowledge? strength and exploitability at the same settings? what is the likeliest reason it fails and the cheapest test of that?
 - Recompute the builder's numbers from raw result files. Keep or drop with the builder by the rule written beforehand. "Not shown" is a result. Two failed levers (ideas for more strength) in a row no longer stop the work (owner, Dec 27); log them as failed.
 - Don't interrupt a running test. Reports to the owner: short, plain words, bad news first, measured numbers with intervals.
-- Helper sessions for this work are allowed where needed (owner, Dec 27); at most eight running at once (14 opened, because some machines lack the AMX unit). Only the owner can approve: public Showdown or any ladder, spending, renting hardware, pull requests, merging to main, the engine's name, changes to the brief's goals or its final test. Never tell the builder the owner approved something the owner did not write. What the owner has written is in [DECISIONS.md](DECISIONS.md).
+- Helper sessions for this work are allowed where needed (owner, Dec 27); at most eight running at once until Dec 30, since then up to 16 (owner: "mega swarm development"; number set by the manager) (14 opened, because some machines lack the AMX unit). Only the owner can approve: public Showdown or any ladder, spending, renting hardware, pull requests, merging to main, the engine's name, changes to the brief's goals or its final test. Never tell the builder the owner approved something the owner did not write. What the owner has written is in [DECISIONS.md](DECISIONS.md).
 - Limits: no edits to engine code or other folders; push only to `claude/garchomp-manager`; heavy matches run on the builder's machine; no names, chat or raw replays in the repository.
 
 ## Bars the engine must meet (all with the same settings)
@@ -44,6 +44,7 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 4. No lever is left before the strength test (the taught wide network at preview: 50.43 ± 0.69 over 16,200 games, not shown). Prepared, not started: practice games played by the taught wide network, only on spare machines (`candidate/docs/WIDE_ROUNDS.md`, approved, only after the strength test's first try, over by Jan 4). Also approved: a check at the ladder machine's speed (`candidate/docs/LADDER_MACHINE.md`, 16,000 simulator games, 3 hours): before the practice games if the strength test passes, after them if not.
 5. Done: strength test passed; 4,100 clean games of `g3` without a fault. Builder makes the strong habit players (by Jan 5) and the student exploiter (by Jan 6), tried on older engines only.
 6. **Final test approved by the owner on Dec 30** (words and scope in [DECISIONS.md](DECISIONS.md)), without the ladder part. Before the first game: rules commit read by the manager, clean games and student read, runners and readers tried in miniature, build frozen. Jan 8 at the latest.
+7. Mega swarm: builder writes `candidate/docs/MEGA_SWARM.md` (tracks, ceilings, drop rules); rules against luck in [DECISIONS.md](DECISIONS.md).
 
 ## Waiting on the owner (unanswered; don't nag)
 

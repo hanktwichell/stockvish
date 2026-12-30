@@ -94,3 +94,9 @@ Each entry: date (UTC), what, why, who, and the heading in [LOG.md](../LOG.md) w
 - **The owner's words, in this session:** "yes. i approve everything", in answer to: "Do you approve running the final test, without the ladder part, with those changes and with today's versions as the opponents?"
 - **What it covers:** 20,000 games in both Salamence matches and the open-sheet Dragonite match, 2,000 in the other five; four strong habit players instead of eight, same total, gain larger than against the same player without a habit; strangers in the simulator; bar 4 passes with a lower end above -3 points; opponents Salamence v1.6 `8b0896f8a`, Dragonite v1.14.1 `669ed34f` (open) and v1.15 `30ceec1c` (closed), Tyranitar v1.12 `fb5280ef`, Metagross v0.3 `54f7c92e`; our network goes to Salamence now.
 - **Not covered:** ladder games (separate yes), money, pull requests, merging, the name.
+
+## 2026-12-30 09:05: Up to 16 helpers, one idea each, until Jan 7
+- **The owner's words, in this session:** "mega swarm development". No number, no details.
+- **Read as:** more hands on development, extra helper sessions included. **Set by the manager:** up to eight more, 16 in all; helpers develop one idea each instead of only playing games. Not covered: money, rented hardware, ladder, pull requests, merging, the final test's rules.
+- **No early freeze:** development until Jan 7, freeze Jan 8. `g3` stays the candidate unless something beats it.
+- **Against luck with many tracks:** ceiling test first (at least 1 point possible, or no building); screening only chooses; kept only by a second match, 16,000 games at one second against `g3`, new seeds, 99% interval above 50, started by Jan 4; winners tested together; then Showdown check, 4,000 clean games and a strength test at 99% on new teams by Jan 7.
