@@ -314,3 +314,13 @@ entry that overturns one names it.
 - Rule, set before any game: one look when both have 250, no early stop on the score. `ladder_fit.py --cmp` between the two arms: v1.6 below v1.4 with the whole 95% interval under 0, the owner is told and v1.4 recommended back; otherwise v1.6 stays.
 - D64 (stop at v1.6 or not) stays open until this test is read.
 - Decided: owner (the test); session (the rule).
+
+## D67. The side-by-side test started; how it is read (Dec 30, 01:34, set before any score was looked at). Completes D66
+- What: games of arm `side` get names of their own (`salamence-1.4-side`, `salamence-1.6-side`) before `ladder_fit.py`; `S/side.read.sh` does it and prints only counts until both have 250.
+- Why: the fit groups games by version and team, not by arm, so it would add the earlier rounds.
+- Decided: session.
+
+## D68. No Salamence release with `r8` before Garchomp's go or January 7 (Dec 30, 08:22)
+- What: `r8` (Garchomp's battle network) passed their strength test against v1.6: 50.78% ± 0.68 over 16,000 games (their report); at the ladder machine's steps not shown (50.66 ± 0.69). It goes into no Salamence release until they say so (after the owner answers their final-test question) or January 7 at the latest. A v1.7 with it needs its own test at the ladder machine's speed.
+- Why: otherwise their final test would partly be against their own network; for the ladder machine it isn't shown to help.
+- Decided: session, on their request.
