@@ -1,0 +1,177 @@
+|t:|1798587538
+|gametype|doubles
+|player|p1|Opponent|169|1918
+|player|p2|StockvishDragonite|102|2079
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Gholdengo, L50|
+|poke|p1|Garchomp, L50, F|
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798587547
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|switch|p1b: Staraptor|Staraptor, L50, F|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p2b: Staraptor|Staraptor, L50, F|192/192
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|-ability|p1b: Staraptor|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Staraptor|atk|1
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ninetales|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|turn|1
+|
+|t:|1798587549
+|switch|p1a: Gholdengo|Gholdengo, L50|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Gholdengo
+|-immune|p1a: Gholdengo
+|move|p2a: Ninetales|Blizzard|p1a: Gholdengo|[spread] p1a
+|-activate|p1b: Staraptor|move: Protect
+|-resisted|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|78/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|2
+|
+|t:|1798587552
+|switch|p2b: Ceruledge|Ceruledge, L50, M|178/178
+|detailschange|p1b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p1b: Staraptor|Staraptor|Staraptite
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Gholdengo|Make It Rain|p2b: Ceruledge|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|2
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Ceruledge|117/178
+|-unboost|p1a: Gholdengo|spa|2
+|faint|p2a: Ninetales
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798587552
+|switch|p2a: Staraptor|Staraptor-Mega, L50, F|192/192
+|turn|3
+|
+|t:|1798587555
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-boost|p2a: Staraptor|atk|1
+|-unboost|p2b: Ceruledge|atk|1
+|move|p1b: Staraptor|Protect|p1b: Staraptor
+|-singleturn|p1b: Staraptor|Protect
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p2b: Ceruledge|Bitter Blade|p1b: Staraptor
+|-activate|p1b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798587557
+|move|p1a: Incineroar|Fake Out|p2a: Staraptor
+|-damage|p2a: Staraptor|174/192
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Staraptor|Brave Bird|p2a: Ceruledge
+|-damage|p2a: Ceruledge|44/178
+|-enditem|p2a: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2a: Ceruledge|88/178|[from] item: Sitrus Berry
+|-damage|p1b: Staraptor|87/100|[from] Recoil
+|cant|p2b: Staraptor|flinch
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|5
+|
+|t:|1798587561
+|switch|p1a: Gholdengo|Gholdengo, L50|78/100
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Staraptor|Brave Bird|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Ceruledge|Bitter Blade|p1a: Gholdengo
+|-supereffective|p1a: Gholdengo|1
+|-damage|p1a: Gholdengo|0 fnt
+|-heal|p2a: Ceruledge|153/178|[from] drain|[of] p1a: Gholdengo
+|faint|p1a: Gholdengo
+|
+|-weather|none
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798587562
+|switch|p1a: Incineroar|Incineroar, L50, M|100/100
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Ceruledge|atk|1
+|-boost|p2b: Staraptor|atk|1
+|turn|6
+|
+|t:|1798587564
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Incineroar
+|move|p1b: Staraptor|Brave Bird|p2b: Staraptor
+|-supereffective|p2b: Staraptor|1
+|-damage|p2b: Staraptor|88/192
+|-damage|p1b: Staraptor|72/100|[from] Recoil
+|move|p2a: Ceruledge|Bitter Blade|p1b: Staraptor
+|-damage|p1b: Staraptor|50/100g
+|-heal|p2a: Ceruledge|174/178|[from] drain|[of] p1b: Staraptor
+|
+|upkeep
+|
+|t:|1798587565
+|switch|p1a: Rillaboom|Rillaboom, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|turn|7
+|
+|t:|1798587567
+|move|p1b: Staraptor|Tailwind|p1b: Staraptor
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1a: Rillaboom|High Horsepower|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|20/178
+|move|p2b: Staraptor|Brave Bird|p1a: Rillaboom
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|-damage|p2b: Staraptor|20/192|[from] Recoil
+|move|p2a: Ceruledge|Bitter Blade|p1b: Staraptor
+|-crit|p1b: Staraptor
+|-damage|p1b: Staraptor|0 fnt
+|-heal|p2a: Ceruledge|68/178|[from] drain|[of] p1b: Staraptor
+|faint|p1b: Staraptor
+|
+|win|StockvishDragonite

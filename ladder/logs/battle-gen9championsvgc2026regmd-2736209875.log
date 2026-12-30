@@ -1,0 +1,166 @@
+|t:|1798582880
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|2131
+|player|p2|Opponent|169|1884
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Dragapult, L50, M|
+|poke|p1|Garchomp, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Heatran, L50, F|
+|teampreview|4
+|
+|t:|1798582888
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Dragapult|Dragapult, L50, M|163/163
+|switch|p1b: Garchomp|Garchomp, L50, F|193/193
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|turn|1
+|
+|t:|1798582896
+|detailschange|p1b: Garchomp|Garchomp-Mega-Z, L50, F
+|-mega|p1b: Garchomp|Garchomp|Garchompite Z
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p1a: Dragapult|Will-O-Wisp|p2b: Basculegion
+|-status|p2b: Basculegion|brn
+|move|p2a: Sneasler|Close Combat|p1b: Garchomp
+|-activate|p1b: Garchomp|move: Protect
+|move|p2b: Basculegion|Last Respects|p1a: Dragapult
+|-supereffective|p1a: Dragapult|1
+|-damage|p1a: Dragapult|87/163
+|
+|-damage|p2b: Basculegion|93/100 brn|[from] brn
+|upkeep
+|turn|2
+|
+|t:|1798582905
+|switch|p1a: Rillaboom|Rillaboom, L50, F|175/175
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Garchomp|Earth Power|p2a: Sneasler
+|-supereffective|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|-heal|p2b: Basculegion|100/100 brn|[from] Grassy Terrain
+|-damage|p2b: Basculegion|93/100 brn|[from] brn
+|upkeep
+|
+|t:|1798582906
+|switch|p2a: Froslass|Froslass, L50, F|100/100
+|turn|3
+|
+|t:|1798582913
+|switch|p2b: Regidrago|Regidrago, L50|100/100
+|detailschange|p2a: Froslass|Froslass-Mega, L50, F
+|-mega|p2a: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Froslass
+|move|p2a: Froslass|Protect|p2a: Froslass
+|-singleturn|p2a: Froslass|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|move|p1b: Garchomp|Power Gem|p2a: Froslass
+|-activate|p2a: Froslass|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|4
+|
+|t:|1798582916
+|move|p1a: Rillaboom|Grassy Glide|p2b: Regidrago
+|-resisted|p2b: Regidrago|1
+|-damage|p2b: Regidrago|79/100
+|move|p1b: Garchomp|Dragon Pulse|p2b: Regidrago
+|-supereffective|p2b: Regidrago|1
+|-damage|p2b: Regidrago|0 fnt
+|faint|p2b: Regidrago
+|move|p2a: Froslass|Aurora Veil|p2a: Froslass
+|-sidestart|p2: Opponent|move: Aurora Veil
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798582916
+|switch|p2b: Basculegion|Basculegion, L50, M|93/100 brn
+|turn|5
+|
+|t:|1798582919
+|move|p1b: Garchomp|Protect|p1b: Garchomp
+|-singleturn|p1b: Garchomp|Protect
+|move|p1a: Rillaboom|Grassy Glide|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|20/100y brn
+|move|p2a: Froslass|Blizzard|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Garchomp|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|73/175
+|move|p2b: Basculegion|Last Respects|p1a: Rillaboom
+|-damage|p1a: Rillaboom|0 fnt
+|faint|p1a: Rillaboom
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2b: Basculegion|26/100 brn|[from] Grassy Terrain
+|-damage|p2b: Basculegion|20/100y brn|[from] brn
+|upkeep
+|
+|t:|1798582920
+|switch|p1a: Sneasler|Sneasler, L50, M|177/177
+|-enditem|p1a: Sneasler|Grassy Seed
+|-boost|p1a: Sneasler|def|1|[from] item: Grassy Seed
+|turn|6
+|
+|t:|1798582926
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Garchomp|Power Gem|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|55/100
+|move|p2a: Froslass|Blizzard|p1a: Sneasler|[spread] p1b
+|-activate|p1a: Sneasler|move: Protect
+|-supereffective|p1b: Garchomp|1
+|-damage|p1b: Garchomp|25/193
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Froslass|61/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|26/100 brn|[from] Grassy Terrain
+|-damage|p2b: Basculegion|20/100y brn|[from] brn
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798582929
+|move|p1a: Sneasler|Rock Slide|p2b: Basculegion|[spread] p2a,p2b
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|34/100
+|-damage|p2b: Basculegion|3/100 brn
+|move|p1b: Garchomp|Power Gem|p2a: Froslass
+|-supereffective|p2a: Froslass|1
+|-damage|p2a: Froslass|0 fnt
+|faint|p2a: Froslass
+|move|p2b: Basculegion|Last Respects|p1a: Sneasler
+|-damage|p1a: Sneasler|62/177
+|
+|-weather|none
+|-damage|p2b: Basculegion|0 fnt|[from] brn
+|faint|p2b: Basculegion
+|
+|win|StockvishTyranitar
