@@ -48,7 +48,6 @@ v1.13.0 is `b259b8a74`. v1.13.0: `judge.net` 0c12c9cc8949, `brief.net` 1bf971739
   outside the error**. By the rule fixed beforehand (gain at preview or turns, no judge clearly against) the refit is the candidate.
 - **Refits checked** (from games before Dec 30, on all of Dec 30's): moves `ladder.net` 2.172 -> `m4` **2.0685 ± 0.027**; picks `ladder.picks` 3.982 ->
   `p2` **2.977**. **Caution:** `cand13`'s refits gave small gains on replayed turns and none in games.
-- `tools/ladder_decisions.js` had skipped 1,229 of the new games (an unknown team file); fixed (`820e81097`).
 - **Hidden sets, stopped for v1.14** (numbers in [DECISIONS.md](DECISIONS.md)): telling v1.13 the true sets gave 58.1% ± 4.4 (sets and four 60.2); no one
   part stood out; true stat points with open sheets 52.5% ± 3.5, under the 53% fixed beforehand; the fairer guesses 50.5% ± 3.5, dropped (`TYR_EVEN`
   stays, off). Speeding up is set aside too (`time4` 51.9% ± 3.3; the owner's rule).
