@@ -1012,3 +1012,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Decision:** `g3` (27b96dbdd) is clean and stands as the candidate.
 - **Final test's page read again (40bb8f2af):** all six remarks worked in, page and details agree. Released to the owner. Manager's advice: B (20,000 games a sheet kind against Salamence and against Dragonite with open sheets, 2,000 elsewhere). His yes is needed by Jan 7; until then nothing of it is played.
 - **Wide round 1** ordered 02:10 (22b98eaa6), one look about 07:00: 50.5 or more goes on, else closed.
+
+## 2026-12-30 02:28: Two opponents for the final test: rules read, no objection; a deletion was refused
+- **Strong habit players** (d24a18c29, a4e9dc13a): Salamence v1.3 plus one habit. Count if 40% or more against plain v1.3 and plain v1.3 keeps the habit at most 80 times in 100. A version that is told the habit must gain more than 2.5 points (lower end), otherwise the habit half of bar 3 can't be passed by anybody and the owner hears it before he decides. Builder's odds 65%. 48,000 games running, one look about 06:00. A trial hinted that habits 10, 11 and 14 won't count; the rule wasn't changed.
+- **Student exploiter** (117dfae31): 55 or more against Metagross v0.2 and better than its own twin that never learns. The second condition is new, added after the page went to the owner; it can only lead to "not shown".
+- **Helper 1** is short of disk. Its safety check refused to delete old practice games, and it asked the owner there. Nothing deleted. Helper 8, with room, does the learning step instead; same shards, steps, seed.
