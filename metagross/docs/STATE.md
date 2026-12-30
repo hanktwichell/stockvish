@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-30 08:26 UTC
+Updated: 2026-12-30 08:52 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -29,7 +29,7 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-**Learning from ladder games**: plan and rule in [`../exp/ladder/README.md`](../exp/ladder/README.md). `exp/ladder/data.sh` started 08:22 UTC Dec 30 (about 20 minutes; `SHOWDOWN_DIR=/home/user/w/sd/pokemon-showdown`), then `exp/ladder/train.py`. Output `data/ladder/`, this machine only.
+**Learning from ladder games**: plan and rule in [`../exp/ladder/README.md`](../exp/ladder/README.md). Step 1 passed (`nets/ladder.bin`). Step 2, `exp/ladder/run.sh`, started 08:52 UTC Dec 30, about 70 minutes; run it again after a stop. Output `data/ladder/m611`, this machine only.
 
 **Finished Dec 29-30:** the parts of the memory apart, nothing to change (`../results/memory/README.md`); a larger network taught the search's values, no closer to them, dropped; the network taught by the search's values, 50.3% ± 1.3, dropped (`../exp/distil/README.md`); expecting people's choices (`people=`), +1.6 ± 2.3 against ladder-like opponents, not shown, off (`../exp/people/README.md`); a better-weighed team preview (`share=1`), 50.4% ± 1.0 over 8,000 games, not shown, off (`../exp/preview/README.md`); memory on open sheets, not shown (-1.3 [-6.2, +3.5]); self-play from lost positions, dropped (`../exp/hard/README.md`).
 

@@ -1,5 +1,5 @@
 """split.py DIR FINAL_TEAMS: DIR/t?.jsonl into train, late (the last tenth of the games by date) and new (one opponent in eight, never in train).
-Only the opponent's choices are kept: its rating is set to 1, ours to 0 (humanrec's MIN_RATING 1). Opponents seen with a team of FINAL_TEAMS are left out."""
+Only the opponent's choices are kept: its rating is set to 1, ours to 0 (humanrec's MIN_RATING 1). The FINAL_TEAMS check only bites if a state holds all six; it holds the four brought, so it leaves out nobody. Checked apart on games.json: no opponent played one of those 125 sixes."""
 import glob, json, random, re, sys
 D, F = sys.argv[1:]
 sid = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())

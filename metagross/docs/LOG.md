@@ -281,3 +281,4 @@ Last reports from the swarm at the stop (each branch has a README with the resum
 - 02:39 UTC: parts of the memory apart (fast, Salamence v1.3, 300 pairs an arm): against the shipped memory, without `past` -2.7 [-7.8, +2.5], without `own` -0.3 [-5.5, +4.8], `own=2` -3.0 [-8.3, +2.3]. Nothing changes (`results/memory/README.md`).
 - 08:19 UTC: with the user's yes, asked the integrator on PR 3 for ladder game records; found minutes later that `../../ladder` already holds about 20,000 games. The comment was edited to withdraw the request.
 - 08:22 UTC: started learning ladder opponents' choices from them (`exp/ladder/README.md`, rule set beforehand).
+- 08:48 UTC: a network of ladder opponents' choices, `nets/ladder.bin`: choice loss 0.977 on later games and 1.137 on opponents never seen, n122 1.176 and 1.230, `human.bin` 1.229 and 1.286. Step 1 passed; the simulator match runs (`exp/ladder/run.sh`).

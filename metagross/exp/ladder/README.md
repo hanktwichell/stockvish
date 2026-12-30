@@ -16,3 +16,16 @@ shared tools and our own networks are used, nothing of Salamence's inside Metagr
    like an independent test of it.)
 3. *Full time.* Showdown, closed sheets with memory, no harm: against Salamence v1.3, 300 pairs, the candidate against v0.3's settings on the same pairs, not worse than -3 points.
 4. Then it is v0.4 for the normal ladder, by the owner's standing rule; the ladder says what it is worth.
+
+## Step 1 (Dec 30, 08:48 UTC): passed
+19,771 games used, 144,452 turns; 96% of what opponents did matched to an option. Choice loss a slot (the two training runs stop at the step best on these same two sets, a slight flattery):
+
+| Network | Late (1,526 games) | New opponents (2,613 games) |
+|---|---|---|
+| n122 | 1.1764 | 1.2302 |
+| `human.bin` | 1.2292 | 1.2858 |
+| from `human.bin`, 1,500 steps | 0.9916 | 1.1279 |
+| **from n122, 1,500 steps: `nets/ladder.bin`** | **0.9768** | **1.1371** |
+
+`human.bin`, which `../people/` leaned on, foretells ladder opponents worse than our own first guesses do.
+Step 2: `run.sh`, started 08:52 UTC.
