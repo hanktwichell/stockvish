@@ -37,8 +37,7 @@ fallbacks or slow moves.
   hidden (480) 47.1 -> 55.8% (+8.8 ± 5.6), both +10.0 ± 4.0; Dragonite v1.7 hidden (1,000) 61.4 -> 63.7% (+2.3 ± 3.8). **Met.**
 - **Part 1, done Dec 29 23:52** (`match15.py`): 865-735 over 1,600 fresh games at 2 s, z 3.25 (rule 2.80); open 53.1 ± 3.5, hidden 55.0 ± 3.4. One
   logged choice error: a Protect refused under the opponent's Imprison (shown only when tried; earlier versions too), harmless.
-- **Then:** results into [PLAYER.md](PLAYER.md) and README, push, hand over to the Integrator asking for timing on the ladder machine (no AMX), tell
-  Versus; then v1.14.
+- **Then:** results into [PLAYER.md](PLAYER.md) and README, push, hand over to the Integrator (with a no-AMX timing request), tell Versus; then v1.14.
 - Screens that picked it (simulator, 800 games against v1.12): network below the root and at it 53.5% ± 3.1, below only 51.1% ± 3.2. The network
   code came in as `c9c32516a` (switched off; `src/policy.rs`, `tools/policy.py`, `tools/salamence.patch`), switched on by `c0820cbce`.
 
