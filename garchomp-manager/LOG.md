@@ -1109,3 +1109,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Rule, written before the first game:** g4 against g3, 16,000 Showdown games at one second, 95% lower end above 49; then 4,000 clean games; then the strength test at 99% on new teams. An equal build passes the first step about 4 in 5.
 - **Said beforehand:** the last step is the hard one. If g4's edge over Salamence v1.6 is the 0.8 points measured for g2, a 99% test of 16,000 games passes only about 4 times in 10. So g4 takes g3's place in about 1 case of 3, even if it is the better build. The rule stays: it stands on the page the owner accepted.
 - **The student's entry test** moves to tonight.
+
+## 2026-12-30 14:50: Track 2 is closed; the second of the six is out
+- **Idea:** tell the network what a Pokémon will become when it Mega Evolves. **Dropped by its rule**, rerun by me from the raw files with the same numbers: on boards where both sides can still evolve the network errs 9.7% less than on the others [-47.8, +44.8], at least 5% more was asked. The test was about three times less precise than promised, so this is "not shown", not "it reads them well".
+- **The second line passed:** a small correction takes 4.4% off the squared error [+1.5, +7.1], 2% was asked. Both lines were needed. The track kept to the rule after seeing this. Right.
+- **Not followed up:** averaging in the network's answer to the evolved board takes 5.0% off [+2.3, +7.6]. It was a line for information, the best of several, costs a second network call, and by the builder's estimate is worth about 0.3 points at equal search. No match of ours in the time left could show that.
+- **First number for the network g3 uses:** typically 12.6 points off how games end, on 13,000 positions of its kind of play at 100 steps. (The 14.8 of Dec 27 was another network's.) Not known how much of that can be won.
+- **Its machine** has no AMX and can't play timed matches; it stays free.
