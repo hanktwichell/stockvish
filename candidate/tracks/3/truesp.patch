@@ -1,0 +1,42 @@
+--- a/engine/harness/engine_player.js
++++ b/engine/harness/engine_player.js
+@@ -396,6 +396,23 @@
+   return out;
+ }
+ 
++/** TEST ONLY (truesp=FILE): puts the opponent's real stat points into the state, from the team of FILE that its open sheet is. */
++const trueTeams = new Map();
++function tellPoints(file, ctx, state, stats) {
++  const {toID} = require('./lib/sd'), {baseSpeciesOf} = require('./state');
++  if (!trueTeams.has(file)) trueTeams.set(file, require('./lib/teams').loadTeams(file));
++  const sig = t => t.map(s => [toID(s.species), toID(s.item), toID(s.nature), s.moves.map(toID).sort().join()].join('/')).sort().join(';');
++  const want = ctx.oppSheet && ctx.oppSheet.length ? sig(ctx.oppSheet) : null;
++  const team = want && trueTeams.get(file).find(t => sig(t.sets) === want);
++  if (!team) return;
++  for (const p of state.sides[ctx.side === 'p1' ? 1 : 0].pokemon) {
++    const set = team.sets.find(s => baseSpeciesOf(s.species) === p.baseSpecies);
++    if (!set) continue;
++    p.sp = Object.fromEntries(['hp', 'atk', 'def', 'spa', 'spd', 'spe'].map(k => [k, (set.evs && set.evs[k]) || 0]));
++    stats.told = (stats.told || 0) + 1;
++  }
++}
++
+ /** Engine-backed player. o: {cmd, args, env, movetime, previewTime, mode, threads, dets, infer, fallback, slack} */
+ function enginePlayer(o = {}) {
+   o = {movetime: 1000, mode: 'ots', threads: 1, dets: null, infer: true, fallback: 'heuristic', slack: 5000, ...o};
+@@ -491,6 +508,7 @@
+     }
+     if (o.backs && m.memEntry && !request.teamPreview) addBacks(m, state, ctx);
+     if (m.who) state.oppWho = m.who;
++    if (o.truesp) tellPoints(o.truesp, ctx, state, stats);
+     const json = JSON.stringify(state);
+     const pv = !!request.teamPreview;
+     // a second asking for the same turn (again=MS): both together have to stay within the time of a move
+@@ -715,6 +733,7 @@
+     else if (/^t\d+$/.test(p)) o.threads = +p.slice(1);
+     else if (/^d\d+$/.test(p)) o.dets = +p.slice(1);
+     else if (p === 'noinfer') o.infer = false;
++    else if (p.startsWith('truesp=')) o.truesp = p.slice(7);   // TEST ONLY: the opponent's real stat points, from the file its team is in
+     else if (p.startsWith('mem=')) o.memory = p.slice(4);
+     else if (/^mw=[\d.]+\/[\d.]+(\/[\d.]+)?(@[\d.]+)?$/.test(p)) {
+       const [weights, other] = p.slice(3).split('@');
