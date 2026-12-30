@@ -1036,3 +1036,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Helpers:** 16,000 more clean games of g3, faults only, no score read. None in all 20,100 would put the fault rate below about 1 in 6,700.
 - **Next idea, on paper only:** memory of a returning opponent; ceiling, smallest test, drop rule and calendar first.
 - **Our network for Salamence:** due by the agreement of Dec 28 (after our strength test or Jan 7). Held back openly until the owner has answered on the final test, Jan 7 at the latest, because a Salamence with `r8` would turn part of bar 1 into a match against ourselves. Salamence's session is told the reason. The owner is asked to fix the opponents as of today.
+
+## 2026-12-30 09:04: THE OWNER APPROVED THE FINAL TEST
+- **The owner's words, in this session:** "yes. i approve everything", in answer to: "Do you approve running the final test, without the ladder part, with those changes and with today's versions as the opponents?"
+- **What it covers:** 20,000 games in both Salamence matches and the open-sheet Dragonite match, 2,000 in the other five; four strong habit players instead of eight, same total, gain larger than against the same player without a habit; strangers in the simulator; bar 4 passes with a lower end above -3 points; opponents Salamence v1.6 `8b0896f8a`, Dragonite v1.14.1 `669ed34f` (open) and v1.15 `30ceec1c` (closed), Tyranitar v1.12 `fb5280ef`, Metagross v0.3 `54f7c92e`; our network goes to Salamence now.
+- **Not covered:** ladder games (separate yes), money, pull requests, merging, the name.
+- **Before the first game:** rules commit read by me, 16,000 clean games and the student's look read, all runners and readers tried in miniature, build frozen by hash. Jan 8 at the latest, earlier if the memory idea can't be proved by Jan 7.

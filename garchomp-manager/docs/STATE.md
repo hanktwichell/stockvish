@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-30 08:21 UTC
+Updated: 2026-12-30 09:04 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -43,13 +43,11 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 3. Keep a refused turn under 3 s in all; fault check of at least 4,000 games on the final base; explain the slowest preview (7,765 ms of 8,000).
 4. No lever is left before the strength test (the taught wide network at preview: 50.43 ± 0.69 over 16,200 games, not shown). Prepared, not started: practice games played by the taught wide network, only on spare machines (`candidate/docs/WIDE_ROUNDS.md`, approved, only after the strength test's first try, over by Jan 4). Also approved: a check at the ladder machine's speed (`candidate/docs/LADDER_MACHINE.md`, 16,000 simulator games, 3 hours): before the practice games if the strength test passes, after them if not.
 5. Done: strength test passed; 4,100 clean games of `g3` without a fault. Builder makes the strong habit players (by Jan 5) and the student exploiter (by Jan 6), tried on older engines only.
-6. Put the final test to the owner; a yes is needed by Jan 7 (see below).
+6. **Final test approved by the owner on Dec 30** (words and scope in [DECISIONS.md](DECISIONS.md)), without the ladder part. Before the first game: rules commit read by the manager, clean games and student read, runners and readers tried in miniature, build frozen. Jan 8 at the latest.
 
 ## Waiting on the owner (unanswered; don't nag)
 
-- With the final test: is a gain that comes only from remembering an opponent over 50 pairs wanted, and how is it reported? (Manager's reading: allowed, reported apart.)
-- **Asked on Dec 30:** version B of the final test (page now at `bbc803e5b` or later), with four strong habit players instead of eight in bar 3 (only four of twelve count; amended question sent after 06:17). Details of the question:
-- (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No final candidate before that; internal versions may be built and compared. To be asked after the strength test, by Jan 7 at the latest, together with: (1) our networks start from the ones inside v1.5, (2) how to repair the habit half of bar 3, (3) bar 2 is not met, (4) 20,000 games a sheet kind against Salamence instead of at least 2,000.
+- Ladder part of the final test (bar 5): not approved, needs a separate yes.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.
 - Withdrawn on Dec 27, 08:01: whether Garchomp's machine should run test matches for Salamence. The match it was for has been played by Salamence itself. The four roads and their costs: builder's log, "Half page for the owner: which road next". None has been started.
