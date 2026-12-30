@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:18:10.321Z",
+ "updated": "2026-12-30T02:19:18.986Z",
  "versions": [
   {
    "version": "1.0",
@@ -1100,7 +1100,7 @@
    "kind": "tyranitar",
    "label": "Stockvish Tyranitar v1.12",
    "start": "2026-12-27T14:28:42Z",
-   "end": null,
+   "end": "2026-12-30T02:18:38Z",
    "accounts": [
     "StockvishTyranitar"
    ],
@@ -1109,7 +1109,7 @@
    "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
    "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
    "evidence": "On turns from real ladder games its moves are worth 0.5 to 0.6 points of win chance more a turn than v1.11’s, and 0.7 to 1.2 more in best of three, by three different judges. In 800 games against v1.11 with the ladder settings it won 422 (52.8 ± 3.5%): not behind, but a lead isn’t proven. Against our other engines it is about even with v1.11.",
-   "notes": "Took over from v1.11 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.11 was playing, so the two can be compared.",
+   "notes": "Took over from v1.11 on Dec 27 on both ladders, as the owner asked, with its memory of opponents. Its first round is with the team v1.11 was playing, so the two can be compared. Best of three went to v1.13 on Dec 30. It had not finished its round with Mega Floette + Mega Garchomp-Z when v1.13 took over.",
    "aces": {
     "account": "StockvishTyranitar",
     "per": 250,
@@ -1151,8 +1151,38 @@
       "team": "Mega Floette + Mega Garchomp-Z (Dragapult); Tyranitar spreads",
       "style": "mixed",
       "start": "2026-12-29T19:43:50Z",
-      "end": null,
+      "end": "2026-12-30T02:18:38Z",
       "why": "85% of 800 games against simulated ladder opponents, with Tyranitar’s spreads"
+     }
+    ]
+   }
+  },
+  {
+   "version": "tyranitar-1.13",
+   "kind": "tyranitar",
+   "label": "Stockvish Tyranitar v1.13",
+   "start": "2026-12-30T02:18:37Z",
+   "end": null,
+   "accounts": [
+    "StockvishTyranitar"
+   ],
+   "engine": "b259b8a",
+   "player": "v1.12 with a network of its own that chooses which moves the search looks at",
+   "team": "normal ladder: one team at a time, 250 games each; best of three: Team S with Tyranitar’s own spreads",
+   "settings": "Reg M-D only, up to 10 games at a time, open team sheets declined, battle timer on, each move sent 1-3 s after the request, sooner when it is obvious. Best of three, on StockvishTyranitar: one match at a time, both team sheets open (that ladder’s rule)",
+   "evidence": "It beat v1.12 865-735 (54.1 ± 2.4%) over 1,600 Showdown games at 2 s a move: 53.1% with open team sheets and 55.0% with closed ones. On the same games as v1.12 it scored 10.0 ± 4.0 points more against Salamence v1.0 and 2.3 ± 3.8 more against Dragonite v1.7.",
+   "notes": "Took over from v1.12 on Dec 30 on both ladders, as the owner asked, with its memory of opponents.",
+   "aces": {
+    "account": "StockvishTyranitar",
+    "per": 250,
+    "rounds": [
+     {
+      "arm": "ace1",
+      "team": "Team S (ladder Snow); Tyranitar spreads",
+      "style": "mixed",
+      "start": "2026-12-30T02:18:38Z",
+      "end": null,
+      "why": "v1.12 went 159-92 with this team, its best finished round, so the two versions can be compared"
      }
     ]
    }
