@@ -3399,3 +3399,8 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **Expected:** 50.2; passes about 4 in 5 (an equal build passes 4 in 5). Reader tried on made-up results: passes at 50.2, not at 49.2, refuses a missing unit or two equal programs.
 - **E1b's trainer runs:** two small rounds against an older network (`a64`), 1.5 to 1.8 games a second, so about 8 rounds of 16,000 games in 24 hours.
 - **Track 5 closed** (manager, 13:10): rule 1 costs 1.82 ± 0.73 where 0.7 was allowed.
+
+## 13:33 UTC: E1b's 24 hours run; who does what until tonight
+- **E1b** (`final/bar2/learn.sh`, commit cbfe78218, machine 0, until Dec 31, 13:31): the exploiter's own network, by results against the candidate. `g3` and `g4` are the same bot in the simulator (the repairs concern Showdown's log only). Its scores in `W/e1b.txt` are read by the script alone; nobody looks before the final test.
+- **Track 5's machine:** `repair1` units 1 to 24. **Helpers 1 to 8:** the clean games until about 15:50, then `repair1` units 25 to 160, over about 21:30. Then the student's entry test, the copy's six settings, the copy's entry test.
+- Salamence's session has been told of the four faults its v1.6 shares; for the final test v1.6 stays as released.
