@@ -36,8 +36,7 @@ everything including Dec 30. Log `S/w17/ship.log`, marker `ship.done`.
   answered "yeah keep cooking", read by the session as: **if `cand17` passes all other tests, the team-preview gain counts as passing**; then v1.14
   goes to the Integrator and replaces v1.13 on both ladders.
 - **`S/w17/queue.sh`, waiting for `ship.done`, then runs by itself** (about 4 to 5 h): copies the four networks into `tyranitar/data`, builds
-  `S/cand17` from the branch, then **timed matches, nothing heavy beside them**:
-  800 ladder-setup games against v1.13 (`own.sh`: 400 open, seeds 96001-96008; 400 hidden, 96501-96508; read `python3 S/w17/own.py`; `own.done`; **rule:
+  `S/cand17` from the branch, then **timed matches, nothing heavy beside them**: 800 ladder-setup games against v1.13 (`own.sh`: 400 open, seeds 96001-96008; 400 hidden, 96501-96508; read `python3 S/w17/own.py`; `own.done`; **rule:
   not behind, no margin**); then 960 Salamence v1.0 and 1,000 Dragonite v1.7 games on v1.13's games (`crit.done`; read
   `python3 S/w17/pass.py C17 cand17`; **rule: no worse within the error**).
 - **After that:** v1.14.0 build, unit tests, safety run, docs, Integrator and Versus.
