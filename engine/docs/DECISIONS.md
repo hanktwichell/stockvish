@@ -92,3 +92,6 @@ The rule set before the study: the arm that beats v1.14.1's moves on people's re
 
 ## 2026-12-29 11:53 UTC: best of three stays with v1.14.1 (open sheets)
 Dragonite's own moves are level with v1.14.1's on people's real replies with open sheets (+0.00 ±0.32 points a move, 6,764 turns), and `ph=0.9` is lower (-0.23 ±0.21), so neither met the rule set before the study. v1.15 is for hidden sheets only. The judges disagreed in sign (+0.41 and -0.41), which also weakens the hidden-sheet result a little: there both were positive, but only one was clear. v1.15's ladder round decides.
+
+## 2026-12-30 03:25 UTC: the referee (`rf=0.02/512`) is dropped as v1.16
+It won 267 of 600 closed-sheet games against v1.14.1 (44.5%); the rule set beforehand asked for 288. The match shares went 39, 44, 51, 46, 43 and 44 of 100. It overruled v1.14.1's move on 1,218 of 4,634 turns. On people's real replies it had looked better (+0.65 ±0.29 points a move), as v1.15's own moves did before losing 148-252. So the two yardsticks disagree twice in the same direction: moves our play-ons prefer lose to v1.14.1. Either the play-on judges favour such moves wrongly, or matches between engines don't stand for people. The margin isn't tuned again on the same turns. v1.15's 250 ladder games decide which yardstick to trust.
