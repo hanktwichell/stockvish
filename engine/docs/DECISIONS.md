@@ -95,3 +95,6 @@ Dragonite's own moves are level with v1.14.1's on people's real replies with ope
 
 ## 2026-12-30 03:25 UTC: the referee (`rf=0.02/512`) is dropped as v1.16
 It won 267 of 600 closed-sheet games against v1.14.1 (44.5%); the rule set beforehand asked for 288. The match shares went 39, 44, 51, 46, 43 and 44 of 100. It overruled v1.14.1's move on 1,218 of 4,634 turns. On people's real replies it had looked better (+0.65 ±0.29 points a move), as v1.15's own moves did before losing 148-252. So the two yardsticks disagree twice in the same direction: moves our play-ons prefer lose to v1.14.1. Either the play-on judges favour such moves wrongly, or matches between engines don't stand for people. The margin isn't tuned again on the same turns. v1.15's 250 ladder games decide which yardstick to trust.
+
+## 2026-12-30 20:33 UTC: v1.16 is built on v1.14.1's moves, not v1.15's
+v1.15's ladder round (176-74) is 65 ±74 points behind v1.14.1's with the same team, and Versus has it 58 behind. Neither account nor time was the same, and the ladder interval includes zero; but both yardsticks agree, and the one that favoured v1.15 (play-ons judged on people's replies, +0.63 ±0.34 points a move) also favoured the referee, which lost 267-333. That study is no longer enough to change where moves come from: a new source must also hold its own in matches.
