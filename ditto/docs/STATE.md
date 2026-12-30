@@ -1,14 +1,14 @@
 # Ditto: state
 
-Updated: 2026-12-30 03:04 UTC
+Updated: 2026-12-30 04:57 UTC
 Branch: `claude/beautiful-ride-kkdkpy` · Folder: `ditto/` (singles in `ditto/singles/`) · Session: "Ditto engine manager"
 
 ## In short
 Ditto is Stockvish's pair of players for Showdown's random formats, developed side by side: doubles (`gen9championsrandomdoublesbattle`, `ditto/`) and
-singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.4, both on the account StockvishDitto.
-Singles 1.4 (network `h3`, `read=0.3`) has played on the ladder since 06:19 UTC Dec 29.
+singles (`gen9randombattle`, `ditto/singles/`); the goal is 2700 on the random battles ladder. In play: doubles 1.2 and singles 1.5, both on the account StockvishDitto.
+Singles 1.5 (network `h5`, 1.4's spec) has played on the ladder since 03:11 UTC Dec 30 (main `53015ebe4`).
 Doubles development is on hold until Jan 3, 2027 (owner).
-Singles 1.5 (network `h5`) passed and was handed to the integrator just after 02:59 UTC Dec 30; not yet confirmed on the ladder. Running: `truth2`, on why the search is 13 points off the truth.
+`truth2` says the search's error is its judgement, not the hidden sets. Running: `truth3`, on whether games by the policy alone can teach the network.
 
 ## Versions
 | Version | State | Commit | Settings, networks (sha256) | Evidence |
@@ -19,33 +19,31 @@ Singles 1.5 (network `h5`) passed and was handed to the integrator just after 02
 | Singles 1.1 | ended on the ladder | built from `df56bfe21` (plays as `5ba2fc209`) | `mcts:steer=0.25:even=1:net=ditto/singles/data/net.bin:ms=2000`; network f2 `9f835ab1bbc81271e3d095303a67cd7e659ec956fe41a691d7d78c5b11201708` | 53.1% +-2.6 over 1,088 games against 1.0. Ladder, last count: 343-253 in 596 games, performance 2287 +-30, peak 2421; [PLAN](../singles/PLAN.md) |
 | Singles 1.2 | ended on the ladder | `1149bb506`; on main at `75c9f302a` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; 1.1's network (`f2`, that file as of this commit) | 51.3% +-0.8 over 12,440 games at 1,600 lines against 1.1. Ladder, final: 182-118 in 300 games, performance 2232 +-42, peak 2366; [PLAN](../singles/PLAN.md) |
 | Singles 1.3 | ended on the ladder | `476681597`; on main at `158534604` | `mcts:steer=0.25:even=1:read=1:again=1:net=ditto/singles/data/net.bin:ms=2000`; `h1` (`data/net.bin` as of this commit) `904765c6a31b2c52340cab9a8c2202d93f79454f678348d0edfd255a8f81da8f` | against `f2` at 0.3 s: 53.3% +-1.9 (2,364 games). Ladder, final: 367-303 in 670 games, performance 2332 +-28, mean opponent 2292, peak 2514 |
-| Singles 1.4 | in play since 06:19 UTC Dec 29 | `e76db8861`; on main at `5d772611d` | `mcts:steer=0.25:even=1:read=0.3:again=1:net=ditto/singles/data/net.bin:ms=2000`; `ditto/singles/data/net.bin` (`h3`) `8d748eeee5eb864e25b0b744af7c05058f374c1c16f50c5c59385bab485d25e3` | against 1.3 at 0.3 s: 51.4% +-2.6 and 52.7% +-2.6, together 52.1% +-1.8 (2,366 games, [50.2, 53.9]): passed, narrowly; local server: 18 games, 1,307 choices, none refused or left to chance, six engines killed and replaced; `cargo test` passes; ladder at 247 games (15:36 UTC Dec 29): 135-112, performance 2322 +-48, peak 2513, level with 1.3; next at about 500 |
-| Singles 1.5 | passed; handed to the integrator, ladder start not confirmed | `37f5c79c8` | 1.4's spec; `ditto/singles/data/net.bin` (`h5`) `6f706e675f4fff6fdf363f296c89e93ca8dc47cf5eb0b5686e6244ec7a3f0d11` | against 1.4 at 0.3 s: 52.2% +-2.6 and 51.6% +-2.6, together 51.9% +-1.84 (2,336 games, [50.06, 53.74]): passed, narrowly; local server: 18 games, 1,217 choices, none refused or left to chance, six engines killed and replaced; `cargo test` passes |
+| Singles 1.4 | ended on the ladder | `e76db8861`; on main at `5d772611d` | `mcts:steer=0.25:even=1:read=0.3:again=1:net=ditto/singles/data/net.bin:ms=2000`; `ditto/singles/data/net.bin` (`h3`) `8d748eeee5eb864e25b0b744af7c05058f374c1c16f50c5c59385bab485d25e3` | against 1.3 at 0.3 s: 51.4% +-2.6 and 52.7% +-2.6, together 52.1% +-1.8 (2,366 games, [50.2, 53.9]): passed, narrowly; local server: 18 games, 1,307 choices, none refused or left to chance, six engines killed and replaced; `cargo test` passes; ladder, final: 307-196 in 503 games, performance 2329 +-34, mean opponent 2238, peak 2513, level with 1.3 |
+| Singles 1.5 | in play since 03:11 UTC Dec 30 | `37f5c79c8`; on main at `53015ebe4` | 1.4's spec; `ditto/singles/data/net.bin` (`h5`) `6f706e675f4fff6fdf363f296c89e93ca8dc47cf5eb0b5686e6244ec7a3f0d11` | against 1.4 at 0.3 s: 52.2% +-2.6 and 51.6% +-2.6, together 51.9% +-1.84 (2,336 games, [50.06, 53.74]): passed, narrowly; local server: 18 games, 1,217 choices, none refused or left to chance, six engines killed and replaced; `cargo test` passes; no ladder figures yet |
 
 The integrator's session plays the ladder games, not this one.
 
 ## Running now
-### 1. Singles: `truth2`, the truth with two ways to play on
-- **Why**: the search stays 13 points off the true win chance, and the network cannot mend an error the two share. Suspect: in the search both sides know all sets, in the games they do not.
-- **Command**, from `/home/user/cache/sin`: `./truth2 7000 4 22 8 sp/truth2.bin H,H:open=1 F > sp/truth2.txt` with `H` = `mcts:iters=100:steer=0.25:even=1:net=sp/h5.keep.bin` and `F` = `mcts:iters=400:steer=0.25:even=1:open=1:net=sp/h5.keep.bin`.
-  From the same new positions, eight games on with sets hidden and eight with them open.
-- **Where and when**: this machine, 4 threads, detached; started 02:58 UTC Dec 30, ends about 04:55.
-- **Output**: `sp/truth2.txt`, `.bin`, `.err` in the lab folder, not pushed. Read with `train/scripts/truth_two.py sp/truth2.txt 8 h5` (script in `ditto/singles/`). **If cut off**: run the same command again.
-- **Rule, set before any of its positions**: search much nearer the open games' truth (root under 9 points) and the two truths some 10 apart: hidden sets are the error, so tell the network what each side has shown and have it learn from results of hidden games.
-  Search as far off the open truth (11 or more): the error is the judgement itself (what the network sees, or its shape), and that is next. Between: both, the larger first.
+### 1. Singles: `truth3`, can the policy's own games teach?
+- **Why**: `truth2` (1,793 new positions) put the search 12.6 points off the truth with sets open and 13.4 hidden, so by its rule the error is the judgement itself. The worst misses are long plans (a sweeper nothing stops, a slow duel); only results of whole games show them. Games by the policy alone, without search, would be hundreds of times as many.
+- **Command**, from `/home/user/cache/sin`: `./truth2 3600 4 32 8 sp/truth3.bin H,Q:sharp=1,Q:sharp=3 F > sp/truth3.txt` with `H` = `mcts:iters=100:steer=0.25:even=1:net=sp/h5.keep.bin`, `F` = `mcts:iters=400:steer=0.25:even=1:open=1:net=sp/h5.keep.bin` and `Q` = `people:net=sp/h5.keep.bin:open=1:w=1`.
+  From new positions, eight games on by 100 lines with hidden sets, eight by `h5`'s policy with its shares as they are, eight with them cubed (sets open).
+- **Where and when**: this machine, 4 threads, detached; started 04:57 UTC Dec 30, ends about 05:58.
+- **Output**: `sp/truth3.txt`, `.bin`, `.err` in the lab folder, not pushed. Read with `train/scripts/truth_two.py sp/truth3.txt 8 h5` (script in `ditto/singles/`). **If cut off**: run the same command again.
+- **Rule, set before any of its positions**: a way of the policy's whose truth is clearly nearer to the searched games' truth than the network is (its range wholly below the network's own distance) can teach: then such games in millions, and a network that learns from their results with the searches' figures. If neither does: a feature for duels (`pair`: who wins one against one over many turns).
 
 No doubles run is going. The helper session "Ditto doubles: test matches" (its own machine, no branch) has been told to hold: no doubles development until Jan 3, 2027 (owner, Dec 27). Doubles 1.2 stays on the ladder.
 
 ## Next steps
-1. **Singles: look at 1.4's ladder figures** when the integrator sends them (at about 250 and 500 games).
-2. **Singles: confirm with the integrator that 1.5 is on the ladder** in place of 1.4.
-3. **Singles: read `truth2`** by its rule and record it in PLAN.
-4. **Singles: then the work that reading names.**
-5. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
-6. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
+1. **Singles: look at 1.5's ladder figures** when the integrator sends them.
+2. **Singles: read `truth3`** by its rule and record it in PLAN.
+3. **Singles: then what that reading names**: millions of policy-only games to learn from, or a duel feature.
+4. Doubles: `ditto/tools/same_answers.py` is on this branch but not on main; it goes along with the next doubles merge.
+5. **Doubles: its own round 6**, not started; **on hold until Jan 3, 2027 (owner, Dec 27)**. `n2.1000` (round 5's network) plays itself with the corrected damage estimates of
    `aea586db0`, about as many games, 400 steps on 60% of the decisions; trained on from it on those games. Rule set before: in Showdown against 1.2, sets hidden, 0.5 s a move,
    1,000 games; a new version only if the whole 95% interval is above 50% and there is no fault ([LOG](LOG.md)).
-7. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
+6. Doubles: look at the strong rival (another developer's bot) again at about 60 games against it (18-17 when last counted).
 
 ## Open questions and known faults
 - `h5` closed only an eighth of the gap to the search (103 squared points): on positions of `around` it is 7.2 points off the 100-line figures (`h3` 8.1). On `truth`'s positions 400 lines are 2.6 from 4,000, yet the search is some 13 off the truth ([PLAN](../singles/PLAN.md)).
@@ -93,7 +91,7 @@ No doubles run is going. The helper session "Ditto doubles: test matches" (its o
 | `/home/user/cache/sin/sp/h3.pt` (`h3.bin` is in the repository as `net.bin`, same weights); `h1.pt` (`h1.bin` is `net.bin` as of `476681597`) | 4 MB each | [trh3.sh](../singles/train/scripts/trh3.sh), about 25 min on 4 cores; needs the games above |
 | `/home/user/cache/sin/sp/truth1.txt`, `.bin`, `.pr`: the positions `h5` is judged on; `h4` | small | `truth1` as in [PLAN](../singles/PLAN.md) and `pairs`; 6,300 s on 4 cores |
 | `/home/user/cache/sin/sp/h5.pt` (`h5.bin`, `h5.keep.bin` are in the repository as `net.bin`) | 4 MB | `then5.sh` again, or the training step alone, about 1 hour, from `h3.pt` and the positions |
-| `/home/user/cache/sin/sp/truth2.txt`, `.bin`: being made | small | the command above, some two hours on 4 cores |
+| `/home/user/cache/sin/sp/truth2.txt`, `.bin`; `truth3.*` (being made) | small | the commands in [PLAN](../singles/PLAN.md) and above; about two hours and one hour on 4 cores |
 | `/home/user/cache/rand`: doubles replays and lab files | 931 MB | from public replays |
 | `/home/user/venv`: Python with PyTorch | 963 MB | install PyTorch and NumPy |
 | `/home/user/smogon/pokemon-showdown`: public Showdown checkout, built (`54ec6f0`) | | clone and build |
