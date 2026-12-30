@@ -32,11 +32,11 @@ const pick = s => { const r = rng(hashSeed(s)), i = r.int(teams.length); let j =
 
 (async () => {
   if (lines.length >= GAMES) return;
-  const players = [make(E.A, E.A_SPEC, 'us'), make(E.B, E.B_SPEC, 'them')]; now = {g: 'warm-up'};
+  const players = [make(E.A, E.A_SPEC, 'us'), make(E.B, E.B_SPEC, 'them')]; now = {pair: K, g: 'warm-up'};
   if (E.WARM !== 'no') await warm(players);
   for (let g = lines.length; g < GAMES; g++) {
     const p = Math.floor(g / 2), h = g % 2, s = Math.floor(g / NAMES), [i, j] = pick(FIX ? E.SEED : `${E.SEED}:${p}`), [us, them] = FIX || !h ? [i, j] : [j, i], first = (FIX ? g : p + g) % 2;      // first 0: we are p1
-    now = {g}; note(now); const memo = [], slow = [0, 0], slowPv = [0, 0], took = [[], []], whole = [0, 0], before = players.map(x => ({...(x.stats || {})})), t0 = Date.now(), name = [`us${s}`, `them${s}`];
+    now = {pair: K, g}; note(now); const memo = [], slow = [0, 0], slowPv = [0, 0], took = [[], []], whole = [0, 0], before = players.map(x => ({...(x.stats || {})})), t0 = Date.now(), name = [`us${s}`, `them${s}`];
     const spy = z => ({
       choose: async (q, c) => { memo[z] = c.memo; const t = Date.now(), a = await players[z].choose(q, c).catch(e => { now.side = z ? 'them' : 'us'; throw e; }), ms = Date.now() - t; if (q.teamPreview) { slowPv[z] = Math.max(slowPv[z], ms); return a; } took[z].push(ms); whole[z] = c.error ? whole[z] + ms : ms; slow[z] = Math.max(slow[z], whole[z]); return a; },
       endGame: (c, w) => players[z].endGame && players[z].endGame(c, w)});
