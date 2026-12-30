@@ -9,5 +9,6 @@ pub mod search;
 pub mod setmem;
 pub mod starts;
 pub mod tile;
+pub mod picks;
 pub mod preview;
 pub mod player;

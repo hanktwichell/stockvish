@@ -13,7 +13,8 @@
 //! A returning opponent (the harness run with `mem=FILE:bk:own`, any sheets): `past=S` (the preview leans on how they led and what
 //! they brought before, `oppPreview`; the share is S·n/(n+2) for n earlier games), `own=W` (how our own plans did between these two
 //! teams, `ownResults`, moves each plan's value by W times `setmem::own_bonus`), `recall=1` (closed sheets: an item, ability or move
-//! the harness is sure of, as after seeing it in an earlier game, counts as seen). $MG_SEED fixes the dice.
+//! the harness is sure of, as after seeing it in an earlier game, counts as seen). `picks=FILE:pk=S`
+//! (the preview expects with share S what ladder opponents bring, `picks.rs`, default file `nets/picks.json`; `past` takes over as it grows). $MG_SEED fixes the dice.
 use metagross::{player::Mg, preview, search::*, setmem::*};
 use std::collections::HashMap;
 use vgc::sim::choice::TeamChoice;
@@ -30,7 +31,7 @@ use vgc::state::*;
 #[derive(Default)]
 struct Met { mem: SetMem, pred: Vec<(TeamChoice, f32)>, leads: Option<[u8; 2]>, seen: Vec<u8>, live: bool }
 
-struct Table { past: f32, own: f32, recall: bool, set: f32, back: bool, flat: f32, met: HashMap<u64, Met>, s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)>,
+struct Table { picks: Option<metagross::picks::Picks>, pk: f32, past: f32, own: f32, recall: bool, set: f32, back: bool, flat: f32, met: HashMap<u64, Met>, s: Mg, state: Value, r: Xoshiro, worlds: usize, pworlds: usize, belief: bool, blind: f32, habit: metagross::habit::Habit, prev: Option<(Battle, usize)>,
     /// The search's guess at the other side's strategy on the turn we last chose for, and how well guesses have predicted so far
     /// (moves seen; summed log chance under the network's priors, under the search's strategy, and the share its likeliest was right).
     guess: Vec<(Choice, f32)>, tally: [f64; 4],
@@ -145,6 +146,11 @@ impl Table {
             let leads: Vec<([u8; 2], f32)> = opp["leads"].as_array().into_iter().flatten().filter(|g| (0.0..6.0).contains(&num(&g[0])) && (0.0..6.0).contains(&num(&g[1])) && num(&g[0]) != num(&g[1]) && num(&g[2]) > 0.0).map(|g| ([num(&g[0]) as u8, num(&g[1]) as u8], num(&g[2]) as f32)).collect();
             let br: Vec<f32> = opp["brought"].as_array().into_iter().flatten().map(|x| num(x).max(0.0) as f32).collect();
             if let Some((q, s)) = past_plans(&preview::options(6), num(&opp["n"]) as f32, &leads, &br) { let s = (s * self.past).min(0.9); known = format!(" past {:.1} lean {s:.2}", num(&opp["n"])); lean = Some((q, s)); }
+        }
+        // what ladder opponents bring, under whatever is known of this one
+        if let (Some(m), true) = (&self.picks, v[0].1.battle.sides[1 - me].n == 6) {
+            let (q, s) = metagross::picks::blend(&m.of(&v[0].1.battle, 1 - me, &preview::options(6)), self.pk, lean.take());
+            known += &format!(" picks {s:.2}"); lean = Some((q, s));
         }
         let mut bonus = None;
         if self.own > 0.0 && v[0].1.battle.sides[me].n == 6 {
@@ -272,8 +278,10 @@ fn main() {
     let (sm, back) = (fnum("set="), fnum("back=") > 0.0);
     let (past, own, rc) = (fnum("past="), fnum("own="), fnum("recall=") > 0.0);
     let flat = set.split(':').find_map(|x| x.strip_prefix("flat=")).map_or(0.15, |x| x.parse::<f32>().unwrap());
-    let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "belief=", "blind=", "set=", "back=", "flat=", "past=", "own=", "recall="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
-    let mut t = Table { past, own, recall: rc, set: sm, back, flat, met: HashMap::new(), s: Mg::new(&format!("mg:{path}:floor=1{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4], asked: None, gap: Duration::ZERO, slip: Duration::ZERO };
+    let rest: String = set.split(':').filter(|x| !x.is_empty() && !["worlds=", "pworlds=", "belief=", "blind=", "set=", "back=", "flat=", "past=", "own=", "recall=", "picks=", "pk="].iter().any(|k| x.starts_with(k))).map(|x| format!(":{x}")).collect();
+    let pk = fnum("pk=");
+    let picks = if pk > 0.0 { let f = set.split(':').find_map(|x| x.strip_prefix("picks=")).map_or_else(|| concat!(env!("CARGO_MANIFEST_DIR"), "/nets/picks.json").to_string(), |x| x.to_string()); Some(metagross::picks::Picks::load(&f).unwrap_or_else(|e| panic!("picks: {e}"))) } else { None };
+    let mut t = Table { picks, pk, past, own, recall: rc, set: sm, back, flat, met: HashMap::new(), s: Mg::new(&format!("mg:{path}:floor=1{rest}"), seed ^ 77), state: Value::Null, r: Xoshiro::new(seed), worlds, pworlds, belief, blind, habit: Default::default(), prev: None, guess: vec![], tally: [0.0; 4], asked: None, gap: Duration::ZERO, slip: Duration::ZERO };
     let log = std::env::var("MG_LOG").is_ok();
     let mut out = std::io::stdout();
     for line in std::io::stdin().lock().lines() {

@@ -29,3 +29,12 @@ shared tools and our own networks are used, nothing of Salamence's inside Metagr
 
 `human.bin`, which `../people/` leaned on, foretells ladder opponents worse than our own first guesses do.
 Step 2: `run.sh`, started 08:52 UTC.
+
+## The other half: what they lead and bring (rule written 09:11 UTC, before any result but a two-game trial of the program)
+`picks.py` fits a score for each of the opponent's 90 plans on the ladder's records (`nets/picks.json`: species names and numbers); same split. Mean log chance of what was seen, all / leads:
+blind -4.43 / -2.71 on `late`, -4.36 / -2.71 on `new`; the model **-3.19 / -1.91** and **-4.06 / -2.55** (32 wide, best of eight settings on these two sets, so slightly flattered).
+`src/picks.rs`; engine keys `picks=FILE:pk=S`: the preview expects the model's plans with share S; an opponent's own earlier previews (`past`) take over as they come.
+
+*Worth* (`bin/pickval` on 500 games of each set, `pairs.js`): our plan with the lean against what they did bring, judged by our own network's 24-step search. Shares 0.3, 0.5, 0.7, 0.85.
+The share with the largest mean gain of the two sets that gives up no more than 2 points against best play is taken, if its 95% range is above 0 on both sets. Else no lean.
+It then joins the candidate at step 3 (full time, no harm); steps 1 and 2 judge the choice network alone, since `same` fours skip the preview.
