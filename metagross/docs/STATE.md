@@ -23,7 +23,7 @@ Network n122 = `nets/metagross.bin`, sha256 `7995213d4e32e4b607d92602a352c7cd590
 v0.x are ladder builds. "A candidate, not a version" in `../README.md` means the final test has not been passed.
 
 v0.3 on the normal ladder (integrator, [PR 3](https://github.com/hanktwichell/stockvish/pull/3)): Team S 141-109 against stronger opponents than v0.2
-met, +122 ± 74 rating points over v0.2; Team A Fake Out 130-120, -17 ± 80; Raichu-Y + Staraptor 136-114. Round 4 (Team A) running. It runs in Dragonite
+met, +122 ± 74 rating points over v0.2; Team A Fake Out 130-120, -17 ± 80; Raichu-Y + Staraptor 136-114; Team A 154-97 (performance 1944; Team S 2083). Round 5 (Mega Salamence + Kingambit + Arcanine-Hisui) since 19:18 UTC Dec 29. It runs in Dragonite
 v1.9's ladder program. The integrator reports a standing rule from the owner: a tested new version replaces the old one on its ladder without a separate
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
