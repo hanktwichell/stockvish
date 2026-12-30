@@ -98,3 +98,6 @@ It won 267 of 600 closed-sheet games against v1.14.1 (44.5%); the rule set befor
 
 ## 2026-12-30 20:33 UTC: v1.16 is built on v1.14.1's moves, not v1.15's
 v1.15's ladder round (176-74) is 65 ±74 points behind v1.14.1's with the same team, and Versus has it 58 behind. Neither account nor time was the same, and the ladder interval includes zero; but both yardsticks agree, and the one that favoured v1.15 (play-ons judged on people's replies, +0.63 ±0.34 points a move) also favoured the referee, which lost 267-333. That study is no longer enough to change where moves come from: a new source must also hold its own in matches.
+
+## 2026-12-30 21:59 UTC: the v1.16 candidate fails, and the match setup is tested against itself
+v1.14.1 with the position repairs won 262 of 600 against v1.14.1; the rule asked for 288. It doesn't become v1.16. The only code that differs in its mover is `position.rs`, so either a repair costs strength or the setup disadvantages player A, whom the referee (267-333) also was. v1.14.1 now plays itself on the same seeds. If A's wins fall outside 276-324 of 600 the setup is unfair, and earlier results from it are doubted too; the failed candidates then get new matches on new seeds, not a recount of these.
