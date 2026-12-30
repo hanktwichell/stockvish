@@ -9,6 +9,7 @@ for x in os.listdir(V): os.symlink(f'{V}/{x}', f'{T}/w/{x}') if x != 'metagross.
 os.path.exists(T + '/w/s16') or os.symlink(V + '/v16', T + '/w/s16'); open(T + '/versus/ladder/match.js', 'wb').write(show('versus/ladder/match.js')); open(T + '/versus/results/teams.txt', 'wb').write(show('versus/results/teams.txt'))
 JOBS = {'sal-open': ('salamence29', 'v16'), 'sal-closed': ('salamence31', 'v16'), 'dra-open': ('salamence29', 'd1141'), 'dra-closed': ('salamence31', 'd115'), 'tyr-open': ('tyranitar30', 't113'), 'tyr-closed': ('tyranitar31', 't113'), 'met-open': ('metagross9', 'm03'), 'met-closed': ('metagross12', 'm03')}
 ALSO = {'d1141': 's16d', 'd115': 's16e'}      # the program behind Dragonite's preview or moves
+LAZY = {'d1141': {'d1141'}}      # v1.14.1's own program starts only when its preview book has a page for the opponent's six (engine_player.js:520); its path and settings are compared by same.py
 def clean(s, d):
     for a in (T + '/w/s16/', T + '/w/', V + '/'): s = s.replace(a, 'V/v16/' if a.endswith('s16/') else 'V/')
     s = re.sub(r'(:pvgrid=1)?:pn=35|(,pvgrid=1)?,pn=35', '', s); return re.sub(r'[,:]pvgrid=1', '', s)
@@ -25,6 +26,9 @@ def live(root, dirs):
             e = os.path.realpath(f'/proc/{q}/exe'); d = next((x for x in dirs if e.startswith(f'{V}/{x}/')), None)
             if not d: continue
             c = [clean(x, d) for x in open(f'/proc/{q}/cmdline').read().split('\0')[1:] if x]; v = sorted(clean(x, d) for x in open(f'/proc/{q}/environ').read().split('\0') if re.match(r'(SAL|MG|TYR|HL|DRAG|VGC|BOOK|NET|ENGINE_(?!DEBUG|STDERR))\w*=', x) and not x.startswith(('SAL_NOTILES=', 'MG_NOTILES=')))
+            v = [x for x in v if not re.match(r'SAL_(SET|NET)=', x) or x.split('=')[0].encode() in open(e, 'rb').read()]      # the releases' scripts set SAL_SET for Salamence, and the other side's program inherits it; one whose file doesn't even hold the name can't read it
+            if d[0] in 'vs' and not any(x.startswith('SAL_NET=') for x in v):      # Salamence without SAL_NET takes the network whose path is built into the program (src/main.rs:180)
+                n = re.search(rb'/[\w./-]*?/salamence/nets/v15-battle\.bin', open(e, 'rb').read()); v = sorted(v + ['SAL_NET=' + clean(os.path.realpath(n.group().decode()), d)]) if n else v
             out.add((d, hashlib.sha256(open(e, 'rb').read()).hexdigest()[:8], tuple(c), tuple(v), clean(os.path.realpath(f'/proc/{q}/cwd'), d) if os.path.realpath(f'/proc/{q}/cwd').startswith(V) else '-'))
         except OSError: pass
     return out
@@ -40,6 +44,6 @@ for job, (match, d) in JOBS.items():
     one = watch(['bash', R + '/run.sh', T + '/w'], {**env, 'OUT': f'{T}/out.{job}', 'PARTS': '0'}, dirs, 60, R); shutil.rmtree(f'{T}/out.{job}', ignore_errors=True)
     two = watch(['bash', H + '/play.sh', W, 'none', job, '9', '9'], {**env, 'PAIRS': '2', 'HUBREPO': os.environ.get('HUBREPO', H)}, dirs, 60, H); shutil.rmtree(f'{W}/final1.trial/{job}/9', ignore_errors=True)
     git = [subprocess.run(['git', '-C', f'{V}/{d}', *c], capture_output=True, text=True).stdout.strip() for c in (['rev-parse', 'HEAD'], ['status', '--short', '--untracked-files=no'])]
-    ok = bool(one) and one == two and not git[1] and {x[0] for x in one} == set(dirs); bad += not ok; print(f'{job}: {"the same programs, arguments and settings" if ok else "DIFFERENT"}; {d} {git[0][:9]}{" CHANGED" if git[1] else ""}; ' + '; '.join(f'{x[0]} {x[1]}' for x in sorted(one)))
+    ok = bool(one) and one == two and not git[1] and {x[0] for x in one} | LAZY.get(d, set()) == set(dirs); bad += not ok; print(f'{job}: {"the same programs, arguments and settings" if ok else "DIFFERENT"}; {d} {git[0][:9]}{" CHANGED" if git[1] else ""}; ' + '; '.join(f'{x[0]} {x[1]}' for x in sorted(one)))
     if not ok: [print('   release only' if x in one else '   ours only', x) for x in sorted(one ^ two)]
 print('ALL WHOLE' if not bad else f'{bad} NOT SHOWN TO BE WHOLE')

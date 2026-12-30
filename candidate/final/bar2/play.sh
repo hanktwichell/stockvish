@@ -12,7 +12,7 @@ case $JOB in
     [ "$TRY" = 1 ] || { T=$TEAMS; echo "f781c77b46fae4e9361f2d1cfe0abd7d212da9b1ab7115939b19fb541df81ee1  $T" | sha256sum -c - > /dev/null 2>&1 || die "not the locked teams"; };; *) die "no job $JOB";; esac
 [ -n "$A" ] || die "ATTACK is missing"; N=; [ "$TRY" = 1 ] && { N=try.; D=$((D + 99)); M=${M%:*}:4; VMS=$((VMS / 10)); AMS=1000; APV=1000; export VPV=700; }
 F=b2.$N$JOB.$FROM; O=$W/$F.txt; G=${M#*:}; want=$(( (TO - FROM + 1) * G )); [ -s $W/keep/$F.txt.xz ] && { hub status "bar2 $N$JOB: ALL DONE, runs $FROM to $TO"; exit; }
-hub status "bar2 $N$JOB: starts, runs $FROM to $TO, program $(sha256sum $W/bar2target/release/bar2 | cut -c1-8), $A"; ( while sleep 1800; do hub status "bar2 $N$JOB: $(grep -c ' \.$' $O) of $want games written"; done ) 9>&- & P=$!; trap 'kill $P 2>/dev/null' EXIT
+hub status "bar2 $N$JOB: starts, runs $FROM to $TO, program $(sha256sum $W/bar2target/release/bar2 | cut -c1-8), $A"; ( while sleep 1800 > /dev/null 2>&1; do hub status "bar2 $N$JOB: $(grep -c ' \.$' $O) of $want games written"; done ) 9>&- & P=$!; trap 'kill $P 2>/dev/null' EXIT
 FIRST=$FROM $W/bar2target/release/bar2 $V $A $T $M $((TO + 1)) 4 $D $O 2> $W/logs/$F.err || die "$(tail -c 300 $W/logs/$F.err | tr '\n' ' ')"
 [ "$(grep -c ' \.$' $O)" = $want ] || die "$(grep -c ' \.$' $O) of $want games"; xz -k9 -c $O > $W/$F.txt.xz && hub put $W/$F.txt.xz; [ "$ME" = none ] && cp $W/$F.txt.xz $W/keep/
 hub status "bar2 $N$JOB: ALL DONE, runs $FROM to $TO; longest move: exploiter $(awk '{if($8>m)m=$8}END{print m}' $O) ms, victim $(awk '{if($12>m)m=$12}END{print m}' $O) ms; longest preview $(awk '{if($9>m)m=$9}END{print m}' $O), $(awk '{if($13>m)m=$13}END{print m}' $O); work between games $(awk '{if($14>m)m=$14}END{print m}' $O) ms"
