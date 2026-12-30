@@ -84,7 +84,7 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
-- v1.13 is slightly behind Salamence v1.6 in Versus's matches (table above). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
+- Against Salamence v1.6 (Versus) v1.13 is slightly behind hidden (47.8 ± 2.1) and within the error open (48.8 ± 2.3). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
 - `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed (3 s; checks unchanged); the repository's test now has the fix.
 - "errors" in some runs are refused Protects under a hidden Imprison: harmless. Stale predictors lose value within days.
 
