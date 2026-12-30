@@ -49,9 +49,6 @@ everything including Dec 30. Log `S/w17/ship.log`, marker `ship.done`.
   `p2` **2.977**. **Caution:** `cand13`'s refits gave small gains on replayed turns and none in games.
 - `tools/ladder_decisions.js` had skipped 1,229 of the 5,139 new games: it didn't know the team in `engine/data/teams_dragonite_members.txt`. Fixed
   and pushed (`820e81097`).
-- **Next:** `replies` and `brought` (built from v1.13's code, `S/exp15/rel/release`) on the Dec 30 games, current against refitted, with networks that
-  never saw those games; then a candidate whose shipped networks are refitted on all games, and the usual pass rule against v1.13. **Caution:**
-  `cand13`'s refits gave small gains on replayed turns and none in games.
 - **Hidden sets, stopped for v1.14** (numbers in [DECISIONS.md](DECISIONS.md)): telling v1.13 the true sets gave 58.1% ± 4.4 (sets and four 60.2); no one
   part stood out; true stat points with open sheets 52.5% ± 3.5, under the 53% fixed beforehand; the fairer guesses 50.5% ± 3.5, dropped (`TYR_EVEN`
   stays, off). Speeding up is set aside too (`time4` 51.9% ± 3.3; the owner's rule).
