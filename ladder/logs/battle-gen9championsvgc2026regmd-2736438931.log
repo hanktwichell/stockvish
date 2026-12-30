@@ -1,0 +1,123 @@
+|t:|1798629381
+|gametype|doubles
+|player|p1|StockvishTyranitar|265|1983
+|player|p2|Opponent|1|1930
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Charizard, L50, M|
+|poke|p2|Whimsicott, L50, M|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Tyranitar, L50, M|
+|teampreview|4
+|
+|t:|1798629390
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|184/184
+|switch|p1b: Raichu|Raichu, L50, M|151/151
+|switch|p2a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, M|100/100
+|turn|1
+|
+|t:|1798629392
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p2a: Whimsicott|Tailwind|p2a: Whimsicott
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|move|p1a: Glimmora|Sludge Bomb|p2a: Whimsicott
+|-supereffective|p2a: Whimsicott|2
+|-enditem|p2a: Whimsicott|Focus Sash
+|-damage|p2a: Whimsicott|1/100
+|
+|upkeep
+|
+|t:|1798629394
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|2
+|
+|t:|1798629396
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Whimsicott|Encore|p1a: Glimmora
+|-start|p1a: Glimmora|Encore
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|163/207
+|move|p1a: Glimmora|Sludge Bomb|p2b: Kingambit
+|-immune|p2b: Kingambit
+|
+|upkeep
+|turn|3
+|
+|t:|1798629398
+|switch|p2a: Charizard|Charizard, L50, M|100/100
+|switch|p1b: Ceruledge|Ceruledge, L50, F|182/182
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Glimmora
+|-damage|p1a: Glimmora|75/184
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|move|p1a: Glimmora|Sludge Bomb|p2a: Charizard
+|-damage|p2a: Charizard|47/100
+|-status|p2a: Charizard|psn
+|
+|-damage|p2a: Charizard|35/100 psn|[from] psn
+|upkeep
+|turn|4
+|
+|t:|1798629401
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Charizard|Scorching Sands|p1a: Glimmora
+|-supereffective|p1a: Glimmora|2
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-damage|p2a: Charizard|22/100 psn|[from] psn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798629401
+|switch|p1a: Kingambit|Kingambit, L50, M|163/207
+|turn|5
+|
+|t:|1798629403
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Kingambit|Sucker Punch|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|107/207
+|move|p2a: Charizard|Heat Wave|p1a: Ceruledge|[spread] p1b
+|-start|p1a: Ceruledge|ability: Flash Fire
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|
+|-damage|p2a: Charizard|10/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798629406
+|move|p2b: Kingambit|Sucker Punch|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|win|Opponent

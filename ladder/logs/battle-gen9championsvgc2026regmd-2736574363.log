@@ -1,0 +1,161 @@
+|t:|1798652984
+|gametype|doubles
+|player|p1|Opponent|101|1841
+|player|p2|Stockvish Bot|169|2134
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, F|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798652993
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Sneasler|atk|1
+|-unboost|p1b: Dondozo|atk|1
+|-enditem|p1a: Sneasler|White Herb
+|-clearnegativeboost|p1a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798652996
+|switch|p1b: Froslass|Froslass, L50, F|100/100
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|56/100
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|114/192
+|move|p2b: Staraptor|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|10/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|upkeep
+|turn|2
+|
+|t:|1798652999
+|detailschange|p1b: Froslass|Froslass-Mega, L50, F
+|-mega|p1b: Froslass|Froslass|Froslassite
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Froslass
+|move|p2a: Kingambit|Sucker Punch|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-crit|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|move|p1b: Froslass|Blizzard|p2b: Staraptor|[spread] p2a,p2b
+|-resisted|p2a: Kingambit|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Kingambit|165/207
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798653001
+|switch|p2b: Ninetales|Ninetales-Alola, L50, F|149/149
+|switch|p1a: Dondozo|Dondozo, L50, M|100/100
+|turn|3
+|
+|t:|1798653003
+|switch|p1b: Tatsugiri|Tatsugiri, L50, F|100/100
+|-activate|p1b: Tatsugiri|ability: Commander|[of] p1a: Dondozo
+|-boost|p1a: Dondozo|atk|2
+|-boost|p1a: Dondozo|spa|2
+|-boost|p1a: Dondozo|spe|2
+|-boost|p1a: Dondozo|def|2
+|-boost|p1a: Dondozo|spd|2
+|move|p1a: Dondozo|Earthquake|p2b: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Kingambit|1
+|-damage|p2a: Kingambit|31/207
+|-damage|p2b: Ninetales|79/149
+|move|p2b: Ninetales|Freeze-Dry|p1a: Dondozo
+|-supereffective|p1a: Dondozo|1
+|-damage|p1a: Dondozo|67/100
+|move|p2a: Kingambit|Kowtow Cleave|p1a: Dondozo
+|-damage|p1a: Dondozo|45/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|51/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798653006
+|move|p2a: Kingambit|Sucker Punch|p1a: Dondozo
+|-damage|p1a: Dondozo|34/100
+|move|p1a: Dondozo|Wave Crash|p2b: Ninetales
+|-damage|p2b: Ninetales|0 fnt
+|faint|p2b: Ninetales
+|-damage|p1a: Dondozo|22/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1a: Dondozo|29/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798653006
+|switch|p2b: Basculegion|Basculegion, L50, M|195/195
+|turn|5
+|
+|t:|1798653008
+|move|p2a: Kingambit|Protect|p2a: Kingambit
+|-singleturn|p2a: Kingambit|Protect
+|move|p1a: Dondozo|Earthquake|p2a: Kingambit|[spread] p2b
+|-activate|p2a: Kingambit|move: Protect
+|-damage|p2b: Basculegion|87/195
+|move|p2b: Basculegion|Last Respects|p1a: Dondozo
+|-damage|p1a: Dondozo|0 fnt
+|faint|p1a: Dondozo
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798653009
+|switch|p1a: Froslass|Froslass-Mega, L50, F|100/100
+|turn|6
+|
+|t:|1798653011
+|move|p1a: Froslass|Protect|p1a: Froslass
+|-singleturn|p1a: Froslass|Protect
+|move|p2a: Kingambit|Sucker Punch||[still]
+|-fail|p2a: Kingambit
+|move|p1b: Tatsugiri|Draco Meteor|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|0 fnt
+|-unboost|p1b: Tatsugiri|spa|2
+|faint|p2a: Kingambit
+|move|p2b: Basculegion|Last Respects|p1a: Froslass
+|-activate|p1a: Froslass|move: Protect
+|
+|-weather|none
+|upkeep
+|turn|7
+|
+|t:|1798653013
+|move|p1a: Froslass|Shadow Ball|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|win|Opponent

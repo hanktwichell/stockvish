@@ -1,0 +1,224 @@
+|t:|1798611279
+|gametype|doubles
+|player|p1|Opponent|1|2081
+|player|p2|StockvishTyranitar|265|2039
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Regidrago, L50|
+|poke|p1|Charizard, L50, M|
+|poke|p1|Whimsicott, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Tyranitar, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798611287
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Whimsicott|Whimsicott, L50, M|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|switch|p2b: Raichu|Raichu, L50, M|151/151
+|turn|1
+|
+|t:|1798611289
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Whimsicott|Tailwind|p1a: Whimsicott
+|-sidestart|p1: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|move|p2a: Glimmora|Sludge Bomb|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-enditem|p1a: Whimsicott|Focus Sash
+|-damage|p1a: Whimsicott|1/100
+|
+|upkeep
+|
+|t:|1798611291
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|turn|2
+|
+|t:|1798611293
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p1a: Whimsicott|Encore|p2a: Glimmora
+|-start|p2a: Glimmora|Encore
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|165/207
+|move|p2a: Glimmora|Sludge Bomb|p1b: Kingambit
+|-immune|p1b: Kingambit
+|
+|upkeep
+|turn|3
+|
+|t:|1798611295
+|switch|p2b: Ceruledge|Ceruledge, L50, F|182/182
+|move|p1a: Whimsicott|Moonblast|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|143/184
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Glimmora
+|-damage|p2a: Glimmora|34/184
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Sludge Bomb|p1a: Whimsicott
+|-supereffective|p1a: Whimsicott|2
+|-damage|p1a: Whimsicott|0 fnt
+|faint|p1a: Whimsicott
+|
+|upkeep
+|
+|t:|1798611296
+|switch|p1a: Farigiraf|Farigiraf, L50, M|100/100
+|-status|p1a: Farigiraf|psn
+|turn|4
+|
+|t:|1798611298
+|switch|p2a: Kingambit|Kingambit, L50, M|165/207
+|move|p2b: Ceruledge|Protect|p2b: Ceruledge
+|-singleturn|p2b: Ceruledge|Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Ceruledge
+|-activate|p2b: Ceruledge|move: Protect
+|move|p1a: Farigiraf|Psychic|p2a: Kingambit
+|-immune|p2a: Kingambit
+|
+|-damage|p1a: Farigiraf|87/100 psn|[from] psn
+|-sideend|p1: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798611301
+|move|p2b: Ceruledge|Ally Switch|p2b: Ceruledge
+|swap|p2b: Ceruledge|0|[from] move: Ally Switch
+|move|p1b: Kingambit|Sucker Punch|p2b: Kingambit
+|-resisted|p2b: Kingambit|1
+|-damage|p2b: Kingambit|125/207
+|move|p1a: Farigiraf|Psychic|p2b: Kingambit
+|-immune|p2b: Kingambit
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|5/100 psn
+|-enditem|p1a: Farigiraf|Sitrus Berry|[eat]
+|-heal|p1a: Farigiraf|30/100 psn|[from] item: Sitrus Berry
+|
+|-damage|p1a: Farigiraf|18/100 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798611303
+|move|p2a: Ceruledge|Ally Switch||[still]
+|-fail|p2a: Ceruledge
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Farigiraf
+|-supereffective|p1a: Farigiraf|1
+|-damage|p1a: Farigiraf|0 fnt
+|faint|p1a: Farigiraf
+|
+|upkeep
+|
+|t:|1798611304
+|switch|p1a: Charizard|Charizard, L50, M|100/100
+|turn|7
+|
+|t:|1798611306
+|move|p2a: Ceruledge|Shadow Sneak|p1a: Charizard
+|-damage|p1a: Charizard|75/100
+|move|p2b: Kingambit|Sucker Punch|p1a: Charizard
+|-damage|p1a: Charizard|14/100
+|move|p1a: Charizard|Scorching Sands|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|94/182
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-supereffective|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|0 fnt
+|faint|p2a: Ceruledge
+|
+|upkeep
+|
+|t:|1798611306
+|switch|p2a: Glimmora|Glimmora, L50, F|34/184
+|turn|8
+|
+|t:|1798611309
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|71/100
+|
+|upkeep
+|turn|9
+|
+|t:|1798611311
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Glimmora
+|-activate|p2a: Glimmora|move: Protect
+|-damage|p1b: Kingambit|59/100|[from] Spiky Shield|[of] p2a: Glimmora
+|
+|upkeep
+|turn|10
+|
+|t:|1798611313
+|move|p2a: Glimmora|Spiky Shield||[still]
+|-fail|p2a: Glimmora
+|move|p1a: Charizard|Protect|p1a: Charizard
+|-singleturn|p1a: Charizard|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|11
+|
+|t:|1798611316
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Charizard|Protect||[still]
+|-fail|p1a: Charizard
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Kingambit|Sucker Punch||[still]
+|-fail|p2b: Kingambit
+|
+|upkeep
+|turn|12
+|
+|t:|1798611318
+|detailschange|p1a: Charizard|Charizard-Mega-Y, L50, M
+|-mega|p1a: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1a: Charizard
+|move|p2a: Glimmora|Spiky Shield||[still]
+|-fail|p2a: Glimmora
+|move|p1a: Charizard|Scorching Sands|p2a: Glimmora
+|-supereffective|p2a: Glimmora|2
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p1b: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,131 @@
+|t:|1798657753
+|gametype|doubles
+|player|p1|Opponent|acetrainerf|1974
+|player|p2|StockvishDragonite|102|2180
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Sylveon, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798657762
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Sylveon|Sylveon, L50, M|100/100
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|159/159
+|switch|p2b: Raichu|Raichu, L50, F|165/165
+|turn|1
+|
+|t:|1798657765
+|switch|p1a: Raichu|Raichu, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|51/159
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p2a: Glimmora|Sludge Bomb|p1a: Raichu
+|-damage|p1a: Raichu|40/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798657768
+|switch|p2a: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2a: Kingambit
+|-damage|p2a: Kingambit|75/207
+|-status|p2a: Kingambit|par
+|move|p2b: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|
+|upkeep
+|
+|t:|1798657769
+|switch|p1b: Sylveon|Sylveon, L50, M|100/100
+|-status|p1b: Sylveon|psn
+|turn|3
+|
+|t:|1798657771
+|move|p2a: Kingambit|Sucker Punch|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p2b: Raichu|Zap Cannon|p1b: Sylveon
+|-damage|p1b: Sylveon|51/100 psn
+|move|p1b: Sylveon|Hyper Voice|p2b: Raichu|[spread] p2a,p2b
+|-damage|p2a: Kingambit|0 fnt
+|-damage|p2b: Raichu|65/165
+|faint|p2a: Kingambit
+|
+|-damage|p1b: Sylveon|39/100 psn|[from] psn
+|upkeep
+|
+|t:|1798657773
+|switch|p1a: Kingambit|Kingambit, L50, F|100/100
+|switch|p2a: Ceruledge|Ceruledge, L50, M|178/178
+|turn|4
+|
+|t:|1798657776
+|move|p2b: Raichu|Protect|p2b: Raichu
+|-singleturn|p2b: Raichu|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1b: Sylveon|Hyper Voice|p2b: Raichu|[spread] 
+|-activate|p2a: Ceruledge|move: Protect
+|-activate|p2b: Raichu|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-damage|p1b: Sylveon|27/100 psn|[from] psn
+|upkeep
+|turn|5
+|
+|t:|1798657778
+|move|p2b: Raichu|Zap Cannon|p1a: Kingambit
+|-damage|p1a: Kingambit|44/100
+|-status|p1a: Kingambit|par
+|move|p2a: Ceruledge|Bitter Blade|p1a: Kingambit
+|-supereffective|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|move|p1b: Sylveon|Hyper Voice|p2b: Raichu|[spread] p2a,p2b
+|-resisted|p2a: Ceruledge|1
+|-damage|p2a: Ceruledge|139/178
+|-damage|p2b: Raichu|0 fnt
+|faint|p2b: Raichu
+|
+|-damage|p1b: Sylveon|15/100 psn|[from] psn
+|upkeep
+|
+|t:|1798657778
+|switch|p2b: Glimmora|Glimmora, L50, F|51/159
+|turn|6
+|
+|t:|1798657781
+|move|p2a: Ceruledge|Shadow Sneak|p1b: Sylveon
+|-damage|p1b: Sylveon|0 fnt
+|faint|p1b: Sylveon
+|
+|win|StockvishDragonite

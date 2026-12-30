@@ -1,0 +1,163 @@
+|t:|1798613804
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1948
+|player|p2|Opponent|266|1822
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Arcanine-Hisui, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, F|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Froslass, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Regieleki, L50|
+|teampreview|4
+|
+|t:|1798613874
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, F|172/172
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Salamence|Salamence, L50, F|100/100
+|-ability|p2b: Salamence|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Annihilape|atk|1
+|-ability|p1b: Annihilape|Defiant|boost
+|-boost|p1b: Annihilape|atk|2
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Sneasler|atk|1
+|-unboost|p2b: Salamence|atk|1
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|turn|1
+|
+|t:|1798613889
+|detailschange|p2b: Salamence|Salamence-Mega, L50, F
+|-mega|p2b: Salamence|Salamence|Salamencite
+|detailschange|p1a: Salamence|Salamence-Mega, L50, F
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Sneasler|Fake Out|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Salamence|Hyper Voice|p1b: Annihilape|[spread] p1b
+|-activate|p1a: Salamence|move: Protect
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|59/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|105/187|[from] item: Sitrus Berry
+|move|p1b: Annihilape|Rage Fist|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|upkeep
+|
+|t:|1798613905
+|switch|p2a: Regieleki|Regieleki, L50|100/100
+|turn|2
+|
+|t:|1798613920
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Regieleki|Thunderbolt|p1a: Salamence
+|-damage|p1a: Salamence|64/172
+|move|p2b: Salamence|Hyper Voice|p1a: Salamence|[spread] p1a
+|-activate|p1b: Annihilape|move: Protect
+|-damage|p1a: Salamence|0 fnt
+|faint|p1a: Salamence
+|
+|upkeep
+|
+|t:|1798613920
+|switch|p1a: Arcanine|Arcanine-Hisui, L50, F|202/202
+|turn|3
+|
+|t:|1798613936
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2a: Regieleki|Thunderbolt|p1b: Kingambit
+|-damage|p1b: Kingambit|89/207
+|move|p2b: Salamence|Hyper Voice|p1a: Arcanine|[spread] p1a,p1b
+|-resisted|p1a: Arcanine|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Arcanine|163/202
+|-damage|p1b: Kingambit|50/207
+|move|p1a: Arcanine|Head Smash|p2b: Salamence
+|-supereffective|p2b: Salamence|1
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|
+|upkeep
+|
+|t:|1798613936
+|switch|p2b: Heatran|Heatran, L50, F|100/100
+|turn|4
+|
+|t:|1798613951
+|move|p2a: Regieleki|Protect|p2a: Regieleki
+|-singleturn|p2a: Regieleki|Protect
+|move|p1a: Arcanine|Extreme Speed|p2a: Regieleki
+|-activate|p2a: Regieleki|move: Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Heatran|Earth Power|p1a: Arcanine
+|-supereffective|p1a: Arcanine|2
+|-damage|p1a: Arcanine|0 fnt
+|faint|p1a: Arcanine
+|
+|upkeep
+|
+|t:|1798613952
+|switch|p1a: Annihilape|Annihilape, L50, M|105/187
+|turn|5
+|
+|t:|1798613967
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Regieleki|Thunderbolt|p1a: Annihilape
+|-damage|p1a: Annihilape|17/187
+|move|p2b: Heatran|Earth Power|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p1a: Annihilape|Drain Punch|p2a: Regieleki
+|-damage|p2a: Regieleki|26/100
+|-heal|p1a: Annihilape|75/187|[from] drain|[of] p2a: Regieleki
+|
+|upkeep
+|turn|6
+|
+|t:|1798613982
+|move|p1b: Kingambit|Sucker Punch|p2b: Heatran
+|-damage|p2b: Heatran|58/100
+|-damage|p1b: Kingambit|30/207|[from] item: Life Orb
+|move|p2a: Regieleki|Thunderbolt|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|faint|p1b: Kingambit
+|move|p2b: Heatran|Magma Storm|p1a: Annihilape
+|-damage|p1a: Annihilape|2/187
+|-activate|p1a: Annihilape|move: Magma Storm|[of] p2b: Heatran
+|move|p1a: Annihilape|Drain Punch|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-heal|p1a: Annihilape|60/187|[from] drain|[of] p2b: Heatran
+|faint|p2b: Heatran
+|
+|-end|p1a: Annihilape|Magma Storm|[partiallytrapped]|[silent]
+|upkeep
+|turn|7
+|
+|t:|1798613997
+|move|p2a: Regieleki|Thunderbolt|p1a: Annihilape
+|-damage|p1a: Annihilape|0 fnt
+|faint|p1a: Annihilape
+|
+|win|Opponent

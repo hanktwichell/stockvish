@@ -1,0 +1,196 @@
+|t:|1798641230
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2158
+|player|p2|Opponent|1|2035
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Incineroar, L50, F|
+|poke|p2|Sneasler, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Golisopod, L50, M|
+|teampreview|4
+|
+|t:|1798641239
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, M|159/159
+|switch|p1b: Raichu|Raichu, L50, M|165/165
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Sneasler|Sneasler, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1798641243
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Raichu|Fake Out|p2b: Basculegion
+|-immune|p2b: Basculegion
+|move|p2a: Salamence|Draco Meteor|p1b: Raichu
+|-damage|p1b: Raichu|11/165
+|-unboost|p2a: Salamence|spa|2
+|move|p1a: Glimmora|Power Gem|p2a: Salamence
+|-supereffective|p2a: Salamence|1
+|-damage|p2a: Salamence|2/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798641245
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|169/207
+|move|p2a: Salamence|Draco Meteor|p1a: Glimmora
+|-damage|p1a: Glimmora|87/159
+|-unboost|p2a: Salamence|spa|2
+|move|p1a: Glimmora|Power Gem|p2b: Basculegion
+|-damage|p2b: Basculegion|58/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798641248
+|switch|p1a: Raichu|Raichu-Mega-Y, L50, M|11/165
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-activate|p2b: Basculegion|move: Protect
+|
+|upkeep
+|turn|4
+|
+|t:|1798641251
+|switch|p2a: Sneasler|Sneasler, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|switch|p1a: Ceruledge|Ceruledge, L50, F|178/178
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Sylveon
+|-resisted|p2b: Sylveon|1
+|-damage|p2b: Sylveon|65/100
+|
+|upkeep
+|turn|5
+|
+|t:|1798641253
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2b: Sylveon|Yawn|p1a: Kingambit
+|-start|p1a: Kingambit|move: Yawn|[of] p2b: Sylveon
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798641254
+|switch|p2b: Basculegion|Basculegion, L50, M|58/100
+|turn|6
+|
+|t:|1798641257
+|switch|p1a: Glimmora|Glimmora, L50, M|87/159
+|move|p1b: Ceruledge|Protect|p1b: Ceruledge
+|-singleturn|p1b: Ceruledge|Protect
+|move|p2a: Sneasler|Close Combat|p1a: Glimmora
+|-damage|p1a: Glimmora|0 fnt
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|faint|p1a: Glimmora
+|-enditem|p2a: Sneasler|White Herb
+|-clearnegativeboost|p2a: Sneasler|[silent]
+|move|p2b: Basculegion|Last Respects|p1b: Ceruledge
+|-activate|p1b: Ceruledge|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|
+|t:|1798641258
+|switch|p1a: Kingambit|Kingambit, L50, F|169/207
+|turn|7
+|
+|t:|1798641260
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Ceruledge|Ally Switch|p1b: Ceruledge
+|swap|p1b: Ceruledge|0|[from] move: Ally Switch
+|move|p2b: Basculegion|Last Respects|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|125/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|
+|t:|1798641260
+|switch|p2b: Salamence|Salamence-Mega, L50, M|2/100
+|turn|8
+|
+|t:|1798641262
+|move|p1b: Kingambit|Sucker Punch|p2b: Salamence
+|-damage|p2b: Salamence|0 fnt
+|faint|p2b: Salamence
+|move|p2a: Sneasler|Gunk Shot|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|106/178
+|-status|p1a: Ceruledge|psn
+|move|p1a: Ceruledge|Bitter Blade|p2a: Sneasler
+|-damage|p2a: Sneasler|15/100
+|-heal|p1a: Ceruledge|173/178 psn|[from] drain|[of] p2a: Sneasler
+|
+|-damage|p1a: Ceruledge|151/178 psn|[from] psn
+|upkeep
+|turn|9
+|
+|t:|1798641265
+|switch|p1b: Raichu|Raichu-Mega-Y, L50, M|11/165
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1a: Ceruledge|Bitter Blade|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-damage|p1a: Ceruledge|129/178 psn|[from] psn
+|upkeep
+|turn|10
+|
+|t:|1798641267
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Raichu|Fake Out|p1a: Ceruledge
+|-immune|p1a: Ceruledge
+|move|p1a: Ceruledge|Bitter Blade|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|
+|-damage|p1a: Ceruledge|107/178 psn|[from] psn
+|upkeep
+|turn|11
+|
+|t:|1798641269
+|move|p1a: Ceruledge|Shadow Sneak|p2a: Sneasler
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|
+|win|StockvishDragonite

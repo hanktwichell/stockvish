@@ -1,0 +1,213 @@
+|t:|1798635144
+|gametype|doubles
+|player|p1|Opponent|acetrainerf|2006
+|player|p2|StockvishDragonite|102|2266
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798635153
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sneasler|Sneasler, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|159/159
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|1
+|
+|t:|1798635155
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1b: Sneasler|Fake Out|p2a: Glimmora
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|145/159
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1a: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|72/178
+|-status|p2b: Ceruledge|par
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|116/178 par|[from] item: Sitrus Berry
+|cant|p2a: Glimmora|flinch
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|21/100
+|-heal|p2b: Ceruledge|178/178 par|[from] drain|[of] p1a: Raichu
+|
+|upkeep
+|turn|2
+|
+|t:|1798635161
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p1a: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|64/178 par
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-heal|p2b: Ceruledge|82/178 par|[from] drain|[of] p1a: Raichu
+|faint|p1a: Raichu
+|
+|upkeep
+|
+|t:|1798635163
+|switch|p1a: Basculegion|Basculegion, L50, M|100/100
+|-status|p1a: Basculegion|psn
+|turn|3
+|
+|t:|1798635166
+|switch|p2b: Staraptor|Staraptor, L50, M|192/192
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Basculegion|atk|1
+|-unboost|p1b: Sneasler|atk|1
+|move|p1a: Basculegion|Aqua Jet|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|81/159
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|move|p1b: Sneasler|Close Combat|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-unboost|p1b: Sneasler|def|1
+|-unboost|p1b: Sneasler|spd|1
+|faint|p2a: Glimmora
+|
+|-damage|p1a: Basculegion|87/100 psn|[from] psn
+|upkeep
+|
+|t:|1798635166
+|switch|p2a: Raichu|Raichu, L50, M|165/165
+|turn|4
+|
+|t:|1798635170
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|move|p1b: Sneasler|Protect|p1b: Sneasler
+|-singleturn|p1b: Sneasler|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Raichu|Protect||[still]
+|-fail|p2a: Raichu
+|
+|upkeep
+|turn|5
+|
+|t:|1798635173
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-enditem|p1a: Kingambit|Chople Berry|[eat]
+|-enditem|p1a: Kingambit|Chople Berry|[weaken]
+|-damage|p1a: Kingambit|20/100y
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|155/192
+|-status|p2b: Staraptor|psn|[from] ability: Poison Touch|[of] p1b: Sneasler
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|-damage|p2b: Staraptor|131/192 psn|[from] psn
+|upkeep
+|turn|6
+|
+|t:|1798635176
+|switch|p1b: Basculegion|Basculegion, L50, M|87/100 psn
+|switch|p2a: Ceruledge|Ceruledge, L50, F|82/178 par
+|move|p2b: Staraptor|Close Combat|p1a: Kingambit
+|-supereffective|p1a: Kingambit|2
+|-damage|p1a: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Kingambit
+|
+|-damage|p2b: Staraptor|107/192 psn|[from] psn
+|-damage|p1b: Basculegion|75/100 psn|[from] psn
+|upkeep
+|
+|t:|1798635177
+|switch|p1a: Sneasler|Sneasler, L50, F|100/100
+|-sideend|p1: Opponent|move: Toxic Spikes|[of] p1a: Sneasler
+|turn|7
+|
+|t:|1798635180
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ceruledge|Protect|p2a: Ceruledge
+|-singleturn|p2a: Ceruledge|Protect
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Basculegion|Last Respects|p2a: Ceruledge
+|-activate|p2a: Ceruledge|move: Protect
+|
+|-damage|p2b: Staraptor|83/192 psn|[from] psn
+|-damage|p1b: Basculegion|62/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798635182
+|switch|p2a: Raichu|Raichu, L50, M|165/165
+|move|p1b: Basculegion|Aqua Jet|p2a: Raichu
+|-damage|p2a: Raichu|105/165
+|move|p2b: Staraptor|Brave Bird|p1b: Basculegion
+|-damage|p1b: Basculegion|6/100 psn
+|-damage|p2b: Staraptor|44/192 psn|[from] Recoil
+|move|p1a: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|1/192 psn
+|
+|-damage|p2b: Staraptor|0 fnt|[from] psn
+|faint|p2b: Staraptor
+|-damage|p1b: Basculegion|0 fnt|[from] psn
+|faint|p1b: Basculegion
+|upkeep
+|
+|t:|1798635183
+|switch|p2b: Ceruledge|Ceruledge, L50, F|82/178 par
+|turn|9
+|
+|t:|1798635185
+|move|p1a: Sneasler|Protect|p1a: Sneasler
+|-singleturn|p1a: Sneasler|Protect
+|move|p2a: Raichu|Fake Out|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-activate|p1a: Sneasler|move: Protect
+|
+|upkeep
+|turn|10
+|
+|t:|1798635187
+|move|p1a: Sneasler|Dire Claw|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Ceruledge|Bitter Blade|p1a: Sneasler
+|-damage|p1a: Sneasler|14/100
+|-heal|p2b: Ceruledge|149/178 par|[from] drain|[of] p1a: Sneasler
+|
+|upkeep
+|turn|11
+|
+|t:|1798635190
+|move|p2b: Ceruledge|Shadow Sneak|p1a: Sneasler
+|-damage|p1a: Sneasler|0 fnt
+|faint|p1a: Sneasler
+|
+|win|StockvishDragonite

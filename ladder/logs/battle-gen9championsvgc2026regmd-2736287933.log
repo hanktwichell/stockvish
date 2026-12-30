@@ -1,0 +1,208 @@
+|t:|1798595813
+|gametype|doubles
+|player|p1|Opponent|102|1942
+|player|p2|StockvishSalamence|102|2017
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Heatran, L50, F|
+|poke|p1|Regidrago, L50|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p1|Primarina, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, M|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798595822
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Raichu|Raichu, L50, M|100/100
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|150/150
+|switch|p2b: Glimmora|Glimmora, L50, F|160/160
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798595828
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|move|p1b: Raichu|Fake Out|p2a: Ninetales
+|-damage|p2a: Ninetales|136/150
+|move|p1a: Regidrago|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-enditem|p2b: Glimmora|Focus Sash
+|-damage|p2b: Glimmora|1/160
+|cant|p2a: Ninetales|flinch
+|move|p2b: Glimmora|Earth Power|p1b: Raichu
+|-supereffective|p1b: Raichu|1
+|-crit|p1b: Raichu
+|-damage|p1b: Raichu|0 fnt
+|faint|p1b: Raichu
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798595828
+|switch|p1b: Primarina|Primarina, L50, M|100/100
+|turn|2
+|
+|t:|1798595834
+|move|p1a: Regidrago|Earth Power|p2b: Glimmora
+|-supereffective|p2b: Glimmora|2
+|-damage|p2b: Glimmora|0 fnt
+|faint|p2b: Glimmora
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|42/100
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Primarina|48/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798595834
+|switch|p2b: Staraptor|Staraptor, L50, F|189/189
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Primarina|atk|1
+|turn|3
+|
+|t:|1798595840
+|switch|p1a: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1a: Rillaboom
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1b: Primarina|Protect|p1b: Primarina
+|-singleturn|p1b: Primarina|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Primarina
+|-activate|p1b: Primarina|move: Protect
+|move|p2a: Ninetales|Blizzard|p1a: Rillaboom|[spread] p1a
+|-activate|p1b: Primarina|move: Protect
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|43/100
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|145/150|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|49/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|54/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|60/100|[from] item: Leftovers
+|upkeep
+|turn|4
+|
+|t:|1798595845
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Rillaboom|Fake Out|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Primarina|Moonblast|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|150/150|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|55/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|67/100|[from] Grassy Terrain
+|-heal|p1b: Primarina|73/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798595851
+|move|p1a: Rillaboom|Grassy Glide|p2a: Ninetales
+|-damage|p2a: Ninetales|95/150
+|move|p2b: Staraptor|Brave Bird|p1b: Primarina
+|-damage|p1b: Primarina|13/100
+|-damage|p2b: Staraptor|154/189|[from] Recoil
+|move|p2a: Ninetales|Freeze-Dry|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|
+|-weather|none
+|-heal|p2a: Ninetales|104/150|[from] Grassy Terrain
+|-heal|p1a: Rillaboom|61/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798595852
+|switch|p1b: Regidrago|Regidrago, L50|100/100
+|turn|6
+|
+|t:|1798595858
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|move|p2a: Ninetales|Blizzard|p1b: Regidrago|[spread] p1a
+|-miss|p2a: Ninetales|p1b: Regidrago
+|-supereffective|p1a: Rillaboom|1
+|-damage|p1a: Rillaboom|12/100
+|move|p1a: Rillaboom|Wood Hammer|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|-damage|p1a: Rillaboom|0 fnt|[from] Recoil
+|faint|p1a: Rillaboom
+|
+|upkeep
+|
+|t:|1798595858
+|switch|p2a: Raichu|Raichu, L50, F|137/137
+|turn|7
+|
+|t:|1798595860
+|move|p2a: Raichu|Fake Out|p1b: Regidrago
+|-damage|p1b: Regidrago|91/100
+|cant|p1b: Regidrago|flinch
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishSalamence|move: Tailwind
+|
+|-heal|p1b: Regidrago|97/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798595862
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|upkeep
+|turn|9
+|
+|t:|1798595864
+|move|p2b: Staraptor|Close Combat|p1b: Regidrago
+|-damage|p1b: Regidrago|38/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p2a: Raichu|Focus Blast|p1b: Regidrago|[miss]
+|-miss|p2a: Raichu|p1b: Regidrago
+|move|p1b: Regidrago|Draco Meteor|p2b: Staraptor
+|-damage|p2b: Staraptor|43/189
+|-unboost|p1b: Regidrago|spa|2
+|
+|upkeep
+|turn|10
+|
+|t:|1798595867
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Regidrago
+|-damage|p1b: Regidrago|0 fnt
+|faint|p1b: Regidrago
+|-damage|p2b: Staraptor|8/189|[from] Recoil
+|
+|win|StockvishSalamence

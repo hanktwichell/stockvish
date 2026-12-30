@@ -508,6 +508,7 @@ function afterLog(el, key, at, load) {
   el.innerHTML = `Logged in your notes on this opponent. ${s.over ? `That's the set: you ${s.w > s.l ? 'won' : 'lost'} ${s.w}–${s.l}.` : s.w + s.l ? `In this set, ${scoreText(s)}.` : ''} <button class="small primary" data-next-game title="Team preview for your next game against this team, counting what they just did">${s.over ? 'Next set' : `Game ${s.n + 1}`} ▸</button>`;
   $('[data-next-game]', el).addEventListener('click', async () => {
     S.nextGame = { key, at };
+    $('#preview-results').innerHTML = ''; // the last game's, which would look like the new one meanwhile
     if (load) await load();
     // Closed sheets: the likely sets start from what that game showed.
     else if (S.sheets === 'closed') await parseOpp();

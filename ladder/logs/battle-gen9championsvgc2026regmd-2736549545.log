@@ -1,0 +1,182 @@
+|t:|1798649364
+|gametype|doubles
+|player|p1|Opponent|2|1899
+|player|p2|StockvishTyranitar|265|2039
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Camerupt, L50, M|
+|poke|p1|Raichu, L50, M|
+|poke|p1|Rillaboom, L50, M|
+|poke|p1|Incineroar, L50, F|
+|poke|p1|Primarina, L50, F|
+|poke|p1|Farigiraf, L50, M|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, F|
+|teampreview|4
+|
+|t:|1798649372
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Incineroar|Incineroar, L50, F|100/100
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|switch|p2a: Kingambit|Kingambit, L50, M|207/207
+|switch|p2b: Staraptor|Staraptor, L50, F|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Incineroar|atk|1
+|-unboost|p1b: Farigiraf|atk|1
+|-ability|p1a: Incineroar|Intimidate|boost
+|-unboost|p2a: Kingambit|atk|1
+|-ability|p2a: Kingambit|Defiant|boost
+|-boost|p2a: Kingambit|atk|2
+|-unboost|p2b: Staraptor|atk|1
+|-enditem|p1a: Incineroar|Mirror Herb
+|-boost|p1a: Incineroar|atk|2|[from] item: Mirror Herb
+|turn|1
+|
+|t:|1798649374
+|move|p1a: Incineroar|Fake Out|p2a: Kingambit
+|-resisted|p2a: Kingambit|1
+|-damage|p2a: Kingambit|195/207
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|cant|p2a: Kingambit|flinch
+|move|p1b: Farigiraf|Trick Room|p1b: Farigiraf
+|-fieldstart|move: Trick Room|[of] p1b: Farigiraf
+|
+|upkeep
+|turn|2
+|
+|t:|1798649377
+|switch|p1b: Primarina|Primarina, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, F
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Incineroar|Darkest Lariat|p2b: Staraptor
+|-resisted|p2b: Staraptor|1
+|-damage|p2b: Staraptor|142/182
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-damage|p1a: Incineroar|42/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|upkeep
+|turn|3
+|
+|t:|1798649382
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|move|p1a: Incineroar|Flare Blitz|p2b: Staraptor
+|-damage|p2b: Staraptor|58/182
+|-damage|p1a: Incineroar|28/100|[from] Recoil
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|39/100
+|move|p2b: Staraptor|Close Combat|p1a: Incineroar
+|-supereffective|p1a: Incineroar|1
+|-crit|p1a: Incineroar
+|-damage|p1a: Incineroar|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1a: Incineroar
+|
+|-heal|p1b: Primarina|44/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798649382
+|switch|p1a: Camerupt|Camerupt, L50, M|100/100
+|turn|4
+|
+|t:|1798649385
+|detailschange|p1a: Camerupt|Camerupt-Mega, L50, M
+|-mega|p1a: Camerupt|Camerupt|Cameruptite
+|move|p2a: Glimmora|Spiky Shield|p2a: Glimmora
+|-singleturn|p2a: Glimmora|move: Protect
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Camerupt|Heat Wave|p2a: Glimmora|[spread] 
+|-activate|p2a: Glimmora|move: Protect
+|-activate|p2b: Staraptor|move: Protect
+|move|p1b: Primarina|Calm Mind|p1b: Primarina
+|-boost|p1b: Primarina|spa|1
+|-boost|p1b: Primarina|spd|1
+|
+|-heal|p1b: Primarina|50/100g|[from] item: Leftovers
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798649387
+|switch|p2a: Raichu|Raichu, L50, F|151/151
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Camerupt|Earth Power|p2a: Raichu
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p1b: Primarina|Hyper Voice|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-heal|p1b: Primarina|56/100|[from] item: Leftovers
+|-fieldend|move: Trick Room
+|upkeep
+|
+|t:|1798649389
+|switch|p2a: Glimmora|Glimmora, L50, F|184/184
+|turn|6
+|
+|t:|1798649393
+|move|p2b: Staraptor|Brave Bird|p1b: Primarina
+|-damage|p1b: Primarina|22/100
+|-damage|p2b: Staraptor|37/182|[from] Recoil
+|move|p2a: Glimmora|Sludge Bomb|p1b: Primarina
+|-supereffective|p1b: Primarina|1
+|-damage|p1b: Primarina|0 fnt
+|faint|p1b: Primarina
+|move|p1a: Camerupt|Heat Wave|p2a: Glimmora|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-damage|p2a: Glimmora|123/184
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|upkeep
+|
+|t:|1798649394
+|switch|p2b: Kingambit|Kingambit, L50, M|195/207
+|switch|p1b: Farigiraf|Farigiraf, L50, M|100/100
+|turn|7
+|
+|t:|1798649396
+|move|p1a: Camerupt|Protect|p1a: Camerupt
+|-singleturn|p1a: Camerupt|Protect
+|move|p2a: Glimmora|Earth Power|p1a: Camerupt
+|-activate|p1a: Camerupt|move: Protect
+|move|p1b: Farigiraf|Psychic|p2a: Glimmora
+|-supereffective|p2a: Glimmora|1
+|-damage|p2a: Glimmora|0 fnt
+|faint|p2a: Glimmora
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Camerupt
+|-activate|p1a: Camerupt|move: Protect
+|
+|upkeep
+|turn|8
+|
+|t:|1798649398
+|move|p2b: Kingambit|Kowtow Cleave|p1a: Camerupt
+|-damage|p1a: Camerupt|38/100
+|move|p1a: Camerupt|Earth Power|p2b: Kingambit
+|-supereffective|p2b: Kingambit|1
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|win|Opponent

@@ -1,0 +1,200 @@
+|t:|1798616554
+|gametype|doubles
+|player|p1|Stockvish Bot|169|1904
+|player|p2|Opponent|266|1895
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, F|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Salamence, L50, F|
+|teampreview|4
+|
+|t:|1798616564
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2a: Ninetales|Ninetales-Alola, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, M|100/100
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|turn|1
+|
+|t:|1798616566
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p1a: Regidrago|Draco Meteor|p2b: Raichu
+|-damage|p2b: Raichu|0 fnt
+|-unboost|p1a: Regidrago|spa|2
+|faint|p2b: Raichu
+|move|p2a: Ninetales|Aurora Veil|p2a: Ninetales
+|-sidestart|p2: Opponent|move: Aurora Veil
+|move|p1b: Kingambit|Iron Head|p2a: Ninetales
+|-supereffective|p2a: Ninetales|2
+|-damage|p2a: Ninetales|9/100
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798616566
+|switch|p2b: Rillaboom|Rillaboom, L50, F|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|2
+|
+|t:|1798616569
+|switch|p1a: Ceruledge|Ceruledge, L50, F|178/178
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1b: Kingambit|Sucker Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|71/100
+|move|p2b: Rillaboom|Wood Hammer|p1a: Ceruledge
+|-resisted|p1a: Ceruledge|1
+|-damage|p1a: Ceruledge|98/178
+|-damage|p2b: Rillaboom|58/100|[from] Recoil
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|15/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|64/100|[from] Grassy Terrain
+|-heal|p1a: Ceruledge|109/178|[from] Grassy Terrain
+|upkeep
+|turn|3
+|
+|t:|1798616574
+|move|p1a: Ceruledge|Shadow Sneak|p2b: Rillaboom
+|-damage|p2b: Rillaboom|50/100g
+|move|p1b: Kingambit|Sucker Punch|p2b: Rillaboom
+|-damage|p2b: Rillaboom|18/100
+|move|p2a: Ninetales|Encore|p1b: Kingambit
+|-start|p1b: Kingambit|Encore
+|move|p2b: Rillaboom|High Horsepower|p1a: Ceruledge
+|-supereffective|p1a: Ceruledge|1
+|-crit|p1a: Ceruledge
+|-damage|p1a: Ceruledge|0 fnt
+|faint|p1a: Ceruledge
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|22/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|23/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798616577
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|turn|4
+|
+|t:|1798616579
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Basculegion|Protect|p1a: Basculegion
+|-singleturn|p1a: Basculegion|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2b: Rillaboom|High Horsepower|p1b: Kingambit|[miss]
+|-miss|p2b: Rillaboom|p1b: Kingambit
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p2a: Ninetales|28/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|29/100|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798616581
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|move|p2b: Rillaboom|Grassy Glide|p1a: Regidrago
+|-resisted|p1a: Regidrago|1
+|-damage|p1a: Regidrago|221/277
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a,p1b
+|-supereffective|p1a: Regidrago|1
+|-resisted|p1b: Kingambit|1
+|-damage|p1a: Regidrago|69/277
+|-damage|p1b: Kingambit|181/207
+|
+|-weather|none
+|-heal|p1a: Regidrago|86/277|[from] Grassy Terrain
+|-heal|p2a: Ninetales|34/100|[from] Grassy Terrain
+|-heal|p2b: Rillaboom|35/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|193/207|[from] Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798616584
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p1a: Regidrago|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|59/100
+|move|p2a: Ninetales|Blizzard|p1b: Kingambit|[spread] 
+|-miss|p2a: Ninetales|p1a: Regidrago
+|-miss|p2a: Ninetales|p1b: Kingambit
+|
+|-heal|p1a: Regidrago|103/277|[from] Grassy Terrain
+|-heal|p2a: Ninetales|40/100|[from] Grassy Terrain
+|-heal|p2b: Basculegion|65/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|205/207|[from] Grassy Terrain
+|-end|p1b: Kingambit|Encore
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|7
+|
+|t:|1798616588
+|move|p1a: Regidrago|Dragon Pulse|p2b: Basculegion
+|-damage|p2b: Basculegion|22/100
+|move|p2a: Ninetales|Blizzard|p1a: Regidrago|[spread] p1a
+|-miss|p2a: Ninetales|p1b: Kingambit
+|-supereffective|p1a: Regidrago|1
+|-damage|p1a: Regidrago|0 fnt
+|faint|p1a: Regidrago
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-damage|p1b: Kingambit|46/207
+|-damage|p2b: Basculegion|0 fnt|[from] Recoil
+|faint|p2b: Basculegion
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Ninetales
+|-resisted|p2a: Ninetales|1
+|-damage|p2a: Ninetales|19/100
+|
+|upkeep
+|
+|t:|1798616589
+|switch|p1a: Basculegion|Basculegion, L50, M|195/195
+|switch|p2b: Rillaboom|Rillaboom, L50, F|35/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2b: Rillaboom
+|turn|8
+|
+|t:|1798616591
+|move|p2a: Ninetales|Protect|p2a: Ninetales
+|-singleturn|p2a: Ninetales|Protect
+|move|p1a: Basculegion|Last Respects|p2b: Rillaboom
+|-damage|p2b: Rillaboom|0 fnt
+|faint|p2b: Rillaboom
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Ninetales
+|-activate|p2a: Ninetales|move: Protect
+|
+|-heal|p2a: Ninetales|25/100|[from] Grassy Terrain
+|-heal|p1b: Kingambit|58/207|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Aurora Veil
+|upkeep
+|turn|9
+|
+|t:|1798616593
+|move|p2a: Ninetales|Aurora Veil||[still]
+|-fail|p2a: Ninetales
+|move|p1a: Basculegion|Liquidation|p2a: Ninetales
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|faint|p2a: Ninetales
+|
+|win|Stockvish Bot

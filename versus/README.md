@@ -49,6 +49,34 @@ Commit messages from before that day use other numbers for some versions; the li
 between versions together, for the page in `elo/`. The matches are listed at the top of the script. From Dragonite v1.8 on, only matches with closed sheets go in: the ladder
 games are played that way, and open sheets change who wins (Salamence does 6 to 10 points better with them).
 
+## Metagross v0.4 against the newest versions, closed sheets, without AMX
+
+Running since December 30, 2026: Metagross v0.4 (`ef59aac2`) against Dragonite v1.15 (`30ceec1c`), Salamence v1.6 (`8b0896f8`) and Tyranitar v1.13 (`b259b8a7`), 2,250 games with closed sheets for each pair,
+played like the round below.
+
+Metagross v0.4 replaced v0.3 on the normal ladder that day. It is v0.3 with a team preview that expects, for half, what ladder opponents tend to bring (`pk=0.5`), and a repair for the move Imprison.
+That preview was learned from people on the ladder, so matches between engines may not show what it gains. There are no matches with open sheets: there v0.4 would play as v0.3 did, but for the repair, and the ladder still has v0.2.
+
+## Tyranitar v1.13 and Metagross v0.3 against the newest versions, without AMX
+
+Played December 30, 2026: Tyranitar v1.13 (`b259b8a7`) and Metagross v0.3 (`54f7c92e`) against each other, against Dragonite (v1.14.1, `669ed34f`, with open sheets and v1.15, `30ceec1c`, with closed ones) and against
+Salamence v1.6 (`8b0896f8`): 2,025 games in sets of three with open sheets and 2,250 games with closed sheets for each pair.
+
+All of it is played without AMX, which the ladder's machine lacks: `SAL_NOTILES` and `MG_NOTILES` turn it off, and Salamence's program stops a preview at 35 searches.
+Metagross's preview has no such limit and takes its full 8 s, and these machines are faster than the ladder's. Tyranitar v1.13 is v1.12 with a network of its own that chooses the moves to search; its match settings are v1.12's.
+Metagross v0.3 is v0.2 with a memory of returning opponents, for closed sheets only. With open sheets, where the ladder still has v0.2, v0.3 plays without any memory, and its project hasn't tested it there.
+
+- **Salamence v1.6 beat Metagross v0.3 1,132-893 (55.9% ± 2.0) with open sheets**, and 392-283 in sets. See `results/metagross11/RESULTS.md`.
+- **Dragonite v1.14.1 beat Metagross v0.3 1,135-890 (56.0% ± 2.3) with open sheets**, and 389-286 in sets. See `results/metagross9/RESULTS.md`.
+- **Dragonite v1.14.1 and Tyranitar v1.13 are level with open sheets: 1,027-998 (Dragonite 50.7% ± 2.0)**, and 343-332 in sets. Tyranitar did 3.1 points better (± 2.9) than v1.12 did. See `results/tyranitar32/RESULTS.md`.
+- **Salamence v1.6 and Tyranitar v1.13 are level with open sheets: 1,037-988 (Salamence 51.2% ± 2.3)**, and 346-329 in sets. See `results/tyranitar30/RESULTS.md`.
+- **Tyranitar v1.13 beat Metagross v0.3 1,124-901 (Metagross 44.5% ± 2.1) with open sheets**, and 389-286 in sets. See `results/metagross13/RESULTS.md`.
+- **Salamence v1.6 beat Metagross v0.3 1,424-826 (63.3% ± 2.0) with closed sheets.** See `results/metagross12/RESULTS.md`.
+- **Tyranitar v1.13 beat Metagross v0.3 1,365-885 (Metagross 39.3% ± 2.1) with closed sheets.** See `results/metagross14/RESULTS.md`.
+- **Dragonite v1.15 and Metagross v0.3 are about level with closed sheets: 1,157-1,093 (Dragonite 51.4% ± 2.4).** Dragonite won 47.6% of rounds 1 to 5 and 55.2% of rounds 6 to 10. See `results/metagross10/RESULTS.md`.
+- **Salamence v1.6 did slightly better than Tyranitar v1.13 with closed sheets: 1,174-1,076 (52.2% ± 2.1).** See `results/tyranitar31/RESULTS.md`.
+- **Tyranitar v1.13 beat Dragonite v1.15 1,309-941 (Dragonite 41.8% ± 2.1) with closed sheets.** Tyranitar did 3.8 points better (± 3.0) than v1.12 did. See `results/tyranitar33/RESULTS.md`.
+
 ## Dragonite v1.15 against Salamence v1.6 and Tyranitar v1.12, without AMX
 
 Played December 29, 2026: Dragonite v1.15 (`30ceec1c`) against Salamence v1.6 (`8b0896f8`) and Tyranitar v1.12 (`fb5280ef`), 2,250 games with closed sheets for each pair, played like the round below.

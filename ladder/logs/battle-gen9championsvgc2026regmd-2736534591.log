@@ -1,0 +1,207 @@
+|t:|1798647144
+|gametype|doubles
+|player|p1|StockvishSalamence|102|2199
+|player|p2|Opponent|acetrainerf|1994
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, F|
+|poke|p1|Glimmora, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, F|
+|poke|p2|Salamence, L50, M|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, F|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798647153
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Glimmora|Glimmora, L50, F|160/160
+|switch|p1b: Raichu|Raichu, L50, F|137/137
+|switch|p2a: Salamence|Salamence, L50, M|100/100
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|-ability|p2a: Salamence|Intimidate|boost
+|-unboost|p1a: Glimmora|atk|1
+|-unboost|p1b: Raichu|atk|1
+|turn|1
+|
+|t:|1798647155
+|detailschange|p1b: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1b: Raichu|Raichu|Raichunite Y
+|detailschange|p2a: Salamence|Salamence-Mega, L50, M
+|-mega|p2a: Salamence|Salamence|Salamencite
+|move|p1b: Raichu|Focus Blast|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|13/100
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|move|p2b: Kingambit|Iron Head|p1a: Glimmora
+|-supereffective|p1a: Glimmora|1
+|-damage|p1a: Glimmora|2/160
+|-activate|p1a: Glimmora|ability: Toxic Debris
+|-sidestart|p2: Opponent|move: Toxic Spikes
+|cant|p1a: Glimmora|flinch
+|
+|upkeep
+|turn|2
+|
+|t:|1798647158
+|move|p1b: Raichu|Protect|p1b: Raichu
+|-singleturn|p1b: Raichu|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Glimmora|[spread] p1a
+|-activate|p1b: Raichu|move: Protect
+|-resisted|p1a: Glimmora|1
+|-damage|p1a: Glimmora|0 fnt
+|faint|p1a: Glimmora
+|move|p2b: Kingambit|Kowtow Cleave|p1b: Raichu
+|-activate|p1b: Raichu|move: Protect
+|
+|upkeep
+|
+|t:|1798647159
+|switch|p1a: Ceruledge|Ceruledge, L50, M|150/150
+|turn|3
+|
+|t:|1798647161
+|move|p1a: Ceruledge|Ally Switch|p1a: Ceruledge
+|swap|p1a: Ceruledge|1|[from] move: Ally Switch
+|move|p2a: Salamence|Double-Edge|p1b: Ceruledge
+|-damage|p1b: Ceruledge|0 fnt
+|faint|p1b: Ceruledge
+|-damage|p2a: Salamence|72/100|[from] Recoil
+|move|p1a: Raichu|Zap Cannon|p2b: Kingambit
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|
+|upkeep
+|
+|t:|1798647162
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|switch|p2b: Sylveon|Sylveon, L50, F|100/100
+|-status|p2b: Sylveon|psn
+|turn|4
+|
+|t:|1798647165
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Salamence|Hyper Voice|p1a: Raichu|[spread] 
+|-activate|p1a: Raichu|move: Protect
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Sylveon|Hyper Beam|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-damage|p2b: Sylveon|87/100 psn|[from] psn
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798647167
+|move|p1a: Raichu|Protect||[still]
+|-fail|p1a: Raichu
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p2b: Sylveon|Hyper Beam|p1a: Raichu
+|-damage|p1a: Raichu|0 fnt
+|-mustrecharge|p2b: Sylveon
+|faint|p1a: Raichu
+|move|p1b: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|
+|upkeep
+|
+|t:|1798647169
+|switch|p2b: Basculegion|Basculegion, L50, M|100/100
+|-status|p2b: Basculegion|psn
+|turn|6
+|
+|t:|1798647171
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2a: Salamence|Hyper Voice|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|move|p2b: Basculegion|Wave Crash|p1b: Kingambit
+|-activate|p1b: Kingambit|move: Protect
+|
+|-damage|p2b: Basculegion|87/100 psn|[from] psn
+|upkeep
+|turn|7
+|
+|t:|1798647173
+|move|p2b: Basculegion|Protect|p2b: Basculegion
+|-singleturn|p2b: Basculegion|Protect
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Salamence|Hyper Voice|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|164/207
+|
+|-damage|p2b: Basculegion|75/100 psn|[from] psn
+|upkeep
+|turn|8
+|
+|t:|1798647175
+|move|p2b: Basculegion|Aqua Jet|p1b: Kingambit
+|-damage|p1b: Kingambit|124/207
+|move|p2a: Salamence|Hyper Voice|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|78/207
+|move|p1b: Kingambit|Kowtow Cleave|p2b: Basculegion
+|-supereffective|p2b: Basculegion|1
+|-crit|p2b: Basculegion
+|-damage|p2b: Basculegion|0 fnt
+|faint|p2b: Basculegion
+|
+|upkeep
+|turn|9
+|
+|t:|1798647177
+|move|p2a: Salamence|Protect|p2a: Salamence
+|-singleturn|p2a: Salamence|Protect
+|move|p1b: Kingambit|Protect||[still]
+|-fail|p1b: Kingambit
+|
+|upkeep
+|turn|10
+|
+|t:|1798647180
+|move|p2a: Salamence|Double-Edge|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|26/207
+|-damage|p2a: Salamence|63/100|[from] Recoil
+|move|p1b: Kingambit|Iron Head|p2a: Salamence
+|-damage|p2a: Salamence|26/100
+|
+|upkeep
+|turn|11
+|
+|t:|1798647182
+|move|p1b: Kingambit|Sucker Punch||[still]
+|-fail|p1b: Kingambit
+|move|p2a: Salamence|Tailwind|p2a: Salamence
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|upkeep
+|turn|12
+|
+|t:|1798647185
+|move|p1b: Kingambit|Sucker Punch|p2a: Salamence
+|-damage|p2a: Salamence|0 fnt
+|faint|p2a: Salamence
+|
+|win|StockvishSalamence

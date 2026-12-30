@@ -1,0 +1,157 @@
+|t:|1798614992
+|gametype|doubles
+|player|p1|Opponent|266|1890
+|player|p2|Stockvishy|101|2052
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Charizard, L50, F|
+|poke|p1|Garchomp, L50, M|
+|poke|p1|Whimsicott, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Venusaur, L50, F|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Farigiraf, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Indeedee-F, L50, F|
+|poke|p2|Dragonite, L50, M|
+|poke|p2|Sneasler, L50, F|
+|teampreview|4
+|
+|t:|1798615062
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Charizard|Charizard, L50, F|100/100
+|switch|p1b: Kingambit|Kingambit, L50, M|100/100
+|switch|p2a: Dragonite|Dragonite, L50, M|168/168
+|switch|p2b: Sneasler|Sneasler, L50, F|155/155
+|turn|1
+|
+|t:|1798615078
+|switch|p1a: Garchomp|Garchomp, L50, M|100/100
+|detailschange|p2a: Dragonite|Dragonite-Mega, L50, M
+|-mega|p2a: Dragonite|Dragonite|Dragoninite
+|move|p1b: Kingambit|Protect|p1b: Kingambit
+|-singleturn|p1b: Kingambit|Protect
+|move|p2b: Sneasler|Rock Slide|p1b: Kingambit|[spread] p1a
+|-activate|p1b: Kingambit|move: Protect
+|-resisted|p1a: Garchomp|1
+|-damage|p1a: Garchomp|89/100
+|-damage|p2b: Sneasler|140/155|[from] item: Life Orb
+|move|p2a: Dragonite|Tailwind|p2a: Dragonite
+|-sidestart|p2: Stockvishy|move: Tailwind
+|
+|upkeep
+|turn|2
+|
+|t:|1798615093
+|switch|p1b: Venusaur|Venusaur, L50, F|100/100
+|move|p2b: Sneasler|Close Combat|p1a: Garchomp
+|-damage|p1a: Garchomp|13/100
+|-unboost|p2b: Sneasler|def|1
+|-unboost|p2b: Sneasler|spd|1
+|-damage|p2b: Sneasler|121/155|[from] ability: Rough Skin|[of] p1a: Garchomp
+|-damage|p2b: Sneasler|106/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Garchomp
+|-supereffective|p1a: Garchomp|1
+|-damage|p1a: Garchomp|0 fnt
+|faint|p1a: Garchomp
+|
+|upkeep
+|
+|t:|1798615108
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|turn|3
+|
+|t:|1798615123
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Sneasler|Rock Slide|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-damage|p1b: Venusaur|59/100
+|-damage|p2b: Sneasler|91/155|[from] item: Life Orb
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-supereffective|p1b: Venusaur|1
+|-damage|p1b: Venusaur|0 fnt
+|faint|p1b: Venusaur
+|
+|upkeep
+|
+|t:|1798615124
+|switch|p1b: Charizard|Charizard, L50, F|100/100
+|turn|4
+|
+|t:|1798615139
+|switch|p2b: Farigiraf|Farigiraf, L50, M|224/224
+|detailschange|p1b: Charizard|Charizard-Mega-Y, L50, F
+|-mega|p1b: Charizard|Charizard|Charizardite Y
+|-weather|SunnyDay|[from] ability: Drought|[of] p1b: Charizard
+|move|p1a: Kingambit|Protect||[still]
+|-fail|p1a: Kingambit
+|move|p2a: Dragonite|Heat Wave|p1a: Kingambit|[spread] p1a,p1b
+|-supereffective|p1a: Kingambit|1
+|-resisted|p1b: Charizard|1
+|-damage|p1a: Kingambit|15/100
+|-damage|p1b: Charizard|82/100
+|move|p1b: Charizard|Heat Wave|p2b: Farigiraf|[spread] p2a,p2b
+|-resisted|p2a: Dragonite|1
+|-damage|p2a: Dragonite|141/168
+|-damage|p2b: Farigiraf|115/224
+|
+|-weather|SunnyDay|[upkeep]
+|-sideend|p2: Stockvishy|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798615154
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2a: Dragonite|Heat Wave|p1b: Charizard|[spread] p1b
+|-activate|p1a: Kingambit|move: Protect
+|-resisted|p1b: Charizard|1
+|-damage|p1b: Charizard|64/100
+|move|p1b: Charizard|Heat Wave|p2a: Dragonite|[spread] p2b
+|-miss|p1b: Charizard|p2a: Dragonite
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|
+|t:|1798615156
+|switch|p2b: Sneasler|Sneasler, L50, F|91/155
+|turn|6
+|
+|t:|1798615172
+|move|p1b: Charizard|Protect|p1b: Charizard
+|-singleturn|p1b: Charizard|Protect
+|move|p1a: Kingambit|Protect|p1a: Kingambit
+|-singleturn|p1a: Kingambit|Protect
+|move|p2b: Sneasler|Dire Claw|p1b: Charizard
+|-activate|p1b: Charizard|move: Protect
+|move|p2a: Dragonite|Dragon Pulse|p1a: Kingambit
+|-activate|p1a: Kingambit|move: Protect
+|
+|-weather|SunnyDay|[upkeep]
+|upkeep
+|turn|7
+|
+|t:|1798615187
+|move|p1a: Kingambit|Sucker Punch|p2a: Dragonite
+|-damage|p2a: Dragonite|80/168
+|move|p2b: Sneasler|Dire Claw|p1b: Charizard
+|-damage|p1b: Charizard|0 fnt
+|faint|p1b: Charizard
+|-damage|p2b: Sneasler|76/155|[from] item: Life Orb
+|move|p2a: Dragonite|Dragon Pulse|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|win|Stockvishy

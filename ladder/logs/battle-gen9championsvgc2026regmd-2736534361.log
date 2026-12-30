@@ -1,0 +1,175 @@
+|t:|1798647111
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1933
+|player|p2|Opponent|101|1785
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Floette-Eternal, L50, F|
+|poke|p1|Incineroar, L50, M|
+|poke|p1|Rillaboom, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Rillaboom, L50, M|
+|poke|p2|Primarina, L50, F|
+|poke|p2|Regidrago, L50|
+|poke|p2|Farigiraf, L50, M|
+|teampreview|4
+|
+|t:|1798647119
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Floette|Floette-Eternal, L50, F|173/173
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|switch|p2a: Rillaboom|Rillaboom, L50, M|100/100
+|switch|p2b: Farigiraf|Farigiraf, L50, M|100/100
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p2a: Rillaboom
+|turn|1
+|
+|t:|1798647127
+|switch|p1b: Incineroar|Incineroar, L50, M|172/172
+|-ability|p1b: Incineroar|Intimidate|boost
+|-unboost|p2a: Rillaboom|atk|1
+|-unboost|p2b: Farigiraf|atk|1
+|detailschange|p1a: Floette|Floette-Mega, L50, F
+|-mega|p1a: Floette|Floette|Floettite
+|-ability|p1a: Floette|Fairy Aura
+|move|p2b: Farigiraf|Helping Hand|p2a: Rillaboom
+|-singleturn|p2a: Rillaboom|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Rillaboom|Wood Hammer|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|
+|upkeep
+|turn|2
+|
+|t:|1798647133
+|move|p2b: Farigiraf|Helping Hand|p2a: Rillaboom
+|-singleturn|p2a: Rillaboom|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Floette|Calm Mind|p1a: Floette
+|-boost|p1a: Floette|spa|1
+|-boost|p1a: Floette|spd|1
+|move|p2a: Rillaboom|Wood Hammer|p1a: Floette
+|-damage|p1a: Floette|23/173
+|-damage|p2a: Rillaboom|74/100|[from] Recoil
+|move|p1b: Incineroar|Flare Blitz|p2a: Rillaboom
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|0 fnt
+|faint|p2a: Rillaboom
+|-damage|p1b: Incineroar|123/172|[from] Recoil
+|
+|-heal|p1a: Floette|33/173|[from] Grassy Terrain
+|-heal|p1b: Incineroar|133/172|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798647134
+|switch|p2a: Staraptor|Staraptor, L50, M|100/100
+|-ability|p2a: Staraptor|Intimidate|boost
+|-unboost|p1a: Floette|atk|1
+|-unboost|p1b: Incineroar|atk|1
+|turn|3
+|
+|t:|1798647138
+|switch|p1b: Basculegion|Basculegion, L50, M|205/205
+|detailschange|p2a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2a: Staraptor|Staraptor|Staraptite
+|move|p2b: Farigiraf|Helping Hand|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Helping Hand|[of] p2b: Farigiraf
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p2a: Staraptor|Close Combat|p1b: Basculegion
+|-immune|p1b: Basculegion
+|
+|-heal|p1a: Floette|43/173|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798647143
+|move|p1a: Floette|Protect|p1a: Floette
+|-singleturn|p1a: Floette|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Staraptor
+|-damage|p2a: Staraptor|22/100
+|-damage|p1b: Basculegion|157/205|[from] Recoil
+|move|p2a: Staraptor|Close Combat|p1a: Floette
+|-activate|p1a: Floette|move: Protect
+|move|p2b: Farigiraf|Psychic|p1b: Basculegion
+|-crit|p1b: Basculegion
+|-damage|p1b: Basculegion|37/205
+|
+|-heal|p1b: Basculegion|49/205|[from] Grassy Terrain
+|-heal|p1a: Floette|53/173|[from] Grassy Terrain
+|upkeep
+|turn|5
+|
+|t:|1798647148
+|move|p2a: Staraptor|Protect|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Protect
+|move|p1b: Basculegion|Wave Crash|p2a: Staraptor
+|-activate|p2a: Staraptor|move: Protect
+|move|p1a: Floette|Moonblast|p2b: Farigiraf
+|-damage|p2b: Farigiraf|3/100
+|-unboost|p2b: Farigiraf|spa|1
+|-enditem|p2b: Farigiraf|Sitrus Berry|[eat]
+|-heal|p2b: Farigiraf|27/100|[from] item: Sitrus Berry
+|move|p2b: Farigiraf|Psychic|p1b: Basculegion
+|-damage|p1b: Basculegion|1/205
+|
+|-heal|p1b: Basculegion|13/205|[from] Grassy Terrain
+|-heal|p1a: Floette|63/173|[from] Grassy Terrain
+|-heal|p2b: Farigiraf|34/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798647151
+|move|p2b: Farigiraf|Helping Hand|p2a: Staraptor
+|-singleturn|p2a: Staraptor|Helping Hand|[of] p2b: Farigiraf
+|move|p1b: Basculegion|Wave Crash|p2a: Staraptor
+|-damage|p2a: Staraptor|0 fnt
+|faint|p2a: Staraptor
+|-damage|p1b: Basculegion|0 fnt|[from] Recoil
+|faint|p1b: Basculegion
+|move|p1a: Floette|Dazzling Gleam|p2b: Farigiraf
+|-damage|p2b: Farigiraf|0 fnt
+|faint|p2b: Farigiraf
+|
+|upkeep
+|
+|t:|1798647151
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p1b: Rillaboom|Rillaboom, L50, F|204/204
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|7
+|
+|t:|1798647154
+|move|p2a: Regidrago|Protect|p2a: Regidrago
+|-singleturn|p2a: Regidrago|Protect
+|move|p1a: Floette|Moonblast|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|move|p1b: Rillaboom|High Horsepower|p2a: Regidrago
+|-activate|p2a: Regidrago|move: Protect
+|
+|-heal|p1a: Floette|73/173|[from] Grassy Terrain
+|upkeep
+|turn|8
+|
+|t:|1798647156
+|move|p2a: Regidrago|Protect||[still]
+|-fail|p2a: Regidrago
+|move|p1b: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|77/100
+|move|p1a: Floette|Dazzling Gleam|p2a: Regidrago
+|-supereffective|p2a: Regidrago|1
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|
+|win|StockvishMetagross

@@ -1,0 +1,150 @@
+|t:|1798654781
+|gametype|doubles
+|player|p1|Opponent|acetrainerf|2033
+|player|p2|StockvishDragonite|102|2229
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, F|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Sylveon, L50, F|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Sneasler, L50, M|
+|poke|p2|Ninetales-Alola, L50, F|
+|poke|p2|Glimmora, L50, M|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, M|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798654790
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Raichu|Raichu, L50, F|100/100
+|switch|p1b: Sylveon|Sylveon, L50, F|100/100
+|switch|p2a: Glimmora|Glimmora, L50, M|159/159
+|switch|p2b: Ceruledge|Ceruledge, L50, F|178/178
+|turn|1
+|
+|t:|1798654793
+|detailschange|p1a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p1a: Raichu|Raichu|Raichunite Y
+|move|p1a: Raichu|Zap Cannon|p2b: Ceruledge
+|-damage|p2b: Ceruledge|79/178
+|-status|p2b: Ceruledge|par
+|-enditem|p2b: Ceruledge|Sitrus Berry|[eat]
+|-heal|p2b: Ceruledge|123/178 par|[from] item: Sitrus Berry
+|move|p2a: Glimmora|Sludge Bomb|p1b: Sylveon
+|-supereffective|p1b: Sylveon|1
+|-damage|p1b: Sylveon|26/100
+|-status|p1b: Sylveon|psn
+|move|p1b: Sylveon|Hyper Voice|p2b: Ceruledge|[spread] p2a,p2b
+|-resisted|p2a: Glimmora|1
+|-resisted|p2b: Ceruledge|1
+|-damage|p2a: Glimmora|108/159
+|-damage|p2b: Ceruledge|82/178 par
+|move|p2b: Ceruledge|Bitter Blade|p1a: Raichu
+|-damage|p1a: Raichu|15/100
+|-heal|p2b: Ceruledge|150/178 par|[from] drain|[of] p1a: Raichu
+|
+|-damage|p1b: Sylveon|14/100 psn|[from] psn
+|upkeep
+|turn|2
+|
+|t:|1798654796
+|switch|p1b: Kingambit|Kingambit, L50, F|100/100
+|switch|p2b: Raichu|Raichu, L50, M|165/165
+|move|p1a: Raichu|Protect|p1a: Raichu
+|-singleturn|p1a: Raichu|Protect
+|move|p2a: Glimmora|Earth Power|p1b: Kingambit
+|-supereffective|p1b: Kingambit|1
+|-damage|p1b: Kingambit|41/100
+|
+|upkeep
+|turn|3
+|
+|t:|1798654799
+|switch|p1b: Basculegion|Basculegion, L50, M|100/100
+|detailschange|p2b: Raichu|Raichu-Mega-Y, L50, M
+|-mega|p2b: Raichu|Raichu|Raichunite Y
+|move|p2b: Raichu|Fake Out|p1a: Raichu
+|-damage|p1a: Raichu|1/100
+|cant|p1a: Raichu|flinch
+|move|p2a: Glimmora|Earth Power|p1b: Basculegion
+|-damage|p1b: Basculegion|65/100
+|
+|upkeep
+|turn|4
+|
+|t:|1798654802
+|move|p1a: Raichu|Encore|p2b: Raichu
+|-start|p2b: Raichu|Encore
+|move|p2b: Raichu|Fake Out||[still]
+|-hint|Fake Out only works on your first turn out.
+|-fail|p2b: Raichu
+|move|p2a: Glimmora|Earth Power|p1a: Raichu
+|-supereffective|p1a: Raichu|1
+|-damage|p1a: Raichu|0 fnt
+|faint|p1a: Raichu
+|move|p1b: Basculegion|Last Respects|p2a: Glimmora
+|-damage|p2a: Glimmora|0 fnt
+|-activate|p2a: Glimmora|ability: Toxic Debris
+|-sidestart|p1: Opponent|move: Toxic Spikes
+|faint|p2a: Glimmora
+|
+|upkeep
+|
+|t:|1798654803
+|switch|p1a: Kingambit|Kingambit, L50, F|41/100
+|switch|p2a: Ceruledge|Ceruledge, L50, F|150/178 par
+|turn|5
+|
+|t:|1798654805
+|switch|p2b: Kingambit|Kingambit, L50, M|207/207
+|move|p2a: Ceruledge|Ally Switch|p2a: Ceruledge
+|swap|p2a: Ceruledge|1|[from] move: Ally Switch
+|move|p1b: Basculegion|Last Respects|p2b: Ceruledge
+|-supereffective|p2b: Ceruledge|1
+|-damage|p2b: Ceruledge|0 fnt
+|faint|p2b: Ceruledge
+|move|p1a: Kingambit|Low Kick|p2a: Kingambit
+|-supereffective|p2a: Kingambit|2
+|-damage|p2a: Kingambit|0 fnt
+|faint|p2a: Kingambit
+|
+|upkeep
+|
+|t:|1798654807
+|switch|p2a: Raichu|Raichu-Mega-Y, L50, M|165/165
+|turn|6
+|
+|t:|1798654810
+|move|p2a: Raichu|Protect|p2a: Raichu
+|-singleturn|p2a: Raichu|Protect
+|move|p1b: Basculegion|Last Respects|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Raichu
+|-activate|p2a: Raichu|move: Protect
+|
+|upkeep
+|turn|7
+|
+|t:|1798654812
+|move|p1b: Basculegion|Aqua Jet|p2a: Raichu
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|75/165
+|move|p2a: Raichu|Zap Cannon|p1b: Basculegion
+|-supereffective|p1b: Basculegion|1
+|-damage|p1b: Basculegion|0 fnt
+|faint|p1b: Basculegion
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|win|Opponent

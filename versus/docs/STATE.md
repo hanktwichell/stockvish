@@ -1,84 +1,72 @@
 # Versus: state
 
-Updated: 2026-12-29 19:00 UTC
+Updated: 2026-12-30 11:48 UTC
 Branch: `claude/optimistic-fermi-8y2jab` · Folder: `versus/` · Session: "Stockvish - Intra-engine battles"
 
 ## In short
 
 Versus plays the newest versions of the engines against each other on 15 teams (225 pairings), shows the games live on the site, reports
-final scores and keeps the engine Elo page. The v1.14 and v1.14.1 rounds are merged and live. Now: **Dragonite v1.15** (closed sheets
-only). Its match against Salamence v1.6 is finished and taken in (`salamence31`, `aaef31b50`: Salamence 1,387-863); the one against
-Tyranitar v1.12 (`tyranitar29`) is still running, expected to end about 19:45 UTC Dec 29. The very next step is to take that one in.
+final scores and keeps the engine Elo page. **The ten-match round** of Tyranitar v1.13 and Metagross v0.3 against the newest versions (no AMX) is complete and in the
+Elo (`829e27a6f`, pushed). Every pair of current versions has been played with open and closed sheets. No match is running.
+Next: see that the integrator merges `829e27a6f` into `main`, then wait for a newer final version and match it.
 
 ## Versions
 
 | Version | State | Commit | Settings, network files | Evidence |
 |---|---|---|---|---|
-| Dragonite v1.15 | final; closed sheets only (for open sheets v1.14.1 stays newest); for the normal ladder after v1.14.1's 250 games; match v. Salamence v1.6 final, v. Tyranitar v1.12 running | `30ceec1c2c858c2c729b51198ab9971f480eed33` (on `claude/cool-planck-6y2thk`) | v1.14.1's with `mo` instead of `mb`: preview by the mover, battle moves its own. Mover: Salamence v1.6 `8b0896f8` with `salamence_v16_look.patch` and `salamence_v16_preview_time.patch`, both from `30ceec1c` | Its session: 148-252 v. v1.14.1, but +0.63 ± 0.34 points a move on ladder players' real replies; `results/salamence31/`, `tyranitar29/` |
-| Dragonite v1.14.1 | final; on the ladder (best of three since 02:47 UTC Dec 29, normal ladder since 06:30 UTC); matches final | `669ed34fa3804d9d5fa88f9a904460c2aae04f43`, mover: Salamence v1.6 with `engine/patches/salamence_v16_look.patch` | `results/tyranitar27/`, `salamence29/` (open), `tyranitar28/`, `salamence30/` (closed); without AMX | `ladder/versions.json` on `main`; each `RESULTS.md` |
-| Salamence v1.6 | final; on the ladder since 07:05 UTC Dec 29; matches v. v1.14.1 final; no match v. Tyranitar v1.12 | `8b0896f8ad117529aa256e08ba48906280168b40` | Without AMX: v1.5's `SAL_SET` plus `pvgrid=1`. With AMX leave `pvgrid` out (plays as v1.5 plus two rare repairs) | `salamence/docs/HANDOFF.md` on its branch |
-| Dragonite v1.14 | matches final; did not go on the ladder (preview too slow without AMX) | `57d75356d5b52dc0c2b64a4deb4ed2cc31f5dcc0`, mover: Salamence v1.5 with `engine/patches/salamence_v15_look.patch` | `results/tyranitar25/`, `salamence27/` (open), `tyranitar26/`, `salamence28/` (closed); needs AMX | each `RESULTS.md` |
-| Salamence v1.5 | final; matches final | `79534031ba5b90f95b16ff3258eecec47d0f8799` | `results/tyranitar23/run.sh` (open), `24/` (closed); needs AMX | README |
-| Tyranitar v1.12 | on both ladders when last checked; matches final | `fb5280ef8c84b9f03cd882c9067837fdb8edb90e` | `TYR_TRUST` v1.11's, in each `run.sh` | README |
-| Dragonite v1.13 | replaced by v1.14.1; matches final | `c3614310b7324fb6ba8cb18b1da978736dbf3c09` | `results/tyranitar21/run.sh`, `22/`; moves by Salamence v1.4 (setup needs `s14`); needs AMX | README |
-| Older (Salamence v1.4, Dragonite v1.12 and v1.9, Tyranitar v1.11, Metagross v0.2) | matches final | in each match's `results/<name>/run.sh` | the same | README |
-| Metagross v0.3 | on the ladder (normal); no matches set up | `54f7c92e6` | Metagross's state file | |
+| Dragonite v1.15 | final; made for closed sheets only (with open ones v1.14.1 stays newest); matches `salamence31`, `tyranitar29`, `metagross10`, `tyranitar33` final | `30ceec1c2c858c2c729b51198ab9971f480eed33` (on `claude/cool-planck-6y2thk`) | v1.14.1's with `mo` instead of `mb`: preview by the mover, battle moves its own. Mover: Salamence v1.6 `8b0896f8` with `salamence_v16_look.patch` and `salamence_v16_preview_time.patch`, both from `30ceec1c` | its session's tests; our matches; Elo 1867 ± 23 |
+| Dragonite v1.14.1 | final; matches final | `669ed34fa3804d9d5fa88f9a904460c2aae04f43`, mover: Salamence v1.6 with `engine/patches/salamence_v16_look.patch` | without AMX; `results/tyranitar27/`, `28/`, `32/`, `salamence29/`, `30/`, `metagross9/` | `ladder/versions.json` on `main`; each `RESULTS.md` |
+| Salamence v1.6 | final; matches with open sheets final (v. v1.14.1, Tyranitar v1.13, Metagross v0.3), closed v. Metagross v0.3 and Tyranitar v1.13 final | `8b0896f8ad117529aa256e08ba48906280168b40` | Without AMX: v1.5's `SAL_SET` plus `pvgrid=1`. With AMX leave `pvgrid` out (plays as v1.5 plus two rare repairs) | `salamence/docs/HANDOFF.md` on its branch |
+| Tyranitar v1.13 | final since 01:42 UTC Dec 30; on both ladders since 02:19 UTC; `tyranitar30` to `33`, `metagross13`, `14` final | `b259b8a74de990c1cee66cba4e1f930a700ec943` (on `claude/bold-fermat-k1jrsz`) | v1.12 with its own network choosing the moves to search; match settings as v1.12's (`TYR_TURN` unset: ladder only) | Tyranitar's state file |
+| Metagross v0.3 | on the normal ladder (best of three stays on v0.2); `metagross9` to `14` final | `54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c` (on `claude/nice-allen-92zq92`) | network n122, sha256 `7995213d4e32e4b607d92602a352c7cd5904ca6639b4591aafac049f2ef03efc`; match settings in each `run.sh` and decisions 37, 38, 40 | Metagross's state file; its project has not tested v0.3 with open sheets |
+| Tyranitar v1.12 | replaced by v1.13; matches final | `fb5280ef8c84b9f03cd882c9067837fdb8edb90e` | `TYR_TRUST` v1.11's, in each `run.sh` | README |
+| Dragonite v1.14, v1.13; Salamence v1.5, v1.4; older | replaced; matches final | v1.14 `57d75356`, v1.13 `c3614310`, Salamence v1.5 `79534031`; full ones in each `run.sh` | `results/<name>/run.sh`; these need AMX | README |
 
-There is no Salamence v1.7 or Tyranitar v1.13 to match yet (as told Dec 29; Tyranitar's v1.13 candidate failed its tests). All matches
-use the file of real teams without our 15 teams (checksum in `setup.sh`). Sha256 of the engines' own network files are not recorded here.
+There is no Salamence v1.7 to match yet (as told Dec 29). All matches use the file of real teams without our 15 teams (checksum in
+`setup.sh`). Sha256 of the engines' own network files are not recorded here, except Metagross's.
 
 ## Running now
 
-One match, `tyranitar29`: Dragonite v1.15 against Tyranitar v1.12 `fb5280ef`, closed sheets, 2,250 games, without AMX (`SAL_NOTILES=1`,
-`pn=35`). Set up in `de282128b`, corrected in `00ae799ab` (Dragonite `style=cautious`; decision 33).
-
-- **Where:** cloud session "Versus: Dragonite v1.15 vs Tyranitar v1.12, closed sheets" (`session_012Cc21YzWZcVDuAWmgqqnJ4`), branch
-  `claude/versus-tyranitar29`; no `amx_tile`, Xeon 2.60GHz. Started about 10:34 UTC Dec 29; 2,057 games at about 18:55; expected end
-  about 19:45.
-- **Command:** `versus/results/tyranitar29/run.sh W` (sha256 `b5aff60b3d0130688d277bc040e2195f287ee99a835ffef770031ab363c34676`,
-  confirmed by the session); the setup line is in its header.
-- **Output:** `results/tyranitar29/games.jsonl` and the logs at the end, on the match branch; until then copies in `saved/` there.
-- **Expected per row:** `moved.dragonite` = 1 (the preview only), `preview.dragonite` "35 both".
-- **Rule for reading:** the closed-sheet score with its 95% range, pairing by pairing against `tyranitar28` (v1.14.1, same conditions).
-  For the notes: Dragonite's memory setting is the matches' `mw=0.9/4`, not the ladder's `mw=0.9/8@0.8`.
-- **If cut off:** check the branch for pushed games and follow `RUNNING.md`; don't read half a match as a result.
+Nothing.
 
 ## Latest results and Elo
 
-Dragonite's wins first. Details in `results/<name>/RESULTS.md`; all pushed on this branch.
+**The finished round** (Dec 30, without AMX, Salamence's program with `pn=35`, checks clean), on this branch, **not yet in `main`**.
+Only the closed matches go into the Elo. Scores are the first name's share with its 95% range.
 
-| Against | Sheets | Dragonite v1.14 (with AMX) | Dragonite v1.14.1 (without AMX, 35 preview searches) |
+| Match | Sheets | Result | Commit |
 |---|---|---|---|
-| Salamence (v1.5 / v1.6) | open | `salamence27` 1,016-1,009 | `salamence29` 1,006-1,019 |
-| Salamence (v1.5 / v1.6) | closed | `salamence28` 1,079-1,171 | `salamence30` 1,062-1,188 |
-| Tyranitar v1.12 | open | `tyranitar25` 1,112-913 | `tyranitar27` 1,090-935 |
-| Tyranitar v1.12 | closed | `tyranitar26` 1,244-1,006 | `tyranitar28` 1,217-1,033 (54.1% ± 2.1, Elo +28) |
+| `tyranitar31` | closed | Salamence v1.6 **1,174-1,076** Tyranitar v1.13 (52.2% ± 2.1) | `458c06e78` |
+| `tyranitar33` | closed | Dragonite v1.15 **941-1,309** Tyranitar v1.13 (41.8% ± 2.1) | `792c74db9` |
+| `metagross10` | closed | Dragonite v1.15 **1,157-1,093** Metagross v0.3 (51.4% ± 2.4) | `81c828ab3` |
+| `metagross12` | closed | Salamence v1.6 **1,424-826** Metagross v0.3 (63.3% ± 2.0) | `5055a377c` |
+| `metagross14` | closed | Metagross v0.3 **885-1,365** Tyranitar v1.13 (39.3% ± 2.1) | `1925b472b` |
+| `metagross9` | open | Dragonite v1.14.1 **1,135-890** Metagross v0.3 (56.0% ± 2.3), sets 389-286 | `f16518743` |
+| `metagross11` | open | Salamence v1.6 **1,132-893** Metagross v0.3 (55.9% ± 2.0), sets 392-283 | `2fbd7241f` |
+| `metagross13` | open | Metagross v0.3 **901-1,124** Tyranitar v1.13 (44.5% ± 2.1), sets 286-389 | `620de8a86` |
+| `tyranitar30` | open | Salamence v1.6 **1,037-988** Tyranitar v1.13 (51.2% ± 2.3), sets 346-329 | `0da15f331` |
+| `tyranitar32` | open | Dragonite v1.14.1 **1,027-998** Tyranitar v1.13 (50.7% ± 2.0), sets 343-332 | `8f729e581` |
 
-**Dragonite v1.15, closed sheets, without AMX:** against Salamence v1.6 (`salamence31`) **863-1,387** (38.4% ± 2.2, Elo -82), 8.8 ± 2.9
-points below v1.14.1 in `salamence30`. Clean: no game from before its restart, no fallbacks; 8 games had a "35 battle" preview (noted
-in its `RESULTS.md`). Against Tyranitar v1.12: running. Not yet in the Elo fit, the integrator not yet asked to merge it.
+v1.13 against v1.12 under the same settings: `tyranitar33` 3.8 points better (± 3.0) than `tyranitar29`; `tyranitar32` 3.1 (± 2.9)
+better than `tyranitar27`. Compare `tyranitar31` with `tyranitar24` (Salamence v1.5, with AMX) only while saying the conditions differ.
 
-The two v1.14 / v1.14.1 columns are merged into `main` as `f3241d5e3`; the integrator reported the results and Elo live and checked, and recounted all eight matches with the
-same figures.
+**Elo** as refitted with the five closed matches (`829e27a6f`): Salamence v1.6 1946 ± 23, Tyranitar v1.13 1928 ± 24, Dragonite v1.14.1
+1926 ± 23, Dragonite v1.15 1867 ± 23, Metagross v0.3 1857 ± 23 (1876 before). Older versions: `elo/elo.json`.
 
-Don't compare the two columns without saying that the conditions differ. In `tyranitar28` two games had Dragonite's preview `35 battle`
-(noted in its `RESULTS.md`).
+Earlier rounds are in `main` (scores in `README.md`, "Played"). The Elo page notes and README are updated; Tyranitar v1.12's matches
+are out of the pages' link lists (`tools/relink.py`), pages kept.
 
-Elo after the refit with all four closed matches of these rounds (`d969bae25`, `40144fcab`): Salamence v1.3 1961 ± 52, v1.5 1955 ± 25,
-v1.4 1952 ± 21, v1.6 1951 ± 31, Dragonite v1.14 1940 ± 26, v1.14.1 1932 ± 27, Tyranitar v1.11 1921 ± 22, Dragonite v1.13 1918 ± 26,
-Tyranitar v1.12 1903 ± 23, Metagross v0.3 1897 ± 32. Older rows barely moved: the new results agree with the old gaps.
+**Told:** results sent to the Dragonite, Salamence and Tyranitar sessions; the integrator was asked to pass Metagross's to its project.
+
+**Merge:** requested from the integrator for `829e27a6f` at about 11:48 UTC Dec 30; **not confirmed**, and `origin/main` didn't
+hold it when this was written.
 
 ## Next steps
 
-1. **Follow `tyranitar29`** until it ends, about 19:45 UTC.
-2. **When it finishes:** `tools/take.sh tyranitar29`; `tools/fin2.py` against `tyranitar28`; notes (with `mw=0.9/4`); `tools/done.sh`;
-   tell the owner the score.
-3. **Then:** add to `MATCHES` in `elo.py` `('d115','s16',*score('results/salamence31/games.jsonl'))` and
-   `('d115','t112',*score('results/tyranitar29/games.jsonl'))`, refit, update the Elo page notes; change the README's v1.15 section from
-   "Running since" to "Played"; drop v1.14.1's closed matches (`salamence30`, `tyranitar28`) from `CUR` in `tools/relink.py` (its open ones
-   stay); merge request to the integrator; results to the engine sessions.
-4. **Waits on the owner** (asked, no answer; don't start without a yes): Salamence v1.6 against Tyranitar v1.12 (never played; v1.6 is on
-   both ladders since Dec 29), and Metagross v0.3 against the newest three; open and closed, eight matches.
+1. **Check the merge:** `git fetch origin main && git merge-base --is-ancestor 829e27a6f origin/main`. If it isn't there, ask the
+   integrator again (waits on it; only it merges to `main`).
+2. **When a newer version of an engine is final,** match it against the newest of the others, without asking (owner's standing request,
+   decision 4).
 
 ## Starting a match
 

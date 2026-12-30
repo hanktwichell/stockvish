@@ -1,0 +1,164 @@
+|t:|1798615341
+|gametype|doubles
+|player|p1|StockvishDragonite|102|2237
+|player|p2|Opponent|2|1951
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Ninetales-Alola, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Ceruledge, L50, M|
+|poke|p1|Staraptor, L50, M|
+|poke|p2|Gengar, L50, M|
+|poke|p2|Archaludon, L50, F|
+|poke|p2|Politoed, L50, F|
+|poke|p2|Incineroar, L50, M|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Garchomp, L50, F|
+|teampreview|4
+|
+|t:|1798615350
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Regidrago|Regidrago, L50|277/277
+|switch|p1b: Kingambit|Kingambit, L50, M|207/207
+|switch|p2a: Gengar|Gengar, L50, M|100/100
+|switch|p2b: Incineroar|Incineroar, L50, M|100/100
+|-ability|p2b: Incineroar|Intimidate|boost
+|-unboost|p1a: Regidrago|atk|1
+|-unboost|p1b: Kingambit|atk|1
+|-ability|p1b: Kingambit|Defiant|boost
+|-boost|p1b: Kingambit|atk|2
+|-item|p2b: Incineroar|Air Balloon
+|turn|1
+|
+|t:|1798615353
+|detailschange|p2a: Gengar|Gengar-Mega, L50, M
+|-mega|p2a: Gengar|Gengar|Gengarite
+|move|p2b: Incineroar|Fake Out|p1b: Kingambit
+|-resisted|p1b: Kingambit|1
+|-damage|p1b: Kingambit|200/207
+|move|p1a: Regidrago|Dragon Energy|p2a: Gengar|[spread] p2a,p2b
+|-damage|p2a: Gengar|17/100
+|-damage|p2b: Incineroar|48/100
+|-enditem|p2b: Incineroar|Air Balloon
+|move|p2a: Gengar|Perish Song|p2a: Gengar
+|-start|p1a: Regidrago|perish3|[silent]
+|-start|p1b: Kingambit|perish3|[silent]
+|-start|p2a: Gengar|perish3|[silent]
+|-start|p2b: Incineroar|perish3|[silent]
+|-fieldactivate|move: Perish Song
+|cant|p1b: Kingambit|flinch
+|
+|-start|p1a: Regidrago|perish3
+|-start|p2a: Gengar|perish3
+|-start|p1b: Kingambit|perish3
+|-start|p2b: Incineroar|perish3
+|upkeep
+|turn|2
+|
+|t:|1798615355
+|move|p2a: Gengar|Protect|p2a: Gengar
+|-singleturn|p2a: Gengar|Protect
+|move|p2b: Incineroar|Protect|p2b: Incineroar
+|-singleturn|p2b: Incineroar|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Incineroar|[spread] 
+|-activate|p2a: Gengar|move: Protect
+|-activate|p2b: Incineroar|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Gengar
+|-activate|p2a: Gengar|move: Protect
+|
+|-start|p1a: Regidrago|perish2
+|-start|p2a: Gengar|perish2
+|-start|p1b: Kingambit|perish2
+|-start|p2b: Incineroar|perish2
+|upkeep
+|turn|3
+|
+|t:|1798615359
+|switch|p2a: Politoed|Politoed, L50, F|100/100
+|-weather|RainDance|[from] ability: Drizzle|[of] p2a: Politoed
+|move|p1a: Regidrago|Dragon Energy|p2b: Incineroar|[spread] p2a,p2b
+|-damage|p2a: Politoed|44/100
+|-damage|p2b: Incineroar|0 fnt
+|-enditem|p2a: Politoed|Sitrus Berry|[eat]
+|-heal|p2a: Politoed|69/100|[from] item: Sitrus Berry
+|faint|p2b: Incineroar
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Politoed
+|-damage|p2a: Politoed|0 fnt
+|faint|p2a: Politoed
+|
+|-weather|RainDance|[upkeep]
+|-start|p1a: Regidrago|perish1
+|-start|p1b: Kingambit|perish1
+|upkeep
+|
+|t:|1798615359
+|switch|p2a: Archaludon|Archaludon, L50, F|100/100
+|switch|p2b: Gengar|Gengar-Mega, L50, M|17/100
+|turn|4
+|
+|t:|1798615362
+|move|p2b: Gengar|Protect|p2b: Gengar
+|-singleturn|p2b: Gengar|Protect
+|move|p2a: Archaludon|Protect|p2a: Archaludon
+|-singleturn|p2a: Archaludon|Protect
+|move|p1a: Regidrago|Dragon Energy|p2b: Gengar|[spread] 
+|-activate|p2a: Archaludon|move: Protect
+|-activate|p2b: Gengar|move: Protect
+|move|p1b: Kingambit|Kowtow Cleave|p2a: Archaludon
+|-activate|p2a: Archaludon|move: Protect
+|
+|-weather|RainDance|[upkeep]
+|-start|p1a: Regidrago|perish0
+|-start|p1b: Kingambit|perish0
+|faint|p1a: Regidrago
+|faint|p1b: Kingambit
+|upkeep
+|
+|t:|1798615363
+|switch|p1a: Staraptor|Staraptor, L50, M|192/192
+|switch|p1b: Ninetales|Ninetales-Alola, L50, M|149/149
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p1b: Ninetales
+|-ability|p1a: Staraptor|Intimidate|boost
+|-unboost|p2a: Archaludon|atk|1
+|-unboost|p2b: Gengar|atk|1
+|turn|5
+|
+|t:|1798615366
+|detailschange|p1a: Staraptor|Staraptor-Mega, L50, M
+|-mega|p1a: Staraptor|Staraptor|Staraptite
+|move|p1b: Ninetales|Protect|p1b: Ninetales
+|-singleturn|p1b: Ninetales|Protect
+|move|p2b: Gengar|Sludge Bomb|p1b: Ninetales
+|-activate|p1b: Ninetales|move: Protect
+|move|p1a: Staraptor|Brave Bird|p2b: Gengar
+|-damage|p2b: Gengar|0 fnt
+|faint|p2b: Gengar
+|-damage|p1a: Staraptor|183/192|[from] Recoil
+|move|p2a: Archaludon|Dragon Pulse|p1a: Staraptor
+|-damage|p1a: Staraptor|114/192
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|6
+|
+|t:|1798615368
+|move|p1a: Staraptor|Close Combat|p2a: Archaludon
+|-supereffective|p2a: Archaludon|1
+|-damage|p2a: Archaludon|26/100
+|-boost|p1a: Staraptor|def|1
+|-boost|p1a: Staraptor|spd|1
+|-ability|p2a: Archaludon|Stamina|boost
+|-boost|p2a: Archaludon|def|1
+|move|p1b: Ninetales|Blizzard|p2a: Archaludon
+|-damage|p2a: Archaludon|0 fnt
+|faint|p2a: Archaludon
+|
+|win|StockvishDragonite

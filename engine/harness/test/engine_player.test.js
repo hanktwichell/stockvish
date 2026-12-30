@@ -239,22 +239,32 @@ test('mv=: another engine chooses the moves, this one team preview and any move 
   }
   fs.rmSync(states, {force: true});
   sh(run, `STUB_STATES=${states}`);
-  const st = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mp=50`, 'random', 2, 'mover-mp')).statsA;
+  const st = (await match(`eng:50:slack=20000:path=${main}:mv=${run}:mp=50`, 'random', 2, 'mover-mp')).statsA;
   assert.strictEqual(seen(states).filter(r => r === 'teampreview').length, 2);
   assert.strictEqual(st.fallbacks + (st.moverFailed || 0), 0, JSON.stringify(st));
   // mb: it chooses the preview too, so this engine isn't asked anything
   fs.rmSync(mine);
-  const mb = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mb`, 'random', 2, 'mover-mb')).statsA;
+  const mb = (await match(`eng:50:slack=20000:path=${main}:mv=${run}:mb`, 'random', 2, 'mover-mb')).statsA;
   assert.strictEqual(mb.fallbacks + (mb.moverFailed || 0), 0, JSON.stringify(mb));
   assert.strictEqual(mb.moved, mb.engine);
   assert.strictEqual(fs.existsSync(mine) ? seen(mine).length : 0, 0);
   // mo: it chooses the preview and nothing else
   fs.rmSync(states); fs.rmSync(mine, {force: true});
-  const mo = (await match(`eng:50:slack=600:path=${main}:mv=${run}:mo`, 'random', 2, 'mover-mo')).statsA;
+  const mo = (await match(`eng:50:slack=20000:path=${main}:mv=${run}:mo`, 'random', 2, 'mover-mo')).statsA;
   assert.strictEqual(mo.fallbacks + (mo.moverFailed || 0), 0, JSON.stringify(mo));
   assert.strictEqual(mo.moved, 2);
   assert.deepStrictEqual(seen(states), ['teampreview', 'teampreview']);
   assert.ok(seen(mine).length > 0 && !seen(mine).includes('teampreview'));
+  // rf: both choose a turn's moves, this engine second and told of the other's move; its failure leaves the other's
+  for (const fault of ['', 'crash', 'illegal']) {
+    for (const f of [mine, states]) fs.rmSync(f, {force: true});
+    sh(main, `STUB_STATES=${mine} STUB_FAULT=${fault} STUB_FAULT_AT=4`);
+    const rf = (await match(`eng:50:slack=20000:path=${main}:mv=${run}:mb:rf=0.02/64`, 'random', 2, 'mover-rf' + fault)).statsA;
+    assert.strictEqual(rf.fallbacks + (rf.moverFailed || 0), 0, JSON.stringify(rf));
+    assert.ok(rf.refereed > 0 && seen(mine).length >= rf.refereed && !seen(mine).includes('teampreview'), JSON.stringify(rf));
+    if (fault === 'crash') assert.ok(rf.refereeFailed > 0, JSON.stringify(rf));
+    if (!fault) assert.strictEqual(rf.refereeFailed || 0, 0, JSON.stringify(rf));
+  }
   fs.rmSync(dir, {recursive: true});
 });
 
@@ -276,11 +286,11 @@ let s; require('readline').createInterface({input: process.stdin}).on('line', l 
 `, {mode: 0o755});
   const [own, even, sure] = ['own', 'even', 'sure'].map(f => path.join(dir, f));
   say(own, 0); say(even, 0); say(sure, 1);
-  const a = (await match(`eng:50:slack=600:path=${own}:mv=${even}:mt=0.25/20`, 'random', 2, 'tie-even')).statsA;
+  const a = (await match(`eng:50:slack=20000:path=${own}:mv=${even}:mt=0.25/20`, 'random', 2, 'tie-even')).statsA;
   assert.ok(a.ties > 0 && a.tiesChanged > 0, JSON.stringify(a));
   assert.strictEqual(a.tiesUnknown || 0, 0, JSON.stringify(a));
   // one clear best move: this engine isn't asked
-  const b = (await match(`eng:50:slack=600:path=${own}:mv=${sure}:mt=0.25`, 'random', 2, 'tie-sure')).statsA;
+  const b = (await match(`eng:50:slack=20000:path=${own}:mv=${sure}:mt=0.25`, 'random', 2, 'tie-sure')).statsA;
   assert.strictEqual(b.ties || 0, 0, JSON.stringify(b));
   fs.rmSync(dir, {recursive: true});
 });

@@ -1,0 +1,228 @@
+|t:|1798595389
+|gametype|doubles
+|player|p1|StockvishMetagross|170|1875
+|player|p2|Opponent|102|1944
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Salamence, L50, M|
+|poke|p1|Annihilape, L50, M|
+|poke|p1|Raichu, L50, F|
+|poke|p1|Arcanine-Hisui, L50, M|
+|poke|p1|Kingambit, L50, F|
+|poke|p1|Rillaboom, L50, M|
+|poke|p2|Heatran, L50, M|
+|poke|p2|Regidrago, L50|
+|poke|p2|Rillaboom, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Staraptor, L50, M|
+|poke|p2|Primarina, L50, F|
+|teampreview|4
+|
+|t:|1798595397
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Salamence|Salamence, L50, M|172/172
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|switch|p2a: Regidrago|Regidrago, L50|100/100
+|switch|p2b: Staraptor|Staraptor, L50, M|100/100
+|-ability|p1a: Salamence|Intimidate|boost
+|-unboost|p2a: Regidrago|atk|1
+|-unboost|p2b: Staraptor|atk|1
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Salamence|atk|1
+|-unboost|p1b: Rillaboom|atk|1
+|-fieldstart|move: Grassy Terrain|[from] ability: Grassy Surge|[of] p1b: Rillaboom
+|turn|1
+|
+|t:|1798595401
+|detailschange|p1a: Salamence|Salamence-Mega, L50, M
+|-mega|p1a: Salamence|Salamence|Salamencite
+|move|p1b: Rillaboom|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|88/100
+|cant|p2a: Regidrago|flinch
+|move|p1a: Salamence|Hyper Voice|p2b: Staraptor|[spread] p2a,p2b
+|-damage|p2a: Regidrago|44/100
+|-damage|p2b: Staraptor|43/100
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-heal|p2a: Regidrago|50/100g|[from] Grassy Terrain
+|upkeep
+|turn|2
+|
+|t:|1798595404
+|switch|p1b: Kingambit|Kingambit, L50, F|207/207
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Staraptor|Close Combat|p1b: Kingambit
+|-supereffective|p1b: Kingambit|2
+|-crit|p1b: Kingambit
+|-damage|p1b: Kingambit|0 fnt
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|faint|p1b: Kingambit
+|
+|-heal|p2a: Regidrago|56/100|[from] Grassy Terrain
+|upkeep
+|
+|t:|1798595405
+|switch|p1b: Rillaboom|Rillaboom, L50, M|204/204
+|turn|3
+|
+|t:|1798595408
+|move|p1b: Rillaboom|Fake Out|p2a: Regidrago
+|-damage|p2a: Regidrago|39/100
+|cant|p2a: Regidrago|flinch
+|move|p2b: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|132/204
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|-heal|p2a: Regidrago|45/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|144/204|[from] Grassy Terrain
+|upkeep
+|turn|4
+|
+|t:|1798595412
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Rillaboom|Grassy Glide|p2a: Regidrago
+|-resisted|p2a: Regidrago|1
+|-damage|p2a: Regidrago|23/100
+|move|p2a: Regidrago|Draco Meteor|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Staraptor|Close Combat|p1b: Rillaboom
+|-damage|p1b: Rillaboom|77/204
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-heal|p2a: Regidrago|29/100|[from] Grassy Terrain
+|-heal|p1b: Rillaboom|89/204|[from] Grassy Terrain
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|5
+|
+|t:|1798595415
+|switch|p2a: Rillaboom|Rillaboom, L50, F|100/100
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Staraptor|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-supereffective|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|44/100
+|move|p1b: Rillaboom|High Horsepower|p2a: Rillaboom
+|-resisted|p2a: Rillaboom|1
+|-damage|p2a: Rillaboom|28/100
+|
+|-heal|p1b: Rillaboom|101/204|[from] Grassy Terrain
+|-heal|p2a: Rillaboom|34/100|[from] Grassy Terrain
+|-fieldend|move: Grassy Terrain
+|upkeep
+|turn|6
+|
+|t:|1798595418
+|switch|p1b: Annihilape|Annihilape, L50, M|187/187
+|move|p2a: Rillaboom|Fake Out|p1a: Salamence
+|-damage|p1a: Salamence|152/172
+|cant|p1a: Salamence|flinch
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: Opponent|move: Tailwind
+|
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|7
+|
+|t:|1798595421
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p2a: Rillaboom|Wood Hammer|p1b: Annihilape
+|-activate|p1b: Annihilape|move: Protect
+|move|p1a: Salamence|Tailwind|p1a: Salamence
+|-sidestart|p1: StockvishMetagross|move: Tailwind
+|
+|upkeep
+|turn|8
+|
+|t:|1798595425
+|move|p1a: Salamence|Hyper Voice|p2b: Staraptor|[spread] p2a,p2b
+|-supereffective|p2a: Rillaboom|1
+|-supereffective|p2b: Staraptor|1
+|-damage|p2a: Rillaboom|0 fnt
+|-damage|p2b: Staraptor|12/100
+|faint|p2a: Rillaboom
+|move|p2b: Staraptor|Brave Bird|p1b: Annihilape
+|-supereffective|p1b: Annihilape|1
+|-damage|p1b: Annihilape|43/187
+|-enditem|p1b: Annihilape|Sitrus Berry|[eat]
+|-heal|p1b: Annihilape|89/187|[from] item: Sitrus Berry
+|-damage|p2b: Staraptor|0 fnt|[from] Recoil
+|faint|p2b: Staraptor
+|move|p1b: Annihilape|Bulk Up|p1b: Annihilape
+|-boost|p1b: Annihilape|atk|1
+|-boost|p1b: Annihilape|def|1
+|
+|upkeep
+|
+|t:|1798595425
+|switch|p2b: Heatran|Heatran, L50, M|100/100
+|switch|p2a: Regidrago|Regidrago, L50|29/100
+|turn|9
+|
+|t:|1798595427
+|move|p1a: Salamence|Protect|p1a: Salamence
+|-singleturn|p1a: Salamence|Protect
+|move|p1b: Annihilape|Protect|p1b: Annihilape
+|-singleturn|p1b: Annihilape|Protect
+|move|p2a: Regidrago|Draco Meteor|p1a: Salamence
+|-activate|p1a: Salamence|move: Protect
+|move|p2b: Heatran|Heat Wave|p1b: Annihilape|[spread] 
+|-activate|p1a: Salamence|move: Protect
+|-activate|p1b: Annihilape|move: Protect
+|
+|-sideend|p2: Opponent|move: Tailwind
+|upkeep
+|turn|10
+|
+|t:|1798595430
+|move|p2b: Heatran|Protect|p2b: Heatran
+|-singleturn|p2b: Heatran|Protect
+|move|p1a: Salamence|Hyper Voice|p2b: Heatran|[spread] p2a
+|-activate|p2b: Heatran|move: Protect
+|-damage|p2a: Regidrago|0 fnt
+|faint|p2a: Regidrago
+|move|p1b: Annihilape|Drain Punch|p2b: Heatran
+|-activate|p2b: Heatran|move: Protect
+|
+|-sideend|p1: StockvishMetagross|move: Tailwind
+|upkeep
+|turn|11
+|
+|t:|1798595432
+|move|p1a: Salamence|Draco Meteor|p2b: Heatran
+|-resisted|p2b: Heatran|1
+|-damage|p2b: Heatran|66/100
+|-unboost|p1a: Salamence|spa|2
+|move|p2b: Heatran|Heat Wave|p1a: Salamence|[spread] p1b
+|-miss|p2b: Heatran|p1a: Salamence
+|-damage|p1b: Annihilape|11/187
+|-damage|p2b: Heatran|56/100|[from] item: Life Orb
+|move|p1b: Annihilape|Drain Punch|p2b: Heatran
+|-supereffective|p2b: Heatran|1
+|-damage|p2b: Heatran|0 fnt
+|-heal|p1b: Annihilape|59/187|[from] drain|[of] p2b: Heatran
+|faint|p2b: Heatran
+|
+|win|StockvishMetagross

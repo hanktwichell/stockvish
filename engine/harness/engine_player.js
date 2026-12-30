@@ -64,6 +64,8 @@
 //              the same states and memory; if FILE's engine fails or answers badly, this engine chooses that move itself
 //   ms=K=V,K=V...   mv='s settings ($SAL_SET, with commas for its colons)
 //   mb         mv='s engine chooses at team preview too, except against a six the preview book has a page for
+//   rf=MARGIN/GAMES  moves with mv=: both engines search half the time each, then this one's referee plays both moves on for GAMES
+//                   games; this engine's move is made only if it wins more than MARGIN more often, mv='s otherwise
 //   mt=SHARE[/MS]   moves with mv=: when mv='s engine gives other moves at least SHARE of its best one's weight, this engine
 //              searches too (MS, else the movetime) and the one of those moves it values most is played
 //   mo         mb, and nothing else: this engine chooses the moves
@@ -539,7 +541,30 @@ function enginePlayer(o = {}) {
     m.lastCmd = cmd;
     const t0 = Date.now();
     // with mb, team preview too, unless the preview book has a page (only this engine reads it)
-    let r = o.mover && (pv ? o.moverBrings && !state.previewBook : !o.moverOnlyBrings) ? await askMover(cmd, request, budget) : null;
+    const byMover = o.mover && (pv ? o.moverBrings && !state.previewBook : !o.moverOnlyBrings);
+    // with rf=, on a turn's choice, each engine searches half the time and this one's referee decides between their moves
+    const both = byMover && o.referee && !pv && !request.forceSwitch;
+    const half = Math.round(budget / 2);
+    const timed = (ms, st) => cmd.replace(json, () => st).replace(/ movetime \d+/, ` movetime ${ms}`);
+    let r = byMover ? await askMover(both ? timed(half, json) : cmd, request, both ? half : budget) : null;
+    if (both) {
+      const other = r;
+      const st = r ? JSON.stringify({...state, second: r.bestmove}) : json;
+      try {
+        r = parseResponse(await (await engine()).send(timed(r ? half : budget, st) + 'isready\n', l => l === 'readyok', budget + o.slack));
+        if (!r.bestmove || !legalize(r.bestmove, request).ok) throw new Error(r.errors[0] || `illegal answer "${r.bestmove}"`);
+        if (other) {
+          stats.refereed = (stats.refereed || 0) + 1;
+          if (r.info.some(x => x.startsWith('referee '))) stats.differed = (stats.differed || 0) + 1;
+          if (r.bestmove !== other.bestmove) stats.overruled = (stats.overruled || 0) + 1;
+        }
+      } catch (err) {
+        if (!other) throw err;
+        stats.refereeFailed = (stats.refereeFailed || 0) + 1;
+        stats.lastError = 'referee: ' + err.message;
+        r = other;
+      }
+    }
     if (r && o.tie && !pv) {
       // what they did on the last turn is only news to a search that looked at that turn
       const news = pre && m.tieTurn === before ? pre : '';
@@ -769,6 +794,10 @@ function single(spec) {
       o.tie = +w;
       if (ms) o.tieTime = +ms;
       o.env = {...(o.env || {}), VGC_POLICY_VALUES: '1'};
+    }
+    else if (/^rf=-?[\d.]+\/\d+$/.test(p)) {   // a referee between the mover's move and ours: MARGIN/GAMES
+      o.referee = true;
+      o.env = {...(o.env || {}), VGC_REFEREE: p.slice(3)};
     }
     else if (/^mp=\d+$/.test(p)) o.moverPreview = +p.slice(3);
     else if (p.startsWith('ms=')) o.moverEnv = {SAL_SET: p.slice(3).replace(/,/g, ':')};

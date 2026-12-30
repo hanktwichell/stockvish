@@ -94,3 +94,18 @@ test('state JSON: schema, OTS and CTS views', async () => {
     }
   }
 });
+
+test('a shown 50% or 20% that Showdown marks as no more than that is passed on as exact', () => {
+  const team = Teams.import('Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\n- Fake Out\n- Flare Blitz\n');
+  const of = hp => {
+    const t = makeTracker('p1', {team, mode: 'cts'});
+    t.feedAll(['|switch|p1a: Incineroar|Incineroar, L50, F|100/100', `|switch|p2a: Garchomp|Garchomp, L50, F|${hp}`]);
+    const me = {ident: 'p1: Incineroar', details: 'Incineroar, L50, F', condition: '202/202', active: true, stats: {atk: 1, def: 1, spa: 1, spd: 1, spe: 1},
+      moves: ['fakeout', 'flareblitz'], baseAbility: 'intimidate', ability: 'intimidate', item: 'sitrusberry'};
+    const request = {side: {id: 'p1', pokemon: [me]}, active: [{moves: [{id: 'fakeout', move: 'Fake Out', pp: 16, maxpp: 16, target: 'normal'}]}]};
+    const p = buildState({request, tracker: t, side: 'p1', mode: 'cts', team}).sides[1].pokemon.find(x => x.active === 0);
+    return [p.hpPercent, !!p.hpExact];
+  };
+  assert.deepStrictEqual(['50/100y', '50/100g', '20/100r', '20/100y', '49/100y'].map(of),
+    [[50, true], [50, false], [20, true], [20, false], [49, false]]);
+});
