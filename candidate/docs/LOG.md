@@ -3325,6 +3325,6 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 - **Expected:** student 60 (55 to 65), learning +7 (0 to 14), both conditions 55%. **Happened:** both met.
 - **It counts as an exploiter,** so bar 2's second line will be played and can end in "fail", no longer only in "not shown". Before that it has to reach 55 again at 10 s against 2 s, as the page asks.
 - **Bad news for bar 2:** an opponent without any copy of us can learn to beat an engine that always plays its likeliest move, and ours does that.
-- **What it doesn't show:** nothing about the candidate, which it never met. 58.5 of the 64.6 come from thinking five times as long. Teams were the same for 200 games, the opponent was one engine. What part is learned at preview, from sets, and from moves isn't separated.
+- **What it doesn't show:** nothing about the candidate, which it never met. 58.5 of the 64.6 it has without learning: another engine than its opponent's, and five times the steps. Teams were the same for 200 games, the opponent was one engine. What part is learned at preview, from sets, and from moves isn't separated.
 - **Described only:** its guess at the reply is right in 37% of the turns after learning, 31% before. It plays another move than the safe one on 31% of its turns.
 - **Use for us:** the first clear proof that learning an opponent pays in games. It becomes track 1 of [`MEGA_SWARM.md`](MEGA_SWARM.md).
