@@ -1,0 +1,17 @@
+[package]
+name = "track2"
+version = "0.1.0"
+edition = "2021"
+description = "Track 2: what the judge misses on boards with Megas still to evolve"
+license = "AGPL-3.0-only"
+
+# `candidate/lab/setup.sh` first, then `megafacts.patch` in `candidate/lab/w/mg`.
+[dependencies]
+lab = { path = "../../../lab" }
+metagross = { path = "../../../lab/w/mg/metagross" }
+salamence = { path = "../../../lab/w/mg/salamence" }
+vgc = { path = "../../../lab/w/mg/engine" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"

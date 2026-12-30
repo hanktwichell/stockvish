@@ -1,0 +1,77 @@
+diff --git a/salamence/src/big.rs b/salamence/src/big.rs
+index 385b3bcf2..0ba3c8589 100644
+--- a/salamence/src/big.rs
++++ b/salamence/src/big.rs
+@@ -4,7 +4,7 @@ use crate::enc::*;
+ use crate::net::Mat;
+ 
+ /// A weight matrix cut into strips of 32 outputs, so that all tokens go through it at once.
+-pub struct Pack { pub i: usize, pub o: usize, w: Vec<f32>, pub b: Vec<f32>, t: Vec<Row> }
++pub struct Pack { pub i: usize, pub o: usize, w: Vec<f32>, pub b: Vec<f32>, t: Vec<Row>, emu: bool }
+ /// A row of a tile of 16-bit weights: two inputs' weights for each of sixteen outputs.
+ #[derive(Copy, Clone)]
+ #[repr(C, align(64))]
+@@ -43,7 +43,10 @@ impl Pack {
+             // groups of 64 outputs, 32 inputs at a time, four tiles of sixteen outputs
+             for g in 0..m.o / 64 { for k in 0..m.i / 32 { for q in 0..4 { for j in 0..16 { let mut r = [0u16; 32]; for a in 0..16 { let o = g * 64 + q * 16 + a; let i = k * 32 + j * 2; r[a * 2] = half(m.w[i * m.o + o]); r[a * 2 + 1] = half(m.w[(i + 1) * m.o + o]); } t.push(Row(r)); } } } }
+         }
+-        Pack { i: m.i, o: m.o, w, b, t }
++        // $SAL_EMU: the tile unit's arithmetic step by step without it, for repeating fixed-step games of machines that have it
++        let emu = !tiles() && std::env::var("SAL_EMU").is_ok() && m.i % 32 == 0 && m.o % 64 == 0;
++        if emu { for x in w.iter_mut() { *x = f32::from_bits((half(*x) as u32) << 16) } }
++        Pack { i: m.i, o: m.o, w, b, t, emu }
+     }
+     #[cfg(target_arch = "x86_64")]
+     unsafe fn amx(&self, n: usize, x: &[f32], out: &mut [f32]) {
+@@ -74,6 +77,24 @@ impl Pack {
+             }
+         })
+     }
++    /// TDPBF16PS as Intel writes it down: per block of 32 inputs the even and the odd ones are summed apart from zero (fused, rounded to even, tiny numbers to zero), then added to each other and to the output.
++    #[cfg(target_arch = "x86_64")]
++    #[target_feature(enable = "avx512f")]
++    unsafe fn like_amx(&self, n: usize, x: &[f32], out: &mut [f32]) {
++        use std::arch::x86_64::*;
++        let mut old = 0u32; std::arch::asm!("stmxcsr [{}]", in(reg) &mut old, options(nostack)); let ftz = old | 0x8040; std::arch::asm!("ldmxcsr [{}]", in(reg) &ftz, options(nostack));
++        let (i, o) = (self.i, self.o); let h: Vec<f32> = x[..n * i].iter().map(|v| f32::from_bits((half(*v) as u32) << 16)).collect();
++        for t in 0..n { for p in 0..o / 32 {
++            let d = out.as_mut_ptr().add(t * o + p * 32); let mut a = [_mm512_loadu_ps(d), _mm512_loadu_ps(d.add(16))];
++            for k in 0..i / 32 {
++                let mut e = [[_mm512_setzero_ps(); 2]; 2];
++                for j in 0..32 { let v = _mm512_set1_ps(h[t * i + k * 32 + j]); let w = self.w.as_ptr().add((p * i + k * 32 + j) * 32); for q in 0..2 { e[j & 1][q] = _mm512_fmadd_ps(v, _mm512_loadu_ps(w.add(q * 16)), e[j & 1][q]) } }
++                for q in 0..2 { a[q] = _mm512_add_ps(a[q], _mm512_add_ps(e[0][q], e[1][q])) }
++            }
++            for q in 0..2 { _mm512_storeu_ps(d.add(q * 16), a[q]) }
++        } }
++        std::arch::asm!("ldmxcsr [{}]", in(reg) &old, options(nostack));
++    }
+     /// out = x·W + b for `n` rows.
+     pub fn run(&self, n: usize, x: &[f32], out: &mut [f32]) {
+         assert!(x.len() >= n * self.i && out.len() >= n * self.o);
+@@ -81,6 +102,8 @@ impl Pack {
+         #[cfg(target_arch = "x86_64")]
+         if !self.t.is_empty() { return unsafe { self.amx(n, x, out) }; }
+         #[cfg(target_arch = "x86_64")]
++        if self.emu { return unsafe { self.like_amx(n, x, out) }; }
++        #[cfg(target_arch = "x86_64")]
+         if std::is_x86_feature_detected!("avx512f") { return unsafe { self.go512(n, x, out) }; }
+         #[cfg(target_arch = "x86_64")]
+         if std::is_x86_feature_detected!("avx2") && std::is_x86_feature_detected!("fma") { return unsafe { self.go256(n, x, out) }; }
+diff --git a/salamence/src/net.rs b/salamence/src/net.rs
+index 4c431ae00..13d5acdb6 100644
+--- a/salamence/src/net.rs
++++ b/salamence/src/net.rs
+@@ -117,6 +117,13 @@ impl Net {
+         }
+         v
+     }
++    /// Track 2: side 0's logit of `b` with Speed and everything one Pokémon can do to another taken from `facts` (the same board, Megas evolved); all else as it stands.
++    pub fn logit_facts(&self, b: &Battle, facts: &Battle, st: &mut Store) -> f32 {
++        let f = |m: &Mon| -> V { self.ones.iter().flat_map(|n| n.card(m)).collect() };
++        let mut z = snap(b, st, f); let y = snap(facts, st, f); assert!(z.at == y.at);
++        for s in 0..2 { for i in 0..4 { z.dynf[s][i][21] = y.dynf[s][i][21]; z.dynf[s][i][REL..].copy_from_slice(&y.dynf[s][i][REL..]) } }
++        self.ones.iter().map(|n| { let mut p = n.start(b, st, &z); let g = n.big.as_ref().unwrap(); g.run(&mut [&mut p.x[..]], &[&z]); g.logit(&p.x) }).sum::<f32>() / self.ones.len() as f32
++    }
+     /// Win chance of side 0.
+     pub fn value(&self, b: &Battle, st: &mut Store) -> f32 { self.values(&[b], st)[0] }
+     pub fn values(&self, bs: &[&Battle], st: &mut Store) -> Vec<f32> {
