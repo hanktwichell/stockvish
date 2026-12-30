@@ -1,6 +1,6 @@
 # Tyranitar: state
 
-Updated: 2026-12-30 11:47 UTC
+Updated: 2026-12-30 11:48 UTC
 Branch: `claude/bold-fermat-k1jrsz` · Folder: `tyranitar/` · Session: "Tyranitar" · GitHub says the repository moved to `hanktwichell/stockvish` (old address still pushes)
 
 ## In short
@@ -44,8 +44,6 @@ the gap; a one-turn look on the shortlist dropped; `see=8` 50.2% ± 3.2 against 
 better choices; the `regret` tool **fails its check** (a reference favours the arm that chooses as it does: not for comparing menus). Idea not built: a
 menu joining the network's actions with a few from the glance (`brief.net`).
 - **Pass rule:** as v1.13's, against v1.13 (`S/te41`).
-- **Versus** is playing v1.13 against Salamence v1.6, Metagross v0.3 and Dragonite (v1.14.1 open, v1.15 hidden): 2,025 open and 2,250 hidden each,
-  results due about 12:00 UTC Dec 30.
 
 **v1.13.0 on the ladder machine** (no AMX): moves median 2.01 s, max 2.02; previews max 7.65; playouts a move 69,279 (v1.12 114,950), nodes 2,188 (822).
 **Its checks, all met:** open 53.1 ± 3.5, hidden 55.0 ± 3.4 against v1.12; same games as v1.12, Salamence v1.0 +10.0 ± 4.0 (55.4% open, 55.8%
@@ -60,20 +58,18 @@ their moves beat ours at 2 s (53.9 ± 2.5), not at 0.5 s; our judge in their sea
 performance 1970, high 2117), and a fifth stopped at 87-34 for v1.13. **None of the first three showed it ahead of v1.9 or v1.10** (third: -114 ± 96
 against v1.10 with the same team); Salamence v1.4 was -156 ± 88 ahead of it in the Team S round. No sign that regulars learn to beat us.
 
-**v1.12 in Versus's matches** (v1.11's match settings; the score is ours; Elo v1.12 1897 ± 23; at 1903 ± 23 it was **not measurably stronger than v1.11**, 1921 ± 22):
+**v1.13 in Versus's matches** (final 11:47 UTC Dec 30; no AMX, all games clean; score ours). Elo 1928 ± 24 (v1.12 1899 ± 22).
 
-| against | open sheets | hidden |
-|---|---|---|
-| Salamence v1.5 | 887-1,138 (43.8% ± 2.3) | 956-1,294 (42.5% ± 2.2) |
-| Dragonite v1.13 (Salamence v1.4's moves; its own preview and memory) | 1,004-1,021 (49.6% ± 2.3) | 1,074-1,176 (47.7% ± 2.0) |
-| Dragonite v1.14 | 913-1,112 (45.1% ± 2.0) | 1,006-1,244 (44.7% ± 2.2) |
-| Dragonite v1.14.1 (no AMX, previews capped at 35 searches) | 935-1,090 (46.2% ± 2.1) | 1,033-1,217 (45.9% ± 2.1) |
-| Dragonite v1.15 (chooses its own moves again) | | **1,224-1,026 (54.4% ± 2.2)** |
+| against | open (2,025 games) | hidden (2,250) | v1.12: open / hidden |
+|---|---|---|---|
+| Dragonite v1.15 | | 1,309-941 (**58.2% ± 2.1**, +3.8 ± 3.0) | / 54.4 |
+| Dragonite v1.14.1 | 998-1,027 (49.3% ± 2.0, +3.1 ± 2.9) | | 46.2 / 45.9 |
+| Salamence v1.6 | 988-1,037 (48.8% ± 2.3) | 1,076-1,174 (47.8% ± 2.1) | against v1.5: 43.8 / 42.5 |
+| Metagross v0.3 | 1,124-901 (55.5% ± 2.1) | 1,365-885 (60.7% ± 2.1) | |
 
-Also against Salamence v1.4: 48.4% open, 44.8% hidden. Per-team tables: `versus/results/tyranitar21` to `tyranitar28/RESULTS.md` (25-28 in `40144fcab`) on branch
-`claude/optimistic-fermi-8y2jab`. **Salamence v1.5 is the strongest engine we have been matched with, and we are clearly behind it.**
-**Match settings** (Versus's): `TYR_TRUST=0.3/0.05/0.5/0.95` for open sheets (as `tyranitar23`), `0.65/0.05/0.2/0.95` for hidden; `TYR_TURN` and
-`TYR_LADDER` unset, for v1.12 as for v1.10 and v1.11.
+The Salamence figures are across its versions (v1.5 then, v1.6 now), so **not a measured gain**. Tables: `versus/results/tyranitar30` to `33`,
+`metagross13` and `14` (`829e27a6f`), v1.12's in `tyranitar21` to `28`, on branch `claude/optimistic-fermi-8y2jab`.
+**Match settings** (Versus's): `TYR_TRUST=0.3/0.05/0.5/0.95` for open sheets, `0.65/0.05/0.2/0.95` for hidden; `TYR_TURN` and `TYR_LADDER` unset.
 
 ## Next steps
 The owner's authorisation: v1.14 is the last version asked for (nothing after it).
@@ -82,13 +78,13 @@ The owner's authorisation: v1.14 is the last version asked for (nothing after it
 ([DECISIONS.md](DECISIONS.md)) unless others are announced before the first result.
 
 1. Read `S/w16` by the rule above.
-2. Read Versus's v1.13 results; follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
+2. Follow v1.13 on the ladder. Still wanted: why gains in our tests don't show there.
 3. Open: likeliest pick at preview (best of three); open sheets against engines; refit predictors every version. Longer thinking and memory gain
    nothing measurable on ladder turns (`S/v13/head.txt`). Ideas: predictors for new opponents, a shared memory, why we use Protect less.
 
 ## Open questions and known faults
 - **Waits for the owner, via the Integrator:** whether to correct the live opponent memory files after an old memory bug. Don't touch them until then.
-- v1.12 was clearly behind Salamence v1.5 (Versus's table); v1.13 against v1.6 is being measured. v1.12's suspected drop against Salamence from v1.11 is not confirmed.
+- v1.13 is slightly behind Salamence v1.6 in Versus's matches (table above). v1.12's suspected drop against Salamence from v1.11 is not confirmed.
 - `a_long_game` is sensitive to load: it gives 300 ms of clock time and failed twice for the Integrator at lowest priority on a crowded machine; it passed at normal priority. Fixed (3 s; checks unchanged); the repository's test now has the fix.
 - "errors" in some runs are refused Protects under a hidden Imprison: harmless. Stale predictors lose value within days.
 

@@ -524,3 +524,9 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - A ceiling, not a candidate. If sb is below about 55%, better guessing can't bring much and the owner is told; otherwise work on the part (sets or
   back pair) worth more, then split sets into items, moves and points.
 - Checked: none of the 100 test teams is an exact six-species copy of a team in `S/book.json`.
+
+## 2026-12-30: Versus's v1.13 results (Versus, 11:47 UTC; `829e27a6f`)
+- Hidden: Dragonite v1.15 1,309-941 (58.2% ± 2.1; v1.12 54.4, +3.8 ± 3.0); Salamence v1.6 1,076-1,174 (47.8% ± 2.1); Metagross v0.3 1,365-885
+  (60.7% ± 2.1). Open: Dragonite v1.14.1 998-1,027 (49.3% ± 2.0; v1.12 46.2, +3.1 ± 2.9); Salamence v1.6 988-1,037 (48.8% ± 2.3); Metagross v0.3
+  1,124-901 (55.5% ± 2.1). Elo 1928 ± 24 (v1.12 1899 ± 22).
+- The Salamence comparison with v1.12 is across versions (v1.12 met v1.5), so it is not a measured gain.
