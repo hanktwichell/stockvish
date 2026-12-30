@@ -1029,3 +1029,10 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **There is something to read:** an engine told the habit gains 7.35 ± 1.14 over the four (more than 2.5 needed).
 - **Consequence:** the repair of bar 3 that was put to the owner at 02:15 can't be played as described. Builder's proposal: these four with 2,550 games each instead of eight with 1,275, same pass line. Changed after seeing the players' results, before any game with the candidate.
 - **My advice to the owner: take the four.** The likely result stays a miss (5 in 100 for bar 3): our habit reader failed before.
+
+## 2026-12-30 08:21: Wide rounds CLOSED; g3 is the candidate
+- **Round 2:** `0edf09ba` against `w4`: **50.52 ± 0.64 [49.89, 51.16]**, 16,000 quick games. Rule: lower end above 50.5. **MISSED, idea closed** (builder's odds had been 60%). Recomputed from the eight printed results, committed before the look (730afe4b7). Round 1's network (51.19 ± 0.64) isn't sent on instead: that would be picking after the look.
+- **Count: 16 levers finished, 1 kept.** No second strength test; `g3` with `r8` is the candidate unless a repair is needed.
+- **Helpers:** 16,000 more clean games of g3, faults only, no score read. None in all 20,100 would put the fault rate below about 1 in 6,700.
+- **Next idea, on paper only:** memory of a returning opponent; ceiling, smallest test, drop rule and calendar first.
+- **Our network for Salamence:** due by the agreement of Dec 28 (after our strength test or Jan 7). Held back openly until the owner has answered on the final test, Jan 7 at the latest, because a Salamence with `r8` would turn part of bar 1 into a match against ourselves. Salamence's session is told the reason. The owner is asked to fix the opponents as of today.

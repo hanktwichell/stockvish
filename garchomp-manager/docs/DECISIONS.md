@@ -83,3 +83,9 @@ Each entry: date (UTC), what, why, who, and the heading in [LOG.md](../LOG.md) w
 - **Why:** by the code only turns marked "odd" can change; both tests fail without their repair; 8,618 recorded turns equal.
 - **Exception, judged after the score:** in one file of turns bent on purpose, answers after an odd turn differed because the shared random draws had shifted. Without that turn, none did.
 - **Rejected:** a second strength test for a repair that acts in about one game in thousands.
+
+## 2026-12-30 08:21: Practice games by the wide network are closed; the candidate is g3 with r8
+- **What:** no third round, no match at one second, no second strength test.
+- **Why:** round 2 scored 50.52 ± 0.64 against its start; the rule asked for a lower end above 50.5.
+- **Rejected:** sending round 1's network on, chosen after the look.
+- **Our network goes to Salamence** when the owner has answered on the final test, on Jan 7 at the latest.
