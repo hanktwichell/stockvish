@@ -1,92 +1,73 @@
-# The final test in detail (sixth version, Dec 30)
+# The final test in detail
 
-The page for the owner is [`FINAL_TEST.md`](FINAL_TEST.md): odds, recommendation, what differs from the brief. This file says how every bar is played and scored. The two are meant to agree; if something here still contradicts the page, it is a mistake to be mended before the owner is asked.
+The page for the owner is [`FINAL_TEST.md`](FINAL_TEST.md). This file says how every bar is played and scored; the programs in [`../final/`](../final) do exactly this. **Accepted on Dec 30, not frozen:** Tyranitar's version and games and the place of bar 2 wait for the owner. Whatever is undecided at the freeze stands as the harder reading.
 
-Only the owner can accept or change this. Places where I propose something other than his brief are marked **owner's choice**. Needed: the owner's yes by January 7, before the candidate is frozen.
-It runs **once**, on one frozen commit with one settings line for every part. Nothing is stopped early because it looks good or bad. If a machine or harness breaks, the broken shard is resumed at the first unfinished pair; no finished pair is replayed or dropped.
+It runs **once**, on one frozen commit with one settings line for every part. Nothing is stopped early because it looks good or bad. If a machine breaks, its unit goes on at the first unfinished pair; no finished pair is replayed or dropped. No score is printed before every game of a bar is there: the runners' status shows faults and clocks only, and `read.py` refuses missing, double or wrong units.
 
 ## Frozen before the first game
-- **Candidate**: one commit, one settings line, 2 s a move on one core (as its opponents), preview budget 6.8 s. As of today `g3` ([`../build/README.md`](../build/README.md)): Salamence v1.6 `8b0896f8a` with our patch, the battle network `r8` (`dcc70495`, 8-bit weights), Salamence's preview network `c128` (`aff47bdc`), settings `$BASIC:w8=1` of `../match/pairs.sh`. A stronger battle network from the wide rounds takes `r8`'s place only if its Showdown check, clean games and a strength test at 99% on new teams are all read by Jan 7.
-- **Opponents**, each with its own release's settings:
+- **Candidate:** `g3` ([`../build/README.md`](../build/README.md)): Salamence v1.6 `8b0896f8a` with `../build/garchomp.patch`; `r8` in battle (`dcc70495`, 8-bit weights), Salamence's `c128` at preview (`aff47bdc`); settings `BASIC:w8=1` as in `../final/play.sh`; 2 s a move on one core as its opponents, preview budget 6.8 s. Program files: `f1a46446`, `27b2fca6`, `a5beeec7`. Another build takes its place only by the rules of [`MEGA_SWARM.md`](MEGA_SWARM.md), all read by Jan 7.
+- **Opponents,** each with its own harness and its own release's settings:
 
-| Engine | Commit, as of Dec 30 | Sheets |
+| Engine | Commit | Sheets |
 |---|---|---|
 | Salamence v1.6 | `8b0896f8ad117529aa256e08ba48906280168b40` | open and closed |
 | Dragonite v1.14.1 | `669ed34fa3804d9d5fa88f9a904460c2aae04f43` | open |
 | Dragonite v1.15 | `30ceec1c2c858c2c729b51198ab9971f480eed33` | closed |
-| Tyranitar v1.12 | `fb5280ef8c84b9f03cd882c9067837fdb8edb90e` | open and closed |
+| Tyranitar v1.13 (*open*, asked was v1.12 `fb5280ef`) | `b259b8a74de990c1cee66cba4e1f930a700ec943` | open and closed |
 | Metagross v0.3 | `54f7c92e6008b5ffd49fcd51b87d5fe952a31c3c` | open and closed |
 
-- **Which versions are "the latest"**: the newest version of each engine on the day the test is accepted; Dragonite plays v1.15 where its project uses it (closed sheets) and v1.14.1 with open ones. A later release does not replace them (**owner's choice**).
-  - **The four are partly one engine.** Dragonite v1.14.1 plays Salamence v1.6's moves behind its own preview. So three of the eight matches of bar 1 (four with v1.14.1 on closed sheets) would be against Salamence's kind of play, and passing them says less than "beats four engines" sounds.
-- **Nothing is trained or tuned against these versions.** Said plainly, what the candidate shares with them:
-  - It is built from Salamence v1.6, so it descends from an engine it is tested against. A win there says it improved on its parent.
-  - Its networks start from Salamence's `c64` and `c128`, which play inside Salamence v1.6, and `r8` learned on by playing copies of itself (no games, moves or answers of another engine). In that sense it has practised against v1.6's own judge of positions: "never trained against those exact versions" is met for the engine but not for its networks. Salamence's session agreed to it.
-  - The strength test of Dec 29 was played against exactly this Salamence v1.6. It chose nothing and nothing was tuned on it, but its result decided that this build goes on. It is the one exception to "met only in the final test".
-  - Older versions of the others share networks with the newer ones, so developing against older versions is weaker protection than it sounds.
-- **Ladder games played during development never count as evidence here.**
-- **Showdown** `6b6a5c7b17d1d401c508083951078cb94c6a60ee`. **Seeds** `final-1-<match>-<shard>`.
-- **Books of known teams** are the ones made by `versus/setup.sh`, without the final teams.
-- **Teams**: 100, one for each six Pokémon that stood in no store of teams of any engine, no training pool, no locked set and no ladder game of ours; from tournaments since Dec 24, drawn once by one script on Dec 29 and locked away outside the repository (sha256 `f781c77b46fae4e9361f2d1cfe0abd7d212da9b1ab7115939b19fb541df81ee1`; how to repeat the draw: `../match/teams/draw1.json`). An engine released after Dec 29 is asked to name its team sources.
-  - The verdict is about these 100 teams. The interval by pairs leaves out what other teams would have changed; in the strength test, leaving out any one of 75 teams moved the score between 50.67 and 50.93.
-- **Memories** start empty and last 50 pairs, for both sides alike. **No engine may remember its own team lists**: a pair swaps the two teams, so that would show it the opponent's hidden team in most closed games.
+  Settings that only slow them down to the ladder's machine are left out. Later releases don't count. The four are partly one engine: Dragonite v1.14.1 plays Salamence v1.6's moves behind its own preview, so three of the eight matches are against Salamence's kind of play.
+- **Shown whole before the first game** by [`../final/whole.py`](../final/whole.py): each release's own match script and our runner are started, and the opponent's live processes must have the same program file, arguments, folder and environment.
+- **Nothing is trained or tuned against these versions.** What the candidate shares with them: it descends from Salamence v1.6; its networks start from Salamence's, and `r8` learned on by playing copies of itself. The strength test of Dec 29 was played against exactly this Salamence; it chose nothing and nothing was tuned on it, but its result decided that this build goes on. Older versions of the others share networks with the newer ones.
+- **Showdown** `6b6a5c7b17d1d401c508083951078cb94c6a60ee`. **Seeds** `final-1-<job>-<unit>`; bar 2: 98100 and 98200.
+- **Book of known teams:** `f96b90e9`, made by `versus/setup.sh`, without the final teams.
+- **Teams:** 100, one for each six Pokémon that stood in no store of teams of any engine, no training pool, no locked set and no ladder game of ours; from tournaments since Dec 24, drawn once by one script on Dec 29 and kept outside the repository (sha256 `f781c77b46fae4e9361f2d1cfe0abd7d212da9b1ab7115939b19fb541df81ee1`; the draw: `../match/teams/draw1.json`).
+- **Memories** start empty and last 50 pairs in bar 1, for both sides alike. **No engine may remember its own team lists:** a pair swaps the two teams, so that would show it the opponent's hidden team.
+- **Machines:** all with AMX and VNNI; both engines of a game share one. Two games at once, nothing else beside them. Every engine is warmed up before its first clock.
 
 ## Scoring
-Wins plus half the ties; 95% interval from the pairs. A second interval that allows for teams (variance components, not a plain bootstrap, which is 1.7 times too wide) is printed beside it. Every line ends in exactly one of **pass**, **fail** or **not shown**; "not shown" is not a pass.
+Wins plus half the ties, 95% intervals. Every line ends in exactly one of **pass**, **fail** or **not shown**; "not shown" is not a pass. A bar passes only if all its lines do.
 
-## 1. Beats every engine (56, 182 or 245 machine-hours)
-Eight matches, four engines with closed and open sheets, on real Showdown, 2 s a move, every engine warmed up before its first clock.
+## 1. Beats every engine (245 machine-hours, 287 with Tyranitar at 8,000)
+Eight matches on real Showdown (`play.sh`, units of 100 pairs; a pair is the same two teams with sides swapped).
 
-| | Games a match | In all |
-|---|---|---|
-| As written | 2,000 | 16,000 |
-| A | 20,000 against Salamence with each kind of sheets, 2,000 in the other six | 52,000 |
-| B (**owner's choice**, recommended) | as A, and 20,000 against Dragonite with open sheets | 70,000 |
+| Match | Games |
+|---|---|
+| Salamence open, Salamence closed, Dragonite open | 20,000 each |
+| Tyranitar open and closed | 2,000 each, or 8,000 (*open*) |
+| Dragonite closed, Metagross open and closed | 2,000 each |
 
-- **Pass**: lower end of the 95% interval by pairs above 50% in all eight. **Fail**: any upper end below 50%. Otherwise **not shown**. Goal: 60% as the estimate.
-- The number of games is fixed before the first one; there is one look, at the end.
-- 2,000 games give about ± 1.9 points, 20,000 about ± 0.6 (from our own Showdown matches: ± 0.97 with 8,000). Odds: the page and [`../match/odds.py`](../match/odds.py).
-- All eight passed, in 100 tries, if our true edge over Salamence were exactly (and counted in full against the others):
+- **Pass:** lower end of the interval by pairs above 50 in all eight. **Fail:** an upper end below 50. Goal: 60 as the estimate.
+- Intervals by memories (50 pairs) and by teams are printed beside it. Where one reaches 50 or below and the one by pairs doesn't, the match is reported in one sentence with both, never as a plain pass.
+- Odds: [`../match/odds.py`](../match/odds.py). They assume that our edge over Salamence counts against the others too, which nobody has measured.
 
-| | 0.3 | 0.8 | 1.2 | 2.0 | 3.0 |
-|---|---|---|---|---|---|
-| As written | 0 | 0 | 2 | 16 | 60 |
-| A | 0 | 14 | 35 | 59 | 82 |
-| B | 1 | 33 | 71 | 91 | 99 |
+## 2. Hard to exploit (145 to 235 machine-hours with the entry tests, in the simulator: *open*)
+All of it as in [`../final/bar2/README.md`](../final/bar2/README.md), pushed before any counted game. In short: 2 s for us, 10 s for the exploiter, real clocks.
+- **E1, the copy:** holds the exact candidate, memory included, all but its dice; is told our sets with closed sheets; has to guess which two wait in the back. 20 runs of 100 games, half closed; the interval comes from the 1,000 pairs, and for a pass neither half may score above 55.
+- **E2, the student:** no copy; 30 runs of 200 games in a row, half closed, learning after each game. Games 101 to 200 count; the interval comes from the 30 runs.
+- For each: **pass** if the upper end is at most 55, **fail** if the lower end is above 55, else **not shown**.
+- **Entry tests against Metagross v0.2:** each must score 55 or more in the middle, else its line reads "not shown". E2 must also have beaten its twin that never learns: done on Dec 30, +6.13 ± 3.93.
+- A second copy, a network trained for 24 hours against the frozen candidate, is part of the accepted page. Proposal, with the manager: make it only if E1's line doesn't already read "fail", since it couldn't change that verdict.
 
-- Fifty pairs share a memory, so the interval by memories is printed beside it. If the two disagree, both stand in the same sentence.
+## 3. Adapts (247 machine-hours, on Showdown, `meet.sh`)
+The candidate against its twin, the same program and networks without memory and adaptation: same opponents, teams, sides and dice, at the same time on the same machine. The difference counts. Two intervals are made, by games and by linked games; the wider decides.
+- **Returning** (`ret`, 6 units, 200 games a side each, one pair of teams throughout): Dragonite v1.8 closed, Tyranitar v1.8 open, Salamence v1.3 open, Metagross v0.2 closed, the human-like player closed and open. **Pass:** lower end above 0. A true 5 to 6 points is seen four times in five; 3 usually isn't.
+- **Habits** (`hab`, 408 units of 50 games a side): four players built on Salamence v1.3: opens with Protect, never protects, never switches, attacks the weaker one; 2,550 games a side each, and 10,200 against the same player without a habit. A new name every 50 games. **Pass:** the gain against the four has its lower end above 0, **and** it is larger, lower end above 0, than the gain against the player without a habit.
+- **Strangers** (`str`, 120 units of 100 games a side): a new name in every game, five opponents (Dragonite v1.8, Tyranitar v1.8, Salamence v1.3, Metagross v0.2, the human-like player). **Pass:** lower end above -2.
 
-## 2. Hard to exploit (about 145 to 235 machine-hours, with tuning the exploiters and E2's entry test)
-The candidate plays at its shipped 2 s a move; an exploiter may use 10 s on one core.
-- **E1, the copy**: holds the exact candidate, everything but its dice. The better of two, chosen on development teams, plays 500 pairs with open and 500 with closed sheets in the simulator. With closed sheets it is told our sets, because somebody who studies us would know them:
-  (a) asks its copy 6 times a turn and at preview, and answers that (`metagross/exploit`, at most 30 settings tried);
-  (b) a network trained by results against the frozen candidate for 24 hours of a 4-core machine (at 100 search steps; at full time a day gives too few games to learn from).
-- **E2, the student**: no copy. It meets the candidate 200 games in a row, both keep their memories, and it may spend 60 s of one core after each game refitting its model of the candidate and choosing among eight ways of playing. Thirty runs, half with closed sheets. Games 101 to 200 count. The games of a run are linked, so the interval comes from the 30 run scores, not from 3,000 games.
-- E1 is judged on all 1,000 pairs, both halves are printed, and neither half may score above 55%. For each exploiter: **pass** if the upper end is at most 55%, **fail** if the lower end is above 55%, else **not shown**. A true 52.5% passes about two times in three for E1, and one time in two to four in five for E2, depending on how much the runs differ.
-- An exploiter counts only if it first scores 55% or more against Metagross v0.2, which always plays its likeliest move. (E1a scored 57.5% ± 1.9 at 100 search steps with open sheets; it still has to do so under these conditions.) E1 meets this if either of its two versions does. E2 has to meet it itself, and the builder makes it by Jan 6, on older engines only (built Dec 30, not tested yet: [`../student/`](../student/README.md)). **Added on Dec 30, after this page went to the owner:** E2 must also beat its own twin that never learns, lower end above 0; with five times our thinking time it could reach 55 without learning anything, and a deeper player is no student. This condition can only turn a "pass" of E2's line into "not shown", never the other way round. If it can't, its line reads **not shown**, never pass, and so does bar 2. That is the likeliest ending of this bar as written (**owner's choice**: keep it so, or let E1 alone decide).
+## 4. Plays normal (21 machine-hours, on Showdown, `meet.sh nor`)
+60 units of 50 games a side against the rule-based and the human-like player of `metagross/panel2`, half with closed sheets; the candidate and Salamence v1.6 with the same teams, sides and dice. **Pass:** lower end of the difference above -3, both players together.
 
-## 3. Adapts (about 15 machine-hours)
-The candidate against its own twin, the same commit with memory and adaptation off, against the same opponents, teams and seeds. The difference counts.
-- **Returning opponents**: six older engines and human-like players, each met 200 times with the same six teams, 1,200 games a side. **Habits**: eight players with one fixed habit each, listed before the freeze, 100 games each, 800 a side. **Pass**: lower end above 0 in both. A true gain of 5 to 6 points is seen four times in five; 3 points usually is not.
-  - **Two faults in the habit half, found on Dec 27. Owner's choice:**
-    1. The habit players we have are weak: an engine that reads nothing beats them 95 times in 100. So at most 5 points are left to win, and 800 games a side can't show so little.
-    2. A bot could pass without reading any habit, just by learning how weak that player is. Our own reader did exactly that: +0.9 ± 0.6 against the eight with a habit, +1.9 ± 1.3 against the same player without one.
-    - **Repair I propose, both parts together:** the habits are laid over a strong player (one of the older engines), and the bar is passed only if the gain against the eight has its lower end above 0 **and** is larger, lower end above 0, than the gain against the same strong player without a habit.
-    - **Cost:** to see a true 2.5 points on both four times in five takes about 41,000 games (10,200 for each of: eight habits and no habit, with and without adapting). In the simulator at 100 steps that is one to two machine-hours; at a second a move about 65; on Showdown about 155. I propose the simulator, under the same proof as for strangers below (same code, same moves). **Tried on Dec 30:** twelve players built from Salamence v1.3 and tried against it only, never with the candidate or its twin. By the rule written beforehand ([`../habit/README.md`](../habit/README.md)) **four count, not eight**: 1 opens with Protect, 2 never protects, 4 never switches, 8 attacks the weaker one. The builder stopped there, as the rule says. **Proposal, owner's choice:** the four with 2,550 games each instead of eight with 1,275; same total, same pass line. It speaks for fewer kinds of habit, and it was proposed after seeing these results.
-- **Strangers**: every memory wiped before every game, 12,000 games a side in the simulator at 100 steps. **Pass**: lower end above -2 points. A twin that loses nothing then passes nine times in ten; with 2,000 games it would pass one time in three. This is the one decision taken in the simulator (**owner's choice**: his brief wants decisions from Showdown at full time). It counts only if the shipped memory and adaptation code runs there unchanged, shown by feeding 100 finished Showdown games through both and getting the same memory and the same moves. If that fails, it is played on Showdown: 3,000 games a side, margin -4, about 25 more hours.
-
-## 4. Plays normal (about 15 machine-hours)
-The human-like and the rule-based players of `metagross/panel2` on Showdown (not its older engines, which the brief doesn't ask for): 3,000 games for the candidate and the same 3,000 for the best engine of the four, named at the freeze. **Pass**: lower end of the difference above -3 points. (**Owner's choice**: "at least as good" taken word for word fails an exactly equal candidate half the time, however many games are played.)
-
-## 5. Real ladder (needs the owner's yes, bot accounts, the integrator)
-The candidate and our best engine with the same team on two bot accounts over the same hours, in an order drawn at random: at least 500 games each, then at least 250 best-of-three sets each. Reported raw, and against what the opponents' ratings predict, with intervals grouped by opponent. Today Salamence and Dragonite v1.9 play 11 to 15 ladder games an hour (Tyranitar 19, Metagross 51), so this takes 2 to 4 days with both accounts running side by side.
-- **Pass**: lower end above 0. **Honest warning**: a handful of opponents supply most games, so 500 games leave about ±9 points for each engine and ±9 to ±13 on the difference. Even a candidate ten points better passes only about half the time. Showing 3 points would take about 9,000 to 19,000 games each.
+## 5. Real ladder: not part of this run
+Needs its own yes, bot accounts and the integrator. As planned: at least 500 games each with the same team in random order over the same hours, then 250 best-of-three sets each; **pass** if the lower end of the difference is above 0. That leaves about ± 9 to 13 points, so an edge of one or two can't be shown there.
 
 ## 6. Clean
-Over every game above, on the candidate's side: no illegal choice, fallback, timeout or crash. A choice refused for something no player could see (a hidden trapping ability) is listed, not counted. Every move answered in 1 to 3 s and every preview under 8 s at the engine; the worst times are listed.
+Over every game of bars 1, 3 and 4, on the candidate's side: no illegal choice, fallback, timeout or crash, no move over 3 s, no preview of 8 s or more. The worst times are listed. Until the owner says otherwise, a choice refused for something no player could see counts as illegal, and answers under 1 s break "1 to 3 seconds"; the count without each is printed beside it.
 
-## Hours and order
-Before the ladder about 235 to 325 machine-hours as written, 360 to 450 with A, 425 to 515 with B: on nine machines 1.1 to 1.5, 1.7 to 2.1 or 2.0 to 2.4 days of pure playing. Frozen on January 8, B is over about January 11, and the ladder's 2 to 4 days then end around the 15th. All machines must have the same kind of processor with AMX and VNNI; both engines of a game always share one. Before it, not part of it: 4,100 clean games of the frozen build. Order: the matches of part 1, every machine playing some of each; then parts 2 to 4, the exploiters last. A failed attempt uses up its teams: a second try needs new events, and says that it is the second.
+## Who plays what
+With *n* machines, machine *k* plays units ⌊(k-1)·U/n⌋+1 to ⌊k·U/n⌋ of every job with U units, in this order: `sal-open`, `sal-closed`, `dra-open`, `dra-closed`, `tyr-open`, `tyr-closed`, `met-open`, `met-closed`, `nor`, `str`, `hab`, `ret`; then bar 2, whose runs are dealt out the same way. Bar 1 is read when bar 1 is complete, and so on; no bar waits for another, and no result changes what is played after it.
 
-## Against strong humans (needs the owner's yes)
-Ten invited players with a proven record (top cut at a regional or better, or the ladder's top 100) who know they face a bot, ten best-of-three sets each with open sheets, on two different days, after studying 20 of its games. In half the sets the player picks both teams. 100 sets give about ±10 points: a true 60% is shown only half the time, a true 65% nearly nine times in ten. It is reported by player and by day, not as a pass line.
+**Before the first game:** this file read by the manager as frozen; the 16,000 clean games read; every runner tried in miniature with development teams and other seeds; the readers tried on made-up results; `whole.py` without a difference; the hashes above checked on every machine.
+
+## Against strong humans (needs the owner's yes, not part of this run)
+Ten invited players with a proven record (top cut at a regional or better, or the ladder's top 100) who know they face a bot, ten best-of-three sets each with open sheets, on two different days, after studying 20 of its games. In half the sets the player picks both teams. 100 sets give about ± 10 points: a true 60% is shown only half the time, a true 65% nearly nine times in ten. Reported by player and by day, not as a pass line.
