@@ -1084,3 +1084,8 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Track 5:** rule 2 (best worst case) dropped by its rule, 8.2 ± 0.7 in 100 choices where 10 were needed. Rule 1's value filter removes nothing, so it is plain drawing, which has cost strength before; its price match decides.
 - **Track 1:** deciding engines are now Dragonite v1.12 and Tyranitar v1.10, named before any score.
 - **Clean games of g3:** the latest unit on each of the eight helpers has no fault. Full recount after about 16:00.
+
+## 2026-12-30 11:55: Final test ready to play except for the owner's answer; who gets the helpers at 16:00
+- **Builder reports** (its message, crossing mine of 11:20): miniature of bars 1, 3 and 4 complete, no fault on our side, slowest move 2.36 s, preview 7.07 s; the opponents' live programs, arguments and settings equal to their releases' in all eight matches. Still open: hashes of the network files against the releases' own records, and Dragonite v1.14.1's own preview program, which never started because its book didn't know our teams.
+- **About one answer in six comes in under a second**, so "1 to 3 seconds" read word for word fails for certain. That is one of the four points with the owner.
+- **Helpers after the clean games:** the student's entry test for bar 2 first (6 to 7 hours), unless track 3's repair patch has passed its new audit by then; the repairs then go first, since they decide which build is frozen.
