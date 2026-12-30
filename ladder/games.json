@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T02:19:18.986Z",
+ "updated": "2026-12-30T02:20:25.157Z",
  "versions": [
   {
    "version": "1.0",
@@ -1628,6 +1628,46 @@
   }
  ],
  "games": [
+  {
+   "room": "battle-gen9championsvgc2026regmd-2736295231",
+   "date": "2026-12-30T02:18:21.000Z",
+   "result": "win",
+   "turns": 8,
+   "version": "salamence-1.6",
+   "arm": "side",
+   "bot": "StockvishSalamence",
+   "team": "Recommended S (ladder Snow)",
+   "teamId": "engine/recommended/S",
+   "rating": 2023,
+   "ratingAfter": null,
+   "oppRating": 1781,
+   "opp": "a9e53fc053",
+   "oppBot": true,
+   "ourBrought": [
+    "Ninetales-Alola",
+    "Raichu",
+    "Staraptor",
+    "Ceruledge"
+   ],
+   "oppTeam": [
+    "Regidrago",
+    "Sneasler",
+    "Whimsicott",
+    "Charizard",
+    "Garchomp",
+    "Kingambit"
+   ],
+   "oppBrought": [
+    "Sneasler",
+    "Kingambit",
+    "Charizard",
+    "Regidrago"
+   ],
+   "archetype": "Mega Charizard Y / Basculegion / Kingambit / Regidrago",
+   "replay": null,
+   "file": "replays/battle-gen9championsvgc2026regmd-2736295231.html",
+   "log": "logs/battle-gen9championsvgc2026regmd-2736295231.log"
+  },
   {
    "room": "battle-gen9championsvgc2026regmd-2736292914",
    "date": "2026-12-30T02:11:31.000Z",
