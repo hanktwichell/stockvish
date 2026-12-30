@@ -1,0 +1,157 @@
+|t:|1798668275
+|gametype|doubles
+|player|p1|Stockvishy|101|1988
+|player|p2|Opponent|acetrainerf|2147
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Farigiraf, L50, M|
+|poke|p1|Basculegion, L50, M|
+|poke|p1|Indeedee-F, L50, F|
+|poke|p1|Dragonite, L50, F|
+|poke|p1|Sneasler, L50, F|
+|poke|p2|Salamence, L50, F|
+|poke|p2|Raichu, L50, F|
+|poke|p2|Sylveon, L50, M|
+|poke|p2|Basculegion, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Sneasler, L50, M|
+|teampreview|4
+|
+|t:|1798668284
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|207/207
+|switch|p1b: Dragonite|Dragonite, L50, F|168/168
+|switch|p2a: Raichu|Raichu, L50, F|100/100
+|switch|p2b: Sylveon|Sylveon, L50, M|100/100
+|turn|1
+|
+|t:|1798668288
+|detailschange|p2a: Raichu|Raichu-Mega-Y, L50, F
+|-mega|p2a: Raichu|Raichu|Raichunite Y
+|detailschange|p1b: Dragonite|Dragonite-Mega, L50, F
+|-mega|p1b: Dragonite|Dragonite|Dragoninite
+|move|p1b: Dragonite|Protect|p1b: Dragonite
+|-singleturn|p1b: Dragonite|Protect
+|move|p2a: Raichu|Zap Cannon|p1b: Dragonite
+|-activate|p1b: Dragonite|move: Protect
+|move|p2b: Sylveon|Hyper Voice|p1b: Dragonite|[spread] p1a
+|-activate|p1b: Dragonite|move: Protect
+|-damage|p1a: Kingambit|120/207
+|move|p1a: Kingambit|Iron Head|p2b: Sylveon
+|-supereffective|p2b: Sylveon|1
+|-damage|p2b: Sylveon|1/100
+|
+|upkeep
+|turn|2
+|
+|t:|1798668290
+|move|p2b: Sylveon|Quick Attack|p1b: Dragonite
+|-supereffective|p1b: Dragonite|1
+|-damage|p1b: Dragonite|146/168
+|move|p2a: Raichu|Encore|p1b: Dragonite
+|-start|p1b: Dragonite|Encore
+|move|p1b: Dragonite|Protect||[still]
+|-fail|p1b: Dragonite
+|move|p1a: Kingambit|Kowtow Cleave|p2a: Raichu
+|-crit|p2a: Raichu
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|
+|upkeep
+|
+|t:|1798668293
+|switch|p2a: Sneasler|Sneasler, L50, M|100/100
+|turn|3
+|
+|t:|1798668296
+|switch|p1b: Basculegion|Basculegion, L50, M|210/210
+|move|p2a: Sneasler|Fake Out|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|108/207
+|move|p2b: Sylveon|Hyper Voice|p1b: Basculegion|[spread] p1a,p1b
+|-damage|p1a: Kingambit|20/207
+|-damage|p1b: Basculegion|113/210
+|cant|p1a: Kingambit|flinch
+|
+|upkeep
+|turn|4
+|
+|t:|1798668298
+|move|p2a: Sneasler|Dire Claw|p1b: Basculegion
+|-resisted|p1b: Basculegion|1
+|-damage|p1b: Basculegion|53/210
+|-status|p1b: Basculegion|psn|[from] ability: Poison Touch|[of] p2a: Sneasler
+|move|p1b: Basculegion|Liquidation|p2b: Sylveon
+|-damage|p2b: Sylveon|0 fnt
+|faint|p2b: Sylveon
+|move|p1a: Kingambit|Iron Head|p2a: Sneasler
+|-damage|p2a: Sneasler|16/100
+|
+|-damage|p1b: Basculegion|27/210 psn|[from] psn
+|upkeep
+|
+|t:|1798668299
+|switch|p2b: Kingambit|Kingambit, L50, F|100/100
+|turn|5
+|
+|t:|1798668302
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p2b: Kingambit|Sucker Punch|p1a: Kingambit
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|0 fnt
+|faint|p1a: Kingambit
+|
+|-damage|p1b: Basculegion|1/210 psn|[from] psn
+|upkeep
+|
+|t:|1798668302
+|switch|p1a: Sneasler|Sneasler, L50, F|155/155
+|turn|6
+|
+|t:|1798668305
+|move|p2a: Sneasler|Protect|p2a: Sneasler
+|-singleturn|p2a: Sneasler|Protect
+|move|p1b: Basculegion|Aqua Jet|p2a: Sneasler
+|-activate|p2a: Sneasler|move: Protect
+|move|p1a: Sneasler|Close Combat|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-enditem|p2b: Kingambit|Chople Berry|[eat]
+|-enditem|p2b: Kingambit|Chople Berry|[weaken]
+|-damage|p2b: Kingambit|0 fnt
+|-unboost|p1a: Sneasler|def|1
+|-unboost|p1a: Sneasler|spd|1
+|faint|p2b: Kingambit
+|-damage|p1a: Sneasler|140/155|[from] item: Life Orb
+|
+|-damage|p1b: Basculegion|0 fnt|[from] psn
+|faint|p1b: Basculegion
+|upkeep
+|
+|t:|1798668305
+|switch|p1b: Dragonite|Dragonite-Mega, L50, F|146/168
+|turn|7
+|
+|t:|1798668307
+|move|p2a: Sneasler|Close Combat|p1a: Sneasler
+|-resisted|p1a: Sneasler|1
+|-damage|p1a: Sneasler|7/155
+|-unboost|p2a: Sneasler|def|1
+|-unboost|p2a: Sneasler|spd|1
+|move|p1a: Sneasler|Rock Slide|p2a: Sneasler
+|-resisted|p2a: Sneasler|1
+|-damage|p2a: Sneasler|0 fnt
+|faint|p2a: Sneasler
+|-damage|p1a: Sneasler|0 fnt|[from] item: Life Orb
+|faint|p1a: Sneasler
+|
+|win|Stockvishy
