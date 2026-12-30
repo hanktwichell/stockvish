@@ -3465,3 +3465,5 @@ Rule and frozen build: [`../student/README.md`](../student/README.md). 30 runs o
 
 - **The manager's rule replaces mine for that count** (20:49, messages crossed, nothing built yet): under one third recovered: stop; one third or more: the 4,000 games (seed 930200), then 16,000 at 99%. The script is committed before the count, and it must be shown that `infer.js` never sees the true sets. The ceiling was recounted: +1.52 ± 1.49; not above 0 at 99%.
 - The student's test is read only after helpers 1 and 3 both show `e8af004493aa4d5b`; if they differ, the manager is told before any look.
+
+- **Final word on the bar** (manager, 20:50, after both messages had crossed; nothing built or counted yet): **one half**, not one third. The other conditions stay.
