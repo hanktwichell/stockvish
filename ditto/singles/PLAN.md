@@ -338,3 +338,13 @@ So **games played on by the policy misjudge moves**, though their results come n
 - `deeds`' reading "neither the better judge nor more lines helps" is not to be relied on either; only searched games and matches are.
 - `quick` games teach whole positions, not moves: no second round of them. It fits that `h6` judged better and played no better.
 - Next: the network learns from games with a search at each choice, and those must become cheaper. First, where the time of a line goes.
+
+### Round 9 and `h7`: more whole games between searching players (Dec 30, 17:15 UTC)
+
+Where a line's time goes (`clock`, new): of some 200 µs the network has 170, the battle's step 5, the damage table 8. The matrix routine now uses registers of sixteen where the machine has them: some 15 to 20% less a look, every figure the same to the last bit
+(3,995 positions, hash of all values). No lever by itself.
+**The lever is games an hour**: choices at 100 lines, one in five at 600, and only those teach the policy (`selfplay ... FAST EACH`): some 3,600 games an hour against 1,800 at 400 lines throughout. Both sides search, unlike `quick`.
+`then7.sh` runs by itself: 80 files of 500 games (`gen9.sh`, some 11 hours, 1.8 million positions) -> `h7` from `h5`, two passes over round 9 (01 to 79), `around`, rounds 7 and 8, at 1e-3; no `quick` games -> judge -> match (`mh7.sh`).
+**Rule, before any of its games**: judged beside `h5`: result loss on `g9-80`, `g8-40`, `g7-40`, `g6-24`, `g5-8` and distance on `truth`'s positions; one better with its whole range, neither worse with its whole range.
+Then 1.5's exact spec with either network at 0.3 s, two runs of 6,600 s (seeds 12001-12004, 12101-12104), the second only if the first is not below 50%, read together: whole 95% interval above 50%, clean local server run, `cargo test`: 1.6. No added games.
+The judge let `h6` through and the match did not: the judge only saves matches that cannot be won, the match decides.
