@@ -3209,3 +3209,8 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - **What it can't rule out:** a fault as rare as the two of the strength test (one in 16,000 games a side) would have been missed three times in four.
 - **Fresh teams** for a possible second strength test, not drawn: 116 new sixes since Dec 24 that are neither known nor in Dec 29's draw (69 of them from Dec 29's events). Showdown rejects about a ninth, and the 21 it rejected yesterday are among them, so about 90 usable today.
 - **Wide round 1** was ordered at 02:10 on helpers 1 to 8, commit `22b98eaa6`, rule and seeds as written on Dec 29. One look when all eight matches are there.
+
+### 02:16 UTC, Dec 30: strong habit players: rule before anything is built
+
+- The manager accepted the clean games (its own recount) and puts the final test's page to the owner itself; nothing of the final test is played before the owner's own words, and the 100 teams stay locked. Asked of me meanwhile: the strong habit players, then the student exploiter, on older engines only, with the measure of "strong" written down first.
+- Rule: [`../habit/README.md`](../habit/README.md). Strong = 40% or more against the engine it is built from (Salamence v1.3); a real difference = that engine keeps the habit by itself at most 80 times in 100. New question the page didn't ask: whether knowing the habit is worth at least the 2.5 points the final test needs to see.
