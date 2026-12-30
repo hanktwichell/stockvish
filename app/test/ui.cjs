@@ -367,7 +367,7 @@ const { base, SITE, start, ready, think } = require('./serve.cjs');
     assert.equal((await logged()).length, first.length);
     // On to the next game: its preview knows the score and marks the pick you made last time.
     const setLine = await page.locator('#record-status').innerText();
-    await page.click('#record-status [data-next-game]');
+    assert.equal(await page.evaluate(() => { document.querySelector('#record-status [data-next-game]').click(); return document.querySelector('#preview-results').innerHTML; }), '', 'the last preview goes at once');
     await page.waitForSelector('#preview-results .notice:has-text("From your notes")', { timeout: 240000 });
     const nextLine = await page.locator('#preview-results .notice').innerText();
     assert.match(nextLine, /^(Game \d|New set)/, nextLine);
