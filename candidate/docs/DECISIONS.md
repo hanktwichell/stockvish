@@ -169,3 +169,6 @@ Log, "Four decisions of the manager's after v1.5 was frozen". **Who:** manager, 
 
 ## Dec 29, 21:12 and 21:22: after the strength test: repair, ladder-steps check, clean games, wide rounds
 - **Evidence:** 50.78 ± 0.68 against Salamence v1.6, recounted by the manager. **What:** the two faults are repaired; the strength result counts for the repaired build only on three conditions ([`../repair/README.md`](../repair/README.md)); then the ladder-steps check, 4,000 clean games, and the wide rounds by their written rule, over by Jan 4. A winner of the rounds enters only with a Showdown check, clean games and a strength test at 99% on new teams, all by Jan 7. **Rejected:** a new lever; arguing on Jan 7 about anything unfinished. **Who:** the manager.
+
+## Dec 30, 08:20: the wide rounds are closed; g3 is the candidate
+- **Evidence:** round 2's network 50.52 ± 0.64 against its start, needed a lower end above 50.5. **What:** no match at one second, no second strength test; `g3` is the build to be frozen. **Rejected:** taking round 1's network (51.19) to the match instead: picking after the look. **Who:** by the rule of Dec 29.

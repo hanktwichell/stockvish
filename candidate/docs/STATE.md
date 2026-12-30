@@ -1,11 +1,11 @@
 # Garchomp: state
 
-Updated: 2026-12-30 06:20 UTC
+Updated: 2026-12-30 08:22 UTC
 Branch: `claude/youthful-thompson-ap1qo2` · Folder: `candidate/` · Session: the Garchomp builder ("Stockvish Engine - Garchomp")
 
 ## In short
 Garchomp is the attempt to build the strongest VGC doubles bot. **It beats the newest Salamence (v1.6), by a little:** 50.78 ± 0.68 [50.09, 51.46] over 16,000 games in real Showdown on 75 fresh teams, first try, recounted by the manager (Dec 29). The only wording to use: "The build of `0afe0c6af` beats Salamence v1.6 on fresh teams at 2 s on machines with AMX, by 0.8 ± 0.7 points, both sheet kinds together. Closed sheets alone: not shown." That is about one game in 130. It isn't the final test and not a version yet; nothing is shown against people, nor at the ladder machine's number of steps (50.66 ± 0.69, missed by a hair).
-**13 levers have failed, 1 is kept** (the small network after eight rounds of self-play, `r8`, `dcc70495`: 51.54 ± 0.65 against Salamence's at one second in the simulator). Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply, telling an engine in time, rehearsing plans at preview, the wide network as a teacher, the taught wide network itself (`w4`). Numbers: [`LOG.md`](LOG.md).
+**14 levers have failed, 1 is kept** (the small network after eight rounds of self-play, `r8`, `dcc70495`: 51.54 ± 0.65 against Salamence's at one second in the simulator). Failed: planning for an opponent who can't see our sets, the judge taught from finished games, averaging judges at preview, the habit reader, keeping what won before, the three switches, drawing moves, longer searches in training games, answering everybody's likeliest reply, telling an engine in time, rehearsing plans at preview, the wide network as a teacher, the taught wide network itself (`w4`), the wide network's own practice games. Numbers: [`LOG.md`](LOG.md).
 **The final test as written: about 1 in 100 for bar 1, well under 1 in 100 for all six** ([`FINAL_TEST.md`](FINAL_TEST.md)). Bar 2 is not met (exact copy: 65.9 ± 1.6 against us, 59 when we draw our moves; allowed: 55) and no way is known that keeps bar 1.
 The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at the least; aim and six bars are unchanged. Eight helper sessions, no more.
 
@@ -15,17 +15,16 @@ The owner wants the best bot by Jan 8 to 14, better than the newest Salamence at
 
 **4,100 clean games of `g3`: no fault** (Dec 30, 02:08), no turn mended or odd, slowest move 2,448 ms, preview 6,966 ms. Raw: `results/phase1/clean3/`.
 
-**Wide round 1 goes on** (Dec 30, 05:13): its network `cb68851a` scores 51.19 ± 0.64 against its parent `w4` at 48 steps a move; needed 50.5. **Running since about 05:20: wide round 2** ([`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)) on helpers 1 to 8, commit `dfaf1e213`: `LEARNER=8 candidate/lab/rounds/wideround.sh /root/swarm claude/garchomp-helper-N N 2 claude/garchomp-helper-8/wr1.bin:cb68851a`. Nobody opens `wr.2.match.N.txt` before all eight are there; then commit them raw to `results/phase1/wide2/` and look once: `python3 candidate/lab/rounds/wideround.py 2 DIR`. Lower end above 50.5, else closed.
+**The wide rounds are closed** (Dec 30, 08:20, [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md)): round 1 51.19 ± 0.64, round 2 50.52 ± 0.64 [49.89, 51.16] against their start `w4`, needed a lower end above 50.5. No match at one second, no second strength test: **`g3` is the candidate.** The eight helpers are idle and wait for the manager.
 
 **On machine 0, meanwhile:**
 - **Strong habit players** ([`../habit/`](../habit/README.md)): **stopped by the rule** (Dec 30, 06:20): only four of twelve count (1, 2, 4, 8), six were needed. Using the four is a change of the final test, the owner's choice. No Showdown games of them until then.
 - **The student exploiter** ([`../student/`](../student/README.md)): tuned and frozen; its one test (12,000 games against Metagross v0.2) runs since 06:16 in `S/student/test`, about three hours. One look: `python3 candidate/student/read.py S/student/test/student.txt S/student/test/twin.txt`, raw committed first.
-- **If helper 1 has too little disk for the learning step** (its session may not delete; the owner has been asked there): start helper 8 and then helper 1 again with `LEARNER=8` in front of the same command, from the newest commit. Tried in miniature with two makers: runs through, and helper 1 passes the network on to the others.
 - **The final test's page is with the owner**, put to them by the manager. No game of it before their own words.
 
 **Next, in the manager's order (21:12 and 21:22):**
 1. The clean games: done.
-2. The wide rounds by [`WIDE_ROUNDS.md`](WIDE_ROUNDS.md), word for word; seeds and shards committed before the first step; start by Jan 2, over by Jan 4. A winner replaces the build only after a Showdown check, clean games and a strength test at 99% on teams that turned up after Dec 29's draw, all read by Jan 7. If anything is missing then, `g3` is the candidate.
+2. The wide rounds: closed on Dec 30.
 3. [`FINAL_TEST.md`](FINAL_TEST.md) finished by the evening of Dec 30.
 4. About Jan 8: freeze.
 

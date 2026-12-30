@@ -3281,3 +3281,13 @@ Against an older Salamence (the bench's, 50 steps; the student 250), 8 runs of 2
 - **Expected** seven to nine that count; it was four (1, 2, 4, 8). The small trial had already hinted that 10, 11 and 14 would fall. Habit 8 passes by 0.7 points, well inside its interval.
 - **There is something to read:** the told one gains +7.35 ± 1.14 over the four, all four together; needed was a lower end above 2.5. That is about the most a reader could know, from the first turn on; one that has to learn the habit gets less.
 - **What follows:** the rule says report and stop, and no habit is changed, softened or replaced after its games. So bar 3's habit half has no eight strong players, and the 100 Showdown games a player are not played. Using the four instead of eight would be a change of the final test made after seeing these numbers; only the owner can say yes to it. The candidate and its twin have met none of them.
+
+
+### Wide round 2: 50.52 ± 0.64, CLOSED, 08:20 UTC
+
+16,000 quick games (48 steps a move) of round 2's network `0edf09ba` against `w4` (`6d5bda3a`), read once: **50.52 ± 0.64 [49.89, 51.16]**. The rule needed a lower end above 50.5. **Closed: the match at one second against `r8` is not played, and `g3` stays the build.** Raw: `results/phase1/wide2/` (committed first, `730afe4b7`); `python3 candidate/lab/rounds/wideround.py 2 candidate/results/phase1/wide2`. Machines 49.4 to 51.6.
+
+- **Expected:** passes 60%. It isn't even shown better than the start. Round 1's network had 51.19 ± 0.64 against the same `w4`; whether round 2 made it worse or round 1 was lucky can't be told apart (the difference, 0.67, has an interval of about ± 0.9).
+- **Not done:** sending round 1's network to the match instead. The rule asks for both rounds, and choosing the better of two after the look would be picking.
+- **What it says:** 2.4 million practice games by a better judge bring at most about a point at quick speed. More self-play has now stopped helping the wide network too, as it had the small one after eight rounds.
+- **Count: 14 levers failed, 1 kept** (the manager counts one more).

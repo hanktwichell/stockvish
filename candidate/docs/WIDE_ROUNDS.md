@@ -47,3 +47,7 @@ Then, only if both are passed: 16,000 games at one second against `r8`; its seed
 **What it doesn't say:** 48 steps a move, against its own parent. `w4` had 50.35 ± 0.65 against `r8` at one second, so nothing here shows that it beats the network in our build.
 
 **Round 2** as in the table above: shards 22001 to 22120, player and start `cb68851a`, learning on helper 8 (seed 22), then 16,000 quick games against `w4`, seeds 57001 to 57008. It goes on only if the lower end is above 50.5.
+
+## Round 2: closed (Dec 30, 08:20 UTC, read once)
+
+**50.52 ± 0.64 [49.89, 51.16]** over 16,000 quick games of `0edf09ba` against `w4`; needed a lower end above 50.5. The idea is closed: no match at one second, no third round, and round 1's network isn't sent in its place. Raw: `../results/phase1/wide2/`. `g3` with `r8` stays the build.
