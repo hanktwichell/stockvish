@@ -21,3 +21,14 @@ Our search against Salamence with v1.5's battle network (that of v1.6), everythi
 Arms: `mg` as we are; `hysm` their value, our first guesses at the choices; `hyms` our value, their first guesses; `hyss` both theirs. `run.sh`.
 - `mg` level (range reaches 50%): the gap is not in the networks or search at equal steps but in speed without matrix tiles or in the harness side; look there.
 - Otherwise the part whose arm gains clearly over `mg` on the same pairs is what v0.5 trains. Both clear: the larger. Neither alone but `hyss` clear: both. None: our search.
+
+**Result (Dec 30, 23:25 UTC, 600 pairs an arm):**
+
+| Arm | Against Salamence | Over `mg`, same pairs |
+|---|---|---|
+| `mg` | 46.4 ± 2.4 | |
+| `hysm`, their value | 46.8 ± 2.4 | +0.3 ± 3.3 |
+| `hyms`, their first guesses | 46.8 ± 2.3 | +0.3 ± 3.2 |
+| `hyss`, both | 50.5 ± 2.4 | **+4.1 ± 3.3** |
+
+`mg` is not level, neither part alone helps, both together do: by the rule v0.5 trains value and first guesses together. With both our search is level with theirs. Goes on in `../scale/README.md`.

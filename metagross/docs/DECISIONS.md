@@ -88,3 +88,7 @@ opponents who return are a different case.
 ## 2026-12-30 · Ladder opponents' choices stay out, their previews go in as v0.4 (session, by the rules set beforehand)
 **Outcome:** `people=ladder:plean=0.4` failed its repeat (strong engines -2.9 ± 1.7, limit -2). `pk=0.5` passed the full-time test for harm (+0.8 [-4.4, +6.1]); its gain on the ladder is an estimate by our own network
 (+2.2 ± 1.2 and +1.4 ± 0.3 points), not games won. v0.4 = v0.3 + `pk=0.5` + the Imprison repair, for the normal ladder, posted on PR 3 for the integrator's checks (owner: "keep going until v0.4 is on the ladder").
+
+## 2026-12-30 · v0.5 trains the network on far more self-play (session, by the swap test's rule)
+**What:** `../exp/scale/README.md`: up to three rounds of 300,000 games. Reopens "more self-play gives nothing": those trials were small (at most 125,000 games, 4,000 steps).
+**Why:** with both of Salamence's networks our search is level with it (+4.1 ± 3.3); its own gain came from 900,000 games. Its method and its list of teams are used, none of its networks or games.

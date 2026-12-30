@@ -29,7 +29,12 @@ fn main() {
     // Those turns are not recorded: their outcome would include a move the search would not make. What follows is recorded as ever, so
     // the network learns to judge positions that its own play would not have reached, with values that are still its own play's.
     let (open, openp) = (get("open", 0.0) as usize, get("openp", 0.5));
-    let hnet: Option<String> = a[7..].iter().find_map(|x| x.strip_prefix("hnet=")).map(str::to_string);
+    // hnet may be given more than once: each such game draws one of them.
+    let hnet: Vec<String> = a[7..].iter().filter_map(|x| x.strip_prefix("hnet=")).map(str::to_string).collect();
+    // more=FILE:SHARE: each side's team comes from that file instead, with that chance (may be given more than once). odd: percent of
+    // previews played at random from all legal ones.
+    let more: Vec<(Vec<_>, f64)> = a[7..].iter().filter_map(|x| x.strip_prefix("more=")).map(|x| { let (f, s) = x.rsplit_once(':').expect("more=FILE:SHARE"); (vgc::team::parse_team_file(&std::fs::read_to_string(f).unwrap()).unwrap(), s.parse().unwrap()) }).collect();
+    let odd = get("odd", 15.0) as u32;
     // starts=FILE: a share `startp` of the games does not begin at the team preview but from one of these positions (src/starts.rs), drawn anew each game.
     let starts: Vec<Battle> = a[7..].iter().find_map(|x| x.strip_prefix("starts=")).map_or(vec![], metagross::starts::load);
     let startp = get("startp", 0.5);
@@ -37,25 +42,31 @@ fn main() {
     let next = AtomicUsize::new(0);
     let t0 = Instant::now();
     let sum = Mutex::new([0f64; 8]);
-    std::thread::scope(|sc| for _ in 0..threads { let (out, next, sum, teams, p, q, name, hnet, starts) = (&out, &next, &sum, &teams, &p, &q, &a[1], &hnet, &starts); sc.spawn(move || {
+    std::thread::scope(|sc| for _ in 0..threads { let (out, next, sum, teams, p, q, name, hnet, starts, more) = (&out, &next, &sum, &teams, &p, &q, &a[1], &hnet, &starts, &more); sc.spawn(move || {
         let mut judge = player::judge(name);
-        let mut other = hnet.as_ref().map(|h| player::judge(h));
+        let mut others: Vec<_> = hnet.iter().map(|h| player::judge(h)).collect();
         loop {
             let g = next.fetch_add(1, Ordering::SeqCst);
             if g >= games { break; }
             let mut r = Xoshiro::new(seed.wrapping_mul(1_000_003).wrapping_add(g as u64));
-            let (x, y) = (r.random(teams.len() as u32) as usize, r.random(teams.len() as u32) as usize);
-            let b0 = Battle::new([&teams[x].1, &teams[y].1]);
+            let mut team = || {
+                let mut z = if more.is_empty() { 1.0 } else { r.next_f64() };
+                for (l, s) in more { if z < *s { return &l[r.random(l.len() as u32) as usize].1 } z -= s; }
+                &teams[r.random(teams.len() as u32) as usize].1
+            };
+            let (x, y) = (team(), team());
+            let b0 = Battle::new([x, y]);
             let given = !starts.is_empty() && r.next_f64() < startp as f64;
             let mut b = if given { starts[r.random(starts.len() as u32) as usize] } else {
             let f = preview::preview(judge.as_mut(), &[(1.0, b0)], 0, Duration::ZERO, p, psub, r.next_u64());
-            let mut pick = |m: &[(vgc::sim::choice::TeamChoice, f32)]| if r.random(100) < 15 { m[r.random(m.len() as u32) as usize].0 } else { preview::take(m, 0.0, &mut r) };
+            let mut pick = |m: &[(vgc::sim::choice::TeamChoice, f32)]| if r.random(100) < odd { m[r.random(m.len() as u32) as usize].0 } else { preview::take(m, 0.0, &mut r) };
             let picks = [pick(&f.mix), pick(&f.theirs)];
             preview::start(&b0, picks, r.next_u64()) };
             let mut gr = Xoshiro::new(r.next_u64());
             let mut hist: Vec<(Battle, [Vec<(Choice, f32)>; 2], f32, bool)> = vec![];
             let mut n = 0;
             let dev = if !given && open > 0 && r.next_f64() < openp as f64 { 1 + r.random(open as u32) as usize } else { 0 };
+            let who = if others.len() > 1 { r.random(others.len() as u32) as usize } else { 0 };
             while !b.ended && n < 200 {
                 n += 1;
                 let l = [0, 1].map(|s| b.legal_choices(s, true));
@@ -67,7 +78,7 @@ fn main() {
                     for s in 0..2 { ch[s] = if r.next_f64() < eps as f64 { l[s][r.random(l[s].len() as u32) as usize] } else { take(&m[s], 0.0, &mut r) } }
                     let mut off = false;
                     if n <= dev {
-                        let pri = other.as_mut().map(|o| o.see(&b, true));
+                        let pri = others.get_mut(who).map(|o| o.see(&b, true));
                         for s in 0..2 { if r.random(2) == 0 { off = true; ch[s] = match &pri { Some(x) if x.legal[s].len() == l[s].len() => x.legal[s][draw(&x.prior[s], &mut r)], _ => l[s][r.random(l[s].len() as u32) as usize] } } }
                     }
                     if !off { hist.push((b, m, f.value, deep)); }

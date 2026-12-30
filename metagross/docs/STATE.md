@@ -1,6 +1,6 @@
 # Metagross: state
 
-Updated: 2026-12-30 22:00 UTC
+Updated: 2026-12-30 23:29 UTC
 Branch: `claude/nice-allen-92zq92` · Folder: `metagross/` · Session: title not given
 
 ## In short
@@ -30,8 +30,9 @@ v1.9's ladder program. The integrator reports a standing rule from the owner: a 
 question; post commit, player line, settings and files on PR 3, and test at the speed of a machine without AMX (the ladder's has none).
 
 ## Running now
-**v0.5** (user, Dec 30: go on after v0.4): what the newest engines beat us with, [`../exp/swap/README.md`](../exp/swap/README.md) (records, plan, rule). Running since 21:59 UTC: `exp/swap/run.sh 6900` in the background, about 105 minutes; the same command goes on after a stop; it needs `/home/user/w/swap`
-(main's `engine` and `salamence` at `8b0896f8` with a copy of `metagross/`, `panel` built). Then `python3 exp/swap/score.py`.
+**v0.5** (user, Dec 30: go on after v0.4). The swap test named our network, value and first guesses together, as the gap to the newest engines ([`../exp/swap/README.md`](../exp/swap/README.md)).
+Running since 23:29 UTC Dec 30: self-play on a larger scale, [`../exp/scale/README.md`](../exp/scale/README.md) (plan and rule). `exp/scale/run.sh 1` in the background, a bit over two hours a round, longer than a background
+command may run: start the same command again until it prints "match 1". Progress in `data/scale/log.txt`. Needs `data/pool` (`pools.py`, from `salamence/train/pool` on `main`) and `data/train_teams.txt`.
 
 **Learning from ladder games** is finished ([`../exp/ladder/README.md`](../exp/ladder/README.md)): `nets/ladder.bin` failed its repeat and is off; the preview model (`pk=0.5`) is v0.4.
 
