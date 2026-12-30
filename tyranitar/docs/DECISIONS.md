@@ -551,3 +551,14 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
   game with the all-sets arm (58.1% ± 4.4).
 - The part with the largest gain is predicted better next; if none stands out by more than the error, say so and choose by what can still be learned
   about it.
+
+## 2026-12-30: stat points next, not items or moves (session, by the rule fixed beforehand)
+- One true part against v1.13, hidden, 480 games each: items 50.2% ± 4.5, moves 53.3 ± 4.5, nature and stat points 53.3 ± 4.5 (whole set 58.1 ± 4.4).
+  No part stands out by more than the error.
+- So chosen by what can still be learned: move guesses are already near what the team book allows; stat points are not inferred at all in open-sheet
+  games.
+
+## 2026-12-30: what stat points are worth with open sheets; rule fixed beforehand (session)
+- v1.13 told their true stat points against v1.13, open sheets, 800 games, 2 s, seeds 146001-146020.
+- 53% or more: build stat-point inference from the battle (damage, speed order) for open-sheet games. Below: stop work on hidden sets, move to another
+  part of the engine, and tell the owner.
