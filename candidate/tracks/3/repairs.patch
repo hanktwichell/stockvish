@@ -1,7 +1,7 @@
 From 9912b22f327885b9a2cdc8ec9253a9f6d2794122 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 30 Dec 2026 10:14:12 +0000
-Subject: [PATCH 1/4] Dragonite c9e44f272: Leech Seed, Glaive Rush, binding
+Subject: [PATCH 1/6] Dragonite c9e44f272: Leech Seed, Glaive Rush, binding
  moves, Curse, Destiny Bond
 
 ---
@@ -350,13 +350,12 @@ index 0b52c8fb5..2741fbd2c 100644
 2.43.0
 
 
-From 27ef68d371e4d2b5f4a35eb936878cf2bde567d4 Mon Sep 17 00:00:00 2001
+From 816a992143d21ed28586b5b1dad1908616a936ff Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 30 Dec 2026 10:14:25 +0000
-Subject: [PATCH 2/4] In-battle formes (Palafin-Hero, Mimikyu-Busted,
+Subject: [PATCH 2/6] In-battle formes (Palafin-Hero, Mimikyu-Busted,
  Aegislash-Blade) are kept by the rebuild
 
-Claude-Session: https://claude.ai/code/session_012Cc21VU5t4kdaYSJ9KzsBK
 ---
  engine/src/position.rs | 16 +++++++++++++++-
  1 file changed, 15 insertions(+), 1 deletion(-)
@@ -397,91 +396,214 @@ index 2741fbd2c..482fc1882 100644
 2.43.0
 
 
-From 02b3db3e608a49e68db4e53cb1e5f850e14791f9 Mon Sep 17 00:00:00 2001
+From b8c8806e0f4650da673d7a2f707f753bae9ca230 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Wed, 30 Dec 2026 10:14:25 +0000
-Subject: [PATCH 3/4] A shown percentage is rebuilt as the middle of its range,
- not the bottom
+Date: Wed, 30 Dec 2026 10:52:45 +0000
+Subject: [PATCH 3/6] A shown percentage is rebuilt as the middle of its range;
+ an exact half or fifth as that (with Dragonite 87560e141)
 
-Claude-Session: https://claude.ai/code/session_012Cc21VU5t4kdaYSJ9KzsBK
 ---
- engine/src/position.rs | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ engine/harness/state.js |  2 ++
+ engine/src/position.rs  | 36 +++++++++++++++++++++++++++++++++++-
+ 2 files changed, 37 insertions(+), 1 deletion(-)
 
+diff --git a/engine/harness/state.js b/engine/harness/state.js
+index 87a35fa25..718bb69fb 100644
+--- a/engine/harness/state.js
++++ b/engine/harness/state.js
+@@ -227,6 +227,8 @@ function oppSide(tracker, sideId, mode, sheet, inference, pickedSize) {
+       revealed: !!(mon && mon.revealed),
+       brought: mon && mon.revealed ? 1 : (nUnrevealed ? unrevealedBrought / nUnrevealed : 0),
+     };
++    // Showdown marks a shown 50% or 20% that is exactly that (or less): "50/100y", "20/100r"
++    if (mon && !mon.exact && ((mon.hpTag === 'y' && mon.hp === 50) || (mon.hpTag === 'r' && mon.hp === 20))) out.hpExact = true;
+     if (sh && sh.nature) out.nature = toID(sh.nature);
+     if (tracker.midTurn && mon && mon.slot !== null) out.acted = !!mon.actedThisTurn;
+     const tf = transformOf(mon);
 diff --git a/engine/src/position.rs b/engine/src/position.rs
-index 482fc1882..6032b2eed 100644
+index 482fc1882..d6875c21e 100644
 --- a/engine/src/position.rs
 +++ b/engine/src/position.rs
-@@ -660,7 +660,11 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+@@ -461,6 +461,21 @@ fn link_commander(b: &mut Battle) {
+     }
+ }
+ 
++/// The HP behind a percentage. Showdown (Champions) shows floor(100 * hp / maxhp): the middle of the HPs shown as `pct`.
++/// The lowest of them ate a Sitrus Berry at a "50%" above half. `exact`: Showdown marked it as no more than `pct`.
++fn hp_shown_as(pct: f64, maxhp: u16, exact: bool) -> u16 {
++    let max = maxhp as f64;
++    if exact || pct.fract() != 0.0 {
++        return (pct * max / 100.0).round() as u16;
++    }
++    // (whole numbers throughout: 7 * 100 / 100 in floating point can land a hair above 7)
++    let (p, m) = (pct.clamp(0.0, 100.0) as u32, maxhp as u32);
++    // (1% also stands for anything under it)
++    let lo = if p <= 1 { p } else { (p * m).div_ceil(100) };
++    let hi = (((p + 1) * m).div_ceil(100).max(1) - 1).min(m);
++    ((lo + hi.max(lo) + 1) / 2) as u16
++}
++
+ /// Who planted a Leech Seed or bound a Pokémon (Whirlpool...), once both sides are built: a slot the state's sender
+ /// doesn't know is the first one with a living Pokémon in it.
+ fn link_sources(b: &mut Battle) {
+@@ -660,7 +675,8 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
              if let Some(hp) = p.get("hp").and_then(|x| x.as_i64()).filter(|_| p.get("hpPercent").is_none()) {
                  m.hp = hp.clamp(0, m.maxhp as i64) as u16;
              } else if let Some(pct) = p.get("hpPercent").and_then(|x| x.as_f64()) {
 -                let hp = (pct / 100.0 * m.maxhp as f64).round() as i64;
-+                // Showdown shows floor(100 * hp / maxhp): the middle of the values that show as this (not the lowest, which
-+                // ate a Sitrus Berry at "50%" and knocked out what had survived)
-+                let max = m.maxhp as f64;
-+                let (lo, hi) = ((pct * max / 100.0).ceil(), (((pct + 1.0) * max / 100.0).ceil() - 1.0).min(max));
-+                let hp = ((lo + hi.max(lo)) / 2.0).round() as i64;
++                let exact = p.get("hpExact").and_then(|x| x.as_bool()).unwrap_or(false);
++                let hp = hp_shown_as(pct, m.maxhp, exact) as i64;
                  m.hp = if pct > 0.0 { hp.clamp(1, m.maxhp as i64) as u16 } else { 0 };
              }
              m.fainted = p.get("fainted").and_then(|x| x.as_bool()).unwrap_or(false) || m.hp == 0;
-@@ -1112,4 +1116,17 @@ mod tests {
+@@ -1112,4 +1128,22 @@ mod tests {
          }
      }
  
-+    /// A percentage is the floor of the real share: 113 of 224 shows as 50, and must not be rebuilt at half or under.
++
++    /// Every percentage comes back as an HP shown as that percentage, and above half unless marked as exactly half.
 +    #[test]
 +    fn a_percentage_is_the_middle_of_its_range() {
-+        for (pct, max, ok) in [(50.0f64, 224u32, 113..=114u32), (100.0, 224, 224..=224), (1.0, 189, 2..=3), (99.0, 150, 149..=149)] {
-+            let lo = (pct * max as f64 / 100.0).ceil();
-+            let hi = (((pct + 1.0) * max as f64 / 100.0).ceil() - 1.0).min(max as f64);
-+            assert!(ok.contains(&(((lo + hi.max(lo)) / 2.0).round() as u32)), "{pct} of {max}");
++        for max in 60..=260u32 {
++            for hp in 1..=max {
++                let pct = (100 * hp / max).max(1);
++                let got = hp_shown_as(pct as f64, max as u16, false) as u32;
++                assert!((100 * got / max).max(1) == pct || max < 100, "{hp}/{max} {pct}% -> {got}");
++                assert!(got.abs_diff(hp) <= 2, "{hp}/{max} -> {got}");
++                assert_eq!(got == max, hp == max || max < 100 && got == max);
++            }
++            if max > 100 {
++                assert!(hp_shown_as(50.0, max as u16, false) as u32 * 2 > max);
++            }
++            assert_eq!(hp_shown_as(50.0, max as u16, true) as u32, (max + 1) / 2);
 +        }
-+        let b = one(serde_json::json!({"species": "Farigiraf", "active": 0, "hpPercent": 50, "moves": ["protect"]}));
-+        let m = &b.sides[0].mons[0];
-+        assert!(m.hp * 2 > m.maxhp && m.hp * 100 / m.maxhp == 50, "{} of {}", m.hp, m.maxhp);
 +    }
-+
  }
 -- 
 2.43.0
 
 
-From 1a78b1342767d4df7d5faf0f8a88d7536ca1e5b1 Mon Sep 17 00:00:00 2001
+From 17bc894b495862143944bc0f57579ab81236308c Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
-Date: Wed, 30 Dec 2026 10:14:25 +0000
-Subject: [PATCH 4/4] A Mega with Trace keeps what it copied
+Date: Wed, 30 Dec 2026 10:52:45 +0000
+Subject: [PATCH 4/6] A Mega with Trace keeps what it copied, not the ability
+ it had before (with Dragonite 87560e141)
 
-Claude-Session: https://claude.ai/code/session_012Cc21VU5t4kdaYSJ9KzsBK
 ---
- engine/src/position.rs | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ engine/src/position.rs | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
 diff --git a/engine/src/position.rs b/engine/src/position.rs
-index 6032b2eed..bda312cea 100644
+index d6875c21e..ab327a39c 100644
 --- a/engine/src/position.rs
 +++ b/engine/src/position.rs
-@@ -625,7 +625,8 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
-                     // Intimidate on switch-in, then Mega Salamence's Aerilate)
+@@ -632,15 +632,17 @@ pub fn from_json_sampled(v: &Value, mut r: Option<&mut Xoshiro>) -> Result<Posit
+             if let Some(cid) = d.species_id(cur) {
+                 if cid != m.species && d.sp(cid).is_mega {
+                     let sp = d.sp(cid);
++                    let before = d.sp(m.species);
+                     m.species = cid;
+                     m.types = sp.types;
+                     let st = calc_stats_at(sp, &m.sp, &d.natures[m.nature as usize], m.level);
+                     m.stats = [m.stats[HP], st[ATK], st[DEF], st[SPA], st[SPD], st[SPE]];
+                     // the Mega's own ability: the state's may be the one revealed before it Mega Evolved (an
+-                    // Intimidate on switch-in, then Mega Salamence's Aerilate)
++                    // Intimidate on switch-in, then Mega Salamence's Aerilate). One with Trace keeps what it copied.
++                    let trace = sp.abilities.first().is_some_and(|&a| d.ability(a).name == "Trace");
                      let ab = d
                          .ability_id(s(p, "ability"))
 -                        .filter(|a| sp.abilities.contains(a))
-+                        // a Mega with Trace: what it copied, if that isn't the ability it had before
-+                        .filter(|a| sp.abilities.contains(a) || (sp.abilities.first() == d.ability_id("trace").as_ref() && !d.sp(m.species).abilities.contains(a)))
++                        .filter(|a| sp.abilities.contains(a) || (trace && !before.abilities.contains(a)))
                          .or(sp.abilities.first().copied());
                      if let Some(ab) = ab {
                          m.ability = ab;
-@@ -1129,4 +1130,11 @@ mod tests {
-         assert!(m.hp * 2 > m.maxhp && m.hp * 100 / m.maxhp == 50, "{} of {}", m.hp, m.maxhp);
+@@ -1146,4 +1148,16 @@ mod tests {
+             assert_eq!(hp_shown_as(50.0, max as u16, true) as u32, (max + 1) / 2);
+         }
      }
- 
-+    /// Mega Alakazam's Trace copies an ability; the rebuild must keep the copy.
++
++    /// Mega Alakazam's Trace copies an ability; the rebuild keeps the copy, not the one it had before Mega Evolving.
 +    #[test]
 +    fn a_traced_ability_stays_on_a_mega() {
-+        let b = one(serde_json::json!({"species": "alakazammega", "baseSpecies": "alakazam", "ability": "psychicsurge", "active": 0, "hpPercent": 100, "moves": ["protect"]}));
-+        assert_eq!(dex().ability(b.sides[0].mons[0].ability).name, "Psychic Surge");
++        let of = |ab: &str| {
++            let me = mon("alakazammega", "", &["protect"], Some(0), serde_json::json!({"baseSpecies": "alakazam", "ability": ab}));
++            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [{"pokemon": [me]}, {"pokemon": [mon("Kingambit", "", &["protect"], Some(0), serde_json::json!({}))]}]});
++            dex().ability(from_json(&v).unwrap().battle.sides[0].mons[0].ability).name.clone()
++        };
++        assert_eq!(of("psychicsurge"), "Psychic Surge");
++        assert_eq!(of("magicguard"), "Trace");
 +    }
+ }
+-- 
+2.43.0
+
+
+From 439d28906814e1df2b6637f4d199544392e5a484 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 10:52:46 +0000
+Subject: [PATCH 5/6] Test: the harness marks an exact half or fifth
+
+---
+ engine/harness/test/state.test.js | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/engine/harness/test/state.test.js b/engine/harness/test/state.test.js
+index 2f77fba31..ae3a4ada4 100644
+--- a/engine/harness/test/state.test.js
++++ b/engine/harness/test/state.test.js
+@@ -94,3 +94,18 @@ test('state JSON: schema, OTS and CTS views', async () => {
+     }
+   }
+ });
 +
++test('a shown 50% or 20% that Showdown marks as no more than that is passed on as exact', () => {
++  const team = Teams.import('Incineroar @ Sitrus Berry\nAbility: Intimidate\nLevel: 50\n- Fake Out\n- Flare Blitz\n');
++  const of = hp => {
++    const t = makeTracker('p1', {team, mode: 'cts'});
++    t.feedAll(['|switch|p1a: Incineroar|Incineroar, L50, F|100/100', `|switch|p2a: Garchomp|Garchomp, L50, F|${hp}`]);
++    const me = {ident: 'p1: Incineroar', details: 'Incineroar, L50, F', condition: '202/202', active: true, stats: {atk: 1, def: 1, spa: 1, spd: 1, spe: 1},
++      moves: ['fakeout', 'flareblitz'], baseAbility: 'intimidate', ability: 'intimidate', item: 'sitrusberry'};
++    const request = {side: {id: 'p1', pokemon: [me]}, active: [{moves: [{id: 'fakeout', move: 'Fake Out', pp: 16, maxpp: 16, target: 'normal'}]}]};
++    const p = buildState({request, tracker: t, side: 'p1', mode: 'cts', team}).sides[1].pokemon.find(x => x.active === 0);
++    return [p.hpPercent, !!p.hpExact];
++  };
++  assert.deepStrictEqual(['50/100y', '50/100g', '20/100r', '20/100y', '49/100y'].map(of),
++    [[50, true], [50, false], [20, true], [20, false], [49, false]]);
++});
+-- 
+2.43.0
+
+
+From f7d9016f2ab88367a801ab15565862f680557ea5 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 30 Dec 2026 11:56:13 +0000
+Subject: [PATCH 6/6] Test: a shown 50% is rebuilt above half
+
+---
+ engine/src/position.rs | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/engine/src/position.rs b/engine/src/position.rs
+index ab327a39c..b84eb81a9 100644
+--- a/engine/src/position.rs
++++ b/engine/src/position.rs
+@@ -1160,4 +1160,17 @@ mod tests {
+         assert_eq!(of("psychicsurge"), "Psychic Surge");
+         assert_eq!(of("magicguard"), "Trace");
+     }
++
++    /// Incineroar's 170 HP: a shown "50%" is more than half (no Sitrus Berry eaten yet), unless marked as exactly half.
++    #[test]
++    fn a_shown_half_is_more_than_half() {
++        let of = |exact: bool| {
++            let foe = mon("Incineroar", "", &["protect"], Some(0), serde_json::json!({"hpPercent": 50, "hpExact": exact}));
++            let v = serde_json::json!({"side": 0, "request": "move", "turn": 3, "sides": [{"pokemon": [mon("Kingambit", "", &["protect"], Some(0), serde_json::json!({}))]}, {"pokemon": [foe]}]});
++            let m = from_json(&v).unwrap().battle.sides[1].mons[0];
++            (m.hp as u32 * 2).cmp(&(m.stats[HP] as u32))
++        };
++        assert_eq!(of(false), std::cmp::Ordering::Greater);
++        assert_eq!(of(true), std::cmp::Ordering::Equal);
++    }
  }
 -- 
 2.43.0
