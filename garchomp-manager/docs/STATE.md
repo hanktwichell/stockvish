@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-30 00:24 UTC
+Updated: 2026-12-30 02:11 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -32,8 +32,7 @@ This machine runs only a sleep timer (about 2 hours) as a fallback wake-up: noth
 
 | Test | Where | Read | Rule |
 |---|---|---|---|
-| Wide rounds (`candidate/docs/WIDE_ROUNDS.md`), after the clean games | eight helpers, not started | each round once; over by Jan 4 | that page, word for word |
-| 4,000 clean games of `g3` (job `cleanf`) | builder and helpers, running since Dec 29, 23:28 | about 02:00 Dec 30 | no fault, moves and preview in time |
+| Wide rounds (`candidate/docs/WIDE_ROUNDS.md`), after the clean games | eight helpers, round 1 since Dec 30, 02:10 | each round once (round 1 about 07:00); over by Jan 4 | that page, word for word |
 
 ## Next steps
 Calendar: strength test as soon as its conditions are met, perhaps on the night of Dec 29, by Jan 7 at the latest; candidate frozen about Jan 8, final test 3.5 to 4.6 days on three machines, reserve to Jan 14.
@@ -42,12 +41,13 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 2. Decided: `dcc70495` fights, 8 bits (the taught wide network had 50.35 ± 0.65 over 16,000 games, not shown).
 3. Keep a refused turn under 3 s in all; fault check of at least 4,000 games on the final base; explain the slowest preview (7,765 ms of 8,000).
 4. No lever is left before the strength test (the taught wide network at preview: 50.43 ± 0.69 over 16,200 games, not shown). Prepared, not started: practice games played by the taught wide network, only on spare machines (`candidate/docs/WIDE_ROUNDS.md`, approved, only after the strength test's first try, over by Jan 4). Also approved: a check at the ladder machine's speed (`candidate/docs/LADDER_MACHINE.md`, 16,000 simulator games, 3 hours): before the practice games if the strength test passes, after them if not.
-5. Strength test: passed (first try, one look). Then 4,000 clean games of the repaired build; the builder's page on the final test is due Dec 30, evening.
+5. Done: strength test passed; 4,100 clean games of `g3` without a fault. Builder makes the strong habit players (by Jan 5) and the student exploiter (by Jan 6), tried on older engines only.
 6. Put the final test to the owner; a yes is needed by Jan 7 (see below).
 
 ## Waiting on the owner (unanswered; don't nag)
 
 - With the final test: is a gain that comes only from remembering an opponent over 50 pairs wanted, and how is it reported? (Manager's reading: allowed, reported apart.)
+- **Asked on Dec 30:** version B of the final test (page at `40bb8f2af`). Details of the question:
 - (a) Accept the final test (`candidate/docs/FINAL_TEST.md`) and say which Salamence version counts in it. No final candidate before that; internal versions may be built and compared. To be asked after the strength test, by Jan 7 at the latest, together with: (1) our networks start from the ones inside v1.5, (2) how to repair the habit half of bar 3, (3) bar 2 is not met, (4) 20,000 games a sheet kind against Salamence instead of at least 2,000.
 - (b) Whether wins using copies of our older engines count (treated as no).
 - (c) Three strong players playing ten sets each against Salamence v1.4.

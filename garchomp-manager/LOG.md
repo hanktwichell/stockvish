@@ -1006,3 +1006,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Also asked:** the details file brought up to date (it still names Salamence v1.4), the habit players' state, one recommended choice with price and wording.
 - **Present view, not a decision:** B. Only the owner can change the test.
 - **Clean games of g3:** three helpers done, no fault in the status lines so far; to be recounted.
+
+## 2026-12-30 02:11: Clean games of g3: no fault; the final test goes to the owner
+- **Clean games:** 4,100 of 4,100 (2,100 closed, 2,000 open), 88,123 moves, no trouble of any kind, slowest move 2,448 ms, slowest preview 6,966 ms. Games, faults and slowest move recounted by me from the 41 raw units; the error logs hold only the 82 warm-up lines. Mended 0, odd 0: these games never used the repair. A fault as rare as one in 16,000 games would be missed about three times in four.
+- **Decision:** `g3` (27b96dbdd) is clean and stands as the candidate.
+- **Final test's page read again (40bb8f2af):** all six remarks worked in, page and details agree. Released to the owner. Manager's advice: B (20,000 games a sheet kind against Salamence and against Dragonite with open sheets, 2,000 elsewhere). His yes is needed by Jan 7; until then nothing of it is played.
+- **Wide round 1** ordered 02:10 (22b98eaa6), one look about 07:00: 50.5 or more goes on, else closed.
