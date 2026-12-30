@@ -502,3 +502,11 @@ If it fails it is not sent, and the owner is told why. Why this rule: reason not
 - `see=8:first=24` against v1.13's `see=6:first=24`, 800 simulator games, everything known, 2 s, seed 7511. Why: both references agree see=8 beats
   see=6 (-0.40 and -0.22).
 - Clearly above 50%, by more than the error: on to the full pass rule against v1.13; otherwise not.
+
+## 2026-12-30: six moves stay; see=8 is not a v1.14 candidate (session, by the rule fixed beforehand)
+- `see=8:first=24` against v1.13's `see=6:first=24`, 2 s, simulator, everything known, seed 7511: 50.2% ± 3.2 over 800 games. Not clearly above 50%.
+
+## 2026-12-30: measure what twice the thinking is worth; rule fixed beforehand (session)
+- v1.13's settings at 4 s a move against 2 s, 800 games, seed 7611. Not a candidate.
+- If 4 s is ahead by more than the error: making the engine faster is the next v1.14 work, first measuring where the time goes. If not: speed isn't
+  worth it, look for gains elsewhere (judge, hidden information, predictors).
