@@ -1101,3 +1101,11 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Bar 1's and bar 3's opponents:** clean rerun committed (75c34e10b): every file opened is the release's, and all settings are those of the published matches. That condition for the final test is met.
 - **Clean games of g3:** no fault in the latest units; closed sheets are running now. One look when complete.
 - **Track 5's machine** goes to track 3's repair match, or until then to the student's entry test.
+
+## 2026-12-30 13:45: Track 3's repairs become the build g4; its match may start
+- **Checked by me:** the whole patch read (sha256 88b12f78). Four of its repairs taken out one at a time on a rebuilt copy: each time exactly its own test fails (formes, percentage, traced ability, who planted a Leech Seed or bound), with all of them 12 of 12 pass. Not rerun by me: the harness tests (needs packages I don't have here).
+- **New audit, new seed, recounted from the raw files:** g3 68 of 8,694 side-turns off, 0.78 in 100 [0.26, 1.31]; repaired 6, 0.07 [-0.03, 0.17].
+- **It isn't a small patch:** the opponent's health is rebuilt slightly differently in three quarters of all positions, so it can change ordinary turns.
+- **Rule, written before the first game:** g4 against g3, 16,000 Showdown games at one second, 95% lower end above 49; then 4,000 clean games; then the strength test at 99% on new teams. An equal build passes the first step about 4 in 5.
+- **Said beforehand:** the last step is the hard one. If g4's edge over Salamence v1.6 is the 0.8 points measured for g2, a 99% test of 16,000 games passes only about 4 times in 10. So g4 takes g3's place in about 1 case of 3, even if it is the better build. The rule stays: it stands on the page the owner accepted.
+- **The student's entry test** moves to tonight.
