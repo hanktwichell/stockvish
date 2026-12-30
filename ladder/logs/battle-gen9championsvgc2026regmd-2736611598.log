@@ -1,0 +1,200 @@
+|t:|1798658245
+|gametype|doubles
+|player|p1|Opponent|101|2051
+|player|p2|StockvishTyranitar|265|2039
+|gen|9
+|tier|[Gen 9 Champions] VGC 2026 Reg M-D
+|rated|
+|rule|Species Clause: Limit one of each Pokemon
+|rule|Item Clause: Limit 1 of each item
+|clearpoke
+|poke|p1|Tatsugiri, L50, M|
+|poke|p1|Dondozo, L50, M|
+|poke|p1|Regidrago, L50|
+|poke|p1|Sneasler, L50, M|
+|poke|p1|Kingambit, L50, M|
+|poke|p1|Froslass, L50, F|
+|poke|p2|Ninetales-Alola, L50, M|
+|poke|p2|Glimmora, L50, F|
+|poke|p2|Raichu, L50, M|
+|poke|p2|Kingambit, L50, F|
+|poke|p2|Ceruledge, L50, F|
+|poke|p2|Staraptor, L50, M|
+|teampreview|4
+|
+|t:|1798658253
+|teamsize|p1|4
+|teamsize|p2|4
+|start
+|switch|p1a: Kingambit|Kingambit, L50, M|100/100
+|switch|p1b: Sneasler|Sneasler, L50, M|100/100
+|switch|p2a: Raichu|Raichu, L50, M|151/151
+|switch|p2b: Kingambit|Kingambit, L50, F|207/207
+|turn|1
+|
+|t:|1798658256
+|move|p2a: Raichu|Fake Out|p1b: Sneasler
+|-damage|p1b: Sneasler|87/100
+|cant|p1b: Sneasler|flinch
+|move|p2b: Kingambit|Iron Head|p1b: Sneasler
+|-damage|p1b: Sneasler|1/100
+|move|p1a: Kingambit|Low Kick|p2b: Kingambit
+|-supereffective|p2b: Kingambit|2
+|-damage|p2b: Kingambit|0 fnt
+|faint|p2b: Kingambit
+|-damage|p1a: Kingambit|90/100|[from] item: Life Orb
+|
+|upkeep
+|
+|t:|1798658258
+|switch|p2b: Staraptor|Staraptor, L50, M|182/182
+|-ability|p2b: Staraptor|Intimidate|boost
+|-unboost|p1a: Kingambit|atk|1
+|-ability|p1a: Kingambit|Defiant|boost
+|-boost|p1a: Kingambit|atk|2
+|-unboost|p1b: Sneasler|atk|1
+|turn|2
+|
+|t:|1798658261
+|switch|p2a: Ninetales|Ninetales-Alola, L50, M|178/178
+|-weather|Snowscape|[from] ability: Snow Warning|[of] p2a: Ninetales
+|detailschange|p2b: Staraptor|Staraptor-Mega, L50, M
+|-mega|p2b: Staraptor|Staraptor|Staraptite
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|move|p2b: Staraptor|Tailwind|p2b: Staraptor
+|-sidestart|p2: StockvishTyranitar|move: Tailwind
+|move|p1b: Sneasler|Dire Claw|p2b: Staraptor
+|-damage|p2b: Staraptor|130/182
+|-status|p2b: Staraptor|slp
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|turn|3
+|
+|t:|1798658264
+|move|p1a: Kingambit|Sucker Punch||[still]
+|-fail|p1a: Kingambit
+|cant|p2b: Staraptor|slp
+|move|p2a: Ninetales|Blizzard|p1a: Kingambit|[spread] p1a,p1b
+|-resisted|p1a: Kingambit|1
+|-damage|p1a: Kingambit|71/100
+|-damage|p1b: Sneasler|0 fnt
+|faint|p1b: Sneasler
+|
+|-weather|Snowscape|[upkeep]
+|upkeep
+|
+|t:|1798658264
+|switch|p1b: Dondozo|Dondozo, L50, M|100/100
+|turn|4
+|
+|t:|1798658267
+|switch|p1a: Tatsugiri|Tatsugiri, L50, M|100/100
+|-activate|p1a: Tatsugiri|ability: Commander|[of] p1b: Dondozo
+|-boost|p1b: Dondozo|atk|2
+|-boost|p1b: Dondozo|spa|2
+|-boost|p1b: Dondozo|spe|2
+|-boost|p1b: Dondozo|def|2
+|-boost|p1b: Dondozo|spd|2
+|cant|p2b: Staraptor|slp
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|67/100
+|move|p1b: Dondozo|Order Up|p2b: Staraptor
+|-damage|p2b: Staraptor|61/182 slp
+|-boost|p1b: Dondozo|atk|1
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|73/100|[from] item: Leftovers
+|upkeep
+|turn|5
+|
+|t:|1798658269
+|-curestatus|p2b: Staraptor|slp|[msg]
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p2a: Ninetales|Freeze-Dry|p1b: Dondozo
+|-supereffective|p1b: Dondozo|1
+|-damage|p1b: Dondozo|44/100
+|move|p1b: Dondozo|Earthquake|p2a: Ninetales|[spread] p2a
+|-activate|p2b: Staraptor|move: Protect
+|-damage|p2a: Ninetales|118/178
+|
+|-weather|Snowscape|[upkeep]
+|-heal|p1b: Dondozo|50/100g|[from] item: Leftovers
+|-sideend|p2: StockvishTyranitar|move: Tailwind
+|upkeep
+|turn|6
+|
+|t:|1798658271
+|move|p1b: Dondozo|Rock Slide|p2a: Ninetales|[spread] p2a,p2b
+|-supereffective|p2a: Ninetales|1
+|-crit|p2a: Ninetales
+|-damage|p2a: Ninetales|0 fnt
+|-damage|p2b: Staraptor|7/182
+|faint|p2a: Ninetales
+|cant|p2b: Staraptor|flinch
+|
+|-weather|none
+|-heal|p1b: Dondozo|56/100|[from] item: Leftovers
+|upkeep
+|
+|t:|1798658271
+|switch|p2a: Raichu|Raichu, L50, M|151/151
+|turn|7
+|
+|t:|1798658273
+|move|p2a: Raichu|Fake Out|p1b: Dondozo
+|-damage|p1b: Dondozo|53/100
+|cant|p1b: Dondozo|flinch
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|33/100
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-heal|p1b: Dondozo|40/100|[from] item: Leftovers
+|upkeep
+|turn|8
+|
+|t:|1798658276
+|move|p1b: Dondozo|Earthquake|p2a: Raichu|[spread] p2a
+|-immune|p2b: Staraptor
+|-supereffective|p2a: Raichu|1
+|-damage|p2a: Raichu|0 fnt
+|faint|p2a: Raichu
+|move|p2b: Staraptor|Close Combat|p1b: Dondozo
+|-damage|p1b: Dondozo|20/100y
+|-boost|p2b: Staraptor|def|1
+|-boost|p2b: Staraptor|spd|1
+|
+|-heal|p1b: Dondozo|26/100|[from] item: Leftovers
+|upkeep
+|turn|9
+|
+|t:|1798658278
+|move|p2b: Staraptor|Protect|p2b: Staraptor
+|-singleturn|p2b: Staraptor|Protect
+|move|p1b: Dondozo|Order Up|p2b: Staraptor
+|-activate|p2b: Staraptor|move: Protect
+|
+|-heal|p1b: Dondozo|32/100|[from] item: Leftovers
+|upkeep
+|turn|10
+|
+|t:|1798658280
+|move|p1b: Dondozo|Protect|p1b: Dondozo
+|-singleturn|p1b: Dondozo|Protect
+|move|p2b: Staraptor|Protect||[still]
+|-fail|p2b: Staraptor
+|
+|-heal|p1b: Dondozo|38/100|[from] item: Leftovers
+|upkeep
+|turn|11
+|
+|t:|1798658282
+|move|p1b: Dondozo|Order Up|p2b: Staraptor
+|-damage|p2b: Staraptor|0 fnt
+|faint|p2b: Staraptor
+|
+|win|Opponent
