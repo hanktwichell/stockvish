@@ -1,6 +1,6 @@
 {
  "drift": {
-  "up": 121,
+  "up": 101,
   "at": "2026-12-30T00"
  },
  "updated": "2026-12-23T05:51:18.000Z",
@@ -320,7 +320,7 @@
     }
    ],
    "foes": {
-    "games": 4123,
+    "games": 4127,
     "weak": [
      {
       "mon": "Armarouge",
@@ -512,7 +512,7 @@
     }
    ],
    "foes": {
-    "games": 4123,
+    "games": 4127,
     "weak": [
      {
       "mon": "Armarouge",
@@ -743,15 +743,15 @@
       "pts": 8
      },
      {
-      "mon": "Heatran",
-      "w": 108,
-      "l": 63,
-      "pts": 7
-     },
-     {
       "mon": "Primarina",
       "w": 58,
       "l": 32,
+      "pts": 7
+     },
+     {
+      "mon": "Heatran",
+      "w": 108,
+      "l": 63,
       "pts": 7
      }
     ]
@@ -894,7 +894,7 @@
     }
    ],
    "foes": {
-    "games": 4123,
+    "games": 4127,
     "weak": [
      {
       "mon": "Armarouge",
@@ -1133,9 +1133,9 @@
       "pts": 11
      },
      {
-      "mon": "Whimsicott",
-      "w": 53,
-      "l": 26,
+      "mon": "Froslass",
+      "w": 71,
+      "l": 35,
       "pts": 10
      }
     ]
@@ -1273,7 +1273,7 @@
     }
    ],
    "foes": {
-    "games": 4123,
+    "games": 4127,
     "weak": [
      {
       "mon": "Armarouge",
@@ -2312,7 +2312,7 @@
     }
    ],
    "foes": {
-    "games": 1672,
+    "games": 1675,
     "weak": [
      {
       "mon": "Gengar",
@@ -2687,6 +2687,12 @@
       "w": 23,
       "l": 33,
       "pts": -6
+     },
+     {
+      "mon": "Tyranitar",
+      "w": 20,
+      "l": 19,
+      "pts": -5
      }
     ],
     "good": [
@@ -2703,15 +2709,15 @@
       "pts": 8
      },
      {
-      "mon": "Raichu",
-      "w": 40,
-      "l": 18,
-      "pts": 8
-     },
-     {
       "mon": "Farigiraf",
       "w": 27,
       "l": 14,
+      "pts": 8
+     },
+     {
+      "mon": "Raichu",
+      "w": 40,
+      "l": 18,
       "pts": 8
      }
     ]
@@ -3033,7 +3039,7 @@
    "paste": "Raichu @ Raichunite Y\nAbility: Lightning Rod\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Zap Cannon\n- Focus Blast\n- Fake Out\n- Protect\n\nSneasler @ White Herb\nAbility: Unburden\nLevel: 50\nEVs: 2 HP / 32 Atk / 32 Spe\nJolly Nature\n- Close Combat\n- Dire Claw\n- Fake Out\n- Protect\n\nSalamence @ Salamencite\nAbility: Intimidate\nLevel: 50\nEVs: 2 HP / 32 SpA / 32 Spe\nTimid Nature\n- Hyper Voice\n- Draco Meteor\n- Tailwind\n- Protect\n\nPrimarina @ Leftovers\nAbility: Liquid Voice\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Hyper Voice\n- Moonblast\n- Calm Mind\n- Protect\n\nRillaboom @ Assault Vest\nAbility: Grassy Surge\nLevel: 50\nEVs: 32 HP / 32 Atk / 2 SpD\nAdamant Nature\n- Fake Out\n- Grassy Glide\n- Wood Hammer\n- High Horsepower\n\nHeatran @ Shuca Berry\nAbility: Flash Fire\nLevel: 50\nEVs: 32 HP / 32 SpA / 2 SpD\nModest Nature\n- Heat Wave\n- Earth Power\n- Flash Cannon\n- Protect\n"
   }
  ],
- "trialsTo": "2026-12-30T01:53:17.000Z",
+ "trialsTo": "2026-12-30T02:02:56.000Z",
  "trials": [
   {
    "team": "Team S (Snow) with Basculegion and Regidrago",
@@ -3052,11 +3058,11 @@
    },
    "sim": null,
    "foes": {
-    "games": 951,
+    "games": 953,
     "weak": [
      {
       "mon": "Primarina",
-      "w": 60,
+      "w": 61,
       "l": 39,
       "pts": -7
      },
@@ -3415,15 +3421,15 @@
     ],
     "good": [
      {
-      "mon": "Staraptor",
-      "w": 22,
-      "l": 2,
-      "pts": 6
-     },
-     {
       "mon": "Golisopod",
       "w": 28,
       "l": 9,
+      "pts": 6
+     },
+     {
+      "mon": "Staraptor",
+      "w": 22,
+      "l": 2,
       "pts": 6
      },
      {
@@ -4242,14 +4248,14 @@
    "w": 155,
    "l": 96,
    "now": {
-    "rating": 1858,
+    "rating": 1857,
     "se": 27,
     "w": 155,
     "l": 96
    },
    "sim": null,
    "foes": {
-    "games": 4123,
+    "games": 4127,
     "weak": [
      {
       "mon": "Armarouge",
@@ -4772,14 +4778,14 @@
    "w": 420,
    "l": 316,
    "now": {
-    "rating": 1735,
+    "rating": 1734,
     "se": 16,
     "w": 420,
     "l": 316
    },
    "sim": null,
    "foes": {
-    "games": 782,
+    "games": 783,
     "weak": [
      {
       "mon": "Floette-Eternal",
@@ -4948,7 +4954,7 @@
    "w": 406,
    "l": 352,
    "now": {
-    "rating": 1726,
+    "rating": 1725,
     "se": 17,
     "w": 406,
     "l": 352
