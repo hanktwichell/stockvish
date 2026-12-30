@@ -3193,3 +3193,10 @@ Approved by the manager at 14:43. Rule, seeds, command and order: [`LADDER_MACHI
 - The manager recounted the ladder-steps check: the same numbers, not shown, no games added. It wants to be able to recompute the odds on the final test's page. The first calculation's script wasn't kept (my omission); `match/odds.py` is written anew with every assumption in one table: 0.8 in 100 as written, 16 with 20,000 games a sheet kind against Salamence, 34 with 20,000 against Dragonite open as well (the draft said 1, 16 and 33).
 - Two of its inputs are guesses, not measurements: Salamence v1.6 is as good as v1.5 against Tyranitar, give or take 1; Metagross v0.3 against v0.2 and Salamence v1.4 to v1.5 together +2, give or take 3. Neither decides anything: those four cells pass in 95 worlds of 100 or more.
 - Newest engines on main at 00:30: unchanged (Dragonite v1.14.1 and v1.15, Tyranitar v1.12, Salamence v1.6; Metagross's branch has no commit since Dec 26).
+
+### 01:39 UTC, Dec 30: final test's page after the manager's review: a range instead of one number, one recommendation, details up to date
+
+- The manager's own program gives the same odds (0.8 / 16.0 / 34.1). It named the two kind assumptions: the edge counts in full against the other engines (never measured), and it comes from one narrow pass. The page now shows a range: as written 1 in 100 or less, A 16 to 6, B 34 to 14, and 0.1 / 3 / 8 if both are wrong at once (mine; `match/odds.py` prints all of it).
+- **Recommendation on the page: B** (20,000 games in each of the two Salamence matches and in Dragonite's with open sheets), with its price and what may be said after a pass or a miss.
+- **Two things the test needs don't exist yet and the page says so:** strong players with a habit (bar 3; I build them by Jan 5) and the student exploiter (bar 2; by Jan 6). Both are tried on older engines only, never with the candidate.
+- [`FINAL_TEST_DETAILS.md`](FINAL_TEST_DETAILS.md) is rewritten to today (sixth version): opponents, candidate, teams already drawn, nine machines, hours. New there: the strength test already met Salamence v1.6, the one exception to "met only in the final test".
