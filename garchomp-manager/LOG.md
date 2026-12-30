@@ -1130,3 +1130,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 - **Track 4** (what the 2 s search gives away): reader rerun, same numbers. Cut moves +0.24 ± 0.40, endgames -0.12 ± 0.29, dice and time +0.42 ± 0.46, inner lists +0.18 ± 0.24, all together +0.72 ± 0.46 points a game. Rule: one cause at least 1.0 in the middle with the lower end above 0. None: dropped, nothing built. A 60 s limit cut the widest searches short, so inner lists and "all together" may be understated; accepted without a rerun. The reader was mended after the raw files were in; I read the one changed line, it only picks the judge's line.
 - **Student's entry test:** did not compile on seven helpers (older bench); only setup.sh changed (caa9f475c), no game played before that. All eight helpers have started it by 19:56.
 - **Track 4's machine:** clean games of g4, all 40 units if it gets there before the helpers are free. No new lever.
+
+## 2026-12-30 20:49: track 3 part B, ceiling recounted (told the foe's true stat points)
+- **Rule, written before:** stop if the upper end is under +2 points.
+- **Evidence:** raw 53efbb0e3, before the look 3c25d347f. Own script: 2,000 complete pairs, swapped, no fault. **+1.52 ± 1.49 [+0.03, +3.02]**, open sheets, 1 s, seed 930100. At 99% it is not above 0.
+- **Decision:** passes, so the real test may follow. This is perfect knowledge; only a part is reachable, and only with open sheets. At a true +0.5 a 16,000-game match at 99% keeps it about 1 time in 8.
+- **Added before any data of the real test:** first count offline, on the audit's recorded open-sheet games, how much of the turns that go wrong through stat points `infer.js` puts right at the same decision. Under one third (the middle): stop, no match. The page's own bar (upper end under +1) lets a zero through about 3 times in 4, so it can't do that job.
