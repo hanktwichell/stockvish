@@ -1139,3 +1139,9 @@ Each entry: question, answer, evidence, decision. "Not shown" is a result.
 
 ## 2026-12-30 20:50: track 3 part B, the bar for the count is one half
 - The builder had set the same count with a stricter bar before my message arrived. Its bar holds: under one half of the wrong turns recovered, B stops. No count has been made yet.
+
+## 2026-12-30 21:00: track 3 part B closed by the count
+- **Rule (a7ccee42d, before the count):** under one half of the wrong turns recovered, B stops.
+- **Evidence (e5850adef):** 1,318 turns, 139 games. Order or knock-out wrong in 15.9 in 100 [14.3, 17.6] as g3 draws, 18.0 [16.2, 19.8] with `infer.js`; recovered -0.13 [-0.24, -0.02]. I read the script and the output, and did not rerun it (needs the recorded games and a build). The track's leak test: all true spreads changed, output the same byte for byte.
+- **Decision:** B stops, no games. Track 3 has nothing left but its repairs (g4). The idea seen afterwards (the same evidence applied to g3's own draws) is not counted now: a second try on the same records, a ceiling of 1.5 points on open sheets only. It goes on the list for after the final test.
+- Open tracks: 1 and 6. Track 3's machine plays g4's clean games, units 21 to 32; 33 to 40 go to the helpers.

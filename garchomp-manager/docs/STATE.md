@@ -1,6 +1,6 @@
 # Garchomp manager: state
 
-Updated: 2026-12-30 20:49 UTC
+Updated: 2026-12-30 21:00 UTC
 Branch: `claude/garchomp-manager` · Folder: `garchomp-manager/` · Session: "Garchomp manager"
 
 ## In short
@@ -45,7 +45,7 @@ Calendar: strength test as soon as its conditions are met, perhaps on the night 
 5. Done: strength test passed; 4,100 clean games of `g3` without a fault. Builder makes the strong habit players (by Jan 5) and the student exploiter (by Jan 6), tried on older engines only.
 6. **Final test approved by the owner on Dec 30** (words and scope in [DECISIONS.md](DECISIONS.md)), without the ladder part. Before the first game: rules commit read by the manager, clean games and student read, runners and readers tried in miniature, build frozen. Jan 8 at the latest.
 7. Mega swarm: six tracks approved (`candidate/docs/MEGA_SWARM.md`), six new sessions; ceilings by Dec 31 evening, building until Jan 3, last deciding match starts Jan 4, everything read by Jan 7. Rules against luck in [DECISIONS.md](DECISIONS.md).
-8. **g4** (g3 with track 3's repairs) passed "no harm" on Dec 30: 50.29 ± 0.69 against g3, 16,000 games. Next: 4,000 clean games (`cleang`), then the 99% strength test against Salamence v1.6 on new teams (rule of Jan 3). Until both pass, g3 is the candidate. Tracks 2, 4 and 5 are closed; 1, 3 part B and 6 are open.
+8. **g4** (g3 with track 3's repairs) passed "no harm" on Dec 30: 50.29 ± 0.69 against g3, 16,000 games. Next: 4,000 clean games (`cleang`), then the 99% strength test against Salamence v1.6 on new teams (rule of Jan 3). Until both pass, g3 is the candidate. Tracks 2, 3, 4 and 5 are closed (3 left the repairs, g4); 1 and 6 are open.
 
 ## Waiting on the owner (unanswered; don't nag)
 
