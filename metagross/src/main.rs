@@ -195,17 +195,18 @@ impl Table {
     fn go(&mut self, ms: u64) -> Result<String, String> {
         let t0 = Instant::now();
         let asked = self.asked;
-        let v = match self.back_worlds() { Some(v) if !v.is_empty() => v, _ => self.guesses(self.worlds)? };
+        let mut v = match self.back_worlds() { Some(v) if !v.is_empty() => v, _ => self.guesses(self.worlds)? };
+        let opts = self.allowed();
+        for w in &mut v { unseal(&mut w.1, &self.state, &opts) }
         let (me, b) = (v[0].1.side, v[0].1.battle);
         let text = |c: &Choice| b.choice_string(me, c);
-        let opts = self.allowed();
         let fits = |c: &Choice| -> bool { let s = text(c); let mut p = s.split(", ").map(str::trim).peekable(); opts.iter().all(|l| if l.len() == 1 && l[0] == "pass" { if p.peek() == Some(&"pass") { p.next(); } true } else { p.next().map_or(false, |x| l.iter().any(|y| y == x)) }) };
         let legal = b.legal_choices(me, true);
         let open: Vec<Choice> = legal.iter().filter(|c| fits(c)).copied().collect();
         // what we would choose from and what Showdown offers disagree: say so, and choose among ours
         let odd = open.is_empty();
         let open = if odd { legal } else { open };
-        if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), text))); }
+        if open.len() <= 1 { return Ok(format!("bestmove {}", open.first().map_or("default".into(), |c| if odd { offered(&text(c), &opts) } else { text(c) }))); }
         let w: Vec<(f32, Battle)> = v.iter().map(|(p, q)| (*p, q.battle)).collect();
         let mut p = self.s.p.clone(); // `steps=N` in MG_SET (tests under load): stop after N growth steps, the clock still the limit
         // a replacement is a smaller choice: a quarter of the time
@@ -234,7 +235,7 @@ impl Table {
         let mut l: Vec<_> = f.mix.iter().zip(&f.each).filter(|x| x.0 .1 > 0.005).collect();
         l.sort_by(|a, b| b.0 .1.total_cmp(&a.0 .1));
         let pol: Vec<String> = l.iter().map(|((c, p), v)| format!("{{\"choice\":\"{}\",\"p\":{p:.3},\"v\":{v:.3}}}", text(c))).collect();
-        Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3} {clock}{}\nbestmove {}\npolicy [{}]", f.evals, f.steps, f.worlds, f.depth, f.value, if odd { " odd" } else { "" }, text(&c), pol.join(",")))
+        Ok(format!("info sims {} steps {} worlds {} depth {:.1} value {:.3} {clock}{}\nbestmove {}\npolicy [{}]", f.evals, f.steps, f.worlds, f.depth, f.value, if odd { " odd" } else { "" }, if odd { offered(&text(&c), &opts) } else { text(&c) }, pol.join(",")))
     }
 }
 
@@ -264,6 +265,53 @@ fn commander(state: &mut Value) {
         if l.iter().any(|p| has(p, "commanded") && !p["active"].is_null() && !p["fainted"].as_bool().unwrap_or(false)) { continue; }
         for p in l { if let Some(v) = p.get_mut("volatiles").and_then(|x| x.as_array_mut()) { v.retain(|x| x.as_str() != Some("commanding")) } }
     }
+}
+
+/// An answer with each slot's part that Showdown does not offer replaced by the first it does. So with nothing but Struggle left and the
+/// seal hidden from us: any sealed move is refused, and the next request says so.
+fn offered(answer: &str, opts: &[Vec<String>]) -> String {
+    let mut part = answer.split(", ").map(str::trim).peekable();
+    let v: Vec<String> = opts.iter().map(|l| if l.len() == 1 && l[0] == "pass" { if part.peek() == Some(&"pass") { part.next(); } "pass".into() } else {
+        let a = part.next().unwrap_or(""); if l.is_empty() || l.iter().any(|x| x == a) { a.to_string() } else { l[0].clone() } }).collect();
+    if v.is_empty() { answer.to_string() } else { v.join(", ") }
+}
+
+/// A foe's Imprison seals the moves we share with it, so what Showdown offers us tells its moves. A guess at its set that says
+/// otherwise is put right: a move we are offered goes from it (unless it showed it: Showdown hides the seal on our last active
+/// Pokemon until we try, so there only when the guess would leave us nothing we are offered), and a move we are refused for no other reason is written into it.
+fn unseal(w: &mut Position, state: &Value, opts: &[Vec<String>]) {
+    let (me, b) = (w.side, &mut w.battle);
+    if b.request != RequestKind::Move { return; }
+    let Some(foe) = (0..2).map(|q| Pos::new(1 - me, q)).find(|&q| b.is_active_alive(q) && b.m(q).vol.imprison) else { return };
+    let at = w.source_index[1 - me].get(b.sides[1 - me].active[foe.slot as usize] as usize).copied().unwrap_or(usize::MAX);
+    let shown: Vec<_> = state["sides"][1 - me]["pokemon"][at]["moves"].as_array().into_iter().flatten().filter_map(|x| x.as_str()).filter_map(|x| vgc::dex::dex().move_id(x)).collect();
+    let (mut open, mut shut) = (vec![], vec![]);
+    for (i, l) in opts.iter().enumerate().take(2) {
+        let p = Pos::new(me, i);
+        if !b.is_active_alive(p) { continue; }
+        let v = &b.m(p).vol;
+        if v.locked_move.is_some() || v.charging.is_some() || v.recharge || v.uproar > 0 { continue; }
+        let (m, can) = (b.m(p), b.usable_moves(p));
+        // (on the last active one the offer proves nothing until the guess leaves none of it)
+        let is = |j: usize| l.iter().any(|x| { let mut w = x.split(' '); w.next() == Some("move") && w.next() == Some(&(j + 1).to_string()) });
+        let sure = (i == 0 && b.is_active_alive(Pos::new(me, 1))) || !(0..m.nmoves as usize).any(|j| is(j) && can.contains(&(j as u8)));
+        for j in 0..m.nmoves as usize {
+            // (a lone "move 1" may be Struggle)
+            if is(j) { if sure && (l.len() > 1 || j > 0) { open.push(m.moves[j]) } }
+            else if can.contains(&(j as u8)) { shut.push(m.moves[j]) }
+        }
+    }
+    let imp = vgc::ids::ids().m_imprison;
+    let m = b.mm(foe);
+    let mut have: Vec<_> = (0..m.nmoves as usize).map(|k| (m.moves[k], m.pp[k])).filter(|x| shown.contains(&x.0) || x.0 == imp || !open.contains(&x.0)).collect();
+    let kept = shut.clone();
+    for id in shut {
+        if have.iter().any(|x| x.0 == id) { continue; }
+        if have.len() >= 4 { match have.iter().position(|x| x.0 != imp && !shown.contains(&x.0) && !kept.contains(&x.0)) { Some(k) => { have.remove(k); } None => continue } }
+        have.push((id, 8));
+    }
+    for (k, x) in have.iter().enumerate() { m.moves[k] = x.0; m.pp[k] = x.1 }
+    m.nmoves = have.len() as u8;
 }
 
 /// The engine plays its likeliest move unless `MG_SET` gives another `floor=` (Hank, 2026-12-26: stronger against engines, 58% to an opponent holding a copy of us; the draw of the library and its tools stays at 0.15).
@@ -326,5 +374,31 @@ mod tests {
         assert_eq!(left(json!({"species": "dondozo", "active": 1, "fainted": true, "volatiles": ["commanded"]})), [1, 1]);
         assert_eq!(left(json!({"species": "dondozo", "active": 1, "fainted": false, "volatiles": []})), [1, 1]);
         assert_eq!(left(json!({"species": "dondozo", "active": null, "fainted": false, "volatiles": ["commanded"]})), [1, 1]);
+    }
+    #[test]
+    fn an_answer_not_offered_gives_way_to_one_that_is() {
+        let o = |l: &[&str]| l.iter().map(|x| x.to_string()).collect::<Vec<_>>();
+        assert_eq!(offered("move 1", &[o(&["pass"]), o(&["move 1 1", "move 2"])]), "pass, move 1 1");
+        assert_eq!(offered("move 3, move 1", &[o(&["move 2", "move 3"]), o(&["move 4 -1"])]), "move 3, move 4 -1");
+        assert_eq!(offered("move 1", &[]), "move 1");
+    }
+
+    #[test]
+    fn what_imprison_leaves_us_tells_their_moves() {
+        let mon = |moves: Value, vol: Value| json!({"species": "farigiraf", "baseSpecies": "farigiraf", "ability": "armortail", "item": "sitrusberry", "moves": moves, "nature": "calm", "sp": {"hp": 32, "atk": 0, "def": 2, "spa": 0, "spd": 32, "spe": 0}, "hp": 224, "maxhp": 224, "hpPercent": 100, "status": "", "statusTurns": 0, "boosts": {}, "active": 0, "fainted": false, "volatiles": vol, "revealed": true, "brought": 1});
+        let side = |m: Value| json!({"conditions": {}, "megaUsed": false, "pokemon": [m]});
+        let play = |theirs: Value, seen: Value, offered: &[&str]| {
+            let st = json!({"format": "gen9championsvgc2026regmd", "request": "move", "side": 0, "turn": 2, "field": {}, "sides": [side(mon(json!(["psychic", "trickroom", "protect", "helpinghand"]), json!([]))), side(mon(theirs, json!(["imprison"])))]});
+            let mut w = determinizations(&st, 1, 1).unwrap().remove(0);
+            let mut told = st.clone(); told["sides"][1]["pokemon"][0]["moves"] = seen;
+            unseal(&mut w, &told, &[offered.iter().map(|x| x.to_string()).collect()]);
+            w.battle.usable_moves(Pos::new(0, 0))
+        };
+        // it was thought to hold Helping Hand and not Protect; we are offered Helping Hand alone
+        assert_eq!(play(json!(["imprison", "psychic", "trickroom", "helpinghand"]), json!(["imprison"]), &["move 4 -2"]), [3]);
+        // a seal it showed stays although our last Pokemon's request hides it
+        assert_eq!(play(json!(["imprison", "psychic", "trickroom", "protect"]), json!(["imprison", "psychic"]), &["move 1 1", "move 4 -2"]), [3]);
+        // nothing to put right
+        assert_eq!(play(json!(["imprison", "psychic", "trickroom", "roar"]), json!(["imprison"]), &["move 3", "move 4 -2"]), [2, 3]);
     }
 }

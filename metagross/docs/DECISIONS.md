@@ -84,3 +84,7 @@ opponents who return are a different case.
 
 ## 2026-12-29 · The better-weighed team preview stays off (session, by the rule set beforehand)
 **Outcome:** with `share=1` the estimates of plan pairs are clearly better (`../exp/preview/README.md`), play 50.4% ± 1.0 over 8,000 games.
+
+## 2026-12-30 · Ladder opponents' choices stay out, their previews go in as v0.4 (session, by the rules set beforehand)
+**Outcome:** `people=ladder:plean=0.4` failed its repeat (strong engines -2.9 ± 1.7, limit -2). `pk=0.5` passed the full-time test for harm (+0.8 [-4.4, +6.1]); its gain on the ladder is an estimate by our own network
+(+2.2 ± 1.2 and +1.4 ± 0.3 points), not games won. v0.4 = v0.3 + `pk=0.5` + the Imprison repair, for the normal ladder, posted on PR 3 for the integrator's checks (owner: "keep going until v0.4 is on the ladder").

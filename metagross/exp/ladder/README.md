@@ -83,3 +83,5 @@ Passed if the candidate's difference on the same pairs is not worse than -3 poin
 If step 2's repeat fails, only `pk=0.5` is tested.
 
 **A slip (15:10 UTC):** `run_full.sh` prints games, not pairs; 500 and 460 were taken for finished arms and the scores were read at 250 and 230 pairs, against the rule. Nothing was changed after it and the match goes on to 300 pairs an arm; the rule is applied to the full match only.
+
+**Result (16:03 UTC): passed.** +0.8 [-4.4, +6.1] on 300 pairs, no illegal, late or fallback move of the candidate: `../../results/ladder-model/README.md`. v0.4 is v0.3 with `pk=0.5` and the Imprison repair; `nets/ladder.bin` is not part of it.
