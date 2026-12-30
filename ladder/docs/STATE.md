@@ -18,7 +18,7 @@ The App's Play tab and Tyranitar v1.12 went live at about 14:30 UTC. Dragonite v
 | StockvishMetagross | Metagross v0.3 (`54f7c92e6`), round 5, Mega Salamence + Kingambit + Arcanine-Hisui, since 19:18 UTC Dec 29, 250 games; memory of opponents on | v0.2 (`7c52c5f27`), Team S |
 | StockvishDitto | Random doubles: Ditto v1.2 (`9587e468a`) | Random battle singles: Ditto singles v1.5 (`37f5c79c8`) since 03:11 UTC Dec 30, v1.4 (`e76db8861`) from 06:19 UTC Dec 29, v1.3 (`476681597`) from 09:38 UTC Dec 28, v1.2 (`1149bb506`) from 00:33 UTC Dec 28, v1.1 (`df56bfe21`) from 09:27 UTC Dec 27, v1.0 (`0a6b672f`) before; no limit |
 | Stockvishy | Since 19:16 UTC Dec 29 (the owner: "yes, start stockvishy with those three teams"): Dragonite v1.14.1, cautious, with d-09 (Mega Salamence + Kingambit + Arcanine-Hisui, Dragonite spreads), team-01 (Team A) and x-match-basculegion, 250 games each, dealt together (arms `vishy1`-`vishy3`, `vishy.sh`, `vishy.json`; `side` in `versions.json`), reading the shared memory. When all 750 are played it stops; what follows is a question for the owner. | none |
-| Stockvish Bot | Idle; kept for Garchomp's early games | none |
+| Stockvish Bot | Dragonite v1.15 (`30ceec1c2`), round 1, Team S + Basculegion + Regidrago, cautious, 250 games since 03:40 UTC Dec 30 (`ace.sh stockvishbot`) | none |
 | Stockvish 1.0 | Idle until it has Showdown's bot rank | none |
 
 Exact settings of each: `scripts/ladder/setup/` (refreshed at every results save).
